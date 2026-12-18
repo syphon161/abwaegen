@@ -1,8 +1,10 @@
-import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-const files=execFileSync('git',['ls-files'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean);
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+const ignored=new Set(['.git','node_modules','dist','.astro','.runtime','tmp']);
 const patterns=[/syphon8@gmx\.de/i,/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,/(?:api[_-]?key|secret|token|password)\s*[:=]\s*["'][^"']{12,}["']/i];
-let hits=[];
-for(const file of files){try{const text=readFileSync(file,'utf8');for(const pattern of patterns)if(pattern.test(text))hits.push(file)}catch{}}
+const files=[];
+async function walk(dir='.') { for(const ent of await readdir(dir,{withFileTypes:true})){if(ent.isDirectory()){if(!ignored.has(ent.name))await walk(path.join(dir,ent.name));} else if(!['package-lock.json'].includes(ent.name))files.push(path.join(dir,ent.name));}}
+await walk();let hits=[];
+for(const file of files){try{const text=await readFile(file,'utf8');for(const pattern of patterns)if(pattern.test(text))hits.push(file)}catch{}}
 if(hits.length){console.error(`Potential secret patterns found: ${hits.join(', ')}`);process.exit(1)}
-console.log(`Secret scan passed (${files.length} tracked text files checked).`);
+console.log(`Secret scan passed (${files.length} source files checked).`);
