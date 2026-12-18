@@ -498,3 +498,13 @@ p,li,dd,dt,blockquote{line-height:1.75}
 .card-wahlkompass{--card-accent:var(--card-wahlkompass)}
 .explore-card::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--card-accent);opacity:0;transition:opacity var(--transition-fast)}
 .explore-card:hover::before,.explore-card:focus-visible::before{opacity:.55}
+
+/* Dark mode polish */
+html.dark .balance{filter:brightness(0) invert(1) opacity(.86);box-shadow:none}
+html.dark .card,html.dark .panel,html.dark .surface,html.dark .box,html.dark .module-row>a:hover{box-shadow:none}
+html.dark .action-main:hover{box-shadow:none}
+html.dark .trust-bar span::before{background:var(--color-text-muted)}
+html.dark .primary-nav a{color:var(--color-text-muted)}
+html.dark .primary-nav a[aria-current="page"],html.dark .primary-nav a:hover{color:var(--color-text)}
+html.dark .site-top{border-bottom:1px solid var(--color-border)}
+html.dark img:not(.balance):not(.no-dim){filter:brightness(.92) contrast(1.02)}
