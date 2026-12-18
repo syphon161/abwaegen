@@ -148,3 +148,17 @@ if ('serviceWorker' in navigator) {
   panel.addEventListener('pointermove', onMove);
   panel.addEventListener('pointerleave', reset);
 })();
+
+
+// Mobile nav toggle
+(() => {
+  const btn = document.getElementById('nav-toggle');
+  const nav = document.getElementById('primary-nav');
+  if (!btn || !nav) return;
+  const close = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
+  const open = () => { nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); nav.classList.contains('open') ? close() : open(); });
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) close(); });
+})();
