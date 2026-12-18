@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import profiles from "../data/source-profiles.json";
+
+const sorted = [...profiles].sort((a,b) => b.score - a.score || b.uses - a.uses || a.domain.localeCompare(b.domain));
+const below = sorted.filter((p) => p.score < 3.5);
+const frequent = sorted.filter((p) => p.uses >= 5);
+const fmt = (n) => Number(n).toFixed(1).replace('.', ',');
+---
+<Base title="Quellenprofile & Check — Politix" description="Quellen-Check: Häufigkeit, Seriosität, Bewertung und Hinweise." active="" altDe="/quellen-profile/" altEn="/en/source-profiles/">
+  <section class="page-hero">
+    <p class="kicker">Quellen</p>
+    <h1>Quellenprofile &amp; Check.</h1>
+    <p class="dek">Welche Quellen wir wie oft nutzen, wie wir sie einordnen und welche Konsequenzen das hat.</p>
+  </section>
+
+  <section class="content">
+    <div class="notice" style="max-width:920px;">
+      <strong>Regel:</strong> Quellen mit Score unter <strong>3,5</strong> werden nicht als normaler Beleg verwendet. Ausnahme nur, wenn die konkrete Aussage durch andere belastbare Quellen gestützt ist – dann bleibt ein sichtbarer Warnhinweis an der Quelle.
+    </div>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div class="card">
+        <h2>Audit-Stand</h2>
+        <ul class="list-clean">
+          <li><strong>Geprüfte Quell-Domains (5+ Vorkommen):</strong> {frequent.length}</li>
+          <li><strong>Quellen unter 3,5:</strong> {below.length}</li>
+          <li><strong>Konsequenz:</strong> {below.length ? "Quellen unter 3,5 nur als Eigenpositions-Nachweis mit Warnhinweis; keine Faktenbelege." : "Keine Quelle unter 3,5 im normalen Belegbestand."}</li>
+          <li><strong>Keine Boulevardquellen als Beleg:</strong> ja (z. B. Bild ausgeschlossen).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Bewertung (1–5)</h2>
+        <ul class="list-clean">
+          <li><strong>5,0–4,5:</strong> amtlich/primär, sehr belastbar.</li>
+          <li><strong>4,4–3,8:</strong> seriös, aber mit Einordnungsrahmen (Regierung/Partei/Institut).</li>
+          <li><strong>3,5–3,8:</strong> nutzbar mit Vorsicht/Kontext.</li>
+          <li><strong>&lt; 3,5:</strong> nicht als normaler Beleg; nur Ausnahme mit Stützung + Warnhinweis.</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px;">Score bewertet die Eignung als Beleg im Politix-Kontext (Nachprüfbarkeit, Primärcharakter, Einordnungstransparenz). Eine Partei-Website kann für <em>Eigenpositionen</em> seriös sein, aber kein neutraler Faktenbeleg.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="margin-top:22px;">
+      {sorted.map((p) => (
+        <article class="card" id={p.domain.replace(/[^a-z0-9]/g,'-')}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class={`badge ${p.score < 3.5 ? 'warn' : 'ok'}`}>Score {fmt(p.score)} / 5</span>
+            <span class="badge">{p.uses}× verwendet</span>
+            <span class="badge">{p.status}</span>
+          </div>
+          <h2>{p.name}</h2>
+          <p class="small muted"><strong>Domain:</strong> {p.domain} · <strong>Betreiber/Einordnung:</strong> {p.operator} · <strong>Typ:</strong> {p.type}</p>
+          <dl class="kv" style="margin-top:14px;">
+            <dt>Bewertung</dt><dd>{p.reason}</dd>
+            <dt>Grenzen / Hinweis</dt><dd>{p.limits}</dd>
+            <dt>Nachweise/Links</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
+          </dl>
+          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Unter 3,5: Diese Quelle wird nicht als normaler Faktenbeleg verwendet. Falls sie erscheint, nur als Eigenpositions-Nachweis und mit sichtbarem Warnhinweis.</p>}
+        </article>
+      ))}
+    </div>
+
+    <p class="footer-note">Profile für Quellen mit 5+ Vorkommen im aktuellen Datenbestand. Vollständige Linkliste: <a href="/quellen/">Quellen</a>. Ausgeschlossene Quellen: <a href="/quellen-blacklist/">Quellen-Blacklist</a>.</p>
+  </section>
+</Base>
