@@ -1,0 +1,1 @@
+const b=document.querySelector("#theme");const t=localStorage.getItem("politix-theme");if(t==="light"||t==="dark")document.body.dataset.theme=t;b.addEventListener("click",()=>{const n=document.body.dataset.theme==="dark"?"light":"dark";document.body.dataset.theme=n;localStorage.setItem("politix-theme",n)});

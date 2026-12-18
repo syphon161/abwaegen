@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required files
+        run: test -s index.html && test -s styles.css && test -s app.js && test -s _headers
+      - name: Check external resource references
+        run: '! grep -E "https?://" index.html styles.css app.js'
