@@ -353,3 +353,13 @@ html.contrast .action-secondary{border-color:var(--rule-strong)}
   .primary-nav a[aria-current="page"]:last-of-type{border-bottom:0}
   .nav-end{display:block;padding:12px 0 0;margin:0}
 }
+
+/* Nav icons */
+.primary-nav a{display:inline-flex;align-items:center;gap:8px}
+.nav-icon{flex:0 0 auto;opacity:.62;transform:translateY(-.5px);transition:opacity .15s ease,transform .15s ease}
+.primary-nav a:hover .nav-icon,.primary-nav a[aria-current="page"] .nav-icon{opacity:1}
+.primary-nav a[aria-current="page"] .nav-icon{transform:translateY(-.5px) scale(1.02)}
+@media(max-width:900px){
+  .primary-nav a{display:flex;gap:12px}
+  .nav-icon{width:17px;height:17px}
+}
