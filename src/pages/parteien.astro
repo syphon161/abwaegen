@@ -107,7 +107,7 @@ const topics = [
             {parties.map((p) => {
               const d = p.topics?.[t.id] || {};
               return (
-                <article style="padding-top:14px;border-top:1px solid var(--rule);">
+                <article style="padding-top:14px;border-top:1px solid var(--color-border);">
                   <h3 style="margin-bottom:8px;">{p.name}</h3>
                   <dl class="kv">
                     <dt>Position</dt><dd>{d.position || "Keine Angabe."}</dd>
@@ -127,7 +127,7 @@ const topics = [
   </section>
 
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index" id="landesebene"><span>Landesebene</span><span>Bundesland wählen</span></div>
     <h2 class="section-heading">Landesparteien &amp; Landeswahlprogramme</h2>
     <p class="small muted" style="max-width:900px;">Wähle ein Bundesland. Du siehst dann je Partei den Landesverband/das Landesprogramm (Quelle) und den Hinweis auf Abweichungen zum Bundesprogramm. Wahlkampf-Schwerpunkte sind nur als verlinkte, prüfbare Quellenhinweise angegeben, wenn keine belastbare Zusammenfassung vorliegt.</p>
