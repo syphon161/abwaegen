@@ -87,6 +87,11 @@ async function withCacheAndSecurity(request, env) {
     headers.set("Cache-Control", "public, max-age=300");
   }
 
+  // Noindex for error/utility pages.
+  if (assetResponse.status === 404 || pathname === "/404" || pathname === "/404.html" || pathname === "/offline.html" || pathname === "/placeholder.html") {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   // Ensure ETag exists.
   let etag = headers.get("etag");
   if (!etag) {

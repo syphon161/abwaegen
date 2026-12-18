@@ -25,7 +25,10 @@ for (const file of files) {
   const html = await readFile(file, 'utf8');
   if (/<meta name="robots" content="noindex/i.test(html)) continue;
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
-  if (canonical) found.push(canonical);
+  if (!canonical) continue;
+  const pathname = new URL(canonical, 'https://abwaegen.de').pathname;
+  if (['/404','/404/','/404.html','/offline','/offline.html','/placeholder','/placeholder.html'].includes(pathname)) continue;
+  found.push(canonical);
 }
 
 // Redirect pages may carry a relative canonical – resolve everything against
