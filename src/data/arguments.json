@@ -2,37 +2,58 @@
   {
     "id": "mindestlohn-hoehe",
     "title": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?",
-    "context": "Der gesetzliche Mindestlohn ist politisch umstritten: Soll die Mindestlohnkommission ihn nach ihrer Formel anpassen, oder soll die Politik stärker eingreifen?",
+    "context": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
     "status": "geprüft",
     "updatedAt": "2026-01-01",
     "pro": [
-      {
-        "claim": "Eine schrittweise Anpassung über die Mindestlohnkommission schafft Berechenbarkeit für Beschäftigte und Betriebe.",
-        "sourceLabel": "Mindestlohnkommission — Beschlüsse und Berichte",
-        "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Beschluss/Beschluss_node.html",
-        "sourceDate": "2025-06-27"
-      },
-      {
-        "claim": "Ein gesetzlicher Mindestlohn setzt eine allgemein verbindliche Lohnuntergrenze.",
-        "sourceLabel": "BMAS — Mindestlohn",
-        "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
-        "sourceDate": "2026-01-01"
-      }
+      { "claim": "Eine schrittweise Anpassung über die Mindestlohnkommission schafft Berechenbarkeit für Beschäftigte und Betriebe.", "sourceLabel": "Mindestlohnkommission — Beschlüsse und Berichte", "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Beschluss/Beschluss_node.html", "sourceDate": "2025-06-27" },
+      { "claim": "Ein gesetzlicher Mindestlohn setzt eine allgemein verbindliche Lohnuntergrenze.", "sourceLabel": "BMAS — Mindestlohn", "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html", "sourceDate": "2026-01-01" }
     ],
     "contra": [
-      {
-        "claim": "Politische Festsetzungen können von der Tarifentwicklung abweichen und müssen mit wirtschaftlichen Folgen abgewogen werden.",
-        "sourceLabel": "Mindestlohnkommission — Geschäftsordnung/Verfahren (Info)",
-        "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Kommission/Kommission_node.html",
-        "sourceDate": "2025-06-27"
-      },
-      {
-        "claim": "Zu starke Eingriffe in die Lohnfindung können Zielkonflikte zwischen Lohnschutz, Beschäftigung und Tarifautonomie auslösen.",
-        "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025 (Kapitel Arbeit/Wirtschaft, Primärquelle)",
-        "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
-        "sourceDate": "2025-04-09"
-      }
+      { "claim": "Politische Festsetzungen können von der Tarifentwicklung abweichen und müssen mit wirtschaftlichen Folgen abgewogen werden.", "sourceLabel": "Mindestlohnkommission — Kommission/Verfahren", "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Kommission/Kommission_node.html", "sourceDate": "2025-06-27" },
+      { "claim": "Eingriffe in die Lohnfindung können Zielkonflikte zwischen Lohnschutz, Beschäftigung und Tarifautonomie auslösen.", "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025 (Primärquelle)", "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970", "sourceDate": "2025-04-09" }
     ],
-    "notes": "Diese Seite zeigt ein vereinfachtes Beispiel. Für eine vollständige Debattenübersicht werden weitere Primärquellen (Plenarprotokolle, Gesetzentwürfe, Stellungnahmen) ergänzt."
+    "costs": "Direkte Staatskosten gering; Kosten entstehen hauptsächlich bei Arbeitgebern. Höhe hängt vom Lohnniveau ab.",
+    "feasibility": "Gesetzlich einfach umsetzbar. Wirkung hängt von Kontrolle, Ausnahmen und wirtschaftlicher Lage ab.",
+    "factcheck": "Mindestlöhne erhöhen nachweislich Löhne am unteren Rand; Beschäftigungseffekte sind je nach Studie/Umfang unterschiedlich und nicht pauschal.",
+    "notes": "Für eine vollständige Bewertung braucht es Branchen-, Regions- und Beschäftigungsdaten."
+  },
+  {
+    "id": "schuldenbremse-investitionen",
+    "title": "Wie sollen öffentliche Investitionen finanziert werden?",
+    "context": "Deutschland diskutiert, wie Investitionen in Infrastruktur, Verteidigung und Transformation finanziert werden sollen — innerhalb oder außerhalb der Schuldenbremse.",
+    "status": "Entwurf",
+    "updatedAt": "2025-03-18",
+    "pro": [
+      { "claim": "Investitionen in Infrastruktur und Zukunftsfähigkeit können Wachstum und staatliche Handlungsfähigkeit stärken.", "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025", "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970", "sourceDate": "2025-04-09" },
+      { "claim": "Klarere Investitionsregeln können Planungssicherheit erhöhen.", "sourceLabel": "Bundesministerium der Finanzen — Schuldenbremse", "sourceUrl": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Oeffentliche_Finanzen/Schuldenbremse/schuldenbremse.html", "sourceDate": "2025-01-01" }
+    ],
+    "contra": [
+      { "claim": "Neue Schulden verlagern Belastungen in die Zukunft und erhöhen Zinsrisiken.", "sourceLabel": "Bundesministerium der Finanzen — Schuldenbremse", "sourceUrl": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Oeffentliche_Finanzen/Schuldenbremse/schuldenbremse.html", "sourceDate": "2025-01-01" },
+      { "claim": "Ohne Priorisierung können zusätzliche Mittel auch ineffizient verwendet werden.", "sourceLabel": "Bundeshaushalt/Haushaltsgrundsätze (BMF)", "sourceUrl": "https://www.bundeshaushalt.de/", "sourceDate": "2025-01-01" }
+    ],
+    "costs": "Hängt vom Volumen ab (Milliardenbereich bei großen Sonderprogrammen). Zinskosten steigen bei höherer Verschuldung.",
+    "feasibility": "Änderungen an der Schuldenbremse erfordern Grundgesetzänderung (Zweidrittelmehrheiten). Kreditfinanzierung innerhalb geltender Regeln ist einfacher, aber begrenzter.",
+    "factcheck": "Nicht jede Staatsausgabe ist gleich wachstumswirksam; entscheidend sind Zielgenauigkeit, Umsetzung und Tragfähigkeit.",
+    "notes": "Kosten/ Nutzen unterscheiden sich stark nach Projekt (Brücke, Bahn, Bildung, Verteidigung)."
+  },
+  {
+    "id": "erwerbsmigration-fachkraefte",
+    "title": "Wie soll Deutschland Fachkräfte gewinnen?",
+    "context": "Demografischer Wandel und Fachkräftemangel erhöhen den Druck auf Einwanderungs- und Anerkennungsregeln.",
+    "status": "Entwurf",
+    "updatedAt": "2024-06-01",
+    "pro": [
+      { "claim": "Geordnete Erwerbsmigration kann Fachkräftelücken in Betrieben und im öffentlichen Dienst reduzieren.", "sourceLabel": "Make it in Germany (BMI/BAMF/Bundesregierung Portal)", "sourceUrl": "https://www.make-it-in-germany.com/de/", "sourceDate": "2024-06-01" },
+      { "claim": "Schnellere Anerkennung von Abschlüssen kann Potenziale besser nutzen.", "sourceLabel": "Anerkennung in Deutschland (BMBF)", "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/", "sourceDate": "2024-06-01" }
+    ],
+    "contra": [
+      { "claim": "Ohne Verwaltungs-/Sprach-/Wohninfrastruktur kann Zuwanderung Integrationsprobleme verschärfen.", "sourceLabel": "BAMF — Migration und Integration", "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html", "sourceDate": "2024-06-01" },
+      { "claim": "Fachkräftezuwanderung ersetzt keine Investitionen in Ausbildung im Inland.", "sourceLabel": "BMBF — Bildung/Berufliche Bildung", "sourceUrl": "https://www.bmbf.de/", "sourceDate": "2024-06-01" }
+    ],
+    "costs": "Staatliche Kosten für Verfahren, Beratung, Integration, Sprachkurse; Unternehmen investieren in Anwerbung/Onboarding.",
+    "feasibility": "Rechtlich möglich (Fachkräfteeinwanderungsgesetz-Rahmen), aber stark von Behördenkapazität, Anerkennung und Wohnraum abhängig.",
+    "factcheck": "Migration kann Fachkräftemangel mildern, aber nicht allein lösen; Engpässe liegen oft auch in Lohn, Bedingungen und Ausbildung.",
+    "notes": "Wirkung ist regional/branchenabhängig."
   }
 ]

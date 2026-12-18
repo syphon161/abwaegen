@@ -47,6 +47,11 @@ import items from "../data/arguments.json";
               </ul>
             </div>
           </div>
+          <dl class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);">
+            <dt>Kosten</dt><dd>{item.costs || "Keine Angabe."}</dd>
+            <dt>Realisierbarkeit</dt><dd>{item.feasibility || "Keine Angabe."}</dd>
+            <dt>Faktencheck</dt><dd>{item.factcheck || "Keine Angabe."}</dd>
+          </dl>
           {item.notes && <p class="footer-note">{item.notes}</p>}
           <div class="actions">
             <button class="btn" type="button" data-cite="text" data-id={item.id}>Zitat kopieren</button>
