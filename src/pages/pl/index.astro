@@ -56,7 +56,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
         <a class="teaser-main" href="/pl/elections/">
           <p class="teaser-date">{fmtDate(nextElection.date)}</p>
           <h2 class="teaser-title">{nextElection.name || nextElection.state}</h2>
-          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Zobacz wyniki">Ładowanie odliczania…</span></p>
+          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Zobacz wyniki">{fmtDate(nextElection.date)}</span></p>
         </a>
       ) : (
         <p class="teaser-meta state-empty">Brak dat wyborów w danych.</p>
