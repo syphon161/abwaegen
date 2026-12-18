@@ -1,0 +1,91 @@
+---
+interface Props {
+  lang?: "de" | "en" | "fr" | "tr";
+  title: string;
+  path?: string;
+}
+const { lang = "de", title, path = Astro.url.pathname } = Astro.props;
+const site = Astro.site ?? new URL("https://politix.syphon161.workers.dev");
+const url = new URL(path, site).href;
+const locale = lang === "de" ? "de-DE" : lang === "en" ? "en-GB" : lang === "fr" ? "fr-FR" : "tr-TR";
+const accessed = new Date().toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
+const labels = {
+  de: ["Zitieren", "Kopiert", "abgerufen am"],
+  en: ["Cite", "Copied", "accessed"],
+  fr: ["Citer", "Copié", "consulté le"],
+  tr: ["Alıntıla", "Kopyalandı", "erişim"],
+} as const;
+const [label, copiedLabel, accessedLabel] = labels[lang] ?? labels.de;
+const citation = `Politix: „${title}“. ${url} – ${accessedLabel} ${accessed}.`;
+---
+<button
+  class="cite-btn"
+  type="button"
+  data-citation={citation}
+  data-copied={copiedLabel}
+  title={citation}
+  aria-label={`${label}: ${title}`}
+>{label}</button>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-citation]").forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.citation ?? "";
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch {
+        /* fall back below */
+      }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch { ok = false; }
+        ta.remove();
+      }
+      const original = btn.dataset.label ?? btn.textContent ?? "";
+      btn.dataset.label = original;
+      btn.textContent = ok ? (btn.dataset.copied ?? "Copied") : "...";
+      btn.classList.toggle("is-copied", ok);
+      window.setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove("is-copied");
+      }, 2200);
+    });
+  });
+</script>
+
+<style>
+  .cite-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .cite-btn:hover,
+  .cite-btn:focus-visible {
+    color: var(--ink);
+    border-color: var(--rule-strong);
+    background: var(--paper-2);
+  }
+  .cite-btn.is-copied { color: var(--ok); border-color: var(--ok); }
+</style>
