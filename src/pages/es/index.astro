@@ -1,0 +1,79 @@
+---
+import Base from "../../layouts/Base.astro";
+import report from "../../data/neutrality-report.json";
+const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
+---
+<Base lang="es" title="Politix - Entender la política. Decidir por ti mismo." description="Información política independiente con fuentes. Brief, elecciones, partidos, argumentos y brújula." active="" altDe="/" altEn="/en/" altFr="/fr/" altTr="/tr/" altEs="/es/" altIt="/it/" altPl="/pl/">
+  <section class="lead-grid">
+    <div class="lead-main">
+      <p class="kicker">No proclamamos neutralidad. La hacemos verificable.</p>
+      <h1>Entender la política.<br><em>Decidir por ti mismo.</em></h1>
+      <p class="dek">Nadie es totalmente neutral. Por eso Politix no se basa en una promesa, sino en un método: mismas reglas, fuentes abiertas, lagunas visibles y correcciones públicas.</p>
+      <div class="lead-actions">
+        <a class="action-main" href="/es/brief/">Ir al Daily Brief <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-text" href="/es/neutrality/">Comprobar la neutralidad <span aria-hidden="true">-&gt;</span></a>
+      </div>
+    </div>
+    <aside class="balance-panel" aria-label="Principio">
+      <img class="balance" src="/assets/waage.svg" alt="Una balanza en calma: ambos platillos al mismo nivel." width="480" height="360" loading="eager" />
+      <div class="scale-caption"><span>Mismas reglas</span><span>Para todos</span></div>
+      <p>Las fuentes, las reglas y las correcciones son públicas.</p>
+    </aside>
+  </section>
+  <section class="manifesto">
+    <div class="section-index"><span>01 / Principio</span><span>Verificable en vez de prometido</span></div>
+    <div class="manifesto-head">
+      <h2>Sin atajos<br>hacia una opinión.</h2>
+      <p>La orientación política nace del trabajo transparente, no de grandes promesas. Politix muestra cómo se selecciona, se ordena y se comprueba la información.</p>
+    </div>
+    <div class="principles">
+      <article><span class="principle-no">01</span><h3>Mismo espacio</h3><p>Partidos y argumentos reciben el mismo formato y el mismo espacio.</p></article>
+      <article><span class="principle-no">02</span><h3>Pruebas abiertas</h3><p>Las afirmaciones llevan a la fuente, la fecha y, cuando importa, al punto exacto.</p></article>
+      <article><span class="principle-no">03</span><h3>Sin recomendación</h3><p>Ordenamos posiciones. Tu voto sigue siendo tu decisión.</p></article>
+      <article><span class="principle-no">04</span><h3>Privacidad por diseño</h3><p>Sin cuentas, sin publicidad, sin rastreo. Las respuestas se quedan en tu dispositivo.</p></article>
+      <article><span class="principle-no">05</span><h3>IA señalada</h3><p>Los borradores con ayuda de IA se marcan y se respaldan con fuentes antes de publicar.</p></article>
+      <article><span class="principle-no">06</span><h3>Corregir forma parte</h3><p>Los errores y posibles sesgos tienen una vía pública de corrección.</p></article>
+    </div>
+  </section>
+  <section class="proof">
+    <div class="section-index"><span>02 / Control</span><span>Visible para todos</span></div>
+    <div class="proof-layout">
+      <div>
+        <h2>No confíes en nosotros.<br><em>Compruébalo.</em></h2>
+        <p>La neutralidad no es un sello. Politix publica abiertamente métricas, cobertura de fuentes y lagunas. Lo que falta se marca, no se oculta.</p>
+        <a class="under-link" href="/es/neutrality/">Abrir el control <span aria-hidden="true">-&gt;</span></a>
+      </div>
+      <div class="metric-list" aria-label="Indicadores">
+        <div><span>Entradas con fuente</span><b>{hasContent ? pct(report.sourceCoverage) : "-"}</b></div>
+        <div><span>Partidos / programas</span><b>{report.partyCount || "-"} / {report.programCount || "-"}</b></div>
+        <div><span>Briefs / argumentos</span><b>{report.briefCount || "-"} / {report.argumentCount || "-"}</b></div>
+        <div><span>Conexiones externas al cargar</span><b>{report.externalConnections}</b></div>
+        <small>Estado de datos {report.generatedAt} · {report.status}</small>
+      </div>
+    </div>
+  </section>
+  <section class="modules-section">
+    <div class="section-index"><span>03 / Secciones</span><span>Puntos de entrada</span></div>
+    <h2 class="section-heading">Cinco formas de mirar más de cerca.</h2>
+    <div class="module-row">
+      <a href="/es/brief/"><span>01</span><div><h3>Brief</h3><p>Lo importante hoy, con fuente.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/es/elections/"><span>02</span><div><h3>Elecciones</h3><p>Fechas, resultados y fuentes oficiales.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/es/parties/"><span>03</span><div><h3>Partidos</h3><p>Programas en la misma plantilla.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/es/arguments/"><span>04</span><div><h3>Argumentos</h3><p>A favor y en contra con pruebas.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/es/compass/"><span>05</span><div><h3>Brújula</h3><p>Comparar posiciones y decidir por ti mismo.</p></div><b aria-hidden="true">-&gt;</b></a>
+    </div>
+  </section>
+  <section class="honesty">
+    <p class="kicker">Límites</p>
+    <h2>La neutralidad perfecta<br>no existe.</h2>
+    <div>
+      <p>Incluso la elección de temas puede desplazar la perspectiva. Por eso Politix no afirma la neutralidad como etiqueta, sino que hace verificables la selección, las fuentes, las reglas y las correcciones.</p>
+      <a class="under-link" href="/es/corrections/">Informar de un sesgo <span aria-hidden="true">-&gt;</span></a>
+    </div>
+    <div class="not-list">
+      <span>Lo que no hacemos</span>
+      <p>Sin recomendación de voto. Sin puntuar partidos. Sin opinión presentada como noticia. Sin guardar tus respuestas. Sin rastreo.</p>
+    </div>
+  </section>
+</Base>

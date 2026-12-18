@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import changelog from "../../data/changelog.json";
+const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base lang="es" title="Correcciones y comentarios - Politix" description="Reportar errores, dar feedback, ver cambios." altDe="/korrekturen/" altEn="/en/corrections/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENCIA</p>
+    <h1>Las correcciones son<br><em>públicas.</em></h1>
+    <p class="dek">Nadie es totalmente neutral. Por eso Politix depende de comentarios y críticas constructivas, para que los errores, lagunas y desequilibrios salgan a la luz.</p>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Informar de un error o desequilibrio</h2>
+        <p>Lo más útil es incluir el enlace de la página, una descripción breve y, si es posible, una fuente primaria mejor.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Abrir un issue en GitHub</a>
+          <a class="btn" href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">Ver issues abiertos</a>
+        </div>
+        <p class="footer-note">Se prefiere GitHub porque los reportes quedan públicos y trazables.</p>
+      </div>
+      <div class="card">
+        <h2>Por qué importa el feedback</h2>
+        <ul class="list-clean">
+          <li><strong>La verificabilidad necesita revisión.</strong> Las fuentes pueden malinterpretarse.</li>
+          <li><strong>La selección puede sesgarse.</strong> Las mismas reglas no evitan todas las lagunas.</li>
+          <li><strong>La crítica mejora el proyecto.</strong> Las objeciones fundamentadas son bienvenidas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="card">
+      <h2>Contacto</h2>
+      <p class="small muted">Para comentarios públicos y trazables se prefiere GitHub. Como alternativa, este formulario abre un borrador en tu app de correo.</p>
+      <form id="contact-form" class="stack" style="margin-top:14px;">
+        <div class="field"><label for="name">Nombre (opcional)</label><input id="name" name="name" type="text" autocomplete="name" /></div>
+        <div class="field"><label for="email">Correo (opcional)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="page">Página / enlace afectado (opcional)</label><input id="page" name="page" type="text" placeholder="e.g. /es/parties/" /></div>
+        <div class="field"><label for="message">Mensaje</label><textarea id="message" name="message" rows="5" required placeholder="¿Qué has notado? Si es posible, incluye una fuente."></textarea></div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Enviar mensaje</button>
+          <a class="btn" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Usar GitHub en su lugar</a>
+        </div>
+        <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Registro de cambios</h2>
+    <div class="stack">
+      {sorted.map((entry) => (
+        <article class="card">
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{entry.date}</span><span class="tag">{entry.type}</span><span class="tag">{entry.area}</span>
+            <span class={`status-pill ${entry.status === 'veröffentlicht' ? 'done' : 'open'}`}>{entry.status === 'veröffentlicht' ? 'publicado' : entry.status}</span>
+          </div>
+          <h3>{entry.title}</h3>
+          <p>{entry.details}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Politix feedback: ' + (data.get('page') || 'General'));
+      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nEmail: ' + (data.get('email')||'-') + '\nPage/source: ' + (data.get('page')||'-') + '\n\nMessage:\n' + (data.get('message')||''));
+      window.location.href = 'mailto:contact@politix.example?subject=' + subject + '&body=' + body;
+      if (status) status.textContent = "Tu app de correo debería abrir un borrador. Si aún no hay destinatario configurado, usa la dirección del aviso legal o GitHub Issues.";
+    });
+  </script>
+</Base>

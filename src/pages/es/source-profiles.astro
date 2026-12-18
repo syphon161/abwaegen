@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import profiles from "../../data/source-profiles.json";
+
+const sorted = [...profiles].sort((a,b) => b.score - a.score || b.uses - a.uses || a.domain.localeCompare(b.domain));
+const below = sorted.filter((p) => p.score < 3.5);
+const frequent = sorted.filter((p) => p.uses >= 5);
+const fmt = (n) => Number(n).toFixed(1);
+---
+<Base lang="es" title="Source Profiles & Check - Politix" description="Source check: frequency, reliability score, assessment and notes." active="" altDe="/quellen-profile/" altEn="/en/source-profiles/">
+  <section class="page-hero">
+    <p class="kicker">Sources</p>
+    <h1>Perfiles de fuentes y verificación.</h1>
+    <p class="dek">Which sources we use most often, how we rate them, and what that means.</p>
+  </section>
+
+  <section class="content">
+    <div class="notice" style="max-width:920px;">
+      <strong>Rule:</strong> Sources with a score below <strong>3.5</strong> are not used as normal evidence. Exception only when a specific claim is supported by other solid sources - then a visible warning remains on the source.
+    </div>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div class="card">
+        <h2>Audit status</h2>
+        <ul class="list-clean">
+          <li><strong>Profiled source domains (5+ uses):</strong> {frequent.length}</li>
+          <li><strong>Sources below 3.5:</strong> {below.length}</li>
+          <li><strong>Consequence:</strong> {below.length ? "Sources below 3.5 are kept only as self-position evidence with a warning; never as sole factual evidence." : "No source below 3.5 in normal evidence use."}</li>
+          <li><strong>No tabloid sources as evidence:</strong> yes (e.g. Bild excluded).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Rating (1-5)</h2>
+        <ul class="list-clean">
+          <li><strong>5.0-4.5:</strong> official/primary, highly reliable.</li>
+          <li><strong>4.4-3.8:</strong> reputable, but with framing/context limits (government/party/institute).</li>
+          <li><strong>3.5-3.8:</strong> usable with caution/context.</li>
+          <li><strong>&lt; 3.5:</strong> not normal evidence; only exception with corroboration + warning.</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px;">The score rates suitability as evidence in Politix (verifiability, primary nature, transparency of framing). A party website can be reliable for <em>its own positions</em>, but not a neutral factual source.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="margin-top:22px;">
+      {sorted.map((p) => (
+        <article class="card" id={p.domain.replace(/[^a-z0-9]/g,'-')}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class={`badge ${p.score < 3.5 ? 'warn' : 'ok'}`}>Score {fmt(p.score)} / 5</span>
+            <span class="badge">{p.uses}× used</span>
+            <span class="badge">{p.status}</span>
+          </div>
+          <h2>{p.name}</h2>
+          <p class="small muted"><strong>Domain:</strong> {p.domain} · <strong>Operator/context:</strong> {p.operator} · <strong>Type:</strong> {p.type}</p>
+          <dl class="kv" style="margin-top:14px;">
+            <dt>Assessment</dt><dd>{p.reason}</dd>
+            <dt>Limits / note</dt><dd>{p.limits}</dd>
+            <dt>Evidence/links</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
+          </dl>
+          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Below 3.5: This source is not used as normal factual evidence. If it appears, only as self-position evidence and with a visible warning.</p>}
+        </article>
+      ))}
+    </div>
+
+    <div class="notice" style="margin-top:18px;max-width:920px;">
+      <strong>Nota sobre las fuentes:</strong> Politix links to and cites external sources for information. Despite careful selection and sample checks, we cannot independently confirm every external source in full, at all times, or in every detail. Linked content may change; the original source is authoritative. A link does not imply endorsement of all content or views on the linked site.
+      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ verificado</span> = reviewed and mapped in the Politix process. <span class="badge warn">Basado en fuentes</span> = based on a primary source but not yet fully editorially reviewed. Please report issues via <a class="inline" href="/es/corrections/">Corrections</a>.</p>
+    </div>
+    <p class="footer-note">Profiles cover sources used 5+ times in the current data set. Full link list: <a href="/es/sources/">Sources</a>. Excluded sources: <a href="/es/source-blacklist/">Lista negra de fuentes</a>.</p>
+  </section>
+</Base>

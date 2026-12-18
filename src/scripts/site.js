@@ -1,38 +1,47 @@
-const button = document.querySelector('#theme');
+const themeButtons = [document.querySelector('#theme'), document.querySelector('#menu-theme')].filter(Boolean);
 
 function preferredTheme() {
   try {
-    const saved = localStorage.getItem('politix-theme');
+    const saved = localStorage.getItem('politix-theme') || localStorage.getItem('theme');
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {}
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
 function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
   document.body.dataset.theme = theme;
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   const lang = document.documentElement.lang || 'de';
-  const en = lang.startsWith('en');
-  if (button) {
-    const isDark = theme === 'dark';
-    button.textContent = isDark ? (en ? 'Light' : 'Hell') : (en ? 'Dark' : 'Dunkel');
-    button.setAttribute('aria-pressed', String(isDark));
-    button.setAttribute('aria-label', isDark
-      ? (en ? 'Dark mode active. Switch to light mode.' : 'Dunkle Darstellung aktiv. Zu heller Darstellung wechseln.')
-      : (en ? 'Light mode active. Switch to dark mode.' : 'Helle Darstellung aktiv. Zu dunkler Darstellung wechseln.'));
-  }
+  const labels = {
+    de: dark ? 'Hell' : 'Dunkel',
+    en: dark ? 'Light' : 'Dark',
+    fr: dark ? 'Clair' : 'Sombre',
+    tr: dark ? 'Açık' : 'Koyu',
+    es: dark ? 'Claro' : 'Oscuro',
+    it: dark ? 'Chiaro' : 'Scuro',
+    pl: dark ? 'Jasny' : 'Ciemny',
+  };
+  const label = labels[lang] || labels.en;
+  themeButtons.forEach((btn) => {
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', String(dark));
+  });
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#131a22' : '#f4f1e9');
+  if (meta) meta.setAttribute('content', dark ? '#14181d' : '#f7f6f2');
 }
 
 function applyTextSize(size) {
-  const val = size === 'large' ? '19px' : size === 'small' ? '15px' : '16px';
+  const val = size === 'xlarge' ? '20px' : size === 'large' ? '18px' : size === 'small' ? '15px' : '16px';
   document.documentElement.style.fontSize = val;
+  document.documentElement.dataset.textSize = size || 'normal';
 }
 
 function preferredTextSize() {
   try {
     const saved = localStorage.getItem('politix-text-size');
-    if (saved === 'small' || saved === 'normal' || saved === 'large') return saved;
+    if (saved === 'small' || saved === 'normal' || saved === 'large' || saved === 'xlarge') return saved;
   } catch {}
   return 'normal';
 }
@@ -40,18 +49,17 @@ function preferredTextSize() {
 applyTheme(preferredTheme());
 applyTextSize(preferredTextSize());
 
-button?.addEventListener('click', () => {
-  const next = (document.body.dataset.theme || 'dark') === 'dark' ? 'light' : 'dark';
+themeButtons.forEach((button) => button.addEventListener('click', () => {
+  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
   applyTheme(next);
-  try { localStorage.setItem('politix-theme', next); } catch {}
-});
+  try { localStorage.setItem('politix-theme', next); localStorage.setItem('theme', next); } catch {}
+}));
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
-
 
 // Language menu (globe)
 (() => {
@@ -65,7 +73,6 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
 })();
 
-
 // Settings menu
 (() => {
   const btn = document.getElementById('settings-toggle');
@@ -77,13 +84,10 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
 
-  // text size quick actions
   menu.querySelectorAll('[data-text-size]').forEach((el) => {
     el.addEventListener('click', () => {
       const v = el.getAttribute('data-text-size') || 'normal';
-      const size = v === 'large' ? '112.5%' : v === 'xlarge' ? '125%' : '';
-      document.documentElement.style.fontSize = size;
-      document.documentElement.dataset.textSize = v;
+      applyTextSize(v);
       try { localStorage.setItem('politix-text-size', v); } catch {}
     });
   });

@@ -1,144 +1,107 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="en" title="Settings - Politix" description="Appearance, language and local settings." altDe="/einstellungen/" altEn="/en/settings/">
+<Base lang="en" title="Settings - Politix" description="Appearance and local settings for Politix." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
   <section class="page-hero">
-    <p class="kicker">Settings</p>
+    <p class="kicker">SETTINGS</p>
     <h1>Settings.</h1>
-    <p class="dek">Adjust the display. Settings are stored only in your browser.</p>
+    <p class="dek">Local settings for this website. No account, no tracking.</p>
   </section>
 
   <section class="content">
     <div class="stack">
       <div class="card">
         <h2>Appearance</h2>
-        <p class="small muted">Choose the color scheme. “System” follows your device setting.</p>
-        <div class="actions" style="margin-top:14px;">
-          <button class="btn" type="button" data-theme-choice="system">System</button>
-          <button class="btn" type="button" data-theme-choice="light">Light</button>
-          <button class="btn" type="button" data-theme-choice="dark">Dark</button>
+        <p class="small muted">Choose light, dark, or system. The setting is stored only in your browser.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-theme-set="light">Light</button>
+          <button class="btn" type="button" data-theme-set="dark">Dark</button>
+          <button class="btn" type="button" data-theme-set="system">System</button>
         </div>
-        <p class="small muted" id="theme-status" style="margin-top:10px;"></p>
+        <p class="small muted" style="margin-top:10px;" data-theme-status></p>
       </div>
 
       <div class="card">
         <h2>Text size</h2>
-        <p class="small muted">Adjust the base font size across the site.</p>
-        <div class="actions" style="margin-top:14px;">
-          <button class="btn" type="button" data-size-choice="small">Small</button>
-          <button class="btn" type="button" data-size-choice="normal">Normal</button>
-          <button class="btn" type="button" data-size-choice="large">Large</button>
+        <p class="small muted">Makes text larger or smaller. Stored only locally.</p>
+        <div class="actions" role="group" aria-label="Text size">
+          <button class="btn" type="button" data-text-size="small" aria-pressed="false">A</button>
+          <button class="btn" type="button" data-text-size="normal" aria-pressed="false">A</button>
+          <button class="btn" type="button" data-text-size="large" aria-pressed="false">A+</button>
         </div>
-        <p class="small muted" id="size-status" style="margin-top:10px;"></p>
+        <p class="small muted" style="margin-top:10px;" data-text-status></p>
       </div>
 
       <div class="card">
         <h2>Language</h2>
-        <p class="small muted">Politix is available in German and English.</p>
-        <div class="actions" style="margin-top:14px;">
-          <a class="btn" href="/einstellungen/">Deutsch</a>
-          <a class="btn" href="/en/settings/">English</a>
+        <p class="small muted">Choose the interface language.</p>
+        <div class="actions">
+          <select id="lang-select" style="max-width:260px;">
+            <option value="/einstellungen/">Deutsch</option>
+            <option value="/en/settings/">English</option>
+            <option value="/fr/settings/">Français</option>
+            <option value="/tr/settings/">Türkçe</option>
+            <option value="/es/settings/">Español</option>
+            <option value="/it/settings/">Italiano</option>
+            <option value="/pl/settings/">Polski</option>
+          </select>
+          <button class="btn primary" type="button" id="lang-apply">Apply</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>Local data</h2>
-        <p class="small muted">Politix stores only local settings (e.g. appearance, text size). There are no accounts, no tracking, and no advertising cookies.</p>
-        <ul class="list-clean" id="storage-list" style="margin-top:12px;"></ul>
-        <div class="actions" style="margin-top:14px;">
-          <button class="btn" type="button" id="clear-local">Clear local settings</button>
-        </div>
-        <p class="small muted" id="clear-status" style="margin-top:10px;" aria-live="polite"></p>
+        <h2>Privacy</h2>
+        <p class="small muted">These settings are stored only locally in your browser (localStorage). No accounts, no tracking.</p>
       </div>
     </div>
   </section>
 
   <script is:inline>
     (() => {
-      const themeStatus = document.getElementById('theme-status');
-      const sizeStatus = document.getElementById('size-status');
-      const storageList = document.getElementById('storage-list');
-      const clearStatus = document.getElementById('clear-status');
+      const root = document.documentElement;
+      const themeStatus = document.querySelector('[data-theme-status]');
+      const textStatus = document.querySelector('[data-text-status]');
+      const langSelect = document.getElementById('lang-select');
+      const langApply = document.getElementById('lang-apply');
+      const txtLabels = { small: "Small", normal: "Normal", large: "Large" };
+      const themeLabels = { light: "Light", dark: "Dark", system: "System" };
+      const on = "On", off = "Off", active = "Active", chosen = "Selected";
 
-      function getThemePref() {
-        try { return localStorage.getItem('politix-theme') || 'system'; } catch { return 'system'; }
-      }
-      function getSizePref() {
-        try { return localStorage.getItem('politix-text-size') || 'normal'; } catch { return 'normal'; }
-      }
-      function applyTheme(theme) {
-        document.body.dataset.theme = theme;
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#131a22' : '#f4f1e9');
-        const btn = document.querySelector('#theme');
-        const isDark = theme === 'dark';
-        if (btn) {
-          btn.textContent = isDark ? 'Light' : 'Dark';
-          btn.setAttribute('aria-pressed', String(isDark));
-        }
-      }
-      function systemTheme() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      function applySize(size) {
-        const val = size === 'large' ? '19px' : size === 'small' ? '15px' : '16px';
-        document.documentElement.style.fontSize = val;
-      }
-      function refresh() {
-        const t = getThemePref();
-        const s = getSizePref();
-        const themeLabel = t === 'system' ? 'System' : (t === 'light' ? 'Light' : 'Dark');
-        const sizeLabel = s === 'small' ? 'Small' : (s === 'large' ? 'Large' : 'Normal');
-        if (themeStatus) themeStatus.textContent = 'Current: ' + themeLabel + '.';
-        if (sizeStatus) sizeStatus.textContent = 'Current: ' + sizeLabel + '.';
-        document.querySelectorAll('[data-theme-choice]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === t));
-        });
-        document.querySelectorAll('[data-size-choice]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(b.getAttribute('data-size-choice') === s));
-        });
-        if (storageList) {
-          let items = [];
-          try {
-            const tVal = localStorage.getItem('politix-theme');
-            const sVal = localStorage.getItem('politix-text-size');
-            if (tVal) items.push('politix-theme = ' + tVal);
-            if (sVal) items.push('politix-text-size = ' + sVal);
-          } catch {}
-          storageList.innerHTML = items.length ? items.map((i) => '<li><code>' + i + '</code></li>').join('') : '<li class="muted">No local settings stored.</li>';
-        }
-      }
+      const syncTheme = () => {
+        const cur = localStorage.getItem('theme') || 'system';
+        if (themeStatus) themeStatus.textContent = `${active}: ${themeLabels[cur] || cur}`;
+      };
+      const applyText = (size) => {
+        const v = ['small','normal','large'].includes(size) ? size : 'normal';
+        root.dataset.text = v;
+        localStorage.setItem('politix-text-size', v);
+        document.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-text-size') === v)));
+        if (textStatus) textStatus.textContent = `${chosen}: ${txtLabels[v] || v}`;
+      };
 
-      document.querySelectorAll('[data-theme-choice]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const choice = b.getAttribute('data-theme-choice');
-          try {
-            if (choice === 'system') localStorage.removeItem('politix-theme');
-            else localStorage.setItem('politix-theme', choice);
-          } catch {}
-          applyTheme(choice === 'system' ? systemTheme() : choice);
-          refresh();
+      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-theme-set') || 'system';
+          localStorage.setItem('theme', next);
+          if (next === 'dark') { root.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; }
+          else if (next === 'light') { root.classList.remove('dark'); document.documentElement.style.colorScheme = 'light'; }
+          else { const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; root.classList.toggle('dark', prefersDark); document.documentElement.style.colorScheme = prefersDark ? 'dark' : 'light'; }
+          syncTheme();
         });
       });
-      document.querySelectorAll('[data-size-choice]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const choice = b.getAttribute('data-size-choice') || 'normal';
-          try { localStorage.setItem('politix-text-size', choice); } catch {}
-          applySize(choice);
-          refresh();
-        });
-      });
-      document.getElementById('clear-local')?.addEventListener('click', () => {
-        try {
-          localStorage.removeItem('politix-theme');
-          localStorage.removeItem('politix-text-size');
-        } catch {}
-        applyTheme(systemTheme());
-        applySize('normal');
-        refresh();
-        if (clearStatus) clearStatus.textContent = 'Local settings were cleared.';
-      });
-      refresh();
+      document.querySelectorAll('[data-text-size]').forEach((btn) => btn.addEventListener('click', () => applyText(btn.getAttribute('data-text-size') || 'normal')));
+
+      const current = location.pathname.startsWith('/en/') ? '/en/settings/'
+        : location.pathname.startsWith('/fr/') ? '/fr/settings/'
+        : location.pathname.startsWith('/tr/') ? '/tr/settings/'
+        : location.pathname.startsWith('/es/') ? '/es/settings/'
+        : location.pathname.startsWith('/it/') ? '/it/settings/'
+        : location.pathname.startsWith('/pl/') ? '/pl/settings/' : '/einstellungen/';
+      if (langSelect) langSelect.value = current;
+      langApply?.addEventListener('click', () => { if (langSelect && langSelect.value) location.href = langSelect.value; });
+
+      syncTheme();
+      applyText(localStorage.getItem('politix-text-size') || 'normal');
     })();
   </script>
 </Base>

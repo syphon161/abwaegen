@@ -1,118 +1,107 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="fr" title="Paramètres - Politix" description="Affichage, langue et paramètres locaux." active="" altDe="/einstellungen/" altEn="/en/settings/">
+<Base lang="fr" title="Paramètres - Politix" description="Apparence et réglages locaux pour Politix." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
   <section class="page-hero">
-    <p class="kicker">Paramètres</p>
-    <h1>Affichage &amp; langue.</h1>
-    <p class="dek">Ces réglages sont enregistrés uniquement dans votre navigateur. Pas de compte, pas de suivi.</p>
+    <p class="kicker">PARAMÈTRES</p>
+    <h1>Paramètres.</h1>
+    <p class="dek">Réglages locaux pour ce site. Pas de compte, pas de pistage.</p>
   </section>
 
   <section class="content">
-    <div class="grid-2">
+    <div class="stack">
       <div class="card">
         <h2>Apparence</h2>
-        <div class="field" style="margin-top:14px;">
-          <label for="set-theme">Thème</label>
-          <select id="set-theme">
-            <option value="light">Clair</option>
-            <option value="dark">Sombre</option>
-          </select>
-          <p class="help">Le réglage est enregistré localement et appliqué sur tout le site.</p>
+        <p class="small muted">Choisissez clair, sombre ou système. Le réglage est enregistré uniquement dans votre navigateur.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-theme-set="light">Clair</button>
+          <button class="btn" type="button" data-theme-set="dark">Sombre</button>
+          <button class="btn" type="button" data-theme-set="system">Système</button>
         </div>
-        <div class="field">
-          <label for="set-text">Taille du texte</label>
-          <select id="set-text">
-            <option value="normal">Normale</option>
-            <option value="large">Grande</option>
-            <option value="xlarge">Très grande</option>
-          </select>
-          <p class="help">Utile pour la lisibilité sur mobile et ordinateur.</p>
+        <p class="small muted" style="margin-top:10px;" data-theme-status></p>
+      </div>
+
+      <div class="card">
+        <h2>Taille du texte</h2>
+        <p class="small muted">Agrandit ou réduit le texte. Enregistré uniquement en local.</p>
+        <div class="actions" role="group" aria-label="Taille du texte">
+          <button class="btn" type="button" data-text-size="small" aria-pressed="false">A</button>
+          <button class="btn" type="button" data-text-size="normal" aria-pressed="false">A</button>
+          <button class="btn" type="button" data-text-size="large" aria-pressed="false">A+</button>
         </div>
+        <p class="small muted" style="margin-top:10px;" data-text-status></p>
       </div>
 
       <div class="card">
         <h2>Langue</h2>
-        <div class="field" style="margin-top:14px;">
-          <label>Langue du site</label>
-          <div class="lang-choice" role="radiogroup" aria-label="Langue du site">
-            <label><input type="radio" name="site-lang" value="de" /> Deutsch</label>
-            <label><input type="radio" name="site-lang" value="en" /> English</label>
-            <label><input type="radio" name="site-lang" value="fr" /> Français</label>
-            <label><input type="radio" name="site-lang" value="tr" /> Türkçe</label>
-          </div>
-          <p class="help">Le choix ouvre la version linguistique correspondante. Vous pouvez aussi utiliser l'icône globe dans l'en-tête.</p>
+        <p class="small muted">Choisissez la langue de l'interface.</p>
+        <div class="actions">
+          <select id="lang-select" style="max-width:260px;">
+            <option value="/einstellungen/">Deutsch</option>
+            <option value="/en/settings/">English</option>
+            <option value="/fr/settings/">Français</option>
+            <option value="/tr/settings/">Türkçe</option>
+            <option value="/es/settings/">Español</option>
+            <option value="/it/settings/">Italiano</option>
+            <option value="/pl/settings/">Polski</option>
+          </select>
+          <button class="btn primary" type="button" id="lang-apply">Appliquer</button>
         </div>
-        <p class="small muted" style="margin-top:14px;">Les pages en français sont traduites avec soin (sens avant mot-à-mot). Les contenus factuels restent liés aux sources originales.</p>
       </div>
-    </div>
 
-    <div class="card" style="margin-top:22px;">
-      <h2>Données locales</h2>
-      <p class="small muted">Politix n'utilise pas de compte ni de suivi. Les réglages suivants sont stockés uniquement dans votre navigateur.</p>
-      <ul class="list-clean" style="margin-top:10px;">
-        <li><code>politix-theme</code> (thème)</li>
-        <li><code>politix-text-size</code> (taille du texte)</li>
-        <li><code>politix-lang</code> (préférence de langue)</li>
-      </ul>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn" type="button" id="reset-settings">Réinitialiser les réglages locaux</button>
-        <span class="small muted" id="settings-status" aria-live="polite"></span>
+      <div class="card">
+        <h2>Confidentialité</h2>
+        <p class="small muted">Ces réglages sont enregistrés uniquement dans votre navigateur (localStorage). Pas de compte, pas de pistage.</p>
       </div>
     </div>
   </section>
 
   <script is:inline>
     (() => {
-      const theme = document.getElementById('set-theme');
-      const text = document.getElementById('set-text');
-      const status = document.getElementById('settings-status');
-      const reset = document.getElementById('reset-settings');
-      const radios = Array.from(document.querySelectorAll('input[name="site-lang"]'));
-      const themeKey = 'politix-theme';
-      const textKey = 'politix-text-size';
-      const langKey = 'politix-lang';
-      const pathByLang = { de: '/einstellungen/', en: '/en/settings/', fr: '/fr/settings/', tr: '/tr/settings/' };
-      const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-      const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-      const applyText = (v) => {
-        const size = v === 'large' ? '112.5%' : v === 'xlarge' ? '125%' : '';
-        document.documentElement.style.fontSize = size;
-        document.documentElement.dataset.textSize = v || 'normal';
+      const root = document.documentElement;
+      const themeStatus = document.querySelector('[data-theme-status]');
+      const textStatus = document.querySelector('[data-text-status]');
+      const langSelect = document.getElementById('lang-select');
+      const langApply = document.getElementById('lang-apply');
+      const txtLabels = { small: "Petit", normal: "Normal", large: "Grand" };
+      const themeLabels = { light: "Clair", dark: "Sombre", system: "Système" };
+      const on = "Activé", off = "Désactivé", active = "Actif", chosen = "Choisi";
+
+      const syncTheme = () => {
+        const cur = localStorage.getItem('theme') || 'system';
+        if (themeStatus) themeStatus.textContent = `${active}: ${themeLabels[cur] || cur}`;
       };
-      const currentTheme = read(themeKey) || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-      const currentText = read(textKey) || 'normal';
-      const currentLang = read(langKey) || 'fr';
-      if (theme) theme.value = currentTheme;
-      if (text) text.value = currentText;
-      radios.forEach((r) => { r.checked = r.value === currentLang; });
-      applyText(currentText);
-      theme?.addEventListener('change', () => {
-        const v = theme.value === 'dark' ? 'dark' : 'light';
-        document.documentElement.classList.toggle('dark', v === 'dark');
-        document.documentElement.style.colorScheme = v === 'dark' ? 'dark' : 'light';
-        write(themeKey, v);
-        const btn = document.getElementById('theme');
-        if (btn) { btn.textContent = v === 'dark' ? 'Clair' : 'Sombre'; btn.setAttribute('aria-pressed', String(v === 'dark')); }
-        if (status) status.textContent = 'Thème enregistré localement.';
+      const applyText = (size) => {
+        const v = ['small','normal','large'].includes(size) ? size : 'normal';
+        root.dataset.text = v;
+        localStorage.setItem('politix-text-size', v);
+        document.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-text-size') === v)));
+        if (textStatus) textStatus.textContent = `${chosen}: ${txtLabels[v] || v}`;
+      };
+
+      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-theme-set') || 'system';
+          localStorage.setItem('theme', next);
+          if (next === 'dark') { root.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; }
+          else if (next === 'light') { root.classList.remove('dark'); document.documentElement.style.colorScheme = 'light'; }
+          else { const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; root.classList.toggle('dark', prefersDark); document.documentElement.style.colorScheme = prefersDark ? 'dark' : 'light'; }
+          syncTheme();
+        });
       });
-      text?.addEventListener('change', () => {
-        const v = ['normal','large','xlarge'].includes(text.value) ? text.value : 'normal';
-        write(textKey, v);
-        applyText(v);
-        if (status) status.textContent = 'Taille du texte enregistrée localement.';
-      });
-      radios.forEach((r) => r.addEventListener('change', () => {
-        if (!r.checked) return;
-        write(langKey, r.value);
-        const target = pathByLang[r.value] || '/fr/settings/';
-        if (location.pathname !== target) location.href = target;
-      }));
-      reset?.addEventListener('click', () => {
-        try { localStorage.removeItem(themeKey); localStorage.removeItem(textKey); localStorage.removeItem(langKey); } catch {}
-        if (status) status.textContent = 'Réglages locaux supprimés.';
-        location.reload();
-      });
+      document.querySelectorAll('[data-text-size]').forEach((btn) => btn.addEventListener('click', () => applyText(btn.getAttribute('data-text-size') || 'normal')));
+
+      const current = location.pathname.startsWith('/en/') ? '/en/settings/'
+        : location.pathname.startsWith('/fr/') ? '/fr/settings/'
+        : location.pathname.startsWith('/tr/') ? '/tr/settings/'
+        : location.pathname.startsWith('/es/') ? '/es/settings/'
+        : location.pathname.startsWith('/it/') ? '/it/settings/'
+        : location.pathname.startsWith('/pl/') ? '/pl/settings/' : '/einstellungen/';
+      if (langSelect) langSelect.value = current;
+      langApply?.addEventListener('click', () => { if (langSelect && langSelect.value) location.href = langSelect.value; });
+
+      syncTheme();
+      applyText(localStorage.getItem('politix-text-size') || 'normal');
     })();
   </script>
 </Base>
