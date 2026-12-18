@@ -17,7 +17,7 @@ const topics = [
     <h1>Programme im<br><em>gleichen Raster.</em></h1>
     <p class="dek">Gleiche Themen, gleiche Prüffragen für alle: Was ist die Position? Was kostet es? Ist es machbar? Was spricht dagegen? Was sagt der Faktencheck? Immer mit Quelle.</p>
     <div class="page-meta">
-      <span class="badge">Fokus: AfD</span>
+      <span class="badge">15 Parteien</span>
       <span class="badge">{parties.length} Parteien im Überblick</span>
       <span class="badge">{topics.length} Themenfelder</span>
     </div>
@@ -26,6 +26,8 @@ const topics = [
   <section class="content">
     <div class="notice">
       <strong>Wichtig:</strong> Kurzfassungen sind Einstieg, keine Bewertung und kein Ersatz fürs Programm. Kosten/Finanzierung sind oft nur teilweise beziffert — wo unklar, steht das ausdrücklich dabei. Prüfe die Primärquelle.
+      <br /><br />
+      <strong>Kriterium für Kleinparteien:</strong> aufgenommen wurden Parteien, die mindestens 0,5 % bei mindestens einer Landtagswahl erreicht haben (oder darüber). Historisch verbotene Parteien (z. B. KPD, verboten 1956) werden nicht als wählbare Option geführt. Für einzelne Kleinparteien können Quellenlage/Programmtiefe dünner sein — das wird offen angezeigt.
     </div>
   </section>
 
@@ -33,10 +35,10 @@ const topics = [
     <h2 class="section-title">Kurzüberblick</h2>
     <div class="grid-2">
       {parties.map((p) => (
-        <article class="card" style={p.id === 'afd' ? 'border-color: var(--blue);' : ''}>
+        <article class="card" style={''}>
           <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
             <h3>{p.name}</h3>
-            {p.id === 'afd' && <span class="badge ok">Aktueller Fokus</span>}
+            
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Quelle: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
