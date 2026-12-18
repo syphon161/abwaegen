@@ -13,6 +13,8 @@ Abwägen zeigt Informationen mit Quellen, gleichen Regeln und sichtbaren Lücken
 
 [Live](https://abwaegen.de) · [GitHub](https://github.com/syphon161/abwaegen) · [Issues / Feedback](https://github.com/syphon161/abwaegen/issues) · [Regeln](https://abwaegen.de/regeln/) · [Neutralität prüfen](https://abwaegen.de/neutralitaet/)
 
+<img src="docs/screenshot-home.png" alt="Startseite von Abwägen" width="880" />
+
 </div>
 
 ## Worum es bei Abwägen geht
@@ -66,6 +68,22 @@ Die Sprachauswahl ist über das Globus-Menü im Header erreichbar. Übersetzunge
 - **Datenschutzfreundlich:** keine Werbung, kein Tracking
 - **Deployment:** Cloudflare Worker mit Static Assets (`dist/`) über `wrangler.toml`
 
+### Projektstruktur
+
+```text
+src/
+  layouts/Base.astro   gemeinsames Layout (Header, Navigation, Footer, SEO-Meta)
+  pages/               eine .astro-Datei pro Route und Sprache
+  data/                Inhalte als JSON + Schema
+  scripts/site.js      Theme, Menüs, Textgröße, Scroll-Reveal, Fortschrittsbalken
+public/
+  styles.css           Design-Tokens und Komponenten-Styles
+  fonts/               selbst gehostete Schriften (keine externen Requests)
+  sw.js · manifest     PWA / Offline-Cache
+scripts/               Daten-, Audit- und Sitemap-Werkzeuge
+test/                  node --test
+```
+
 ## Automatische Daten-Updates
 
 Die Daten werden täglich aktualisiert (Wahltermine und Daily Brief):
@@ -118,6 +136,14 @@ npm run build    # Produktionsbuild + Sitemap
 npm run preview  # lokalen Preview-Server starten
 npm run fetch:brief   # Brief-Daten manuell aktualisieren
 node scripts/update-elections.mjs  # Wahltermine manuell prüfen/aktualisieren
+```
+
+## Zitieren
+
+Beiträge lassen sich auf der Seite über den Zitieren-Button kopieren. Für Referate gilt: möglichst die **Primärquelle** zitieren, auf die Abwägen verlinkt.
+
+```text
+Abwägen: „Titel des Beitrags“. Online: https://abwaegen.de/… (abgerufen am TT.MM.JJJJ).
 ```
 
 ## Mitmachen und Fehler melden
