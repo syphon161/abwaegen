@@ -332,28 +332,46 @@ const structuredData = {
   <main id="main">
     <slot />
   </main>
-  <footer>
-    <div>
-      <a class="wordmark" href={t.home}>ABWÄGEN</a>
-      <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
-      <CiteButton lang={lang} title={title} />
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark" href={t.home}>ABWÄGEN</a>
+        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
+        <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
+        <CiteButton lang={lang} title={title} />
+      </div>
+      <nav class="footer-cols" aria-label={t.info}>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Projekt":lang==="en"?"Project":lang==="fr"?"Projet":lang==="tr"?"Proje":lang==="es"?"Proyecto":lang==="it"?"Progetto":"Projekt"}</p>
+          <a href={t.paths.rules}>{t.rules}</a>
+          <a href={t.paths.method}>{t.method}</a>
+          <a href={t.paths.settings}>{t.settings}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Transparenz":lang==="en"?"Transparency":lang==="fr"?"Transparence":lang==="tr"?"Şeffaflık":lang==="es"?"Transparencia":lang==="it"?"Trasparenza":"Transparentność"}</p>
+          <a href={t.paths.sources}>{t.sources}</a>
+          <a href={t.paths.blacklist}>{lang === "de" ? "Quellen-Blacklist" : lang === "en" ? "Source blacklist" : lang === "fr" ? "Liste noire des sources" : lang === "tr" ? "Kaynak kara listesi" : lang === "es" ? "Lista negra de fuentes" : lang === "it" ? "Lista nera fonti" : "Czarna lista źródeł"}</a>
+          <a href={t.paths.profiles}>{lang === "de" ? "Quellenprofile" : lang === "en" ? "Source profiles" : lang === "fr" ? "Profils de sources" : lang === "tr" ? "Kaynak profilleri" : lang === "es" ? "Perfiles de fuentes" : lang === "it" ? "Profili fonti" : "Profile źródeł"}</a>
+          <a href={t.paths.ai}>{t.ai}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Rechtliches":lang==="en"?"Legal":lang==="fr"?"Légal":lang==="tr"?"Hukuki":lang==="es"?"Legal":lang==="it"?"Legale":"Prawne"}</p>
+          <a href={t.paths.privacy}>{t.privacy}</a>
+          <a href={t.paths.imprint}>{t.imprint}</a>
+          <a href={t.paths.accessibility}>{t.accessibility}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Mitmachen":lang==="en"?"Contribute":lang==="fr"?"Participer":lang==="tr"?"Katıl":lang==="es"?"Participar":lang==="it"?"Partecipa":"Współtwórz"}</p>
+          <a href={t.paths.corrections}>{t.corrections}</a>
+          <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
+        </div>
+      </nav>
     </div>
-    <nav aria-label={t.info}>
-      <a href={t.paths.rules}>{t.rules}</a>
-      <a href={t.paths.method}>{t.method}</a>
-      <a href={t.paths.sources}>{t.sources}</a>
-      <a href={t.paths.blacklist}>{lang === "de" ? "Quellen-Blacklist" : lang === "en" ? "Source blacklist" : lang === "fr" ? "Liste noire des sources" : "Kaynak kara listesi"}</a>
-      <a href={t.paths.profiles}>{lang === "de" ? "Quellenprofile" : lang === "en" ? "Source profiles" : lang === "fr" ? "Profils de sources" : "Kaynak profilleri"}</a>
-      <a href={t.paths.corrections}>{t.corrections}</a>
-      <a href={t.paths.privacy}>{t.privacy}</a>
-      <a href={t.paths.imprint}>{t.imprint}</a>
-      <a href={t.paths.accessibility}>{t.accessibility}</a>
-      <a href={t.paths.settings}>{t.settings}</a>
-      <a href={t.paths.ai}>{t.ai}</a>
-      <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
-    </nav>
-    <small>{t.status}</small>
+    <div class="footer-bottom">
+      <small>{t.status}</small>
+      <a class="back-to-top" href="#main">{lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"Wróć na górę"} <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
   <script>
     import "../scripts/site.js";
