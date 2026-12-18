@@ -15,14 +15,14 @@ import items from "../data/arguments.json";
 
   <section class="content">
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
-      <strong>Quellenmix:</strong> Vorrang haben Primärquellen (Gesetze, Parlament, Behörden, offizielle Programme). Ergänzend nutzen wir wissenschaftliche Einordnungen und seriöse Medien aus unterschiedlichen Richtungen. Boulevardquellen (z. B. Bild) werden nicht verwendet. Bei Quellen mit erkennbarem Interessen- oder Einordnungsrahmen wird das transparent vermerkt.
+      <strong>Quellenmix:</strong> Vorrang haben Primärquellen (Gesetze, Parlament, Behörden, offizielle Programme). Ergänzend nutzen wir wissenschaftliche Einordnungen und seriöse Medien aus unterschiedlichen Richtungen. Boulevardquellen (z. B. Bild) werden nicht verwendet. Bei Quellen mit erkennbarem Interessen- oder Einordnungsrahmen wird das transparent vermerkt. <span class="muted">Politix kann externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">✓ geprüft</span> = im Politix-Prozess gesichtet/zugeordnet.</span>
     </div>
     <div class="stack">
       {items.map((item) => (
         <article class="card" id={item.id}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.updatedAt}</span>
-            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "✓ " : ""}{item.status}</span>
           </div>
           <h2>{item.title}</h2>
           <p>{item.context}</p>

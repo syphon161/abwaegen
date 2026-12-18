@@ -17,7 +17,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 
   <section class="content">
     <div class="notice">
-      <strong>Hinweis zur Aktualisierung:</strong> Diese Ausgabe enthält kuratierte Einträge mit Primärquellen, Datum und Prüfstatus. Neue Einträge werden nur mit nachvollziehbarer Quelle veröffentlicht; automatisierte Quellenanbindung ist als Ausbau vorgesehen.
+      <strong>Hinweis zur Aktualisierung:</strong> Diese Ausgabe enthält kuratierte Einträge mit Primärquellen, Datum und Prüfstatus. Neue Einträge werden nur mit nachvollziehbarer Quelle veröffentlicht; automatisierte Quellenanbindung ist als Ausbau vorgesehen. Politix kann verlinkte externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">✓ geprüft</span> = im Politix-Prozess gesichtet/zugeordnet.
     </div>
   </section>
 
@@ -27,7 +27,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         <article class="card" id={item.id}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
-            <span class={`badge ${item.status === "geprÃ¼ft" ? "ok" : "warn"}`}>{item.status}</span>
+            <span class={`badge ${item.status === "geprÃ¼ft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "✓ " : ""}{item.status}</span>
             {item.tags?.map((t) => <span class="tag">{t}</span>)}
           </div>
           <h2>{item.title}</h2>
