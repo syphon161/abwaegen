@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/generate-sitemap.mjs",
+    "build": "node scripts/check-election-dates.mjs && astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
     "test": "node --test",
     "audit:security": "node scripts/audit-security.mjs",
     "lint:neutrality": "node scripts/lint-neutrality.mjs",
     "report:neutrality": "node scripts/report-neutrality.mjs",
-    "fetch:brief": "node scripts/fetch-brief.mjs"
+    "fetch:brief": "node scripts/fetch-brief.mjs",
+    "check:elections": "node scripts/check-election-dates.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",
