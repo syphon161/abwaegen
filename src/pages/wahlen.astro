@@ -72,7 +72,42 @@ const winnerShort = (w) => {
   </section>
 
   <section class="content">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Wahlübersicht, horizontal scrollbarer Bereich">
+    {(() => { const today = new Date().toISOString().slice(0,10); const upcoming = elections.filter((e)=>e.date >= today).sort((a,b)=>a.date.localeCompare(b.date)); const past = elections.filter((e)=>e.date < today).sort((a,b)=>b.date.localeCompare(a.date)); return (
+    <>
+    <div class="section-index"><span>01 / Kommende Wahlen</span><span>Termine</span></div>
+    <h2 class="section-heading">Nächste Termine</h2>
+    {upcoming.length > 0 ? (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Kommende Wahlen, horizontal scrollbarer Bereich">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Wahl</th>
+            <th scope="col">Datum</th>
+            <th scope="col">Ebene</th>
+            <th scope="col">Status</th>
+            <th scope="col">Quelle</th>
+          </tr>
+        </thead>
+        <tbody>
+          {upcoming.map((e) => (
+            <tr>
+              <td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td>
+              <td>{e.date}</td>
+              <td>{e.level}</td>
+              <td>{e.status}</td>
+              <td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    ) : (
+      <div class="notice"><p style="margin:0;">Aktuell kein kommender Wahltermin in dieser Übersicht. Verbindliche Termine: <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a> · <a href="https://www.wahlrecht.de/termine.htm" target="_blank" rel="noopener noreferrer">wahlrecht.de</a>.</p></div>
+    )}
+
+    <div class="section-index" style="margin-top:28px;"><span>Ergebnisse</span><span>Vergangene Wahlen</span></div>
+    <h2 class="section-heading">Ergebnisse</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Vergangene Wahlen und Ergebnisse, horizontal scrollbarer Bereich">
       <table>
         <thead>
           <tr>
@@ -85,7 +120,7 @@ const winnerShort = (w) => {
           </tr>
         </thead>
         <tbody>
-          {elections.map((e) => (
+          {past.map((e) => (
             <tr>
               <td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td>
               <td>{e.date}</td>
@@ -98,6 +133,8 @@ const winnerShort = (w) => {
         </tbody>
       </table>
     </div>
+    </>
+    ); })()}
     <p class="footer-note">Verbindlich sind die Angaben der zuständigen Wahlleitungen. Diese Übersicht ist ein kuratierter Einstieg, keine amtliche Veröffentlichung.</p>
   </section>
 

@@ -31,14 +31,35 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   </section>
 
   <section class="content">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Elections table">
+    {(() => { const today = new Date().toISOString().slice(0,10); const upcoming = elections.filter((e)=>e.date >= today).sort((a,b)=>a.date.localeCompare(b.date)); const past = elections.filter((e)=>e.date < today).sort((a,b)=>b.date.localeCompare(a.date)); return (
+    <>
+    <div class="section-index"><span>01 / Prossime elezioni</span><span>Date</span></div>
+    <h2 class="section-heading">Prossime date</h2>
+    {upcoming.length > 0 ? (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella delle prossime elezioni">
       <table>
-        <thead><tr><th scope="col">Election</th><th scope="col">Date</th><th scope="col">Level</th><th scope="col">Status</th><th scope="col">Turnout</th><th scope="col">Source</th></tr></thead>
+        <thead><tr><th scope="col">Elezione</th><th scope="col">Data</th><th scope="col">Livello</th><th scope="col">Stato</th><th scope="col">Fonte</th></tr></thead>
         <tbody>
-          {elections.map((e) => (<tr><td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td><td>{e.date}</td><td>{e.level}</td><td>{e.status}</td><td>{e.turnout}</td><td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td></tr>))}
+          {upcoming.map((e) => (<tr><td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td><td>{e.date}</td><td>{e.level}</td><td>{e.status}</td><td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td></tr>))}
         </tbody>
       </table>
     </div>
+    ) : (
+      <div class="notice"><p style="margin:0;">Nessuna data in arrivo in questo riepilogo. Date ufficiali: <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a> · <a href="https://www.wahlrecht.de/termine.htm" target="_blank" rel="noopener noreferrer">wahlrecht.de</a>.</p></div>
+    )}
+
+    <div class="section-index" style="margin-top:28px;"><span>Risultati</span><span>Elezioni passate</span></div>
+    <h2 class="section-heading">Risultati</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella delle elezioni passate e risultati">
+      <table>
+        <thead><tr><th scope="col">Elezione</th><th scope="col">Data</th><th scope="col">Livello</th><th scope="col">Stato</th><th scope="col">Affluenza</th><th scope="col">Fonte</th></tr></thead>
+        <tbody>
+          {past.map((e) => (<tr><td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td><td>{e.date}</td><td>{e.level}</td><td>{e.status}</td><td>{e.turnout}</td><td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    </>
+    ); })()}
   </section>
 
   <section class="content section-divider-top">
