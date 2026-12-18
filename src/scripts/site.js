@@ -243,3 +243,41 @@ if ('serviceWorker' in navigator) {
   }, { threshold: 0.25 });
   io.observe(wrap);
 })();
+
+
+// Countdown for next election teaser
+(() => {
+  const els = Array.from(document.querySelectorAll('[data-countdown-date]'));
+  if (!els.length) return;
+  const lang = document.documentElement.lang || 'de';
+  const units = {
+    de: {d:'Tage', h:'Std.', today:'Heute', tomorrow:'Morgen'},
+    en: {d:'days', h:'hrs', today:'Today', tomorrow:'Tomorrow'},
+    fr: {d:'jours', h:'h', today:"Aujourd’hui", tomorrow:'Demain'},
+    tr: {d:'gün', h:'sa', today:'Bugün', tomorrow:'Yarın'},
+    es: {d:'días', h:'h', today:'Hoy', tomorrow:'Mañana'},
+    it: {d:'giorni', h:'h', today:'Oggi', tomorrow:'Domani'},
+    pl: {d:'dni', h:'godz.', today:'Dziś', tomorrow:'Jutro'},
+  }[lang] || {d:'days', h:'hrs', today:'Today', tomorrow:'Tomorrow'};
+  const update = () => {
+    const now = new Date();
+    els.forEach((el) => {
+      const dateStr = el.getAttribute('data-countdown-date');
+      if (!dateStr) return;
+      const target = new Date(dateStr + 'T00:00:00');
+      if (Number.isNaN(target.getTime())) return;
+      const diffMs = target.getTime() - now.getTime();
+      const days = Math.floor(diffMs / 86400000);
+      if (diffMs < 0 && Math.abs(days) > 1) {
+        el.textContent = el.getAttribute('data-countdown-done') || '';
+        return;
+      }
+      if (days === 0) { el.textContent = units.today; return; }
+      if (days === 1) { el.textContent = units.tomorrow; return; }
+      if (days > 1) { el.textContent = days + ' ' + units.d; return; }
+      el.textContent = el.getAttribute('data-countdown-done') || '';
+    });
+  };
+  update();
+  setInterval(update, 60000);
+})();
