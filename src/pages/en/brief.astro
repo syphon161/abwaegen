@@ -2,26 +2,188 @@
 import Base from "../../layouts/Base.astro";
 import items from "../../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+const tags = [...new Set(sorted.flatMap((i) => i.tags || []))].sort((a,b)=>a.localeCompare(b,'en'));
+const months = [...new Set(sorted.map((i) => String(i.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
+const fmtMonth = (ym) => {
+  try { return new Date(ym + '-01T00:00:00').toLocaleDateString('en-GB', { month:'long', year:'numeric' }); } catch { return ym; }
+};
 ---
-<Base lang="en" title="Daily Brief ? Abwägen" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altEn="/en/brief/">
+<Base lang="en" title="Daily Brief - Abwägen" description="Short political briefings with primary sources, date and review status." active="brief" altDe="/brief/" altEn="/en/brief/">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
     <h1>What matters.<br><em>Sourced.</em></h1>
     <p class="dek">Short briefings on political events. Each card names date, source and review status. No recommendations.</p>
-    <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
+    <div class="page-meta">
+      <span class="badge warn">Source-based</span>
+      <span class="badge">As of: {sorted[0]?.date ?? "-"}</span>
+      <span class="badge">{sorted.length} entries</span>
+    </div>
   </section>
+
   <section class="content">
-    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review. Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ checked</span> = reviewed/mapped in the Abwägen process.</div>
+    <div class="notice">
+      <strong>Update note:</strong> The brief is updated daily from official Bundestag RSS sources (source-based). Curated entries with review status may be added. Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">Checked</span> = reviewed/mapped in the Abwägen process.
+    </div>
   </section>
-  <section class="content"><div class="stack">
-    {sorted.map((item) => (
-      <article class="card" id={item.id}>
-        <div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{item.date}</span><span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "✓ checked" : item.status}</span></div>
-        <h2>{item.title}</h2>
-        <p>{item.summary}</p>
-        <p class="small"><strong>Why it matters:</strong> {item.why}</p>
-        <ul class="source-list">{item.sources.map((s) => (<li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a> <span class="muted">({s.date})</span></li>))}</ul>
-      </article>
-    ))}
-  </div></section>
+
+  <section class="content" aria-labelledby="brief-archive-title">
+    <div class="section-index"><span>Archive</span><span id="brief-count" aria-live="polite">{sorted.length} entries</span></div>
+    <h2 class="section-heading" id="brief-archive-title">All brief entries</h2>
+    <div class="archive-controls" aria-label="All brief entries">
+      <label class="field">
+        <span>Topic</span>
+        <select id="brief-topic">
+          <option value="">All topics</option>
+          {tags.map((tag) => <option value={tag}>{tag}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Month</span>
+        <select id="brief-month">
+          <option value="">All months</option>
+          {months.map((m) => <option value={m}>{fmtMonth(m)}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Sort</span>
+        <select id="brief-sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </label>
+      <div class="field archive-actions">
+        <span>&nbsp;</span>
+        <button type="button" class="btn" id="brief-reset">Reset filters</button>
+      </div>
+    </div>
+
+    <div class="stack" id="brief-list">
+      {sorted.map((item) => (
+        <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{item.date}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Checked" : item.status}</span>
+            {item.tags?.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.summary}</p>
+          <p class="small"><strong>Why it matters:</strong> {item.why}</p>
+          <details class="details">
+            <summary>Show sources</summary>
+            <ul class="source-list">
+              {item.sources.map((s) => (
+                <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a> <span class="muted">({s.date})</span></li>
+              ))}
+            </ul>
+          </details>
+          <div class="actions">
+            <button class="btn" type="button" data-cite="text" data-id={item.id}>Copy citation</button>
+            <button class="btn" type="button" data-cite="bibtex" data-id={item.id}>BibTeX</button>
+            <button class="btn" type="button" data-cite="csl" data-id={item.id}>CSL-JSON</button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="small muted" id="brief-empty" hidden>No entries for this filter.</p>
+    <nav class="pagination" aria-label="Pagination" id="brief-pagination"></nav>
+    <p class="footer-note">Citation export generates BibTeX/CSL-JSON/Text from the stored source metadata. Please verify before academic use.</p>
+  </section>
+
+  <script define:vars={{ items: sorted, labels: { copied: "Copied", entry: "entry", entries: "entries", prev: "Previous", next: "Next" } }}>
+    const byId = Object.fromEntries(items.map((i) => [i.id, i]));
+    const today = new Date().toISOString().slice(0, 10);
+    function asText(item) {
+      const src = item.sources?.[0];
+      return `${item.title}. Abwägen Daily Brief, ${item.date}. Source: ${src?.label || ''} ${src?.url || ''} (accessed ${today}).`;
+    }
+    function asBib(item) {
+      const key = item.id.replace(/[^a-z0-9]+/gi, '');
+      const src = item.sources?.[0] || {};
+      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.de/brief/'}},\n  note = {Source: ${src.label || ''}. Accessed ${today}}\n}`;
+    }
+    function asCsl(item) {
+      const src = item.sources?.[0] || {};
+      return JSON.stringify({ id: `abwaegen-${item.id}`, type: 'webpage', title: item.title, author: [{ literal: 'Abwägen' }], issued: { 'date-parts': [item.date.split('-').map(Number)] }, accessed: { 'date-parts': [today.split('-').map(Number)] }, URL: src.url || 'https://abwaegen.de/brief/', publisher: 'Abwägen', note: `Primary source: ${src.label || ''}` }, null, 2);
+    }
+    async function copy(text, btn) {
+      try { await navigator.clipboard.writeText(text); const old = btn.textContent; btn.textContent = labels.copied; setTimeout(() => btn.textContent = old, 1200); }
+      catch { window.prompt('Copy:', text); }
+    }
+    function download(name, text) {
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cite]');
+      if (!btn) return;
+      const item = byId[btn.dataset.id];
+      if (!item) return;
+      const kind = btn.dataset.cite;
+      if (kind === 'text') copy(asText(item), btn);
+      if (kind === 'bibtex') { copy(asBib(item), btn); download(`${item.id}.bib`, asBib(item)); }
+      if (kind === 'csl') { copy(asCsl(item), btn); download(`${item.id}.csl.json`, asCsl(item)); }
+    });
+
+    (() => {
+      const list = document.getElementById('brief-list');
+      if (!list) return;
+      const cards = Array.from(list.querySelectorAll('.brief-item'));
+      const topic = document.getElementById('brief-topic');
+      const month = document.getElementById('brief-month');
+      const sort = document.getElementById('brief-sort');
+      const reset = document.getElementById('brief-reset');
+      const count = document.getElementById('brief-count');
+      const empty = document.getElementById('brief-empty');
+      const pager = document.getElementById('brief-pagination');
+      const perPage = 6;
+      let page = 1;
+      function apply() {
+        const t = topic?.value || '';
+        const m = month?.value || '';
+        const s = sort?.value || 'newest';
+        const filtered = cards.filter((card) => {
+          const tags = (card.getAttribute('data-tags') || '').split('|').filter(Boolean);
+          const okTopic = !t || tags.includes(t);
+          const okMonth = !m || card.getAttribute('data-month') === m;
+          return okTopic && okMonth;
+        });
+        filtered.sort((a,b) => {
+          const da = a.getAttribute('data-date') || '';
+          const db = b.getAttribute('data-date') || '';
+          return s === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+        });
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (page > totalPages) page = totalPages;
+        const start = (page - 1) * perPage;
+        const visible = new Set(filtered.slice(start, start + perPage));
+        cards.forEach((card) => { card.hidden = !visible.has(card); });
+        filtered.forEach((card) => list.appendChild(card));
+        if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? labels.entry : labels.entries);
+        if (empty) empty.hidden = filtered.length !== 0;
+        if (pager) {
+          pager.innerHTML = '';
+          if (totalPages > 1) {
+            const makeBtn = (label, p, opts={}) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'page-btn' + (opts.active ? ' is-active' : '');
+              b.textContent = label;
+              b.disabled = !!opts.disabled;
+              if (opts.active) b.setAttribute('aria-current', 'page');
+              b.addEventListener('click', () => { page = p; apply(); list.scrollIntoView({block:'start', behavior:'smooth'}); });
+              return b;
+            };
+            pager.appendChild(makeBtn(labels.prev, Math.max(1, page - 1), {disabled: page === 1}));
+            for (let i = 1; i <= totalPages; i++) pager.appendChild(makeBtn(String(i), i, {active: i === page}));
+            pager.appendChild(makeBtn(labels.next, Math.min(totalPages, page + 1), {disabled: page === totalPages}));
+          }
+        }
+      }
+      [topic, month, sort].forEach((el) => el?.addEventListener('change', () => { page = 1; apply(); }));
+      reset?.addEventListener('click', () => { if(topic) topic.value=''; if(month) month.value=''; if(sort) sort.value='newest'; page=1; apply(); });
+      apply();
+    })();
+  </script>
 </Base>
