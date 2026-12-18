@@ -51,3 +51,16 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
+
+
+// Language menu (globe)
+(() => {
+  const btn = document.getElementById('lang-toggle');
+  const menu = document.getElementById('lang-menu');
+  if (!btn || !menu) return;
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
+  const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('a'); if(first) first.focus({preventScroll:true}); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+})();

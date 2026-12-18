@@ -1,0 +1,126 @@
+---
+import Base from "../../layouts/Base.astro";
+import elections from "../../data/elections.json";
+import btw from "../../data/btw2025.json";
+import wahlkreise from "../../data/btw2025-wahlkreise.json";
+import landtagswahlen from "../../data/landtagswahlen.json";
+
+const partyColor = {"SPD":"#e35151","CDU/CSU":"#5a8fcb","Grüne":"#4fa463","Bündnis 90/Die Grünen":"#4fa463","FDP":"#d7b243","AfD":"#7aa7d6","Die Linke":"#c86aa0","BSW":"#d07a4a","Freie Wähler":"#7fb0a6"};
+function leaderFor(state){
+  const combined = {...state.results};
+  const cdu = combined['CDU']||0; const csu = combined['CSU']||0;
+  combined['CDU/CSU'] = +(cdu+csu).toFixed(1);
+  delete combined['CDU']; delete combined['CSU'];
+  let best = {name:'-', value:0};
+  for(const [name,value] of Object.entries(combined)){
+    if((value||0) > best.value) best = {name, value:value||0};
+  }
+  return best;
+}
+const states = (btw.states||[]).map(s => ({...s, leader: leaderFor(s)}));
+const grid = {"Schleswig-Holstein":{c:2,r:1},"Hamburg":{c:2,r:2},"Bremen":{c:1,r:2},"Mecklenburg-Vorpommern":{c:4,r:1},"Niedersachsen":{c:2,r:3},"Brandenburg":{c:4,r:2},"Berlin":{c:4,r:3},"Sachsen-Anhalt":{c:3,r:3},"Nordrhein-Westfalen":{c:1,r:4},"Hessen":{c:2,r:4},"Thüringen":{c:3,r:4},"Sachsen":{c:4,r:4},"Rheinland-Pfalz":{c:1,r:5},"Saarland":{c:1,r:6},"Baden-Württemberg":{c:2,r:5},"Bayern":{c:3,r:5}};
+const cellW=118, cellH=54, gap=6, offX=20, offY=20, maxC=4, maxR=6;
+const svgW = offX*2 + maxC*cellW + (maxC-1)*gap;
+const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
+---
+<Base lang="tr" title="Seçims - Politix" description="Seçim dates and official results." active="wahlen" altDe="/wahlen/" altTr="/tr/elections/">
+  <section class="page-hero">
+    <p class="kicker">Seçims</p>
+    <h1>Tarihs and results.<br><em>Officially sourced.</em></h1>
+    <p class="dek">Seçims are referenced via official election authorities. No forecasts, no recommendations.</p>
+  </section>
+
+  <section class="content">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Seçims table">
+      <table>
+        <thead><tr><th scope="col">Seçim</th><th scope="col">Tarih</th><th scope="col">Level</th><th scope="col">Durum</th><th scope="col">Katılım</th><th scope="col">Kaynak</th></tr></thead>
+        <tbody>
+          {elections.map((e) => (<tr><td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td><td>{e.date}</td><td>{e.level}</td><td>{e.status}</td><td>{e.turnout}</td><td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content" style="border-top:1px solid var(--rule);">
+    <div class="section-index"><span>02 / 2025 federal election by state</span><span>Second vote · official</span></div>
+    <h2 class="section-heading">Leading party by state (BTW 2025)</h2>
+    <p class="small muted" style="margin-bottom:14px;max-width:860px;">Simplified tile map (not exact geography). Color shows the strongest party by second vote in each state. Kaynak: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Federal Returning Officer, official final result</a>.</p>
+    <div class="card" style="padding:18px;overflow:auto;">
+      <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Tile map of Germany: leading party by second vote in the 2025 federal election per state" style="max-width:760px;display:block;">
+        {states.map((s) => {
+          const pos = grid[s.name]; if(!pos) return null;
+          const x = offX + (pos.c-1)*(cellW+gap);
+          const y = offY + (pos.r-1)*(cellH+gap);
+          const color = partyColor[s.leader.name] || '#888';
+          return (<g><rect x={x} y={y} width={cellW} height={cellH} rx="6" fill={color} fill-opacity="0.22" stroke={color} stroke-width="1.5" /><text x={x+8} y={y+18} font-size="10" fill="currentColor" font-weight="700">{s.name === 'Mecklenburg-Vorpommern' ? 'Meckl.-Vorp.' : s.name === 'Baden-Württemberg' ? 'BaWü' : s.name === 'Nordrhein-Westfalen' ? 'NRW' : s.name === 'Rheinland-Pfalz' ? 'Rheinl.-Pfalz' : s.name === 'Sachsen-Anhalt' ? 'Saxony-Anh.' : s.name === 'Schleswig-Holstein' ? 'Schl.-Holstein' : s.name}</text><text x={x+8} y={y+35} font-size="10" fill="currentColor">{s.leader.name}</text><text x={x+8} y={y+47} font-size="9" fill="currentColor" opacity="0.8">{s.leader.value.toFixed(1)} %</text></g>);
+        })}
+      </svg>
+      <div class="map-legend" aria-label="Legend"><span><i class="dot" style="background:#5a8fcb"></i>CDU/CSU</span><span><i class="dot" style="background:#7aa7d6"></i>AfD</span><span><i class="dot" style="background:#e35151"></i>SPD</span><span><i class="dot" style="background:#4fa463"></i>Greens</span><span><i class="dot" style="background:#c86aa0"></i>Left</span></div>
+    </div>
+  </section>
+
+  <section class="content" style="border-top:1px solid var(--rule);">
+    <div class="section-index"><span>03 / Constituencies (2025 federal election)</span><span>299 constituencies</span></div>
+    <h2 class="section-heading">Constituency winners (first vote)</h2>
+    
+    <div class="card" style="padding:18px;overflow:auto;margin:14px 0;">
+      <p class="small" style="margin:0 0 10px 0;"><strong>Schematic constituency map (299 constituencies)</strong> <span class="muted">- color = winner/seat (first vote, second-vote coverage). Not exact geography; real official data.</span></p>
+      <img src="/images/btw2025-wahlkreise-map.svg" alt="Schematic map of Germany: winners of the 299 constituencies in the 2025 federal election by first vote/seat assignment" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;" />
+      <div class="map-legend" aria-label="Constituency map legend" style="margin-top:10px;">
+        <span><i class="dot" style="background:#2f5f93"></i>CDU</span>
+        <span><i class="dot" style="background:#4a78ad"></i>CSU</span>
+        <span><i class="dot" style="background:#d54a4a"></i>SPD</span>
+        <span><i class="dot" style="background:#4ea45f"></i>Greens</span>
+        <span><i class="dot" style="background:#6ea0d8"></i>AfD</span>
+        <span><i class="dot" style="background:#b85a95"></i>Left</span>
+        <span><i class="dot" style="background:#999"></i>No constituency seat</span>
+      </div>
+      <p class="small muted" style="margin-top:8px;">Official geographic map: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer - constituency map/atlas</a>.</p>
+    </div>
+    <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “No constituency seat” means no seat assigned under the 2025 election law. Kaynak: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer Open Data (CSV, kerg.csv)</a>.</p>
+    <div class="field" style="margin:14px 0;max-width:420px;"><label for="wk-filter">Filter constituency or state</label><input id="wk-filter" type="search" placeholder="e.g. Berlin, Leipzig, 001 …" /></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
+      <table class="tbl" id="wk-table">
+        <thead><tr><th>No.</th><th>Constituency</th><th>State</th><th>Elected / seat</th></tr></thead>
+        <tbody>
+          {wahlkreise.map((w) => (<tr data-search={`${w.nr} ${w.name} ${w.state} ${w.winner}`.toLowerCase()}><td>{w.nr}</td><td>{w.name}</td><td>{w.state}</td><td>{w.winner}</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" id="wk-count" style="margin-top:8px;"></p>
+    <p class="footer-note">For the official geographic constituency map, see the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer’s election maps/Wahlatlas</a>. Data: Bundeswahlleiterin Open Data CSV (kerg.csv), final result 2025-03-14.</p>
+  </section>
+
+  <section class="content" style="border-top:1px solid var(--rule);">
+    <div class="section-index"><span>04 / State elections</span><span>By state</span></div>
+    <h2 class="section-heading">Last state election by state</h2>
+    <p class="small muted" style="max-width:900px;">With date and official source. Party-level results are available from each state election authority (and on party pages here as BTW 2025 state values).</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Last state elections by state">
+      <table class="tbl">
+        <thead><tr><th>State</th><th>Last election</th><th>Tarih</th><th>Durum</th><th>Kaynak</th></tr></thead>
+        <tbody>
+          {landtagswahlen.map((l) => (
+            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('wk-filter');
+      const table = document.getElementById('wk-table');
+      const count = document.getElementById('wk-count');
+      if (!input || !table) return;
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+      function apply() {
+        const q = (input.value || '').toLowerCase().trim();
+        let shown = 0;
+        rows.forEach((r) => { const hit = !q || (r.getAttribute('data-search') || '').includes(q); r.style.display = hit ? '' : 'none'; if (hit) shown++; });
+        if (count) count.textContent = shown + ' of ' + rows.length + ' constituencies shown.';
+      }
+      input.addEventListener('input', apply);
+      apply();
+    })();
+  </script>
+</Base>

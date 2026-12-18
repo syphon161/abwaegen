@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import changelog from "../../data/changelog.json";
+const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base lang="fr" title="Corrections - Politix" description="Journal public des corrections et des changements." active="" altDe="/korrekturen/" altEn="/en/corrections/">
+  <section class="page-hero">
+    <p class="kicker">Corrections</p>
+    <h1>Corriger.<br><em>En public.</em></h1>
+    <p class="dek">Personne n'est parfaitement neutre. C'est pourquoi Politix dépend des retours et des critiques constructives, afin que les erreurs, les lacunes et les déséquilibres deviennent visibles.</p>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Signaler une erreur ou un déséquilibre</h2>
+        <p class="small muted">Le moyen le plus rapide : ouvrir une issue GitHub. Le formulaire prépare un brouillon d'e-mail ; rien n'est envoyé automatiquement.</p>
+        <form id="correction-form" class="stack" style="margin-top:14px;">
+          <div class="field"><label for="c-page">Page concernée (URL)</label><input id="c-page" name="page" type="text" placeholder="/fr/parties/..." /></div>
+          <div class="field"><label for="c-type">Type</label><select id="c-type" name="type"><option>Correction / Erreur</option><option>Conseil / Remarque</option><option>Autre</option></select></div>
+          <div class="field"><label for="c-msg">Description courte</label><textarea id="c-msg" name="message" rows="4" required placeholder="Qu'est-ce qui est faux ou déséquilibré ? Si possible avec une source primaire."></textarea></div>
+          <div class="field"><label for="c-source">Source primaire / lien (facultatif)</label><input id="c-source" name="source" type="url" placeholder="https://..." /></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn" type="submit">Créer un brouillon d'e-mail</button>
+            <a class="btn secondary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Ouvrir une issue GitHub</a>
+          </div>
+          <p class="help">Ce formulaire crée un brouillon d'e-mail dans votre application de messagerie. Rien n'est enregistré ni envoyé automatiquement sur ce site.</p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Règles de traitement</h2>
+        <ul class="list-clean">
+          <li><strong>Transparent :</strong> les corrections acceptées sont documentées publiquement.</li>
+          <li><strong>Sourcé :</strong> une correction repose idéalement sur une source primaire.</li>
+          <li><strong>Avec respect :</strong> les critiques factuelles sont utiles, les attaques personnelles ne le sont pas.</li>
+          <li><strong>Sans effacement silencieux :</strong> les changements importants restent visibles dans l'historique.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h2>Journal des changements</h2>
+      <div class="stack" style="margin-top:12px;">
+        {sorted.length === 0 ? <p class="muted">Aucune entrée pour le moment.</p> : sorted.map((i) => (
+          <article class="tile"><p class="small muted">{i.date} · {i.status}</p><p style="margin-top:6px;"><strong>{i.page}</strong></p><p class="small" style="margin-top:6px;">{i.note}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('correction-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const page = document.getElementById('c-page')?.value?.trim() || '';
+        const type = document.getElementById('c-type')?.value?.trim() || 'Correction';
+        const msg = document.getElementById('c-msg')?.value?.trim() || '';
+        const src = document.getElementById('c-source')?.value?.trim() || '';
+        const subject = encodeURIComponent('[Politix] ' + type + (page ? ' - ' + page : ''));
+        const body = encodeURIComponent('Page: ' + page + '\nType: ' + type + '\n\nDescription:\n' + msg + (src ? '\n\nSource primaire:\n' + src : '') + '\n');
+        window.location.href = 'mailto:mettfabrik@proton.me?subject=' + subject + '&body=' + body;
+      });
+    })();
+  </script>
+</Base>

@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import items from "../../data/arguments.json";
+---
+<Base lang="tr" title="Argümanlar - Politix" description="Pro and contra with sources, costs, feasibility and fact-check notes." active="argumente" altDe="/argumente/" altTr="/tr/arguments/">
+  <section class="page-hero">
+    <p class="kicker">Arguments</p>
+    <h1>Pro and contra.<br><em>With evidence.</em></h1>
+    <p class="dek">Arguments pro and contra - with sources, costs, feasibility and fact-check notes. Current focus: AfD positions (source-based).</p>
+    <div class="page-meta">
+      <span class="badge">Focus: AfD</span>
+      <span class="badge">{items.length} topics</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice" style="margin-bottom:18px;max-width:860px;">
+      <strong>Kaynak mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Kaynaks with a recognizable interest or framing are labeled transparently. <span class="muted">Politix cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ kontrol edildi</span> = reviewed/mapped in the Politix process.</span>
+    </div>
+    <div class="stack">
+      {items.map((item) => (
+        <article class="card" id={item.id}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{item.updatedAt}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "kontrol edildi" : item.status}</span>
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.context}</p>
+          <div class="split" style="margin-top:18px;">
+            <div>
+              <h3>Pro</h3>
+              <ul class="list-clean">
+                {item.pro.map((p) => (
+                  <li>
+                    <p>{p.claim}</p>
+                    <p class="small muted">Kaynak: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceTarih})</p>
+                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Tarih ? ` (${p.source2Tarih})` : ""}</p>}
+                    {p.sourceNote && <p class="small note-warn">Kaynak notu: {p.sourceNote}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Contra</h3>
+              <ul class="list-clean">
+                {item.contra.map((c) => (
+                  <li>
+                    <p>{c.claim}</p>
+                    <p class="small muted">Kaynak: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceTarih})</p>
+                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Tarih ? ` (${c.source2Tarih})` : ""}</p>}
+                    {c.sourceNote && <p class="small note-warn">Kaynak notu: {c.sourceNote}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <dl class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);">
+            <dt>Costs</dt><dd>{item.costs || "No entry."}</dd>
+            <dt>Feasibility</dt><dd>{item.feasibility || "No entry."}</dd>
+            <dt>Fact-check note</dt><dd>{item.factcheck || "No entry."}</dd>
+          </dl>
+          {item.notes && <p class="footer-note">{item.notes}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

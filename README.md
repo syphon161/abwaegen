@@ -33,7 +33,7 @@ Keine Wahlempfehlung, keine Werbung, kein Tracking.
 - **Wahlkompass:** lokaler Vergleich auf Basis von Thesen (keine Empfehlung, keine Speicherung).
 - **Quellen-Transparenz:** Quellenregeln, Quellenprofile/Check (Häufigkeit + Score), Quellen-Blacklist, sichtbare Warnhinweise bei problematischen Quellen.
 - **Vertrauen/Transparenz:** Regeln, Methodik, Neutralitäts-Prüfstand, Korrektur-/Änderungsverlauf, KI-Transparenz, Einstellungen.
-- **Technik/UX:** DE/EN, statisch (Astro), PWA (Manifest + Service Worker), ohne Tracking.
+- **Technik/UX:** DE/EN/FR/TR (Sprachmenü per Globe-Icon), statisch (Astro), PWA (Manifest + Service Worker), ohne Tracking.
 
 ## Mitwirken
 

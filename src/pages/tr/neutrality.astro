@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import report from "../../data/neutrality-report.json";
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
+---
+<Base lang="tr" title="Tarafsızlığı kontrol et - Politix" description="Tarafsızlık vaadi değil, kamuya açık bir kontrol: kurallar, kaynaklar, ölçümler, düzeltmeler." altDe="/neutralitaet/" altEn="/en/neutrality/">
+  <section class="page-hero">
+    <p class="kicker">KONTROL NOKTASI</p>
+    <h1>Vaadedilen tarafsızlık değil.<br><em>Denetlenebilirlik.</em></h1>
+    <p class="dek">Her seçim bir tercihtir. Bu yüzden Politix tarafsız olduğunu iddia etmez; nasıl çalıştığını, boşlukların nerede olduğunu ve hataların nasıl düzeltildiğini açıkça gösterir.</p>
+    <div class="page-meta">
+      <span class="badge">Durum: {report.generatedAt}</span>
+      <span class="badge warn">{report.status}</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Yaklaşım</h2>
+        <ul class="list-clean">
+          <li><strong>1. Tarafsızlık rozeti yok.</strong> Bakış açımız olmadığını iddia etmiyoruz.</li>
+          <li><strong>2. Aynı kurallar.</strong> Tüm partiler/pozisyonlar için aynı sorular, aynı alanlar, aynı yer.</li>
+          <li><strong>3. Açık kaynaklar.</strong> Her olgusal iddia için kaynak, tarih ve bağlam gerekir.</li>
+          <li><strong>4. Görünür boşluklar.</strong> Eksik veriler gizlenmez, işaretlenir.</li>
+          <li><strong>5. Kamuya açık düzeltme.</strong> Hatalar belgelenir ve düzeltilir; sessizce silinmez.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Neyi kontrol edebilirsiniz?</h2>
+        <div class="metric-list" style="border-top:0;">
+          <div><span>KAYNAK KAPSAMI</span><b>{pct(report.sourceCoverage)}</b></div>
+          <div><span>PARTİLER / PROGRAMLAR</span><b>{report.partyCount} / {report.programCount}</b></div>
+          <div><span>BRIEF / ARGÜMAN</span><b>{report.briefCount} / {report.argumentCount}</b></div>
+          <div><span>LEHTE/ALEYHTE DENGESİ</span><b>{report.proContraBalance ?? "-"}</b></div>
+          <div><span>DIŞ BAĞLANTILAR</span><b>{report.externalConnections}</b></div>
+        </div>
+        <p class="footer-note">Dış bağlantı hedefi: 0. Kaynak kapsamı hedefi: yayınlanan içerik için %100.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Bu sayılar neyi gösterir (neyi göstermez)?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Gösterdikleri</h3>
+        <ul class="list-clean">
+          <li><strong>Kaynak kapsamı:</strong> en az bir birincil kaynağı olan giriş/iddiaların oranı.</li>
+          <li><strong>Lehte/aleyhte dengesi:</strong> sayı oranı (1,0 = eşit). İçerik kalitesi yine de ayrıca incelenmelidir.</li>
+          <li><strong>Konu kapsamı:</strong> tüm partilerin aynı şablonda yer alıp almadığı.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Göstermedikleri</h3>
+        <ul class="list-clean">
+          <li>bir metnin "tamamen tarafsız" olduğunu.</li>
+          <li>konu seçiminin bakış açısından bağımsız olduğunu.</li>
+          <li>bir kaynağın yalnızca bağlantı verildiği için doğru olduğunu.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">İçerik eleştirileri için: <a href="/tr/corrections/">Düzeltmeler</a>. Yöntem: <a href="/tr/method/">Yöntem</a>.</p>
+  </section>
+</Base>
