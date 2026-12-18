@@ -251,35 +251,52 @@ if ('serviceWorker' in navigator) {
   if (!els.length) return;
   const lang = document.documentElement.lang || 'de';
   const units = {
-    de: {d:'Tage', h:'Std.', today:'Heute', tomorrow:'Morgen'},
-    en: {d:'days', h:'hrs', today:'Today', tomorrow:'Tomorrow'},
-    fr: {d:'jours', h:'h', today:"Aujourd’hui", tomorrow:'Demain'},
-    tr: {d:'gün', h:'sa', today:'Bugün', tomorrow:'Yarın'},
-    es: {d:'días', h:'h', today:'Hoy', tomorrow:'Mañana'},
-    it: {d:'giorni', h:'h', today:'Oggi', tomorrow:'Domani'},
-    pl: {d:'dni', h:'godz.', today:'Dziś', tomorrow:'Jutro'},
-  }[lang] || {d:'days', h:'hrs', today:'Today', tomorrow:'Tomorrow'};
+    de: {d:'Tage', h:'Std.', m:'Min.', today:'Heute', tomorrow:'Morgen', prefix:'in '},
+    en: {d:'days', h:'hrs', m:'min', today:'Today', tomorrow:'Tomorrow', prefix:'in '},
+    fr: {d:'jours', h:'h', m:'min', today:"Aujourd'hui", tomorrow:'Demain', prefix:'dans '},
+    tr: {d:'gün', h:'sa', m:'dk', today:'Bugün', tomorrow:'Yarın', prefix:''},
+    es: {d:'días', h:'h', m:'min', today:'Hoy', tomorrow:'Mañana', prefix:'en '},
+    it: {d:'giorni', h:'h', m:'min', today:'Oggi', tomorrow:'Domani', prefix:'tra '},
+    pl: {d:'dni', h:'godz.', m:'min', today:'Dziś', tomorrow:'Jutro', prefix:'za '},
+  }[lang] || {d:'days', h:'hrs', m:'min', today:'Today', tomorrow:'Tomorrow', prefix:'in '};
+
+  const fmtFallback = (dateStr) => {
+    try {
+      return new Date(dateStr + 'T00:00:00').toLocaleDateString(lang || 'de', { day:'2-digit', month:'2-digit', year:'numeric' });
+    } catch { return dateStr; }
+  };
+
   const update = () => {
     const now = new Date();
     els.forEach((el) => {
       const dateStr = el.getAttribute('data-countdown-date');
       if (!dateStr) return;
       const target = new Date(dateStr + 'T00:00:00');
-      if (Number.isNaN(target.getTime())) return;
+      if (Number.isNaN(target.getTime())) { el.textContent = fmtFallback(dateStr); return; }
+
       const diffMs = target.getTime() - now.getTime();
-      const days = Math.floor(diffMs / 86400000);
-      if (diffMs < 0 && Math.abs(days) > 1) {
-        el.textContent = el.getAttribute('data-countdown-done') || '';
+      if (diffMs < 0) {
+        el.textContent = el.getAttribute('data-countdown-done') || fmtFallback(dateStr);
         return;
       }
-      if (days === 0) { el.textContent = units.today; return; }
-      if (days === 1) { el.textContent = units.tomorrow; return; }
-      if (days > 1) { el.textContent = days + ' ' + units.d; return; }
-      el.textContent = el.getAttribute('data-countdown-done') || '';
+
+      const totalMinutes = Math.floor(diffMs / 60000);
+      const days = Math.floor(totalMinutes / (60 * 24));
+      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+      const minutes = totalMinutes % 60;
+
+      if (days === 0 && hours === 0 && minutes === 0) { el.textContent = units.today; return; }
+      if (days === 0) {
+        el.textContent = units.prefix + hours + ' ' + units.h + ' ' + minutes + ' ' + units.m;
+        return;
+      }
+      if (days === 1 && hours === 0) { el.textContent = units.tomorrow; return; }
+      el.textContent = units.prefix + days + ' ' + units.d + ' ' + hours + ' ' + units.h + ' ' + minutes + ' ' + units.m;
     });
   };
+
   update();
-  setInterval(update, 60000);
+  setInterval(update, 30000);
 })();
 
 
