@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import report from "../../data/neutrality-report.json";
+const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
+---
+<Base lang="it" title="Neutralità - Politix" description="Come Politix rende verificabile la neutralità." altDe="/neutralitaet/" altEn="/en/neutrality/">
+  <section class="page-hero"><p class="kicker">FUNDAMENT</p><h1>Neutralità.<br><em>Verificabile.</em></h1><p class="dek">Nessuno è totalmente neutrale. Per questo Politix non usa un sigillo, ma regole, fonti visibili e correzioni pubbliche.</p></section>
+  <section class="content">
+    <div class="grid-2">
+      <div class="card"><h2>Cosa significa qui</h2><p>Neutralità non significa "senza prospettiva". Significa che selezione e presentazione possono essere controllate: stesse regole, fonti aperte, lacune visibili.</p></div>
+      <div class="card"><h2>Cosa non facciamo</h2><p>Nessuna raccomandazione di voto. Nessun punteggio ai partiti. Nessun titolo indignato. Nessuna incertezza nascosta.</p></div>
+    </div>
+    <div class="card" style="margin-top:24px;">
+      <h2>Stato attuale (automatico)</h2>
+      <div class="kv" style="margin-top:12px;">
+        <dt>Copertura delle fonti</dt><dd>{hasContent ? pct(report.sourceCoverage) : "-"}</dd>
+        <dt>Partiti / programmi</dt><dd>{report.partyCount || "-"} / {report.programCount || "-"}</dd>
+        <dt>Brief / argomenti</dt><dd>{report.briefCount || "-"} / {report.argumentCount || "-"}</dd>
+        <dt>Connessioni esterne al caricamento</dt><dd>{report.externalConnections}</dd>
+      </div>
+      <p class="footer-note">Stato dei dati: {report.generatedAt}. {report.status}</p>
+    </div>
+  </section>
+</Base>
