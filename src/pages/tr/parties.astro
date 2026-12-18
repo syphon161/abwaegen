@@ -56,7 +56,7 @@ const topics = [
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Kaynak: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
-          <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state →</a></p>
+          <p class="small"><a class="inline" href="#state-level">Eyalete göre eyalet teşkilatı / program seçin →</a></p>
           {p.sourceWarning && <p class="small note-warn">Kaynak notu: {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
             <p style="margin:0 0 6px 0;"><span class="badge warn">Anayasa Koruma Kurumu (BfV): sınıflandırıldı</span> <span class="small muted">{p.id==='afd' ? 'kesinleşmiş aşırı sağcı oluşum' : 'aşırı sağcı parti/oluşum'}{p.verfassungsschutz.date ? ' · durum: ' + p.verfassungsschutz.date : ''}</span></p>
@@ -66,21 +66,21 @@ const topics = [
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Seçim results (Federal election 2025, second vote)</summary>
-              <p class="small muted" style="margin-top:8px;">National: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Kaynak: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (official final result, 2025-02-23)</p>
+              <p class="small muted" style="margin-top:8px;">Ulusal: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Kaynak: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (resmî nihai sonuç, 23.02.2025)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
-                  <thead><tr><th>State</th><th>Result</th></tr></thead>
+                  <thead><tr><th>Eyalet</th><th>Sonuç</th></tr></thead>
                   <tbody>
                     {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1) + " %"}</td></tr>))}
                   </tbody>
                 </table>
               </div>
-              <p class="small muted" style="margin-top:8px;">Note: Second-vote shares. CDU/CSU combined nationally (CSU only in Bavaria, CDU in other states).</p>
+              <p class="small muted" style="margin-top:8px;">Not: İkinci oy payları. CDU/CSU ulusal düzeyde birlikte gösterilmiştir (CSU yalnızca Bavyera'da, CDU diğer eyaletlerde).</p>
             </details>
 
             <details class="result-box ltw-box">
-              <summary>Last state election by state (official source)</summary>
-              <p class="small muted" style="margin-top:8px;">Last state election per state with a link to the official result source. For party-specific percentages, use the linked official state election authority (authoritative source).</p>
+              <summary>Eyalete göre son eyalet seçimi (resmî kaynak)</summary>
+              <p class="small muted" style="margin-top:8px;">Her eyalet için son eyalet seçimi ve resmî sonuç kaynağı bağlantısı. Partiye özgü yüzdeler için bağlantısı verilen resmî eyalet seçim otoritesine bakın (esas kaynak).</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Seçim</th><th>Tarih</th><th>Resmî kaynak</th></tr></thead>
@@ -128,8 +128,8 @@ const topics = [
 
 
   <section class="content" style="border-top:1px solid var(--rule);">
-    <div class="section-index" id="state-level"><span>State level</span><span>Choose a state</span></div>
-    <h2 class="section-heading">State parties &amp; state election programs</h2>
+    <div class="section-index" id="state-level"><span>Eyalet düzeyi</span><span>Eyalet seçin</span></div>
+    <h2 class="section-heading">Eyalet teşkilatları ve eyalet seçim programları</h2>
     <p class="small muted" style="max-width:900px;">Select a state. You will see each party’s state branch/program link (source) and a note on differences from the federal program. Campaign focus points are shown only as verifiable/source-linked notes where no solid summary is available.</p>
 
     <div class="field" style="margin:14px 0;max-width:420px;">

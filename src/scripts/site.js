@@ -59,7 +59,7 @@ if ('serviceWorker' in navigator) {
   const menu = document.getElementById('lang-menu');
   if (!btn || !menu) return;
   const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
-  const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('a'); if(first) first.focus({preventScroll:true}); };
+  const open = () => { const sm=document.getElementById('settings-menu'); const sb=document.getElementById('settings-toggle'); if(sm){sm.hidden=true;} if(sb){sb.setAttribute('aria-expanded','false');} menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('a'); if(first) first.focus({preventScroll:true}); };
   btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
@@ -72,7 +72,7 @@ if ('serviceWorker' in navigator) {
   const menu = document.getElementById('settings-menu');
   if (!btn || !menu) return;
   const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
-  const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('button, a'); if(first) first.focus({preventScroll:true}); };
+  const open = () => { const lm=document.getElementById('lang-menu'); const lb=document.getElementById('lang-toggle'); if(lm){lm.hidden=true;} if(lb){lb.setAttribute('aria-expanded','false');} menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('button, a'); if(first) first.focus({preventScroll:true}); };
   btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
