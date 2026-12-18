@@ -14,16 +14,16 @@ Eine quelloffene Informations-Website für politische Themen und Wahlen in Deuts
 
 ---
 
-> **Unser Grundsatz:** Niemand ist völlig neutral. Deshalb behauptet Politix keine Neutralität als Label — sondern macht sie prüfbar.
+> **Unser Grundsatz:** Niemand ist völlig neutral. Deshalb behauptet Politix keine Neutralität als Label, sondern macht sie prüfbar.
 
 **Das Neutralitäts-Konzept (kurz):**
-1. **Kein Neutralitäts-Siegel** — Perspektive wird nicht geleugnet.
-2. **Gleiche Regeln** — gleicher Maßstab, gleiche Felder, gleicher Platz.
-3. **Offene Quellen** — jede Aussage mit Quelle, Datum, Kontext.
-4. **Sichtbare Lücken** — Fehlendes wird markiert, nicht versteckt.
-5. **Öffentliche Korrektur** — Fehler werden dokumentiert, nicht still gelöscht.
+1. **Kein Neutralitäts-Siegel:** Perspektive wird nicht geleugnet.
+2. **Gleiche Regeln:** gleicher Maßstab, gleiche Felder, gleicher Platz.
+3. **Offene Quellen:** jede Aussage mit Quelle, Datum, Kontext.
+4. **Sichtbare Lücken:** Fehlendes wird markiert, nicht versteckt.
+5. **Öffentliche Korrektur:** Fehler werden dokumentiert, nicht still gelöscht.
 
-Politix bereitet politische Informationen nachvollziehbar auf – ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sind mit Quellen, Datum und Prüfstatus verknüpft. Parteien und Positionen werden nach denselben Regeln dargestellt. Der Prüfstand ist öffentlich: [Neutralität prüfen](https://politix.syphon161.workers.dev/neutralitaet/).
+Politix bereitet politische Informationen nachvollziehbar auf - ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sind mit Quellen, Datum und Prüfstatus verknüpft. Parteien und Positionen werden nach denselben Regeln dargestellt. Der Prüfstand ist öffentlich: [Neutralität prüfen](https://politix.syphon161.workers.dev/neutralitaet/).
 
 ## Was drin ist
 

@@ -16,7 +16,7 @@ function leaderFor(state){
   const cdu = combined['CDU']||0; const csu = combined['CSU']||0;
   combined['CDU/CSU'] = +(cdu+csu).toFixed(1);
   delete combined['CDU']; delete combined['CSU'];
-  let best = {name:'—', value:0};
+  let best = {name:'-', value:0};
   for(const [name,value] of Object.entries(combined)){
     if((value||0) > best.value) best = {name, value:value||0};
   }
@@ -49,7 +49,7 @@ const svgW = offX*2 + maxC*cellW + (maxC-1)*gap;
 const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
 
 const winnerShort = (w) => {
-  if(!w) return '—';
+  if(!w) return '-';
   if(w.includes('Kein Wahlkreismandat')) return 'Kein Mandat';
   if(w === 'CDU') return 'CDU';
   if(w === 'CSU') return 'CSU';
@@ -60,7 +60,7 @@ const winnerShort = (w) => {
   return w;
 };
 ---
-<Base title="Wahlen — Politix" description="Wahltermine und amtliche Ergebnisse mit Primärquellen." active="wahlen">
+<Base title="Wahlen - Politix" description="Wahltermine und amtliche Ergebnisse mit Primärquellen." active="wahlen">
   <section class="page-hero">
     <p class="kicker">Wahlen</p>
     <h1>Termine und Ergebnisse.<br><em>Amtlich belegt.</em></h1>
@@ -138,7 +138,7 @@ const winnerShort = (w) => {
     <h2 class="section-heading">Erststimmen-Gewinner je Wahlkreis</h2>
     
     <div class="card" style="padding:18px;overflow:auto;margin:14px 0;">
-      <p class="small" style="margin:0 0 10px 0;"><strong>Schematische Wahlkreis-Karte (299 Wahlkreise)</strong> <span class="muted">— Farbe = Gewinner/Mandat (Erststimme, Zweitstimmendeckung). Keine exakte Geografie; reale amtliche Daten.</span></p>
+      <p class="small" style="margin:0 0 10px 0;"><strong>Schematische Wahlkreis-Karte (299 Wahlkreise)</strong> <span class="muted">- Farbe = Gewinner/Mandat (Erststimme, Zweitstimmendeckung). Keine exakte Geografie; reale amtliche Daten.</span></p>
       <img src="/images/btw2025-wahlkreise-map.svg" alt="Schematische Deutschlandkarte: Gewinner der 299 Wahlkreise bei der Bundestagswahl 2025 nach Erststimme/Mandatszuweisung" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;" />
       <div class="map-legend" aria-label="Legende Wahlkreiskarte" style="margin-top:10px;">
         <span><i class="dot" style="background:#2f5f93"></i>CDU</span>
@@ -149,7 +149,7 @@ const winnerShort = (w) => {
         <span><i class="dot" style="background:#b85a95"></i>Die Linke</span>
         <span><i class="dot" style="background:#999"></i>Kein Wahlkreismandat</span>
       </div>
-      <p class="small muted" style="margin-top:8px;">Offizielle geografische Karte: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin – Wahlkreiskarte/Wahlatlas</a>.</p>
+      <p class="small muted" style="margin-top:8px;">Offizielle geografische Karte: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin - Wahlkreiskarte/Wahlatlas</a>.</p>
     </div>
     <p class="small muted" style="max-width:900px;">Amtliche Wahlkreis-Ergebnisse (Erststimme, zugewiesenes Wahlkreismandat nach Zweitstimmendeckung). „Kein Wahlkreismandat“ bedeutet: kein Mandat nach der neuen Wahlrechtsregel zugewiesen. Quelle: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin Open Data (CSV, kerg.csv)</a> / <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Ergebnisse</a>.</p>
 

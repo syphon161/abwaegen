@@ -3,8 +3,8 @@ const set=(key,value)=>document.querySelectorAll(`[data-metric="${key}"]`).forEa
 const status=document.querySelector('#report-status');
 try {
  const hasContent=report.partyCount>0||report.programCount>0;
- set('sourceCoverage',hasContent?`${Math.round(report.sourceCoverage*100)} %`:'—');
- set('partyCount',report.partyCount||'—'); set('programCount',report.programCount||'—'); set('externalConnections',report.externalConnections);
+ set('sourceCoverage',hasContent?`${Math.round(report.sourceCoverage*100)} %`:'-');
+ set('partyCount',report.partyCount||'-'); set('programCount',report.programCount||'-'); set('externalConnections',report.externalConnections);
  status.textContent=hasContent?`Datenstand ${report.generatedAt} · ${report.status}`:'Noch keine redaktionell geprüften Inhalte · Kennzahlen folgen mit den ersten Belegen.';
 } catch { status.textContent='Der Neutralitäts-Report ist gerade nicht verfügbar.'; }
 const button=document.querySelector('#theme');
