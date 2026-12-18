@@ -24,7 +24,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       </div>
     </div>
     <aside class="balance-panel" aria-label="Zasada">
-      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Spokojna waga: obie szale na tym samym poziomie." width="480" height="360" loading="eager" /></div>
+      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Spokojna waga: obie szale na tym samym poziomie." width="480" height="360" loading="eager" decoding="async" /></div>
       <div class="scale-caption"><span>Te same zasady</span><span>Dla wszystkich</span></div>
       <p>Źródła, zasady i korekty są publicznie dostępne.</p>
     </aside>
@@ -42,7 +42,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       {latestBrief ? (
         <a class="teaser-main" href="/pl/brief/">
           <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
-          <h3>{latestBrief.title}</h3>
+          <h2 class="teaser-title">{latestBrief.title}</h2>
           <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Źródło: ${latestBrief.sources[0].label}` : "Źródło"}</p>
         </a>
       ) : (
@@ -54,7 +54,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       {nextElection ? (
         <a class="teaser-main" href="/pl/elections/">
           <p class="teaser-date">{fmtDate(nextElection.date)}</p>
-          <h3>{nextElection.name || nextElection.state}</h3>
+          <h2 class="teaser-title">{nextElection.name || nextElection.state}</h2>
           <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Zobacz wyniki">Ładowanie odliczania…</span></p>
         </a>
       ) : (
