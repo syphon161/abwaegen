@@ -46,7 +46,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Fonte: ${latestBrief.sources[0].label}` : "Fonte"}</p>
         </a>
       ) : (
-        <p class="teaser-meta">Nessun brief disponibile.</p>
+        <p class="teaser-meta state-empty">Nessun brief disponibile.</p>
       )}
     </div>
     <div class="teaser-card">
@@ -58,7 +58,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Vedi risultati">Caricamento conto alla rovescia…</span></p>
         </a>
       ) : (
-        <p class="teaser-meta">Nessuna data elettorale nei dati.</p>
+        <p class="teaser-meta state-empty">Nessuna data elettorale nei dati.</p>
       )}
     </div>
   </section>
