@@ -4,7 +4,7 @@
 
 ### Politik verstehen. Selbst entscheiden.
 
-**Neutral · Belegt · Prüfbar**
+**Nicht neutral behauptet. Prüfbar gemacht.**
 
 Eine quelloffene Informations-Website für politische Themen und Wahlen in Deutschland.
 
@@ -14,9 +14,16 @@ Eine quelloffene Informations-Website für politische Themen und Wahlen in Deuts
 
 ---
 
-> **Unser Grundsatz:** Perfekte Neutralität gibt es nicht. Deshalb machen wir unsere Methode prüfbar.
+> **Unser Grundsatz:** Niemand ist völlig neutral. Deshalb behauptet Politix keine Neutralität als Label — sondern macht sie prüfbar.
 
-Politix bereitet politische Informationen nachvollziehbar auf – ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sind mit Quellen, Datum und Prüfstatus verknüpft. Parteien und Positionen werden nach denselben Regeln dargestellt.
+**Das Neutralitäts-Konzept (kurz):**
+1. **Kein Neutralitäts-Siegel** — Perspektive wird nicht geleugnet.
+2. **Gleiche Regeln** — gleicher Maßstab, gleiche Felder, gleicher Platz.
+3. **Offene Quellen** — jede Aussage mit Quelle, Datum, Kontext.
+4. **Sichtbare Lücken** — Fehlendes wird markiert, nicht versteckt.
+5. **Öffentliche Korrektur** — Fehler werden dokumentiert, nicht still gelöscht.
+
+Politix bereitet politische Informationen nachvollziehbar auf – ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sind mit Quellen, Datum und Prüfstatus verknüpft. Parteien und Positionen werden nach denselben Regeln dargestellt. Der Prüfstand ist öffentlich: [Neutralität prüfen](https://politix.syphon161.workers.dev/neutralitaet/).
 
 ## Was drin ist
 
@@ -31,11 +38,11 @@ Politix bereitet politische Informationen nachvollziehbar auf – ohne Wahlempfe
 
 ## Prinzipien
 
+- **Prüfbarkeit statt Versprechen:** Neutralität wird nicht behauptet, sondern überprüfbar gemacht.
 - **Gleiche Regeln für alle:** einheitliches Raster/Formate.
 - **Quellen sichtbar:** Beleg, Datum, Prüfstatus direkt am Inhalt.
 - **Keine Wahlempfehlung:** Einordnung statt Empfehlung.
 - **Datensparsam:** keine Konten, kein Tracking, keine Werbung.
-- **KI transparent:** Entwürfe markiert, Veröffentlichung nur mit Quellenprüfung.
 - **Korrekturen öffentlich:** Änderungen/Fehler nachvollziehbar dokumentiert.
 
 ## Lokal entwickeln

@@ -7,18 +7,18 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
 <Base lang="en" title="Politix — Understand politics. Decide for yourself." description="Independent political information with sources. Brief, elections, parties, arguments and compass." active="" altDe="/" altEn="/en/">
   <section class="lead-grid">
     <div class="lead-main">
-      <p class="kicker">POLITICS, MADE VERIFIABLE</p>
+      <p class="kicker">NOT CLAIMING NEUTRALITY. MAKING IT VERIFIABLE.</p>
       <h1>Politics you can<br><em>verify.</em></h1>
-      <p class="dek">Decisions, programs and political costs — organized by source and explained with one consistent method. No ads. No tracking.</p>
+      <p class="dek">No one is perfectly neutral. So Politix doesn't rely on a promise — but on method: same rules, open sources, visible gaps, public corrections.</p>
       <div class="lead-actions">
         <a class="action-main" href="/en/brief/">Go to Daily Brief <span aria-hidden="true">↗</span></a>
-        <a class="action-text" href="/en/charter/">How we check ourselves <span aria-hidden="true">→</span></a>
+        <a class="action-text" href="/en/neutrality/">Check neutrality <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <aside class="balance-panel" aria-label="Principle">
       <img class="balance" src="/assets/waage.svg" alt="A calm scale: both pans level." width="440" height="320" loading="eager" />
       <div class="scale-caption"><span>SAME RULES</span><span>FOR ALL</span></div>
-      <p>Same questions for everyone. Sources you can read yourself.</p>
+      <p>No hidden editorial line. Sources, rules and mistakes are out in the open.</p>
     </aside>
   </section>
 
@@ -40,9 +40,9 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
   <section class="proof">
     <div class="proof-layout">
       <div>
-        <h2>Our checkpoint<br>is public.</h2>
-        <p>Metrics come from the published dataset. Missing data is marked as open — not hidden.</p>
-        <a class="under-link" href="/en/neutrality/">View method and report <span aria-hidden="true">↗</span></a>
+        <h2>Don't trust us.<br><em>Check us.</em></h2>
+        <p>Neutrality is not a badge. That's why Politix publishes metrics, source mix and gaps openly. What's missing is marked — not hidden.</p>
+        <a class="under-link" href="/en/neutrality/">Open the checkpoint <span aria-hidden="true">↗</span></a>
       </div>
       <div class="metric-list" aria-label="Metrics">
         <div><span>SOURCE COVERAGE (DEMO)</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
@@ -62,6 +62,19 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
       <a href="/en/parties/"><span>03</span><div><h3>Parties</h3><p>Programs in the same grid.</p></div><b aria-hidden="true">↗</b></a>
       <a href="/en/arguments/"><span>04</span><div><h3>Arguments</h3><p>Pro and contra with evidence.</p></div><b aria-hidden="true">↗</b></a>
       <a href="/en/compass/"><span>05</span><div><h3>Compass</h3><p>Compare positions, decide yourself.</p></div><b aria-hidden="true">↗</b></a>
+    </div>
+  </section>
+
+  <section class="honesty">
+    <p class="kicker">04 — PLAINLY SAID</p>
+    <h2>Perfect neutrality<br>does not exist.</h2>
+    <div>
+      <p>Even topic selection can shift perspective. That's why Politix doesn't claim neutrality as a label — it makes selection, sources, rules and corrections publicly verifiable.</p>
+      <a class="under-link" href="/en/corrections/">Report a bias <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="not-list">
+      <span>WHAT WE DON'T DO</span>
+      <p>No voting recommendation. No party rating. No opinion as news. No storage of your answers. No tracking.</p>
     </div>
   </section>
 </Base>
