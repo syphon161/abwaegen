@@ -185,6 +185,27 @@ const plUrl = altPl || urlFor('pl');
 const localeUrls: Record<Locale,string> = noindex
   ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/'}
   : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl};
+const homeLabel: Record<Locale,string> = {de:"Start",en:"Home",fr:"Accueil",tr:"Ana sayfa",es:"Inicio",it:"Home",pl:"Start"};
+const navLabels: Record<Locale, Record<string,string>> = {
+  de: {brief:"Daily Brief",wahlen:"Wahlen",parteien:"Parteien",argumente:"Argumente",wahlkompass:"Wahlkompass",neutrality:"Neutralität",rules:"Regeln",method:"Methodik",sources:"Quellen",corrections:"Korrekturen",imprint:"Impressum",privacy:"Datenschutz",accessibility:"Barrierefreiheit",ai:"KI-Transparenz",settings:"Einstellungen",about:"Über Abwägen",glossary:"Glossar",faq:"FAQ",learning:"Lernen",funding:"Finanzierung",education:"Bildung"},
+  en: {brief:"Daily Brief",wahlen:"Elections",parteien:"Parties",argumente:"Arguments",wahlkompass:"Compass",neutrality:"Neutrality",rules:"Rules",method:"Methodology",sources:"Sources",corrections:"Corrections",imprint:"Imprint",privacy:"Privacy",accessibility:"Accessibility",ai:"AI transparency",settings:"Settings",about:"About",glossary:"Glossary",faq:"FAQ",learning:"Learning",funding:"Funding",education:"Education"},
+  fr: {brief:"Brief quotidien",wahlen:"Élections",parteien:"Partis",argumente:"Arguments",wahlkompass:"Boussole",neutrality:"Neutralité",rules:"Règles",method:"Méthode",sources:"Sources",corrections:"Corrections",imprint:"Mentions légales",privacy:"Confidentialité",accessibility:"Accessibilité",ai:"Transparence IA",settings:"Réglages",about:"À propos",glossary:"Glossaire",faq:"FAQ",learning:"Apprendre",funding:"Financement",education:"Éducation"},
+  tr: {brief:"Günlük Özet",wahlen:"Seçimler",parteien:"Partiler",argumente:"Argümanlar",wahlkompass:"Pusula",neutrality:"Tarafsızlık",rules:"Kurallar",method:"Yöntem",sources:"Kaynaklar",corrections:"Düzeltmeler",imprint:"Künye",privacy:"Gizlilik",accessibility:"Erişilebilirlik",ai:"YZ şeffaflığı",settings:"Ayarlar",about:"Hakkında",glossary:"Sözlük",faq:"SSS",learning:"Öğrenme",funding:"Finansman",education:"Eğitim"},
+  es: {brief:"Brief diario",wahlen:"Elecciones",parteien:"Partidos",argumente:"Argumentos",wahlkompass:"Brújula",neutrality:"Neutralidad",rules:"Reglas",method:"Metodología",sources:"Fuentes",corrections:"Correcciones",imprint:"Aviso legal",privacy:"Privacidad",accessibility:"Accesibilidad",ai:"Transparencia de IA",settings:"Ajustes",about:"Sobre",glossary:"Glosario",faq:"FAQ",learning:"Aprender",funding:"Financiación",education:"Educación"},
+  it: {brief:"Brief quotidiano",wahlen:"Elezioni",parteien:"Partiti",argumente:"Argomenti",wahlkompass:"Bussola",neutrality:"Neutralità",rules:"Regole",method:"Metodo",sources:"Fonti",corrections:"Correzioni",imprint:"Note legali",privacy:"Privacy",accessibility:"Accessibilità",ai:"Trasparenza IA",settings:"Impostazioni",about:"Chi siamo",glossary:"Glossario",faq:"FAQ",learning:"Imparare",funding:"Finanziamento",education:"Educazione"},
+  pl: {brief:"Brief dzienny",wahlen:"Wybory",parteien:"Partie",argumente:"Argumenty",wahlkompass:"Kompas",neutrality:"Neutralność",rules:"Zasady",method:"Metoda",sources:"Źródła",corrections:"Korekty",imprint:"Impressum",privacy:"Prywatność",accessibility:"Dostępność",ai:"Transparentność AI",settings:"Ustawienia",about:"O projekcie",glossary:"Słownik",faq:"FAQ",learning:"Nauka",funding:"Finansowanie",education:"Edukacja"},
+};
+const pathParts = current.replace(/^\/(en|fr|tr|es|it|pl)\//,'/').replace(/^\/(en|fr|tr|es|it|pl)$/,'/').replace(/\/$/,'').split('/').filter(Boolean);
+const homeUrl = absolute(t.home);
+const breadcrumbItems = [
+  { "@type":"ListItem", position: 1, name: homeLabel[lang] || "Home", item: homeUrl }
+];
+if (pathParts.length > 0) {
+  const sectionKey = active || (Object.entries(t.paths).find(([,v]) => v === current)?.[0]) || '';
+  const sectionLabel = (sectionKey && navLabels[lang]?.[sectionKey]) || title.replace(/\s*[–-]\s*Abwägen\s*$/, '').trim() || pathParts[0];
+  const sectionUrl = absolute(current.endsWith('/') ? current : current + '/');
+  breadcrumbItems.push({ "@type":"ListItem", position: 2, name: sectionLabel, item: sectionUrl });
+}
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -214,6 +235,11 @@ const structuredData = {
       inLanguage: lang,
       about: { "@id": `${site.origin}/#organization` },
     },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl.href}#breadcrumb`,
+      itemListElement: breadcrumbItems
+    }
   ],
 };
 ---
