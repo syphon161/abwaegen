@@ -166,10 +166,28 @@ const localeUrls: Record<Locale,string> = {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl};
           ))}
         </div>
       </div>
-      <a class="icon-btn" href={t.paths.settings} aria-label={t.settings} title={t.settings}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-      </a>
-      <button id="theme" class="theme" type="button" aria-label={t.theme} aria-pressed="false">Hell</button>
+      <div class="lang-menu-wrap">
+        <button class="icon-btn" id="settings-toggle" type="button" aria-label={t.settings} aria-haspopup="menu" aria-expanded="false" title={t.settings}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <div class="lang-menu settings-menu" id="settings-menu" role="menu" aria-label={t.settings} hidden>
+          <div class="menu-section">
+            <p class="menu-label">{lang==='de' ? 'Darstellung' : lang==='en' ? 'Theme' : lang==='fr' ? 'Apparence' : 'Görünüm'}</p>
+            <button type="button" class="menu-action" id="menu-theme">{lang==='de' ? 'Hell/Dunkel wechseln' : lang==='en' ? 'Toggle light/dark' : lang==='fr' ? 'Clair/Sombre' : 'Açık/Koyu'}</button>
+          </div>
+          <div class="menu-section">
+            <p class="menu-label">{lang==='de' ? 'Textgröße' : lang==='en' ? 'Text size' : lang==='fr' ? 'Taille du texte' : 'Yazı boyutu'}</p>
+            <div class="menu-row">
+              <button type="button" class="menu-action" data-text-size="normal">A</button>
+              <button type="button" class="menu-action" data-text-size="large" style="font-size:1rem">A</button>
+              <button type="button" class="menu-action" data-text-size="xlarge" style="font-size:1.15rem">A</button>
+            </div>
+          </div>
+          <div class="menu-section">
+            <a role="menuitem" href={t.paths.settings} class="menu-link">{lang==='de' ? 'Alle Einstellungen' : lang==='en' ? 'All settings' : lang==='fr' ? 'Tous les paramètres' : 'Tüm ayarlar'}</a>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
   <nav class="primary-nav" aria-label={t.navLabel}>
