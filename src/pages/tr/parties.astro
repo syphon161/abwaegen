@@ -58,6 +58,11 @@ const topics = [
           <p class="small muted">Kaynak: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
           <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state →</a></p>
           {p.sourceWarning && <p class="small note-warn">Kaynak notu: {p.sourceWarning}</p>}
+          (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
+            <p style="margin:0 0 6px 0;"><span class="badge warn">Anayasa Koruma Kurumu (BfV): sınıflandırıldı</span> <span class="small muted">{p.id==='afd' ? 'kesinleşmiş aşırı sağcı oluşum' : 'aşırı sağcı parti/oluşum'}{p.verfassungsschutz.date ? ' · durum: ' + p.verfassungsschutz.date : ''}</span></p>
+            <p class="small" style="margin:0;">{p.id==='afd' ? "Almanya Federal Anayasa Koruma Kurumu (BfV), 02.05.2025 tarihinde AfD'yi federal düzeyde kesinleşmiş aşırı sağcı bir oluşum olarak sınıflandırdı. BfV gerekçe olarak özellikle özgür demokratik temel düzenle bağdaşmadığını değerlendirdiği etnik kökene dayalı bir halk anlayışını ve buna ilişkin açıklama/davranışları gösterdi. AfD daha önceki sınıflandırmalara karşı hukuki yollara başvurmuştur; hukuki durum mahkeme kararlarıyla değişebilir. Bu etiket, kurumun sınıflandırmasını yansıtır; Politix'in kendi değerlendirmesi değildir." : "Die Heimat (eski adıyla NPD), Almanya Federal Anayasa Koruma Kurumu (BfV) tarafından aşırı sağcı parti/oluşum olarak sınıflandırılmaktadır. Politix'te parti programı yalnızca partinin kendi pozisyonlarının kanıtı olarak bağlantılanır; tarafsız bir olgusal kaynak olarak kullanılmaz. Bu etiket, kurumun sınıflandırmasını yansıtır; Politix'in kendi değerlendirmesi değildir."}</p>
+            <p class="small muted" style="margin:8px 0 0 0;">Kaynak: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
+          </div>}`
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Seçim results (Federal election 2025, second vote)</summary>

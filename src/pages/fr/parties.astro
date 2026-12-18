@@ -58,6 +58,11 @@ const topics = [
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
           <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state →</a></p>
           {p.sourceWarning && <p class="small note-warn">Note sur la source : {p.sourceWarning}</p>}
+          (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
+            <p style="margin:0 0 6px 0;"><span class="badge warn">Renseignement intérieur (BfV) : classé</span> <span class="small muted">{p.id==='afd' ? "mouvement d'extrême droite confirmé" : "parti/mouvement d'extrême droite"}{p.verfassungsschutz.date ? ' · état : ' + p.verfassungsschutz.date : ''}</span></p>
+            <p class="small" style="margin:0;">{p.id==='afd' ? "L'Office fédéral de protection de la Constitution (BfV) a classé l'AfD comme mouvement d'extrême droite confirmé le 02/05/2025 (niveau fédéral). Le BfV invoque notamment une conception ethnique du peuple jugée incompatible avec l'ordre constitutionnel libéral et démocratique. L'AfD a contesté en justice des classements antérieurs ; la situation juridique peut évoluer. Cette mention reflète le classement de l'autorité, pas une évaluation propre à Politix." : "Die Heimat (anciennement NPD) est classée par l'Office fédéral de protection de la Constitution (BfV) comme parti/mouvement d'extrême droite. Sur Politix, son programme n'est utilisé que comme preuve de ses propres positions, pas comme source factuelle neutre. Cette mention reflète le classement de l'autorité, pas une évaluation propre à Politix."}</p>
+            <p class="small muted" style="margin:8px 0 0 0;">Source : <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
+          </div>}`
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Élection results (Federal election 2025, second vote)</summary>
