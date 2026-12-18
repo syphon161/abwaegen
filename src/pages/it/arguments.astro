@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import items from "../../data/arguments.json";
+const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); const m = t.match(/^([^:]+):/); return m ? m[1].trim() : t; }))];
 ---
 <Base lang="it" title="Arguments - Abwägen" description="Pro and contra with sources, costs, feasibility and fact-check notes." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
   <section class="page-hero">
@@ -17,9 +18,28 @@ import items from "../../data/arguments.json";
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
       <strong>Source mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Sources with a recognizable interest or framing are labeled transparently. <span class="muted">Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ verificato</span> = reviewed/mapped in the Abwägen process.</span>
     </div>
-    <div class="stack">
+    <div class="archive-controls" aria-label="Cerca" style="margin-bottom:20px;">
+      <label class="field" style="grid-column: span 2;">
+        <span>Cerca</span>
+        <input id="arg-search" type="search" placeholder="Cerca tema, termine o parola chiave …" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Tema</span>
+        <select id="arg-topic">
+          <option value="">Tutti i temi</option>
+          {topics.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </label>
+      <div class="field archive-actions">
+        <span>&nbsp;</span>
+        <button type="button" class="btn" id="arg-reset">Reimposta filtri</button>
+      </div>
+    </div>
+    <p class="small muted" id="arg-count" aria-live="polite" style="margin:-6px 0 16px;">{items.length} / {items.length}</p>
+
+    <div class="stack" id="arg-list">
       {items.map((item) => (
-        <article class="card" id={item.id}>
+        <article class="card arg-item" id={item.id} data-topic={((String(item.title||'').match(/^([^:]+):/)||[])[1]||String(item.title||'')).trim()} data-search={[item.title, item.context, item.costs, item.feasibility, item.factcheck, ...(item.pro||[]).map((p)=>p.claim), ...(item.contra||[]).map((cc)=>cc.claim)].join(' ').toLowerCase()}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.updatedAt}</span>
             <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "verificato" : item.status}</span>
@@ -63,5 +83,35 @@ import items from "../../data/arguments.json";
         </article>
       ))}
     </div>
+    <p class="small muted" id="arg-empty" hidden>Nessun tema corrisponde a questa ricerca/filtro.</p>
   </section>
+
+  <script is:inline>
+    (() => {
+      const search = document.getElementById('arg-search');
+      const topic = document.getElementById('arg-topic');
+      const reset = document.getElementById('arg-reset');
+      const count = document.getElementById('arg-count');
+      const empty = document.getElementById('arg-empty');
+      const cards = Array.from(document.querySelectorAll('.arg-item'));
+      function apply() {
+        const q = (search?.value || '').trim().toLowerCase();
+        const t = topic?.value || '';
+        let shown = 0;
+        cards.forEach((card) => {
+          const hay = (card.getAttribute('data-search') || '').toLowerCase();
+          const top = card.getAttribute('data-topic') || '';
+          const ok = (!q || hay.includes(q)) && (!t || top === t);
+          card.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (count) count.textContent = shown + " di " + cards.length + " temi";
+        if (empty) empty.hidden = shown !== 0;
+      }
+      search?.addEventListener('input', apply);
+      topic?.addEventListener('change', apply);
+      reset?.addEventListener('click', () => { if(search) search.value=''; if(topic) topic.value=''; apply(); search?.focus(); });
+      apply();
+    })();
+  </script>
 </Base>
