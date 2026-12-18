@@ -78,6 +78,8 @@ npm run fetch:brief
 
 Fehler oder mögliche Schieflagen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/politix/issues).
 
+Danke an [@silasnetwin](https://github.com/silasnetwin) für Issues und die erste PR.
+
 ## Lizenz
 
 Für dieses Repository ist derzeit noch keine Lizenz festgelegt.
