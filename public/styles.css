@@ -580,3 +580,22 @@ html.dark .process-dot{background:var(--color-bg-muted)}
 .teaser-meta{margin:10px 0 0;font-size:.84rem;color:var(--color-text-muted)}
 .countdown{font-variant-numeric:tabular-nums;color:var(--color-text);font-weight:600}
 @media(max-width:900px){.teaser-strip{grid-template-columns:1fr;padding:18px}.teaser-card{padding:16px 0}.teaser-card + .teaser-card{border-left:0;border-top:1px solid var(--color-border);padding-left:0}}
+
+/* FAQ */
+.faq{padding:56px 24px 52px;border-bottom:1px solid var(--color-border);max-width:var(--max);margin:0 auto}
+.faq-list{margin-top:20px;border-top:1px solid var(--color-border)}
+.faq-item{border-bottom:1px solid var(--color-border);padding:0}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;font-size:1rem;font-weight:600;color:var(--color-text)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--color-text)}
+.faq-q{max-width:60ch}
+.faq-icon{flex:0 0 auto;width:18px;height:18px;position:relative;color:var(--color-text-muted)}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;background:currentColor;border-radius:1px;transition:transform var(--transition-fast),opacity var(--transition-fast)}
+.faq-icon::before{top:8px;left:2px;right:2px;height:1.5px}
+.faq-icon::after{left:8px;top:2px;bottom:2px;width:1.5px}
+.faq-item[open] .faq-icon::after{transform:scaleY(0);opacity:0}
+.faq-a{padding:0 34px 20px 0}
+.faq-a p{margin:0;color:var(--color-text-soft);font-size:.95rem;line-height:1.75;max-width:70ch}
+.faq-a a{text-decoration:underline;text-underline-offset:3px}
+.faq-item summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
+@media(max-width:700px){.faq{padding:44px 18px 40px}.faq-a{padding-right:0}}
