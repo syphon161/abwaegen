@@ -9,7 +9,7 @@ const briefItems = (briefData.items || briefData || []).slice().sort((a,b)=>Stri
 const latestBrief = briefItems[0];
 const electionsAll = (Array.isArray(landtagswahlen) ? landtagswahlen : (landtagswahlen.items||[])).filter((x)=>x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
 const today = new Date().toISOString().slice(0,10);
-const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || electionsAll.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
 <Base altTr="/tr/" altFr="/fr/" lang="tr" title="Abwägen - Siyaseti anlayın. Kararınızı kendiniz verin." description="Kaynaklı bağımsız siyasi bilgi. Brief, seçimler, partiler, argümanlar ve pusula." active="" altDe="/" altEn="/en/">
