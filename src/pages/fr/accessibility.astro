@@ -1,16 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="fr" title="Accessibilité - Abwägen" description="Déclaration d'accessibilité et limites connues." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
-  <section class="page-hero"><p class="kicker">JURIDIQUE</p><h1>Accessibilité.</h1></section>
+<Base lang="fr" title="Accessibilité - Abwägen" description="Déclaration d’accessibilité et état actuel." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
+  <section class="page-hero">
+    <p class="kicker">ACCÈS</p>
+    <h1>Accessibilité.</h1>
+    <p class="dek">Abwägen doit être utilisable par le plus grand nombre. Cette page présente l’état actuel et les limites connues.</p>
+  </section>
   <section class="content prose">
-    <p>Abwägen vise une utilisation simple, lisible et accessible sur mobile et ordinateur.</p>
+    <h2>État (revue interne, 18/12/2026)</h2>
+    <p>Référence : WCAG 2.2 (niveau AA) et BITV 2.0 selon le contexte. Une revue interne a été faite ; un audit externe complet reste à faire.</p>
+
+    <h2>Mis en place / vérifié</h2>
     <ul>
-      <li>Structure sémantique (titres, repères, tableaux).</li>
-      <li>Navigation au clavier et états de focus visibles.</li>
-      <li>Pas de dépendance au suivi ni à des scripts externes.</li>
-      <li>Réglages locaux pour le thème et la taille du texte.</li>
+      <li>Lien d’évitement vers le contenu principal, visible au focus.</li>
+      <li>Repères et structure : en-tête, navigation, main (id="main"), pied de page, titres clairs.</li>
+      <li>Clavier : liens/boutons/FAQ (details/summary natif), menus et bouton mobile utilisables au clavier.</li>
+      <li>Focus visible : styles :focus-visible cohérents pour les éléments interactifs.</li>
+      <li>Contraste : couleurs texte/UI ciblant WCAG AA (clair/sombre), plus mode contraste élevé dans les réglages.</li>
+      <li>Taille du texte réglable (A-/A/A+) ; mode sombre suit le système par défaut.</li>
+      <li>Mouvement réduit : animations/transitions respectent prefers-reduced-motion.</li>
+      <li>Images : images informatives avec texte alternatif (ex. balance), icônes décoratives en aria-hidden.</li>
+      <li>Langue : attribut lang par page ; sélecteur de langue disponible.</li>
     </ul>
-    <p>Si vous rencontrez un obstacle d'accessibilité, merci de le signaler via <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+
+    <h2>Limites connues</h2>
+    <ul>
+      <li>Pas encore d’audit externe WCAG/BITV complet.</li>
+      <li>Certaines pages riches en données ne sont pas encore entièrement traduites dans toutes les langues.</li>
+      <li>Les signalements d’accessibilité sont traités en priorité et corrigés de façon transparente.</li>
+    </ul>
+
+    <h2>Signaler un problème</h2>
+    <p>Signaler un obstacle : <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">ouvrir une issue GitHub</a> ou utiliser la <a href="/fr/corrections/">page corrections</a>.</p>
   </section>
 </Base>
