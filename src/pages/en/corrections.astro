@@ -3,8 +3,78 @@ import Base from "../../layouts/Base.astro";
 import changelog from "../../data/changelog.json";
 const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 ---
-<Base lang="en" title="Corrections & Changelog ? Politix" description="Public corrections and changelog." altDe="/korrekturen/" altEn="/en/corrections/">
-  <section class="page-hero"><p class="kicker">TRANSPARENCY</p><h1>Corrections are<br><em>public.</em></h1><p class="dek">Mistakes happen. What matters is visible correction with date, reason and status.</p></section>
-  <section class="content"><div class="card"><h2>Report an issue</h2><p>Found an error or possible bias? Report it with page link, description and (if possible) a better primary source.</p><p><a href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a></p></div></section>
-  <section class="content"><h2 class="section-title">Changelog</h2><div class="stack">{sorted.map((entry) => (<article class="card"><div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{entry.date}</span><span class="tag">{entry.type}</span><span class="tag">{entry.area}</span></div><h3>{entry.title}</h3><p>{entry.details}</p></article>))}</div></section>
+<Base lang="en" title="Corrections & Feedback — Politix" description="Report errors, give feedback, view changelog." altDe="/korrekturen/" altEn="/en/corrections/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENCY</p>
+    <h1>Corrections are<br><em>public.</em></h1>
+    <p class="dek">No one is perfectly neutral. That's why Politix depends on feedback and constructive criticism — so errors, gaps and bias can become visible.</p>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Report an error or bias</h2>
+        <p>The most helpful report includes the page link, a short description, and (if possible) a better primary source.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a>
+          <a class="btn" href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">View open issues</a>
+        </div>
+        <p class="footer-note">GitHub is preferred because reports stay public and traceable.</p>
+      </div>
+      <div class="card">
+        <h2>Why feedback matters</h2>
+        <ul class="list-clean">
+          <li><strong>Verifiability needs review.</strong> Sources can be misread.</li>
+          <li><strong>Selection can be skewed.</strong> Same rules don't prevent every gap.</li>
+          <li><strong>Criticism improves the project.</strong> Substantive objections are welcome.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="card">
+      <h2>Contact form (demo)</h2>
+      <p class="small muted">This form is a placeholder and does not actually send a message yet. For real reports, please use GitHub Issues.</p>
+      <form id="contact-form" class="stack" style="margin-top:14px;">
+        <div class="field"><label for="name">Name (optional)</label><input id="name" name="name" type="text" autocomplete="name" /></div>
+        <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="page">Affected page / link (optional)</label><input id="page" name="page" type="text" placeholder="e.g. /en/parties/" /></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="What did you notice? If possible, include a source."></textarea></div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Send message</button>
+          <a class="btn" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Use GitHub issue instead</a>
+        </div>
+        <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Changelog</h2>
+    <div class="stack">
+      {sorted.map((entry) => (
+        <article class="card">
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{entry.date}</span><span class="tag">{entry.type}</span><span class="tag">{entry.area}</span>
+            <span class={`status-pill ${entry.status === 'veröffentlicht' ? 'done' : 'open'}`}>{entry.status === 'veröffentlicht' ? 'published' : entry.status}</span>
+          </div>
+          <h3>{entry.title}</h3>
+          <p>{entry.details}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.textContent = 'Email sent (demo)'; btn.setAttribute('disabled', 'true'); }
+      if (status) status.textContent = 'Email sent (demo): Thanks! This is only a preview confirmation — nothing was actually delivered yet. Please use a GitHub issue for real reports.';
+      form.reset();
+    });
+  </script>
 </Base>
