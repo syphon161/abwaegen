@@ -182,7 +182,9 @@ const trUrl = altTr || urlFor('tr');
 const esUrl = altEs || urlFor('es');
 const itUrl = altIt || urlFor('it');
 const plUrl = altPl || urlFor('pl');
-const localeUrls: Record<Locale,string> = {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl};
+const localeUrls: Record<Locale,string> = noindex
+  ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/'}
+  : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl};
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -231,14 +233,18 @@ const structuredData = {
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preload" href="/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="alternate" hreflang="de" href={absolute(deUrl)} />
-  <link rel="alternate" hreflang="en" href={absolute(enUrl)} />
-  <link rel="alternate" hreflang="fr" href={absolute(frUrl)} />
-  <link rel="alternate" hreflang="tr" href={absolute(trUrl)} />
-  <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
-  <link rel="alternate" hreflang="it" href={absolute(itUrl)} />
-  <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
-  <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
+  {!noindex && (
+    <>
+      <link rel="alternate" hreflang="de" href={absolute(deUrl)} />
+      <link rel="alternate" hreflang="en" href={absolute(enUrl)} />
+      <link rel="alternate" hreflang="fr" href={absolute(frUrl)} />
+      <link rel="alternate" hreflang="tr" href={absolute(trUrl)} />
+      <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
+      <link rel="alternate" hreflang="it" href={absolute(itUrl)} />
+      <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
+      <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
+    </>
+  )}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Abwägen" />
   <meta property="og:locale" content={localeMap[lang]} />
