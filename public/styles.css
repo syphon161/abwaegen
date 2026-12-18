@@ -313,3 +313,10 @@ html.dark .action-main:hover{background:#fff;color:#14181d;box-shadow:0 8px 18px
 html.dark .action-secondary{border-color:#4a5562;color:var(--ink)}
 html.dark .action-secondary:hover{background:#1f2730;border-color:#7a8795;color:var(--ink)}
 html.dark .action-secondary:active{background:#1a2129}
+
+/* Trust bar */
+.trust-bar{max-width:var(--max);margin:0 auto;padding:14px 24px;border-bottom:1px solid var(--rule);display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+.trust-bar span{font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+.trust-bar span::before{content:"";width:4px;height:4px;border-radius:50%;background:#9aa3ad;flex:0 0 auto}
+.trust-bar span:first-child::before{display:none}
+@media(max-width:760px){.trust-bar{padding:12px 18px;gap:8px 16px}.trust-bar span:first-child::before{display:inline-block}}
