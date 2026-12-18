@@ -6,9 +6,9 @@ import compass from "../data/compass.json";
   <section class="page-hero">
     <p class="kicker">Wahlkompass</p>
     <h1>Vergleichen.<br><em>Selbst urteilen.</em></h1>
-    <p class="dek">Beantworte ein paar Aussagen und sieh, wo du bei diesen Demo-Fragen Nähe oder Distanz siehst. Keine Wahlempfehlung.</p>
+    <p class="dek">Beantworte ein paar Aussagen und sieh, wo deine Antworten bei diesen Thesen näher dran liegen oder abweichen. Keine Wahlempfehlung.</p>
     <div class="page-meta">
-      <span class="badge warn">Lernwerkzeug</span>
+      <span class="badge">Keine Wahlempfehlung</span>
       <span class="badge">Lokal im Browser</span>
       <span class="badge">{compass.questions.length} Fragen</span>
     </div>
@@ -46,7 +46,7 @@ import compass from "../data/compass.json";
 
   <section class="content" aria-live="polite" aria-label="Ergebnis">
     <h2 class="section-title">Ergebnis (Näherung)</h2>
-    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit den Demo-Positionen. Höher = mehr Übereinstimmung bei diesen Fragen. Das ist keine Empfehlung.</p>
+    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit den hinterlegten Positions-Näherungen. Höher = mehr Übereinstimmung bei diesen Thesen. Das ist keine Empfehlung.</p>
     <div id="results" class="stack"></div>
   </section>
 
@@ -64,7 +64,7 @@ import compass from "../data/compass.json";
             <span class="muted">${s.pct}% Übereinstimmung</span>
           </div>
           <div class="result-bar" aria-hidden="true"><span style="width:${s.pct}%"></span></div>
-          <p class="small muted" style="margin-top:10px;">Basiert auf ${answered} beantworteten Frage(n). Demo-Positionen, keine offiziellen Antworten.</p>
+          <p class="small muted" style="margin-top:10px;">Basiert auf ${answered} beantworteten Frage(n). Vereinfachte Positions-N?herungen, keine offiziellen Parteiantworten.</p>
         </div>
       `).join('');
     }

@@ -1,7 +1,7 @@
 {
-  "title": "Wahlkompass (Demo)",
+  "title": "Wahlkompass",
   "version": "2026-12-18",
-  "note": "Dieser Kompass ist ein Lernwerkzeug. Er gibt keine Wahlempfehlung. Antworten werden nur im Browser verarbeitet und nicht gespeichert.",
+  "note": "Der Wahlkompass hilft dir, Positionen zu vergleichen. Er gibt keine Wahlempfehlung. Antworten werden nur im Browser verarbeitet und nicht gespeichert.",
   "topics": ["wirtschaft", "migration", "klima", "soziales"],
   "questions": [
     { "id": "q1", "topic": "wirtschaft", "text": "Der Staat soll Unternehmen stärker entlasten, auch wenn dafür weniger Spielraum für neue Ausgaben bleibt." },
@@ -26,5 +26,5 @@
     { "id": "linke", "name": "Die Linke", "positions": { "q1": -2, "q2": -2, "q3": 2, "q4": 2, "q5": 2, "q6": -1 } },
     { "id": "afd", "name": "AfD", "positions": { "q1": 2, "q2": 2, "q3": -2, "q4": -1, "q5": -1, "q6": 1 } }
   ],
-  "disclaimer": "Demo-Positionen: vereinfachte Näherungen für Lernzwecke, keine offiziellen Parteiantworten. Für eine echte Entscheidung lies die verlinkten Programme."
+  "disclaimer": "Die hinterlegten Positionen sind vereinfachte Näherungen auf Basis öffentlicher Programmatik und keine offiziellen Antworten der Parteien. Für eine Entscheidung lies die verlinkten Programme."
 }

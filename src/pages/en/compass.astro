@@ -6,9 +6,9 @@ import compass from "../../data/compass.json";
   <section class="page-hero">
     <p class="kicker">Compass</p>
     <h1>Compare.<br><em>Decide for yourself.</em></h1>
-    <p class="dek">Answer a few statements and see overlap on these demo questions. No voting recommendation.</p>
+    <p class="dek">Answer a few statements and see where your answers align or differ on these topics. No voting recommendation.</p>
     <div class="page-meta">
-      <span class="badge warn">Learning tool</span>
+      <span class="badge">No recommendation</span>
       <span class="badge">Local in your browser</span>
       <span class="badge">{compass.questions.length} questions</span>
     </div>
@@ -46,7 +46,7 @@ import compass from "../../data/compass.json";
 
   <section class="content" aria-live="polite" aria-label="Result">
     <h2 class="section-title">Result (approximation)</h2>
-    <p class="small muted">Shows overlap between your answers and demo positions. Higher = more overlap on these questions. This is not a recommendation.</p>
+    <p class="small muted">Shows overlap between your answers and the listed position approximations. Higher = more overlap on these statements. This is not a recommendation.</p>
     <div id="results" class="stack"></div>
   </section>
 
@@ -64,7 +64,7 @@ import compass from "../../data/compass.json";
             <span class="muted">${s.pct}% overlap</span>
           </div>
           <div class="result-bar" aria-hidden="true"><span style="width:${s.pct}%"></span></div>
-          <p class="small muted" style="margin-top:10px;">Based on ${answered} answered question(s). Demo positions, not official answers.</p>
+          <p class="small muted" style="margin-top:10px;">Based on ${answered} answered question(s). Simplified position approximations, not official party answers.</p>
         </div>
       `).join('');
     }

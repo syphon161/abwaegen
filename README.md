@@ -29,11 +29,11 @@ Politix bereitet politische Informationen nachvollziehbar auf – ohne Wahlempfe
 
 | Bereich | Status |
 | --- | --- |
-| **Daily Brief** | Datengetriebene Briefings mit Primärquellen/Prüfstatus (Demo-Daten + Draft-Adapter für DIP). |
+| **Daily Brief** | Kuratierte Briefings mit Primärquellen, Datum und Prüfstatus (inkl. DIP-Adapter). |
 | **Wahlen** | Termine/Ergebnisse mit amtlichen Quellenlinks. |
 | **Parteien** | Vergleich im gleichen Raster mit Programm-Links. |
 | **Argumente** | Pro/Contra mit Quellen und Zitier-Export (Text/BibTeX/CSL-JSON). |
-| **Wahlkompass** | Lokales Lernwerkzeug, keine Empfehlung, keine Speicherung. |
+| **Wahlkompass** | Lokaler Vergleich auf Basis von Thesen: keine Empfehlung, keine Speicherung. |
 | **Transparenz** | Charta, Methodik, Quellen, Neutralitäts-Report, Korrektur-/Änderungsverlauf, KI-Transparenz. |
 
 ## Prinzipien
@@ -61,7 +61,7 @@ npm run lint:neutrality
 npm run report:neutrality
 ```
 
-Optionaler Quellen-Draft (Issue #2, überschreibt keine veröffentlichten Daten):
+Optionaler Quellenimport als Entwurfsdatei (überschreibt keine veröffentlichten Daten):
 
 ```bash
 npm run fetch:brief
@@ -76,7 +76,7 @@ npm run fetch:brief
 
 ## Status / offene Punkte
 
-- Inhalte sind als **Prototyp** gekennzeichnet, bis redaktionell final geprüft.
+- Inhalte sind quellenbasiert veröffentlicht und werden laufend aktualisiert/korrigiert.
 - Automatische Live-Anbindung amtlicher Feeds ist als Workflow/Adapter vorbereitet, aber noch kein vollständig redaktioneller Auto-Publish.
 - Externes WCAG-Audit steht noch aus (Selbstprüfung dokumentiert).
 - Impressum/Betreiberangaben müssen vor produktivem Betrieb vervollständigt werden.

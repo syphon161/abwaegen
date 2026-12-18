@@ -1,75 +1,75 @@
----
+﻿---
 import Base from "../layouts/Base.astro";
 import report from "../data/neutrality-report.json";
 const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
-const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "â€”");
 ---
-<Base title="Politix — Politik verstehen. Selbst entscheiden." description="Unabhängige politische Informationen mit Quellen. Brief, Wahlen, Parteien, Argumente und Wahlkompass." active="">
+<Base title="Politix â€” Politik verstehen. Selbst entscheiden." description="UnabhÃ¤ngige politische Informationen mit Quellen. Brief, Wahlen, Parteien, Argumente und Wahlkompass." active="">
   <section class="lead-grid">
     <div class="lead-main">
-      <p class="kicker">Nicht neutral behauptet. Prüfbar gemacht.</p>
-      <h1>Politik, die sich<br><em>belegen lässt.</em></h1>
-      <p class="dek">Niemand ist völlig neutral. Deshalb setzt Politix nicht auf ein Versprechen, sondern auf Methode: gleiche Regeln, offene Quellen, sichtbare Lücken, öffentliche Korrekturen.</p>
+      <p class="kicker">Nicht neutral behauptet. PrÃ¼fbar gemacht.</p>
+      <h1>Politik, die sich<br><em>belegen lÃ¤sst.</em></h1>
+      <p class="dek">Niemand ist vÃ¶llig neutral. Deshalb setzt Politix nicht auf ein Versprechen, sondern auf Methode: gleiche Regeln, offene Quellen, sichtbare LÃ¼cken, Ã¶ffentliche Korrekturen.</p>
       <div class="lead-actions">
-        <a class="action-main" href="/brief/">Zum Daily Brief <span aria-hidden="true">↗</span></a>
-        <a class="action-text" href="/neutralitaet/">Neutralität prüfen <span aria-hidden="true">→</span></a>
+        <a class="action-main" href="/brief/">Zum Daily Brief <span aria-hidden="true">â†—</span></a>
+        <a class="action-text" href="/neutralitaet/">NeutralitÃ¤t prÃ¼fen <span aria-hidden="true">â†’</span></a>
       </div>
     </div>
     <aside class="balance-panel" aria-label="Grundsatz">
-      <img class="balance" src="/assets/waage.svg" alt="Eine ruhige Waage: beide Waagschalen auf gleicher Höhe." width="480" height="360" loading="eager" />
-      <div class="scale-caption"><span>GLEICHE REGELN</span><span>FÜR ALLE</span></div>
+      <img class="balance" src="/assets/waage.svg" alt="Eine ruhige Waage: beide Waagschalen auf gleicher HÃ¶he." width="480" height="360" loading="eager" />
+      <div class="scale-caption"><span>GLEICHE REGELN</span><span>FÃœR ALLE</span></div>
       <p>Keine versteckte Redaktion. Quellen, Regeln und Fehler sind offen einsehbar.</p>
     </aside>
   </section>
 
   <section class="manifesto">
     <div class="manifesto-head">
-      <h2>Keine Abkürzungen<br>zur Meinung.</h2>
-      <p>Politische Orientierung entsteht nicht durch große Versprechen, sondern durch nachvollziehbare Arbeit. Darum zeigen wir, wie Informationen ausgewählt, geordnet und geprüft werden.</p>
+      <h2>Keine AbkÃ¼rzungen<br>zur Meinung.</h2>
+      <p>Politische Orientierung entsteht nicht durch groÃŸe Versprechen, sondern durch nachvollziehbare Arbeit. Darum zeigen wir, wie Informationen ausgewÃ¤hlt, geordnet und geprÃ¼ft werden.</p>
     </div>
     <div class="principles">
-      <article><span class="principle-no">01</span><h3>Gleiche Fläche</h3><p>Parteien und Argumente bekommen dasselbe Format und denselben Raum.</p></article>
-      <article><span class="principle-no">02</span><h3>Offene Belege</h3><p>Aussagen führen zu Quelle, Datum und — wo relevant — Fundstelle.</p></article>
+      <article><span class="principle-no">01</span><h3>Gleiche FlÃ¤che</h3><p>Parteien und Argumente bekommen dasselbe Format und denselben Raum.</p></article>
+      <article><span class="principle-no">02</span><h3>Offene Belege</h3><p>Aussagen fÃ¼hren zu Quelle, Datum und â€” wo relevant â€” Fundstelle.</p></article>
       <article><span class="principle-no">03</span><h3>Keine Empfehlung</h3><p>Wir ordnen Positionen ein. Deine Wahl bleibt deine Entscheidung.</p></article>
       <article><span class="principle-no">04</span><h3>Privat gedacht</h3><p>Keine Konten, keine Werbung, kein Tracking. Antworten bleiben lokal.</p></article>
-      <article><span class="principle-no">05</span><h3>KI mit Etikett</h3><p>Maschinelle Entwürfe werden sichtbar markiert und belegt.</p></article>
-      <article><span class="principle-no">06</span><h3>Korrektur gehört dazu</h3><p>Fehler und mögliche Schieflagen bekommen einen öffentlichen Weg zurück.</p></article>
+      <article><span class="principle-no">05</span><h3>KI mit Etikett</h3><p>Maschinelle EntwÃ¼rfe werden sichtbar markiert und belegt.</p></article>
+      <article><span class="principle-no">06</span><h3>Korrektur gehÃ¶rt dazu</h3><p>Fehler und mÃ¶gliche Schieflagen bekommen einen Ã¶ffentlichen Weg zurÃ¼ck.</p></article>
     </div>
   </section>
 
   <section class="proof">
     <div class="proof-layout">
       <div>
-        <h2>Vertrau uns nicht.<br><em>Prüf uns.</em></h2>
-        <p>Neutralität ist kein Siegel. Deshalb veröffentlicht Politix Kennzahlen, Quellenmix und Lücken offen. Was fehlt, wird markiert — nicht versteckt.</p>
-        <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <span aria-hidden="true">↗</span></a>
+        <h2>Vertrau uns nicht.<br><em>PrÃ¼f uns.</em></h2>
+        <p>NeutralitÃ¤t ist kein Siegel. Deshalb verÃ¶ffentlicht Politix Kennzahlen, Quellenmix und LÃ¼cken offen. Was fehlt, wird markiert â€” nicht versteckt.</p>
+        <a class="under-link" href="/neutralitaet/">PrÃ¼fstand Ã¶ffnen <span aria-hidden="true">â†—</span></a>
       </div>
       <div class="metric-list" aria-label="Kennzahlen">
-        <div><span>Belegte Einträge (Demo)</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
-        <div><span>Parteien / Programme</span><b>{report.partyCount || "—"} / {report.programCount || "—"}</b></div>
-        <div><span>Briefs / Argumente</span><b>{report.briefCount || "—"} / {report.argumentCount || "—"}</b></div>
+        <div><span>Belegte Einträge</span><b>{hasContent ? pct(report.sourceCoverage) : "â€”"}</b></div>
+        <div><span>Parteien / Programme</span><b>{report.partyCount || "â€”"} / {report.programCount || "â€”"}</b></div>
+        <div><span>Briefs / Argumente</span><b>{report.briefCount || "â€”"} / {report.argumentCount || "â€”"}</b></div>
         <div><span>Externe Verbindungen beim Laden</span><b>{report.externalConnections}</b></div>
-        <small>Datenstand {report.generatedAt} · {report.status}</small>
+        <small>Datenstand {report.generatedAt} Â· {report.status}</small>
       </div>
     </div>
   </section>
 
   <section class="modules-section">
-    <h2 class="section-heading">Fünf Wege, genauer hinzusehen.</h2>
+    <h2 class="section-heading">FÃ¼nf Wege, genauer hinzusehen.</h2>
     <div class="module-row">
-      <a href="/brief/"><span>01</span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist — mit Quelle.</p></div><b aria-hidden="true">↗</b></a>
-      <a href="/wahlen/"><span>02</span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p></div><b aria-hidden="true">↗</b></a>
-      <a href="/parteien/"><span>03</span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p></div><b aria-hidden="true">↗</b></a>
-      <a href="/argumente/"><span>04</span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p></div><b aria-hidden="true">↗</b></a>
-      <a href="/wahlkompass/"><span>05</span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p></div><b aria-hidden="true">↗</b></a>
+      <a href="/brief/"><span>01</span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist â€” mit Quelle.</p></div><b aria-hidden="true">â†—</b></a>
+      <a href="/wahlen/"><span>02</span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p></div><b aria-hidden="true">â†—</b></a>
+      <a href="/parteien/"><span>03</span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p></div><b aria-hidden="true">â†—</b></a>
+      <a href="/argumente/"><span>04</span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p></div><b aria-hidden="true">â†—</b></a>
+      <a href="/wahlkompass/"><span>05</span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p></div><b aria-hidden="true">â†—</b></a>
     </div>
   </section>
 
   <section class="honesty">
-    <h2>Perfekte Neutralität<br>gibt es nicht.</h2>
+    <h2>Perfekte NeutralitÃ¤t<br>gibt es nicht.</h2>
     <div>
-      <p>Schon die Auswahl von Themen kann Perspektiven verschieben. Genau deshalb behauptet Politix keine Neutralität als Label — sondern macht Auswahl, Quellen, Regeln und Korrekturen öffentlich prüfbar.</p>
-      <a class="under-link" href="/korrekturen/">Eine Schieflage melden <span aria-hidden="true">↗</span></a>
+      <p>Schon die Auswahl von Themen kann Perspektiven verschieben. Genau deshalb behauptet Politix keine NeutralitÃ¤t als Label â€” sondern macht Auswahl, Quellen, Regeln und Korrekturen Ã¶ffentlich prÃ¼fbar.</p>
+      <a class="under-link" href="/korrekturen/">Eine Schieflage melden <span aria-hidden="true">â†—</span></a>
     </div>
     <div class="not-list">
       <span>WAS WIR NICHT TUN</span>

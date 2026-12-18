@@ -1,23 +1,23 @@
----
+﻿---
 import Base from "../layouts/Base.astro";
 import items from "../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base title="Daily Brief — Politix" description="Kurze politische Einordnung mit Primärquellen, Datum und Prüfstatus." active="brief">
+<Base title="Daily Brief â€” Politix" description="Kurze politische Einordnung mit PrimÃ¤rquellen, Datum und PrÃ¼fstatus." active="brief">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
     <h1>Was wichtig ist.<br><em>Belegt.</em></h1>
-    <p class="dek">Kurze Einordnungen zu politischen Vorgängen. Jede Karte nennt Datum, Quelle und Prüfstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
+    <p class="dek">Kurze Einordnungen zu politischen VorgÃ¤ngen. Jede Karte nennt Datum, Quelle und PrÃ¼fstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
     <div class="page-meta">
       <span class="badge warn">Quellenbasiert</span>
-      <span class="badge">Stand: {sorted[0]?.date ?? "—"}</span>
-      <span class="badge">{sorted.length} Einträge</span>
+      <span class="badge">Stand: {sorted[0]?.date ?? "â€”"}</span>
+      <span class="badge">{sorted.length} EintrÃ¤ge</span>
     </div>
   </section>
 
   <section class="content">
     <div class="notice">
-      <strong>Hinweis zur Aktualisierung (Issue #2):</strong> Diese Ausgabe nutzt kuratierte Demo-Einträge mit Primärquellen. Eine automatische Anbindung amtlicher Feeds/APIs ist als nächster Ausbau geplant. Neue Einträge werden nur mit Quelle, Datum und Prüfstatus veröffentlicht.
+      <strong>Hinweis zur Aktualisierung:</strong> Diese Ausgabe enthält kuratierte Einträge mit Primärquellen, Datum und Prüfstatus. Neue Einträge werden nur mit nachvollziehbarer Quelle veröffentlicht; automatisierte Quellenanbindung ist als Ausbau vorgesehen.
     </div>
   </section>
 
@@ -27,7 +27,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         <article class="card" id={item.id}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
-            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status}</span>
+            <span class={`badge ${item.status === "geprÃ¼ft" ? "ok" : "warn"}`}>{item.status}</span>
             {item.tags?.map((t) => <span class="tag">{t}</span>)}
           </div>
           <h2>{item.title}</h2>
@@ -49,7 +49,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         </article>
       ))}
     </div>
-    <p class="footer-note">Zitier-Export ist ein Prototyp (Issue #5). Prüfe die Angaben vor Verwendung in wissenschaftlichen Arbeiten.</p>
+    <p class="footer-note">Der Zitier-Export erzeugt BibTeX/CSL-JSON/Text auf Basis der hinterlegten Quellenangaben. Bitte prüfe die Angaben vor der Verwendung in wissenschaftlichen Arbeiten.</p>
   </section>
 
   <script define:vars={{ items: sorted }}>
@@ -75,7 +75,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         accessed: { 'date-parts': [today.split('-').map(Number)] },
         URL: src.url || 'https://politix.syphon161.workers.dev/brief/',
         publisher: 'Politix',
-        note: `Primärquelle: ${src.label || ''}`
+        note: `PrimÃ¤rquelle: ${src.label || ''}`
       }, null, 2);
     }
     async function copy(text, btn) {

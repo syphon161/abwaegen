@@ -11,7 +11,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
   </section>
   <section class="content">
-    <div class="notice"><strong>Note:</strong> Demo entries with primary-source links. Content is in German source context; summaries are kept factual. Automatic feed integration is planned (Issue #2).</div>
+    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review.</div>
   </section>
   <section class="content"><div class="stack">
     {sorted.map((item) => (
