@@ -63,11 +63,13 @@ const fmtMonth = (ym) => {
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
             <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Vérifié" : item.status}</span>
+            <span class="badge">Dernière vérification : {item.lastChecked || item.date}</span>
             {item.tags?.map((tag) => <span class="tag">{tag}</span>)}
           </div>
           <h2>{item.title}</h2>
           <p>{item.summary}</p>
           <p class="small"><strong>Pourquoi c’est important :</strong> {item.why}</p>
+          {item.sources?.[0] && <p class="small muted">Source : <a href={item.sources[0].url} rel="noopener noreferrer" target="_blank">{item.sources[0].label}</a> <span>({item.sources[0].date || item.date})</span></p>}
           <details class="details">
             <summary>Afficher les sources</summary>
             <ul class="source-list">
