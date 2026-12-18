@@ -1,5 +1,122 @@
 [
   {
+    "id": "linke-umverteilung",
+    "title": "Die Linke: Umverteilung und h?here Abgaben f?r sehr hohe Einkommen/Verm?gen",
+    "context": "Die Linke will soziale Ungleichheit durch h?here Belastung hoher Einkommen/Verm?gen und st?rkere ?ffentliche Leistungen reduzieren.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2025-01-01",
+    "pro": [
+      {
+        "claim": "Mehr Einnahmen aus hohen Verm?gen/Einkommen k?nnen ?ffentliche Dienste und soziale Sicherheit finanzieren.",
+        "sourceLabel": "Die Linke Programm",
+        "sourceUrl": "https://www.die-linke.de/partei/programm/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "St?rkere Umverteilung kann Armutsrisiken und Ungleichheit senken.",
+        "sourceLabel": "Die Linke Programm",
+        "sourceUrl": "https://www.die-linke.de/partei/programm/",
+        "sourceDate": "2025-01-01"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Erwartete Einnahmen k?nnen ausbleiben, wenn Steuerpflichtige ausweichen oder Investitionen zur?ckgehen.",
+        "sourceLabel": "BMF ? Steuern/Haushalt (Grundlagen)",
+        "sourceUrl": "https://www.bundesfinanzministerium.de/",
+        "sourceDate": "2024-01-01"
+      },
+      {
+        "claim": "Verm?gensbezogene Steuern sind rechtlich/organisatorisch komplex (Bewertung, Verfassung).",
+        "sourceLabel": "Grundgesetz",
+        "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "costs": "Verwaltungsaufbau/Veranlagungskosten; fiskalischer Nettoeffekt unsicher.",
+    "feasibility": "H?ngt von Mehrheiten, Verfassungsgrenzen und Verwaltungsf?higkeit ab.",
+    "factcheck": "Einnahmeprognosen sind stark modellabh?ngig; reale Ertr?ge h?ngen vom Design ab.",
+    "notes": "Ein belastbarer Check braucht konkrete Steuertarife und Bemessungsgrundlagen."
+  },
+  {
+    "id": "linke-mieten",
+    "title": "Die Linke: Mieten deckeln und Wohnen als Daseinsvorsorge",
+    "context": "Die Linke will Mieten stark regulieren und den gemeinwohlorientierten Wohnungsbestand ausbauen.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2025-01-01",
+    "pro": [
+      {
+        "claim": "Regulierung kann bestehende Mieten kurzfristig bremsen.",
+        "sourceLabel": "Die Linke Programm",
+        "sourceUrl": "https://www.die-linke.de/partei/programm/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "?ffentlicher Wohnungsbau kann dauerhaft bezahlbare Wohnungen schaffen.",
+        "sourceLabel": "Die Linke Programm",
+        "sourceUrl": "https://www.die-linke.de/partei/programm/",
+        "sourceDate": "2025-01-01"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Zu harte Regulierung kann Modernisierung und Neubau privat unattraktiv machen.",
+        "sourceLabel": "BBSR ? Wohnungsmarkt",
+        "sourceUrl": "https://www.bbsr.bund.de/BBSR/DE/startseite/_node.html",
+        "sourceDate": "2024-01-01"
+      },
+      {
+        "claim": "?ffentlicher Bau ist teuer und langsam (Grundst?cke, Baukosten, Personal).",
+        "sourceLabel": "BBSR ? Wohnungsmarkt",
+        "sourceUrl": "https://www.bbsr.bund.de/BBSR/DE/startseite/_node.html",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "costs": "Hohe ?ffentliche Investitionskosten beim Neubau; Regulierung geringere direkte Haushaltskosten.",
+    "feasibility": "Regulierung teilweise m?glich, juristisch umstritten; Neubau mittelfristig.",
+    "factcheck": "Ohne Angebotsausweitung bleibt Knappheit bestehen; Regulierung allein l?st den Mangel nicht.",
+    "notes": "Kombination aus Angebot, F?rderung und Rechtssicherheit ist entscheidend."
+  },
+  {
+    "id": "linke-sozialpaket",
+    "title": "Die Linke: Soziale Sicherung ausbauen",
+    "context": "Die Linke will Armut durch h?here Sicherungsniveaus, bessere Renten und ?ffentliche Grundleistungen reduzieren.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2025-01-01",
+    "pro": [
+      {
+        "claim": "H?here Sicherung kann materielle Armut und soziale Unsicherheit direkt senken.",
+        "sourceLabel": "Die Linke Programm",
+        "sourceUrl": "https://www.die-linke.de/partei/programm/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "?ffentliche Leistungen (Bildung, Gesundheit, Mobilit?t) entlasten Haushalte mit kleinen Einkommen.",
+        "sourceLabel": "Die Linke Programm",
+        "sourceUrl": "https://www.die-linke.de/partei/programm/",
+        "sourceDate": "2025-01-01"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Dauerhafte Mehrkosten belasten den Haushalt und erfordern verl?ssliche Gegenfinanzierung.",
+        "sourceLabel": "BMF ? Bundeshaushalt",
+        "sourceUrl": "https://www.bundeshaushalt.de/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "Wenn Finanzierung unsicher bleibt, sinkt politische und ?konomische Verl?sslichkeit der Zusagen.",
+        "sourceLabel": "BMF ? Bundeshaushalt",
+        "sourceUrl": "https://www.bundeshaushalt.de/",
+        "sourceDate": "2025-01-01"
+      }
+    ],
+    "costs": "Strukturell hohe Daueraufwendungen; genaue Summe h?ngt vom Leistungsniveau ab.",
+    "feasibility": "Nur mit breiter Finanzierung und Verwaltungsumbau langfristig stabil.",
+    "factcheck": "Soziale Wirkung ist direkt, fiskalische Tragf?higkeit muss transparent mitgerechnet werden.",
+    "notes": "Wirkung sollte an Armutsquote, Zugang und Besch?ftigung gemessen werden."
+  },
+  {
     "id": "fdp-steuern-buerokratie",
     "title": "FDP: Steuerentlastung und B?rokratieabbau",
     "context": "Die FDP will Unternehmen und B?rger durch niedrigere Steuern/Abgaben und weniger B?rokratie entlasten.",
