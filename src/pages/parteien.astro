@@ -17,7 +17,7 @@ const topics = [
     <h1>Programme im<br><em>gleichen Raster.</em></h1>
     <p class="dek">Gleiche Themen, gleiche Prüffragen für alle: Was ist die Position? Was kostet es? Ist es machbar? Was spricht dagegen? Was sagt der Faktencheck? Immer mit Quelle.</p>
     <div class="page-meta">
-      <span class="badge">Fokus: FDP</span>
+      <span class="badge">Fokus: Die Linke</span>
       <span class="badge">{parties.length} Parteien im Überblick</span>
       <span class="badge">{topics.length} Themenfelder</span>
     </div>
@@ -33,10 +33,10 @@ const topics = [
     <h2 class="section-title">Kurzüberblick</h2>
     <div class="grid-2">
       {parties.map((p) => (
-        <article class="card" style={p.id === 'fdp' ? 'border-color: var(--blue);' : ''}>
+        <article class="card" style={p.id === 'linke' ? 'border-color: var(--blue);' : ''}>
           <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
             <h3>{p.name}</h3>
-            {p.id === 'fdp' && <span class="badge ok">Aktueller Fokus</span>}
+            {p.id === 'linke' && <span class="badge ok">Aktueller Fokus</span>}
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Quelle: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
