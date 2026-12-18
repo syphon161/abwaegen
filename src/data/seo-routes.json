@@ -1,0 +1,136 @@
+{
+  "siteUrl": "https://politix.syphon161.workers.dev",
+  "siteName": "Politix",
+  "locale": "de_DE",
+  "language": "de-DE",
+  "image": "/og.png",
+  "routes": [
+    {
+      "path": "/",
+      "label": "Start",
+      "title": "Politix – Politik verstehen. Selbst entscheiden.",
+      "description": "Neutrale, belegte und prüfbare politische Informationen für Deutschland: Daily Brief, Parteien-Atlas, Argumente, Wahlkompass und Wahlen – ohne Werbung, ohne Tracking.",
+      "priority": 1
+    },
+    {
+      "path": "/brief",
+      "label": "Daily Brief",
+      "title": "Daily Brief – aktuelle Politik mit Quellen | Politix",
+      "description": "Der Daily Brief ordnet aktuelle politische Themen ein: Meldung, Kontext und Quelle getrennt – jeden Tag aktuell.",
+      "priority": 0.9
+    },
+    {
+      "path": "/parteien",
+      "label": "Parteien-Atlas",
+      "title": "Parteien-Atlas – Programme im Vergleich | Politix",
+      "description": "CDU/CSU, SPD, Grüne, FDP, Linke und AfD im gleichen Themenraster: Positionen zu Wirtschaft, Migration, Klima, Soziales, Sicherheit, Europa, Digitalisierung und Bildung.",
+      "priority": 0.9
+    },
+    {
+      "path": "/argumente",
+      "label": "Argumente",
+      "title": "Argumente – Pro und Contra mit Belegen | Politix",
+      "description": "Streitfragen fair gegenübergestellt: Pro und Contra mit gleich viel Raum, Quellen und Fakten.",
+      "priority": 0.8
+    },
+    {
+      "path": "/wahlkompass",
+      "label": "Wahlkompass",
+      "title": "Wahlkompass – Positionen vergleichen ohne Empfehlung | Politix",
+      "description": "Beantworte Thesen und vergleiche deine Haltung mit den Positionen der Parteien. Ohne Wahlempfehlung, ohne Speicherung.",
+      "priority": 0.8
+    },
+    {
+      "path": "/wahlen",
+      "label": "Wahlen",
+      "title": "Wahlen in Deutschland – Termine und Ergebnisse | Politix",
+      "description": "Bevorstehende und abgeschlossene Wahlen mit amtlichen Quellen, Ergebnissen und Wahlbeteiligung.",
+      "priority": 0.8
+    },
+    {
+      "path": "/politik-check",
+      "label": "Politik-Check",
+      "title": "Politik-Check – deine thematischen Schwerpunkte | Politix",
+      "description": "Reflektiere deine Schwerpunkte entlang acht Politikfelder – privat im Browser, ohne Speicherung.",
+      "priority": 0.7
+    },
+    {
+      "path": "/neutralitaet",
+      "label": "Neutralität prüfen",
+      "title": "Neutralität prüfen – Report und Kennzahlen | Politix",
+      "description": "Unser Neutralitäts-Report: Quellenquote, Parteien, belegte Claims und die Checks, mit denen wir unsere Arbeit prüfbar machen.",
+      "priority": 0.8
+    },
+    {
+      "path": "/ueber",
+      "label": "Über Politix",
+      "title": "Über Politix – unabhängiges Informationsprojekt",
+      "description": "Wer Politix macht, wie Inhalte entstehen und wo die Grenzen liegen: ein unabhängiges, quelloffenes Projekt ohne Werbung und Tracking.",
+      "priority": 0.7
+    },
+    {
+      "path": "/charta",
+      "label": "Charta",
+      "title": "Charta – unsere Grundsätze | Politix",
+      "description": "Die Charta von Politix: gleiche Regeln für alle, Quellenpflicht, keine Wahlempfehlung, Transparenz und Korrekturen.",
+      "priority": 0.6
+    },
+    {
+      "path": "/methodik",
+      "label": "Methodik",
+      "title": "Methodik – wie Politix arbeitet",
+      "description": "Themenauswahl, Quellenhierarchie, Darstellung und Grenzen: die Methode hinter Politix.",
+      "priority": 0.6
+    },
+    {
+      "path": "/quellen",
+      "label": "Quellen",
+      "title": "Quellen und Zitieren | Politix",
+      "description": "Welche Quellen Politix nutzt, wie wir sie einordnen und wie du Politix für Referate zitierst.",
+      "priority": 0.6
+    },
+    {
+      "path": "/korrekturen",
+      "label": "Korrekturen",
+      "title": "Korrekturen – Fehler melden | Politix",
+      "description": "Wie du Fehler oder mögliche Schieflagen meldest und was danach passiert.",
+      "priority": 0.5
+    },
+    {
+      "path": "/ki-transparenz",
+      "label": "KI-Transparenz",
+      "title": "KI-Transparenz – wie Politix KI einsetzt",
+      "description": "Wo KI bei Politix hilft, wo nicht – und warum KI-Ausgaben immer geprüft werden.",
+      "priority": 0.5
+    },
+    {
+      "path": "/barrierefreiheit",
+      "label": "Barrierefreiheit",
+      "title": "Barrierefreiheit | Politix",
+      "description": "Unser Anspruch an Barrierefreiheit nach WCAG, bekannte Einschränkungen und Feedback.",
+      "priority": 0.4
+    },
+    {
+      "path": "/datenschutz",
+      "label": "Datenschutz",
+      "title": "Datenschutz | Politix",
+      "description": "Datensparsam by design: keine Konten, keine Werbung, kein Tracking.",
+      "priority": 0.4
+    },
+    {
+      "path": "/impressum",
+      "label": "Impressum",
+      "title": "Impressum | Politix",
+      "description": "Anbieterkennzeichnung und Projektinformationen.",
+      "priority": 0.3
+    },
+    {
+      "path": "/suche",
+      "label": "Suche",
+      "title": "Suche | Politix",
+      "description": "Durchsuche Briefs, Parteien, Argumente, Wahlen und Thesen.",
+      "priority": 0.2,
+      "noindex": true
+    }
+  ]
+}

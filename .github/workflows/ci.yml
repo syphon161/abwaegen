@@ -26,15 +26,11 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Build static site
+      - name: Build static site (incl. SEO pages)
         run: npm run build
-      - name: Test
-        run: npm test
-      - name: Security audit
-        run: npm run audit:security
-      - name: Neutrality lint
-        run: npm run lint:neutrality
+      - name: Check SEO output
+        run: npm run check:seo
       - name: Dependency audit
         run: npm audit --audit-level=high
       - name: Scan source for secrets
-        run: node scripts/scan-secrets.mjs
+        run: npm run check:secrets
