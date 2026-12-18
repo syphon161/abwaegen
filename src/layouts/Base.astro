@@ -182,7 +182,9 @@ const trUrl = altTr || urlFor('tr');
 const esUrl = altEs || urlFor('es');
 const itUrl = altIt || urlFor('it');
 const plUrl = altPl || urlFor('pl');
-const localeUrls: Record<Locale,string> = {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl};
+const localeUrls: Record<Locale,string> = noindex
+  ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/'}
+  : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl};
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -219,6 +221,7 @@ const structuredData = {
 <html lang={lang}>
 <head>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content={description} />
@@ -229,14 +232,20 @@ const structuredData = {
   <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="alternate" hreflang="de" href={absolute(deUrl)} />
-  <link rel="alternate" hreflang="en" href={absolute(enUrl)} />
-  <link rel="alternate" hreflang="fr" href={absolute(frUrl)} />
-  <link rel="alternate" hreflang="tr" href={absolute(trUrl)} />
-  <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
-  <link rel="alternate" hreflang="it" href={absolute(itUrl)} />
-  <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
-  <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
+  <link rel="preload" href="/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  {!noindex && (
+    <>
+      <link rel="alternate" hreflang="de" href={absolute(deUrl)} />
+      <link rel="alternate" hreflang="en" href={absolute(enUrl)} />
+      <link rel="alternate" hreflang="fr" href={absolute(frUrl)} />
+      <link rel="alternate" hreflang="tr" href={absolute(trUrl)} />
+      <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
+      <link rel="alternate" hreflang="it" href={absolute(itUrl)} />
+      <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
+      <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
+    </>
+  )}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Abwägen" />
   <meta property="og:locale" content={localeMap[lang]} />
@@ -333,28 +342,46 @@ const structuredData = {
   <main id="main">
     <slot />
   </main>
-  <footer>
-    <div>
-      <a class="wordmark" href={t.home}>ABWÄGEN</a>
-      <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
-      <CiteButton lang={lang} title={title} />
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark" href={t.home}>ABWÄGEN</a>
+        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
+        <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
+        <CiteButton lang={lang} title={title} />
+      </div>
+      <nav class="footer-cols" aria-label={t.info}>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Projekt":lang==="en"?"Project":lang==="fr"?"Projet":lang==="tr"?"Proje":lang==="es"?"Proyecto":lang==="it"?"Progetto":"Projekt"}</p>
+          <a href={t.paths.rules}>{t.rules}</a>
+          <a href={t.paths.method}>{t.method}</a>
+          <a href={t.paths.settings}>{t.settings}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Transparenz":lang==="en"?"Transparency":lang==="fr"?"Transparence":lang==="tr"?"Şeffaflık":lang==="es"?"Transparencia":lang==="it"?"Trasparenza":"Transparentność"}</p>
+          <a href={t.paths.sources}>{t.sources}</a>
+          <a href={t.paths.blacklist}>{lang === "de" ? "Quellen-Blacklist" : lang === "en" ? "Source blacklist" : lang === "fr" ? "Liste noire des sources" : lang === "tr" ? "Kaynak kara listesi" : lang === "es" ? "Lista negra de fuentes" : lang === "it" ? "Lista nera fonti" : "Czarna lista źródeł"}</a>
+          <a href={t.paths.profiles}>{lang === "de" ? "Quellenprofile" : lang === "en" ? "Source profiles" : lang === "fr" ? "Profils de sources" : lang === "tr" ? "Kaynak profilleri" : lang === "es" ? "Perfiles de fuentes" : lang === "it" ? "Profili fonti" : "Profile źródeł"}</a>
+          <a href={t.paths.ai}>{t.ai}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Rechtliches":lang==="en"?"Legal":lang==="fr"?"Légal":lang==="tr"?"Hukuki":lang==="es"?"Legal":lang==="it"?"Legale":"Prawne"}</p>
+          <a href={t.paths.privacy}>{t.privacy}</a>
+          <a href={t.paths.imprint}>{t.imprint}</a>
+          <a href={t.paths.accessibility}>{t.accessibility}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Mitmachen":lang==="en"?"Contribute":lang==="fr"?"Participer":lang==="tr"?"Katıl":lang==="es"?"Participar":lang==="it"?"Partecipa":"Współtwórz"}</p>
+          <a href={t.paths.corrections}>{t.corrections}</a>
+          <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
+        </div>
+      </nav>
     </div>
-    <nav aria-label={t.info}>
-      <a href={t.paths.rules}>{t.rules}</a>
-      <a href={t.paths.method}>{t.method}</a>
-      <a href={t.paths.sources}>{t.sources}</a>
-      <a href={t.paths.blacklist}>{lang === "de" ? "Quellen-Blacklist" : lang === "en" ? "Source blacklist" : lang === "fr" ? "Liste noire des sources" : "Kaynak kara listesi"}</a>
-      <a href={t.paths.profiles}>{lang === "de" ? "Quellenprofile" : lang === "en" ? "Source profiles" : lang === "fr" ? "Profils de sources" : "Kaynak profilleri"}</a>
-      <a href={t.paths.corrections}>{t.corrections}</a>
-      <a href={t.paths.privacy}>{t.privacy}</a>
-      <a href={t.paths.imprint}>{t.imprint}</a>
-      <a href={t.paths.accessibility}>{t.accessibility}</a>
-      <a href={t.paths.settings}>{t.settings}</a>
-      <a href={t.paths.ai}>{t.ai}</a>
-      <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
-    </nav>
-    <small>{t.status}</small>
+    <div class="footer-bottom">
+      <small>{t.status}</small>
+      <a class="back-to-top" href="#main">{lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"Wróć na górę"} <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
   <script>
     import "../scripts/site.js";

@@ -1,134 +1,174 @@
 <div align="center">
 
-# ABWÄGEN
+<img src="public/assets/waage.svg" alt="Waage – Symbol für Abwägen" width="220" />
 
-### Politik verstehen. Selbst entscheiden.
+# Abwägen
+
+### Erst abwägen, dann wählen.
 
 **Nicht neutral behauptet. Prüfbar gemacht.**
 
-Quelloffene, statische Informations-Website für politische Themen und Wahlen in Deutschland.
+Eine quelloffene, statische Informations-Website für politische Themen und Wahlen in Deutschland.  
+Abwägen zeigt Informationen mit Quellen, gleichen Regeln und sichtbaren Lücken – ohne Wahlempfehlung, ohne Werbung, ohne Tracking.
 
-![Astro](https://img.shields.io/badge/Astro-7-ff5d01?logo=astro&logoColor=white)
-![Static](https://img.shields.io/badge/output-static-1f4f82)
-![No Tracking](https://img.shields.io/badge/tracking-none-2f6a4f)
-![Languages](https://img.shields.io/badge/DE%20%7C%20EN%20%7C%20FR%20%7C%20TR-1f4f82)
-
-[Live](https://abwaegen.de) · [Issues](https://github.com/syphon161/abwaegen/issues) · [Regeln](https://abwaegen.de/regeln/) · [Neutralität prüfen](https://abwaegen.de/neutralitaet/)
+[Live](https://abwaegen.de) · [GitHub](https://github.com/syphon161/abwaegen) · [Issues / Feedback](https://github.com/syphon161/abwaegen/issues) · [Regeln](https://abwaegen.de/regeln/) · [Neutralität prüfen](https://abwaegen.de/neutralitaet/)
 
 <img src="docs/screenshot-home.png" alt="Startseite von Abwägen" width="880" />
 
 </div>
 
-## Grundsatz
+## Worum es bei Abwägen geht
 
-Niemand ist völlig neutral. Deshalb behauptet Abwägen keine Neutralität als Label, sondern macht Entscheidungen prüfbar:
+Politische Informationen sind oft laut, schnell und schwer einzuordnen. Abwägen versucht deshalb etwas anderes: nicht überzeugen, sondern nachvollziehbar machen.
 
-1. **Kein Neutralitäts-Siegel:** Perspektive wird nicht geleugnet.
-2. **Gleiche Regeln:** gleicher Maßstab, gleiche Felder, gleicher Platz.
-3. **Offene Quellen:** Aussagen mit Quelle, Datum und Kontext.
-4. **Sichtbare Lücken:** Fehlendes wird markiert, nicht versteckt.
-5. **Öffentliche Korrektur:** Fehler werden dokumentiert, nicht still gelöscht.
+Die Seite sammelt und ordnet politische Informationen so aufbereitet, dass Menschen selbst prüfen können, was gesagt wird, woher es kommt und was davon belegt ist. Statt eines Neutralitäts-Versprechens setzt Abwägen auf eine offene Methode: gleiche Regeln für alle, offene Quellen, sichtbare Lücken und öffentliche Korrekturen.
 
-Keine Wahlempfehlung, keine Werbung, kein Tracking.
+## Grundsätze
 
-## Aktueller Umfang
+1. **Kein Neutralitäts-Siegel.** Perspektiven werden nicht versteckt. Stattdessen wird transparent gemacht, wie ausgewählt und eingeordnet wird.
+2. **Gleiche Regeln.** Gleicher Maßstab, gleiche Felder, gleicher Platz für vergleichbare Inhalte.
+3. **Offene Quellen.** Aussagen werden mit Quelle, Datum und Kontext versehen.
+4. **Sichtbare Lücken.** Was fehlt oder unklar ist, wird markiert und nicht überspielt.
+5. **Öffentliche Korrektur.** Fehler und mögliche Verzerrungen können gemeldet werden und werden nachvollziehbar korrigiert.
 
-- **Daily Brief:** kuratierte Einträge mit Primärquellen, Datum und Prüfstatus (DIP-Adapter als Entwurf).
-- **Wahlen:** amtliche Wahltermine/Ergebnisse, BTW-2025-Ergebnisse je Bundesland und Partei, schematische Wahlkreis-Karte + filterbare Tabelle (299 Wahlkreise), letzte Landtagswahl je Bundesland mit amtlicher Quelle.
-- **Parteien:** 15 Parteien im gleichen Raster (Position, Kosten, Machbarkeit, Kritik, Faktencheck, Quelle), BTW-2025-Landeswerte pro Partei, Bundesland-Auswahl mit Links zu Landesverbänden/Landesprogrammen und Hinweis zum Vergleich mit dem Bundesprogramm.
-- **Argumente:** Pro/Contra mit Quellen, Einordnung und Zitier-Export (Text/BibTeX/CSL-JSON).
-- **Wahlkompass:** lokaler Vergleich auf Basis von Thesen (keine Empfehlung, keine Speicherung).
-- **Quellen-Transparenz:** Quellenregeln, Quellenprofile/Check (Häufigkeit + Score), Quellen-Blacklist, sichtbare Warnhinweise bei problematischen Quellen.
-- **Vertrauen/Transparenz:** Regeln, Methodik, Neutralitäts-Prüfstand, Korrektur-/Änderungsverlauf, KI-Transparenz, Einstellungen.
-- **Technik/UX:** DE/EN/FR/TR (Sprachmenü per Globe-Icon), statisch (Astro), PWA (Manifest + Service Worker), ohne Tracking.
+Kurz gesagt: keine Wahlempfehlung, keine Werbung, kein Tracking.
 
-## Architektur
+## Was es auf der Website gibt
+
+- **Startseite:** kurzer Einstieg mit Leitbild, „So funktioniert’s“ (Quelle → Einordnung → Prüfung), aktuellem Brief-Teaser, nächster Wahl mit Countdown und einem Prüfstand mit Kennzahlen.
+- **Daily Brief:** kuratierte politische Einordnungen mit Primärquellen, Datum und Prüfstatus.
+- **Wahlen:** amtliche Wahltermine und Ergebnisse, darunter Bundestagswahl 2025 (Bundesländer/Wahlkreise) sowie letzte Landtagswahlen je Bundesland mit amtlichen Quellen.
+- **Parteien:** 15 Parteien im gleichen Raster (Position, Kosten/Umsetzung, Machbarkeit, Kritik, Faktencheck, Quellen). Dazu Landeswerte/Links zu Landesverbänden und Landesprogrammen, damit Unterschiede zwischen Bundes- und Landesebene sichtbar werden.
+- **Argumente:** Pro- und Contra-Argumente mit Quellen, Einordnung und Zitier-Export (Text/BibTeX/CSL-JSON).
+- **Wahlkompass:** lokaler Vergleich auf Basis von Thesen. Keine Empfehlung, keine Speicherung der Antworten auf dem Server.
+- **Quellen-Transparenz:** Quellenregeln, Quellenprofile/-Check, Quellen-Blacklist und sichtbare Warnhinweise bei problematischen Quellen.
+- **Vertrauen & Transparenz:** Regeln, Methodik, Neutralitäts-Prüfstand, Korrekturen/Änderungsverlauf, KI-Transparenz, Einstellungen.
+- **Barrierefreiheit & Datenschutz:** eigene Seiten für Barrierefreiheit, Datenschutz, Impressum und Einstellungen.
+
+## Sprachen
+
+Die Website ist mehrsprachig verfügbar:
+
+- Deutsch
+- English
+- Français
+- Türkçe
+- Español
+- Italiano
+- Polski
+
+Die Sprachauswahl ist über das Globus-Menü im Header erreichbar. Übersetzungen sollen den Sinn klar und natürlich vermitteln (nicht Wort-für-Wort).
+
+## Technik
+
+- **Framework:** [Astro](https://astro.build/) (statischer Output)
+- **Styling:** eigenes CSS mit Design-Tokens (Farben, Abstände, Typografie, Radien, Schatten)
+- **Schriften:** lokal gehostete WOFF2-Dateien (Source Serif 4 für Überschriften, IBM Plex Sans für Text/UI)
+- **PWA:** Manifest + Service Worker
+- **Datenschutzfreundlich:** keine Werbung, kein Tracking
+- **Deployment:** Cloudflare Worker mit Static Assets (`dist/`) über `wrangler.toml`
+
+### Projektstruktur
 
 ```text
 src/
-  layouts/Base.astro      gemeinsames Layout: Kopf, Navigation, Footer, SEO-Meta
-  pages/                  eine .astro-Datei pro Route (DE, EN, FR, TR)
-  data/                   Inhalte als JSON + Schema (Parteien, Brief, Wahlen, Thesen …)
-  scripts/site.js         Theme, Menüs, Textgröße, Scroll-Reveal, Fortschrittsbalken
-  styles.css              Einstieg in das Designsystem
+  layouts/Base.astro   gemeinsames Layout (Header, Navigation, Footer, SEO-Meta)
+  pages/               eine .astro-Datei pro Route und Sprache
+  data/                Inhalte als JSON + Schema
+  scripts/site.js      Theme, Menüs, Textgröße, Scroll-Reveal, Fortschrittsbalken
 public/
-  styles.css              Design-Tokens und Komponenten-Styles
-  fonts/                  selbst gehostete Schriften (kein externer Request)
-  sw.js · manifest        PWA / Offline-Cache
-scripts/                  Daten-, Audit- und Sitemap-Werkzeuge
-test/                     node --test
+  styles.css           Design-Tokens und Komponenten-Styles
+  fonts/               selbst gehostete Schriften (keine externen Requests)
+  sw.js · manifest     PWA / Offline-Cache
+scripts/               Daten-, Audit- und Sitemap-Werkzeuge
+test/                  node --test
 ```
 
-Grundprinzip: **Inhalte kommen aus JSON-Daten**, die Seiten rendern sie statisch. Es gibt kein Backend und keine Datenbank.
+## Automatische Daten-Updates
 
-## Daten & Quellen
+Die Daten werden täglich aktualisiert (Wahltermine und Daily Brief):
 
-- Amtliche Quellen: Bundestag/DIP, Bundeswahlleiterin, Landeswahlleitungen, Statistisches Bundesamt.
-- Parteiprogramme und Positionspapiere als Primärquelle, jeweils mit Datum und Kontext.
-- Sekundärquellen sind als solche gekennzeichnet.
-- Unsichere oder fehlende Belege werden sichtbar markiert statt ergänzt.
+- **GitHub Action:** `.github/workflows/update-brief.yml` läuft täglich per Cron (UTC) und kann manuell per `workflow_dispatch` gestartet werden.
+- **Skripte:** `node scripts/update-elections.mjs` (Wahltermine aus wahlrecht.de prüfen/aktualisieren) und `node scripts/fetch-brief.mjs` (Daily Brief aus offiziellen Bundestags-RSS-Quellen).
+- **Cloudflare Cron Trigger:** `src/worker.js` ist ein kleiner Worker (Assets + Scheduled Handler). Der Cron in `wrangler.toml` löst täglich den GitHub-Workflow aus, der die Daten aktualisiert und Änderungen commitet.
 
-Mehr dazu: [Regeln](https://abwaegen.de/regeln/) · [Methodik](https://abwaegen.de/methodik/) · [Quellen](https://abwaegen.de/quellen/)
+### Cloudflare Cron einrichten (ohne Secrets im Repo)
 
-## Lokal entwickeln
+Secrets werden **nicht** in der Repo-Konfiguration gespeichert, sondern in Cloudflare gesetzt:
 
 ```bash
-npm ci
+# Secret in Cloudflare setzen (nicht committen)
+npx wrangler secret put GITHUB_TOKEN
+```
+
+Benötigte Cloudflare-Variablen/Secrets:
+
+- `GITHUB_TOKEN` (Secret): Fine-grained PAT mit Berechtigung zum Auslösen von GitHub Actions (Workflow dispatch) für dieses Repo.
+- `GITHUB_REPO` (optional, Variable): Standard ist `syphon161/abwaegen`.
+- `GITHUB_WORKFLOW` (optional, Variable): Standard ist `update-brief.yml`.
+
+Lokaler Test des Cron-Triggers:
+
+```bash
+npm run build
+npx wrangler dev --test-scheduled
+# In einem zweiten Terminal:
+curl "http://127.0.0.1:8787/__scheduled?cron=17+4+*+*+*"
+```
+
+Ohne `GITHUB_TOKEN` meldet der Worker lokal einen übersprungenen Trigger (kein Secret im Repo nötig).
+
+## Lokal starten
+
+Voraussetzung: Node.js (empfohlen: aktuelle LTS-Version) und npm.
+
+```bash
+npm install
 npm run dev
 ```
 
-Standardmäßig läuft die Seite danach unter <http://localhost:4321/>.
+Danach läuft die Seite lokal im Astro-Dev-Server.
 
-### Checks
+Weitere nützliche Befehle:
 
 ```bash
-npm run build          # Astro-Build + Sitemap
-npm test               # node --test
-npm run lint:neutrality
-npm run report:neutrality
+npm run build    # Produktionsbuild + Sitemap
+npm run preview  # lokalen Preview-Server starten
+npm run fetch:brief   # Brief-Daten manuell aktualisieren
+node scripts/update-elections.mjs  # Wahltermine manuell prüfen/aktualisieren
 ```
-
-Optionaler DIP-Entwurf (überschreibt keine veröffentlichten Daten): `npm run fetch:brief`
-
-## Deployment
-
-Die Seite ist statisch und läuft z. B. auf Cloudflare Workers/Pages:
-
-- Build-Kommando: `npm run build`
-- Output: `dist/`
-- `wrangler.jsonc` verweist auf `./dist` als statische Assets
-- Domain in `astro.config.mjs` (`site`) anpassen – Canonical, hreflang, Open Graph und Sitemap ziehen automatisch nach.
-
-## Barrierefreiheit
-
-- Semantische Struktur, Tastaturbedienung, sichtbare Fokus-Indikatoren
-- Hell-/Dunkelmodus und hoher Kontrast, einstellbare Textgröße in den Einstellungen
-- Animationen respektieren `prefers-reduced-motion`
-- Ein externes WCAG-Audit steht noch aus (Selbstprüfung dokumentiert)
 
 ## Zitieren
 
-Beiträge können direkt auf der Seite kopiert werden (Zitieren-Button). Für Referate gilt: möglichst die **Primärquelle** zitieren, auf die Abwägen verlinkt.
+Beiträge lassen sich auf der Seite über den Zitieren-Button kopieren. Für Referate gilt: möglichst die **Primärquelle** zitieren, auf die Abwägen verlinkt.
 
 ```text
 Abwägen: „Titel des Beitrags“. Online: https://abwaegen.de/… (abgerufen am TT.MM.JJJJ).
 ```
 
-## Mitwirken
+## Mitmachen und Fehler melden
 
-Fehler oder mögliche Verzerrungen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/abwaegen/issues).
+Fehler, fehlende Quellen oder mögliche Verzerrungen kannst du öffentlich melden. Am hilfreichsten ist eine Meldung mit:
+
+- Link zur betroffenen Seite
+- kurzer Beschreibung des Problems
+- wenn möglich einer besseren Primärquelle
+
+Meldung erstellen: [GitHub Issues](https://github.com/syphon161/abwaegen/issues)
+
+## Hinweise zur Transparenz
+
+- Abwägen ist ein unabhängiges Informationsprojekt.
+- Inhalte werden mit Quellen und Prüfhinweisen veröffentlicht.
+- KI kann bei Entwürfen oder Struktur helfen, wird aber nicht ungeprüft als Tatsache übernommen. Details: [KI-Transparenz](https://abwaegen.de/ki-transparenz/).
+- Für Barrieren, Fehler oder Korrekturen gibt es öffentliche Meldewege.
 
 ## Credits
 
-- [@silasnetwin](https://github.com/silasnetwin) – Issues, erste PR und Vorlage/Ideen für SEO-/Sharing-Verbesserungen (Canonical/OG/Twitter-Meta, JSON-LD, Sitemap-Generierung, Zitier-Button; angepasst als Cherry-Pick aus [PR #10](https://github.com/syphon161/abwaegen/pull/10) übernommen).
+Danke an die Mitwirkenden, deren Beiträge in das Projekt eingeflossen sind:
 
-## Status / Hinweise
-
-- Inhalte sind quellenbasiert und werden laufend aktualisiert/korrigiert.
-- Automatische Live-Anbindung amtlicher Feeds ist als Adapter/Workflow vorbereitet, aber kein vollautomatischer Publish.
-- Externes WCAG-Audit steht noch aus (Selbstprüfung dokumentiert).
-- Impressum/Betreiberangaben müssen vor produktivem Betrieb vervollständigt werden.
+- [@Vibes-repos](https://github.com/Vibes-repos) für Beiträge aus [PR #10](https://github.com/syphon161/abwaegen/pull/10) (SEO/Meta-Verbesserungen, strukturierte Daten, Sitemap/Robots, Zitat-Button/Sharing-Verbesserungen, PWA-/Icon-Anpassungen; selektiv in `main` übernommen)
 
 ## Lizenz
 
-Für dieses Repository ist derzeit noch keine Lizenz festgelegt.
+Dieses Repository steht unter der [MIT-Lizenz](LICENSE).

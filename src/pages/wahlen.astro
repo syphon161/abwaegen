@@ -72,7 +72,42 @@ const winnerShort = (w) => {
   </section>
 
   <section class="content">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Wahlübersicht, horizontal scrollbarer Bereich">
+    {(() => { const today = new Date().toISOString().slice(0,10); const upcoming = elections.filter((e)=>e.date >= today).sort((a,b)=>a.date.localeCompare(b.date)); const past = elections.filter((e)=>e.date < today).sort((a,b)=>b.date.localeCompare(a.date)); return (
+    <>
+    <div class="section-index"><span>01 / Kommende Wahlen</span><span>Termine</span></div>
+    <h2 class="section-heading">Nächste Termine</h2>
+    {upcoming.length > 0 ? (
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Kommende Wahlen, horizontal scrollbarer Bereich">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Wahl</th>
+            <th scope="col">Datum</th>
+            <th scope="col">Ebene</th>
+            <th scope="col">Status</th>
+            <th scope="col">Quelle</th>
+          </tr>
+        </thead>
+        <tbody>
+          {upcoming.map((e) => (
+            <tr>
+              <td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td>
+              <td>{e.date}</td>
+              <td>{e.level}</td>
+              <td>{e.status}</td>
+              <td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    ) : (
+      <div class="notice"><p style="margin:0;">Aktuell kein kommender Wahltermin in dieser Übersicht. Verbindliche Termine: <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a> · <a href="https://www.wahlrecht.de/termine.htm" target="_blank" rel="noopener noreferrer">wahlrecht.de</a>.</p></div>
+    )}
+
+    <div class="section-index" style="margin-top:28px;"><span>Ergebnisse</span><span>Vergangene Wahlen</span></div>
+    <h2 class="section-heading">Ergebnisse</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Vergangene Wahlen und Ergebnisse, horizontal scrollbarer Bereich">
       <table>
         <thead>
           <tr>
@@ -85,7 +120,7 @@ const winnerShort = (w) => {
           </tr>
         </thead>
         <tbody>
-          {elections.map((e) => (
+          {past.map((e) => (
             <tr>
               <td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td>
               <td>{e.date}</td>
@@ -98,14 +133,16 @@ const winnerShort = (w) => {
         </tbody>
       </table>
     </div>
+    </>
+    ); })()}
     <p class="footer-note">Verbindlich sind die Angaben der zuständigen Wahlleitungen. Diese Übersicht ist ein kuratierter Einstieg, keine amtliche Veröffentlichung.</p>
   </section>
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index"><span>02 / Bundestagswahl 2025 nach Bundesländern</span><span>Zweitstimme · amtlich</span></div>
     <h2 class="section-heading">Stärkste Kraft je Bundesland (BTW 2025)</h2>
     <p class="small muted" style="margin-bottom:14px;max-width:860px;">Karte als vereinfachte Rasterkarte (keine exakte Geografie). Farbe zeigt die stärkste Partei nach Zweitstimmen im jeweiligen Bundesland. Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, amtliches Endergebnis</a>.</p>
-    <div class="card" style="padding:18px;overflow:auto;">
+    <div class="card card-pad overflow-auto">
       <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Rasterkarte Deutschlands: stärkste Partei nach Zweitstimmen bei der Bundestagswahl 2025 je Bundesland" style="max-width:760px;display:block;">
         {states.map((s) => {
           const pos = grid[s.name];
@@ -133,11 +170,11 @@ const winnerShort = (w) => {
     </div>
   </section>
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index"><span>03 / Wahlkreise (Bundestagswahl 2025)</span><span>299 Wahlkreise</span></div>
     <h2 class="section-heading">Erststimmen-Gewinner je Wahlkreis</h2>
     
-    <div class="card" style="padding:18px;overflow:auto;margin:14px 0;">
+    <div class="card card-pad overflow-auto" style="margin:14px 0;">
       <p class="small" style="margin:0 0 10px 0;"><strong>Schematische Wahlkreis-Karte (299 Wahlkreise)</strong> <span class="muted">- Farbe = Gewinner/Mandat (Erststimme, Zweitstimmendeckung). Keine exakte Geografie; reale amtliche Daten.</span></p>
       <img src="/images/btw2025-wahlkreise-map.svg" alt="Schematische Deutschlandkarte: Gewinner der 299 Wahlkreise bei der Bundestagswahl 2025 nach Erststimme/Mandatszuweisung" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;" />
       <div class="map-legend" aria-label="Legende Wahlkreiskarte" style="margin-top:10px;">
@@ -177,13 +214,13 @@ const winnerShort = (w) => {
     <p class="footer-note">Für die geografische Wahlkreiskarte siehe auch den offiziellen <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Wahlkreiskarten/Wahlatlas der Bundeswahlleiterin</a>. Daten: Bundeswahlleiterin, Open-Data-CSV (kerg.csv), Endergebnis 14.03.2025.</p>
   </section>
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index"><span>04 / Landtagswahlen</span><span>Je Bundesland</span></div>
-    <h2 class="section-heading">Letzte Landtagswahl je Bundesland</h2>
-    <p class="small muted" style="max-width:900px;">Mit Datum und amtlicher Quelle. Ergebnisse je Partei stehen in den jeweiligen Landeswahlleitungen (und auf den Parteiseiten hier als BTW-2025-Landeswerte).</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Letzte Landtagswahlen je Bundesland">
+    <h2 class="section-heading">Landtagswahl je Bundesland</h2>
+    <p class="small muted" style="max-width:900px;">Nächste angekündigte oder zuletzt durchgeführte Landtagswahl je Bundesland, mit Datum und amtlicher Quelle. Ergebnisse je Partei stehen in den jeweiligen Landeswahlleitungen (und auf den Parteiseiten hier als BTW-2025-Landeswerte).</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahlen je Bundesland">
       <table class="tbl">
-        <thead><tr><th>Bundesland</th><th>Letzte Wahl</th><th>Datum</th><th>Status</th><th>Quelle</th></tr></thead>
+        <thead><tr><th>Bundesland</th><th>Wahl</th><th>Datum</th><th>Status</th><th>Quelle</th></tr></thead>
         <tbody>
           {landtagswahlen.map((l) => (
             <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>

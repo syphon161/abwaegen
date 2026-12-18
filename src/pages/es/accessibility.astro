@@ -1,7 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="es" title="Accesibilidad - Abwägen" description="Declaración de accesibilidad." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
-  <section class="page-hero"><p class="kicker">LEGAL</p><h1>Accesibilidad.</h1></section>
-  <section class="content prose"><p>Abwägen busca ser legible y usable en móvil y escritorio. Si encuentras una barrera, repórtala por GitHub Issues o correo.</p></section>
+<Base lang="es" title="Accesibilidad - Abwägen" description="Declaración de accesibilidad y estado actual." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
+  <section class="page-hero">
+    <p class="kicker">ACCESO</p>
+    <h1>Accesibilidad.</h1>
+    <p class="dek">Abwägen debe poder usarse por el mayor número posible de personas. Esta página muestra el estado actual y las limitaciones conocidas.</p>
+  </section>
+  <section class="content prose">
+    <h2>Estado (revisión interna, 18/12/2026)</h2>
+    <p>Base: WCAG 2.2 (nivel AA) y BITV 2.0 cuando aplique. Se hizo una revisión interna; aún falta una auditoría externa completa.</p>
+
+    <h2>Implementado / revisado</h2>
+    <ul>
+      <li>Enlace para saltar al contenido principal, visible al recibir foco.</li>
+      <li>Puntos de referencia y estructura: header, navegación, main (id="main"), footer y encabezados claros.</li>
+      <li>Uso por teclado: enlaces/botones/FAQ (details/summary nativo), menús y botón de menú móvil operables con teclado.</li>
+      <li>Foco visible: estilos :focus-visible coherentes para elementos interactivos.</li>
+      <li>Contraste: colores base de texto/UI orientados a WCAG AA (claro/oscuro), más modo de alto contraste en ajustes.</li>
+      <li>Tamaño de texto ajustable (A-/A/A+); el modo oscuro sigue al sistema por defecto.</li>
+      <li>Movimiento reducido: animaciones/transiciones respetan prefers-reduced-motion.</li>
+      <li>Imágenes: imágenes informativas con texto alternativo (p. ej. balanza), iconos decorativos con aria-hidden.</li>
+      <li>Idioma: atributo lang por página; selector de idioma disponible.</li>
+    </ul>
+
+    <h2>Limitaciones conocidas</h2>
+    <ul>
+      <li>Aún no hay una auditoría externa completa WCAG/BITV.</li>
+      <li>Algunas páginas con muchos datos todavía no tienen todo el texto traducido en todos los idiomas.</li>
+      <li>Los avisos de accesibilidad se priorizan y se corrigen de forma transparente.</li>
+    </ul>
+
+    <h2>Informar de un problema</h2>
+    <p>Informa de una barrera: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">abre un issue en GitHub</a> o usa la <a href="/es/corrections/">página de correcciones</a>.</p>
+  </section>
 </Base>

@@ -9,7 +9,7 @@ const briefItems = (briefData.items || briefData || []).slice().sort((a,b)=>Stri
 const latestBrief = briefItems[0];
 const electionsAll = (Array.isArray(landtagswahlen) ? landtagswahlen : (landtagswahlen.items||[])).filter((x)=>x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
 const today = new Date().toISOString().slice(0,10);
-const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || electionsAll.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
 <Base altTr="/tr/" altFr="/fr/" lang="tr" title="Abwägen - Siyaseti anlayın. Kararınızı kendiniz verin." description="Kaynaklı bağımsız siyasi bilgi. Brief, seçimler, partiler, argümanlar ve pusula." active="" altDe="/" altEn="/en/">
@@ -20,11 +20,12 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <p class="dek">Slogan değil kaynak. Aynı kurallar, açık kanıtlar, kamuya açık düzeltmeler.</p>
       <div class="lead-actions">
         <a class="action-main" href="/tr/brief/">Daily Brief'e git <span aria-hidden="true">-&gt;</span></a>
-        <a class="action-secondary" href="/tr/neutrality/">Tarafsızlığı denetle <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-secondary" href="/tr/parties/">Partileri karşılaştır <span aria-hidden="true">-&gt;</span></a>
       </div>
+      <p class="hero-quicklinks"><span>Ya da doğrudan:</span> <a href="/tr/elections/">Seçimler</a><span aria-hidden="true">·</span><a href="/tr/arguments/">Argümanlar</a><span aria-hidden="true">·</span><a href="/tr/compass/">Pusula</a></p>
     </div>
     <aside class="balance-panel" aria-label="İlke">
-      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Sakin bir terazi: iki kefede denge." width="480" height="360" loading="eager" /></div>
+      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Sakin bir terazi: iki kefede denge." width="480" height="360" loading="eager" decoding="async" /></div>
       <div class="scale-caption"><span>Aynı kurallar</span><span>Herkes için</span></div>
       <p>Kaynaklar, kurallar ve düzeltmeler kamuya açıktır.</p>
     </aside>
@@ -43,11 +44,11 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       {latestBrief ? (
         <a class="teaser-main" href="/tr/brief/">
           <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
-          <h3>{latestBrief.title}</h3>
+          <h2 class="teaser-title">{latestBrief.title}</h2>
           <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Kaynak: ${latestBrief.sources[0].label}` : "Kaynak"}</p>
         </a>
       ) : (
-        <p class="teaser-meta">Henüz brief yok.</p>
+        <p class="teaser-meta state-empty">Henüz brief yok.</p>
       )}
     </div>
     <div class="teaser-card">
@@ -55,14 +56,29 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       {nextElection ? (
         <a class="teaser-main" href="/tr/elections/">
           <p class="teaser-date">{fmtDate(nextElection.date)}</p>
-          <h3>{nextElection.name || nextElection.state}</h3>
-          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Sonuçlara bak">Geri sayım yükleniyor…</span></p>
+          <h2 class="teaser-title">{nextElection.name || nextElection.state}</h2>
+          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Sonuçlara bak">{fmtDate(nextElection.date)}</span></p>
         </a>
       ) : (
-        <p class="teaser-meta">Veri setinde seçim tarihi yok.</p>
+        <p class="teaser-meta state-empty">Veri setinde seçim tarihi yok.</p>
       )}
     </div>
   </section>
+
+<section class="modules-section">
+    <div class="section-index"><span>Başlangıç</span><span>Bir giriş seçin</span></div>
+    <h2 class="section-heading">Nereden başlamak istersiniz?</h2>
+    <p class="section-lead">Sorunuza uyan bölümü seçin. Her yol kaynaklara ve izlenebilir açıklamalara gider.</p>
+    <div class="module-row module-grid">
+      <a class="explore-card card-brief" href="/tr/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Brief</h3><p>Bugün siyasi olarak önemli olanlar, kaynaklı.</p><small class="card-preview">Günün özeti · 18.12.2026</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-wahlen" href="/tr/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Seçimler</h3><p>Tarihler, sonuçlar ve resmî kaynaklar.</p><small class="card-preview">Bundestag + 16 eyalet</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-parteien" href="/tr/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Partiler</h3><p>Programlar aynı tabloda.</p><small class="card-preview">15 parti, aynı tablo</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-argumente" href="/tr/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argümanlar</h3><p>Lehte ve aleyhte, kanıtlı.</p><small class="card-preview">Lehte/aleyhte, kaynaklı</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-wahlkompass" href="/tr/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Pusula</h3><p>Pozisyonları karşılaştır, kendin karar ver.</p><small class="card-preview">8 konu, yerelde</small></div><b aria-hidden="true">-&gt;</b></a>
+    </div>
+  </section>
+
+  
 
   <section class="manifesto">
     <div class="section-index"><span>01 / İlke</span><span>İddia değil, denetlenebilirlik</span></div>
@@ -134,18 +150,6 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
         </div>
         <small class="metric-note">Veri durumu {report.generatedAt} · {report.status}</small>
       </div>
-    </div>
-  </section>
-
-  <section class="modules-section">
-    <div class="section-index"><span>03 / Bölümler</span><span>Giriş noktaları</span></div>
-    <h2 class="section-heading">Daha yakından bakmanın beş yolu.</h2>
-    <div class="module-row module-grid">
-      <a class="explore-card card-brief" href="/tr/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Brief</h3><p>Bugün siyasi olarak önemli olanlar, kaynaklı.</p><small class="card-preview">Günün özeti · 18.12.2026</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlen" href="/tr/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Seçimler</h3><p>Tarihler, sonuçlar ve resmî kaynaklar.</p><small class="card-preview">Bundestag + 16 eyalet</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-parteien" href="/tr/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Partiler</h3><p>Programlar aynı tabloda.</p><small class="card-preview">15 parti, aynı tablo</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-argumente" href="/tr/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argümanlar</h3><p>Lehte ve aleyhte, kanıtlı.</p><small class="card-preview">Lehte/aleyhte, kaynaklı</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlkompass" href="/tr/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Pusula</h3><p>Pozisyonları karşılaştır, kendin karar ver.</p><small class="card-preview">8 konu, yerelde</small></div><b aria-hidden="true">-&gt;</b></a>
     </div>
   </section>
 

@@ -107,7 +107,7 @@ const topics = [
             {parties.map((p) => {
               const d = p.topics?.[t.id] || {};
               return (
-                <article style="padding-top:14px;border-top:1px solid var(--rule);">
+                <article style="padding-top:14px;border-top:1px solid var(--color-border);">
                   <h3 style="margin-bottom:8px;">{p.name}</h3>
                   <dl class="kv">
                     <dt>Position</dt><dd>{d.position || "No entry."}</dd>
@@ -127,7 +127,7 @@ const topics = [
   </section>
 
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index" id="state-level"><span>Eyalet düzeyi</span><span>Eyalet seçin</span></div>
     <h2 class="section-heading">Eyalet teşkilatları ve eyalet seçim programları</h2>
     <p class="small muted" style="max-width:900px;">Select a state. You will see each party’s state branch/program link (source) and a note on differences from the federal program. Campaign focus points are shown only as verifiable/source-linked notes where no solid summary is available.</p>
