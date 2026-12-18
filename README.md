@@ -1,73 +1,54 @@
-<div align="center">
+# Politix
 
-# ⚖ POLITIX
+**Politik verstehen. Selbst entscheiden.**
 
-### Politik verstehen. Selbst entscheiden.
+Politix ist ein unabhängiges, quelloffenes Informationsprojekt für politische Themen und Wahlen in Deutschland.  
+Ziel: politische Informationen nachvollziehbar, vergleichbar und prüfbar machen – ohne Wahlempfehlung, ohne Werbung, ohne Tracking.
 
-**Neutral · Belegt · Prüfbar**
+## Was drin ist
 
-Eine kostenlose, quelloffene Informations-App für politische Themen und Wahlen in Deutschland.
+- **Daily Brief** – aktuelle politische Themen kurz eingeordnet, mit Quellen und Kontext.
+- **Wahlen** – bevorstehende und abgeschlossene Wahlen mit amtlichen Quellen und Ergebnissen.
+- **Parteien-Atlas** – Parteipositionen im gleichen Themenraster, direkt vergleichbar.
+- **Argumente** – Pro/Contra-Debatten mit Belegen und gleich viel Raum für beide Seiten.
+- **Wahlkompass** – eigene Positionen mit Parteipositionen abgleichen (keine Wahlempfehlung).
+- **Politik-Check** – persönliche Themenschwerpunkte reflektieren (lokal im Browser).
+- **Neutralität prüfen** – offener Report mit Kennzahlen, Checks und Methodik.
+- **Transparenz-Seiten** – Charta, Methodik, Quellen, Korrekturen, KI-Transparenz, Datenschutz.
 
-[Projekt ansehen](https://github.com/syphon161/politix) · [Mitwirken](#mitwirken) · [Prinzipien](#unsere-prinzipien)
+## Prinzipien
 
-</div>
+- Gleiche Regeln für alle Parteien und Positionen
+- Quellen sichtbar und nachvollziehbar
+- Keine Wahlempfehlungen
+- Datensparsam: keine Konten, kein Tracking, keine Werbung
+- KI transparent kennzeichnen
+- Fehler offen korrigieren
 
----
-
-> **Unser Grundsatz:** Perfekte Neutralität gibt es nicht. Deshalb machen wir unsere Methode prüfbar.
-
-Politix soll politische Informationen verständlich und nachvollziehbar aufbereiten – ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sollen auf Quellen zurückführbar sein. Parteien und Positionen sollen nach denselben Regeln dargestellt werden.
-
-## Was entsteht
-
-| Bereich | Ziel |
-| --- | --- |
-| **Daily Brief** | Ein täglicher Überblick mit nachvollziehbaren Quellen und klarer Trennung von Meldung und Meinung. |
-| **Wahlen** | Wahltermine und Ergebnisse aus amtlichen Quellen. |
-| **Parteien-Atlas** | Programme nach einem gemeinsamen Themenraster erschließen. |
-| **Argumente** | Pro und Contra mit gleich viel Raum, Belegen und Angaben zur Finanzierung. |
-| **Wahlkompass** | Positionen anhand belegter Thesen vergleichen; keine Wahlempfehlung. |
-| **Politik-Check** | Eigene politische Schwerpunkte entlang mehrerer Themenachsen reflektieren. |
-
-## Unsere Prinzipien
-
-- **Gleiche Regeln für alle:** einheitliche Themen und Formate für Parteien.
-- **Quellen sichtbar machen:** Belege, Datum und Prüfstatus sollen direkt bei den Inhalten stehen.
-- **Keine Wahlempfehlungen:** Politix ordnet Informationen, die Entscheidung bleibt bei dir.
-- **Datensparsam:** keine Konten, kein Tracking, keine Werbung und keine Cookies.
-- **KI transparent einsetzen:** KI-generierte Entwürfe werden gekennzeichnet und brauchen Quellen.
-- **Korrekturen ermöglichen:** Methode und Änderungen sollen öffentlich nachvollziehbar sein.
-
-## Projektstatus
-
-**Frühe Entwicklung · M1-Grundlage**
-
-Die Startseite, das Design-Grundgerüst, der Theme-Umschalter, Pflichtseiten als Platzhalter, Sicherheitsheader und ein CI-Skelett sind angelegt. Politische Inhalte, geprüfte Programmdaten, der Neutralitäts-Report und die Automatisierung sind noch nicht umgesetzt. Platzhalter sind keine redaktionellen Aussagen.
-
-## Lokal ansehen
-
-Es werden keine Pakete benötigt. Im Projektordner genügt ein statischer HTTP-Server, zum Beispiel:
+## Entwicklung
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Öffne anschließend <http://localhost:8000>. Alternativ kann `index.html` direkt im Browser geöffnet werden; relative Navigation funktioniert über den lokalen Server zuverlässiger.
+Build:
 
-## Mitwirken
+```bash
+npm run build
+npm run preview
+```
 
-Fehler, Verbesserungsvorschläge und Hinweise auf mögliche Schieflagen sind willkommen. Bitte belege inhaltliche Hinweise möglichst mit einer Primärquelle und nenne Datum sowie betroffene Seite oder Aussage.
+## Stack
 
-Vor einer öffentlichen Nutzung müssen Inhalte, Quellen, Barrierefreiheit und rechtliche Pflichtangaben sorgfältig geprüft werden. Der aktuelle Stand ist ein Entwicklungsprototyp.
+- React + Vite (static build)
+- Kein Backend erforderlich
+- Keine externen Tracking- oder Werbe-Skripte
 
-## Technik
+## Status
 
-Der aktuelle Einstieg ist eine statische HTML-, CSS- und JavaScript-Seite ohne externe Laufzeit-Abhängigkeiten. Es werden keine externen Schriftarten, Skripte oder Medien eingebunden. Die Oberfläche unterstützt die Systemeinstellung für helles/dunkles Farbschema und einen manuellen Umschalter.
+Prototyp / Demo-Datensatz. Inhalte dienen der Demonstration des Produkts und müssen vor öffentlicher Nutzung redaktionell gegen Primärquellen geprüft werden.
 
 ## Lizenz
 
-Für dieses Repository ist derzeit noch keine Lizenz festgelegt. Bis eine Lizenz ergänzt wird, gelten die üblichen urheberrechtlichen Beschränkungen.
-
----
-
-<div align="center"><sub>Politix ist ein unabhängiges Informationsprojekt und spricht keine Wahlempfehlungen aus.</sub></div>
+Für dieses Repository ist derzeit noch keine Lizenz festgelegt.
