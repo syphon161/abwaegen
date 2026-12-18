@@ -17,7 +17,7 @@ const topics = [
     <h1>Programs in<br><em>the same grid.</em></h1>
     <p class="dek">Same topics, same questions for all: What's the position? What does it cost? Is it feasible? What argues against it? What does a fact-check note say? Always with source.</p>
     <div class="page-meta">
-      <span class="badge">Focus: The Left</span>
+      <span class="badge">Focus: AfD</span>
       <span class="badge">{parties.length} parties overview</span>
       <span class="badge">{topics.length} topics</span>
     </div>
@@ -33,10 +33,10 @@ const topics = [
     <h2 class="section-title">Short overview</h2>
     <div class="grid-2">
       {parties.map((p) => (
-        <article class="card" style={p.id === 'linke' ? 'border-color: var(--blue);' : ''}>
+        <article class="card" style={p.id === 'afd' ? 'border-color: var(--blue);' : ''}>
           <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
             <h3>{p.name}</h3>
-            {p.id === 'linke' && <span class="badge ok">Current focus</span>}
+            {p.id === 'afd' && <span class="badge ok">Current focus</span>}
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
