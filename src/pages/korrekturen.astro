@@ -7,7 +7,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
   <section class="page-hero">
     <p class="kicker">TRANSPARENZ</p>
     <h1>Korrekturen sind<br><em>öffentlich.</em></h1>
-    <p class="dek">Niemand ist völlig neutral. Deshalb ist Politix auf Feedback und konstruktive Kritik angewiesen - damit Fehler, Lücken und Schieflagen sichtbar werden.</p>
+    <p class="dek">Niemand ist völlig neutral. Deshalb ist Politix auf Feedback und konstruktive Kritik angewiesen - damit Fehler, Lücken und Verzerrungen sichtbar werden.</p>
     <div class="page-meta">
       <span class="badge">{sorted.length} Einträge im Verlauf</span>
       <span class="badge">Stand: {sorted[0]?.date ?? "-"}</span>
@@ -17,7 +17,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
   <section class="content">
     <div class="grid-2">
       <div class="card">
-        <h2>Fehler oder Schieflage melden</h2>
+        <h2>Fehler oder Verzerrung melden</h2>
         <p>Am hilfreichsten ist eine Meldung mit Link zur Seite, kurzer Beschreibung und - wenn möglich - einer besseren Primärquelle.</p>
         <div class="actions">
           <a class="btn primary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Issue auf GitHub erstellen</a>

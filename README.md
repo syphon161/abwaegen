@@ -83,7 +83,7 @@ npm run fetch:brief
 
 ## Mitwirken
 
-Fehler oder mögliche Schieflagen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/politix/issues).
+Fehler oder mögliche Verzerrungen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/politix/issues).
 
 Danke an [@silasnetwin](https://github.com/silasnetwin) für Issues und die erste PR.
 
