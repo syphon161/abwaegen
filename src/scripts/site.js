@@ -177,3 +177,69 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   window.addEventListener('resize', () => { if (window.innerWidth > 900) close(); });
 })();
+
+
+// metric-countup
+(() => {
+  const wrap = document.querySelector('.metric-cards');
+  if (!wrap) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const values = Array.from(wrap.querySelectorAll('.metric-value[data-count]'));
+
+  const format = (el, a, b) => {
+    const sep = el.dataset.sep || '';
+    const suffix = el.dataset.suffix || '';
+    if (el.dataset.count2 !== undefined && b !== null) return String(a) + sep + String(b);
+    return String(a) + suffix;
+  };
+
+  const setFinal = () => {
+    values.forEach((el) => {
+      const a = el.dataset.count === 'null' || el.dataset.count === '' ? null : Number(el.dataset.count);
+      const b = el.dataset.count2 !== undefined ? Number(el.dataset.count2) : null;
+      if (a === null || Number.isNaN(a)) return;
+      el.textContent = format(el, a, b);
+    });
+    wrap.classList.add('is-visible');
+  };
+
+  if (reduce || !('IntersectionObserver' in window)) { setFinal(); return; }
+  wrap.classList.add('will-animate');
+
+  let done = false;
+  const run = () => {
+    if (done) return; done = true;
+    // start from 0
+    values.forEach((el) => {
+      const a = el.dataset.count === 'null' || el.dataset.count === '' ? null : Number(el.dataset.count);
+      const b = el.dataset.count2 !== undefined ? Number(el.dataset.count2) : null;
+      if (a === null || Number.isNaN(a)) return;
+      el.textContent = format(el, 0, b !== null ? 0 : null);
+    });
+    wrap.classList.add('is-visible');
+    const duration = 900;
+    const start = performance.now();
+    const items = values.map((el) => {
+      const a = el.dataset.count === 'null' || el.dataset.count === '' ? null : Number(el.dataset.count);
+      const b = el.dataset.count2 !== undefined ? Number(el.dataset.count2) : null;
+      return { el, a, b };
+    }).filter(x => x.a !== null && !Number.isNaN(x.a));
+
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      items.forEach(({el,a,b}) => {
+        const va = Math.round(a * ease);
+        const vb = b !== null ? Math.round(b * ease) : null;
+        el.textContent = format(el, t === 1 ? a : va, b === null ? null : (t === 1 ? b : vb));
+      });
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some(e => e.isIntersecting)) { run(); io.disconnect(); }
+  }, { threshold: 0.25 });
+  io.observe(wrap);
+})();

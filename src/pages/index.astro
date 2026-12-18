@@ -53,12 +53,28 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
         <p>Neutralität ist kein Siegel. Deshalb veröffentlicht Abwägen Kennzahlen, Quellenlage und Lücken offen. Was fehlt, wird markiert - nicht versteckt.</p>
         <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <span aria-hidden="true">-&gt;</span></a>
       </div>
-      <div class="metric-list" aria-label="Kennzahlen">
-        <div><span>Belegte Einträge</span><b>{hasContent ? pct(report.sourceCoverage) : "-"}</b></div>
-        <div><span>Parteien / Programme</span><b>{report.partyCount || "-"} / {report.programCount || "-"}</b></div>
-        <div><span>Briefs / Argumente</span><b>{report.briefCount || "-"} / {report.argumentCount || "-"}</b></div>
-        <div><span>Externe Verbindungen beim Laden</span><b>{report.externalConnections}</b></div>
-        <small>Datenstand {report.generatedAt} · {report.status}</small>
+      <div class="metric-cards" aria-label="Kennzahlen">
+        <div class="metric-card">
+          <span class="metric-label">Belegte Einträge</span>
+          <b class="metric-value" data-count={hasContent ? Math.round(report.sourceCoverage * 100) : null} data-suffix=" %">{hasContent ? pct(report.sourceCoverage) : "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${hasContent ? Math.round(report.sourceCoverage * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Parteien / Programme</span>
+          <b class="metric-value" data-count={report.partyCount || 0} data-count2={report.programCount || 0} data-sep=" / ">{report.partyCount || "-"} / {report.programCount || "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.programCount ? Math.round((report.partyCount / report.programCount) * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Briefs / Argumente</span>
+          <b class="metric-value" data-count={report.briefCount || 0} data-count2={report.argumentCount || 0} data-sep=" / ">{report.briefCount || "-"} / {report.argumentCount || "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.argumentCount ? Math.round((report.briefCount / report.argumentCount) * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Externe Verbindungen beim Laden</span>
+          <b class="metric-value" data-count={report.externalConnections ?? 0}>{report.externalConnections}</b>
+          <div class="metric-bar is-good" aria-hidden="true"><i style={`--bar:${report.externalConnections === 0 ? 100 : 0}%`}></i></div>
+        </div>
+        <small class="metric-note">Datenstand {report.generatedAt} · {report.status}</small>
       </div>
     </div>
   </section>
