@@ -45,10 +45,10 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
         <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <span aria-hidden="true">↗</span></a>
       </div>
       <div class="metric-list" aria-label="Kennzahlen">
-        <div><span>QUELLENQUOTE (DEMO)</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
-        <div><span>PARTEIEN / PROGRAMME</span><b>{report.partyCount || "—"} / {report.programCount || "—"}</b></div>
-        <div><span>BRIEFS / ARGUMENTE</span><b>{report.briefCount || "—"} / {report.argumentCount || "—"}</b></div>
-        <div><span>EXTERNE VERBINDUNGEN</span><b>{report.externalConnections}</b></div>
+        <div><span>Belegte Einträge (Demo)</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
+        <div><span>Parteien / Programme</span><b>{report.partyCount || "—"} / {report.programCount || "—"}</b></div>
+        <div><span>Briefs / Argumente</span><b>{report.briefCount || "—"} / {report.argumentCount || "—"}</b></div>
+        <div><span>Externe Verbindungen beim Laden</span><b>{report.externalConnections}</b></div>
         <small>Datenstand {report.generatedAt} · {report.status}</small>
       </div>
     </div>
