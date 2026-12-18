@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import parties from "../../data/parties.json";
 import btw from "../../data/btw2025.json";
 import landtagswahlen from "../../data/landtagswahlen.json";
+import landesData from "../../data/landesparteien.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
@@ -55,6 +56,7 @@ const topics = [
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state →</a></p>
           {p.sourceWarning && <p class="small note-warn">Source note: {p.sourceWarning}</p>}
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
@@ -118,4 +120,59 @@ const topics = [
       ))}
     </div>
   </section>
+
+
+  <section class="content" style="border-top:1px solid var(--rule);">
+    <div class="section-index" id="state-level"><span>State level</span><span>Choose a state</span></div>
+    <h2 class="section-heading">State parties &amp; state election programs</h2>
+    <p class="small muted" style="max-width:900px;">Select a state. You will see each party’s state branch/program link (source) and a note on differences from the federal program. Campaign focus points are shown only as verifiable/source-linked notes where no solid summary is available.</p>
+
+    <div class="field" style="margin:14px 0;max-width:420px;">
+      <label for="state-select">State</label>
+      <select id="state-select">
+        {landesData.states.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+
+    <div id="state-party-list" class="stack">
+      {parties.map((p) => (
+        <article class="card state-party-card" data-party={p.id}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:8px;"><span class="badge">{p.name}</span><span class="badge state-name-badge"></span></div>
+          <p class="small"><strong>State branch / program:</strong> <a class="inline state-lv-link" href="#" target="_blank" rel="noopener noreferrer">Official page</a></p>
+          <p class="small"><strong>Difference from federal program:</strong> <span class="state-diff muted">Not assessed generically. Please check the linked state program/position paper.</span></p>
+          <p class="small"><strong>Campaign focus points (last state election):</strong> <span class="state-campaign muted">See the linked state program and official election pages (no unsubstantiated summary).</span></p>
+          <p class="small muted state-note"></p>
+        </article>
+      ))}
+    </div>
+    <p class="footer-note">Note: State branches may be independent. The linked official state programs/pages are authoritative. No voting recommendation.</p>
+  </section>
+
+  <script is:inline define:vars={{ landesData }}>
+    (() => {
+      const sel = document.getElementById('state-select');
+      const cards = Array.from(document.querySelectorAll('.state-party-card'));
+      if (!sel) return;
+      function render() {
+        const state = sel.value;
+        cards.forEach((card) => {
+          const pid = card.getAttribute('data-party');
+          const p = (landesData.parties || {})[pid];
+          const entry = p && p.byState ? p.byState[state] : null;
+          const badge = card.querySelector('.state-name-badge');
+          const link = card.querySelector('.state-lv-link');
+          const note = card.querySelector('.state-note');
+          const diff = card.querySelector('.state-diff');
+          const camp = card.querySelector('.state-campaign');
+          if (badge) badge.textContent = state;
+          if (link) { link.href = entry ? entry.lv : '#'; link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : '—'; }
+          if (note) note.textContent = entry && entry.note ? entry.note : '';
+          if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Not assessed generically. Please check the linked state program/position paper.';
+          if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'See the linked state program and official election pages (no unsubstantiated summary).';
+        });
+      }
+      sel.addEventListener('change', render);
+      render();
+    })();
+  </script>
 </Base>
