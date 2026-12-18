@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import items from "../../data/arguments.json";
 ---
-<Base lang="tr" title="Argümanlar - Politix" description="Pro and contra with sources, costs, feasibility and fact-check notes." active="argumente" altDe="/argumente/" altTr="/tr/arguments/">
+<Base lang="tr" title="Arguments - Politix" description="Pro and contra with sources, costs, feasibility and fact-check notes." active="argumente" altDe="/argumente/" altTr="/tr/arguments/">
   <section class="page-hero">
     <p class="kicker">Arguments</p>
     <h1>Pro and contra.<br><em>With evidence.</em></h1>
@@ -15,7 +15,7 @@ import items from "../../data/arguments.json";
 
   <section class="content">
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
-      <strong>Kaynak mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Kaynaks with a recognizable interest or framing are labeled transparently. <span class="muted">Politix cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ kontrol edildi</span> = reviewed/mapped in the Politix process.</span>
+      <strong>Source mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Sources with a recognizable interest or framing are labeled transparently. <span class="muted">Politix her dış kaynağı her zaman tam ve bağımsız şekilde doğrulayamaz; esas olan özgün kaynaktır. Bağlantılar onay anlamına gelmez. <span class="badge ok" style="margin-left:4px;">✓ kontrol edildi</span> = reviewed/mapped in the Politix process.</span>
     </div>
     <div class="stack">
       {items.map((item) => (
@@ -33,8 +33,8 @@ import items from "../../data/arguments.json";
                 {item.pro.map((p) => (
                   <li>
                     <p>{p.claim}</p>
-                    <p class="small muted">Kaynak: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceTarih})</p>
-                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Tarih ? ` (${p.source2Tarih})` : ""}</p>}
+                    <p class="small muted">Source: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
+                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date})` : ""}</p>}
                     {p.sourceNote && <p class="small note-warn">Kaynak notu: {p.sourceNote}</p>}
                   </li>
                 ))}
@@ -46,8 +46,8 @@ import items from "../../data/arguments.json";
                 {item.contra.map((c) => (
                   <li>
                     <p>{c.claim}</p>
-                    <p class="small muted">Kaynak: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceTarih})</p>
-                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Tarih ? ` (${c.source2Tarih})` : ""}</p>}
+                    <p class="small muted">Source: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
+                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date})` : ""}</p>}
                     {c.sourceNote && <p class="small note-warn">Kaynak notu: {c.sourceNote}</p>}
                   </li>
                 ))}

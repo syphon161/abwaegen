@@ -25,7 +25,7 @@ const topics = [
   { id: "wohnen", label: "Housing & construction" },
 ];
 ---
-<Base lang="tr" title="Partiler - Politix" description="Party programs in the same grid: position, costs, feasibility, criticism, fact-check note and source." active="parteien" altDe="/parteien/" altTr="/tr/parties/">
+<Base lang="tr" title="Parties - Politix" description="Party programs in the same grid: position, costs, feasibility, criticism, fact-check note and source." active="parteien" altDe="/parteien/" altTr="/tr/parties/">
   <section class="page-hero">
     <p class="kicker">Parties</p>
     <h1>Programs in<br><em>the same grid.</em></h1>
@@ -55,18 +55,18 @@ const topics = [
             
           </div>
           <p>{p.overview}</p>
-          <p class="small muted">Kaynak: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
           <p class="small"><a class="inline" href="#state-level">Eyalete göre eyalet teşkilatı / program seçin →</a></p>
           {p.sourceWarning && <p class="small note-warn">Kaynak notu: {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
-            <p style="margin:0 0 6px 0;"><span class="badge warn">Anayasa Koruma Kurumu (BfV): sınıflandırıldı</span> <span class="small muted">{p.id==='afd' ? 'kesinleşmiş aşırı sağcı oluşum' : 'aşırı sağcı parti/oluşum'}{p.verfassungsschutz.date ? ' · durum: ' + p.verfassungsschutz.date : ''}</span></p>
-            <p class="small" style="margin:0;">{p.id==='afd' ? "Almanya Federal Anayasa Koruma Kurumu (BfV), 02.05.2025 tarihinde AfD'yi federal düzeyde kesinleşmiş aşırı sağcı bir oluşum olarak sınıflandırdı. BfV gerekçe olarak özellikle özgür demokratik temel düzenle bağdaşmadığını değerlendirdiği etnik kökene dayalı bir halk anlayışını ve buna ilişkin açıklama/davranışları gösterdi. AfD daha önceki sınıflandırmalara karşı hukuki yollara başvurmuştur; hukuki durum mahkeme kararlarıyla değişebilir. Bu etiket, kurumun sınıflandırmasını yansıtır; Politix'in kendi değerlendirmesi değildir." : "Die Heimat (eski adıyla NPD), Almanya Federal Anayasa Koruma Kurumu (BfV) tarafından aşırı sağcı parti/oluşum olarak sınıflandırılmaktadır. Politix'te parti programı yalnızca partinin kendi pozisyonlarının kanıtı olarak bağlantılanır; tarafsız bir olgusal kaynak olarak kullanılmaz. Bu etiket, kurumun sınıflandırmasını yansıtır; Politix'in kendi değerlendirmesi değildir."}</p>
-            <p class="small muted" style="margin:8px 0 0 0;">Kaynak: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
+            <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>
+            <p class="small" style="margin:0;">{p.id==='afd' ? "Germany's Federal Office for the Protection of the Constitution (BfV) classified the AfD as a confirmed right-wing extremist endeavour on 2025-05-02 (federal party level). The BfV cited, among other things, an ethnicity-based concept of the people it considers incompatible with the free democratic basic order. The AfD has taken legal action against earlier classifications; the legal status may change through court decisions. This label reflects the authority's classification, not Politix's own assessment." : "Die Heimat (formerly NPD) is classified by Germany's Federal Office for the Protection of the Constitution (BfV) as a right-wing extremist party/endeavour. On Politix, its programme is linked only as evidence of the party's own positions, not as a neutral factual source. This label reflects the authority's classification, not Politix's own assessment."}</p>
+            <p class="small muted" style="margin:8px 0 0 0;">Source: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
           </div>}`
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
-              <summary>Seçim results (Federal election 2025, second vote)</summary>
-              <p class="small muted" style="margin-top:8px;">Ulusal: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Kaynak: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (resmî nihai sonuç, 23.02.2025)</p>
+              <summary>Seçim sonuçları (2025 federal seçim, ikinci oy)</summary>
+              <p class="small muted" style="margin-top:8px;">Ulusal: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (resmî nihai sonuç, 23.02.2025)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
                   <thead><tr><th>Eyalet</th><th>Sonuç</th></tr></thead>
@@ -83,7 +83,7 @@ const topics = [
               <p class="small muted" style="margin-top:8px;">Her eyalet için son eyalet seçimi ve resmî sonuç kaynağı bağlantısı. Partiye özgü yüzdeler için bağlantısı verilen resmî eyalet seçim otoritesine bakın (esas kaynak).</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
-                  <thead><tr><th>State</th><th>Seçim</th><th>Tarih</th><th>Resmî kaynak</th></tr></thead>
+                  <thead><tr><th>State</th><th>Election</th><th>Date</th><th>Resmî kaynak</th></tr></thead>
                   <tbody>
                     {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
                   </tbody>
@@ -115,7 +115,7 @@ const topics = [
                     <dt>Feasibility</dt><dd>{d.feasibility || "No entry."}</dd>
                     <dt>Criticism / counterarguments</dt><dd>{d.criticism || "No entry."}</dd>
                     <dt>Fact-check note</dt><dd>{d.factcheck || "No entry."}</dd>
-                    <dt>Kaynak</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / primary source</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Kaynak notu: {d.sourceWarning}</div>}</dd>
+                    <dt>Source</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / birincil kaynak</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Kaynak notu: {d.sourceWarning}</div>}</dd>
                   </dl>
                 </article>
               );

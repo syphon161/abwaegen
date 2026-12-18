@@ -6,12 +6,12 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 <Base lang="tr" title="Daily Brief ? Politix" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altTr="/tr/brief/">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
-    <h1>What matters.<br><em>Kaynakd.</em></h1>
+    <h1>What matters.<br><em>Sourced.</em></h1>
     <p class="dek">Short briefings on political events. Each card names date, source and review status. No recommendations.</p>
-    <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Durum: {sorted[0]?.date ?? "?"}</span></div>
+    <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
   </section>
   <section class="content">
-    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Kaynak material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review. Politix cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ kontrol edildi</span> = reviewed/mapped in the Politix process.</div>
+    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Otomatik kaynak entegrasyonu planlanıyor; yayınlama yine de kaynak incelemesine bağlı kalır. Politix her dış kaynağı her zaman tam ve bağımsız şekilde doğrulayamaz; esas olan özgün kaynaktır. Bağlantılar onay anlamına gelmez. <span class="badge ok" style="margin-left:4px;">✓ kontrol edildi</span> = reviewed/mapped in the Politix process.</div>
   </section>
   <section class="content"><div class="stack">
     {sorted.map((item) => (
