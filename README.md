@@ -39,7 +39,9 @@ Keine Wahlempfehlung, keine Werbung, kein Tracking.
 
 Fehler oder mögliche Verzerrungen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/politix/issues).
 
-Danke an [@silasnetwin](https://github.com/silasnetwin) für Issues und die erste PR.
+## Credits
+
+- [@silasnetwin](https://github.com/silasnetwin) - Issues, erste PR und Vorlage/Ideen für SEO-/Sharing-Verbesserungen (Canonical/OG/Twitter-Meta, JSON-LD, Sitemap-Generierung, Zitier-Button; angepasst als Cherry-Pick aus [PR #10](https://github.com/syphon161/politix/pull/10) übernommen).
 
 ## Lokal entwickeln (kurz)
 
