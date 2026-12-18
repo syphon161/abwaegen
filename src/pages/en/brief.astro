@@ -8,7 +8,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     <p class="kicker">Daily Brief</p>
     <h1>What matters.<br><em>Sourced.</em></h1>
     <p class="dek">Short briefings on political events. Each card names date, source and review status. No recommendations.</p>
-    <div class="page-meta"><span class="badge warn">Prototype</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
+    <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
   </section>
   <section class="content">
     <div class="notice"><strong>Note:</strong> Demo entries with primary-source links. Content is in German source context; summaries are kept factual. Automatic feed integration is planned (Issue #2).</div>
