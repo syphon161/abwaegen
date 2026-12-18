@@ -1,5 +1,122 @@
 [
   {
+    "id": "fdp-steuern-buerokratie",
+    "title": "FDP: Steuerentlastung und B?rokratieabbau",
+    "context": "Die FDP will Unternehmen und B?rger durch niedrigere Steuern/Abgaben und weniger B?rokratie entlasten.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2025-01-01",
+    "pro": [
+      {
+        "claim": "Weniger Abgaben und Regeln k?nnen Investitionen, Gr?ndungen und Arbeitsanreize st?rken.",
+        "sourceLabel": "FDP Programm",
+        "sourceUrl": "https://www.fdp.de/programm",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "B?rokratieabbau reduziert laufende Kosten f?r Betriebe und Verwaltung.",
+        "sourceLabel": "Normenkontrollrat",
+        "sourceUrl": "https://www.normenkontrollrat.bund.de/Webs/NKR/DE/home/home_node.html",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Steuerentlastungen k?nnen Finanzierungsl?cken in Haushalt und ?ffentlichen Diensten erzeugen.",
+        "sourceLabel": "BMF ? Bundeshaushalt",
+        "sourceUrl": "https://www.bundeshaushalt.de/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "Deregulierung kann Standards (Verbraucher, Umwelt, Arbeitsschutz) schw?chen, wenn sie ungezielt ist.",
+        "sourceLabel": "Gesetze im Internet (Regelwerke)",
+        "sourceUrl": "https://www.gesetze-im-internet.de/",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "costs": "Mindereinnahmen je nach Umfang der Steuerreform. Gegenfinanzierung muss im Haushalt konkret benannt werden.",
+    "feasibility": "Gesetzlich m?glich; politisch abh?ngig von Mehrheit und Bundesrat.",
+    "factcheck": "Die Annahme vollst?ndiger Selbstfinanzierung durch Wachstum ist unsicher; Teilwirkungen sind m?glich.",
+    "notes": "Konkrete Wirkung h?ngt vom genauen Steuermodell ab."
+  },
+  {
+    "id": "fdp-energie-markt",
+    "title": "FDP: Klimaschutz ?ber Markt und Technologie",
+    "context": "Die FDP setzt auf Emissionshandel, Innovation und Technologieoffenheit statt auf Verbote.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2025-01-01",
+    "pro": [
+      {
+        "claim": "Ein CO2-Preis setzt einen klaren Anreiz, Emissionen dort zu senken, wo es am g?nstigsten ist.",
+        "sourceLabel": "FDP Programm",
+        "sourceUrl": "https://www.fdp.de/programm",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "Technologieoffenheit kann kosteng?nstige L?sungen erm?glichen.",
+        "sourceLabel": "FDP Programm",
+        "sourceUrl": "https://www.fdp.de/programm",
+        "sourceDate": "2025-01-01"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "CO2-Preise wirken sozial ungleich, wenn Ausgleich fehlt.",
+        "sourceLabel": "UBA ? CO2-Preis (Kontext)",
+        "sourceUrl": "https://www.umweltbundesamt.de/",
+        "sourceDate": "2024-01-01"
+      },
+      {
+        "claim": "Allein Marktmechanismen k?nnen bei Infrastrukturausbau (Netze, Bahn) zu langsam sein.",
+        "sourceLabel": "Bundesnetzagentur",
+        "sourceUrl": "https://www.bundesnetzagentur.de/",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "costs": "Kosten werden ?ber Preise/Investitionen verteilt; staatliche Ausgleichsma?nahmen kosten extra.",
+    "feasibility": "EU-Rahmen vorhanden (ETS). Nationale Erg?nzungen politisch umsetzbar.",
+    "factcheck": "Marktmechanismen sind wirksam, brauchen aber oft flankierende Infrastruktur- und Sozialpolitik.",
+    "notes": "Wichtig ist die Gesamtwirkung auf Emissionen, Preise und Versorgungssicherheit."
+  },
+  {
+    "id": "fdp-migration-fachkraefte",
+    "title": "FDP: Einwanderung in den Arbeitsmarkt erleichtern",
+    "context": "Die FDP will legale Erwerbsmigration vereinfachen und zugleich irregul?re Migration klarer steuern.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2025-01-01",
+    "pro": [
+      {
+        "claim": "Klarere Regeln und schnellere Verfahren k?nnen Fachkr?fte anziehen.",
+        "sourceLabel": "FDP Programm",
+        "sourceUrl": "https://www.fdp.de/programm",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "Digitale Anerkennung kann Potenziale besser nutzen.",
+        "sourceLabel": "Anerkennung in Deutschland",
+        "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/",
+        "sourceDate": "2024-06-01"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Ohne Verwaltungsmodernisierung bleiben neue Regeln zahnlos.",
+        "sourceLabel": "BAMF ? Migration/Integration",
+        "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
+        "sourceDate": "2024-06-01"
+      },
+      {
+        "claim": "Internationaler Wettbewerb um Fachkr?fte ist gro?; L?hne und Lebensbedingungen sind entscheidend.",
+        "sourceLabel": "Make it in Germany",
+        "sourceUrl": "https://www.make-it-in-germany.com/de/",
+        "sourceDate": "2024-06-01"
+      }
+    ],
+    "costs": "IT/Verfahren kosten initial; erfolgreiche Erwerbsmigration kann Steuer- und Beitragseinnahmen erh?hen.",
+    "feasibility": "Rechtlich m?glich; Umsetzung h?ngt von Beh?rden und L?ndern ab.",
+    "factcheck": "Gesetze allein reichen nicht; Anerkennungsdauer, Sprache, Wohnraum und Arbeitgeberpraxis entscheiden.",
+    "notes": "Wirkung sollte an Besetzungsdauer und Anerkennungsquoten gemessen werden."
+  },
+  {
     "id": "gruene-klimaschutz-ausbau",
     "title": "Gr?ne: Schneller Klima- und Energiewende-Ausbau",
     "context": "Die Gr?nen wollen den Ausbau erneuerbarer Energien, Netze und Speicher beschleunigen, um Klimaziele und Versorgungssicherheit zu erreichen.",
