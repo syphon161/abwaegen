@@ -64,7 +64,41 @@ Die Sprachauswahl ist über das Globus-Menü im Header erreichbar. Übersetzunge
 - **Schriften:** lokal gehostete WOFF2-Dateien (Source Serif 4 für Überschriften, IBM Plex Sans für Text/UI)
 - **PWA:** Manifest + Service Worker
 - **Datenschutzfreundlich:** keine Werbung, kein Tracking
-- **Deployment:** Cloudflare (statisches `dist/`)
+- **Deployment:** Cloudflare Worker mit Static Assets (`dist/`) über `wrangler.toml`
+
+## Automatische Daten-Updates
+
+Die Daten werden täglich aktualisiert (Wahltermine und Daily Brief):
+
+- **GitHub Action:** `.github/workflows/update-brief.yml` läuft täglich per Cron (UTC) und kann manuell per `workflow_dispatch` gestartet werden.
+- **Skripte:** `node scripts/update-elections.mjs` (Wahltermine aus wahlrecht.de prüfen/aktualisieren) und `node scripts/fetch-brief.mjs` (Daily Brief aus offiziellen Bundestags-RSS-Quellen).
+- **Cloudflare Cron Trigger:** `src/worker.js` ist ein kleiner Worker (Assets + Scheduled Handler). Der Cron in `wrangler.toml` löst täglich den GitHub-Workflow aus, der die Daten aktualisiert und Änderungen commitet.
+
+### Cloudflare Cron einrichten (ohne Secrets im Repo)
+
+Secrets werden **nicht** in der Repo-Konfiguration gespeichert, sondern in Cloudflare gesetzt:
+
+```bash
+# Secret in Cloudflare setzen (nicht committen)
+npx wrangler secret put GITHUB_TOKEN
+```
+
+Benötigte Cloudflare-Variablen/Secrets:
+
+- `GITHUB_TOKEN` (Secret): Fine-grained PAT mit Berechtigung zum Auslösen von GitHub Actions (Workflow dispatch) für dieses Repo.
+- `GITHUB_REPO` (optional, Variable): Standard ist `syphon161/abwaegen`.
+- `GITHUB_WORKFLOW` (optional, Variable): Standard ist `update-brief.yml`.
+
+Lokaler Test des Cron-Triggers:
+
+```bash
+npm run build
+npx wrangler dev --test-scheduled
+# In einem zweiten Terminal:
+curl "http://127.0.0.1:8787/__scheduled?cron=17+4+*+*+*"
+```
+
+Ohne `GITHUB_TOKEN` meldet der Worker lokal einen übersprungenen Trigger (kein Secret im Repo nötig).
 
 ## Lokal starten
 
@@ -82,6 +116,8 @@ Weitere nützliche Befehle:
 ```bash
 npm run build    # Produktionsbuild + Sitemap
 npm run preview  # lokalen Preview-Server starten
+npm run fetch:brief   # Brief-Daten manuell aktualisieren
+node scripts/update-elections.mjs  # Wahltermine manuell prüfen/aktualisieren
 ```
 
 ## Mitmachen und Fehler melden

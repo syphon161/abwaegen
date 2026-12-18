@@ -1,4 +1,4 @@
-name: Update Daily Brief
+name: Update data (Daily Brief + elections)
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-brief:
+  update-data:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -20,17 +20,20 @@ jobs:
         with:
           node-version: 20
 
+      - name: Update election dates
+        run: node scripts/update-elections.mjs
+
       - name: Update brief data
         run: node scripts/fetch-brief.mjs
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- src/data/brief.json; then
-            echo "No brief changes."
+          if git diff --quiet -- src/data/brief.json src/data/elections.json src/data/landtagswahlen.json; then
+            echo "No data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/brief.json
-          git commit -m "chore: update daily brief"
+          git add src/data/brief.json src/data/elections.json src/data/landtagswahlen.json
+          git commit -m "chore: update daily data (brief/elections)"
           git push
