@@ -119,3 +119,13 @@ body[data-theme=light] .btn:hover{background:rgba(0,0,0,.04)}
 .lang-code{font-size:.68rem;letter-spacing:.06em;color:var(--muted);min-width:28px}
 .lang-name{color:var(--ink)}
 @media (max-width:700px){.lang-menu{right:auto;left:0}}
+
+.menu-section{padding:8px 10px;border-top:1px solid var(--rule)}
+.menu-section:first-child{border-top:0}
+.menu-label{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 0}
+.menu-row{display:flex;gap:8px}
+.menu-action{background:transparent;border:1px solid var(--rule);color:var(--ink);padding:7px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.menu-action:hover,.menu-action:focus-visible{background:var(--paper-2);outline:none}
+.menu-link{display:block;padding:4px 0;color:var(--ink);text-decoration:none;font-size:.84rem}
+.menu-link:hover,.menu-link:focus-visible{text-decoration:underline;outline:none}
+.settings-menu{min-width:220px}

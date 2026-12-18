@@ -64,3 +64,27 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
 })();
+
+
+// Settings menu
+(() => {
+  const btn = document.getElementById('settings-toggle');
+  const menu = document.getElementById('settings-menu');
+  if (!btn || !menu) return;
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
+  const open = () => { menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('button, a'); if(first) first.focus({preventScroll:true}); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+
+  // text size quick actions
+  menu.querySelectorAll('[data-text-size]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const v = el.getAttribute('data-text-size') || 'normal';
+      const size = v === 'large' ? '112.5%' : v === 'xlarge' ? '125%' : '';
+      document.documentElement.style.fontSize = size;
+      document.documentElement.dataset.textSize = v;
+      try { localStorage.setItem('politix-text-size', v); } catch {}
+    });
+  });
+})();
