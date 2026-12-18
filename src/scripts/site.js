@@ -72,6 +72,21 @@ applyTheme(preferredTheme());
 applyTextSize(preferredTextSize());
 applyContrast(preferredContrast());
 
+// Follow system theme unless user explicitly chose one
+(() => {
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (!mq) return;
+  const handler = (e) => {
+    try {
+      const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') return;
+    } catch {}
+    applyTheme(e.matches ? 'dark' : 'light');
+  };
+  if (mq.addEventListener) mq.addEventListener('change', handler);
+  else if (mq.addListener) mq.addListener(handler);
+})();
+
 themeButtons.forEach((button) => button.addEventListener('click', () => {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
   applyTheme(next);
