@@ -42,6 +42,7 @@ const topics = [
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Quelle: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          {p.sourceWarning && <p class="small note-warn">Hinweis zur Quelle: {p.sourceWarning}</p>}
         </article>
       ))}
     </div>
@@ -66,7 +67,7 @@ const topics = [
                     <dt>Realisierbarkeit</dt><dd>{d.feasibility || "Keine Angabe."}</dd>
                     <dt>Kritik / Gegenargumente</dt><dd>{d.criticism || "Keine Angabe."}</dd>
                     <dt>Faktencheck-Hinweis</dt><dd>{d.factcheck || "Keine Angabe."}</dd>
-                    <dt>Quelle</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Programm / Primärquelle</a></dd>
+                    <dt>Quelle</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Programm / Primärquelle</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Hinweis zur Quelle: {d.sourceWarning}</div>}</dd>
                   </dl>
                 </article>
               );

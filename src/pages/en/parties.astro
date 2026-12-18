@@ -42,6 +42,7 @@ const topics = [
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          {p.sourceWarning && <p class="small note-warn">Source note: {p.sourceWarning}</p>}
         </article>
       ))}
     </div>
@@ -66,7 +67,7 @@ const topics = [
                     <dt>Feasibility</dt><dd>{d.feasibility || "No entry."}</dd>
                     <dt>Criticism / counterarguments</dt><dd>{d.criticism || "No entry."}</dd>
                     <dt>Fact-check note</dt><dd>{d.factcheck || "No entry."}</dd>
-                    <dt>Source</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / primary source</a></dd>
+                    <dt>Source</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / primary source</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Source note: {d.sourceWarning}</div>}</dd>
                   </dl>
                 </article>
               );
