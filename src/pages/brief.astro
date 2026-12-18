@@ -2,6 +2,11 @@
 import Base from "../layouts/Base.astro";
 import items from "../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+const tags = [...new Set(sorted.flatMap((i) => i.tags || []))].sort((a,b)=>a.localeCompare(b,'de'));
+const months = [...new Set(sorted.map((i) => String(i.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
+const fmtMonth = (ym) => {
+  try { return new Date(ym + '-01T00:00:00').toLocaleDateString('de-DE', { month:'long', year:'numeric' }); } catch { return ym; }
+};
 ---
 <Base title="Daily Brief - Abwägen" description="Kurze politische Einordnung mit Primärquellen, Datum und Prüfstatus." active="brief">
   <section class="page-hero">
@@ -21,10 +26,40 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     </div>
   </section>
 
-  <section class="content">
-    <div class="stack">
+  <section class="content" aria-labelledby="brief-archive-title">
+    <div class="section-index"><span>Archiv</span><span id="brief-count" aria-live="polite">{sorted.length} Einträge</span></div>
+    <h2 class="section-heading" id="brief-archive-title">Alle Brief-Einträge</h2>
+    <div class="archive-controls" aria-label="Brief filtern">
+      <label class="field">
+        <span>Thema</span>
+        <select id="brief-topic">
+          <option value="">Alle Themen</option>
+          {tags.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Monat</span>
+        <select id="brief-month">
+          <option value="">Alle Monate</option>
+          {months.map((m) => <option value={m}>{fmtMonth(m)}</option>)}
+        </select>
+      </label>
+      <label class="field">
+        <span>Sortierung</span>
+        <select id="brief-sort">
+          <option value="newest">Neu zuerst</option>
+          <option value="oldest">Alt zuerst</option>
+        </select>
+      </label>
+      <div class="field archive-actions">
+        <span>&nbsp;</span>
+        <button type="button" class="btn" id="brief-reset">Filter zurücksetzen</button>
+      </div>
+    </div>
+
+    <div class="stack" id="brief-list">
       {sorted.map((item) => (
-        <article class="card" id={item.id}>
+        <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
             <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Geprüft" : item.status}</span>
@@ -49,6 +84,8 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         </article>
       ))}
     </div>
+    <p class="small muted" id="brief-empty" hidden>Keine Einträge für diesen Filter.</p>
+    <nav class="pagination" aria-label="Archiv-Seiten" id="brief-pagination"></nav>
     <p class="footer-note">Der Zitier-Export erzeugt BibTeX/CSL-JSON/Text auf Basis der hinterlegten Quellenangaben. Bitte prüfe die Angaben vor der Verwendung in wissenschaftlichen Arbeiten.</p>
   </section>
 
@@ -98,5 +135,73 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
       if (kind === 'bibtex') { copy(asBib(item), btn); download(`${item.id}.bib`, asBib(item)); }
       if (kind === 'csl') { copy(asCsl(item), btn); download(`${item.id}.csl.json`, asCsl(item)); }
     });
+
+    // Archive filter + pagination
+    (() => {
+      const list = document.getElementById('brief-list');
+      if (!list) return;
+      const cards = Array.from(list.querySelectorAll('.brief-item'));
+      const topic = document.getElementById('brief-topic');
+      const month = document.getElementById('brief-month');
+      const sort = document.getElementById('brief-sort');
+      const reset = document.getElementById('brief-reset');
+      const count = document.getElementById('brief-count');
+      const empty = document.getElementById('brief-empty');
+      const pager = document.getElementById('brief-pagination');
+      const perPage = 6;
+      let page = 1;
+
+      function apply() {
+        const t = topic?.value || '';
+        const m = month?.value || '';
+        const s = sort?.value || 'newest';
+        const filtered = cards.filter((card) => {
+          const tags = (card.getAttribute('data-tags') || '').split('|').filter(Boolean);
+          const okTopic = !t || tags.includes(t);
+          const okMonth = !m || card.getAttribute('data-month') === m;
+          return okTopic && okMonth;
+        });
+        filtered.sort((a,b) => {
+          const da = a.getAttribute('data-date') || '';
+          const db = b.getAttribute('data-date') || '';
+          return s === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+        if (page > totalPages) page = totalPages;
+        const start = (page - 1) * perPage;
+        const visible = new Set(filtered.slice(start, start + perPage));
+
+        cards.forEach((card) => { card.hidden = !visible.has(card); });
+        // keep DOM order stable for accessibility by appending in sorted order
+        filtered.forEach((card) => list.appendChild(card));
+
+        if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'Eintrag' : 'Einträge');
+        if (empty) empty.hidden = filtered.length !== 0;
+
+        if (pager) {
+          pager.innerHTML = '';
+          if (totalPages > 1) {
+            const makeBtn = (label, p, opts={}) => {
+              const b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'page-btn' + (opts.active ? ' is-active' : '');
+              b.textContent = label;
+              b.disabled = !!opts.disabled;
+              if (opts.active) b.setAttribute('aria-current', 'page');
+              b.addEventListener('click', () => { page = p; apply(); list.scrollIntoView({block:'start', behavior:'smooth'}); });
+              return b;
+            };
+            pager.appendChild(makeBtn('Zurück', Math.max(1, page - 1), {disabled: page === 1}));
+            for (let i = 1; i <= totalPages; i++) pager.appendChild(makeBtn(String(i), i, {active: i === page}));
+            pager.appendChild(makeBtn('Weiter', Math.min(totalPages, page + 1), {disabled: page === totalPages}));
+          }
+        }
+      }
+
+      [topic, month, sort].forEach((el) => el?.addEventListener('change', () => { page = 1; apply(); }));
+      reset?.addEventListener('click', () => { if(topic) topic.value=''; if(month) month.value=''; if(sort) sort.value='newest'; page=1; apply(); });
+      apply();
+    })();
   </script>
 </Base>
