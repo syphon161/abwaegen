@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import elections from "../../data/elections.json";
+---
+<Base lang="en" title="Elections ? Politix" description="Election dates and official results." active="wahlen" altDe="/wahlen/" altEn="/en/elections/">
+  <section class="page-hero"><p class="kicker">02 ? ELECTIONS</p><h1>Dates and results.<br><em>Officially sourced.</em></h1><p class="dek">Elections are referenced via official election authorities. No forecasts, no recommendations.</p></section>
+  <section class="content"><div class="table-wrap" tabindex="0" role="region" aria-label="Elections table"><table><thead><tr><th scope="col">Election</th><th scope="col">Date</th><th scope="col">Level</th><th scope="col">Status</th><th scope="col">Turnout</th><th scope="col">Source</th></tr></thead><tbody>
+    {elections.map((e) => (<tr><td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td><td>{e.date}</td><td>{e.level}</td><td>{e.status}</td><td>{e.turnout}</td><td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td></tr>))}
+  </tbody></table></div></section>
+</Base>

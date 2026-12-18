@@ -1,10 +1,39 @@
 {
   "generatedAt": "2026-12-18",
-  "sourceCoverage": 0,
-  "partyCount": 0,
-  "programCount": 0,
-  "proContraBalance": null,
-  "briefSourceMix": {},
+  "sourceCoverage": 1,
+  "partyCount": 6,
+  "programCount": 6,
+  "briefCount": 3,
+  "argumentCount": 1,
+  "electionCount": 3,
+  "proContraBalance": 1,
+  "topicCoverage": [
+    {
+      "topic": "wirtschaft",
+      "covered": 6,
+      "total": 6
+    },
+    {
+      "topic": "migration",
+      "covered": 6,
+      "total": 6
+    },
+    {
+      "topic": "klima",
+      "covered": 6,
+      "total": 6
+    },
+    {
+      "topic": "soziales",
+      "covered": 6,
+      "total": 6
+    }
+  ],
+  "briefSourceMix": {
+    "amtlich": 3,
+    "partei": 0,
+    "sonstige": 0
+  },
   "externalConnections": 0,
-  "status": "Seed-Daten; keine redaktionellen Inhalte"
+  "status": "Demo-Daten mit Primärquellen-Links; redaktionelle Prüfung ausstehend"
 }

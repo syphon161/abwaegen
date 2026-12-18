@@ -1,2 +1,45 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
+---
+import Base from "../layouts/Base.astro";
+import elections from "../data/elections.json";
+---
+<Base title="Wahlen — Politix" description="Wahltermine und amtliche Ergebnisse mit Primärquellen." active="wahlen">
+  <section class="page-hero">
+    <p class="kicker">02 — WAHLEN</p>
+    <h1>Termine und Ergebnisse.<br><em>Amtlich belegt.</em></h1>
+    <p class="dek">Wahlen werden hier über offizielle Wahlleitungen eingeordnet. Keine Prognosen, keine Empfehlungen.</p>
+    <div class="page-meta">
+      <span class="badge warn">Prototyp</span>
+      <span class="badge">{elections.length} Einträge</span>
+    </div>
+  </section>
 
+  <section class="content">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Wahlübersicht, horizontal scrollbarer Bereich">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Wahl</th>
+            <th scope="col">Datum</th>
+            <th scope="col">Ebene</th>
+            <th scope="col">Status</th>
+            <th scope="col">Beteiligung</th>
+            <th scope="col">Quelle</th>
+          </tr>
+        </thead>
+        <tbody>
+          {elections.map((e) => (
+            <tr>
+              <td><strong>{e.name}</strong><div class="small muted">{e.notes}</div></td>
+              <td>{e.date}</td>
+              <td>{e.level}</td>
+              <td>{e.status}</td>
+              <td>{e.turnout}</td>
+              <td><a href={e.source.url} rel="noopener noreferrer" target="_blank">{e.source.label}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="footer-note">Verbindlich sind die Angaben der zuständigen Wahlleitungen. Diese Übersicht ist ein kuratierter Einstieg, keine amtliche Veröffentlichung.</p>
+  </section>
+</Base>

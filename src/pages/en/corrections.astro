@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import changelog from "../../data/changelog.json";
+const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base lang="en" title="Corrections & Changelog ? Politix" description="Public corrections and changelog." altDe="/korrekturen/" altEn="/en/corrections/">
+  <section class="page-hero"><p class="kicker">TRANSPARENCY</p><h1>Corrections are<br><em>public.</em></h1><p class="dek">Mistakes happen. What matters is visible correction with date, reason and status.</p></section>
+  <section class="content"><div class="card"><h2>Report an issue</h2><p>Found an error or possible bias? Report it with page link, description and (if possible) a better primary source.</p><p><a href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a></p></div></section>
+  <section class="content"><h2 class="section-title">Changelog</h2><div class="stack">{sorted.map((entry) => (<article class="card"><div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{entry.date}</span><span class="tag">{entry.type}</span><span class="tag">{entry.area}</span></div><h3>{entry.title}</h3><p>{entry.details}</p></article>))}</div></section>
+</Base>

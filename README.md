@@ -6,9 +6,9 @@
 
 **Neutral · Belegt · Prüfbar**
 
-Eine kostenlose, quelloffene Informations-App für politische Themen und Wahlen in Deutschland.
+Eine quelloffene Informations-Website für politische Themen und Wahlen in Deutschland.
 
-[Projekt ansehen](https://github.com/syphon161/politix) · [Mitwirken](#mitwirken) · [Prinzipien](#unsere-prinzipien)
+[Live](https://politix.syphon161.workers.dev) · [Issues](https://github.com/syphon161/politix/issues) · [Charta](https://politix.syphon161.workers.dev/charta/)
 
 </div>
 
@@ -16,58 +16,68 @@ Eine kostenlose, quelloffene Informations-App für politische Themen und Wahlen 
 
 > **Unser Grundsatz:** Perfekte Neutralität gibt es nicht. Deshalb machen wir unsere Methode prüfbar.
 
-Politix soll politische Informationen verständlich und nachvollziehbar aufbereiten – ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sollen auf Quellen zurückführbar sein. Parteien und Positionen sollen nach denselben Regeln dargestellt werden.
+Politix bereitet politische Informationen nachvollziehbar auf – ohne Wahlempfehlungen, Werbung oder Tracking. Aussagen sind mit Quellen, Datum und Prüfstatus verknüpft. Parteien und Positionen werden nach denselben Regeln dargestellt.
 
-## Was entsteht
+## Was drin ist
 
-| Bereich | Ziel |
+| Bereich | Status |
 | --- | --- |
-| **Daily Brief** | Ein täglicher Überblick mit nachvollziehbaren Quellen und klarer Trennung von Meldung und Meinung. |
-| **Wahlen** | Wahltermine und Ergebnisse aus amtlichen Quellen. |
-| **Parteien-Atlas** | Programme nach einem gemeinsamen Themenraster erschließen. |
-| **Argumente** | Pro und Contra mit gleich viel Raum, Belegen und Angaben zur Finanzierung. |
-| **Wahlkompass** | Positionen anhand belegter Thesen vergleichen; keine Wahlempfehlung. |
-| **Politik-Check** | Eigene politische Schwerpunkte entlang mehrerer Themenachsen reflektieren. |
+| **Daily Brief** | Datengetriebene Briefings mit Primärquellen/Prüfstatus (Demo-Daten + Draft-Adapter für DIP). |
+| **Wahlen** | Termine/Ergebnisse mit amtlichen Quellenlinks. |
+| **Parteien** | Vergleich im gleichen Raster mit Programm-Links. |
+| **Argumente** | Pro/Contra mit Quellen und Zitier-Export (Text/BibTeX/CSL-JSON). |
+| **Wahlkompass** | Lokales Lernwerkzeug, keine Empfehlung, keine Speicherung. |
+| **Transparenz** | Charta, Methodik, Quellen, Neutralitäts-Report, Korrektur-/Änderungsverlauf, KI-Transparenz. |
 
-## Unsere Prinzipien
+## Prinzipien
 
-- **Gleiche Regeln für alle:** einheitliche Themen und Formate für Parteien.
-- **Quellen sichtbar machen:** Belege, Datum und Prüfstatus sollen direkt bei den Inhalten stehen.
-- **Keine Wahlempfehlungen:** Politix ordnet Informationen, die Entscheidung bleibt bei dir.
-- **Datensparsam:** keine Konten, kein Tracking, keine Werbung und keine Cookies.
-- **KI transparent einsetzen:** KI-generierte Entwürfe werden gekennzeichnet und brauchen Quellen.
-- **Korrekturen ermöglichen:** Methode und Änderungen sollen öffentlich nachvollziehbar sein.
+- **Gleiche Regeln für alle:** einheitliches Raster/Formate.
+- **Quellen sichtbar:** Beleg, Datum, Prüfstatus direkt am Inhalt.
+- **Keine Wahlempfehlung:** Einordnung statt Empfehlung.
+- **Datensparsam:** keine Konten, kein Tracking, keine Werbung.
+- **KI transparent:** Entwürfe markiert, Veröffentlichung nur mit Quellenprüfung.
+- **Korrekturen öffentlich:** Änderungen/Fehler nachvollziehbar dokumentiert.
 
-## Projektstatus
-
-**Frühe Entwicklung · M1-Grundlage**
-
-Die Startseite, das Design-Grundgerüst, der Theme-Umschalter, Pflichtseiten als Platzhalter, Sicherheitsheader und ein CI-Skelett sind angelegt. Politische Inhalte, geprüfte Programmdaten, der Neutralitäts-Report und die Automatisierung sind noch nicht umgesetzt. Platzhalter sind keine redaktionellen Aussagen.
-
-## Lokal ansehen
-
-Es werden keine Pakete benötigt. Im Projektordner genügt ein statischer HTTP-Server, zum Beispiel:
+## Lokal entwickeln
 
 ```bash
-python -m http.server 8000
+npm ci
+npm run dev
 ```
 
-Öffne anschließend <http://localhost:8000>. Alternativ kann `index.html` direkt im Browser geöffnet werden; relative Navigation funktioniert über den lokalen Server zuverlässiger.
+Build/Checks:
 
-## Mitwirken
+```bash
+npm run build
+npm test
+npm run lint:neutrality
+npm run report:neutrality
+```
 
-Fehler, Verbesserungsvorschläge und Hinweise auf mögliche Schieflagen sind willkommen. Bitte belege inhaltliche Hinweise möglichst mit einer Primärquelle und nenne Datum sowie betroffene Seite oder Aussage.
+Optionaler Quellen-Draft (Issue #2, überschreibt keine veröffentlichten Daten):
 
-Vor einer öffentlichen Nutzung müssen Inhalte, Quellen, Barrierefreiheit und rechtliche Pflichtangaben sorgfältig geprüft werden. Der aktuelle Stand ist ein Entwicklungsprototyp.
+```bash
+npm run fetch:brief
+```
 
 ## Technik
 
-Der aktuelle Einstieg ist eine statische HTML-, CSS- und JavaScript-Seite ohne externe Laufzeit-Abhängigkeiten. Es werden keine externen Schriftarten, Skripte oder Medien eingebunden. Die Oberfläche unterstützt die Systemeinstellung für helles/dunkles Farbschema und einen manuellen Umschalter.
+- Astro (static output) + TypeScript-Datenmodell
+- Keine Tracking-Skripte, keine externen Laufzeit-Abhängigkeiten im Browser
+- PWA: Manifest + Service Worker (lokaler Cache)
+- Security-Header über `public/_headers`
+
+## Status / offene Punkte
+
+- Inhalte sind als **Prototyp** gekennzeichnet, bis redaktionell final geprüft.
+- Automatische Live-Anbindung amtlicher Feeds ist als Workflow/Adapter vorbereitet, aber noch kein vollständig redaktioneller Auto-Publish.
+- Externes WCAG-Audit steht noch aus (Selbstprüfung dokumentiert).
+- Impressum/Betreiberangaben müssen vor produktivem Betrieb vervollständigt werden.
+
+## Mitwirken
+
+Fehler oder mögliche Schieflagen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/politix/issues).
 
 ## Lizenz
 
-Für dieses Repository ist derzeit noch keine Lizenz festgelegt. Bis eine Lizenz ergänzt wird, gelten die üblichen urheberrechtlichen Beschränkungen.
-
----
-
-<div align="center"><sub>Politix ist ein unabhängiges Informationsprojekt und spricht keine Wahlempfehlungen aus.</sub></div>
+Für dieses Repository ist derzeit noch keine Lizenz festgelegt.

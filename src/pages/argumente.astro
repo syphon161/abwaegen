@@ -1,2 +1,104 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
+---
+import Base from "../layouts/Base.astro";
+import items from "../data/arguments.json";
+---
+<Base title="Argumente — Politix" description="Pro und Contra mit Quellen. Keine Empfehlung." active="argumente">
+  <section class="page-hero">
+    <p class="kicker">04 — ARGUMENTE</p>
+    <h1>Pro und Contra.<br><em>Mit Belegen.</em></h1>
+    <p class="dek">Wir stellen Argumente gegenüber — mit Quelle, Datum und Kontext. Keine Bewertung, keine Empfehlung.</p>
+    <div class="page-meta">
+      <span class="badge warn">Prototyp</span>
+      <span class="badge">{items.length} Thema/Themen</span>
+    </div>
+  </section>
 
+  <section class="content">
+    <div class="stack">
+      {items.map((item) => (
+        <article class="card" id={item.id}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{item.updatedAt}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status}</span>
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.context}</p>
+          <div class="split" style="margin-top:18px;">
+            <div>
+              <h3>Pro</h3>
+              <ul class="list-clean">
+                {item.pro.map((p) => (
+                  <li>
+                    <p>{p.claim}</p>
+                    <p class="small muted">Quelle: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Contra</h3>
+              <ul class="list-clean">
+                {item.contra.map((c) => (
+                  <li>
+                    <p>{c.claim}</p>
+                    <p class="small muted">Quelle: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          {item.notes && <p class="footer-note">{item.notes}</p>}
+          <div class="actions">
+            <button class="btn" type="button" data-cite="text" data-id={item.id}>Zitat kopieren</button>
+            <button class="btn" type="button" data-cite="bibtex" data-id={item.id}>BibTeX</button>
+            <button class="btn" type="button" data-cite="csl" data-id={item.id}>CSL-JSON</button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script define:vars={{ items }}>
+    const byId = Object.fromEntries(items.map((i) => [i.id, i]));
+    const today = new Date().toISOString().slice(0, 10);
+    function asText(item) {
+      return `${item.title}. Politix Argumente, ${item.updatedAt}. ${location.origin}/argumente/#${item.id} (abgerufen ${today}).`;
+    }
+    function asBib(item) {
+      const key = item.id.replace(/[^a-z0-9]+/gi, '');
+      return `@misc{politix_${key},\n  title = {${item.title}},\n  author = {{Politix}},\n  year = {${item.updatedAt.slice(0,4)}},\n  howpublished = {Politix Argumente},\n  url = {https://politix.syphon161.workers.dev/argumente/#${item.id}},\n  note = {Abgerufen am ${today}}\n}`;
+    }
+    function asCsl(item) {
+      return JSON.stringify({
+        id: `politix-${item.id}`,
+        type: 'webpage',
+        title: item.title,
+        author: [{ literal: 'Politix' }],
+        issued: { 'date-parts': [item.updatedAt.split('-').map(Number)] },
+        accessed: { 'date-parts': [today.split('-').map(Number)] },
+        URL: `https://politix.syphon161.workers.dev/argumente/#${item.id}`,
+        publisher: 'Politix'
+      }, null, 2);
+    }
+    async function copy(text, btn) {
+      try { await navigator.clipboard.writeText(text); const old = btn.textContent; btn.textContent = 'Kopiert'; setTimeout(() => btn.textContent = old, 1200); }
+      catch { window.prompt('Kopieren:', text); }
+    }
+    function download(name, text) {
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cite]');
+      if (!btn) return;
+      const item = byId[btn.dataset.id];
+      if (!item) return;
+      const kind = btn.dataset.cite;
+      if (kind === 'text') copy(asText(item), btn);
+      if (kind === 'bibtex') { copy(asBib(item), btn); download(`${item.id}.bib`, asBib(item)); }
+      if (kind === 'csl') { copy(asCsl(item), btn); download(`${item.id}.csl.json`, asCsl(item)); }
+    });
+  </script>
+</Base>
