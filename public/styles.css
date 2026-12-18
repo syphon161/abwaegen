@@ -684,3 +684,9 @@ button,.icon-btn,.menu-action,.action-main,.action-secondary,.btn,.nav-toggle,.l
   .metric-value{font-size:1.9rem}
   .teaser-main h3{font-size:1.2rem}
 }
+
+/* Consistency utilities */
+.section-divider-top{border-top:1px solid var(--color-border)}
+.card-pad{padding:18px}
+.card-pad.overflow-auto,.overflow-auto{overflow:auto}
+.max-w-prose{max-width:70ch}

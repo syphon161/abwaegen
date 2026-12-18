@@ -41,11 +41,11 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     </div>
   </section>
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index"><span>02 / 2025 federal election by state</span><span>Second vote · official</span></div>
     <h2 class="section-heading">Leading party by state (BTW 2025)</h2>
     <p class="small muted" style="margin-bottom:14px;max-width:860px;">Simplified tile map (not exact geography). Color shows the strongest party by second vote in each state. Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Federal Returning Officer, official final result</a>.</p>
-    <div class="card" style="padding:18px;overflow:auto;">
+    <div class="card card-pad overflow-auto">
       <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Tile map of Germany: leading party by second vote in the 2025 federal election per state" style="max-width:760px;display:block;">
         {states.map((s) => {
           const pos = grid[s.name]; if(!pos) return null;
@@ -59,11 +59,11 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     </div>
   </section>
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index"><span>03 / Constituencies (2025 federal election)</span><span>299 constituencies</span></div>
     <h2 class="section-heading">Gagnants par circonscription (premier vote)</h2>
     
-    <div class="card" style="padding:18px;overflow:auto;margin:14px 0;">
+    <div class="card card-pad overflow-auto" style="margin:14px 0;">
       <p class="small" style="margin:0 0 10px 0;"><strong>Carte schématique des circonscriptions (299 circonscriptions)</strong> <span class="muted">- couleur = gagnant/mandat (premier vote, couverture des seconds votes). Pas une géographie exacte ; données officielles réelles.</span></p>
       <img src="/images/btw2025-wahlkreise-map.svg" alt="Schematic map of Germany: winners of the 299 constituencies in the 2025 federal election by first vote/seat assignment" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;" />
       <div class="map-legend" aria-label="Circonscription map legend" style="margin-top:10px;">
@@ -91,7 +91,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     <p class="footer-note">Pour la carte géographique officielle des circonscriptions, voir la <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer’s election maps/Wahlatlas</a>. Data: Bundeswahlleiterin Open Data CSV (kerg.csv), final result 2025-03-14.</p>
   </section>
 
-  <section class="content" style="border-top:1px solid var(--rule);">
+  <section class="content section-divider-top">
     <div class="section-index"><span>04 / State elections</span><span>By state</span></div>
     <h2 class="section-heading">Last state election by state</h2>
     <p class="small muted" style="max-width:900px;">With date and official source. Party-level results are available from each state election authority (and on party pages here as BTW 2025 state values).</p>
