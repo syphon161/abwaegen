@@ -1,7 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
 import parties from "../data/parties.json";
+import btw from "../data/btw2025.json";
+import landtagswahlen from "../data/landtagswahlen.json";
 
+
+const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
+function btwFor(id) {
+  const keys = btwKeyMap[id] || [];
+  const national = keys.length ? +keys.reduce((sum,k)=>sum+((btw.national[k]||0)),0).toFixed(1) : null;
+  const byState = (btw.states||[]).map(s => {
+    const v = keys.length ? +keys.reduce((sum,k)=>sum+(((s.results||{})[k]||0)),0).toFixed(1) : null;
+    return {state:s.name, value:v};
+  });
+  return {national, byState};
+}
 const topics = [
   { id: "wirtschaft", label: "Wirtschaft & Haushalt" },
   { id: "migration", label: "Migration" },
@@ -43,6 +56,34 @@ const topics = [
           <p>{p.overview}</p>
           <p class="small muted">Quelle: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
           {p.sourceWarning && <p class="small note-warn">Hinweis zur Quelle: {p.sourceWarning}</p>}
+          {(() => { const r = btwFor(p.id); return (
+            <details class="result-box">
+              <summary>Wahlergebnisse (Bundestagswahl 2025, Zweitstimme)</summary>
+              <p class="small muted" style="margin-top:8px;">Bundesweit: <strong>{r.national === null ? "—" : r.national.toFixed(1).replace('.', ',') + " %"}</strong> · Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (amtliches Endergebnis, 23.02.2025)</p>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table class="tbl">
+                  <thead><tr><th>Bundesland</th><th>Ergebnis</th></tr></thead>
+                  <tbody>
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "—" : s.value.toFixed(1).replace('.', ',') + " %"}</td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top:8px;">Hinweis: Werte sind Zweitstimmen-Anteile. Bei CDU/CSU bundesweit zusammengefasst (CSU nur Bayern, CDU übrige Länder).</p>
+            </details>
+
+            <details class="result-box ltw-box">
+              <summary>Letzte Landtagswahl je Bundesland (amtliche Quelle)</summary>
+              <p class="small muted" style="margin-top:8px;">Letzte Landtagswahl pro Bundesland mit Link zur amtlichen Ergebnisquelle. Parteispezifische Prozentwerte bitte direkt in der jeweiligen Landeswahlleitung prüfen (amtliche Quelle ist maßgeblich).</p>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table class="tbl">
+                  <thead><tr><th>Bundesland</th><th>Wahl</th><th>Datum</th><th>Amtliche Quelle</th></tr></thead>
+                  <tbody>
+                    {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ); })()}
         </article>
       ))}
     </div>
