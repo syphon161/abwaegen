@@ -320,3 +320,18 @@ html.dark .action-secondary:active{background:#1a2129}
 .trust-bar span::before{content:"";width:4px;height:4px;border-radius:50%;background:#9aa3ad;flex:0 0 auto}
 .trust-bar span:first-child::before{display:none}
 @media(max-width:760px){.trust-bar{padding:12px 18px;gap:8px 16px}.trust-bar span:first-child::before{display:inline-block}}
+
+/* High contrast mode */
+html.contrast{
+  --paper:#ffffff;--paper-2:#f2f2f2;--ink:#000000;--muted:#1f1f1f;--rule:#555555;--rule-strong:#000000;
+  --accent:#003ea8;--accent-soft:#e7f0ff;--warn:#7a3d00;--ok:#0b5a2a;
+}
+html.dark.contrast{
+  --paper:#000000;--paper-2:#111111;--ink:#ffffff;--muted:#e6e6e6;--rule:#9a9a9a;--rule-strong:#ffffff;
+  --accent:#9ec1ff;--accent-soft:#102038;--warn:#ffd36a;--ok:#9be0b5;
+}
+html.contrast body{line-height:1.7}
+html.contrast a{text-decoration-thickness:2px}
+html.contrast .kicker,html.contrast .section-index,html.contrast .panel-top,html.contrast .metric-list span,html.contrast .not-list>span,html.contrast .nav-end,html.contrast footer p,html.contrast .small-note{color:var(--muted)!important}
+html.contrast .btn,html.contrast .menu-action,html.contrast .icon-btn,html.contrast .theme,html.contrast input,html.contrast select,html.contrast textarea{border-color:var(--rule-strong)}
+html.contrast .action-secondary{border-color:var(--rule-strong)}

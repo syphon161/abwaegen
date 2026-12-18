@@ -283,6 +283,10 @@ const structuredData = {
             <button type="button" class="menu-action" id="menu-theme">{lang==='de' ? 'Hell/Dunkel' : lang==='fr' ? 'Clair/Sombre' : lang==='tr' ? 'Açık/Koyu' : lang==='es' ? 'Claro/Oscuro' : lang==='it' ? 'Chiaro/Scuro' : lang==='pl' ? 'Jasny/Ciemny' : 'Light/Dark'}</button>
           </div>
           <div class="menu-section">
+            <p class="menu-label">{lang==='de' ? 'Kontrast' : lang==='fr' ? 'Contraste' : lang==='tr' ? 'Kontrast' : lang==='es' ? 'Contraste' : lang==='it' ? 'Contrasto' : lang==='pl' ? 'Kontrast' : 'Contrast'}</p>
+            <button type="button" class="menu-action" id="menu-contrast" aria-pressed="false">{lang==='de' ? 'Kontrast erhöhen' : lang==='fr' ? 'Contraste élevé' : lang==='tr' ? 'Yüksek kontrast' : lang==='es' ? 'Contraste alto' : lang==='it' ? 'Contrasto alto' : lang==='pl' ? 'Wysoki kontrast' : 'High contrast'}</button>
+          </div>
+          <div class="menu-section">
             <p class="menu-label">{lang==='de' ? 'Textgröße' : lang==='fr' ? 'Taille du texte' : lang==='tr' ? 'Yazı boyutu' : lang==='es' ? 'Tamaño del texto' : lang==='it' ? 'Dimensione testo' : lang==='pl' ? 'Rozmiar tekstu' : 'Text size'}</p>
             <div class="menu-row">
               <button type="button" class="menu-action" data-text-size="small">A-</button>

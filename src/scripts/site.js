@@ -38,6 +38,28 @@ function applyTextSize(size) {
   document.documentElement.dataset.textSize = size || 'normal';
 }
 
+function preferredContrast() {
+  try { return localStorage.getItem('abwaegen-contrast') === 'high'; } catch { return false; }
+}
+function applyContrast(on) {
+  document.documentElement.classList.toggle('contrast', !!on);
+  const btn = document.getElementById('menu-contrast');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(!!on));
+    const lang = document.documentElement.lang || 'de';
+    const labels = {
+      de: on ? 'Hoher Kontrast: an' : 'Hoher Kontrast: aus',
+      en: on ? 'High contrast: on' : 'High contrast: off',
+      fr: on ? 'Contraste élevé : actif' : 'Contraste élevé : inactif',
+      tr: on ? 'Yüksek kontrast: açık' : 'Yüksek kontrast: kapalı',
+      es: on ? 'Contraste alto: activado' : 'Contraste alto: desactivado',
+      it: on ? 'Contrasto alto: attivo' : 'Contrasto alto: disattivo',
+      pl: on ? 'Wysoki kontrast: wł.' : 'Wysoki kontrast: wył.',
+    };
+    btn.textContent = labels[lang] || labels.en;
+  }
+}
+
 function preferredTextSize() {
   try {
     const saved = localStorage.getItem('abwaegen-text-size');
@@ -48,12 +70,20 @@ function preferredTextSize() {
 
 applyTheme(preferredTheme());
 applyTextSize(preferredTextSize());
+applyContrast(preferredContrast());
 
 themeButtons.forEach((button) => button.addEventListener('click', () => {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
   applyTheme(next);
   try { localStorage.setItem('abwaegen-theme', next); localStorage.setItem('theme', next); } catch {}
 }));
+
+const contrastBtn = document.getElementById('menu-contrast');
+contrastBtn?.addEventListener('click', () => {
+  const next = !document.documentElement.classList.contains('contrast');
+  applyContrast(next);
+  try { localStorage.setItem('abwaegen-contrast', next ? 'high' : 'normal'); } catch {}
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
