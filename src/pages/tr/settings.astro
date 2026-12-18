@@ -1,0 +1,118 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base lang="tr" title="Ayarlar - Politix" description="Görünüm, dil ve yerel ayarlar." active="" altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/">
+  <section class="page-hero">
+    <p class="kicker">Ayarlar</p>
+    <h1>Görünüm ve dil.</h1>
+    <p class="dek">Bu ayarlar yalnızca tarayıcınızda kaydedilir. Hesap yok, takip yok.</p>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Görünüm</h2>
+        <div class="field" style="margin-top:14px;">
+          <label for="set-theme">Tema</label>
+          <select id="set-theme">
+            <option value="light">Açık</option>
+            <option value="dark">Koyu</option>
+          </select>
+          <p class="help">Ayar yerel olarak kaydedilir ve tüm sitede uygulanır.</p>
+        </div>
+        <div class="field">
+          <label for="set-text">Yazı boyutu</label>
+          <select id="set-text">
+            <option value="normal">Normal</option>
+            <option value="large">Büyük</option>
+            <option value="xlarge">Çok büyük</option>
+          </select>
+          <p class="help">Mobilde ve bilgisayarda okunabilirlik için faydalıdır.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Dil</h2>
+        <div class="field" style="margin-top:14px;">
+          <label>Site dili</label>
+          <div class="lang-choice" role="radiogroup" aria-label="Site dili">
+            <label><input type="radio" name="site-lang" value="de" /> Deutsch</label>
+            <label><input type="radio" name="site-lang" value="en" /> English</label>
+            <label><input type="radio" name="site-lang" value="fr" /> Français</label>
+            <label><input type="radio" name="site-lang" value="tr" /> Türkçe</label>
+          </div>
+          <p class="help">Seçiminiz ilgili dil sürümünü açar. Üst menüdeki dünya simgesini de kullanabilirsiniz.</p>
+        </div>
+        <p class="small muted" style="margin-top:14px;">Türkçe sayfalar anlam odaklı, doğal bir dille çevrilmiştir. Olgusal içerikler her zaman özgün kaynaklara bağlıdır.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h2>Yerel veriler</h2>
+      <p class="small muted">Politix hesap veya takip kullanmaz. Aşağıdaki ayarlar yalnızca tarayıcınızda saklanır.</p>
+      <ul class="list-clean" style="margin-top:10px;">
+        <li><code>politix-theme</code> (tema)</li>
+        <li><code>politix-text-size</code> (yazı boyutu)</li>
+        <li><code>politix-lang</code> (dil tercihi)</li>
+      </ul>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" type="button" id="reset-settings">Yerel ayarları sıfırla</button>
+        <span class="small muted" id="settings-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const theme = document.getElementById('set-theme');
+      const text = document.getElementById('set-text');
+      const status = document.getElementById('settings-status');
+      const reset = document.getElementById('reset-settings');
+      const radios = Array.from(document.querySelectorAll('input[name="site-lang"]'));
+      const themeKey = 'politix-theme';
+      const textKey = 'politix-text-size';
+      const langKey = 'politix-lang';
+      const pathByLang = { de: '/einstellungen/', en: '/en/settings/', fr: '/fr/settings/', tr: '/tr/settings/' };
+      const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+      const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+      const applyText = (v) => {
+        const size = v === 'large' ? '112.5%' : v === 'xlarge' ? '125%' : '';
+        document.documentElement.style.fontSize = size;
+        document.documentElement.dataset.textSize = v || 'normal';
+      };
+      const currentTheme = read(themeKey) || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      const currentText = read(textKey) || 'normal';
+      const currentLang = read(langKey) || 'tr';
+      if (theme) theme.value = currentTheme;
+      if (text) text.value = currentText;
+      radios.forEach((r) => { r.checked = r.value === currentLang; });
+      applyText(currentText);
+      theme?.addEventListener('change', () => {
+        const v = theme.value === 'dark' ? 'dark' : 'light';
+        document.documentElement.classList.toggle('dark', v === 'dark');
+        document.documentElement.style.colorScheme = v === 'dark' ? 'dark' : 'light';
+        write(themeKey, v);
+        const btn = document.getElementById('theme');
+        if (btn) { btn.textContent = v === 'dark' ? 'Hell' : 'Dunkel'; btn.setAttribute('aria-pressed', String(v === 'dark')); }
+        if (status) status.textContent = 'Tema yerel olarak kaydedildi.';
+      });
+      text?.addEventListener('change', () => {
+        const v = ['normal','large','xlarge'].includes(text.value) ? text.value : 'normal';
+        write(textKey, v);
+        applyText(v);
+        if (status) status.textContent = 'Yazı boyutu yerel olarak kaydedildi.';
+      });
+      radios.forEach((r) => r.addEventListener('change', () => {
+        if (!r.checked) return;
+        write(langKey, r.value);
+        const target = pathByLang[r.value] || '/tr/settings/';
+        if (location.pathname !== target) location.href = target;
+      }));
+      reset?.addEventListener('click', () => {
+        try { localStorage.removeItem(themeKey); localStorage.removeItem(textKey); localStorage.removeItem(langKey); } catch {}
+        if (status) status.textContent = 'Yerel ayarlar silindi.';
+        location.reload();
+      });
+    })();
+  </script>
+</Base>

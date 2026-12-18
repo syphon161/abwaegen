@@ -109,3 +109,13 @@ body[data-theme=light] .btn:hover{background:rgba(0,0,0,.04)}
 .map-legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px;font-size:.76rem}
 .map-legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.lang-menu-wrap{position:relative}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 10px 30px rgba(0,0,0,.08);padding:6px;z-index:40}
+.lang-menu[hidden]{display:none !important}
+.lang-menu a{display:flex;gap:10px;align-items:center;padding:8px 10px;text-decoration:none;color:var(--ink);font-size:.84rem}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:var(--paper-2);outline:none}
+.lang-menu a[aria-current="page"]{font-weight:700}
+.lang-code{font-size:.68rem;letter-spacing:.06em;color:var(--muted);min-width:28px}
+.lang-name{color:var(--ink)}
+@media (max-width:700px){.lang-menu{right:auto;left:0}}

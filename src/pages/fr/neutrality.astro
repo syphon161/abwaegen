@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import report from "../../data/neutrality-report.json";
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
+---
+<Base lang="fr" title="Vérifier la neutralité - Politix" description="Pas de promesse de neutralité, mais un contrôle public : règles, sources, indicateurs, corrections." altDe="/neutralitaet/" altEn="/en/neutrality/">
+  <section class="page-hero">
+    <p class="kicker">LE CONTRÔLE</p>
+    <h1>Pas de neutralité<br>comme promesse. <em>La vérifiabilité.</em></h1>
+    <p class="dek">Toute sélection est un choix. Politix ne prétend donc pas être neutre : le site montre comment le travail est fait, où se trouvent les lacunes et comment les erreurs sont corrigées.</p>
+    <div class="page-meta">
+      <span class="badge">État : {report.generatedAt}</span>
+      <span class="badge warn">{report.status}</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Le principe</h2>
+        <ul class="list-clean">
+          <li><strong>1. Pas de label de neutralité.</strong> Nous ne prétendons pas être sans perspective.</li>
+          <li><strong>2. Les mêmes règles.</strong> Les mêmes questions, les mêmes champs, le même espace pour tous les partis/positions.</li>
+          <li><strong>3. Des sources ouvertes.</strong> Toute affirmation factuelle doit avoir une source, une date et un contexte.</li>
+          <li><strong>4. Des lacunes visibles.</strong> Les données manquantes sont signalées, pas maquillées.</li>
+          <li><strong>5. Correction publique.</strong> Les erreurs sont documentées et corrigées, jamais supprimées en silence.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Ce que vous pouvez vérifier</h2>
+        <div class="metric-list" style="border-top:0;">
+          <div><span>COUVERTURE DES SOURCES</span><b>{pct(report.sourceCoverage)}</b></div>
+          <div><span>PARTIS / PROGRAMMES</span><b>{report.partyCount} / {report.programCount}</b></div>
+          <div><span>BRIEFS / ARGUMENTS</span><b>{report.briefCount} / {report.argumentCount}</b></div>
+          <div><span>ÉQUILIBRE POUR/CONTRE</span><b>{report.proContraBalance ?? "-"}</b></div>
+          <div><span>CONNEXIONS EXTERNES</span><b>{report.externalConnections}</b></div>
+        </div>
+        <p class="footer-note">Objectif pour les connexions externes : 0. Objectif pour la couverture des sources : 100 % pour les contenus publiés.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Ce que les chiffres montrent (et ne montrent pas)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ils montrent</h3>
+        <ul class="list-clean">
+          <li><strong>Couverture des sources :</strong> part des entrées/affirmations avec au moins une source primaire.</li>
+          <li><strong>Équilibre pour/contre :</strong> rapport de quantité (1,0 = égal). La qualité du contenu demande encore une relecture.</li>
+          <li><strong>Couverture des thèmes :</strong> si tous les partis apparaissent dans la même grille.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ils ne montrent pas</h3>
+        <ul class="list-clean">
+          <li>qu'un texte est « parfaitement neutre ».</li>
+          <li>que le choix des thèmes est exempt de perspective.</li>
+          <li>qu'une source est vraie simplement parce qu'elle est liée.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">Pour les critiques de fond : <a href="/fr/corrections/">Corrections</a>. Méthode : <a href="/fr/method/">Méthode</a>.</p>
+  </section>
+</Base>

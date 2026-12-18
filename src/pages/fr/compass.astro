@@ -1,0 +1,92 @@
+---
+import Base from "../../layouts/Base.astro";
+import compass from "../../data/compass.json";
+---
+<Base lang="fr" title="Boussole - Politix" description="Compare positions locally. No recommendation." active="wahlkompass" altDe="/wahlkompass/" altFr="/fr/compass/">
+  <section class="page-hero">
+    <p class="kicker">Compass</p>
+    <h1>Compare.<br><em>Décider par soi-même.</em></h1>
+    <p class="dek">Answer a few statements and see where your answers align or differ on these topics. Aucune recommandation de vote.</p>
+    <div class="page-meta">
+      <span class="badge">No recommendation</span>
+      <span class="badge">Local in your browser</span>
+      <span class="badge">{compass.questions.length} questions</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice">
+      <strong>Important:</strong> Answers are processed only in your browser and are not stored. Simplified learning approximations, not official party answers.
+    </div>
+  </section>
+
+  <section class="content">
+    <form id="compass-form" class="stack">
+      {compass.questions.map((q, i) => (
+        <fieldset class="compass-q">
+          <legend class="small muted">Question {i + 1} · {q.topic}</legend>
+          <p id={`label-${q.id}`}>{q.text}</p>
+          <div class="scale" role="radiogroup" aria-labelledby={`label-${q.id}`}>
+            {compass.scale.map((s) => (
+              <label>
+                <input type="radio" name={q.id} value={s.value} />
+                <span>{s.label === 'Stimme zu' ? 'Agree' : s.label === 'Eher zu' ? 'Somewhat agree' : s.label === 'Neutral' ? 'Neutral' : s.label === 'Eher nicht' ? 'Somewhat disagree' : 'Disagree'}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div class="actions">
+        <button type="submit" class="btn primary">Show result</button>
+        <button type="reset" class="btn">Reset</button>
+      </div>
+      <p class="small muted">The calculation runs only on this page. Nothing is sent or stored.</p>
+    </form>
+  </section>
+
+  <section class="content" aria-live="polite" aria-label="Result">
+    <h2 class="section-title">Result (approximation)</h2>
+    <p class="small muted">Shows overlap between your answers and the listed position approximations. Higher = more overlap on these statements. This is not a recommendation.</p>
+    <div id="results" class="stack"></div>
+  </section>
+
+  <script define:vars={{ compass }}>
+    const form = document.getElementById('compass-form');
+    const results = document.getElementById('results');
+    const maxDistPerQ = 4;
+    function render(scores, answered) {
+      if (!answered) { results.innerHTML = '<p class="empty">No result yet. Answer questions and click “Show result”.</p>'; return; }
+      const sorted = [...scores].sort((a,b) => b.pct - a.pct);
+      results.innerHTML = sorted.map((s) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;">
+            <strong>${s.name}</strong>
+            <span class="muted">${s.pct}% overlap</span>
+          </div>
+          <div class="result-bar" aria-hidden="true"><span style="width:${s.pct}%"></span></div>
+          <p class="small muted" style="margin-top:10px;">Based on ${answered} answered question(s). Simplified position approximations, not official party answers.</p>
+        </div>
+      `).join('');
+    }
+    render([], 0);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      let answered = 0;
+      const scores = compass.parties.map((p) => {
+        let dist = 0; let count = 0;
+        for (const q of compass.questions) {
+          const v = data.get(q.id);
+          if (v === null || v === '') continue;
+          count++; dist += Math.abs(Number(v) - Number(p.positions[q.id] ?? 0));
+        }
+        answered = Math.max(answered, count);
+        const max = Math.max(1, count) * maxDistPerQ;
+        return { name: p.name, pct: Math.round((1 - dist / max) * 100) };
+      });
+      render(scores, answered);
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('reset', () => setTimeout(() => render([], 0), 0));
+  </script>
+</Base>

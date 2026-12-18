@@ -5,9 +5,11 @@ interface Props {
   title: string;
   description?: string;
   active?: string;
-  lang?: "de" | "en";
+  lang?: "de" | "en" | "fr" | "tr";
   altDe?: string;
   altEn?: string;
+  altFr?: string;
+  altTr?: string;
   canonical?: string;
   noindex?: boolean;
 }
@@ -18,94 +20,114 @@ const {
   lang = "de",
   altDe,
   altEn,
+  altFr,
+  altTr,
   canonical,
   noindex = false,
 } = Astro.props;
 
-const nav = lang === "en"
-  ? [
-      { href: "/en/brief/", id: "brief", label: "Brief" },
-      { href: "/en/elections/", id: "wahlen", label: "Elections" },
-      { href: "/en/parties/", id: "parteien", label: "Parties" },
-      { href: "/en/arguments/", id: "argumente", label: "Arguments" },
-      { href: "/en/compass/", id: "wahlkompass", label: "Compass" },
-    ]
-  : [
-      { href: "/brief/", id: "brief", label: "Brief" },
-      { href: "/wahlen/", id: "wahlen", label: "Wahlen" },
-      { href: "/parteien/", id: "parteien", label: "Parteien" },
-      { href: "/argumente/", id: "argumente", label: "Argumente" },
-      { href: "/wahlkompass/", id: "wahlkompass", label: "Wahlkompass" },
-    ];
+const locales = ["de","en","fr","tr"] as const;
+type Locale = typeof locales[number];
+const localeNames: Record<Locale,string> = { de: "Deutsch", en: "English", fr: "Français", tr: "Türkçe" };
 
-const home = lang === "en" ? "/en/" : "/";
-const t = lang === "en"
-  ? {
-      skip: "Skip to content",
-      note: "THE POLITICAL BRIEFING<br><b>GERMANY · INDEPENDENT</b>",
-      trust: "Check neutrality",
-      theme: "Theme",
-      navLabel: "Main navigation",
-      tagline: "NO ADS · NO TRACKING",
-      footerLine: "An independent information project.<br>Understand politics. Decide for yourself.",
-      info: "Information",
-      status: "STATUS: QUELLENBASIERT · WIRD LAUFEND AKTUALISIERT",
-      rules: "Rules",
-      method: "Method",
-      sources: "Sources",
-      corrections: "Corrections",
-      privacy: "Privacy",
-      imprint: "Imprint",
-      accessibility: "Accessibility",
-      ai: "AI transparency",
-      langLabel: "Language",
-    }
-  : {
-      skip: "Zum Inhalt springen",
-      note: "DAS POLITISCHE LAGEBILD<br><b>DEUTSCHLAND · UNABHÄNGIG</b>",
-      trust: "Neutralität prüfen",
-      theme: "Darstellung",
-      navLabel: "Hauptnavigation",
-      tagline: "OHNE WERBUNG · OHNE TRACKING",
-      footerLine: "Ein unabhängiges Informationsprojekt.<br>Politik verstehen. Selbst entscheiden.",
-      info: "Informationen",
-      status: "STAND: QUELLENBASIERT · WIRD LAUFEND AKTUALISIERT",
-      rules: "Regeln",
-      method: "Methodik",
-      sources: "Quellen",
-      corrections: "Korrekturen",
-      privacy: "Datenschutz",
-      imprint: "Impressum",
-      accessibility: "Barrierefreiheit",
-      ai: "KI-Transparenz",
-      langLabel: "Sprache",
-    };
+const copy = {
+  de: {
+    skip: "Zum Inhalt springen", note: "DAS POLITISCHE LAGEBILD<br><b>DEUTSCHLAND - UNABHÄNGIG</b>",
+    trust: "Neutralität prüfen", theme: "Darstellung", navLabel: "Hauptnavigation",
+    tagline: "OHNE WERBUNG - OHNE TRACKING",
+    footerLine: "Ein unabhängiges Informationsprojekt.<br>Politik verstehen. Selbst entscheiden.",
+    info: "Informationen", status: "STAND: QUELLENBASIERT - WIRD LAUFEND AKTUALISIERT",
+    rules: "Regeln", method: "Methodik", sources: "Quellen", corrections: "Korrekturen",
+    privacy: "Datenschutz", imprint: "Impressum", accessibility: "Barrierefreiheit",
+    ai: "KI-Transparenz", settings: "Einstellungen", langLabel: "Sprache", home:"/",
+    nav: [["/brief/","brief","Brief"],["/wahlen/","wahlen","Wahlen"],["/parteien/","parteien","Parteien"],["/argumente/","argumente","Argumente"],["/wahlkompass/","wahlkompass","Wahlkompass"]],
+    paths: {rules:"/regeln/",method:"/methodik/",sources:"/quellen/",blacklist:"/quellen-blacklist/",profiles:"/quellen-profile/",corrections:"/korrekturen/",privacy:"/datenschutz/",imprint:"/impressum/",accessibility:"/barrierefreiheit/",settings:"/einstellungen/",ai:"/ki-transparenz/",neutrality:"/neutralitaet/"}
+  },
+  en: {
+    skip: "Skip to content", note: "THE POLITICAL BRIEFING<br><b>GERMANY - INDEPENDENT</b>",
+    trust: "Check neutrality", theme: "Theme", navLabel: "Main navigation",
+    tagline: "NO ADS - NO TRACKING",
+    footerLine: "An independent information project.<br>Understand politics. Decide for yourself.",
+    info: "Information", status: "STATUS: SOURCE-BASED - UPDATED CONTINUOUSLY",
+    rules: "Rules", method: "Method", sources: "Sources", corrections: "Corrections",
+    privacy: "Privacy", imprint: "Imprint", accessibility: "Accessibility",
+    ai: "AI transparency", settings: "Settings", langLabel: "Language", home:"/en/",
+    nav: [["/en/brief/","brief","Brief"],["/en/elections/","wahlen","Elections"],["/en/parties/","parteien","Parties"],["/en/arguments/","argumente","Arguments"],["/en/compass/","wahlkompass","Compass"]],
+    paths: {rules:"/en/rules/",method:"/en/method/",sources:"/en/sources/",blacklist:"/en/source-blacklist/",profiles:"/en/source-profiles/",corrections:"/en/corrections/",privacy:"/en/privacy/",imprint:"/en/imprint/",accessibility:"/en/accessibility/",settings:"/en/settings/",ai:"/en/ai-transparency/",neutrality:"/en/neutrality/"}
+  },
+  fr: {
+    skip: "Aller au contenu", note: "LE POINT POLITIQUE<br><b>ALLEMAGNE - INDÉPENDANT</b>",
+    trust: "Vérifier la neutralité", theme: "Affichage", navLabel: "Navigation principale",
+    tagline: "SANS PUB - SANS TRAÇAGE",
+    footerLine: "Un projet d'information indépendant.<br>Comprendre la politique. Décider par soi-même.",
+    info: "Informations", status: "ÉTAT : BASÉ SUR LES SOURCES - MIS À JOUR EN CONTINU",
+    rules: "Règles", method: "Méthode", sources: "Sources", corrections: "Corrections",
+    privacy: "Confidentialité", imprint: "Mentions légales", accessibility: "Accessibilité",
+    ai: "Transparence IA", settings: "Paramètres", langLabel: "Langue", home:"/fr/",
+    nav: [["/fr/brief/","brief","Brief"],["/fr/elections/","wahlen","Élections"],["/fr/parties/","parteien","Partis"],["/fr/arguments/","argumente","Arguments"],["/fr/compass/","wahlkompass","Boussole"]],
+    paths: {rules:"/fr/rules/",method:"/fr/method/",sources:"/fr/sources/",blacklist:"/fr/source-blacklist/",profiles:"/fr/source-profiles/",corrections:"/fr/corrections/",privacy:"/fr/privacy/",imprint:"/fr/imprint/",accessibility:"/fr/accessibility/",settings:"/fr/settings/",ai:"/fr/ai-transparency/",neutrality:"/fr/neutrality/"}
+  },
+  tr: {
+    skip: "İçeriğe atla", note: "SİYASİ DURUM ÖZETİ<br><b>ALMANYA - BAĞIMSIZ</b>",
+    trust: "Tarafsızlığı kontrol et", theme: "Görünüm", navLabel: "Ana gezinme",
+    tagline: "REKLAMSIZ - TAKİPSİZ",
+    footerLine: "Bağımsız bir bilgilendirme projesi.<br>Siyaseti anlayın. Kararınızı kendiniz verin.",
+    info: "Bilgiler", status: "DURUM: KAYNAK TEMELLİ - SÜREKLİ GÜNCELLENİR",
+    rules: "Kurallar", method: "Yöntem", sources: "Kaynaklar", corrections: "Düzeltmeler",
+    privacy: "Gizlilik", imprint: "Künye", accessibility: "Erişilebilirlik",
+    ai: "Yapay zekâ şeffaflığı", settings: "Ayarlar", langLabel: "Dil", home:"/tr/",
+    nav: [["/tr/brief/","brief","Brief"],["/tr/elections/","wahlen","Seçimler"],["/tr/parties/","parteien","Partiler"],["/tr/arguments/","argumente","Argümanlar"],["/tr/compass/","wahlkompass","Pusula"]],
+    paths: {rules:"/tr/rules/",method:"/tr/method/",sources:"/tr/sources/",blacklist:"/tr/source-blacklist/",profiles:"/tr/source-profiles/",corrections:"/tr/corrections/",privacy:"/tr/privacy/",imprint:"/tr/imprint/",accessibility:"/tr/accessibility/",settings:"/tr/settings/",ai:"/tr/ai-transparency/",neutrality:"/tr/neutrality/"}
+  }
+} as const;
 
-const pageUrl = canonical || Astro.url.pathname;
-const pairs: Record<string, string> = {
-  "/": "/en/",
-  "/brief/": "/en/brief/",
-  "/wahlen/": "/en/elections/",
-  "/parteien/": "/en/parties/",
-  "/argumente/": "/en/arguments/",
-  "/wahlkompass/": "/en/compass/",
-  "/regeln/": "/en/rules/",
-  "/charta/": "/en/charter/",
-  "/methodik/": "/en/method/",
-  "/quellen/": "/en/sources/",
-  "/korrekturen/": "/en/corrections/",
-  "/datenschutz/": "/en/privacy/",
-  "/impressum/": "/en/imprint/",
-  "/barrierefreiheit/": "/en/accessibility/",
-  "/ki-transparenz/": "/en/ai-transparency/",
-  "/neutralitaet/": "/en/neutrality/",
-  "/politik-check/": "/en/"
+const t = copy[lang] || copy.de;
+const nav = t.nav.map(([href,id,label]) => ({href,id,label}));
+
+const pairs: Record<string, Record<Locale,string>> = {
+  "/": {de:"/", en:"/en/", fr:"/fr/", tr:"/tr/"},
+  "/brief/": {de:"/brief/", en:"/en/brief/", fr:"/fr/brief/", tr:"/tr/brief/"},
+  "/wahlen/": {de:"/wahlen/", en:"/en/elections/", fr:"/fr/elections/", tr:"/tr/elections/"},
+  "/parteien/": {de:"/parteien/", en:"/en/parties/", fr:"/fr/parties/", tr:"/tr/parties/"},
+  "/argumente/": {de:"/argumente/", en:"/en/arguments/", fr:"/fr/arguments/", tr:"/tr/arguments/"},
+  "/wahlkompass/": {de:"/wahlkompass/", en:"/en/compass/", fr:"/fr/compass/", tr:"/tr/compass/"},
+  "/regeln/": {de:"/regeln/", en:"/en/rules/", fr:"/fr/rules/", tr:"/tr/rules/"},
+  "/charta/": {de:"/charta/", en:"/en/charter/", fr:"/fr/rules/", tr:"/tr/rules/"},
+  "/methodik/": {de:"/methodik/", en:"/en/method/", fr:"/fr/method/", tr:"/tr/method/"},
+  "/quellen/": {de:"/quellen/", en:"/en/sources/", fr:"/fr/sources/", tr:"/tr/sources/"},
+  "/quellen-blacklist/": {de:"/quellen-blacklist/", en:"/en/source-blacklist/", fr:"/fr/source-blacklist/", tr:"/tr/source-blacklist/"},
+  "/quellen-profile/": {de:"/quellen-profile/", en:"/en/source-profiles/", fr:"/fr/source-profiles/", tr:"/tr/source-profiles/"},
+  "/korrekturen/": {de:"/korrekturen/", en:"/en/corrections/", fr:"/fr/corrections/", tr:"/tr/corrections/"},
+  "/datenschutz/": {de:"/datenschutz/", en:"/en/privacy/", fr:"/fr/privacy/", tr:"/tr/privacy/"},
+  "/impressum/": {de:"/impressum/", en:"/en/imprint/", fr:"/fr/imprint/", tr:"/tr/imprint/"},
+  "/barrierefreiheit/": {de:"/barrierefreiheit/", en:"/en/accessibility/", fr:"/fr/accessibility/", tr:"/tr/accessibility/"},
+  "/ki-transparenz/": {de:"/ki-transparenz/", en:"/en/ai-transparency/", fr:"/fr/ai-transparency/", tr:"/tr/ai-transparency/"},
+  "/neutralitaet/": {de:"/neutralitaet/", en:"/en/neutrality/", fr:"/fr/neutrality/", tr:"/tr/neutrality/"},
+  "/einstellungen/": {de:"/einstellungen/", en:"/en/settings/", fr:"/fr/settings/", tr:"/tr/settings/"},
+  "/politik-check/": {de:"/politik-check/", en:"/en/", fr:"/fr/", tr:"/tr/"}
 };
-const deFromEn: Record<string, string> = Object.fromEntries(Object.entries(pairs).map(([de, en]) => [en, de]));
 const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
+const pageUrl = canonical || Astro.url.pathname;
 const current = normalize(pageUrl);
-const deUrl = altDe || (lang === "de" ? current : (deFromEn[current] || "/"));
-const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
+const findKey = () => {
+  for (const [k,v] of Object.entries(pairs)) {
+    if (Object.values(v).includes(current) || k === current) return k;
+  }
+  return null;
+};
+const key = findKey();
+const urlFor = (l: Locale) => {
+  if (key && pairs[key]) return pairs[key][l];
+  if (lang === l) return current;
+  // fallback: swap prefix
+  if (l === 'de') return current.replace(/^\/(en|fr|tr)\//,'/').replace(/^\/(en|fr|tr)$/,'/');
+  return current.replace(/^\/(en|fr|tr)\//, '/' + l + '/').replace(/^\//,'/' + l + '/');
+};
+const deUrl = altDe || urlFor('de');
+const enUrl = altEn || urlFor('en');
+const frUrl = altFr || urlFor('fr');
+const trUrl = altTr || urlFor('tr');
+const localeUrls: Record<Locale,string> = {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl};
 ---
 <!doctype html>
 <html lang={lang}>
@@ -120,24 +142,31 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="alternate" hreflang="de" href={deUrl} />
   <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="fr" href={frUrl} />
+  <link rel="alternate" hreflang="tr" href={trUrl} />
   <link rel="alternate" hreflang="x-default" href={deUrl} />
   <title>{title}</title>
 </head>
 <body>
   <a class="skip" href="#main">{t.skip}</a>
   <header class="masthead">
-    <a class="wordmark" href={home} aria-label="Politix">
+    <a class="wordmark" href={t.home} aria-label="Politix">
       <span>POLITIX</span>
     </a>
     <span class="mast-note" set:html={t.note} />
-    <a class="trust-link" href={lang === "en" ? "/en/neutrality/" : "/neutralitaet/"}>{t.trust} <span aria-hidden="true">↗</span></a>
+    <a class="trust-link" href={t.paths.neutrality}>{t.trust} <span aria-hidden="true">-&gt;</span></a>
     <div class="mast-tools">
-      <nav class="lang-switch" aria-label={t.langLabel}>
-        <a href={deUrl} aria-current={lang === "de" ? "page" : undefined}>DE</a>
-        <span aria-hidden="true">/</span>
-        <a href={enUrl} aria-current={lang === "en" ? "page" : undefined}>EN</a>
-      </nav>
-      <a class="icon-btn" href={lang === 'en' ? '/en/settings/' : '/einstellungen/'} aria-label={t.settings} title={t.settings}>
+      <div class="lang-menu-wrap">
+        <button class="icon-btn" id="lang-toggle" type="button" aria-label={t.langLabel} aria-haspopup="menu" aria-expanded="false" title={t.langLabel}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" role="menu" aria-label={t.langLabel} hidden>
+          {locales.map((l) => (
+            <a role="menuitem" href={localeUrls[l]} aria-current={lang === l ? "page" : undefined}><span class="lang-code">{l.toUpperCase()}</span> <span class="lang-name">{localeNames[l]}</span></a>
+          ))}
+        </div>
+      </div>
+      <a class="icon-btn" href={t.paths.settings} aria-label={t.settings} title={t.settings}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       </a>
       <button id="theme" class="theme" type="button" aria-label={t.theme} aria-pressed="false">Hell</button>
@@ -154,23 +183,23 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
   </main>
   <footer>
     <div>
-      <a class="wordmark" href={home}>POLITIX</a>
+      <a class="wordmark" href={t.home}>POLITIX</a>
       <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
     </div>
     <nav aria-label={t.info}>
-      <a href={lang === "en" ? "/en/rules/" : "/regeln/"}>{t.rules}</a>
-      <a href={lang === "en" ? "/en/method/" : "/methodik/"}>{t.method}</a>
-      <a href={lang === "en" ? "/en/sources/" : "/quellen/"}>{t.sources}</a>
-      <a href={lang === "en" ? "/en/source-blacklist/" : "/quellen-blacklist/"}>{lang === "en" ? "Source blacklist" : "Quellen-Blacklist"}</a>
-      <a href={lang === "en" ? "/en/source-profiles/" : "/quellen-profile/"}>{lang === "en" ? "Source profiles" : "Quellenprofile"}</a>
-      <a href={lang === "en" ? "/en/corrections/" : "/korrekturen/"}>{t.corrections}</a>
-      <a href={lang === "en" ? "/en/privacy/" : "/datenschutz/"}>{t.privacy}</a>
-      <a href={lang === "en" ? "/en/imprint/" : "/impressum/"}>{t.imprint}</a>
-      <a href={lang === "en" ? "/en/accessibility/" : "/barrierefreiheit/"}>{t.accessibility}</a>
-      <a href={lang === "en" ? "/en/settings/" : "/einstellungen/"}>{t.settings}</a>
-      <a href={lang === "en" ? "/en/ai-transparency/" : "/ki-transparenz/"}>{t.ai}</a>
+      <a href={t.paths.rules}>{t.rules}</a>
+      <a href={t.paths.method}>{t.method}</a>
+      <a href={t.paths.sources}>{t.sources}</a>
+      <a href={t.paths.blacklist}>{lang === "de" ? "Quellen-Blacklist" : lang === "en" ? "Source blacklist" : lang === "fr" ? "Liste noire des sources" : "Kaynak kara listesi"}</a>
+      <a href={t.paths.profiles}>{lang === "de" ? "Quellenprofile" : lang === "en" ? "Source profiles" : lang === "fr" ? "Profils de sources" : "Kaynak profilleri"}</a>
+      <a href={t.paths.corrections}>{t.corrections}</a>
+      <a href={t.paths.privacy}>{t.privacy}</a>
+      <a href={t.paths.imprint}>{t.imprint}</a>
+      <a href={t.paths.accessibility}>{t.accessibility}</a>
+      <a href={t.paths.settings}>{t.settings}</a>
+      <a href={t.paths.ai}>{t.ai}</a>
       <a href="https://github.com/syphon161/politix" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">{lang === "en" ? "Feedback / Issues" : "Feedback / Issues"}</a>
+      <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
     </nav>
     <small>{t.status}</small>
   </footer>

@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import changelog from "../../data/changelog.json";
+const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base lang="tr" title="Düzeltmeler - Politix" description="Kamuya açık düzeltme ve değişiklik kaydı." active="" altDe="/korrekturen/" altEn="/en/corrections/">
+  <section class="page-hero">
+    <p class="kicker">Düzeltmeler</p>
+    <h1>Düzeltmek.<br><em>Kamuya açık.</em></h1>
+    <p class="dek">Kimse tamamen tarafsız değildir. Bu yüzden Politix; hataların, boşlukların ve çarpıtmaların görünür olabilmesi için geri bildirimlere ve yapıcı eleştiriye dayanır.</p>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Hata veya çarpıtma bildir</h2>
+        <p class="small muted">En hızlı yol: GitHub issue açmak. Form bir e-posta taslağı hazırlar; hiçbir şey otomatik gönderilmez.</p>
+        <form id="correction-form" class="stack" style="margin-top:14px;">
+          <div class="field"><label for="c-page">İlgili sayfa (URL)</label><input id="c-page" name="page" type="text" placeholder="/tr/parties/..." /></div>
+          <div class="field"><label for="c-type">Tür</label><select id="c-type" name="type"><option>Düzeltme / Hata</option><option>İpucu / Not</option><option>Diğer</option></select></div>
+          <div class="field"><label for="c-msg">Kısa açıklama</label><textarea id="c-msg" name="message" rows="4" required placeholder="Neyi yanlış veya dengesiz görüyorsunuz? Mümkünse birincil kaynak ekleyin."></textarea></div>
+          <div class="field"><label for="c-source">Birincil kaynak / bağlantı (isteğe bağlı)</label><input id="c-source" name="source" type="url" placeholder="https://..." /></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn" type="submit">E-posta taslağı oluştur</button>
+            <a class="btn secondary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue aç</a>
+          </div>
+          <p class="help">Bu form, posta uygulamanızda bir e-posta taslağı oluşturur. Bu sitede hiçbir şey otomatik olarak kaydedilmez veya gönderilmez.</p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Nasıl ele alıyoruz?</h2>
+        <ul class="list-clean">
+          <li><strong>Şeffaf:</strong> kabul edilen düzeltmeler kamuya açık şekilde belgelenir.</li>
+          <li><strong>Kaynaklı:</strong> düzeltmeler mümkünse birincil kaynağa dayanmalıdır.</li>
+          <li><strong>Saygılı:</strong> olgusal eleştiri faydalıdır; kişisel saldırılar değil.</li>
+          <li><strong>Sessiz silme yok:</strong> önemli değişiklikler kayıtta görünür kalır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h2>Değişiklik kaydı</h2>
+      <div class="stack" style="margin-top:12px;">
+        {sorted.length === 0 ? <p class="muted">Henüz kayıt yok.</p> : sorted.map((i) => (
+          <article class="tile"><p class="small muted">{i.date} · {i.status}</p><p style="margin-top:6px;"><strong>{i.page}</strong></p><p class="small" style="margin-top:6px;">{i.note}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('correction-form');
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const page = document.getElementById('c-page')?.value?.trim() || '';
+        const type = document.getElementById('c-type')?.value?.trim() || 'Düzeltme';
+        const msg = document.getElementById('c-msg')?.value?.trim() || '';
+        const src = document.getElementById('c-source')?.value?.trim() || '';
+        const subject = encodeURIComponent('[Politix] ' + type + (page ? ' - ' + page : ''));
+        const body = encodeURIComponent('Sayfa: ' + page + '\nTür: ' + type + '\n\nAçıklama:\n' + msg + (src ? '\n\nBirincil kaynak:\n' + src : '') + '\n');
+        window.location.href = 'mailto:mettfabrik@proton.me?subject=' + subject + '&body=' + body;
+      });
+    })();
+  </script>
+</Base>
