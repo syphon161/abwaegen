@@ -92,3 +92,29 @@ if ('serviceWorker' in navigator) {
     });
   });
 })();
+
+
+// Hero balance subtle parallax (disabled for reduced motion)
+(() => {
+  const panel = document.querySelector('.balance-panel');
+  const img = panel?.querySelector('.balance');
+  if (!panel || !img) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;
+  let raf = 0;
+  const onMove = (e) => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const r = panel.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5);
+      const y = ((e.clientY - r.top) / r.height - 0.5);
+      img.style.setProperty('--px', (x * 10).toFixed(2) + 'px');
+      img.style.setProperty('--py', (y * 8).toFixed(2) + 'px');
+      img.style.setProperty('--pr', (x * 1.2).toFixed(2) + 'deg');
+    });
+  };
+  const reset = () => { img.style.setProperty('--px','0px'); img.style.setProperty('--py','0px'); img.style.setProperty('--pr','0deg'); };
+  panel.addEventListener('pointermove', onMove);
+  panel.addEventListener('pointerleave', reset);
+})();
