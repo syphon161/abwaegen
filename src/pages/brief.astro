@@ -1,2 +1,102 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
+---
+import Base from "../layouts/Base.astro";
+import items from "../data/brief.json";
+const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Daily Brief — Politix" description="Kurze politische Einordnung mit Primärquellen, Datum und Prüfstatus." active="brief">
+  <section class="page-hero">
+    <p class="kicker">01 — DAILY BRIEF</p>
+    <h1>Was wichtig ist.<br><em>Belegt.</em></h1>
+    <p class="dek">Kurze Einordnungen zu politischen Vorgängen. Jede Karte nennt Datum, Quelle und Prüfstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
+    <div class="page-meta">
+      <span class="badge warn">Prototyp</span>
+      <span class="badge">Stand: {sorted[0]?.date ?? "—"}</span>
+      <span class="badge">{sorted.length} Einträge</span>
+    </div>
+  </section>
 
+  <section class="content">
+    <div class="notice">
+      <strong>Hinweis zur Aktualisierung (Issue #2):</strong> Diese Ausgabe nutzt kuratierte Demo-Einträge mit Primärquellen. Eine automatische Anbindung amtlicher Feeds/APIs ist als nächster Ausbau geplant. Neue Einträge werden nur mit Quelle, Datum und Prüfstatus veröffentlicht.
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="stack">
+      {sorted.map((item) => (
+        <article class="card" id={item.id}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{item.date}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status}</span>
+            {item.tags?.map((t) => <span class="tag">{t}</span>)}
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.summary}</p>
+          <p class="small"><strong>Warum das relevant ist:</strong> {item.why}</p>
+          <details class="details">
+            <summary>Quellen anzeigen</summary>
+            <ul class="source-list">
+              {item.sources.map((s) => (
+                <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a> <span class="muted">({s.date})</span></li>
+              ))}
+            </ul>
+          </details>
+          <div class="actions">
+            <button class="btn" type="button" data-cite="text" data-id={item.id}>Zitat kopieren</button>
+            <button class="btn" type="button" data-cite="bibtex" data-id={item.id}>BibTeX</button>
+            <button class="btn" type="button" data-cite="csl" data-id={item.id}>CSL-JSON</button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="footer-note">Zitier-Export ist ein Prototyp (Issue #5). Prüfe die Angaben vor Verwendung in wissenschaftlichen Arbeiten.</p>
+  </section>
+
+  <script define:vars={{ items: sorted }}>
+    const byId = Object.fromEntries(items.map((i) => [i.id, i]));
+    const today = new Date().toISOString().slice(0, 10);
+    function asText(item) {
+      const src = item.sources?.[0];
+      return `${item.title}. Politix Daily Brief, ${item.date}. Quelle: ${src?.label || ''} ${src?.url || ''} (abgerufen ${today}).`;
+    }
+    function asBib(item) {
+      const key = item.id.replace(/[^a-z0-9]+/gi, '');
+      const src = item.sources?.[0] || {};
+      return `@misc{politix_${key},\n  title = {${item.title}},\n  author = {{Politix}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Politix Daily Brief},\n  url = {${src.url || 'https://politix.syphon161.workers.dev/brief/'}},\n  note = {Quelle: ${src.label || ''}. Abgerufen am ${today}}\n}`;
+    }
+    function asCsl(item) {
+      const src = item.sources?.[0] || {};
+      return JSON.stringify({
+        id: `politix-${item.id}`,
+        type: 'webpage',
+        title: item.title,
+        author: [{ literal: 'Politix' }],
+        issued: { 'date-parts': [item.date.split('-').map(Number)] },
+        accessed: { 'date-parts': [today.split('-').map(Number)] },
+        URL: src.url || 'https://politix.syphon161.workers.dev/brief/',
+        publisher: 'Politix',
+        note: `Primärquelle: ${src.label || ''}`
+      }, null, 2);
+    }
+    async function copy(text, btn) {
+      try { await navigator.clipboard.writeText(text); const old = btn.textContent; btn.textContent = 'Kopiert'; setTimeout(() => btn.textContent = old, 1200); }
+      catch { window.prompt('Kopieren:', text); }
+    }
+    function download(name, text) {
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cite]');
+      if (!btn) return;
+      const item = byId[btn.dataset.id];
+      if (!item) return;
+      const kind = btn.dataset.cite;
+      if (kind === 'text') copy(asText(item), btn);
+      if (kind === 'bibtex') { copy(asBib(item), btn); download(`${item.id}.bib`, asBib(item)); }
+      if (kind === 'csl') { copy(asCsl(item), btn); download(`${item.id}.csl.json`, asCsl(item)); }
+    });
+  </script>
+</Base>

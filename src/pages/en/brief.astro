@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import items from "../../data/brief.json";
+const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base lang="en" title="Daily Brief ? Politix" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altEn="/en/brief/">
+  <section class="page-hero">
+    <p class="kicker">01 ? DAILY BRIEF</p>
+    <h1>What matters.<br><em>Sourced.</em></h1>
+    <p class="dek">Short briefings on political events. Each card names date, source and review status. No recommendations.</p>
+    <div class="page-meta"><span class="badge warn">Prototype</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
+  </section>
+  <section class="content">
+    <div class="notice"><strong>Note:</strong> Demo entries with primary-source links. Content is in German source context; summaries are kept factual. Automatic feed integration is planned (Issue #2).</div>
+  </section>
+  <section class="content"><div class="stack">
+    {sorted.map((item) => (
+      <article class="card" id={item.id}>
+        <div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{item.date}</span><span class={`badge ${item.status === "gepr?ft" ? "ok" : "warn"}`}>{item.status === "gepr?ft" ? "checked" : item.status}</span></div>
+        <h2>{item.title}</h2>
+        <p>{item.summary}</p>
+        <p class="small"><strong>Why it matters:</strong> {item.why}</p>
+        <ul class="source-list">{item.sources.map((s) => (<li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a> <span class="muted">({s.date})</span></li>))}</ul>
+      </article>
+    ))}
+  </div></section>
+</Base>

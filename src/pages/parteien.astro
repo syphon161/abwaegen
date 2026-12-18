@@ -1,2 +1,58 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
+---
+import Base from "../layouts/Base.astro";
+import parties from "../data/parties.json";
 
+const topics = [
+  { id: "wirtschaft", label: "Wirtschaft" },
+  { id: "migration", label: "Migration" },
+  { id: "klima", label: "Klima/Energie" },
+  { id: "soziales", label: "Soziales" },
+];
+---
+<Base title="Parteien — Politix" description="Parteiprogramme im gleichen Raster mit Primärquellen." active="parteien">
+  <section class="page-hero">
+    <p class="kicker">03 — PARTEIEN</p>
+    <h1>Programme im<br><em>gleichen Raster.</em></h1>
+    <p class="dek">Gleiche Themen, gleicher Platz, gleiche Darstellungsregeln. Die Zusammenfassungen sind vereinfachte Einordnungen — maßgeblich ist immer das verlinkte Programm.</p>
+    <div class="page-meta">
+      <span class="badge warn">Prototyp / vereinfacht</span>
+      <span class="badge">{parties.length} Parteien</span>
+      <span class="badge">{topics.length} Themen</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice">
+      <strong>Wichtig:</strong> Die Kurztexte sind keine Zitate und keine Bewertung. Sie dienen nur als Einstieg. Lies die Primärquelle, bevor du daraus Schlüsse ziehst.
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Parteienvergleich, horizontal scrollbarer Bereich">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Partei</th>
+            {topics.map((t) => <th scope="col">{t.label}</th>)}
+            <th scope="col">Programm</th>
+          </tr>
+        </thead>
+        <tbody>
+          {parties.map((p) => (
+            <tr>
+              <td><strong>{p.name}</strong></td>
+              {topics.map((t) => (
+                <td>
+                  <div>{p.topics?.[t.id]?.text || <span class="empty">Keine Angabe</span>}</div>
+                  {p.topics?.[t.id]?.source && <div style="margin-top:8px;"><a href={p.topics[t.id].source} rel="noopener noreferrer" target="_blank">Quelle</a></div>}
+                </td>
+              ))}
+              <td><a href={p.programUrl} rel="noopener noreferrer" target="_blank">{p.program}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="footer-note">Auswahl aktuell: im Bundestag vertretene/frühere Bundestagsparteien als Demo-Set. Erweiterung und redaktionelle Prüfung sind offen.</p>
+  </section>
+</Base>

@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import report from "../../data/neutrality-report.json";
+const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
+---
+<Base lang="en" title="Politix — Understand politics. Decide for yourself." description="Independent political information with sources. Brief, elections, parties, arguments and compass." active="" altDe="/" altEn="/en/">
+  <section class="lead-grid">
+    <div class="lead-main">
+      <p class="kicker">POLITICS, MADE VERIFIABLE</p>
+      <h1>Politics you can<br><em>verify.</em></h1>
+      <p class="dek">Decisions, programs and political costs — organized by source and explained with one consistent method. No ads. No tracking.</p>
+      <div class="lead-actions">
+        <a class="action-main" href="/en/brief/">Go to Daily Brief <span aria-hidden="true">↗</span></a>
+        <a class="action-text" href="/en/charter/">How we check ourselves <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <aside class="balance-panel" aria-label="Principle">
+      <img class="balance" src="/assets/waage.svg" alt="A calm scale: both pans level." width="440" height="320" loading="eager" />
+      <div class="scale-caption"><span>SAME RULES</span><span>FOR ALL</span></div>
+      <p>Same questions for everyone. Sources you can read yourself.</p>
+    </aside>
+  </section>
+
+  <section class="manifesto">
+    <div class="manifesto-head">
+      <h2>No shortcuts<br>to opinion.</h2>
+      <p>Political orientation comes from transparent work, not big promises. We show how information is selected, structured and checked.</p>
+    </div>
+    <div class="principles">
+      <article><span class="principle-no">01</span><h3>Equal space</h3><p>Parties and arguments get the same format and the same room.</p></article>
+      <article><span class="principle-no">02</span><h3>Open evidence</h3><p>Claims lead to source, date and — where relevant — location.</p></article>
+      <article><span class="principle-no">03</span><h3>No recommendation</h3><p>We structure positions. Your vote remains your decision.</p></article>
+      <article><span class="principle-no">04</span><h3>Private by design</h3><p>No accounts, no ads, no tracking. Answers stay local.</p></article>
+      <article><span class="principle-no">05</span><h3>AI labeled</h3><p>Machine-generated drafts are visibly marked and sourced.</p></article>
+      <article><span class="principle-no">06</span><h3>Corrections welcome</h3><p>Mistakes and possible bias get a public path back.</p></article>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="proof-layout">
+      <div>
+        <h2>Our checkpoint<br>is public.</h2>
+        <p>Metrics come from the published dataset. Missing data is marked as open — not hidden.</p>
+        <a class="under-link" href="/en/neutrality/">View method and report <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="metric-list" aria-label="Metrics">
+        <div><span>SOURCE COVERAGE (DEMO)</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
+        <div><span>PARTIES / PROGRAMS</span><b>{report.partyCount || "—"} / {report.programCount || "—"}</b></div>
+        <div><span>BRIEFS / ARGUMENTS</span><b>{report.briefCount || "—"} / {report.argumentCount || "—"}</b></div>
+        <div><span>EXTERNAL CONNECTIONS</span><b>{report.externalConnections}</b></div>
+        <small>Data status {report.generatedAt} · {report.status}</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules-section">
+    <h2 class="section-heading">Five ways to look closer.</h2>
+    <div class="module-row">
+      <a href="/en/brief/"><span>01</span><div><h3>The Brief</h3><p>What matters today — with sources.</p></div><b aria-hidden="true">↗</b></a>
+      <a href="/en/elections/"><span>02</span><div><h3>Elections</h3><p>Dates, results and official sources.</p></div><b aria-hidden="true">↗</b></a>
+      <a href="/en/parties/"><span>03</span><div><h3>Parties</h3><p>Programs in the same grid.</p></div><b aria-hidden="true">↗</b></a>
+      <a href="/en/arguments/"><span>04</span><div><h3>Arguments</h3><p>Pro and contra with evidence.</p></div><b aria-hidden="true">↗</b></a>
+      <a href="/en/compass/"><span>05</span><div><h3>Compass</h3><p>Compare positions, decide yourself.</p></div><b aria-hidden="true">↗</b></a>
+    </div>
+  </section>
+</Base>

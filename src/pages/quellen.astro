@@ -1,2 +1,35 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
-
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Quellen — Politix" description="Welche Quellen Politix nutzt und wie sie gekennzeichnet werden.">
+  <section class="page-hero">
+    <p class="kicker">GRUNDLAGE</p>
+    <h1>Quellen.<br><em>Primär vor sekundär.</em></h1>
+    <p class="dek">Welche Quellen wir nutzen, wie wir sie priorisieren und wie sie im Produkt gekennzeichnet werden.</p>
+  </section>
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Primärquellen (bevorzugt)</h2>
+        <ul class="list-clean">
+          <li><strong>Parlament:</strong> <a href="https://dip.bundestag.de/" target="_blank" rel="noopener noreferrer">DIP Bundestag</a>, <a href="https://www.bundestag.de/dokumente" target="_blank" rel="noopener noreferrer">Bundestag Dokumente</a></li>
+          <li><strong>Gesetze:</strong> <a href="https://www.gesetze-im-internet.de/" target="_blank" rel="noopener noreferrer">Gesetze im Internet</a></li>
+          <li><strong>Regierung:</strong> <a href="https://www.bundesregierung.de/" target="_blank" rel="noopener noreferrer">bundesregierung.de</a></li>
+          <li><strong>Wahlen:</strong> <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>, Landeswahlleitungen</li>
+          <li><strong>Statistik:</strong> <a href="https://www.destatis.de/" target="_blank" rel="noopener noreferrer">Destatis</a></li>
+          <li><strong>Parteien:</strong> offizielle Programme/Statuten auf den Parteidomains</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Sekundärquellen (nur eingeordnet)</h2>
+        <p>Sekundärquellen (Medien, Studien Dritter, Analysen) können Kontext geben, ersetzen aber keine Primärquelle. Wenn sie verwendet werden, werden sie als sekundär gekennzeichnet.</p>
+        <h2 style="margin-top:18px;">Kennzeichnung im Produkt</h2>
+        <ul class="list-clean">
+          <li><span class="badge ok">geprüft</span> Quelle geprüft und Aussage abgeglichen.</li>
+          <li><span class="badge warn">Prototyp/Entwurf</span> Struktur oder Inhalt noch nicht vollständig redaktionell geprüft.</li>
+          <li>Jede Quelle nennt nach Möglichkeit Datum und Fundstelle.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

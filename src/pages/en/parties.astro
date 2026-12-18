@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import parties from "../../data/parties.json";
+const topics = [{id:"wirtschaft",label:"Economy"},{id:"migration",label:"Migration"},{id:"klima",label:"Climate/Energy"},{id:"soziales",label:"Social policy"}];
+---
+<Base lang="en" title="Parties ? Politix" description="Party programs in the same grid with primary sources." active="parteien" altDe="/parteien/" altEn="/en/parties/">
+  <section class="page-hero"><p class="kicker">03 ? PARTIES</p><h1>Programs in<br><em>the same grid.</em></h1><p class="dek">Same topics, same space, same rules. Summaries are simplified starting points ? the linked program is authoritative.</p></section>
+  <section class="content"><div class="notice"><strong>Note:</strong> Short texts are not quotes and not ratings. Read the primary source before drawing conclusions.</div></section>
+  <section class="content"><div class="table-wrap" tabindex="0" role="region" aria-label="Party comparison"><table><thead><tr><th scope="col">Party</th>{topics.map((t)=><th scope="col">{t.label}</th>)}<th scope="col">Program</th></tr></thead><tbody>
+    {parties.map((p) => (<tr><td><strong>{p.name}</strong></td>{topics.map((t)=>(<td><div>{p.topics?.[t.id]?.text || <span class="empty">No entry</span>}</div>{p.topics?.[t.id]?.source && <div style="margin-top:8px;"><a href={p.topics[t.id].source} rel="noopener noreferrer" target="_blank">Source</a></div>}</td>))}<td><a href={p.programUrl} rel="noopener noreferrer" target="_blank">{p.program}</a></td></tr>))}
+  </tbody></table></div></section>
+</Base>

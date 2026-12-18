@@ -1,2 +1,29 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
-
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Barrierefreiheit — Politix" description="Barrierefreiheits-Stand und bekannte Einschränkungen.">
+  <section class="page-hero">
+    <p class="kicker">RECHTLICHES / QUALITÄT</p>
+    <h1>Barrierefreiheit.</h1>
+    <p class="dek">Wir wollen, dass Politix für möglichst viele Menschen nutzbar ist. Diese Seite dokumentiert den aktuellen Stand und bekannte Einschränkungen (Issue #3).</p>
+  </section>
+  <section class="content prose">
+    <h2>Stand (Selbstprüfung)</h2>
+    <ul>
+      <li>Semantische Struktur mit Landmarks (Header, Navigation, Main, Footer).</li>
+      <li>Skip-Link „Zum Inhalt springen“ auf allen Seiten.</li>
+      <li>Sichtbare Fokuszustände für Links, Buttons und Formularfelder.</li>
+      <li>Tastaturbedienung für Navigation, Wahlkompass, Buttons und Zitat-Export.</li>
+      <li>Sprachattribut <code>lang</code> gesetzt (DE/EN-Seiten).</li>
+      <li>Kein Tracking, keine Cookie-Banner-Pflicht durch Tracker.</li>
+    </ul>
+    <h2>Bekannte Einschränkungen</h2>
+    <ul>
+      <li>Noch kein unabhängiges externes WCAG-2.2-AA-Audit durchgeführt.</li>
+      <li>Einige Demo-Inhalte sind bewusst vereinfacht und noch nicht redaktionell final geprüft.</li>
+      <li>Der Dark/Light-Kontrast wurde manuell geprüft, sollte aber noch mit einem automatisierten Audit ergänzt werden.</li>
+    </ul>
+    <h2>Feedback</h2>
+    <p>Wenn du auf Barrieren stößt, melde sie bitte über <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> oder den Kontakt im <a href="/impressum/">Impressum</a>. Wir dokumentieren den Status auf der <a href="/korrekturen/">Korrekturseite</a>.</p>
+  </section>
+</Base>

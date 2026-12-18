@@ -1,2 +1,57 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Politix</title><link rel="stylesheet" href="/styles.css"><main><p>POLITIX · Entwurf</p><h1>Diese Seite ist in Vorbereitung.</h1><p>Inhalte werden ergänzt, sobald sie belegt und geprüft sind.</p><a href="/">Zur Startseite</a></main></html>
+---
+import Base from "../layouts/Base.astro";
+import changelog from "../data/changelog.json";
+const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base title="Korrekturen & Änderungsverlauf — Politix" description="Öffentlicher Korrektur- und Änderungsverlauf." active="">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENZ</p>
+    <h1>Korrekturen sind<br><em>öffentlich.</em></h1>
+    <p class="dek">Fehler können passieren. Wichtig ist, dass sie sichtbar korrigiert werden: mit Datum, Begründung und Status.</p>
+    <div class="page-meta">
+      <span class="badge">{sorted.length} Einträge</span>
+      <span class="badge">Stand: {sorted[0]?.date ?? "—"}</span>
+    </div>
+  </section>
 
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Fehler melden</h2>
+        <p>Du hast einen Fehler oder eine mögliche Schieflage gefunden? Melde ihn mit Link zur Seite, kurzer Beschreibung und (wenn möglich) der besseren Primärquelle.</p>
+        <ul class="source-list">
+          <li>Per GitHub Issue: <a href="https://github.com/syphon161/politix/issues/new" rel="noopener noreferrer" target="_blank">github.com/syphon161/politix/issues/new</a></li>
+          <li>Per E-Mail: <span class="muted">[Kontaktadresse im Impressum ergänzen]</span></li>
+        </ul>
+        <p class="footer-note">Bitte keine personenbezogenen sensiblen Daten mitschicken.</p>
+      </div>
+      <div class="card">
+        <h2>Status-Legende</h2>
+        <ul class="list-clean">
+          <li><span class="status-pill open">offen</span> <span class="small muted">Eingegangen, noch nicht geprüft.</span></li>
+          <li><span class="status-pill open">geprüft</span> <span class="small muted">Geprüft, Entscheidung/Umsetzung ausstehend.</span></li>
+          <li><span class="status-pill done">veröffentlicht</span> <span class="small muted">Korrektur oder Änderung ist live.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Änderungsverlauf</h2>
+    <div class="stack">
+      {sorted.map((entry) => (
+        <article class="card">
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{entry.date}</span>
+            <span class="tag">{entry.type}</span>
+            <span class="tag">{entry.area}</span>
+            <span class={`status-pill ${entry.status === 'veröffentlicht' ? 'done' : 'open'}`}>{entry.status}</span>
+          </div>
+          <h3>{entry.title}</h3>
+          <p>{entry.details}</p>
+        </article>
+      ))}
+    </div>
+    <p class="footer-note">Dieser Verlauf ist die öffentliche Kurzfassung. Die vollständige technische Historie steht in der Git-Historie des Repositories.</p>
+  </section>
+</Base>
