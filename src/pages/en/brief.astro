@@ -5,7 +5,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 ---
 <Base lang="en" title="Daily Brief ? Politix" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altEn="/en/brief/">
   <section class="page-hero">
-    <p class="kicker">01 ? DAILY BRIEF</p>
+    <p class="kicker">Daily Brief</p>
     <h1>What matters.<br><em>Sourced.</em></h1>
     <p class="dek">Short briefings on political events. Each card names date, source and review status. No recommendations.</p>
     <div class="page-meta"><span class="badge warn">Prototype</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>

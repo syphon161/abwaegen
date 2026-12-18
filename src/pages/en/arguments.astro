@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import items from "../../data/arguments.json";
 ---
 <Base lang="en" title="Arguments ? Politix" description="Pro and contra with sources." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
-  <section class="page-hero"><p class="kicker">04 ? ARGUMENTS</p><h1>Pro and contra.<br><em>With evidence.</em></h1><p class="dek">We present arguments side by side ? with source, date and context. No rating, no recommendation.</p></section>
+  <section class="page-hero"><p class="kicker">Arguments</p><h1>Pro and contra.<br><em>With evidence.</em></h1><p class="dek">We present arguments side by side ? with source, date and context. No rating, no recommendation.</p></section>
   <section class="content"><div class="stack">{items.map((item) => (
     <article class="card" id={item.id}>
       <div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{item.updatedAt}</span><span class={`badge ${item.status === "gepr?ft" ? "ok" : "warn"}`}>{item.status === "gepr?ft" ? "checked" : item.status}</span></div>
