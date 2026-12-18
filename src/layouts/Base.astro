@@ -39,7 +39,8 @@ const {
 // Absolute URLs for canonical, hreflang and social previews.
 const site = Astro.site ?? new URL("https://abwaegen.de");
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
-const ogImage = new URL(image, site);
+const ogSlug = (Astro.url.pathname.replace(/\/$/, '') || '/home').replace(/^\//,'').replace(/[^a-zA-Z0-9-]/g,'-') || 'home';
+const ogImage = image !== "/og.png" ? new URL(image, site) : new URL(`/og/${ogSlug}.png`, site);
 const absolute = (p: string) => new URL(p, site).href;
 const localeMap = { de: "de_DE", en: "en_GB", fr: "fr_FR", tr: "tr_TR", es: "es_ES", it: "it_IT", pl: "pl_PL" } as const;
 const locales = ["de","en","fr","tr","es","it","pl"] as const;

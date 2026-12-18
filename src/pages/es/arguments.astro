@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import items from "../../data/arguments.json";
 const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); const m = t.match(/^([^:]+):/); return m ? m[1].trim() : t; }))];
 ---
-<Base lang="es" title="Arguments - Abwägen" description="Pro and contra with sources, costs, feasibility and fact-check notes." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
+<Base lang="es" title="Argumentos - Abwägen" description="A favor y en contra con fuentes, costes, viabilidad y verificación." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
   <section class="page-hero">
     <p class="kicker">Arguments</p>
     <h1>Pro and contra.<br><em>With evidence.</em></h1>
