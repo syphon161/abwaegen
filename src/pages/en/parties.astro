@@ -17,8 +17,8 @@ const topics = [
     <h1>Programs in<br><em>the same grid.</em></h1>
     <p class="dek">Same topics, same questions for all: What's the position? What does it cost? Is it feasible? What argues against it? What does a fact-check note say? Always with source.</p>
     <div class="page-meta">
-      <span class="badge">Focus: AfD</span>
-      <span class="badge">{parties.length} parties overview</span>
+      <span class="badge">15 parties</span>
+      <span class="badge">Criterion: &gt;0.5% in at least one state election</span>
       <span class="badge">{topics.length} topics</span>
     </div>
   </section>
@@ -26,6 +26,8 @@ const topics = [
   <section class="content">
     <div class="notice">
       <strong>Important:</strong> Summaries are an entry point, not a rating and not a substitute for the program. Costs/financing are often only partly specified — where unclear, that is stated. Check the primary source.
+      <br /><br />
+      <strong>Small-party criterion:</strong> parties included reached at least 0.5% in at least one state election (or above). Historically banned parties (e.g. KPD, banned 1956) are not listed as selectable options. For some small parties, source depth/program detail is thinner — shown openly.
     </div>
   </section>
 
@@ -33,10 +35,10 @@ const topics = [
     <h2 class="section-title">Short overview</h2>
     <div class="grid-2">
       {parties.map((p) => (
-        <article class="card" style={p.id === 'afd' ? 'border-color: var(--blue);' : ''}>
+        <article class="card" style={''}>
           <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
             <h3>{p.name}</h3>
-            {p.id === 'afd' && <span class="badge ok">Current focus</span>}
+            
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
