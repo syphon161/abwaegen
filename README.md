@@ -8,7 +8,7 @@
 
 Eine quelloffene Informations-Website für politische Themen und Wahlen in Deutschland.
 
-[Live](https://politix.syphon161.workers.dev) · [Issues](https://github.com/syphon161/politix/issues) · [Charta](https://politix.syphon161.workers.dev/charta/)
+[Live](https://politix.syphon161.workers.dev) · [Issues](https://github.com/syphon161/politix/issues) · [Regeln](https://politix.syphon161.workers.dev/regeln/)
 
 </div>
 
@@ -34,7 +34,7 @@ Politix bereitet politische Informationen nachvollziehbar auf - ohne Wahlempfehl
 | **Parteien** | Vergleich im gleichen Raster mit Programm-Links. |
 | **Argumente** | Pro/Contra mit Quellen und Zitier-Export (Text/BibTeX/CSL-JSON). |
 | **Wahlkompass** | Lokaler Vergleich auf Basis von Thesen: keine Empfehlung, keine Speicherung. |
-| **Transparenz** | Charta, Methodik, Quellen, Neutralitäts-Report, Korrektur-/Änderungsverlauf, KI-Transparenz. |
+| **Transparenz** | Regeln, Methodik, Quellen, Neutralitäts-Report, Korrektur-/Änderungsverlauf, KI-Transparenz. |
 
 ## Prinzipien
 

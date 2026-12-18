@@ -50,7 +50,7 @@ const t = lang === "en"
       footerLine: "An independent information project.<br>Understand politics. Decide for yourself.",
       info: "Information",
       status: "STATUS: QUELLENBASIERT · WIRD LAUFEND AKTUALISIERT",
-      charter: "Charter",
+      rules: "Rules",
       method: "Method",
       sources: "Sources",
       corrections: "Corrections",
@@ -70,7 +70,7 @@ const t = lang === "en"
       footerLine: "Ein unabhängiges Informationsprojekt.<br>Politik verstehen. Selbst entscheiden.",
       info: "Informationen",
       status: "STAND: QUELLENBASIERT · WIRD LAUFEND AKTUALISIERT",
-      charter: "Charta",
+      rules: "Regeln",
       method: "Methodik",
       sources: "Quellen",
       corrections: "Korrekturen",
@@ -89,6 +89,7 @@ const pairs: Record<string, string> = {
   "/parteien/": "/en/parties/",
   "/argumente/": "/en/arguments/",
   "/wahlkompass/": "/en/compass/",
+  "/regeln/": "/en/rules/",
   "/charta/": "/en/charter/",
   "/methodik/": "/en/method/",
   "/quellen/": "/en/sources/",
@@ -157,7 +158,7 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
       <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
     </div>
     <nav aria-label={t.info}>
-      <a href={lang === "en" ? "/en/charter/" : "/charta/"}>{t.charter}</a>
+      <a href={lang === "en" ? "/en/rules/" : "/regeln/"}>{t.rules}</a>
       <a href={lang === "en" ? "/en/method/" : "/methodik/"}>{t.method}</a>
       <a href={lang === "en" ? "/en/sources/" : "/quellen/"}>{t.sources}</a>
       <a href={lang === "en" ? "/en/source-blacklist/" : "/quellen-blacklist/"}>{lang === "en" ? "Source blacklist" : "Quellen-Blacklist"}</a>
