@@ -149,8 +149,10 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
     <slot />
   </main>
   <footer>
-    <a class="wordmark" href={home}>POLITIX</a>
-    <p set:html={t.footerLine} />
+    <div>
+      <a class="wordmark" href={home}>POLITIX</a>
+      <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
+    </div>
     <nav aria-label={t.info}>
       <a href={lang === "en" ? "/en/charter/" : "/charta/"}>{t.charter}</a>
       <a href={lang === "en" ? "/en/method/" : "/methodik/"}>{t.method}</a>
@@ -160,6 +162,8 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
       <a href={lang === "en" ? "/en/imprint/" : "/impressum/"}>{t.imprint}</a>
       <a href={lang === "en" ? "/en/accessibility/" : "/barrierefreiheit/"}>{t.accessibility}</a>
       <a href={lang === "en" ? "/en/ai-transparency/" : "/ki-transparenz/"}>{t.ai}</a>
+      <a href="https://github.com/syphon161/politix" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">{lang === "en" ? "Feedback / Issues" : "Feedback / Issues"}</a>
     </nav>
     <small>{t.status}</small>
   </footer>
