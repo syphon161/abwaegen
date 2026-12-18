@@ -93,11 +93,11 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
 
   <section class="content section-divider-top">
     <div class="section-index"><span>04 / State elections</span><span>By state</span></div>
-    <h2 class="section-heading">Last state election by state</h2>
+    <h2 class="section-heading">Elezioni statali per Land</h2>
     <p class="small muted" style="max-width:900px;">With date and official source. Party-level results are available from each state election authority (and on party pages here as BTW 2025 state values).</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Last state elections by state">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Elezioni statali per Land">
       <table class="tbl">
-        <thead><tr><th>State</th><th>Last election</th><th>Date</th><th>Status</th><th>Source</th></tr></thead>
+        <thead><tr><th>Land</th><th>Elezione</th><th>Data</th><th>Stato</th><th>Fonte</th></tr></thead>
         <tbody>
           {landtagswahlen.map((l) => (
             <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>

@@ -179,11 +179,11 @@ const winnerShort = (w) => {
 
   <section class="content section-divider-top">
     <div class="section-index"><span>04 / Landtagswahlen</span><span>Je Bundesland</span></div>
-    <h2 class="section-heading">Letzte Landtagswahl je Bundesland</h2>
-    <p class="small muted" style="max-width:900px;">Mit Datum und amtlicher Quelle. Ergebnisse je Partei stehen in den jeweiligen Landeswahlleitungen (und auf den Parteiseiten hier als BTW-2025-Landeswerte).</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Letzte Landtagswahlen je Bundesland">
+    <h2 class="section-heading">Landtagswahl je Bundesland</h2>
+    <p class="small muted" style="max-width:900px;">Nächste angekündigte oder zuletzt durchgeführte Landtagswahl je Bundesland, mit Datum und amtlicher Quelle. Ergebnisse je Partei stehen in den jeweiligen Landeswahlleitungen (und auf den Parteiseiten hier als BTW-2025-Landeswerte).</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahlen je Bundesland">
       <table class="tbl">
-        <thead><tr><th>Bundesland</th><th>Letzte Wahl</th><th>Datum</th><th>Status</th><th>Quelle</th></tr></thead>
+        <thead><tr><th>Bundesland</th><th>Wahl</th><th>Datum</th><th>Status</th><th>Quelle</th></tr></thead>
         <tbody>
           {landtagswahlen.map((l) => (
             <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>

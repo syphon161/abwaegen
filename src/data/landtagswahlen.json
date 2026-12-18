@@ -1,18 +1,130 @@
 [
-  {"state":"Baden-Württemberg","date":"2026-03-08","name":"Landtagswahl Baden-Württemberg 2026","sourceLabel":"Landeswahlleiterin BW","sourceUrl":"https://www.landtagswahl-bw.de/","status":"Vorläufiges/amtliches Ergebnis (siehe Quelle)"},
-  {"state":"Bayern","date":"2023-10-08","name":"Landtagswahl Bayern 2023","sourceLabel":"Landeswahlleiter Bayern","sourceUrl":"https://www.landtagswahl2023.bayern.de/","status":"Amtliches Endergebnis"},
-  {"state":"Berlin","date":"2023-02-12","name":"Wiederholungswahl Berlin 2023","sourceLabel":"Landeswahlleiterin Berlin","sourceUrl":"https://www.wahlen-berlin.de/wahlen/BE2023/AFSPRAES/agh/index.html","status":"Amtliches Endergebnis"},
-  {"state":"Brandenburg","date":"2024-09-22","name":"Landtagswahl Brandenburg 2024","sourceLabel":"Landeswahlleiter Brandenburg","sourceUrl":"https://wahlergebnisse.brandenburg.de/","status":"Amtliches Endergebnis"},
-  {"state":"Bremen","date":"2023-05-14","name":"Bürgerschaftswahl Bremen 2023","sourceLabel":"Landeswahlleiter Bremen","sourceUrl":"https://www.wahlen-bremen.de/Wahlen/2023_05_14/","status":"Amtliches Endergebnis"},
-  {"state":"Hamburg","date":"2025-03-02","name":"Bürgerschaftswahl Hamburg 2025","sourceLabel":"Statistikamt Nord / Landeswahlleiterin Hamburg","sourceUrl":"https://www.wahlen-hamburg.de/","status":"Amtliches Ergebnis (siehe Quelle)"},
-  {"state":"Hessen","date":"2023-10-08","name":"Landtagswahl Hessen 2023","sourceLabel":"Landeswahlleiter Hessen","sourceUrl":"https://wahlen.hessen.de/landtagswahlen/ergebnisse-2023","status":"Amtliches Endergebnis"},
-  {"state":"Mecklenburg-Vorpommern","date":"2021-09-26","name":"Landtagswahl Mecklenburg-Vorpommern 2021","sourceLabel":"Landeswahlleiterin MV","sourceUrl":"https://wahlen.mvnet.de/dateien/ergebnisse.2021/landtagswahl/html_2021/","status":"Amtliches Endergebnis"},
-  {"state":"Niedersachsen","date":"2022-10-09","name":"Landtagswahl Niedersachsen 2022","sourceLabel":"Landeswahlleiterin Niedersachsen","sourceUrl":"https://wahlen.statistik.niedersachsen.de/LW2022/","status":"Amtliches Endergebnis"},
-  {"state":"Nordrhein-Westfalen","date":"2022-05-15","name":"Landtagswahl Nordrhein-Westfalen 2022","sourceLabel":"Landeswahlleiter NRW","sourceUrl":"https://www.wahlergebnisse.nrw/landtagswahlen/2022/aktuell/a000lw2200.shtml","status":"Amtliches Endergebnis"},
-  {"state":"Rheinland-Pfalz","date":"2026-03-22","name":"Landtagswahl Rheinland-Pfalz 2026","sourceLabel":"Landeswahlleiter RLP","sourceUrl":"https://www.wahlen.rlp.de/","status":"Ergebnis (siehe Quelle)"},
-  {"state":"Saarland","date":"2022-03-27","name":"Landtagswahl Saarland 2022","sourceLabel":"Landeswahlleiterin Saarland","sourceUrl":"https://wahlergebnis.saarland.de/LTW/","status":"Amtliches Endergebnis"},
-  {"state":"Sachsen","date":"2024-09-01","name":"Landtagswahl Sachsen 2024","sourceLabel":"Landeswahlleiter Sachsen","sourceUrl":"https://wahlen.sachsen.de/landtagswahl-2024-wahlergebnisse.php","status":"Amtliches Endergebnis"},
-  {"state":"Sachsen-Anhalt","date":"2021-06-06","name":"Landtagswahl Sachsen-Anhalt 2021","sourceLabel":"Landeswahlleiterin Sachsen-Anhalt","sourceUrl":"https://wahlergebnisse.sachsen-anhalt.de/","status":"Amtliches Endergebnis"},
-  {"state":"Schleswig-Holstein","date":"2022-05-08","name":"Landtagswahl Schleswig-Holstein 2022","sourceLabel":"Landeswahlleiter SH","sourceUrl":"https://www.landtagswahl-sh.de/ergebnispraesentation.html","status":"Amtliches Endergebnis"},
-  {"state":"Thüringen","date":"2024-09-01","name":"Landtagswahl Thüringen 2024","sourceLabel":"Landeswahlleiter Thüringen","sourceUrl":"https://wahlen.thueringen.de/datenbank/wahl1/wahl.asp?wahlart=LW&wJahr=2024","status":"Amtliches Endergebnis"}
+  {
+    "state": "Baden-Württemberg",
+    "date": "2026-03-08",
+    "name": "Landtagswahl Baden-Württemberg 2026",
+    "sourceLabel": "Landeswahlleiterin Baden-Württemberg",
+    "sourceUrl": "https://www.landtagswahl-bw.de/",
+    "status": "Amtliches Ergebnis (siehe Quelle)"
+  },
+  {
+    "state": "Bayern",
+    "date": "2028-10-08",
+    "name": "Landtagswahl Bayern 2028 (voraussichtlich)",
+    "sourceLabel": "Landeswahlleiter Bayern / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin"
+  },
+  {
+    "state": "Berlin",
+    "date": "2026-09-20",
+    "name": "Abgeordnetenhauswahl Berlin 2026",
+    "sourceLabel": "Landeswahlleiterin Berlin",
+    "sourceUrl": "https://www.wahlen-berlin.de/",
+    "status": "Amtliches Ergebnis (siehe Quelle)"
+  },
+  {
+    "state": "Brandenburg",
+    "date": "2029-09-01",
+    "name": "Landtagswahl Brandenburg 2029 (voraussichtlich)",
+    "sourceLabel": "Landeswahlleiter Brandenburg / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin"
+  },
+  {
+    "state": "Bremen",
+    "date": "2027-05-30",
+    "name": "Bürgerschaftswahl Bremen 2027",
+    "sourceLabel": "Landeswahlleiter Bremen / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Termin festgelegt (laut Wahlrecht.de)"
+  },
+  {
+    "state": "Hamburg",
+    "date": "2030-02-01",
+    "name": "Bürgerschaftswahl Hamburg 2030 (voraussichtlich)",
+    "sourceLabel": "Landeswahlleiterin Hamburg / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin"
+  },
+  {
+    "state": "Hessen",
+    "date": "2028-10-01",
+    "name": "Landtagswahl Hessen 2028 (voraussichtlich)",
+    "sourceLabel": "Landeswahlleiter Hessen / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin"
+  },
+  {
+    "state": "Mecklenburg-Vorpommern",
+    "date": "2026-09-20",
+    "name": "Landtagswahl Mecklenburg-Vorpommern 2026",
+    "sourceLabel": "Landeswahlleiterin MV",
+    "sourceUrl": "https://www.laiv-mv.de/Wahlen/",
+    "status": "Amtliches Ergebnis (siehe Quelle)"
+  },
+  {
+    "state": "Niedersachsen",
+    "date": "2027-09-26",
+    "name": "Landtagswahl Niedersachsen 2027",
+    "sourceLabel": "Landeswahlleiterin Niedersachsen / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin (Herbst 2027)"
+  },
+  {
+    "state": "Nordrhein-Westfalen",
+    "date": "2027-04-25",
+    "name": "Landtagswahl Nordrhein-Westfalen 2027",
+    "sourceLabel": "Landeswahlleiter NRW / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Termin angekündigt (laut Wahlrecht.de)"
+  },
+  {
+    "state": "Rheinland-Pfalz",
+    "date": "2026-03-22",
+    "name": "Landtagswahl Rheinland-Pfalz 2026",
+    "sourceLabel": "Landeswahlleiter Rheinland-Pfalz",
+    "sourceUrl": "https://www.wahlen.rlp.de/",
+    "status": "Amtliches Ergebnis (siehe Quelle)"
+  },
+  {
+    "state": "Saarland",
+    "date": "2027-04-18",
+    "name": "Landtagswahl Saarland 2027",
+    "sourceLabel": "Landeswahlleiterin Saarland / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Termin angekündigt (laut Wahlrecht.de)"
+  },
+  {
+    "state": "Sachsen",
+    "date": "2029-09-01",
+    "name": "Landtagswahl Sachsen 2029 (voraussichtlich)",
+    "sourceLabel": "Landeswahlleiter Sachsen / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin"
+  },
+  {
+    "state": "Sachsen-Anhalt",
+    "date": "2026-09-06",
+    "name": "Landtagswahl Sachsen-Anhalt 2026",
+    "sourceLabel": "Landeswahlleiterin Sachsen-Anhalt",
+    "sourceUrl": "https://wahlergebnisse.sachsen-anhalt.de/",
+    "status": "Amtliches Ergebnis (siehe Quelle)"
+  },
+  {
+    "state": "Schleswig-Holstein",
+    "date": "2027-04-18",
+    "name": "Landtagswahl Schleswig-Holstein 2027",
+    "sourceLabel": "Landeswahlleiter Schleswig-Holstein / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Termin angekündigt (laut Wahlrecht.de)"
+  },
+  {
+    "state": "Thüringen",
+    "date": "2029-09-01",
+    "name": "Landtagswahl Thüringen 2029 (voraussichtlich)",
+    "sourceLabel": "Landeswahlleiter Thüringen / Wahlrecht.de",
+    "sourceUrl": "https://www.wahlrecht.de/termine.htm",
+    "status": "Voraussichtlicher Termin"
+  }
 ]
