@@ -25,7 +25,7 @@ const topics = [
   { id: "wohnen", label: "Wohnen & Bauen" },
 ];
 ---
-<Base title="Parteien — Politix" description="Parteiprogramme im gleichen Raster: Position, Kosten, Machbarkeit, Kritik, Faktencheck und Quelle." active="parteien">
+<Base title="Parteien - Politix" description="Parteiprogramme im gleichen Raster: Position, Kosten, Machbarkeit, Kritik, Faktencheck und Quelle." active="parteien">
   <section class="page-hero">
     <p class="kicker">Parteien</p>
     <h1>Programme im<br><em>gleichen Raster.</em></h1>
@@ -39,9 +39,9 @@ const topics = [
 
   <section class="content">
     <div class="notice">
-      <strong>Wichtig:</strong> Kurzfassungen sind Einstieg, keine Bewertung und kein Ersatz fürs Programm. Kosten/Finanzierung sind oft nur teilweise beziffert — wo unklar, steht das ausdrücklich dabei. Prüfe die Primärquelle.
+      <strong>Wichtig:</strong> Kurzfassungen sind Einstieg, keine Bewertung und kein Ersatz fürs Programm. Kosten/Finanzierung sind oft nur teilweise beziffert - wo unklar, steht das ausdrücklich dabei. Prüfe die Primärquelle.
       <br /><br />
-      <strong>Kriterium für Kleinparteien:</strong> aufgenommen wurden Parteien, die mindestens 0,5 % bei mindestens einer Landtagswahl erreicht haben (oder darüber). Historisch verbotene Parteien (z. B. KPD, verboten 1956) werden nicht als wählbare Option geführt. Für einzelne Kleinparteien können Quellenlage/Programmtiefe dünner sein — das wird offen angezeigt.
+      <strong>Kriterium für Kleinparteien:</strong> aufgenommen wurden Parteien, die mindestens 0,5 % bei mindestens einer Landtagswahl erreicht haben (oder darüber). Historisch verbotene Parteien (z. B. KPD, verboten 1956) werden nicht als wählbare Option geführt. Für einzelne Kleinparteien können Quellenlage/Programmtiefe dünner sein - das wird offen angezeigt.
     </div>
   </section>
 
@@ -61,12 +61,12 @@ const topics = [
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Wahlergebnisse (Bundestagswahl 2025, Zweitstimme)</summary>
-              <p class="small muted" style="margin-top:8px;">Bundesweit: <strong>{r.national === null ? "—" : r.national.toFixed(1).replace('.', ',') + " %"}</strong> · Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (amtliches Endergebnis, 23.02.2025)</p>
+              <p class="small muted" style="margin-top:8px;">Bundesweit: <strong>{r.national === null ? "-" : r.national.toFixed(1).replace('.', ',') + " %"}</strong> · Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (amtliches Endergebnis, 23.02.2025)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
                   <thead><tr><th>Bundesland</th><th>Ergebnis</th></tr></thead>
                   <tbody>
-                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "—" : s.value.toFixed(1).replace('.', ',') + " %"}</td></tr>))}
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1).replace('.', ',') + " %"}</td></tr>))}
                   </tbody>
                 </table>
               </div>
@@ -165,7 +165,7 @@ const topics = [
           const diff = card.querySelector('.state-diff');
           const camp = card.querySelector('.state-campaign');
           if (badge) badge.textContent = state;
-          if (link) { link.href = entry ? entry.lv : '#'; link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : '—'; }
+          if (link) { link.href = entry ? entry.lv : '#'; link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : '-'; }
           if (note) note.textContent = entry && entry.note ? entry.note : '';
           if (diff) diff.textContent = entry && entry.differsFromFederal ? entry.differsFromFederal : 'Nicht pauschal bewertet. Bitte im verlinkten Landesprogramm/Positionspapier prüfen.';
           if (camp) camp.textContent = entry && entry.campaignFocus ? entry.campaignFocus : 'Siehe verlinktes Landesprogramm und offizielle Wahlseiten (keine unbelegte Zusammenfassung).';

@@ -14,12 +14,12 @@ const draft = docs.slice(0, 10).map((d) => ({
   id: `dip-${d.id}`,
   date: (d.datum || d.aktualisiert || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
   title: d.titel || 'Vorgang (DIP)',
-  summary: `Vorgang aus dem Dokumentations- und Informationssystem des Bundestags. Typ: ${d.vorgangstyp || '—'}. Bitte redaktionell prüfen und in verständliche Sprache übertragen.`,
+  summary: `Vorgang aus dem Dokumentations- und Informationssystem des Bundestags. Typ: ${d.vorgangstyp || '-'}. Bitte redaktionell prüfen und in verständliche Sprache übertragen.`,
   why: 'Parlamentarische Vorgänge sind Primärquellen für politische Entscheidungen.',
   status: 'Quellenbasiert',
   sources: [
     {
-      label: 'DIP Bundestag — Vorgang',
+      label: 'DIP Bundestag - Vorgang',
       url: d.fundstelle?.url || `https://dip.bundestag.de/vorgang/${encodeURIComponent(d.id)}`,
       date: (d.datum || '').slice(0, 10) || new Date().toISOString().slice(0, 10)
     }
