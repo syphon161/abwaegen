@@ -81,6 +81,13 @@
   --header-blur:10px;
   --transition-fast:150ms ease;
   --transition-base:180ms ease;
+
+  /* Section card accents (subtle, non-partisan) */
+  --card-brief:#6d7782;
+  --card-wahlen:#7a7085;
+  --card-parteien:#746f63;
+  --card-argumente:#64737a;
+  --card-wahlkompass:#7d6f78;
 }
 html{font-size:16px}
 *{box-sizing:border-box}
@@ -307,6 +314,13 @@ html.dark{
   --shadow-md:0 8px 18px rgba(0,0,0,.22);
   --shadow-lg:0 18px 30px rgba(0,0,0,.28);
 
+  /* Section card accents (dark) */
+  --card-brief:#9aa6b3;
+  --card-wahlen:#a79ab4;
+  --card-parteien:#a8a192;
+  --card-argumente:#93a5ad;
+  --card-wahlkompass:#ad9aa7;
+
   /* Legacy aliases (compat) */
   --paper:var(--color-bg);--paper-2:var(--color-bg-muted);--ink:var(--color-text);--muted:var(--color-text-muted);
   --rule:var(--color-border);--rule-strong:var(--color-border-strong);
@@ -373,9 +387,9 @@ html.dark .btn.primary{background:var(--ink);color:#14181d;border-color:var(--co
 .metric-list small{display:block;color:var(--color-text-muted);font-size:.74rem;margin-top:12px;line-height:1.7}
 .modules-section .section-heading{margin-top:0}
 .module-row{margin-top:22px;border-top:1px solid var(--rule-strong)}
-.module-row>a{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--color-border);text-decoration:none}
+.module-row>a{display:grid;grid-template-columns:34px 34px 1fr auto;gap:14px 18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--color-border);text-decoration:none;color:inherit}
 .module-row>a:hover h3{text-decoration:underline;text-underline-offset:4px}
-.module-row>a>span,.module-row>a>b{font-size:.74rem;color:var(--color-text-muted);padding-top:4px}
+.module-row>a>.card-index,.module-row>a>b{font-size:.74rem;color:var(--color-text-muted);padding-top:6px}
 .module-row h3{font:1.55rem/1.2 Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;margin:0}
 .module-row p{margin:6px 0 0;color:var(--color-text-soft);font-size:.94rem;line-height:1.7}
 .honesty{padding:56px 24px;display:grid;grid-template-columns:.6fr 1fr .75fr;gap:var(--space-6);border-bottom:1px solid var(--color-border);align-items:start}
@@ -388,7 +402,7 @@ html.dark .btn.primary{background:var(--ink);color:#14181d;border-color:var(--co
 html.dark .balance-panel>p,html.dark .proof-layout>div:first-child>p,html.dark .module-row p,html.dark .honesty>div>p,html.dark .ticker p,html.dark .manifesto-head p,html.dark .not-list p{color:#d5dbe1}
 @media(max-width:900px){.proof-layout,.manifesto-head{grid-template-columns:1fr;gap:18px}.lead-grid{grid-template-columns:1fr;min-height:0}}
 @media(max-width:760px){.lead-main{padding:52px 18px 40px}.balance-panel{border-left:0;border-top:1px solid var(--color-border);padding:24px 18px}.ticker{padding:14px 18px;gap:10px;flex-wrap:wrap}.ticker>a{margin-left:auto}.proof,.modules-section,.honesty{padding-left:18px;padding-right:18px}.honesty{grid-template-columns:1fr;gap:18px}.not-list{border-left:0;border-top:1px solid var(--color-border);padding:18px 0 0}.module-row>a{grid-template-columns:40px 1fr auto;gap:12px}}
-@media(max-width:420px){.module-row>a{grid-template-columns:34px 1fr}.module-row>a>b{display:none}}
+@media(max-width:420px){.module-row>a{grid-template-columns:28px 30px 1fr}.module-row>a>.card-index{display:none}.module-row>a>b{display:none}}
 
 /* Hero motion */
 .hero-balance-wrap{width:100%;display:flex;justify-content:center;align-items:center}
@@ -470,3 +484,17 @@ p,li,dd,dt,blockquote{line-height:1.75}
 .display-title{max-width:22em}
 .lead-main .dek{max-width:62ch}
 .balance-panel>p{max-width:34ch}
+
+.explore-card{position:relative}
+.explore-card .card-index{min-width:28px}
+.card-icon-wrap{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--card-accent,var(--color-text-muted));background:transparent;flex:0 0 auto;transition:background-color var(--transition-fast),border-color var(--transition-fast),color var(--transition-fast),transform var(--transition-fast)}
+.card-icon{display:block}
+.explore-card:hover .card-icon-wrap,.explore-card:focus-visible .card-icon-wrap{background:color-mix(in srgb, var(--card-accent) 10%, transparent);border-color:color-mix(in srgb, var(--card-accent) 35%, var(--color-border));transform:translateY(-1px)}
+.explore-card:hover h3,.explore-card:focus-visible h3{color:var(--color-text)}
+.card-brief{--card-accent:var(--card-brief)}
+.card-wahlen{--card-accent:var(--card-wahlen)}
+.card-parteien{--card-accent:var(--card-parteien)}
+.card-argumente{--card-accent:var(--card-argumente)}
+.card-wahlkompass{--card-accent:var(--card-wahlkompass)}
+.explore-card::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--card-accent);opacity:0;transition:opacity var(--transition-fast)}
+.explore-card:hover::before,.explore-card:focus-visible::before{opacity:.55}
