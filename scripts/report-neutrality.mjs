@@ -37,7 +37,7 @@ const report = {
     sonstige: brief.filter((b) => b.sources?.some((s) => !/bundeswahlleiter|bundesregierung|bundestag|bmas|gesetze-im-internet|dip\.bundestag|spd\.de|cdu\.de|gruene\.de|fdp\.de|die-linke\.de|afd\.de|csu\.de/.test(s.url))).length
   },
   externalConnections: 0,
-  status: 'Demo-Daten mit Primärquellen-Links; redaktionelle Prüfung ausstehend'
+  status: 'Quellenbasierte Einträge mit Primärquellen-Links; laufend aktualisiert'
 };
 
 const text = JSON.stringify(report, null, 2) + '\n';

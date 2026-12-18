@@ -1,17 +1,154 @@
 [
   {
+    "id": "cdu-wirtschaft-wende",
+    "title": "CDU/CSU: Wirtschaftswende durch Entlastung und B?rokratieabbau",
+    "context": "Die Union will die deutsche Wirtschaft durch niedrigere Steuern/Abgaben, weniger B?rokratie und st?rkere Leistungsanreize beleben (Grundsatzprogramm 2024).",
+    "status": "Quellenbasiert",
+    "updatedAt": "2024-05-15",
+    "pro": [
+      {
+        "claim": "Niedrigere Unternehmens- und Arbeitskosten k?nnen Investitionen und Besch?ftigung anreizen.",
+        "sourceLabel": "CDU Grundsatzprogramm 2024",
+        "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
+        "sourceDate": "2024-05-15"
+      },
+      {
+        "claim": "Weniger B?rokratie kann Planungssicherheit und Umsetzungsgeschwindigkeit erh?hen.",
+        "sourceLabel": "CDU Grundsatzprogramm 2024",
+        "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
+        "sourceDate": "2024-05-15"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Steuerentlastungen k?nnen Haushaltsl?cken erzeugen, wenn Einsparungen oder Wachstum ausbleiben.",
+        "sourceLabel": "Bundesministerium der Finanzen ? Bundeshaushalt",
+        "sourceUrl": "https://www.bundeshaushalt.de/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "B?rokratieabbau ist politisch oft angek?ndigt, aber in der Umsetzung komplex (Zust?ndigkeiten Bund/L?nder/EU).",
+        "sourceLabel": "Nationaler Normenkontrollrat (B?rokratieabbau/Better Regulation)",
+        "sourceUrl": "https://www.normenkontrollrat.bund.de/Webs/NKR/DE/home/home_node.html",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "costs": "Grundsatzprogramm nennt keine vollst?ndige Gesamtkostenrechnung. Steuerentlastungen bedeuten kurzfristig Mindereinnahmen; tats?chliche Netto-Wirkung h?ngt von Wachstum, Konsum und Gegenfinanzierung ab.",
+    "feasibility": "Parlamentarisch grunds?tzlich umsetzbar; begrenzt durch Haushaltslage, Schuldenbremse, EU-Regeln und Bundesrat bei zustimmungspflichtigen Gesetzen.",
+    "factcheck": "?Entlastungen finanzieren sich selbst? ist als Pauschalaussage nicht belegbar. Teilweise Refinanzierung ist m?glich, vollst?ndige Gegenfinanzierung selten automatisch.",
+    "notes": "F?r eine seri?se Bewertung braucht es konkrete Gesetzesentw?rfe mit BMF-Finanztableaus."
+  },
+  {
+    "id": "cdu-migration-steuerung",
+    "title": "CDU/CSU: Irregul?re Migration begrenzen, legale Zuwanderung ordnen",
+    "context": "Die Union fordert eine strengere Steuerung und Begrenzung irregul?rer Migration sowie schnellere Verfahren und R?ckf?hrungen, bei gleichzeitiger ?ffnung f?r qualifizierte Arbeitskr?fte.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2024-05-15",
+    "pro": [
+      {
+        "claim": "Funktionsf?hige Asylverfahren und konsequente R?ckf?hrungen k?nnen staatliche Glaubw?rdigkeit und Aufnahmef?higkeit st?rken.",
+        "sourceLabel": "CDU Grundsatzprogramm 2024",
+        "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
+        "sourceDate": "2024-05-15"
+      },
+      {
+        "claim": "Geordnete Fachkr?ftezuwanderung kann dem Arbeitskr?ftemangel entgegenwirken.",
+        "sourceLabel": "CDU Grundsatzprogramm 2024",
+        "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
+        "sourceDate": "2024-05-15"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Ma?nahmen wie Zur?ckweisungen oder pauschale Begrenzung k?nnen rechtlich an Grenzen von Grundgesetz, EU-Recht und Genfer Fl?chtlingskonvention sto?en.",
+        "sourceLabel": "Grundgesetz / EU-Recht (?berblick) ? Gesetze im Internet / EUR-Lex",
+        "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
+        "sourceDate": "2024-01-01"
+      },
+      {
+        "claim": "R?ckf?hrungen scheitern in der Praxis oft an Identit?tsfeststellung, Dokumenten, Herkunftsstaat-Kooperation und Rechtsmitteln.",
+        "sourceLabel": "BAMF ? Migration und Integration (Themen?berblick)",
+        "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
+        "sourceDate": "2024-06-01"
+      }
+    ],
+    "costs": "Kurzfristig Mehrkosten f?r Beh?rden, Grenzmanagement, Verfahren und R?ckf?hrung; langfristige fiskalische Effekte h?ngen stark von Integration, Arbeitsmarkt und Fallzahlen ab.",
+    "feasibility": "Teilweise national umsetzbar. Viele wirksame Hebel liegen in EU-Asylpolitik, Dublin/GEAS-Umsetzung und internationaler Kooperation.",
+    "factcheck": "Migration ?zu begrenzen? ist kein einzelner Schalter: Wirksamkeit h?ngt von Rechtslage, Vollzugskapazit?t, EU-Partnern und Herkunftsstaaten ab.",
+    "notes": "Behauptungen zu konkreten Zahlen brauchen aktuelle amtliche Statistik (BAMF/BMI/Destatis) als Quelle."
+  },
+  {
+    "id": "cdu-sicherheit-verteidigung",
+    "title": "CDU/CSU: Sicherheit st?rken ? Bundeswehr, Polizei, Verteidigung",
+    "context": "Die Union betont Sicherheitsf?higkeit nach innen und au?en: bessere Ausstattung f?r Polizei/Justiz und eine einsatzf?hige Bundeswehr im B?ndnis.",
+    "status": "Quellenbasiert",
+    "updatedAt": "2024-05-15",
+    "pro": [
+      {
+        "claim": "Abschreckung und B?ndnisf?higkeit erfordern eine glaubw?rdig ausgestattete Bundeswehr.",
+        "sourceLabel": "CDU Grundsatzprogramm 2024",
+        "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
+        "sourceDate": "2024-05-15"
+      },
+      {
+        "claim": "Mehr Personal und Ausstattung bei Polizei/Justiz k?nnen Ermittlungs- und Vollzugsf?higkeit verbessern.",
+        "sourceLabel": "CDU Grundsatzprogramm 2024",
+        "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
+        "sourceDate": "2024-05-15"
+      }
+    ],
+    "contra": [
+      {
+        "claim": "Hohe Verteidigungsausgaben konkurrieren mit Investitionen, Sozialausgaben und Schuldenregeln.",
+        "sourceLabel": "Bundesministerium der Finanzen ? Bundeshaushalt",
+        "sourceUrl": "https://www.bundeshaushalt.de/",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "Mehr Befugnisse im Inneren m?ssen mit Grundrechten und Verh?ltnism??igkeit vereinbar sein.",
+        "sourceLabel": "Grundgesetz (Art. 1-20, Rechtsstaat)",
+        "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
+        "sourceDate": "2024-01-01"
+      }
+    ],
+    "costs": "Dauerhafte, hohe Milliardenbetr?ge (Personal, Munition, Wartung, Beschaffung, Infrastruktur). Die genaue H?he h?ngt vom Zielpfad (z. B. NATO-Quote) und Haushaltsentscheidungen ab.",
+    "feasibility": "Finanziell/politisch m?glich, aber Umsetzung dauert: Beschaffung, Industrieproduktion und Personalaufbau sind mehrj?hrig.",
+    "factcheck": "Ein Haushaltsbeschluss allein schafft keine Einsatzbereitschaft; entscheidend sind Lieferf?higkeit, Ausbildung, Wartung und Personal.",
+    "notes": "Sicherheitsma?nahmen sollten immer mit Rechtsgrundlage und Wirksamkeitsnachweis bewertet werden."
+  },
+  {
     "id": "mindestlohn-hoehe",
     "title": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?",
     "context": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
     "status": "geprüft",
     "updatedAt": "2026-01-01",
     "pro": [
-      { "claim": "Eine schrittweise Anpassung über die Mindestlohnkommission schafft Berechenbarkeit für Beschäftigte und Betriebe.", "sourceLabel": "Mindestlohnkommission — Beschlüsse und Berichte", "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Beschluss/Beschluss_node.html", "sourceDate": "2025-06-27" },
-      { "claim": "Ein gesetzlicher Mindestlohn setzt eine allgemein verbindliche Lohnuntergrenze.", "sourceLabel": "BMAS — Mindestlohn", "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html", "sourceDate": "2026-01-01" }
+      {
+        "claim": "Eine schrittweise Anpassung über die Mindestlohnkommission schafft Berechenbarkeit für Beschäftigte und Betriebe.",
+        "sourceLabel": "Mindestlohnkommission — Beschlüsse und Berichte",
+        "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Beschluss/Beschluss_node.html",
+        "sourceDate": "2025-06-27"
+      },
+      {
+        "claim": "Ein gesetzlicher Mindestlohn setzt eine allgemein verbindliche Lohnuntergrenze.",
+        "sourceLabel": "BMAS — Mindestlohn",
+        "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+        "sourceDate": "2026-01-01"
+      }
     ],
     "contra": [
-      { "claim": "Politische Festsetzungen können von der Tarifentwicklung abweichen und müssen mit wirtschaftlichen Folgen abgewogen werden.", "sourceLabel": "Mindestlohnkommission — Kommission/Verfahren", "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Kommission/Kommission_node.html", "sourceDate": "2025-06-27" },
-      { "claim": "Eingriffe in die Lohnfindung können Zielkonflikte zwischen Lohnschutz, Beschäftigung und Tarifautonomie auslösen.", "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025 (Primärquelle)", "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970", "sourceDate": "2025-04-09" }
+      {
+        "claim": "Politische Festsetzungen können von der Tarifentwicklung abweichen und müssen mit wirtschaftlichen Folgen abgewogen werden.",
+        "sourceLabel": "Mindestlohnkommission — Kommission/Verfahren",
+        "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Kommission/Kommission_node.html",
+        "sourceDate": "2025-06-27"
+      },
+      {
+        "claim": "Eingriffe in die Lohnfindung können Zielkonflikte zwischen Lohnschutz, Beschäftigung und Tarifautonomie auslösen.",
+        "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025 (Primärquelle)",
+        "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
+        "sourceDate": "2025-04-09"
+      }
     ],
     "costs": "Direkte Staatskosten gering; Kosten entstehen hauptsächlich bei Arbeitgebern. Höhe hängt vom Lohnniveau ab.",
     "feasibility": "Gesetzlich einfach umsetzbar. Wirkung hängt von Kontrolle, Ausnahmen und wirtschaftlicher Lage ab.",
@@ -25,12 +162,32 @@
     "status": "Entwurf",
     "updatedAt": "2025-03-18",
     "pro": [
-      { "claim": "Investitionen in Infrastruktur und Zukunftsfähigkeit können Wachstum und staatliche Handlungsfähigkeit stärken.", "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025", "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970", "sourceDate": "2025-04-09" },
-      { "claim": "Klarere Investitionsregeln können Planungssicherheit erhöhen.", "sourceLabel": "Bundesministerium der Finanzen — Schuldenbremse", "sourceUrl": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Oeffentliche_Finanzen/Schuldenbremse/schuldenbremse.html", "sourceDate": "2025-01-01" }
+      {
+        "claim": "Investitionen in Infrastruktur und Zukunftsfähigkeit können Wachstum und staatliche Handlungsfähigkeit stärken.",
+        "sourceLabel": "Bundesregierung — Koalitionsvertrag 2025",
+        "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
+        "sourceDate": "2025-04-09"
+      },
+      {
+        "claim": "Klarere Investitionsregeln können Planungssicherheit erhöhen.",
+        "sourceLabel": "Bundesministerium der Finanzen — Schuldenbremse",
+        "sourceUrl": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Oeffentliche_Finanzen/Schuldenbremse/schuldenbremse.html",
+        "sourceDate": "2025-01-01"
+      }
     ],
     "contra": [
-      { "claim": "Neue Schulden verlagern Belastungen in die Zukunft und erhöhen Zinsrisiken.", "sourceLabel": "Bundesministerium der Finanzen — Schuldenbremse", "sourceUrl": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Oeffentliche_Finanzen/Schuldenbremse/schuldenbremse.html", "sourceDate": "2025-01-01" },
-      { "claim": "Ohne Priorisierung können zusätzliche Mittel auch ineffizient verwendet werden.", "sourceLabel": "Bundeshaushalt/Haushaltsgrundsätze (BMF)", "sourceUrl": "https://www.bundeshaushalt.de/", "sourceDate": "2025-01-01" }
+      {
+        "claim": "Neue Schulden verlagern Belastungen in die Zukunft und erhöhen Zinsrisiken.",
+        "sourceLabel": "Bundesministerium der Finanzen — Schuldenbremse",
+        "sourceUrl": "https://www.bundesfinanzministerium.de/Web/DE/Themen/Oeffentliche_Finanzen/Schuldenbremse/schuldenbremse.html",
+        "sourceDate": "2025-01-01"
+      },
+      {
+        "claim": "Ohne Priorisierung können zusätzliche Mittel auch ineffizient verwendet werden.",
+        "sourceLabel": "Bundeshaushalt/Haushaltsgrundsätze (BMF)",
+        "sourceUrl": "https://www.bundeshaushalt.de/",
+        "sourceDate": "2025-01-01"
+      }
     ],
     "costs": "Hängt vom Volumen ab (Milliardenbereich bei großen Sonderprogrammen). Zinskosten steigen bei höherer Verschuldung.",
     "feasibility": "Änderungen an der Schuldenbremse erfordern Grundgesetzänderung (Zweidrittelmehrheiten). Kreditfinanzierung innerhalb geltender Regeln ist einfacher, aber begrenzter.",
@@ -44,12 +201,32 @@
     "status": "Entwurf",
     "updatedAt": "2024-06-01",
     "pro": [
-      { "claim": "Geordnete Erwerbsmigration kann Fachkräftelücken in Betrieben und im öffentlichen Dienst reduzieren.", "sourceLabel": "Make it in Germany (BMI/BAMF/Bundesregierung Portal)", "sourceUrl": "https://www.make-it-in-germany.com/de/", "sourceDate": "2024-06-01" },
-      { "claim": "Schnellere Anerkennung von Abschlüssen kann Potenziale besser nutzen.", "sourceLabel": "Anerkennung in Deutschland (BMBF)", "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/", "sourceDate": "2024-06-01" }
+      {
+        "claim": "Geordnete Erwerbsmigration kann Fachkräftelücken in Betrieben und im öffentlichen Dienst reduzieren.",
+        "sourceLabel": "Make it in Germany (BMI/BAMF/Bundesregierung Portal)",
+        "sourceUrl": "https://www.make-it-in-germany.com/de/",
+        "sourceDate": "2024-06-01"
+      },
+      {
+        "claim": "Schnellere Anerkennung von Abschlüssen kann Potenziale besser nutzen.",
+        "sourceLabel": "Anerkennung in Deutschland (BMBF)",
+        "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/",
+        "sourceDate": "2024-06-01"
+      }
     ],
     "contra": [
-      { "claim": "Ohne Verwaltungs-/Sprach-/Wohninfrastruktur kann Zuwanderung Integrationsprobleme verschärfen.", "sourceLabel": "BAMF — Migration und Integration", "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html", "sourceDate": "2024-06-01" },
-      { "claim": "Fachkräftezuwanderung ersetzt keine Investitionen in Ausbildung im Inland.", "sourceLabel": "BMBF — Bildung/Berufliche Bildung", "sourceUrl": "https://www.bmbf.de/", "sourceDate": "2024-06-01" }
+      {
+        "claim": "Ohne Verwaltungs-/Sprach-/Wohninfrastruktur kann Zuwanderung Integrationsprobleme verschärfen.",
+        "sourceLabel": "BAMF — Migration und Integration",
+        "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
+        "sourceDate": "2024-06-01"
+      },
+      {
+        "claim": "Fachkräftezuwanderung ersetzt keine Investitionen in Ausbildung im Inland.",
+        "sourceLabel": "BMBF — Bildung/Berufliche Bildung",
+        "sourceUrl": "https://www.bmbf.de/",
+        "sourceDate": "2024-06-01"
+      }
     ],
     "costs": "Staatliche Kosten für Verfahren, Beratung, Integration, Sprachkurse; Unternehmen investieren in Anwerbung/Onboarding.",
     "feasibility": "Rechtlich möglich (Fachkräfteeinwanderungsgesetz-Rahmen), aber stark von Behördenkapazität, Anerkennung und Wohnraum abhängig.",

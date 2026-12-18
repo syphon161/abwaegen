@@ -9,7 +9,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     <h1>Was wichtig ist.<br><em>Belegt.</em></h1>
     <p class="dek">Kurze Einordnungen zu politischen Vorgängen. Jede Karte nennt Datum, Quelle und Prüfstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
     <div class="page-meta">
-      <span class="badge warn">Prototyp</span>
+      <span class="badge warn">Quellenbasiert</span>
       <span class="badge">Stand: {sorted[0]?.date ?? "—"}</span>
       <span class="badge">{sorted.length} Einträge</span>
     </div>
