@@ -11,12 +11,12 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
   </section>
   <section class="content">
-    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review.</div>
+    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review. Politix cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ checked</span> = reviewed/mapped in the Politix process.</div>
   </section>
   <section class="content"><div class="stack">
     {sorted.map((item) => (
       <article class="card" id={item.id}>
-        <div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{item.date}</span><span class={`badge ${item.status === "gepr?ft" ? "ok" : "warn"}`}>{item.status === "gepr?ft" ? "checked" : item.status}</span></div>
+        <div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{item.date}</span><span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "✓ checked" : item.status}</span></div>
         <h2>{item.title}</h2>
         <p>{item.summary}</p>
         <p class="small"><strong>Why it matters:</strong> {item.why}</p>
