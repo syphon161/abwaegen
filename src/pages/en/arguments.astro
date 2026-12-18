@@ -14,6 +14,9 @@ import items from "../../data/arguments.json";
   </section>
 
   <section class="content">
+    <div class="notice" style="margin-bottom:18px;max-width:860px;">
+      <strong>Source mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Sources with a recognizable interest or framing are labeled transparently.
+    </div>
     <div class="stack">
       {items.map((item) => (
         <article class="card" id={item.id}>
@@ -31,6 +34,8 @@ import items from "../../data/arguments.json";
                   <li>
                     <p>{p.claim}</p>
                     <p class="small muted">Source: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
+                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date})` : ""}</p>}
+                    {p.sourceNote && <p class="small note-warn">Source note: {p.sourceNote}</p>}
                   </li>
                 ))}
               </ul>
@@ -42,6 +47,8 @@ import items from "../../data/arguments.json";
                   <li>
                     <p>{c.claim}</p>
                     <p class="small muted">Source: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
+                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date})` : ""}</p>}
+                    {c.sourceNote && <p class="small note-warn">Source note: {c.sourceNote}</p>}
                   </li>
                 ))}
               </ul>
