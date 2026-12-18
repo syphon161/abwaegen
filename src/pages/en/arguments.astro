@@ -2,14 +2,59 @@
 import Base from "../../layouts/Base.astro";
 import items from "../../data/arguments.json";
 ---
-<Base lang="en" title="Arguments ? Politix" description="Pro and contra with sources." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
-  <section class="page-hero"><p class="kicker">Arguments</p><h1>Pro and contra.<br><em>With evidence.</em></h1><p class="dek">We present arguments side by side ? with source, date and context. No rating, no recommendation.</p></section>
-  <section class="content"><div class="stack">{items.map((item) => (
-    <article class="card" id={item.id}>
-      <div class="page-meta" style="margin-top:0;margin-bottom:10px;"><span class="badge">{item.updatedAt}</span><span class={`badge ${item.status === "gepr?ft" ? "ok" : "warn"}`}>{item.status === "gepr?ft" ? "checked" : item.status}</span></div>
-      <h2>{item.title}</h2><p>{item.context}</p>
-      <div class="split" style="margin-top:18px;"><div><h3>Pro</h3><ul class="list-clean">{item.pro.map((p)=>(<li><p>{p.claim}</p><p class="small muted">Source: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p></li>))}</ul></div>
-      <div><h3>Contra</h3><ul class="list-clean">{item.contra.map((c)=>(<li><p>{c.claim}</p><p class="small muted">Source: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p></li>))}</ul></div></div>
-      {item.notes && <p class="footer-note">{item.notes}</p>}
-    </article>))}</div></section>
+<Base lang="en" title="Arguments — Politix" description="Pro and contra with sources, costs, feasibility and fact-check notes." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
+  <section class="page-hero">
+    <p class="kicker">Arguments</p>
+    <h1>Pro and contra.<br><em>With evidence.</em></h1>
+    <p class="dek">Arguments side by side — with sources, costs, feasibility and fact-check notes. No rating, no recommendation.</p>
+    <div class="page-meta">
+      <span class="badge warn">Prototype</span>
+      <span class="badge">{items.length} topics</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="stack">
+      {items.map((item) => (
+        <article class="card" id={item.id}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{item.updatedAt}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "checked" : item.status}</span>
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.context}</p>
+          <div class="split" style="margin-top:18px;">
+            <div>
+              <h3>Pro</h3>
+              <ul class="list-clean">
+                {item.pro.map((p) => (
+                  <li>
+                    <p>{p.claim}</p>
+                    <p class="small muted">Source: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Contra</h3>
+              <ul class="list-clean">
+                {item.contra.map((c) => (
+                  <li>
+                    <p>{c.claim}</p>
+                    <p class="small muted">Source: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <dl class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);">
+            <dt>Costs</dt><dd>{item.costs || "No entry."}</dd>
+            <dt>Feasibility</dt><dd>{item.feasibility || "No entry."}</dd>
+            <dt>Fact-check note</dt><dd>{item.factcheck || "No entry."}</dd>
+          </dl>
+          {item.notes && <p class="footer-note">{item.notes}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
 </Base>

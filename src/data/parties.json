@@ -2,79 +2,145 @@
   {
     "id": "cdu-csu",
     "name": "CDU/CSU",
-    "program": "Regierungsprogramm 2025",
-    "programUrl": "https://www.cdu.de/grundsatzprogramm/",
+    "short": "Union",
+    "overview": "Mitte-rechts-Bündnis aus CDU und CSU. Setzt laut Programm auf wirtschaftliche Wettbewerbsfähigkeit, sicherheitsorientierte Migrationspolitik und schrittweise Modernisierung bei Energie/Klima.",
+    "program": "Grundsatz-/Wahlprogramm (Union)",
+    "programUrl": "https://www.cdu.de/programm/",
     "sourceDate": "2025-01-01",
     "topics": {
-      "wirtschaft": { "text": "Setzt laut Programm auf Entlastungen für Unternehmen, weniger Bürokratie und stärkere Anreize für Investitionen und Arbeit.", "source": "https://www.cdu.de/grundsatzprogramm/" },
-      "migration": { "text": "Fordert laut Programm eine strengere Steuerung und Begrenzung irregulärer Migration sowie schnellere Verfahren.", "source": "https://www.cdu.de/grundsatzprogramm/" },
-      "klima": { "text": "Betont laut Programm Klimaschutz mit Technologieoffenheit, marktwirtschaftlichen Instrumenten und Ausbau von Energieinfrastruktur.", "source": "https://www.cdu.de/grundsatzprogramm/" },
-      "soziales": { "text": "Stellt laut Programm Eigenverantwortung, einen handlungsfähigen Sozialstaat und gezielte Unterstützung in den Vordergrund.", "source": "https://www.cdu.de/grundsatzprogramm/" }
+      "wirtschaft": {
+        "position": "Steuersenkungen/Entlastungen für Unternehmen, Bürokratieabbau, Anreize für Überstunden und Investitionen.",
+        "costs": "Laut Programmaussagen Entlastungen geplant; vollständige, einheitliche Gesamtkosten/Gegenfinanzierung im Programm nicht als eine Summe ausgewiesen (Details im Programm prüfen).",
+        "feasibility": "Mit Mehrheit im Bundestag umsetzbar; hängt von Haushaltslage, EU-Regeln und Bundesrat ab.",
+        "criticism": "Kritik: Entlastungen könnten Haushalt belasten oder vor allem Unternehmen/Besserverdienenden nutzen; soziale Absicherung könne leiden.",
+        "factcheck": "Aussage zu Wirkung von Steuersenkungen ist empirisch umstritten; Effekt hängt von Ausgestaltung und Konjunktur ab.",
+        "source": "https://www.cdu.de/programm/"
+      },
+      "migration": {
+        "position": "Stärkere Steuerung/Begrenzung irregulärer Migration, schnellere Verfahren, konsequentere Rückführungen.",
+        "costs": "Kosten für Grenz-/Verfahrensmaßnahmen hängen von Umsetzung ab; keine einzelne belastbare Gesamtsumme im Überblick.",
+        "feasibility": "Teilweise national umsetzbar; Teile benötigen EU-Recht, Länderkooperation und Verwaltungs kapazitäten.",
+        "criticism": "Kritik: Rechtsstaatliche/ humanitäre Grenzen; Wirksamkeit von Zurückweisungen rechtlich und praktisch umstritten.",
+        "factcheck": "Wirksamkeit hängt stark von europäischer Abstimmung, Herkunftsstaaten-Kooperation und Behördenkapazität ab.",
+        "source": "https://www.cdu.de/programm/"
+      },
+      "klima": {
+        "position": "Klimaschutz mit Technologieoffenheit, Marktinstrumenten, Ausbau von Netzen/Wasserstoff/CCS.",
+        "costs": "Investitionsbedarf hoch (Netze, Erzeugung, Industrieumbau); genaue Lastenverteilung abhängig von Gesetzgebung.",
+        "feasibility": "Technisch möglich, aber genehmigungs- und investitionsintensiv; EU-Vorgaben setzen Rahmen.",
+        "criticism": "Kritik: Technologieoffenheit könne fossile Lock-ins verlängern; Tempo/Verbindlichkeit unklar.",
+        "factcheck": "Klimaziele sind gesetzlich/EU-rechtlich gerahmt; Pfadwahl beeinflusst Kosten und Tempo.",
+        "source": "https://www.cdu.de/programm/"
+      },
+      "soziales": {
+        "position": "Sozialstaat zielgerichteter, Anreize zur Arbeit, Stabilisierung der Sozialsysteme.",
+        "costs": "Je nach Maßnahme Einsparungen oder Mehrkosten; konkrete Bilanz abhängig von Ausgestaltung.",
+        "feasibility": "Haushalts- und sozialrechtliche Änderungen parlamentarisch möglich, politisch konfliktträchtig.",
+        "criticism": "Kritik: Risiko von Härten für vulnerable Gruppen; Einsparziele oft schwer zu realisieren.",
+        "factcheck": "Wirkung auf Beschäftigung/Armutsrisiko hängt von Detaildesign und Begleitmaßnahmen ab.",
+        "source": "https://www.cdu.de/programm/"
+      },
+      "sicherheit": {
+        "position": "Mehr Ausstattung für Polizei/Bundeswehr, härtere Gangart gegen Kriminalität und Extremismus.",
+        "costs": "Mehrkosten für Personal/Ausrüstung wahrscheinlich; Finanzierung über Haushalt/Schuldenregeln klärungsbedürftig.",
+        "feasibility": "Mittel und Gesetze teils schnell möglich; Personalaufbau dauert Jahre.",
+        "criticism": "Kritik: Mehr Befugnisse können Grundrechte berühren; Budgetkonflikte.",
+        "factcheck": "Sicherheitswirkung hängt von Umsetzung, Personal und Rechtsrahmen ab, nicht nur von Ankündigungen.",
+        "source": "https://www.cdu.de/programm/"
+      },
+      "wohnen": {
+        "position": "Mehr Wohnungsbau durch Entbürokratisierung, Anreize, schnelleres Bauen.",
+        "costs": "Förderkosten/Steuerausfälle je nach Instrument; keine einfache Gesamtsumme.",
+        "feasibility": "Kommunen/Länder zentral beteiligt; Baukosten/Zinsen begrenzen Wirkung.",
+        "criticism": "Kritik: Reine Angebotsmaßnahmen könnten Mieten nicht schnell genug dämpfen.",
+        "factcheck": "Angebotsausweitung wirkt mittelfristig; kurzfristige Mietwirkung begrenzt.",
+        "source": "https://www.cdu.de/programm/"
+      }
     }
   },
   {
     "id": "spd",
     "name": "SPD",
-    "program": "Regierungsprogramm 2025",
+    "short": "SPD",
+    "overview": "Sozialdemokratische Partei. Betont laut Programm sozialen Zusammenhalt, Investitionen in Infrastruktur/Transformation und einen handlungsfähigen Sozialstaat.",
+    "program": "SPD Programm",
     "programUrl": "https://www.spd.de/programm/",
     "sourceDate": "2025-01-01",
     "topics": {
-      "wirtschaft": { "text": "Setzt laut Programm auf Investitionen in Infrastruktur, Industrie und gute Arbeit sowie Entlastung kleiner und mittlerer Einkommen.", "source": "https://www.spd.de/programm/" },
-      "migration": { "text": "Verbindet laut Programm Kontrolle und Rückführung mit Arbeitskräftezuwanderung und Integration.", "source": "https://www.spd.de/programm/" },
-      "klima": { "text": "Betont laut Programm Klimaschutz als Modernisierungsauftrag mit sozialem Ausgleich und öffentlicher Investition.", "source": "https://www.spd.de/programm/" },
-      "soziales": { "text": "Stellt laut Programm sichere Renten, bezahlbaren Wohnraum und einen verlässlichen Sozialstaat in den Vordergrund.", "source": "https://www.spd.de/programm/" }
+      "wirtschaft": { "position": "Investitionen in Infrastruktur/Industrie, gute Arbeit, Entlastung kleiner/mittlerer Einkommen.", "costs": "Investitionsprogramme bedeuten Haushaltsmittel; Gegenfinanzierung laut Debatte über Steuern/Schulden/Umschichtungen (Programmdetails prüfen).", "feasibility": "Parlamentarisch möglich; Haushalt/EU-Regeln relevant.", "criticism": "Kritik: zu hohe Staatsausgaben/Schulden oder zu wenig Entlastung für Unternehmen.", "factcheck": "Wachstumswirkung von Investitionen ist plausibel, aber zeitverzögert und abhängig von Umsetzung.", "source": "https://www.spd.de/programm/" },
+      "migration": { "position": "Ordnung/Rückführung mit legaler Arbeitsmigration und Integration verbinden.", "costs": "Verwaltungs-/Integrationskosten variabel; keine einzelne Gesamtsumme.", "feasibility": "Teils national, teils EU-/Länderabhängig.", "criticism": "Kritik: Balance zwischen Kontrolle und Integration schwer; Umsetzungslücken.", "factcheck": "Arbeitsmigration kann Fachkräftelücken mildern, erfordert aber Anerkennung/Integration.", "source": "https://www.spd.de/programm/" },
+      "klima": { "position": "Klimaschutz als Modernisierung mit sozialem Ausgleich und öffentlicher Investition.", "costs": "Hohe Transformationskosten; Verteilung über Staat/Unternehmen/Haushalte politisch strittig.", "feasibility": "Machbar bei stabilen Investitionsrahmen und Planungssicherheit.", "criticism": "Kritik: Belastung für Wirtschaft oder zu langsam für Klimaziele.", "factcheck": "Sozialer Ausgleich beeinflusst Akzeptanz; Zielerreichung hängt von Tempo ab.", "source": "https://www.spd.de/programm/" },
+      "soziales": { "position": "Stabile Rente, bezahlbares Wohnen, Mindestlohn/soziale Sicherung stärken.", "costs": "Dauerhafte Mehrkosten im Sozialhaushalt möglich; Gegenfinanzierung zentral.", "feasibility": "Gesetzlich möglich, aber haushaltspolitisch anspruchsvoll.", "criticism": "Kritik: Beitrag/Steuerlast oder Anreizwirkungen.", "factcheck": "Sozialleistungen wirken direkt, fiskalische Nachhaltigkeit muss gerechnet werden.", "source": "https://www.spd.de/programm/" },
+      "sicherheit": { "position": "Starker Rechtsstaat, Prävention, bessere Ausstattung von Sicherheitsbehörden.", "costs": "Personal/Technik kosten langfristig.", "feasibility": "Umsetzbar, aber Fachkräftemangel bremst.", "criticism": "Kritik: Balance aus Sicherheit und Freiheitsrechten.", "factcheck": "Prävention wirkt langfristig; kurzfristige Effekte begrenzt.", "source": "https://www.spd.de/programm/" },
+      "wohnen": { "position": "Mehr Neubau, bezahlbarer Wohnraum, Regulierung gegen überhöhte Mieten.", "costs": "Förderung/Subventionen kosten Haushaltsmittel.", "feasibility": "Mietrecht national möglich; Neubau braucht Zeit.", "criticism": "Kritik: Regulierung könne Investitionen hemmen.", "factcheck": "Mietregulierung wirkt kurzfristig begrenzt/asymmetrisch; Neubau mittelfristig.", "source": "https://www.spd.de/programm/" }
     }
   },
   {
     "id": "gruene",
     "name": "Bündnis 90/Die Grünen",
-    "program": "Wahlprogramm 2025",
+    "short": "Grüne",
+    "overview": "Partei mit Fokus auf Klima-/Umweltschutz, Bürgerrechte und sozial-ökologische Modernisierung.",
+    "program": "Wahlprogramm 2025 (Grüne)",
     "programUrl": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025",
     "sourceDate": "2025-01-01",
     "topics": {
-      "wirtschaft": { "text": "Setzt laut Programm auf Investitionen in Klimaschutz, Infrastruktur und Innovation sowie faire Wettbewerbsregeln.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
-      "migration": { "text": "Verbindet laut Programm geordnete Verfahren, humanitäre Verantwortung und Chancen der Erwerbsmigration.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
-      "klima": { "text": "Macht laut Programm konsequenten Klimaschutz und den Ausbau erneuerbarer Energien zu einer zentralen Priorität.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
-      "soziales": { "text": "Betont laut Programm soziale Sicherheit in Übergängen, Familienunterstützung und Schutz vor Armut.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" }
+      "wirtschaft": { "position": "Investitionen in Klima/Infrastruktur/Innovation, fairer Wettbewerb, Zukunftsindustrien.", "costs": "Investitionsorientiert; Finanzierung über Haushalt/Abgaben/Umschichtungen (Details im Programm).", "feasibility": "Machbar mit politischer Mehrheit und Investitionsrahmen.", "criticism": "Kritik: Belastungen für Unternehmen/Haushalte, Bürokratie.", "factcheck": "Grüne Investitionen können Produktivität erhöhen, Wirkung aber nicht sofort.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
+      "migration": { "position": "Geordnete Verfahren, humanitäre Verantwortung, Chancen der Erwerbsmigration.", "costs": "Integrations-/Verfahrenskosten; abhängig von Fallzahlen.", "feasibility": "Teils EU-rechtlich gebunden.", "criticism": "Kritik: zu wenig Begrenzung / Überforderung kommunaler Strukturen.", "factcheck": "Erwerbsmigration kann Arbeitsmarkt helfen; Verwaltungsfähigkeit ist Engpass.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
+      "klima": { "position": "Konsequenter Klimaschutz, Ausbau erneuerbarer Energien, schneller Umbau.", "costs": "Hohe Investitionen; langfristig geringere Klimaschäden/Importabhängigkeit (volkswirtschaftlich, nicht kostenlos).", "feasibility": "Technisch realistisch, politisch/administrativ anspruchsvoll.", "criticism": "Kritik: Tempo/Kosten/Verbote; Akzeptanz.", "factcheck": "Zielpfade erfordern deutlich schnelleren Ausbau als Status quo.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
+      "soziales": { "position": "Soziale Sicherheit in Übergängen, Familienunterstützung, Armutsprävention.", "costs": "Mehrkosten möglich, abhängig von Ausgestaltung.", "feasibility": "Gesetzlich machbar; Haushaltsfrage.", "criticism": "Kritik: Finanzierung und Zielgenauigkeit.", "factcheck": "Gezielte Transfers reduzieren Armutsrisiko, kosten aber dauerhaft.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
+      "sicherheit": { "position": "Starker Rechtsstaat, Schutz vor Extremismus, Sicherheit mit Grundrechten.", "costs": "Investitionen in Behörden/Justiz.", "feasibility": "Umsetzbar; Personalbindung wichtig.", "criticism": "Kritik: teils zu hart, teils zu weich (je nach Lager).", "factcheck": "Grundrechtssicherheit und Wirksamkeit müssen zusammen geprüft werden.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" },
+      "wohnen": { "position": "Mehr bezahlbarer Wohnraum, soziale Wohnraumförderung, effiziente Standards.", "costs": "Fördermittel nötig; Standards können Baukosten beeinflussen.", "feasibility": "Mischung aus Bund/Land/Kommunen.", "criticism": "Kritik: Standards könnten bauen verteuern.", "factcheck": "Kostenwirkung von Standards hängt stark vom Einzelfall/Design ab.", "source": "https://www.gruene.de/artikel/wahlprogramm-zur-bundestagswahl-2025" }
     }
   },
   {
     "id": "fdp",
     "name": "FDP",
-    "program": "Wahlprogramm 2025",
+    "short": "FDP",
+    "overview": "Liberal. Betont laut Programm Freiheitsrechte, Marktwirtschaft, Digitalisierung und Steuerentlastung.",
+    "program": "FDP Programm",
     "programUrl": "https://www.fdp.de/programm",
     "sourceDate": "2025-01-01",
     "topics": {
-      "wirtschaft": { "text": "Setzt laut Programm auf Steuerentlastung, Bürokratieabbau, Digitalisierung und marktwirtschaftliche Reformen.", "source": "https://www.fdp.de/programm" },
-      "migration": { "text": "Unterscheidet laut Programm klar zwischen irregulärer Migration und gesteuerter Erwerbsmigration.", "source": "https://www.fdp.de/programm" },
-      "klima": { "text": "Betont laut Programm Klimaschutz durch Innovation, Emissionshandel und technologieoffene Lösungen.", "source": "https://www.fdp.de/programm" },
-      "soziales": { "text": "Stellt laut Programm Eigeninitiative, Bildungschancen und einen effizienten Staat in den Vordergrund.", "source": "https://www.fdp.de/programm" }
+      "wirtschaft": { "position": "Steuersenkungen, Bürokratieabbau, Digitalisierung, weniger Staatseingriff.", "costs": "Steuerausfälle möglich; Gegenfinanzierung über Wachstum/Einsparungen umstritten.", "feasibility": "Parlamentarisch möglich.", "criticism": "Kritik: schwächt öffentliche Leistungen/Investitionen.", "factcheck": "Selbstfinanzierung von Steuersenkungen selten vollständig.", "source": "https://www.fdp.de/programm" },
+      "migration": { "position": "Klare Trennung: irreguläre Migration begrenzen, Erwerbsmigration erleichtern.", "costs": "Digitalisierung/Verfahren kosten erst, sparen später ggf.", "feasibility": "Verwaltungsmodernisierung nötig.", "criticism": "Kritik: Praxis der Steuerung schwierig.", "factcheck": "Punkte-/Einwanderungssysteme brauchen funktionierende Verwaltung.", "source": "https://www.fdp.de/programm" },
+      "klima": { "position": "Klimaschutz über Innovation/Emissionshandel/Technologieoffenheit.", "costs": "Kosten über CO2-Preis/Markt; Verteilungswirkung relevant.", "feasibility": "EU-ETS als Rahmen.", "criticism": "Kritik: zu wenig Lenkung/Tempo.", "factcheck": "Emissionshandel wirkt, Ergänzungen können nötig sein.", "source": "https://www.fdp.de/programm" },
+      "soziales": { "position": "Eigeninitiative, Bildung, effizienter Sozialstaat.", "costs": "Umbauten können sparen oder kosten.", "feasibility": "Politisch umstritten.", "criticism": "Kritik: soziale Härten möglich.", "factcheck": "Effizienzgewinne real, aber begrenzt.", "source": "https://www.fdp.de/programm" },
+      "sicherheit": { "position": "Rechtsstaat stärken, Befugnisse gezielt, digitale Sicherheit.", "costs": "Investitionsbedarf in IT/Personal.", "feasibility": "Machbar, aber langsam.", "criticism": "Kritik: zu zögerlich oder zu techniklastig.", "factcheck": "Digitale Fähigkeiten sind realer Engpass.", "source": "https://www.fdp.de/programm" },
+      "wohnen": { "position": "Bauen erleichtern, privates Investment, weniger Regulierung.", "costs": "Weniger direkte Staatskosten, aber geringere Eingriffswirkung.", "feasibility": "Lokale Umsetzung entscheidend.", "criticism": "Kritik: Markt allein löst Mietdruck nicht schnell.", "factcheck": "Bauentlastung hilft mittelfristig.", "source": "https://www.fdp.de/programm" }
     }
   },
   {
     "id": "linke",
     "name": "Die Linke",
-    "program": "Wahlprogramm 2025",
+    "short": "Linke",
+    "overview": "Links. Fokus auf Umverteilung, sozialen Schutz, Regulierung von Märkten und starke öffentliche Daseinsvorsorge.",
+    "program": "Programm Die Linke",
     "programUrl": "https://www.die-linke.de/partei/programm/",
     "sourceDate": "2025-01-01",
     "topics": {
-      "wirtschaft": { "text": "Setzt laut Programm auf stärkere Regulierung von Märkten, Umverteilung und öffentliche Investitionen.", "source": "https://www.die-linke.de/partei/programm/" },
-      "migration": { "text": "Betont laut Programm Bleiberechte, Fluchtursachenbekämpfung und gesellschaftliche Teilhabe.", "source": "https://www.die-linke.de/partei/programm/" },
-      "klima": { "text": "Verbindet laut Programm Klimaschutz mit sozialer Absicherung und staatlicher Steuerung.", "source": "https://www.die-linke.de/partei/programm/" },
-      "soziales": { "text": "Stellt laut Programm Armutsbekämpfung, bezahlbares Wohnen und höhere soziale Sicherung in den Vordergrund.", "source": "https://www.die-linke.de/partei/programm/" }
+      "wirtschaft": { "position": "Starke Regulierung, Umverteilung, öffentliche Investitionen, höhere Besteuerung hoher Einkommen/Vermögen.", "costs": "Hohe Ausgabenprogramme; Finanzierung über Steuern/Umverteilung geplant (Rechnung abhängig von Annahmen).", "feasibility": "Politisch/haushaltlich stark umstritten; verfassungsrechtliche Grenzen bei Steuern beachten.", "criticism": "Kritik: Investitions-/Abwanderungsanreize, Staatsüberdehnung.", "factcheck": "Einnahmen aus Vermögenssteuern hängen stark von Design und Reaktion ab.", "source": "https://www.die-linke.de/partei/programm/" },
+      "migration": { "position": "Bleiberechte, Fluchtursachen bekämpfen, legale Wege/Teilnahme stärken.", "costs": "Integrations/soziale Kosten; außenpolitische Mittel nötig.", "feasibility": "EU/ international teils nötig.", "criticism": "Kritik: zu wenig Begrenzung/Steuerung.", "factcheck": "Fluchtursachenpolitik wirkt langfristig und unsicher.", "source": "https://www.die-linke.de/partei/programm/" },
+      "klima": { "position": "Klimaschutz mit sozialer Absicherung und staatlicher Steuerung.", "costs": "Große öffentliche Investitionen.", "feasibility": "Finanzierbarkeit zentrale Frage.", "criticism": "Kritik: Eingriffe/Haushaltslast.", "factcheck": "Soziale Absicherung ist wichtig für Akzeptanz, löst aber nicht allein Emissionsproblem.", "source": "https://www.die-linke.de/partei/programm/" },
+      "soziales": { "position": "Armutsbekämpfung, höheres Sicherungsniveau, bezahlbares Wohnen.", "costs": "Deutliche dauerhafte Mehrkosten.", "feasibility": "Nur mit großen Haushaltsumschichtungen/Mehreinnahmen.", "criticism": "Kritik: Finanzierbarkeit und Arbeitsanreize.", "factcheck": "Armutswirkung direkt, Gegenfinanzierung muss belastbar sein.", "source": "https://www.die-linke.de/partei/programm/" },
+      "sicherheit": { "position": "Zivile Sicherheit, Prävention, Grundrechte stärken.", "costs": "Je nach Maßnahme unterschiedlich.", "feasibility": "Politisch umkämpft.", "criticism": "Kritik: zu wenig Härte gegen Kriminalität.", "factcheck": "Prävention wirkt, ersetzt nicht immer akute Eingriffsreserven.", "source": "https://www.die-linke.de/partei/programm/" },
+      "wohnen": { "position": "Mietenregulierung, öffentlicher Wohnungsbau, Sozialbindungen.", "costs": "Hohe öffentliche Kosten.", "feasibility": "Rechtlich teils möglich, teils strittig.", "criticism": "Kritik: Investitionsabschreckung.", "factcheck": "Öffentlicher Bau hilft, aber langsam; Regulierung hat Nebenwirkungen.", "source": "https://www.die-linke.de/partei/programm/" }
     }
   },
   {
     "id": "afd",
     "name": "AfD",
-    "program": "Wahlprogramm 2025",
+    "short": "AfD",
+    "overview": "Rechts. Laut Programm Fokus auf restriktive Migrationspolitik, nationale Souveränität, Deregulierung und Kurswechsel in Energie/Klima.",
+    "program": "AfD Programm",
     "programUrl": "https://www.afd.de/programm/",
     "sourceDate": "2025-01-01",
     "topics": {
-      "wirtschaft": { "text": "Setzt laut Programm auf Steuersenkungen, Deregulierung und eine stärkere nationale wirtschaftspolitische Ausrichtung.", "source": "https://www.afd.de/programm/" },
-      "migration": { "text": "Fordert laut Programm eine deutlich restriktivere Migrations- und Asylpolitik.", "source": "https://www.afd.de/programm/" },
-      "klima": { "text": "Kritisiert laut Programm bestehende Klimapolitik und fordert einen Kurswechsel bei Energie- und Klimamaßnahmen.", "source": "https://www.afd.de/programm/" },
-      "soziales": { "text": "Betont laut Programm Leistungen für Staatsangehörige und eine Neuausrichtung sozialpolitischer Prioritäten.", "source": "https://www.afd.de/programm/" }
+      "wirtschaft": { "position": "Steuersenkungen, Deregulierung, nationale Interessen stärker betonen.", "costs": "Steuerausfälle/EU-Folgekosten je nach Maßnahme; oft nicht voll beziffert.", "feasibility": "Binnenpolitisch teils möglich; EU-/völkerrechtliche Grenzen.", "criticism": "Kritik: Risiken für EU-Markt, Standort und Rechtsstaat.", "factcheck": "Nationale Alleingänge können Handels-/Rechtsfolgen haben.", "source": "https://www.afd.de/programm/" },
+      "migration": { "position": "Deutlich restriktivere Migrations- und Asylpolitik, mehr Abschiebungen/Abweisungen.", "costs": "Abschiebe-/Kontrollapparat kostet; volkswirtschaftliche Effekte umstritten.", "feasibility": "Teils rechtlich eingeschränkt (EU/Grundgesetz/Völkerrecht).", "criticism": "Kritik: Grund-/Menschenrechtskonflikte, Praktikabilität.", "factcheck": "Viele Maßnahmen wären rechtlich anfechtbar oder EU-abhängig.", "source": "https://www.afd.de/programm/" },
+      "klima": { "position": "Kurswechsel bei Klima-/Energiepolitik, weniger Vorgaben, fossile/nukleare Optionen betonen.", "costs": "Kurzfristig teils Entlastung möglich; langfristige Klima-/Folgekosten extern.", "feasibility": "Politisch möglich, aber EU-/Klimazielkonflikte.", "criticism": "Kritik: verfehlt Klimaziele, erhöht Zukunftsrisiken.", "factcheck": "Klimarisiken und Übergangspflichten sind wissenschaftlich/rechtlich real.", "source": "https://www.afd.de/programm/" },
+      "soziales": { "position": "Sozialleistungen stärker an Staatsangehörigkeit/Beitragslogik ausrichten.", "costs": "Einsparungen behauptet, aber rechtliche/soziale Folgekosten unklar.", "feasibility": "Verfassungs-/EU-rechtliche Grenzen.", "criticism": "Kritik: Diskriminierung, Verfassungsrisiken.", "factcheck": "Gleichbehandlungsgrundsätze setzen enge Grenzen.", "source": "https://www.afd.de/programm/" },
+      "sicherheit": { "position": "Härtere Strafen, mehr Abschiebung, starke innere Sicherheit.", "costs": "Justiz/Polizei/Haft kosten.", "feasibility": "Teilweise umsetzbar; Rechtsstaat bindet.", "criticism": "Kritik: Überdehnung von Exekutivmacht.", "factcheck": "Härtere Strafen wirken begrenzt ohne Aufklärung/Prävention.", "source": "https://www.afd.de/programm/" },
+      "wohnen": { "position": "Bauen erleichtern, Migration als Mietdruckfaktor betonen.", "costs": "Maßnahmen unterschiedlich.", "feasibility": "Wohnungsbau hängt vor allem von Kosten/Zinsen/Kapazität ab.", "criticism": "Kritik: monokausale Erklärung.", "factcheck": "Mietdruck ist multifaktoriell (Zinsen, Baukosten, Angebot, Nachfrage).", "source": "https://www.afd.de/programm/" }
     }
   }
 ]
