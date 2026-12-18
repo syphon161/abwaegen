@@ -9,7 +9,7 @@
 
 
 /* inner pages */
-.page-hero{padding:56px 28px 34px;border-bottom:1px solid var(--ink);max-width:1220px;margin:auto}
+.page-hero{padding:64px 28px 40px;border-bottom:1px solid var(--ink);max-width:1220px;margin:auto}
 .page-hero .kicker{margin:0 0 14px}
 .page-hero h1{font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:1.04;margin:0 0 16px}
 .page-hero .dek{max-width:760px}
@@ -53,7 +53,7 @@ td a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .kv{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:10px 18px}
 .kv dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kv dd{margin:0;color:#d7dfe7;line-height:1.7}
-.notice{border-left:3px solid var(--blue);padding:14px 16px;background:rgba(142,175,232,.08);color:#d7dfe7;line-height:1.7}
+.notice{border-left:3px solid var(--blue);padding:14px 16px;background:rgba(142,175,232,.06);color:#d7dfe7;line-height:1.7}
 .notice strong{color:var(--ink)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btn{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:9px 12px;font:600 .74rem "Source Sans 3 Variable",sans-serif;letter-spacing:.02em;cursor:pointer}
