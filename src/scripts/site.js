@@ -315,3 +315,20 @@ if ('serviceWorker' in navigator) {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach((el) => { if (!el.classList.contains('is-visible')) io.observe(el); });
 })();
+
+// scroll progress bar (transform only, throttled with rAF)
+(() => {
+  const bar = document.getElementById('scroll-progress-bar');
+  if (!bar) return;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();

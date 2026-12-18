@@ -1,17 +1,17 @@
-﻿---
+---
 import Base from "../layouts/Base.astro";
 import items from "../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base title="Daily Brief â€” Abwägen" description="Kurze politische Einordnung mit PrimÃ¤rquellen, Datum und PrÃ¼fstatus." active="brief">
+<Base title="Daily Brief — Abwägen" description="Kurze politische Einordnung mit Primärquellen, Datum und Prüfstatus." active="brief">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
     <h1>Was wichtig ist.<br><em>Belegt.</em></h1>
-    <p class="dek">Kurze Einordnungen zu politischen VorgÃ¤ngen. Jede Karte nennt Datum, Quelle und PrÃ¼fstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
+    <p class="dek">Kurze Einordnungen zu politischen Vorgängen. Jede Karte nennt Datum, Quelle und Prüfstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
     <div class="page-meta">
       <span class="badge warn">Quellenbasiert</span>
-      <span class="badge">Stand: {sorted[0]?.date ?? "â€”"}</span>
-      <span class="badge">{sorted.length} EintrÃ¤ge</span>
+      <span class="badge">Stand: {sorted[0]?.date ?? "—"}</span>
+      <span class="badge">{sorted.length} Einträge</span>
     </div>
   </section>
 
@@ -27,7 +27,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         <article class="card" id={item.id}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
-            <span class={`badge ${item.status === "geprÃ¼ft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "✓ " : ""}{item.status}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "✓ " : ""}{item.status}</span>
             {item.tags?.map((t) => <span class="tag">{t}</span>)}
           </div>
           <h2>{item.title}</h2>
@@ -75,7 +75,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
         accessed: { 'date-parts': [today.split('-').map(Number)] },
         URL: src.url || 'https://abwaegen.de/brief/',
         publisher: 'Abwägen',
-        note: `PrimÃ¤rquelle: ${src.label || ''}`
+        note: `Primärquelle: ${src.label || ''}`
       }, null, 2);
     }
     async function copy(text, btn) {
