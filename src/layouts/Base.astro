@@ -136,6 +136,9 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
         <span aria-hidden="true">/</span>
         <a href={enUrl} aria-current={lang === "en" ? "page" : undefined}>EN</a>
       </nav>
+      <a class="icon-btn" href={lang === 'en' ? '/en/settings/' : '/einstellungen/'} aria-label={t.settings} title={t.settings}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </a>
       <button id="theme" class="theme" type="button" aria-label={t.theme} aria-pressed="false">Hell</button>
     </div>
   </header>
@@ -161,6 +164,7 @@ const enUrl = altEn || (lang === "en" ? current : (pairs[current] || "/en/"));
       <a href={lang === "en" ? "/en/privacy/" : "/datenschutz/"}>{t.privacy}</a>
       <a href={lang === "en" ? "/en/imprint/" : "/impressum/"}>{t.imprint}</a>
       <a href={lang === "en" ? "/en/accessibility/" : "/barrierefreiheit/"}>{t.accessibility}</a>
+      <a href={lang === "en" ? "/en/settings/" : "/einstellungen/"}>{t.settings}</a>
       <a href={lang === "en" ? "/en/ai-transparency/" : "/ki-transparenz/"}>{t.ai}</a>
       <a href="https://github.com/syphon161/politix" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">{lang === "en" ? "Feedback / Issues" : "Feedback / Issues"}</a>

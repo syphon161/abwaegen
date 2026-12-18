@@ -24,7 +24,21 @@ function applyTheme(theme) {
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#131a22' : '#f4f1e9');
 }
 
+function applyTextSize(size) {
+  const val = size === 'large' ? '19px' : size === 'small' ? '15px' : '16px';
+  document.documentElement.style.fontSize = val;
+}
+
+function preferredTextSize() {
+  try {
+    const saved = localStorage.getItem('politix-text-size');
+    if (saved === 'small' || saved === 'normal' || saved === 'large') return saved;
+  } catch {}
+  return 'normal';
+}
+
 applyTheme(preferredTheme());
+applyTextSize(preferredTextSize());
 
 button?.addEventListener('click', () => {
   const next = (document.body.dataset.theme || 'dark') === 'dark' ? 'light' : 'dark';
