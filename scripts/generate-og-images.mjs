@@ -1,41 +1,136 @@
 ﻿import fs from 'fs';
 import path from 'path';
+import { Resvg } from '@resvg/resvg-js';
 
 const DIST = 'dist';
-const base = path.join(DIST, 'og.png');
-if (!fs.existsSync(base)) throw new Error('Missing dist/og.png');
-const buf = fs.readFileSync(base);
-
-function walk(d){ let out=[]; for(const e of fs.readdirSync(d,{withFileTypes:true})){ const p=path.join(d,e.name); if(e.isDirectory()) out.push(...walk(p)); else if(p.endsWith('.html')) out.push(p);} return out; }
-
 const outDir = path.join(DIST, 'og');
 fs.mkdirSync(outDir, { recursive: true });
 
-const slugs = new Set();
-for (const file of walk(DIST)) {
+function walk(d){ let out=[]; for(const e of fs.readdirSync(d,{withFileTypes:true})){ const p=path.join(d,e.name); if(e.isDirectory()) out.push(...walk(p)); else if(p.endsWith('.html')) out.push(p);} return out; }
+
+function esc(s='') {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+function wrapTitle(text, maxChars=28, maxLines=3) {
+  const words = String(text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? cur + ' ' + w : w;
+    if (next.length <= maxChars) { cur = next; continue; }
+    if (cur) lines.push(cur);
+    cur = w;
+    if (lines.length === maxLines - 1) break;
+  }
+  if (cur && lines.length < maxLines) lines.push(cur);
+  const used = lines.join(' ').split(' ').length;
+  if (used < words.length && lines.length) {
+    lines[lines.length-1] = lines[lines.length-1].replace(/[ .,!?:;-]+$/,'') + '…';
+  }
+  return lines.length ? lines : [text.slice(0,maxChars)];
+}
+
+function pageTitle(html, file) {
+  const t = (html.match(/<title>([^<]*)<\/title>/i)||[])[1] || '';
+  return t.replace(/\s*[–-]\s*Abwägen\s*$/,'').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').trim() || 'Abwägen';
+}
+
+function pageLabel(pathname) {
+  if (pathname === '/' || pathname === '/home') return 'Startseite';
+  const p = pathname.replace(/^\/(en|fr|tr|es|it|pl)\//,'/').replace(/\/$/,'');
+  if (p.startsWith('/brief')) return 'Daily Brief';
+  if (p.startsWith('/wahlen') || p.startsWith('/elections')) return 'Wahlen';
+  if (p.startsWith('/parteien') || p.startsWith('/parties')) return 'Parteien';
+  if (p.startsWith('/argumente') || p.startsWith('/arguments')) return 'Argumente';
+  if (p.startsWith('/wahlkompass') || p.startsWith('/compass')) return 'Wahlkompass';
+  if (p.startsWith('/neutralitaet') || p.startsWith('/neutrality')) return 'Neutralität';
+  if (p.startsWith('/methodik') || p.startsWith('/methodology')) return 'Methodik';
+  if (p.startsWith('/quellen') || p.startsWith('/sources')) return 'Quellen';
+  if (p.startsWith('/regeln') || p.startsWith('/rules') || p.startsWith('/charta') || p.startsWith('/charter')) return 'Regeln';
+  return 'Abwägen';
+}
+
+function pathnameFor(file) {
   const rel = path.relative(DIST, file).replace(/\\/g,'/');
-  // derive pathname
-  let pathname = '/' + rel.replace(/index\.html$/,'').replace(/\.html$/,'');
-  if (!pathname.endsWith('/') && !pathname.endsWith('.html')) {
-    // /404.html became /404.html -> /404
-  }
-  // normalize like Astro.url.pathname
-  // for index.html files we got '/foo/' or '/'
-  // for 404.html we got '/404.html' -> fix
-  if (rel.endsWith('.html') && !rel.endsWith('index.html')) {
-    pathname = '/' + rel.replace(/\.html$/,'');
-  } else {
-    pathname = '/' + rel.replace(/index\.html$/,'');
-  }
-  if (pathname !== '/' && !pathname.endsWith('/') && !pathname.match(/\/404$/) && !pathname.match(/\/offline$/) && !pathname.match(/\/placeholder$/)) {
-    // keep as is
-  }
-  const slug = (pathname.replace(/\/$/, '') || '/home').replace(/^\//,'').replace(/[^a-zA-Z0-9-]/g,'-') || 'home';
-  slugs.add(slug);
+  if (rel.endsWith('.html') && !rel.endsWith('index.html')) return '/' + rel.replace(/\.html$/,'');
+  return '/' + rel.replace(/index\.html$/,'');
 }
 
-for (const slug of slugs) {
-  fs.writeFileSync(path.join(outDir, slug + '.png'), buf);
+function slugFor(pathname) {
+  return (pathname.replace(/\/$/, '') || '/home').replace(/^\//,'').replace(/[^a-zA-Z0-9-]/g,'-') || 'home';
 }
 
-console.log(`OG images: ${slugs.size} page-specific images generated in dist/og/.`);
+function svgFor({ title, kicker, pathname }) {
+  const lines = wrapTitle(title, 26, 3);
+  const titleY = 290 - ((lines.length - 1) * 42);
+  const titleTspans = lines.map((line, i) => `<tspan x="84" dy="${i===0?0:76}">${esc(line)}</tspan>`).join('');
+  const url = `abwaegen.de${pathname === '/' ? '' : pathname}`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${esc(title)}">
+  <defs>
+    <style>
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#F6F5F1"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#D9D7D1" stroke-width="1.5"/>
+  <rect x="36" y="36" width="1128" height="8" fill="#1F4E6A"/>
+
+  <!-- wordmark -->
+  <text x="84" y="108" class="sans" font-size="28" font-weight="700" letter-spacing="8" fill="#16181B">ABWÄGEN</text>
+  <text x="84" y="136" class="sans" font-size="14" letter-spacing="2" fill="#5A5E63">ERST ABWÄGEN, DANN WÄHLEN.</text>
+
+  <!-- section label -->
+  <text x="84" y="196" class="sans" font-size="16" font-weight="700" letter-spacing="4" fill="#1F4E6A">${esc(kicker.toUpperCase())}</text>
+
+  <!-- title -->
+  <text x="84" y="${titleY}" class="serif" font-size="68" font-weight="700" fill="#16181B">${titleTspans}</text>
+
+  <!-- divider -->
+  <line x1="84" y1="470" x2="700" y2="470" stroke="#D0CDC6" stroke-width="1.5"/>
+
+  <!-- trust line -->
+  <text x="84" y="510" class="sans" font-size="18" fill="#3F4448">Ohne Werbung  ·  Ohne Tracking  ·  Mit Quellen  ·  Open Source</text>
+  <text x="84" y="548" class="sans" font-size="16" fill="#5A5E63">${esc(url)}</text>
+
+  <!-- scale motif -->
+  <g transform="translate(930 250)" fill="none" stroke="#1F4E6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="90" y1="0" x2="90" y2="190" stroke="#7A7E83" stroke-width="2.5"/>
+    <line x1="30" y1="190" x2="150" y2="190" stroke="#7A7E83" stroke-width="2.5"/>
+    <line x1="10" y1="48" x2="170" y2="48" stroke="#1F4E6A" stroke-width="3"/>
+    <line x1="10" y1="48" x2="0" y2="110"/>
+    <line x1="10" y1="48" x2="38" y2="110"/>
+    <path d="M-10 110 Q10 138 38 110" />
+    <line x1="170" y1="48" x2="142" y2="110"/>
+    <line x1="170" y1="48" x2="198" y2="110"/>
+    <path d="M132 110 Q170 138 198 110" />
+    <circle cx="90" cy="48" r="5" fill="#F6F5F1"/>
+  </g>
+</svg>`;
+}
+
+const files = walk(DIST).filter(f => f.endsWith('.html'));
+let count = 0;
+for (const file of files) {
+  const html = fs.readFileSync(file,'utf8');
+  const pathname = pathnameFor(file);
+  const slug = slugFor(pathname);
+  const title = pageTitle(html, file);
+  const kicker = pageLabel(pathname);
+  const svg = svgFor({ title, kicker, pathname });
+  const png = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1200 },
+    font: { loadSystemFonts: true },
+  }).render().asPng();
+  fs.writeFileSync(path.join(outDir, slug + '.png'), png);
+  count++;
+}
+
+console.log(`OG images: ${count} per-page PNGs generated in dist/og/.`);
