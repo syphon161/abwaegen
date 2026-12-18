@@ -281,3 +281,37 @@ if ('serviceWorker' in navigator) {
   update();
   setInterval(update, 60000);
 })();
+
+
+// scroll-reveal (sections)
+(() => {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  const selectors = [
+    '.teaser-strip',
+    '.manifesto',
+    '.how-it-works',
+    '.proof',
+    '.modules-section',
+    '.faq',
+    '.honesty'
+  ];
+  const els = Array.from(document.querySelectorAll(selectors.join(',')));
+  if (!els.length) return;
+  document.documentElement.classList.add('reveal-ready');
+  const vh = window.innerHeight || 800;
+  els.forEach((el) => {
+    el.classList.add('reveal');
+    const r = el.getBoundingClientRect();
+    if (r.top < vh * 0.92 && r.bottom > 0) el.classList.add('is-visible');
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach((el) => { if (!el.classList.contains('is-visible')) io.observe(el); });
+})();
