@@ -20,8 +20,9 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <p class="dek">Sources over slogans. Same rules, open evidence, public corrections.</p>
       <div class="lead-actions">
         <a class="action-main" href="/en/brief/">Go to Daily Brief <span aria-hidden="true">-&gt;</span></a>
-        <a class="action-secondary" href="/en/neutrality/">Check neutrality <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-secondary" href="/en/parties/">Compare parties <span aria-hidden="true">-&gt;</span></a>
       </div>
+      <p class="hero-quicklinks"><span>Or go directly to:</span> <a href="/en/elections/">Elections</a><span aria-hidden="true">·</span><a href="/en/arguments/">Arguments</a><span aria-hidden="true">·</span><a href="/en/compass/">Compass</a></p>
     </div>
     <aside class="balance-panel" aria-label="Principle">
       <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="A calm scale: both pans level." width="480" height="360" loading="eager" decoding="async" /></div>
@@ -63,6 +64,21 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       )}
     </div>
   </section>
+
+<section class="modules-section">
+    <div class="section-index"><span>Start</span><span>Choose an entry point</span></div>
+    <h2 class="section-heading">Where do you want to start?</h2>
+    <p class="section-lead">Pick the area that matches your question. Every path leads to sources and traceable context.</p>
+    <div class="module-row module-grid">
+      <a class="explore-card card-brief" href="/en/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>The Brief</h3><p>What matters politically today, with sources.</p><small class="card-preview">Daily snapshot · 18/12/2026</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-wahlen" href="/en/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Elections</h3><p>Dates, results and official sources.</p><small class="card-preview">Bundestag + 16 states</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-parteien" href="/en/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Parties</h3><p>Programs in the same grid.</p><small class="card-preview">15 parties in one grid</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-argumente" href="/en/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Arguments</h3><p>Pro and contra with evidence.</p><small class="card-preview">Pro & con with sources</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-wahlkompass" href="/en/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Compass</h3><p>Compare positions, decide yourself.</p><small class="card-preview">8 topics, local only</small></div><b aria-hidden="true">-&gt;</b></a>
+    </div>
+  </section>
+
+  
 
   <section class="manifesto">
     <div class="section-index"><span>01 / Principle</span><span>Verifiable instead of promised</span></div>
@@ -134,18 +150,6 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
         </div>
         <small class="metric-note">Data status {report.generatedAt} · {report.status}</small>
       </div>
-    </div>
-  </section>
-
-  <section class="modules-section">
-    <div class="section-index"><span>03 / Sections</span><span>Entry points</span></div>
-    <h2 class="section-heading">Five ways to look closer.</h2>
-    <div class="module-row module-grid">
-      <a class="explore-card card-brief" href="/en/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>The Brief</h3><p>What matters politically today, with sources.</p><small class="card-preview">Daily snapshot · 18/12/2026</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlen" href="/en/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Elections</h3><p>Dates, results and official sources.</p><small class="card-preview">Bundestag + 16 states</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-parteien" href="/en/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Parties</h3><p>Programs in the same grid.</p><small class="card-preview">15 parties in one grid</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-argumente" href="/en/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Arguments</h3><p>Pro and contra with evidence.</p><small class="card-preview">Pro & con with sources</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlkompass" href="/en/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Compass</h3><p>Compare positions, decide yourself.</p><small class="card-preview">8 topics, local only</small></div><b aria-hidden="true">-&gt;</b></a>
     </div>
   </section>
 

@@ -690,3 +690,12 @@ button,.icon-btn,.menu-action,.action-main,.action-secondary,.btn,.nav-toggle,.l
 .card-pad{padding:18px}
 .card-pad.overflow-auto,.overflow-auto{overflow:auto}
 .max-w-prose{max-width:70ch}
+
+/* Hero quick links */
+.hero-quicklinks{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.84rem;color:var(--color-text-muted)}
+.hero-quicklinks span[aria-hidden]{color:var(--color-text-muted)}
+.hero-quicklinks a{color:var(--color-text);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.hero-quicklinks a:hover{color:var(--color-accent)}
+
+.modules-section .section-lead{margin:0 0 8px;color:var(--color-text-muted);max-width:62ch}
+.modules-section{padding-top:40px}
