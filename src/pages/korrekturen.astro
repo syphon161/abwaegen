@@ -38,8 +38,8 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 
   <section class="content">
     <div class="card">
-      <h2>Kontaktformular (Demo)</h2>
-      <p class="small muted">Dieses Formular ist aktuell ein Platzhalter und versendet noch keine echte Nachricht. Für nachvollziehbares Feedback nutze bitte GitHub Issues.</p>
+      <h2>Kontakt</h2>
+      <p class="small muted">Für nachvollziehbares, öffentliches Feedback nutze am besten GitHub Issues. Alternativ öffnet dieses Formular einen E-Mail-Entwurf in deinem Mail-Programm (Empfängeradresse im Impressum eintragen/prüfen).</p>
       <form id="contact-form" class="stack" style="margin-top:14px;">
         <div class="field">
           <label for="name">Name (optional)</label>
@@ -90,10 +90,11 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
     const status = document.getElementById('contact-status');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      if (btn) { btn.textContent = 'E-Mail gesendet (Demo)'; btn.setAttribute('disabled', 'true'); }
-      if (status) status.textContent = 'E-Mail gesendet (Demo): Danke! Diese Bestätigung ist nur eine Vorschau — es wurde noch nichts wirklich versendet. Für echte Meldungen bitte ein GitHub Issue erstellen.';
-      form.reset();
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Politix Feedback: ' + (data.get('page') || 'Allgemein'));
+      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nE-Mail: ' + (data.get('email')||'-') + '\nSeite/Quelle: ' + (data.get('page')||'-') + '\n\nNachricht:\n' + (data.get('message')||''));
+      window.location.href = 'mailto:kontakt@politix.example?subject=' + subject + '&body=' + body;
+      if (status) status.textContent = 'Dein Mail-Programm sollte jetzt einen Entwurf öffnen. Wenn keine Adresse hinterlegt ist, ergänze sie aus dem Impressum oder nutze GitHub Issues.';
     });
   </script>
 </Base>

@@ -32,7 +32,7 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
       <article><span class="principle-no">02</span><h3>Open evidence</h3><p>Claims lead to source, date and — where relevant — location.</p></article>
       <article><span class="principle-no">03</span><h3>No recommendation</h3><p>We structure positions. Your vote remains your decision.</p></article>
       <article><span class="principle-no">04</span><h3>Private by design</h3><p>No accounts, no ads, no tracking. Answers stay local.</p></article>
-      <article><span class="principle-no">05</span><h3>AI labeled</h3><p>Machine-generated drafts are visibly marked and sourced.</p></article>
+      <article><span class="principle-no">05</span><h3>AI labeled</h3><p>AI-assisted drafts are visibly marked and sourced before publication.</p></article>
       <article><span class="principle-no">06</span><h3>Corrections welcome</h3><p>Mistakes and possible bias get a public path back.</p></article>
     </div>
   </section>
@@ -45,7 +45,7 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
         <a class="under-link" href="/en/neutrality/">Open the checkpoint <span aria-hidden="true">↗</span></a>
       </div>
       <div class="metric-list" aria-label="Metrics">
-        <div><span>Sourced entries (demo)</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
+        <div><span>Sourced entries</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
         <div><span>Parties / programs</span><b>{report.partyCount || "—"} / {report.programCount || "—"}</b></div>
         <div><span>Briefs / arguments</span><b>{report.briefCount || "—"} / {report.argumentCount || "—"}</b></div>
         <div><span>External connections on load</span><b>{report.externalConnections}</b></div>

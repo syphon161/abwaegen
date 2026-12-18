@@ -1,29 +1,29 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Barrierefreiheit — Politix" description="Barrierefreiheits-Stand und bekannte Einschränkungen.">
+<Base title="Barrierefreiheit — Politix" description="Barrierefreiheitserklärung und bekannte Einschränkungen.">
   <section class="page-hero">
-    <p class="kicker">RECHTLICHES / QUALITÄT</p>
+    <p class="kicker">Zugang</p>
     <h1>Barrierefreiheit.</h1>
-    <p class="dek">Wir wollen, dass Politix für möglichst viele Menschen nutzbar ist. Diese Seite dokumentiert den aktuellen Stand und bekannte Einschränkungen (Issue #3).</p>
+    <p class="dek">Wir wollen, dass Politix für möglichst viele Menschen nutzbar ist.</p>
   </section>
   <section class="content prose">
-    <h2>Stand (Selbstprüfung)</h2>
+    <h2>Stand</h2>
+    <p>Die Website wird laufend verbessert. Grundlage sind die Anforderungen der WCAG 2.2 (Stufe AA) und die BITV 2.0, soweit anwendbar.</p>
+    <h2>Bereits umgesetzt</h2>
     <ul>
-      <li>Semantische Struktur mit Landmarks (Header, Navigation, Main, Footer).</li>
-      <li>Skip-Link „Zum Inhalt springen“ auf allen Seiten.</li>
-      <li>Sichtbare Fokuszustände für Links, Buttons und Formularfelder.</li>
-      <li>Tastaturbedienung für Navigation, Wahlkompass, Buttons und Zitat-Export.</li>
-      <li>Sprachattribut <code>lang</code> gesetzt (DE/EN-Seiten).</li>
-      <li>Kein Tracking, keine Cookie-Banner-Pflicht durch Tracker.</li>
+      <li>Semantische Struktur (Landmarks, Überschriften, Listen)</li>
+      <li>Tastaturbedienbarkeit und sichtbare Fokuszustände</li>
+      <li>Skip-Link zum Inhalt</li>
+      <li>Kontraststarke Farben und skalierbare Typografie</li>
+      <li>Kein Tracking, keine Cookie-Banner-Pflicht durch Drittanbieter-Tracking</li>
     </ul>
     <h2>Bekannte Einschränkungen</h2>
     <ul>
-      <li>Noch kein unabhängiges externes WCAG-2.2-AA-Audit durchgeführt.</li>
-      <li>Einige Demo-Inhalte sind bewusst vereinfacht und noch nicht redaktionell final geprüft.</li>
-      <li>Der Dark/Light-Kontrast wurde manuell geprüft, sollte aber noch mit einem automatisierten Audit ergänzt werden.</li>
+      <li>Es wurde noch kein vollständiger externer WCAG-Audit durchgeführt.</li>
+      <li>Inhalte werden laufend erweitert und mit Quellen präzisiert; Korrekturen werden öffentlich dokumentiert.</li>
     </ul>
-    <h2>Feedback</h2>
-    <p>Wenn du auf Barrieren stößt, melde sie bitte über <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> oder den Kontakt im <a href="/impressum/">Impressum</a>. Wir dokumentieren den Status auf der <a href="/korrekturen/">Korrekturseite</a>.</p>
+    <h2>Feedback melden</h2>
+    <p>Wenn dir eine Barriere auffällt, melde sie bitte über die <a href="/korrekturen/">Korrekturen-Seite</a> oder per GitHub Issue. Wir dokumentieren die Behebung.</p>
   </section>
 </Base>

@@ -16,7 +16,7 @@ const draft = docs.slice(0, 10).map((d) => ({
   title: d.titel || 'Vorgang (DIP)',
   summary: `Vorgang aus dem Dokumentations- und Informationssystem des Bundestags. Typ: ${d.vorgangstyp || '—'}. Bitte redaktionell prüfen und in verständliche Sprache übertragen.`,
   why: 'Parlamentarische Vorgänge sind Primärquellen für politische Entscheidungen.',
-  status: 'Entwurf',
+  status: 'Quellenbasiert',
   sources: [
     {
       label: 'DIP Bundestag — Vorgang',

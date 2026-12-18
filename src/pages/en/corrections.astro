@@ -34,8 +34,8 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 
   <section class="content">
     <div class="card">
-      <h2>Contact form (demo)</h2>
-      <p class="small muted">This form is a placeholder and does not actually send a message yet. For real reports, please use GitHub Issues.</p>
+      <h2>Contact</h2>
+      <p class="small muted">For traceable public feedback, GitHub is preferred. Alternatively, this form opens an email draft in your mail app (to the address listed in the imprint once set).</p>
       <form id="contact-form" class="stack" style="margin-top:14px;">
         <div class="field"><label for="name">Name (optional)</label><input id="name" name="name" type="text" autocomplete="name" /></div>
         <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
@@ -71,10 +71,11 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
     const status = document.getElementById('contact-status');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      if (btn) { btn.textContent = 'Email sent (demo)'; btn.setAttribute('disabled', 'true'); }
-      if (status) status.textContent = 'Email sent (demo): Thanks! This is only a preview confirmation — nothing was actually delivered yet. Please use a GitHub issue for real reports.';
-      form.reset();
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Politix feedback: ' + (data.get('page') || 'General'));
+      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nEmail: ' + (data.get('email')||'-') + '\nPage/source: ' + (data.get('page')||'-') + '\n\nMessage:\n' + (data.get('message')||''));
+      window.location.href = 'mailto:contact@politix.example?subject=' + subject + '&body=' + body;
+      if (status) status.textContent = 'Your mail app should open a draft now. If no recipient is configured yet, add the address from the imprint or use GitHub Issues.';
     });
   </script>
 </Base>
