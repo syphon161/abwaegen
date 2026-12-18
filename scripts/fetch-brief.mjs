@@ -62,6 +62,7 @@ function toEntry(item, feed) {
     summary,
     why: 'Offizielle Parlamentsquelle. Die Originalmeldung sollte für Details und Kontext direkt geprüft werden.',
     status: 'Quellenbasiert',
+    lastChecked: date,
     sources: [
       { label: feed.sourceLabel, url: item.link, date }
     ],
