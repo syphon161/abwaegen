@@ -599,3 +599,10 @@ html.dark .process-dot{background:var(--color-bg-muted)}
 .faq-a a{text-decoration:underline;text-underline-offset:3px}
 .faq-item summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
 @media(max-width:700px){.faq{padding:44px 18px 40px}.faq-a{padding-right:0}}
+
+/* Scroll reveal */
+.reveal-ready .reveal{opacity:0;transform:translateY(14px);transition:opacity 520ms ease, transform 520ms ease;will-change:opacity,transform}
+.reveal-ready .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal-ready .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+}
