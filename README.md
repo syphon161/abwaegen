@@ -1,6 +1,6 @@
 <div align="center">
 
-# POLITIX
+# ABWÄGEN
 
 ### Politik verstehen. Selbst entscheiden.
 
@@ -8,13 +8,13 @@
 
 Quelloffene, statische Informations-Website für politische Themen und Wahlen in Deutschland.
 
-[Live](https://politix.syphon161.workers.dev) · [Issues](https://github.com/syphon161/politix/issues) · [Regeln](https://politix.syphon161.workers.dev/regeln/) · [Neutralität prüfen](https://politix.syphon161.workers.dev/neutralitaet/)
+[Live](https://abwaegen.de) · [Issues](https://github.com/syphon161/abwaegen/issues) · [Regeln](https://abwaegen.de/regeln/) · [Neutralität prüfen](https://abwaegen.de/neutralitaet/)
 
 </div>
 
 ## Grundsatz
 
-Niemand ist völlig neutral. Deshalb behauptet Politix keine Neutralität als Label, sondern macht Entscheidungen prüfbar:
+Niemand ist völlig neutral. Deshalb behauptet Abwägen keine Neutralität als Label, sondern macht Entscheidungen prüfbar:
 
 1. **Kein Neutralitäts-Siegel:** Perspektive wird nicht geleugnet.
 2. **Gleiche Regeln:** gleicher Maßstab, gleiche Felder, gleicher Platz.
@@ -37,11 +37,11 @@ Keine Wahlempfehlung, keine Werbung, kein Tracking.
 
 ## Mitwirken
 
-Fehler oder mögliche Verzerrungen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/politix/issues).
+Fehler oder mögliche Verzerrungen bitte mit Seite, kurzer Beschreibung und möglichst Primärquelle melden: [GitHub Issues](https://github.com/syphon161/abwaegen/issues).
 
 ## Credits
 
-- [@silasnetwin](https://github.com/silasnetwin) - Issues, erste PR und Vorlage/Ideen für SEO-/Sharing-Verbesserungen (Canonical/OG/Twitter-Meta, JSON-LD, Sitemap-Generierung, Zitier-Button; angepasst als Cherry-Pick aus [PR #10](https://github.com/syphon161/politix/pull/10) übernommen).
+- [@silasnetwin](https://github.com/silasnetwin) - Issues, erste PR und Vorlage/Ideen für SEO-/Sharing-Verbesserungen (Canonical/OG/Twitter-Meta, JSON-LD, Sitemap-Generierung, Zitier-Button; angepasst als Cherry-Pick aus [PR #10](https://github.com/syphon161/abwaegen/pull/10) übernommen).
 
 ## Lokal entwickeln (kurz)
 

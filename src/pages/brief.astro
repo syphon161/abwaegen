@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import items from "../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base title="Daily Brief â€” Politix" description="Kurze politische Einordnung mit PrimÃ¤rquellen, Datum und PrÃ¼fstatus." active="brief">
+<Base title="Daily Brief â€” Abwägen" description="Kurze politische Einordnung mit PrimÃ¤rquellen, Datum und PrÃ¼fstatus." active="brief">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
     <h1>Was wichtig ist.<br><em>Belegt.</em></h1>
@@ -17,7 +17,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 
   <section class="content">
     <div class="notice">
-      <strong>Hinweis zur Aktualisierung:</strong> Diese Ausgabe enthält kuratierte Einträge mit Primärquellen, Datum und Prüfstatus. Neue Einträge werden nur mit nachvollziehbarer Quelle veröffentlicht; automatisierte Quellenanbindung ist als Ausbau vorgesehen. Politix kann verlinkte externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">✓ geprüft</span> = im Politix-Prozess gesichtet/zugeordnet.
+      <strong>Hinweis zur Aktualisierung:</strong> Diese Ausgabe enthält kuratierte Einträge mit Primärquellen, Datum und Prüfstatus. Neue Einträge werden nur mit nachvollziehbarer Quelle veröffentlicht; automatisierte Quellenanbindung ist als Ausbau vorgesehen. Abwägen kann verlinkte externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">✓ geprüft</span> = im Abwägen-Prozess gesichtet/zugeordnet.
     </div>
   </section>
 
@@ -57,24 +57,24 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     const today = new Date().toISOString().slice(0, 10);
     function asText(item) {
       const src = item.sources?.[0];
-      return `${item.title}. Politix Daily Brief, ${item.date}. Quelle: ${src?.label || ''} ${src?.url || ''} (abgerufen ${today}).`;
+      return `${item.title}. Abwägen Daily Brief, ${item.date}. Quelle: ${src?.label || ''} ${src?.url || ''} (abgerufen ${today}).`;
     }
     function asBib(item) {
       const key = item.id.replace(/[^a-z0-9]+/gi, '');
       const src = item.sources?.[0] || {};
-      return `@misc{politix_${key},\n  title = {${item.title}},\n  author = {{Politix}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Politix Daily Brief},\n  url = {${src.url || 'https://politix.syphon161.workers.dev/brief/'}},\n  note = {Quelle: ${src.label || ''}. Abgerufen am ${today}}\n}`;
+      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.de/brief/'}},\n  note = {Quelle: ${src.label || ''}. Abgerufen am ${today}}\n}`;
     }
     function asCsl(item) {
       const src = item.sources?.[0] || {};
       return JSON.stringify({
-        id: `politix-${item.id}`,
+        id: `abwaegen-${item.id}`,
         type: 'webpage',
         title: item.title,
-        author: [{ literal: 'Politix' }],
+        author: [{ literal: 'Abwägen' }],
         issued: { 'date-parts': [item.date.split('-').map(Number)] },
         accessed: { 'date-parts': [today.split('-').map(Number)] },
-        URL: src.url || 'https://politix.syphon161.workers.dev/brief/',
-        publisher: 'Politix',
+        URL: src.url || 'https://abwaegen.de/brief/',
+        publisher: 'Abwägen',
         note: `PrimÃ¤rquelle: ${src.label || ''}`
       }, null, 2);
     }

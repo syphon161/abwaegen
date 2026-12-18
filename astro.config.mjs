@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
-  site: 'https://politix.syphon161.workers.dev',
+  site: 'https://abwaegen.de',
   output: 'static',
   vite: { plugins: [tailwindcss()] },
 });

@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import items from "../../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base lang="pl" title="Daily Brief ? Politix" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altEn="/en/brief/">
+<Base lang="pl" title="Daily Brief ? Abwägen" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altEn="/en/brief/">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
     <h1>What matters.<br><em>Sourced.</em></h1>
@@ -11,7 +11,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
   </section>
   <section class="content">
-    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review. Politix cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ sprawdzone</span> = reviewed/mapped in the Politix process.</div>
+    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Automated source integration is planned as an expansion; publication remains tied to source review. Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ sprawdzone</span> = reviewed/mapped in the Abwägen process.</div>
   </section>
   <section class="content"><div class="stack">
     {sorted.map((item) => (

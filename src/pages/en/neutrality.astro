@@ -3,11 +3,11 @@ import Base from "../../layouts/Base.astro";
 import report from "../../data/neutrality-report.json";
 const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
 ---
-<Base lang="en" title="Check neutrality - Politix" description="No neutrality promise, but a public checkpoint: rules, sources, metrics, corrections." altDe="/neutralitaet/" altEn="/en/neutrality/">
+<Base lang="en" title="Check neutrality - Abwägen" description="No neutrality promise, but a public checkpoint: rules, sources, metrics, corrections." altDe="/neutralitaet/" altEn="/en/neutrality/">
   <section class="page-hero">
     <p class="kicker">THE CHECKPOINT</p>
     <h1>No neutrality<br>as a promise. <em>Verifiability.</em></h1>
-    <p class="dek">Every selection is a choice. So Politix doesn't claim to be neutral - it shows how work is done, where gaps exist, and how mistakes get corrected.</p>
+    <p class="dek">Every selection is a choice. So Abwägen doesn't claim to be neutral - it shows how work is done, where gaps exist, and how mistakes get corrected.</p>
     <div class="page-meta">
       <span class="badge">Status: {report.generatedAt}</span>
       <span class="badge warn">{report.status}</span>

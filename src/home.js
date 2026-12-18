@@ -8,7 +8,7 @@ try {
  status.textContent=hasContent?`Datenstand ${report.generatedAt} · ${report.status}`:'Noch keine redaktionell geprüften Inhalte · Kennzahlen folgen mit den ersten Belegen.';
 } catch { status.textContent='Der Neutralitäts-Report ist gerade nicht verfügbar.'; }
 const button=document.querySelector('#theme');
-let saved=null; try { saved=localStorage.getItem('politix-theme'); } catch { /* dark remains default */ }
+let saved=null; try { saved=localStorage.getItem('abwaegen-theme'); } catch { /* dark remains default */ }
 if(saved==='light'||saved==='dark')document.body.dataset.theme=saved;
 const syncThemeLabel=()=>{button.textContent=(document.body.dataset.theme||'dark')==='dark'?'Hell':'Dunkel';}; syncThemeLabel();
-button?.addEventListener('click',()=>{const current=document.body.dataset.theme||'dark';const next=current==='dark'?'light':'dark';document.body.dataset.theme=next;try{localStorage.setItem('politix-theme',next)}catch{}syncThemeLabel()});
+button?.addEventListener('click',()=>{const current=document.body.dataset.theme||'dark';const next=current==='dark'?'light':'dark';document.body.dataset.theme=next;try{localStorage.setItem('abwaegen-theme',next)}catch{}syncThemeLabel()});

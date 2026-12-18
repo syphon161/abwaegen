@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="tr" title="Ayarlar - Politix" description="Politix için görünüm ve yerel ayarlar." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
+<Base lang="tr" title="Ayarlar - Abwägen" description="Abwägen için görünüm ve yerel ayarlar." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
   <section class="page-hero">
     <p class="kicker">AYARLAR</p>
     <h1>Ayarlar.</h1>
@@ -74,7 +74,7 @@ import Base from "../../layouts/Base.astro";
       const applyText = (size) => {
         const v = ['small','normal','large'].includes(size) ? size : 'normal';
         root.dataset.text = v;
-        localStorage.setItem('politix-text-size', v);
+        localStorage.setItem('abwaegen-text-size', v);
         document.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-text-size') === v)));
         if (textStatus) textStatus.textContent = `${chosen}: ${txtLabels[v] || v}`;
       };
@@ -101,7 +101,7 @@ import Base from "../../layouts/Base.astro";
       langApply?.addEventListener('click', () => { if (langSelect && langSelect.value) location.href = langSelect.value; });
 
       syncTheme();
-      applyText(localStorage.getItem('politix-text-size') || 'normal');
+      applyText(localStorage.getItem('abwaegen-text-size') || 'normal');
     })();
   </script>
 </Base>

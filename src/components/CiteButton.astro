@@ -5,7 +5,7 @@ interface Props {
   path?: string;
 }
 const { lang = "de", title, path = Astro.url.pathname } = Astro.props;
-const site = Astro.site ?? new URL("https://politix.syphon161.workers.dev");
+const site = Astro.site ?? new URL("https://abwaegen.de");
 const url = new URL(path, site).href;
 const locale = lang === "de" ? "de-DE" : lang === "en" ? "en-GB" : lang === "fr" ? "fr-FR" : "tr-TR";
 const accessed = new Date().toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -16,7 +16,7 @@ const labels = {
   tr: ["Alıntıla", "Kopyalandı", "erişim"],
 } as const;
 const [label, copiedLabel, accessedLabel] = labels[lang] ?? labels.de;
-const citation = `Politix: „${title}“. ${url} – ${accessedLabel} ${accessed}.`;
+const citation = `Abwägen: „${title}“. ${url} – ${accessedLabel} ${accessed}.`;
 ---
 <button
   class="cite-btn"
