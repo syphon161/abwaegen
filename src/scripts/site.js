@@ -2,7 +2,7 @@ const themeButtons = [document.querySelector('#theme'), document.querySelector('
 
 function preferredTheme() {
   try {
-    const saved = localStorage.getItem('politix-theme') || localStorage.getItem('theme');
+    const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {}
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -40,7 +40,7 @@ function applyTextSize(size) {
 
 function preferredTextSize() {
   try {
-    const saved = localStorage.getItem('politix-text-size');
+    const saved = localStorage.getItem('abwaegen-text-size');
     if (saved === 'small' || saved === 'normal' || saved === 'large' || saved === 'xlarge') return saved;
   } catch {}
   return 'normal';
@@ -52,7 +52,7 @@ applyTextSize(preferredTextSize());
 themeButtons.forEach((button) => button.addEventListener('click', () => {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
   applyTheme(next);
-  try { localStorage.setItem('politix-theme', next); localStorage.setItem('theme', next); } catch {}
+  try { localStorage.setItem('abwaegen-theme', next); localStorage.setItem('theme', next); } catch {}
 }));
 
 if ('serviceWorker' in navigator) {
@@ -88,7 +88,7 @@ if ('serviceWorker' in navigator) {
     el.addEventListener('click', () => {
       const v = el.getAttribute('data-text-size') || 'normal';
       applyTextSize(v);
-      try { localStorage.setItem('politix-text-size', v); } catch {}
+      try { localStorage.setItem('abwaegen-text-size', v); } catch {}
     });
   });
 })();

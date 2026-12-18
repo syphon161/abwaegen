@@ -30,7 +30,7 @@ for (const file of files) {
 
 // Redirect pages may carry a relative canonical – resolve everything against
 // the first absolute URL we saw (or the configured production origin).
-const base = found.find((u) => /^https?:\/\//.test(u)) ?? 'https://politix.syphon161.workers.dev';
+const base = found.find((u) => /^https?:\/\//.test(u)) ?? 'https://abwaegen.de';
 const urls = new Set(found.map((u) => new URL(u, base).href));
 
 const sorted = [...urls].sort();

@@ -3,11 +3,11 @@ import Base from "../../layouts/Base.astro";
 import changelog from "../../data/changelog.json";
 const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 ---
-<Base lang="fr" title="Corrections - Politix" description="Journal public des corrections et des changements." active="" altDe="/korrekturen/" altEn="/en/corrections/">
+<Base lang="fr" title="Corrections - Abwägen" description="Journal public des corrections et des changements." active="" altDe="/korrekturen/" altEn="/en/corrections/">
   <section class="page-hero">
     <p class="kicker">Corrections</p>
     <h1>Corriger.<br><em>En public.</em></h1>
-    <p class="dek">Personne n'est parfaitement neutre. C'est pourquoi Politix dépend des retours et des critiques constructives, afin que les erreurs, les lacunes et les déséquilibres deviennent visibles.</p>
+    <p class="dek">Personne n'est parfaitement neutre. C'est pourquoi Abwägen dépend des retours et des critiques constructives, afin que les erreurs, les lacunes et les déséquilibres deviennent visibles.</p>
   </section>
 
   <section class="content">
@@ -22,7 +22,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
           <div class="field"><label for="c-source">Source primaire / lien (facultatif)</label><input id="c-source" name="source" type="url" placeholder="https://..." /></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <button class="btn" type="submit">Créer un brouillon d'e-mail</button>
-            <a class="btn secondary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Ouvrir une issue GitHub</a>
+            <a class="btn secondary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Ouvrir une issue GitHub</a>
           </div>
           <p class="help">Ce formulaire crée un brouillon d'e-mail dans votre application de messagerie. Rien n'est enregistré ni envoyé automatiquement sur ce site.</p>
         </form>
@@ -57,7 +57,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
         const type = document.getElementById('c-type')?.value?.trim() || 'Correction';
         const msg = document.getElementById('c-msg')?.value?.trim() || '';
         const src = document.getElementById('c-source')?.value?.trim() || '';
-        const subject = encodeURIComponent('[Politix] ' + type + (page ? ' - ' + page : ''));
+        const subject = encodeURIComponent('[Abwägen] ' + type + (page ? ' - ' + page : ''));
         const body = encodeURIComponent('Page: ' + page + '\nType: ' + type + '\n\nDescription:\n' + msg + (src ? '\n\nSource primaire:\n' + src : '') + '\n');
         window.location.href = 'mailto:mettfabrik@proton.me?subject=' + subject + '&body=' + body;
       });

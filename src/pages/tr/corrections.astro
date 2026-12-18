@@ -3,11 +3,11 @@ import Base from "../../layouts/Base.astro";
 import changelog from "../../data/changelog.json";
 const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 ---
-<Base lang="tr" title="Düzeltmeler - Politix" description="Kamuya açık düzeltme ve değişiklik kaydı." active="" altDe="/korrekturen/" altEn="/en/corrections/">
+<Base lang="tr" title="Düzeltmeler - Abwägen" description="Kamuya açık düzeltme ve değişiklik kaydı." active="" altDe="/korrekturen/" altEn="/en/corrections/">
   <section class="page-hero">
     <p class="kicker">Düzeltmeler</p>
     <h1>Düzeltmek.<br><em>Kamuya açık.</em></h1>
-    <p class="dek">Kimse tamamen tarafsız değildir. Bu yüzden Politix; hataların, boşlukların ve çarpıtmaların görünür olabilmesi için geri bildirimlere ve yapıcı eleştiriye dayanır.</p>
+    <p class="dek">Kimse tamamen tarafsız değildir. Bu yüzden Abwägen; hataların, boşlukların ve çarpıtmaların görünür olabilmesi için geri bildirimlere ve yapıcı eleştiriye dayanır.</p>
   </section>
 
   <section class="content">
@@ -22,7 +22,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
           <div class="field"><label for="c-source">Birincil kaynak / bağlantı (isteğe bağlı)</label><input id="c-source" name="source" type="url" placeholder="https://..." /></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <button class="btn" type="submit">E-posta taslağı oluştur</button>
-            <a class="btn secondary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue aç</a>
+            <a class="btn secondary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue aç</a>
           </div>
           <p class="help">Bu form, posta uygulamanızda bir e-posta taslağı oluşturur. Bu sitede hiçbir şey otomatik olarak kaydedilmez veya gönderilmez.</p>
         </form>
@@ -57,7 +57,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
         const type = document.getElementById('c-type')?.value?.trim() || 'Düzeltme';
         const msg = document.getElementById('c-msg')?.value?.trim() || '';
         const src = document.getElementById('c-source')?.value?.trim() || '';
-        const subject = encodeURIComponent('[Politix] ' + type + (page ? ' - ' + page : ''));
+        const subject = encodeURIComponent('[Abwägen] ' + type + (page ? ' - ' + page : ''));
         const body = encodeURIComponent('Sayfa: ' + page + '\nTür: ' + type + '\n\nAçıklama:\n' + msg + (src ? '\n\nBirincil kaynak:\n' + src : '') + '\n');
         window.location.href = 'mailto:mettfabrik@proton.me?subject=' + subject + '&body=' + body;
       });

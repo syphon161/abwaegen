@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="es" title="Ajustes - Politix" description="Apariencia y ajustes locales para Politix." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
+<Base lang="es" title="Ajustes - Abwägen" description="Apariencia y ajustes locales para Abwägen." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
   <section class="page-hero">
     <p class="kicker">AJUSTES</p>
     <h1>Ajustes.</h1>
@@ -66,13 +66,13 @@ import Base from "../../layouts/Base.astro";
       const txtLabels = { small: "Klein", normal: "Normal", large: "Groß" };
       const themeLabels = { light: "Hell", dark: "Dunkel", system: "System" };
       const syncTheme = () => { const cur = localStorage.getItem('theme') || 'system'; if (themeStatus) themeStatus.textContent = 'Aktiv: ' + (themeLabels[cur] || cur); };
-      const applyText = (size) => { const v = ['small','normal','large'].includes(size) ? size : 'normal'; root.dataset.text = v; localStorage.setItem('politix-text-size', v); document.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-text-size') === v))); if (textStatus) textStatus.textContent = 'Ausgewählt: ' + (txtLabels[v] || v); };
+      const applyText = (size) => { const v = ['small','normal','large'].includes(size) ? size : 'normal'; root.dataset.text = v; localStorage.setItem('abwaegen-text-size', v); document.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-text-size') === v))); if (textStatus) textStatus.textContent = 'Ausgewählt: ' + (txtLabels[v] || v); };
       document.querySelectorAll('[data-theme-set]').forEach((btn) => { btn.addEventListener('click', () => { const next = btn.getAttribute('data-theme-set') || 'system'; localStorage.setItem('theme', next); if (next === 'dark') { root.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } else if (next === 'light') { root.classList.remove('dark'); document.documentElement.style.colorScheme = 'light'; } else { const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; root.classList.toggle('dark', prefersDark); document.documentElement.style.colorScheme = prefersDark ? 'dark' : 'light'; } syncTheme(); }); });
       document.querySelectorAll('[data-text-size]').forEach((btn) => btn.addEventListener('click', () => applyText(btn.getAttribute('data-text-size') || 'normal')));
       const current = location.pathname.startsWith('/en/') ? '/en/settings/' : location.pathname.startsWith('/fr/') ? '/fr/settings/' : location.pathname.startsWith('/tr/') ? '/tr/settings/' : location.pathname.startsWith('/es/') ? '/es/settings/' : location.pathname.startsWith('/it/') ? '/it/settings/' : location.pathname.startsWith('/pl/') ? '/pl/settings/' : '/einstellungen/';
       if (langSelect) langSelect.value = current;
       langApply?.addEventListener('click', () => { if (langSelect && langSelect.value) location.href = langSelect.value; });
-      syncTheme(); applyText(localStorage.getItem('politix-text-size') || 'normal');
+      syncTheme(); applyText(localStorage.getItem('abwaegen-text-size') || 'normal');
     })();
   </script>
 </Base>

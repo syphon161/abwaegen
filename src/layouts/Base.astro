@@ -37,7 +37,7 @@ const {
 
 
 // Absolute URLs for canonical, hreflang and social previews.
-const site = Astro.site ?? new URL("https://politix.syphon161.workers.dev");
+const site = Astro.site ?? new URL("https://abwaegen.de");
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
 const ogImage = new URL(image, site);
 const absolute = (p: string) => new URL(p, site).href;
@@ -51,7 +51,7 @@ const copy = {
     skip: "Zum Inhalt springen", note: "DAS POLITISCHE LAGEBILD<br><b>DEUTSCHLAND - UNABHÄNGIG</b>",
     trust: "Neutralität prüfen", theme: "Darstellung", navLabel: "Hauptnavigation",
     tagline: "OHNE WERBUNG - OHNE TRACKING",
-    footerLine: "Ein unabhängiges Informationsprojekt.<br>Politik verstehen. Selbst entscheiden.",
+    footerLine: "Ein unabhängiges Informationsprojekt.<br>Erst abwägen, dann wählen.",
     info: "Informationen", status: "STAND: QUELLENBASIERT - WIRD LAUFEND AKTUALISIERT",
     rules: "Regeln", method: "Methodik", sources: "Quellen", corrections: "Korrekturen",
     privacy: "Datenschutz", imprint: "Impressum", accessibility: "Barrierefreiheit",
@@ -63,7 +63,7 @@ const copy = {
     skip: "Skip to content", note: "THE POLITICAL BRIEFING<br><b>GERMANY - INDEPENDENT</b>",
     trust: "Check neutrality", theme: "Theme", navLabel: "Main navigation",
     tagline: "NO ADS - NO TRACKING",
-    footerLine: "An independent information project.<br>Understand politics. Decide for yourself.",
+    footerLine: "An independent information project.<br>Weigh first. Then vote.",
     info: "Information", status: "STATUS: SOURCE-BASED - UPDATED CONTINUOUSLY",
     rules: "Rules", method: "Method", sources: "Sources", corrections: "Corrections",
     privacy: "Privacy", imprint: "Imprint", accessibility: "Accessibility",
@@ -75,7 +75,7 @@ const copy = {
     skip: "Aller au contenu", note: "LE POINT POLITIQUE<br><b>ALLEMAGNE - INDÉPENDANT</b>",
     trust: "Vérifier la neutralité", theme: "Affichage", navLabel: "Navigation principale",
     tagline: "SANS PUB - SANS TRAÇAGE",
-    footerLine: "Un projet d'information indépendant.<br>Comprendre la politique. Décider par soi-même.",
+    footerLine: "Un projet d'information indépendant.<br>D'abord peser. Puis voter.",
     info: "Informations", status: "ÉTAT : BASÉ SUR LES SOURCES - MIS À JOUR EN CONTINU",
     rules: "Règles", method: "Méthode", sources: "Sources", corrections: "Corrections",
     privacy: "Confidentialité", imprint: "Mentions légales", accessibility: "Accessibilité",
@@ -87,7 +87,7 @@ const copy = {
     skip: "İçeriğe atla", note: "SİYASİ DURUM ÖZETİ<br><b>ALMANYA - BAĞIMSIZ</b>",
     trust: "Tarafsızlığı kontrol et", theme: "Görünüm", navLabel: "Ana gezinme",
     tagline: "REKLAMSIZ - TAKİPSİZ",
-    footerLine: "Bağımsız bir bilgilendirme projesi.<br>Siyaseti anlayın. Kararınızı kendiniz verin.",
+    footerLine: "Bağımsız bir bilgilendirme projesi.<br>Önce tart. Sonra seç.",
     info: "Bilgiler", status: "DURUM: KAYNAK TEMELLİ - SÜREKLİ GÜNCELLENİR",
     rules: "Kurallar", method: "Yöntem", sources: "Kaynaklar", corrections: "Düzeltmeler",
     privacy: "Gizlilik", imprint: "Künye", accessibility: "Erişilebilirlik",
@@ -99,7 +99,7 @@ const copy = {
     skip: "Saltar al contenido", note: "EL PANORAMA POLÍTICO<br><b>ALEMANIA - INDEPENDIENTE</b>",
     trust: "Comprobar la neutralidad", theme: "Apariencia", navLabel: "Navegación principal",
     tagline: "SIN PUBLICIDAD - SIN RASTREO",
-    footerLine: "Un proyecto informativo independiente.<br>Entender la política. Decidir por ti mismo.",
+    footerLine: "Un proyecto informativo independiente.<br>Primero sopesar. Luego votar.",
     info: "Información", status: "ESTADO: BASADO EN FUENTES - ACTUALIZADO CONTINUAMENTE",
     rules: "Reglas", method: "Método", sources: "Fuentes", corrections: "Correcciones",
     privacy: "Privacidad", imprint: "Aviso legal", accessibility: "Accesibilidad",
@@ -111,7 +111,7 @@ const copy = {
     skip: "Vai al contenuto", note: "IL QUADRO POLITICO<br><b>GERMANIA - INDIPENDENTE</b>",
     trust: "Verifica la neutralità", theme: "Aspetto", navLabel: "Navigazione principale",
     tagline: "SENZA PUBBLICITÀ - SENZA TRACKING",
-    footerLine: "Un progetto informativo indipendente.<br>Capire la politica. Decidere da soli.",
+    footerLine: "Un progetto informativo indipendente.<br>Prima valutare. Poi votare.",
     info: "Informazioni", status: "STATO: BASATO SULLE FONTI - AGGIORNATO DI CONTINUO",
     rules: "Regole", method: "Metodo", sources: "Fonti", corrections: "Correzioni",
     privacy: "Privacy", imprint: "Note legali", accessibility: "Accessibilità",
@@ -123,7 +123,7 @@ const copy = {
     skip: "Przejdź do treści", note: "OBRAZ POLITYKI<br><b>NIEMCY - NIEZALEŻNIE</b>",
     trust: "Sprawdź neutralność", theme: "Wygląd", navLabel: "Nawigacja główna",
     tagline: "BEZ REKLAM - BEZ ŚLEDZENIA",
-    footerLine: "Niezależny projekt informacyjny.<br>Zrozum politykę. Zdecyduj sam.",
+    footerLine: "Niezależny projekt informacyjny.<br>Najpierw rozważ. Potem wybierz.",
     info: "Informacje", status: "STATUS: OPARTE NA ŹRÓDŁACH - STALE AKTUALIZOWANE",
     rules: "Zasady", method: "Metoda", sources: "Źródła", corrections: "Korekty",
     privacy: "Prywatność", imprint: "Impressum", accessibility: "Dostępność",
@@ -189,16 +189,16 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${site.origin}/#organization`,
-      name: "Politix",
+      name: "Abwägen",
       url: `${site.origin}/`,
       logo: { "@type": "ImageObject", url: `${site.origin}/icons/icon-512.png`, width: 512, height: 512 },
-      sameAs: ["https://github.com/syphon161/politix"],
+      sameAs: ["https://github.com/syphon161/abwaegen"],
     },
     {
       "@type": "WebSite",
       "@id": `${site.origin}/#website`,
       url: `${site.origin}/`,
-      name: "Politix",
+      name: "Abwägen",
       inLanguage: lang,
       publisher: { "@id": `${site.origin}/#organization` },
     },
@@ -238,7 +238,7 @@ const structuredData = {
   <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
   <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Politix" />
+  <meta property="og:site_name" content="Abwägen" />
   <meta property="og:locale" content={localeMap[lang]} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -246,7 +246,7 @@ const structuredData = {
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Politix" />
+  <meta property="og:image:alt" content="Abwägen" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -257,8 +257,8 @@ const structuredData = {
 <body>
   <a class="skip" href="#main">{t.skip}</a>
   <header class="masthead">
-    <a class="wordmark" href={t.home} aria-label="Politix">
-      <span>POLITIX</span>
+    <a class="wordmark" href={t.home} aria-label="Abwägen">
+      <span>ABWÄGEN</span>
     </a>
     <span class="mast-note" set:html={t.note} />
     <a class="trust-link" href={t.paths.neutrality}>{t.trust} <span aria-hidden="true">-&gt;</span></a>
@@ -308,7 +308,7 @@ const structuredData = {
   </main>
   <footer>
     <div>
-      <a class="wordmark" href={t.home}>POLITIX</a>
+      <a class="wordmark" href={t.home}>ABWÄGEN</a>
       <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
       <CiteButton lang={lang} title={title} />
     </div>
@@ -324,8 +324,8 @@ const structuredData = {
       <a href={t.paths.accessibility}>{t.accessibility}</a>
       <a href={t.paths.settings}>{t.settings}</a>
       <a href={t.paths.ai}>{t.ai}</a>
-      <a href="https://github.com/syphon161/politix" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
+      <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
     </nav>
     <small>{t.status}</small>
   </footer>

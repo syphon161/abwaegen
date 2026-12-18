@@ -3,11 +3,11 @@ import Base from "../layouts/Base.astro";
 import report from "../data/neutrality-report.json";
 const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
 ---
-<Base title="Neutralität prüfen - Politix" description="Kein Neutralitäts-Versprechen, sondern ein Prüfstand: Regeln, Quellen, Kennzahlen, Korrekturen." active="">
+<Base title="Neutralität prüfen - Abwägen" description="Kein Neutralitäts-Versprechen, sondern ein Prüfstand: Regeln, Quellen, Kennzahlen, Korrekturen." active="">
   <section class="page-hero">
     <p class="kicker">DER PRÜFSTAND</p>
     <h1>Keine Neutralität<br>als Versprechen. <em>Prüfbarkeit.</em></h1>
-    <p class="dek">Jede Auswahl ist eine Entscheidung. Deshalb behauptet Politix nicht, neutral zu sein - sondern zeigt offen, wie gearbeitet wird, wo Lücken sind und wie Fehler korrigiert werden.</p>
+    <p class="dek">Jede Auswahl ist eine Entscheidung. Deshalb behauptet Abwägen nicht, neutral zu sein - sondern zeigt offen, wie gearbeitet wird, wo Lücken sind und wie Fehler korrigiert werden.</p>
     <div class="page-meta">
       <span class="badge">Stand: {report.generatedAt}</span>
       <span class="badge warn">{report.status}</span>

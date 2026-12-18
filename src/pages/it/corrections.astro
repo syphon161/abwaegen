@@ -3,11 +3,11 @@ import Base from "../../layouts/Base.astro";
 import changelog from "../../data/changelog.json";
 const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 ---
-<Base lang="it" title="Correzioni e feedback - Politix" description="Segnala errori, lascia feedback, vedi le modifiche." altDe="/korrekturen/" altEn="/en/corrections/">
+<Base lang="it" title="Correzioni e feedback - Abwägen" description="Segnala errori, lascia feedback, vedi le modifiche." altDe="/korrekturen/" altEn="/en/corrections/">
   <section class="page-hero">
     <p class="kicker">TRASPARENZA</p>
     <h1>Le correzioni sono<br><em>pubbliche.</em></h1>
-    <p class="dek">Nessuno è perfettamente neutrale. Per questo Politix dipende da feedback e critiche costruttive, così che errori, lacune e squilibri possano emergere.</p>
+    <p class="dek">Nessuno è perfettamente neutrale. Per questo Abwägen dipende da feedback e critiche costruttive, così che errori, lacune e squilibri possano emergere.</p>
   </section>
 
   <section class="content">
@@ -16,8 +16,8 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
         <h2>Segnala un errore o uno squilibrio</h2>
         <p>La segnalazione più utile include il link della pagina, una breve descrizione e, se possibile, una fonte primaria migliore.</p>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Apri una segnalazione su GitHub</a>
-          <a class="btn" href="https://github.com/syphon161/politix/issues" target="_blank" rel="noopener noreferrer">Vedi segnalazioni aperte</a>
+          <a class="btn primary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Apri una segnalazione su GitHub</a>
+          <a class="btn" href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Vedi segnalazioni aperte</a>
         </div>
         <p class="footer-note">GitHub è preferibile perché le segnalazioni restano pubbliche e tracciabili.</p>
       </div>
@@ -43,7 +43,7 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
         <div class="field"><label for="message">Messaggio</label><textarea id="message" name="message" rows="5" required placeholder="Cosa hai notato? Se possibile, includi una fonte."></textarea></div>
         <div class="actions">
           <button type="submit" class="btn primary">Invia messaggio</button>
-          <a class="btn" href="https://github.com/syphon161/politix/issues/new" target="_blank" rel="noopener noreferrer">Usa invece GitHub</a>
+          <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Usa invece GitHub</a>
         </div>
         <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
       </form>
@@ -72,9 +72,9 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      const subject = encodeURIComponent('Politix feedback: ' + (data.get('page') || 'General'));
+      const subject = encodeURIComponent('Abwägen feedback: ' + (data.get('page') || 'General'));
       const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nEmail: ' + (data.get('email')||'-') + '\nPage/source: ' + (data.get('page')||'-') + '\n\nMessage:\n' + (data.get('message')||''));
-      window.location.href = 'mailto:contact@politix.example?subject=' + subject + '&body=' + body;
+      window.location.href = 'mailto:kontakt@abwaegen.de?subject=' + subject + '&body=' + body;
       if (status) status.textContent = "La tua app e-mail dovrebbe aprire una bozza. Se il destinatario non è ancora configurato, usa l’indirizzo delle note legali o GitHub Issues.";
     });
   </script>

@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import items from "../../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base lang="fr" title="Daily Brief ? Politix" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altFr="/fr/brief/">
+<Base lang="fr" title="Daily Brief ? Abwägen" description="Short political briefings with primary sources." active="brief" altDe="/brief/" altFr="/fr/brief/">
   <section class="page-hero">
     <p class="kicker">Daily Brief</p>
     <h1>What matters.<br><em>Sourced.</em></h1>
@@ -11,7 +11,7 @@ const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
     <div class="page-meta"><span class="badge warn">Quellenbasiert</span><span class="badge">Status: {sorted[0]?.date ?? "?"}</span></div>
   </section>
   <section class="content">
-    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Une intégration automatisée des sources est prévue ; la publication reste liée à une vérification des sources. Politix ne peut pas confirmer de manière indépendante chaque source externe en totalité et en permanence ; la source originale fait foi. Les liens ne valent pas approbation. <span class="badge ok" style="margin-left:4px;">✓ vérifié</span> = reviewed/mapped in the Politix process.</div>
+    <div class="notice"><strong>Note:</strong> Curated entries with primary-source links. Source material is mainly German; summaries stay factual. Une intégration automatisée des sources est prévue ; la publication reste liée à une vérification des sources. Abwägen ne peut pas confirmer de manière indépendante chaque source externe en totalité et en permanence ; la source originale fait foi. Les liens ne valent pas approbation. <span class="badge ok" style="margin-left:4px;">✓ vérifié</span> = reviewed/mapped in the Abwägen process.</div>
   </section>
   <section class="content"><div class="stack">
     {sorted.map((item) => (

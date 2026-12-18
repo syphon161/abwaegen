@@ -1,4 +1,4 @@
-const CACHE = 'politix-v2';
+const CACHE = 'abwaegen-v2';
 const ASSETS = [
   '/',
   '/brief/',

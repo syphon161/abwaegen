@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import items from "../data/arguments.json";
 ---
-<Base title="Argumente - Politix" description="Pro und Contra mit Quellen. Keine Empfehlung." active="argumente">
+<Base title="Argumente - Abwägen" description="Pro und Contra mit Quellen. Keine Empfehlung." active="argumente">
   <section class="page-hero">
     <p class="kicker">Argumente</p>
     <h1>Pro und Contra.<br><em>Mit Belegen.</em></h1>
@@ -15,7 +15,7 @@ import items from "../data/arguments.json";
 
   <section class="content">
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
-      <strong>Quellenmix:</strong> Vorrang haben Primärquellen (Gesetze, Parlament, Behörden, offizielle Programme). Ergänzend nutzen wir wissenschaftliche Einordnungen und seriöse Medien aus unterschiedlichen Richtungen. Boulevardquellen (z. B. Bild) werden nicht verwendet. Bei Quellen mit erkennbarem Interessen- oder Einordnungsrahmen wird das transparent vermerkt. <span class="muted">Politix kann externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">✓ geprüft</span> = im Politix-Prozess gesichtet/zugeordnet.</span>
+      <strong>Quellenmix:</strong> Vorrang haben Primärquellen (Gesetze, Parlament, Behörden, offizielle Programme). Ergänzend nutzen wir wissenschaftliche Einordnungen und seriöse Medien aus unterschiedlichen Richtungen. Boulevardquellen (z. B. Bild) werden nicht verwendet. Bei Quellen mit erkennbarem Interessen- oder Einordnungsrahmen wird das transparent vermerkt. <span class="muted">Abwägen kann externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">✓ geprüft</span> = im Abwägen-Prozess gesichtet/zugeordnet.</span>
     </div>
     <div class="stack">
       {items.map((item) => (
@@ -74,22 +74,22 @@ import items from "../data/arguments.json";
     const byId = Object.fromEntries(items.map((i) => [i.id, i]));
     const today = new Date().toISOString().slice(0, 10);
     function asText(item) {
-      return `${item.title}. Politix Argumente, ${item.updatedAt}. ${location.origin}/argumente/#${item.id} (abgerufen ${today}).`;
+      return `${item.title}. Abwägen Argumente, ${item.updatedAt}. ${location.origin}/argumente/#${item.id} (abgerufen ${today}).`;
     }
     function asBib(item) {
       const key = item.id.replace(/[^a-z0-9]+/gi, '');
-      return `@misc{politix_${key},\n  title = {${item.title}},\n  author = {{Politix}},\n  year = {${item.updatedAt.slice(0,4)}},\n  howpublished = {Politix Argumente},\n  url = {https://politix.syphon161.workers.dev/argumente/#${item.id}},\n  note = {Abgerufen am ${today}}\n}`;
+      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.updatedAt.slice(0,4)}},\n  howpublished = {Abwägen Argumente},\n  url = {https://abwaegen.de/argumente/#${item.id}},\n  note = {Abgerufen am ${today}}\n}`;
     }
     function asCsl(item) {
       return JSON.stringify({
-        id: `politix-${item.id}`,
+        id: `abwaegen-${item.id}`,
         type: 'webpage',
         title: item.title,
-        author: [{ literal: 'Politix' }],
+        author: [{ literal: 'Abwägen' }],
         issued: { 'date-parts': [item.updatedAt.split('-').map(Number)] },
         accessed: { 'date-parts': [today.split('-').map(Number)] },
-        URL: `https://politix.syphon161.workers.dev/argumente/#${item.id}`,
-        publisher: 'Politix'
+        URL: `https://abwaegen.de/argumente/#${item.id}`,
+        publisher: 'Abwägen'
       }, null, 2);
     }
     async function copy(text, btn) {

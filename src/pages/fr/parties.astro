@@ -25,7 +25,7 @@ const topics = [
   { id: "wohnen", label: "Housing & construction" },
 ];
 ---
-<Base lang="fr" title="Parties - Politix" description="Party programs in the same grid: position, costs, feasibility, criticism, fact-check note and source." active="parteien" altDe="/parteien/" altFr="/fr/parties/">
+<Base lang="fr" title="Parties - Abwägen" description="Party programs in the same grid: position, costs, feasibility, criticism, fact-check note and source." active="parteien" altDe="/parteien/" altFr="/fr/parties/">
   <section class="page-hero">
     <p class="kicker">Parties</p>
     <h1>Programs in<br><em>the same grid.</em></h1>
@@ -60,7 +60,7 @@ const topics = [
           {p.sourceWarning && <p class="small note-warn">Note sur la source : {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
             <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>
-            <p class="small" style="margin:0;">{p.id==='afd' ? "Germany's Federal Office for the Protection of the Constitution (BfV) classified the AfD as a confirmed right-wing extremist endeavour on 2025-05-02 (federal party level). The BfV cited, among other things, an ethnicity-based concept of the people it considers incompatible with the free democratic basic order. The AfD has taken legal action against earlier classifications; the legal status may change through court decisions. This label reflects the authority's classification, not Politix's own assessment." : "Die Heimat (formerly NPD) is classified by Germany's Federal Office for the Protection of the Constitution (BfV) as a right-wing extremist party/endeavour. On Politix, its programme is linked only as evidence of the party's own positions, not as a neutral factual source. This label reflects the authority's classification, not Politix's own assessment."}</p>
+            <p class="small" style="margin:0;">{p.id==='afd' ? "Germany's Federal Office for the Protection of the Constitution (BfV) classified the AfD as a confirmed right-wing extremist endeavour on 2025-05-02 (federal party level). The BfV cited, among other things, an ethnicity-based concept of the people it considers incompatible with the free democratic basic order. The AfD has taken legal action against earlier classifications; the legal status may change through court decisions. This label reflects the authority's classification, not Abwägen's own assessment." : "Die Heimat (formerly NPD) is classified by Germany's Federal Office for the Protection of the Constitution (BfV) as a right-wing extremist party/endeavour. On Abwägen, its programme is linked only as evidence of the party's own positions, not as a neutral factual source. This label reflects the authority's classification, not Abwägen's own assessment."}</p>
             <p class="small muted" style="margin:8px 0 0 0;">Source: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
           </div>}`
           {(() => { const r = btwFor(p.id); return (
