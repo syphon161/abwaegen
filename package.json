@@ -1,1 +1,17 @@
-{"name":"politix","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/check-static.mjs","test":"node scripts/check-static.mjs"}}
+{
+  "name": "politix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "audit:security": "node scripts/audit-security.mjs",
+    "lint:neutrality": "node scripts/lint-neutrality.mjs",
+    "report:neutrality": "node scripts/report-neutrality.mjs"
+  },
+  "dependencies": { "@tailwindcss/vite": "4.3.5", "astro": "7.5.2", "tailwindcss": "4.3.5", "zod": "4.2.1" },
+  "devDependencies": { "playwright": "1.58.2", "typescript": "5.9.3", "vitest": "3.2.4" }
+}
