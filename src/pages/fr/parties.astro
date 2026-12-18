@@ -10,11 +10,11 @@ const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fd
 function btwFor(id) {
   const keys = btwKeyMap[id] || [];
   const national = keys.length ? +keys.reduce((sum,k)=>sum+((btw.national[k]||0)),0).toFixed(1) : null;
-  const byLand = (btw.states||[]).map(s => {
+  const byState = (btw.states||[]).map(s => {
     const v = keys.length ? +keys.reduce((sum,k)=>sum+(((s.results||{})[k]||0)),0).toFixed(1) : null;
     return {state:s.name, value:v};
   });
-  return {national, byLand};
+  return {national, byState};
 }
 const topics = [
   { id: "wirtschaft", label: "Economy & budget" },
@@ -25,7 +25,7 @@ const topics = [
   { id: "wohnen", label: "Housing & construction" },
 ];
 ---
-<Base lang="fr" title="Partis - Politix" description="Party programs in the same grid: position, costs, feasibility, criticism, fact-check note and source." active="parteien" altDe="/parteien/" altFr="/fr/parties/">
+<Base lang="fr" title="Parties - Politix" description="Party programs in the same grid: position, costs, feasibility, criticism, fact-check note and source." active="parteien" altDe="/parteien/" altFr="/fr/parties/">
   <section class="page-hero">
     <p class="kicker">Parties</p>
     <h1>Programs in<br><em>the same grid.</em></h1>
@@ -55,23 +55,23 @@ const topics = [
             
           </div>
           <p>{p.overview}</p>
-          <p class="small muted">Source : <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
           <p class="small"><a class="inline" href="#state-level">Choisir la section régionale / le programme régional par Land →</a></p>
           {p.sourceWarning && <p class="small note-warn">Note sur la source : {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
-            <p style="margin:0 0 6px 0;"><span class="badge warn">Renseignement intérieur (BfV) : classé</span> <span class="small muted">{p.id==='afd' ? "mouvement d'extrême droite confirmé" : "parti/mouvement d'extrême droite"}{p.verfassungsschutz.date ? ' · état : ' + p.verfassungsschutz.date : ''}</span></p>
-            <p class="small" style="margin:0;">{p.id==='afd' ? "L'Office fédéral de protection de la Constitution (BfV) a classé l'AfD comme mouvement d'extrême droite confirmé le 02/05/2025 (niveau fédéral). Le BfV invoque notamment une conception ethnique du peuple jugée incompatible avec l'ordre constitutionnel libéral et démocratique. L'AfD a contesté en justice des classements antérieurs ; la situation juridique peut évoluer. Cette mention reflète le classement de l'autorité, pas une évaluation propre à Politix." : "Die Heimat (anciennement NPD) est classée par l'Office fédéral de protection de la Constitution (BfV) comme parti/mouvement d'extrême droite. Sur Politix, son programme n'est utilisé que comme preuve de ses propres positions, pas comme source factuelle neutre. Cette mention reflète le classement de l'autorité, pas une évaluation propre à Politix."}</p>
-            <p class="small muted" style="margin:8px 0 0 0;">Source : <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
+            <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>
+            <p class="small" style="margin:0;">{p.id==='afd' ? "Germany's Federal Office for the Protection of the Constitution (BfV) classified the AfD as a confirmed right-wing extremist endeavour on 2025-05-02 (federal party level). The BfV cited, among other things, an ethnicity-based concept of the people it considers incompatible with the free democratic basic order. The AfD has taken legal action against earlier classifications; the legal status may change through court decisions. This label reflects the authority's classification, not Politix's own assessment." : "Die Heimat (formerly NPD) is classified by Germany's Federal Office for the Protection of the Constitution (BfV) as a right-wing extremist party/endeavour. On Politix, its programme is linked only as evidence of the party's own positions, not as a neutral factual source. This label reflects the authority's classification, not Politix's own assessment."}</p>
+            <p class="small muted" style="margin:8px 0 0 0;">Source: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
           </div>}`
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
-              <summary>Élection results (Federal election 2025, second vote)</summary>
-              <p class="small muted" style="margin-top:8px;">National : <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Source : <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (résultat officiel définitif, 23/02/2025)</p>
+              <summary>Résultats électoraux (Élections fédérales 2025, second vote)</summary>
+              <p class="small muted" style="margin-top:8px;">National : <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (résultat officiel définitif, 23/02/2025)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
-                  <thead><tr><th>Land</th><th>Result</th></tr></thead>
+                  <thead><tr><th>Land</th><th>Résultat</th></tr></thead>
                   <tbody>
-                    {r.byLand.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1) + " %"}</td></tr>))}
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1) + " %"}</td></tr>))}
                   </tbody>
                 </table>
               </div>
@@ -83,7 +83,7 @@ const topics = [
               <p class="small muted" style="margin-top:8px;">Dernière élection régionale par Land avec lien vers la source officielle. Pour les pourcentages par parti, consultez l'autorité électorale officielle du Land (source faisant foi).</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
-                  <thead><tr><th>Land</th><th>Élection</th><th>Date</th><th>Source officielle</th></tr></thead>
+                  <thead><tr><th>State</th><th>Election</th><th>Date</th><th>Source officielle</th></tr></thead>
                   <tbody>
                     {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
                   </tbody>
@@ -115,7 +115,7 @@ const topics = [
                     <dt>Feasibility</dt><dd>{d.feasibility || "No entry."}</dd>
                     <dt>Criticism / counterarguments</dt><dd>{d.criticism || "No entry."}</dd>
                     <dt>Fact-check note</dt><dd>{d.factcheck || "No entry."}</dd>
-                    <dt>Source</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / primary source</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Note sur la source : {d.sourceWarning}</div>}</dd>
+                    <dt>Source</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Programme / source primaire</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Note sur la source : {d.sourceWarning}</div>}</dd>
                   </dl>
                 </article>
               );
@@ -128,12 +128,12 @@ const topics = [
 
 
   <section class="content" style="border-top:1px solid var(--rule);">
-    <div class="section-index" id="state-level"><span>Land level</span><span>Choisir un Land</span></div>
-    <h2 class="section-heading">Land parties &amp; state election programs</h2>
+    <div class="section-index" id="state-level"><span>Niveau régional</span><span>Choisir un Land</span></div>
+    <h2 class="section-heading">Sections régionales &amp; programmes régionaux</h2>
     <p class="small muted" style="max-width:900px;">Select a state. You will see each party’s state branch/program link (source) and a note on differences from the federal program. Campaign focus points are shown only as verifiable/source-linked notes where no solid summary is available.</p>
 
     <div class="field" style="margin:14px 0;max-width:420px;">
-      <label for="state-select">Land</label>
+      <label for="state-select">State</label>
       <select id="state-select">
         {landesData.states.map((s) => <option value={s}>{s}</option>)}
       </select>
@@ -143,14 +143,14 @@ const topics = [
       {parties.map((p) => (
         <article class="card state-party-card" data-party={p.id}>
           <div class="page-meta" style="margin-top:0;margin-bottom:8px;"><span class="badge">{p.name}</span><span class="badge state-name-badge"></span></div>
-          <p class="small"><strong>Land branch / program:</strong> <a class="inline state-lv-link" href="#" target="_blank" rel="noopener noreferrer">Official page</a></p>
+          <p class="small"><strong>State branch / program:</strong> <a class="inline state-lv-link" href="#" target="_blank" rel="noopener noreferrer">Official page</a></p>
           <p class="small"><strong>Difference from federal program:</strong> <span class="state-diff muted">Not assessed generically. Please check the linked state program/position paper.</span></p>
           <p class="small"><strong>Campaign focus points (last state election):</strong> <span class="state-campaign muted">See the linked state program and official election pages (no unsubstantiated summary).</span></p>
           <p class="small muted state-note"></p>
         </article>
       ))}
     </div>
-    <p class="footer-note">Note: Land branches may be independent. The linked official state programs/pages are authoritative. Aucune recommandation de vote.</p>
+    <p class="footer-note">Note: State branches may be independent. The linked official state programs/pages are authoritative. Aucune recommandation de vote.</p>
   </section>
 
   <script is:inline define:vars={{ landesData }}>
@@ -163,7 +163,7 @@ const topics = [
         cards.forEach((card) => {
           const pid = card.getAttribute('data-party');
           const p = (landesData.parties || {})[pid];
-          const entry = p && p.byLand ? p.byLand[state] : null;
+          const entry = p && p.byState ? p.byState[state] : null;
           const badge = card.querySelector('.state-name-badge');
           const link = card.querySelector('.state-lv-link');
           const note = card.querySelector('.state-note');

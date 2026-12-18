@@ -10,7 +10,7 @@ const fmt = (n) => Number(n).toFixed(1);
 <Base lang="fr" title="Source Profiles & Check - Politix" description="Source check: frequency, reliability score, assessment and notes." active="" altDe="/quellen-profile/" altFr="/fr/source-profiles/">
   <section class="page-hero">
     <p class="kicker">Sources</p>
-    <h1>Profils des sources &amp; check.</h1>
+    <h1>Profils des sources &amp; vérification.</h1>
     <p class="dek">Which sources we use most often, how we rate them, and what that means.</p>
   </section>
 
@@ -53,8 +53,8 @@ const fmt = (n) => Number(n).toFixed(1);
           <p class="small muted"><strong>Domain:</strong> {p.domain} · <strong>Operator/context:</strong> {p.operator} · <strong>Type:</strong> {p.type}</p>
           <dl class="kv" style="margin-top:14px;">
             <dt>Assessment</dt><dd>{p.reason}</dd>
-            <dt>Limits / note</dt><dd>{p.limits}</dd>
-            <dt>Evidence/links</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
+            <dt>Limites / note</dt><dd>{p.limits}</dd>
+            <dt>Preuve/links</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
           </dl>
           {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Below 3.5: This source is not used as normal factual evidence. If it appears, only as self-position evidence and with a visible warning.</p>}
         </article>

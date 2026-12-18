@@ -2,52 +2,54 @@
 import Base from "../layouts/Base.astro";
 import report from "../data/neutrality-report.json";
 const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
-const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
 ---
-<Base title="Politix — Politik verstehen. Selbst entscheiden." description="Unabhängige politische Informationen mit Quellen. Brief, Wahlen, Parteien, Argumente und Wahlkompass." active="">
+<Base title="Politix - Politik verstehen. Selbst entscheiden." description="Unabhängige politische Informationen mit Quellen. Brief, Wahlen, Parteien, Argumente und Wahlkompass." active="">
   <section class="lead-grid">
     <div class="lead-main">
       <p class="kicker">Nicht neutral behauptet. Prüfbar gemacht.</p>
-      <h1>Politik, die sich<br><em>belegen lässt.</em></h1>
+      <h1>Politik verstehen.<br><em>Selbst entscheiden.</em></h1>
       <p class="dek">Niemand ist völlig neutral. Deshalb setzt Politix nicht auf ein Versprechen, sondern auf Methode: gleiche Regeln, offene Quellen, sichtbare Lücken, öffentliche Korrekturen.</p>
       <div class="lead-actions">
-        <a class="action-main" href="/brief/">Zum Daily Brief <span aria-hidden="true">←-</span></a>
-        <a class="action-text" href="/neutralitaet/">Neutralität prüfen <span aria-hidden="true">→</span></a>
+        <a class="action-main" href="/brief/">Zum Daily Brief <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-text" href="/neutralitaet/">Neutralität prüfen <span aria-hidden="true">-&gt;</span></a>
       </div>
     </div>
     <aside class="balance-panel" aria-label="Grundsatz">
       <img class="balance" src="/assets/waage.svg" alt="Eine ruhige Waage: beide Waagschalen auf gleicher Höhe." width="480" height="360" loading="eager" />
-      <div class="scale-caption"><span>GLEICHE REGELN</span><span>FÜR ALLE</span></div>
-      <p>Keine versteckte Redaktion. Quellen, Regeln und Fehler sind offen einsehbar.</p>
+      <div class="scale-caption"><span>Gleiche Regeln</span><span>Für alle</span></div>
+      <p>Quellen, Regeln und Korrekturen sind öffentlich einsehbar.</p>
     </aside>
   </section>
 
   <section class="manifesto">
+    <div class="section-index"><span>01 / Grundsatz</span><span>Prüfbarkeit statt Versprechen</span></div>
     <div class="manifesto-head">
-      <h2>Keine Abkürzungen<br>zur Meinung.</h2>
-      <p>Politische Orientierung entsteht nicht durch große Versprechen, sondern durch nachvollziehbare Arbeit. Darum zeigen wir, wie Informationen ausgewählt, geordnet und geprüft werden.</p>
+      <h2>Keine Abkürzung<br>zur Meinung.</h2>
+      <p>Politische Orientierung entsteht nicht durch große Versprechen, sondern durch nachvollziehbare Arbeit. Politix zeigt, wie Informationen ausgewählt, eingeordnet und geprüft werden.</p>
     </div>
     <div class="principles">
       <article><span class="principle-no">01</span><h3>Gleiche Fläche</h3><p>Parteien und Argumente bekommen dasselbe Format und denselben Raum.</p></article>
-      <article><span class="principle-no">02</span><h3>Offene Belege</h3><p>Aussagen führen zu Quelle, Datum und — wo relevant — Fundstelle.</p></article>
+      <article><span class="principle-no">02</span><h3>Offene Belege</h3><p>Aussagen führen zu Quelle, Datum und - wo relevant - Fundstelle.</p></article>
       <article><span class="principle-no">03</span><h3>Keine Empfehlung</h3><p>Wir ordnen Positionen ein. Deine Wahl bleibt deine Entscheidung.</p></article>
       <article><span class="principle-no">04</span><h3>Privat gedacht</h3><p>Keine Konten, keine Werbung, kein Tracking. Antworten bleiben lokal.</p></article>
-      <article><span class="principle-no">05</span><h3>KI mit Etikett</h3><p>Maschinelle Entwürfe werden sichtbar markiert und belegt.</p></article>
+      <article><span class="principle-no">05</span><h3>KI mit Kennzeichnung</h3><p>Maschinelle Entwürfe werden sichtbar markiert und belegt.</p></article>
       <article><span class="principle-no">06</span><h3>Korrektur gehört dazu</h3><p>Fehler und mögliche Verzerrungen bekommen einen öffentlichen Weg zurück.</p></article>
     </div>
   </section>
 
   <section class="proof">
+    <div class="section-index"><span>02 / Prüfstand</span><span>Offen einsehbar</span></div>
     <div class="proof-layout">
       <div>
         <h2>Vertrau uns nicht.<br><em>Prüf uns.</em></h2>
-        <p>Neutralität ist kein Siegel. Deshalb veröffentlicht Politix Kennzahlen, Quellenmix und Lücken offen. Was fehlt, wird markiert — nicht versteckt.</p>
-        <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <span aria-hidden="true">←-</span></a>
+        <p>Neutralität ist kein Siegel. Deshalb veröffentlicht Politix Kennzahlen, Quellenlage und Lücken offen. Was fehlt, wird markiert - nicht versteckt.</p>
+        <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <span aria-hidden="true">-&gt;</span></a>
       </div>
       <div class="metric-list" aria-label="Kennzahlen">
-        <div><span>Belegte Einträge</span><b>{hasContent ? pct(report.sourceCoverage) : "—"}</b></div>
-        <div><span>Parteien / Programme</span><b>{report.partyCount || "—"} / {report.programCount || "—"}</b></div>
-        <div><span>Briefs / Argumente</span><b>{report.briefCount || "—"} / {report.argumentCount || "—"}</b></div>
+        <div><span>Belegte Einträge</span><b>{hasContent ? pct(report.sourceCoverage) : "-"}</b></div>
+        <div><span>Parteien / Programme</span><b>{report.partyCount || "-"} / {report.programCount || "-"}</b></div>
+        <div><span>Briefs / Argumente</span><b>{report.briefCount || "-"} / {report.argumentCount || "-"}</b></div>
         <div><span>Externe Verbindungen beim Laden</span><b>{report.externalConnections}</b></div>
         <small>Datenstand {report.generatedAt} · {report.status}</small>
       </div>
@@ -55,24 +57,26 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "—");
   </section>
 
   <section class="modules-section">
+    <div class="section-index"><span>03 / Bereiche</span><span>Einstieg</span></div>
     <h2 class="section-heading">Fünf Wege, genauer hinzusehen.</h2>
     <div class="module-row">
-      <a href="/brief/"><span>01</span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist — mit Quelle.</p></div><b aria-hidden="true">←-</b></a>
-      <a href="/wahlen/"><span>02</span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p></div><b aria-hidden="true">←-</b></a>
-      <a href="/parteien/"><span>03</span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p></div><b aria-hidden="true">←-</b></a>
-      <a href="/argumente/"><span>04</span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p></div><b aria-hidden="true">←-</b></a>
-      <a href="/wahlkompass/"><span>05</span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p></div><b aria-hidden="true">←-</b></a>
+      <a href="/brief/"><span>01</span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist - mit Quelle.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/wahlen/"><span>02</span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/parteien/"><span>03</span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/argumente/"><span>04</span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p></div><b aria-hidden="true">-&gt;</b></a>
+      <a href="/wahlkompass/"><span>05</span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p></div><b aria-hidden="true">-&gt;</b></a>
     </div>
   </section>
 
   <section class="honesty">
+    <p class="kicker">Grenzen</p>
     <h2>Perfekte Neutralität<br>gibt es nicht.</h2>
     <div>
-      <p>Schon die Auswahl von Themen kann Perspektiven verschieben. Genau deshalb behauptet Politix keine Neutralität als Label — sondern macht Auswahl, Quellen, Regeln und Korrekturen öffentlich prüfbar.</p>
-      <a class="under-link" href="/korrekturen/">Eine Verzerrung melden <span aria-hidden="true">←-</span></a>
+      <p>Schon die Auswahl von Themen kann Perspektiven verschieben. Genau deshalb behauptet Politix keine Neutralität als Label, sondern macht Auswahl, Quellen, Regeln und Korrekturen öffentlich prüfbar.</p>
+      <a class="under-link" href="/korrekturen/">Eine Verzerrung melden <span aria-hidden="true">-&gt;</span></a>
     </div>
     <div class="not-list">
-      <span>WAS WIR NICHT TUN</span>
+      <span>Was wir nicht tun</span>
       <p>Keine Wahlempfehlung. Keine Parteibewertung. Keine Kommentare als Nachrichten. Keine Speicherung deiner Antworten. Kein Tracking.</p>
     </div>
   </section>
