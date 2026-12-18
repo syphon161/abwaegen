@@ -1,29 +1,37 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Barrierefreiheit - Abwägen" description="Barrierefreiheitserklärung und bekannte Einschränkungen.">
+<Base title="Barrierefreiheit - Abwägen" description="Barrierefreiheitserklärung und aktueller Stand." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
   <section class="page-hero">
-    <p class="kicker">Zugang</p>
+    <p class="kicker">ZUGANG</p>
     <h1>Barrierefreiheit.</h1>
-    <p class="dek">Wir wollen, dass Abwägen für möglichst viele Menschen nutzbar ist.</p>
+    <p class="dek">Abwägen soll für möglichst viele Menschen nutzbar sein. Diese Seite zeigt den aktuellen Stand und bekannte Grenzen.</p>
   </section>
   <section class="content prose">
-    <h2>Stand</h2>
-    <p>Die Website wird laufend verbessert. Grundlage sind die Anforderungen der WCAG 2.2 (Stufe AA) und die BITV 2.0, soweit anwendbar.</p>
-    <h2>Bereits umgesetzt</h2>
+    <h2>Stand (interner Durchlauf, 18.12.2026)</h2>
+    <p>Grundlage sind WCAG 2.2 (Stufe AA) und BITV 2.0, soweit anwendbar. Es gab einen internen Durchlauf; ein vollständiger externer Audit steht noch aus.</p>
+
+    <h2>Umgesetzt / geprüft</h2>
     <ul>
-      <li>Semantische Struktur (Landmarks, Überschriften, Listen)</li>
-      <li>Tastaturbedienbarkeit und sichtbare Fokuszustände</li>
-      <li>Skip-Link zum Inhalt</li>
-      <li>Kontraststarke Farben und skalierbare Typografie</li>
-      <li>Kein Tracking, keine Cookie-Banner-Pflicht durch Drittanbieter-Tracking</li>
+      <li>Skip-Link zum Hauptinhalt (Zum Inhalt springen) ist vorhanden und bei Fokus sichtbar.</li>
+      <li>Landmarks und Struktur: Header, Navigation, Main (id="main"), Footer, klare Überschriften.</li>
+      <li>Tastaturbedienung: Links/Buttons/FAQ (native details/summary), Menüs und mobiler Menü-Button sind per Tastatur bedienbar.</li>
+      <li>Sichtbarer Fokus: einheitliche :focus-visible-Rahmen für interaktive Elemente.</li>
+      <li>Kontrast: zentrale Text-/UI-Farben auf WCAG-AA-taugliche Werte ausgelegt (Hell/Dunkel), zusätzlicher Hochkontrast-Modus im Einstellungsmenü.</li>
+      <li>Textgröße anpassbar (A-/A/A+), Dark Mode folgt standardmäßig der Systemeinstellung.</li>
+      <li>Bewegung reduziert: Animationen/Übergänge respektieren prefers-reduced-motion.</li>
+      <li>Bilder: informative Bilder mit Alt-Text (z. B. Waage), dekorative Icons als aria-hidden.</li>
+      <li>Sprache: lang-Attribut je Seite gesetzt; Sprachumschalter vorhanden.</li>
     </ul>
+
     <h2>Bekannte Einschränkungen</h2>
     <ul>
-      <li>Es wurde noch kein vollständiger externer WCAG-Audit durchgeführt.</li>
-      <li>Inhalte werden laufend erweitert und mit Quellen präzisiert; Korrekturen werden öffentlich dokumentiert.</li>
+      <li>Noch kein vollständiger externer WCAG/BITV-Audit.</li>
+      <li>Einige datenlastige Seiten enthalten noch nicht in allen Sprachen vollständig übersetzte Fließtexte.</li>
+      <li>Meldungen zu Barrieren werden prioritär geprüft und öffentlich nachvollziehbar korrigiert.</li>
     </ul>
+
     <h2>Feedback melden</h2>
-    <p>Wenn dir eine Barriere auffällt, melde sie bitte über die <a href="/korrekturen/">Korrekturen-Seite</a> oder per GitHub Issue. Wir dokumentieren die Behebung.</p>
+    <p>Barriere melden: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue öffnen</a> oder über die <a href="/korrekturen/">Korrekturen-Seite</a>.</p>
   </section>
 </Base>

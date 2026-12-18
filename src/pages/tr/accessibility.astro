@@ -1,16 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="tr" title="Erişilebilirlik - Abwägen" description="Erişilebilirlik bildirimi ve bilinen sınırlar." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
-  <section class="page-hero"><p class="kicker">HUKUKİ</p><h1>Erişilebilirlik.</h1></section>
+<Base lang="tr" title="Erişilebilirlik - Abwägen" description="Erişilebilirlik bildirimi ve güncel durum." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
+  <section class="page-hero">
+    <p class="kicker">ERİŞİM</p>
+    <h1>Erişilebilirlik.</h1>
+    <p class="dek">Abwägen mümkün olduğunca çok kişi tarafından kullanılabilir olmalıdır. Bu sayfa güncel durumu ve bilinen sınırları gösterir.</p>
+  </section>
   <section class="content prose">
-    <p>Abwägen; mobilde ve bilgisayarda sade, okunabilir ve erişilebilir bir kullanım hedefler.</p>
+    <h2>Durum (iç gözden geçirme, 18.12.2026)</h2>
+    <p>Temel ölçüt WCAG 2.2 (Seviye AA) ve uygulanabildiğinde BITV 2.0’dır. İç gözden geçirme yapıldı; tam dış denetim henüz yok.</p>
+
+    <h2>Uygulanan / kontrol edilenler</h2>
     <ul>
-      <li>Anlamsal yapı (başlıklar, bölgeler, tablolar).</li>
-      <li>Klavye ile gezinme ve görünür odak durumları.</li>
-      <li>Takip veya dış betik bağımlılığı yok.</li>
-      <li>Tema ve yazı boyutu için yerel ayarlar.</li>
+      <li>Ana içeriğe atlama bağlantısı mevcut ve odakta görünür.</li>
+      <li>Yer işaretleri/yapı: header, navigation, main (id="main"), footer, net başlıklar.</li>
+      <li>Klavye kullanımı: bağlantılar/düğmeler/SSS (yerel details/summary), menüler ve mobil menü düğmesi klavye ile kullanılabilir.</li>
+      <li>Görünür odak: etkileşimli öğeler için tutarlı :focus-visible çerçevesi.</li>
+      <li>Kontrast: temel metin/arayüz renkleri WCAG AA hedefiyle ayarlandı (açık/koyu), ayrıca ayarlarda yüksek kontrast modu.</li>
+      <li>Metin boyutu ayarlanabilir (A-/A/A+); koyu mod varsayılan olarak sistem ayarını izler.</li>
+      <li>Azaltılmış hareket: animasyonlar/geçişler prefers-reduced-motion ayarına uyar.</li>
+      <li>Görseller: bilgilendirici görsellerde alt metin (örn. terazi), dekoratif simgeler aria-hidden.</li>
+      <li>Dil: her sayfada lang niteliği; dil değiştirici mevcut.</li>
     </ul>
-    <p>Bir erişilebilirlik engeliyle karşılaşırsanız lütfen <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> üzerinden bildirin.</p>
+
+    <h2>Bilinen sınırlamalar</h2>
+    <ul>
+      <li>Henüz tam dış WCAG/BITV denetimi yok.</li>
+      <li>Bazı veri yoğun sayfaların gövde metinleri tüm dillerde tam çevrilmemiş olabilir.</li>
+      <li>Erişilebilirlik bildirimleri önceliklendirilir ve şeffaf şekilde düzeltilir.</li>
+    </ul>
+
+    <h2>Sorun bildir</h2>
+    <p>Bir engel bildirin: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub issue açın</a> veya <a href="/tr/corrections/">düzeltmeler sayfasını</a> kullanın.</p>
   </section>
 </Base>

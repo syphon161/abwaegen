@@ -1,7 +1,37 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="pl" title="Dostępność - Abwägen" description="Deklaracja dostępności." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
-  <section class="page-hero"><p class="kicker">LEGAL</p><h1>Dostępność.</h1></section>
-  <section class="content prose"><p>Abwägen ma być czytelny i użyteczny na telefonie i komputerze. Jeśli znajdziesz barierę, zgłoś ją przez GitHub Issues lub e-mail.</p></section>
+<Base lang="pl" title="Dostępność - Abwägen" description="Oświadczenie o dostępności i aktualny stan." altDe="/barrierefreiheit/" altEn="/en/accessibility/">
+  <section class="page-hero">
+    <p class="kicker">DOSTĘP</p>
+    <h1>Dostępność.</h1>
+    <p class="dek">Abwägen powinno być użyteczne dla jak największej liczby osób. Ta strona pokazuje aktualny stan i znane ograniczenia.</p>
+  </section>
+  <section class="content prose">
+    <h2>Stan (przegląd wewnętrzny, 18.12.2026)</h2>
+    <p>Podstawą są WCAG 2.2 (poziom AA) oraz BITV 2.0 tam, gdzie ma to zastosowanie. Wykonano przegląd wewnętrzny; pełny audyt zewnętrzny jeszcze przed nami.</p>
+
+    <h2>Wdrożone / sprawdzone</h2>
+    <ul>
+      <li>Link pomijania do treści głównej jest obecny i widoczny przy fokusie.</li>
+      <li>Landmarki i struktura: header, nawigacja, main (id="main"), footer, czytelne nagłówki.</li>
+      <li>Obsługa klawiaturą: linki/przyciski/FAQ (natywne details/summary), menu i przycisk menu mobilnego działają z klawiatury.</li>
+      <li>Widoczny fokus: spójne style :focus-visible dla elementów interaktywnych.</li>
+      <li>Kontrast: główne kolory tekstu/UI dobrane pod WCAG AA (jasny/ciemny), plus tryb wysokiego kontrastu w ustawieniach.</li>
+      <li>Rozmiar tekstu do zmiany (A-/A/A+); tryb ciemny domyślnie podąża za systemem.</li>
+      <li>Ograniczony ruch: animacje/przejścia respektują prefers-reduced-motion.</li>
+      <li>Obrazy: obrazy informacyjne mają tekst alternatywny (np. waga), ikony dekoracyjne są aria-hidden.</li>
+      <li>Język: atrybut lang na stronach; przełącznik języka dostępny.</li>
+    </ul>
+
+    <h2>Znane ograniczenia</h2>
+    <ul>
+      <li>Brak pełnego zewnętrznego audytu WCAG/BITV.</li>
+      <li>Niektóre strony z danymi nie mają jeszcze pełnych tłumaczeń treści we wszystkich językach.</li>
+      <li>Zgłoszenia problemów z dostępnością są traktowane priorytetowo i korygowane transparentnie.</li>
+    </ul>
+
+    <h2>Zgłoś problem</h2>
+    <p>Zgłoś barierę: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">otwórz issue na GitHubie</a> lub użyj <a href="/pl/corrections/">strony korekt</a>.</p>
+  </section>
 </Base>
