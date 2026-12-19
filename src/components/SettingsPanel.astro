@@ -1,6 +1,7 @@
 ---
-interface Props { lang?: string; idPrefix?: string; compact?: boolean; }
-const { lang = "de", idPrefix = "settings", compact = false } = Astro.props;
+import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets } from "../lib/locale-routes.mjs";
+interface Props { lang?: string; idPrefix?: string; compact?: boolean; path?: string; }
+const { lang = "de", idPrefix = "settings", compact = false, path = Astro.url.pathname } = Astro.props;
 const t = {
   de: {
     appearance: "Darstellung", appearanceHelp: "Wählt das Farbschema. „System“ folgt deiner Geräteeinstellung.",
@@ -84,16 +85,12 @@ const t = {
   }
 }[lang] || (t as any).de;
 
-const languages = [
-  { code:"de", label:"Deutsch", href:"/einstellungen/" },
-  { code:"en", label:"English", href:"/en/settings/" },
-  { code:"fr", label:"Français", href:"/fr/settings/" },
-  { code:"tr", label:"Türkçe", href:"/tr/settings/" },
-  { code:"es", label:"Español", href:"/es/settings/" },
-  { code:"it", label:"Italiano", href:"/it/settings/" },
-  { code:"pl", label:"Polski", href:"/pl/settings/" },
-  { code:"pt", label:"Português", href:"/pt/settings/" },
-];
+const localeTargets = getLocaleTargets(path).targets;
+const languages = ALL_LOCALES.map((code) => ({
+  code,
+  label: LOCALE_LABELS[code],
+  href: localeTargets[code],
+}));
 const sliderId = idPrefix + "-text-size";
 const previewId = idPrefix + "-text-preview";
 const textValueId = idPrefix + "-text-value";
