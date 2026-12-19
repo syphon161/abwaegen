@@ -58,3 +58,16 @@ html.dark .mobile-tabbar{box-shadow:none;border-top-color:var(--color-border)}
 .menu-action-compact[data-text-size]{min-width:40px;justify-content:center}
 .menu-action-compact.is-active,.menu-action-compact[aria-pressed="true"]{background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-accent)}
 .settings-menu .menu-link{padding:4px 2px;font-size:.78rem}
+
+/* Clear clickable entry cards */
+.module-grid>.explore-card{cursor:pointer;position:relative}
+.module-grid>.explore-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.module-grid>.explore-card:hover,.module-grid>.explore-card:focus-visible{background:var(--color-bg-muted);border-color:color-mix(in srgb,var(--card-accent) 35%, var(--color-border-strong));box-shadow:0 8px 20px #00000010;transform:translateY(-3px)}
+.module-grid>.explore-card:hover h3,.module-grid>.explore-card:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
+.module-grid>.explore-card>b{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;color:var(--color-text-muted);font-size:1rem;transition:transform .18s ease,color .18s ease,background-color .18s ease}
+.module-grid>.explore-card:hover>b,.module-grid>.explore-card:focus-visible>b{transform:translateX(6px);color:var(--color-text)}
+.module-grid>.explore-card .card-preview{transition:color .18s ease,border-color .18s ease}
+.module-grid>.explore-card:hover .card-preview,.module-grid>.explore-card:focus-visible .card-preview{color:var(--color-text-soft);border-color:color-mix(in srgb,var(--card-accent) 35%, var(--color-border))}
+@media (prefers-reduced-motion:reduce){
+  .module-grid>.explore-card,.module-grid>.explore-card>b{transition:none !important;transform:none !important}
+}
