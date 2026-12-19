@@ -1,0 +1,278 @@
+---
+import Base from "../../layouts/Base.astro";
+import parties from "../../data/parties.json";
+import btw from "../../data/btw2025.json";
+import landtagswahlen from "../../data/landtagswahlen.json";
+import landesData from "../../data/landesparteien.json";
+import topicsData from "../../data/topics.json";
+
+
+const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
+const noDataLabel = "no data";
+function btwFor(id) {
+  const keys = btwKeyMap[id] || [];
+  let national = null;
+  if (id === "cdu-csu") {
+    const v = btw.national?.["CDU/CSU"];
+    national = (typeof v === "number" && Number.isFinite(v)) ? +v.toFixed(1) : null;
+  } else if (keys.length) {
+    let found = false;
+    let sum = 0;
+    for (const k of keys) {
+      const v = btw.national?.[k];
+      if (typeof v === "number" && Number.isFinite(v)) { found = true; sum += v; }
+    }
+    national = found ? +sum.toFixed(1) : null;
+  }
+  const byState = (btw.states||[]).map(s => {
+    let found = false;
+    let sum = 0;
+    for (const k of keys) {
+      const v = (s.results||{})[k];
+      if (typeof v === "number" && Number.isFinite(v)) { found = true; sum += v; }
+    }
+    return {state:s.name, value: found ? +sum.toFixed(1) : null};
+  });
+  return {national, byState};
+}
+const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.de, simple: t.simple.en || t.simple.de, sourceLabel: t.sourceLabel, sourceUrl: t.sourceUrl }));
+---
+<Base lang="pt" title="Partidos - Abwägen" description="Partido profiles compared by the same criteria with sources." active="parteien" altDe="/parteien/" altEn="/en/parties/" altPt="/pt/parties/">
+  <section class="page-hero">
+    <p class="kicker">Partidos</p>
+    <h1>Programs in<br><em>the same grid.</em></h1>
+    <p class="dek">Same topics, same questions for all: What's the position? What does it cost? Is it feasible? What argues against it? What does a fact-check note say? Always with source.</p>
+    <div class="page-meta">
+      <span class="badge">15 parties</span>
+      <span class="badge">Criterion: &gt;0.5% in at least one state election</span>
+      <span class="badge">{topics.length} topics</span>
+    </div>
+      <div class="actions print-actions">
+      <button type="button" class="btn" data-print="page">Print / PDF</button>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice">
+      <strong>Important:</strong> Summaries are an entry point, not a rating and not a substitute for the program. Costs/financing are often only partly specified - where unclear, that is stated. Check the primary source.
+      <br /><br />
+      <strong>Small-party criterion:</strong> parties included reached at least 0.5% in at least one state election (or above). Historically banned parties (e.g. KPD, banned 1956) are not listed as selectable options. For some small parties, source depth/program detail is thinner - shown openly.
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Short overview</h2>
+    <div class="grid-2">
+      {parties.map((p) => (
+        <article class="card" style={''}>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+            <h3>{p.name}</h3>
+            
+          </div>
+          <p>{p.overview}</p>
+          <p class="small muted">Fonte: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+          {p.sourceWarning && <p class="small note-warn">Fonte note: {p.sourceWarning}</p>}
+          (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
+            <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>
+            <p class="small" style="margin:0;">{p.id==='afd' ? "Germany's Federal Office for the Protection of the Constitution (BfV) classified the AfD as a confirmed right-wing extremist endeavour on 2025-05-02 (federal party level). The BfV cited, among other things, an ethnicity-based concept of the people it considers incompatible with the free democratic basic order. The AfD has taken legal action against earlier classifications; the legal status may change through court decisions. This label reflects the authority's classification, not Abwägen's own assessment." : "Die Heimat (formerly NPD) is classified by Germany's Federal Office for the Protection of the Constitution (BfV) as a right-wing extremist party/endeavour. On Abwägen, its programme is linked only as evidence of the party's own positions, not as a neutral factual source. This label reflects the authority's classification, not Abwägen's own assessment."}</p>
+            <p class="small muted" style="margin:8px 0 0 0;">Fonte: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
+          </div>}`
+          {(() => { const r = btwFor(p.id); return (
+            <details class="result-box">
+              <summary>Eleição results (Federal election 2025, second vote)</summary>
+              <p class="small muted" style="margin-top:8px;">National: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Fonte: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (official final result, 2025-02-23)</p>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table class="tbl">
+                  <thead><tr><th>State</th><th>Resultado</th></tr></thead>
+                  <tbody>
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1) + " %"}</td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="small muted" style="margin-top:8px;">Nãote: Second-vote shares. CDU/CSU combined nationally (CSU only in Bavaria, CDU in other states).</p>
+            </details>
+
+            <details class="result-box ltw-box">
+              <summary>Last state election by state (official source)</summary>
+              <p class="small muted" style="margin-top:8px;">Last state election per state with a link to the official result source. For party-specific percentages, use the linked official state election authority (authoritative source).</p>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table class="tbl">
+                  <thead><tr><th>State</th><th>Eleição</th><th>Data</th><th>Official source</th></tr></thead>
+                  <tbody>
+                    {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          ); })()}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="content section-divider-top" id="vergleich" data-compare-root>
+    <div class="section-index"><span>Comparar</span><span>2 to 3 parties</span></div>
+    <h2 class="section-heading">Comparison mode</h2>
+    <p class="small muted" style="max-width:900px;">Select 2 to 3 parties. You see the same fields side by side in the same grid. Não rating, no recommendation.</p>
+    <div class="compare-picker" id="compare-picker" aria-label="Select parties to compare">
+      {parties.map((p) => (
+        <label class="compare-pick">
+          <input type="checkbox" name="compare-party" value={p.id} />
+          <span>{p.name}</span>
+        </label>
+      ))}
+    </div>
+    <p class="small muted" id="compare-hint" aria-live="polite">Please select 2 to 3 parties.</p>
+    <div class="compare-grid" id="compare-grid" data-cols="2" aria-live="polite"></div>
+  </section>
+
+  <script define:vars={{ parties, topics, L: {"hint":"Please select 2 to 3 parties.","max":"Maximum 3 parties at once. Remove one selection first.","overview":"Visão geral","program":"Program / primary source","no":"Não entry.","source":"Fonte","pos":"Position","costs":"Costs / financing","feas":"Feasibility","crit":"Criticism / counterarguments","fact":"Fact-check note","topics":"Temas"} }}>
+    (() => {
+      const picker = document.getElementById('compare-picker');
+      const grid = document.getElementById('compare-grid');
+      const hint = document.getElementById('compare-hint');
+      if (!picker || !grid || !hint) return;
+      const boxes = Array.from(picker.querySelectorTudo('input[name="compare-party"]'));
+      const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      function selected() {
+        const ids = boxes.filter(b => b.checked).map(b => b.value);
+        return parties.filter(p => ids.includes(p.id));
+      }
+      function render() {
+        const sel = selected();
+        grid.innerHTML = '';
+        grid.dataset.cols = String(Math.max(2, sel.length || 2));
+        if (sel.length < 2) { hint.textContent = L.hint; return; }
+        if (sel.length > 3) { hint.textContent = L.max; return; }
+        hint.textContent = sel.length + ' / 3';
+        grid.innerHTML = sel.map((p) => {
+          const topicBlocks = topics.map((t) => {
+            const d = (p.topics && p.topics[t.id]) || {};
+            const src = d.source || p.programUrl || '#';
+            return '<details class="compare-topic">' +
+              '<summary>' + esc(t.label) + '</summary>' +
+              '<div class="compare-block" style="border-top:0;padding-top:0;margin-top:0">' +
+                '<dl>' +
+                  '<dt>' + L.pos + '</dt><dd>' + esc(d.position || L.no) + '</dd>' +
+                  '<dt>' + L.costs + '</dt><dd>' + esc(d.costs || L.no) + '</dd>' +
+                  '<dt>' + L.feas + '</dt><dd>' + esc(d.feasibility || L.no) + '</dd>' +
+                  '<dt>' + L.crit + '</dt><dd>' + esc(d.criticism || L.no) + '</dd>' +
+                  '<dt>' + L.fact + '</dt><dd>' + esc(d.factcheck || L.no) + '</dd>' +
+                  '<dt>' + L.source + '</dt><dd><a class="inline" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">' + esc(L.program) + '</a></dd>' +
+                '</dl>' +
+              '</div>' +
+            '</details>';
+          }).join('');
+          return '<article class="compare-col">' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<p class="compare-muted">' + esc(p.short || '') + '</p>' +
+            '<div class="compare-block"><h4>' + L.overview + '</h4><p>' + esc(p.overview || L.no) + '</p></div>' +
+            '<div class="compare-block"><h4>' + L.program + '</h4><p><a class="inline" href="' + esc(p.programUrl || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(p.program || p.programUrl || L.no) + '</a></p></div>' +
+            '<div class="compare-block"><h4>' + L.topics + '</h4>' + topicBlocks + '</div>' +
+          '</article>';
+        }).join('');
+      }
+      picker.addEventListener('change', (e) => {
+        const checked = boxes.filter(b => b.checked);
+        if (checked.length > 3 && e.target && e.target.checked) {
+          e.target.checked = false;
+          hint.textContent = L.max;
+          return;
+        }
+        render();
+      });
+      render();
+    })();
+  </script>
+
+  <section class="content">
+    <h2 class="section-title">Temas in detail</h2>
+    <p class="small muted" style="margin-bottom:18px;">Same fields for each party per topic: position, costs/financing, feasibility, criticism/counterarguments, fact-check note. (Content notes are based on German primary sources.)</p>
+    <div class="stack">
+      {topics.map((t, i) => (
+        <details class="card" open={i === 0}>
+          <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">{t.label}</summary>
+          <div class="stack" style="margin-top:16px;">
+            <div class="notice" style="margin:0 0 8px 0;">
+              <p style="margin:0 0 6px 0;"><strong>Simply explained</strong></p>
+              <p class="small" style="margin:0;">{t.simple}</p>
+              <p class="small muted" style="margin:8px 0 0 0;">Fonte: <a class="inline" href={t.sourceUrl} target="_blank" rel="noopener noreferrer">{t.sourceLabel}</a></p>
+            </div>
+            {parties.map((p) => {
+              const d = p.topics?.[t.id] || {};
+              return (
+                <article style="padding-top:14px;border-top:1px solid var(--color-border);">
+                  <h3 style="margin-bottom:8px;">{p.name}</h3>
+                  <dl class="kv">
+                    <dt>Position</dt><dd>{d.position || "Não entry."}</dd>
+                    <dt>Costs / financing</dt><dd>{d.costs || "Não entry."}</dd>
+                    <dt>Feasibility</dt><dd>{d.feasibility || "Não entry."}</dd>
+                    <dt>Criticism / counterarguments</dt><dd>{d.criticism || "Não entry."}</dd>
+                    <dt>Fact-check note</dt><dd>{d.factcheck || "Não entry."}</dd>
+                    <dt>Fonte</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / primary source</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Fonte note: {d.sourceWarning}</div>}</dd>
+                  </dl>
+                </article>
+              );
+            })}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+
+  <section class="content section-divider-top">
+    <div class="section-index" id="state-level"><span>State level</span><span>Choose a state</span></div>
+    <h2 class="section-heading">State parties &amp; state election programs</h2>
+    <p class="small muted" style="max-width:900px;">Select a state. You will see each party’s state branch/program link (source) and a note on differences from the federal program. Campaign focus points are shown only as verifiable/source-linked notes where no solid summary is available.</p>
+
+    <div class="field" style="margin:14px 0;max-width:420px;">
+      <label for="state-select">State</label>
+      <select id="state-select">
+        {landesData.states.map((s) => <option value={s}>{s}</option>)}
+      </select>
+    </div>
+
+    <div id="state-party-list" class="stack">
+      {parties.map((p) => (
+        <article class="card state-party-card" data-party={p.id}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:8px;"><span class="badge">{p.name}</span><span class="badge state-name-badge"></span></div>
+          <p class="small"><strong>State branch / program:</strong> <a class="inline state-lv-link" href="#" target="_blank" rel="noopener noreferrer">Official page</a></p>
+          <p class="small"><strong>Difference from federal program:</strong> <span class="state-diff muted">Nãot assessed generically. Please check the linked state program/position paper.</span></p>
+          <p class="small"><strong>Campaign focus points (last state election):</strong> <span class="state-campaign muted">See the linked state program and official election pages (no unsubstantiated summary).</span></p>
+          <p class="small muted state-note"></p>
+        </article>
+      ))}
+    </div>
+    <p class="footer-note">Nãote: State branches may be independent. The linked official state programs/pages are authoritative. Não voting recommendation.</p>
+  </section>
+
+  <script is:inline define:vars={{ landesData }}>
+    (() => {
+      const sel = document.getElementById('state-select');
+      const cards = Array.from(document.querySelectorTudo('.state-party-card'));
+      if (!sel) return;
+      function render() {
+        const state = sel.value;
+        cards.forEach((card) => {
+          const pid = card.getAttribute('data-party');
+          const p = (landesData.parties || {})[pid];
+          const entry = p && p.byState ? p.byState[state] : null;
+          const badge = card.querySelector('.state-name-badge');
+          const link = card.querySelector('.state-lv-link');
+          const note = card.querySelector('.state-note');
+          const diff = card.querySelector('.state-diff');
+          const camp = card.querySelector('.state-campaign');
+          if (badge) badge.textContent = state;
+          if (link) { link.href = entry ? entry.lv : '#'; link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : '-'; }
+          if (note) note.textContent = entry && entry.note ? entry.note : '';
+          if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Nãot assessed generically. Please check the linked state program/position paper.';
+          if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'See the linked state program and official election pages (no unsubstantiated summary).';
+        });
+      }
+      sel.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</Base>

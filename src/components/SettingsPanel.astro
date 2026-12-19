@@ -63,7 +63,7 @@ const t = {
     preview:"Anteprima: il testo apparirà così.",
   },
   pl: {
-    appearance:"Wygląd", appearanceHelp:"Wybiera motyw kolorów. „System” korzysta z ustawienia urządzenia.",
+    appearance:"Wygląd", appearanceHelp:"Wybiera motyw kolorów. \"System\" korzysta z ustawienia urządzenia.",
     light:"Jasny", dark:"Ciemny", system:"System",
     textSize:"Rozmiar tekstu", textSizeHelp:"Ustawia rozmiar tekstu od 100% do 150%. Podgląd zmienia się od razu.",
     contrast:"Wysoki kontrast", contrastHelp:"Zwiększa kontrast dla lepszej czytelności.",
@@ -71,8 +71,18 @@ const t = {
     reset:"Resetuj", resetHelp:"Przywraca wygląd, rozmiar tekstu, kontrast i animacje do domyślnych.",
     language:"Język", languageHelp:"Wybiera język interfejsu. Pokazywane są tylko istniejące tłumaczenia.",
     preview:"Podgląd: tak będzie wyglądał tekst.",
+  },
+  pt: {
+    appearance:"Aspeto", appearanceHelp:"Escolhe o esquema de cores. \"Sistema\" segue a definição do teu dispositivo.",
+    light:"Claro", dark:"Escuro", system:"Sistema",
+    textSize:"Tamanho do texto", textSizeHelp:"Define o tamanho do texto de 100% a 150%. A pré-visualização muda de imediato.",
+    contrast:"Alto contraste", contrastHelp:"Aumenta o contraste para melhor legibilidade.",
+    motion:"Menos animação", motionHelp:"Reduz movimentos e transições.",
+    reset:"Repor", resetHelp:"Repõe aspeto, tamanho do texto, contraste e animação para os valores predefinidos.",
+    language:"Idioma", languageHelp:"Escolhe o idioma da interface. Só são mostradas traduções existentes.",
+    preview:"Pré-visualização: o texto vai aparecer assim.",
   }
-}[lang] || t.de;
+}[lang] || (t as any).de;
 
 const languages = [
   { code:"de", label:"Deutsch", href:"/einstellungen/" },
@@ -82,6 +92,7 @@ const languages = [
   { code:"es", label:"Español", href:"/es/settings/" },
   { code:"it", label:"Italiano", href:"/it/settings/" },
   { code:"pl", label:"Polski", href:"/pl/settings/" },
+  { code:"pt", label:"Português", href:"/pt/settings/" },
 ];
 const sliderId = idPrefix + "-text-size";
 const previewId = idPrefix + "-text-preview";

@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base lang="pt" title="Acessibilidade - Abwägen" description="Acessibilidade statement and current status." altDe="/barrierefreiheit/" altEn="/en/accessibility/" altPt="/pt/accessibility/">
+  <section class="page-hero">
+    <p class="kicker">ACCESS</p>
+    <h1>Acessibilidade.</h1>
+    <p class="dek">Abwägen should be usable for as many people as possible. This page shows the current status and known limitations.</p>
+  </section>
+  <section class="content prose">
+    <h2>Estado (internal review, 2026-12-18)</h2>
+    <p>The baseline is WCAG 2.2 (Level AA) and BITV 2.0 where applicable. An internal review was done; a full external audit is still pending.</p>
+
+    <h2>Implemented / checked</h2>
+    <ul>
+      <li>Skip link to main content is present and visible on focus.</li>
+      <li>Landmarks and structure: header, navigation, main (id="main"), footer, clear headings.</li>
+      <li>Keyboard operation: links/buttons/FAQ (native details/summary), menus and mobile menu button are keyboard operable.</li>
+      <li>Visible focus: consistent :focus-visible outlines for interactive elements.</li>
+      <li>Contrast: core text/UI colors target WCAG AA (light/dark), plus a high-contrast mode in settings.</li>
+      <li>Text size adjustable (A-/A/A+); dark mode follows system setting by default.</li>
+      <li>Reduced motion: animations/transitions respect prefers-reduced-motion.</li>
+      <li>Images: informative images have alt text (e.g. scale), decorative icons are aria-hidden.</li>
+      <li>Idioma: page lang attribute set; language switcher available.</li>
+    </ul>
+
+    <h2>Known limitations</h2>
+    <ul>
+      <li>Não full external WCAG/BITV audit yet.</li>
+      <li>Some data-heavy pages still contain untranslated body text in some locales.</li>
+      <li>Acessibilidade reports are prioritized and fixed transparently.</li>
+    </ul>
+
+    <h2>Report an issue</h2>
+    <p>Report a barrier: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> or use the <a href="/pt/corrections/">corrections page</a>.</p>
+  </section>
+</Base>

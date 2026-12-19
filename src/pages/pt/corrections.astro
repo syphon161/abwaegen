@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import changelog from "../../data/changelog.json";
+const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base lang="pt" title="Correções & Feedback - Abwägen" description="Report errors, give feedback, view changelog." altDe="/korrekturen/" altEn="/en/corrections/" altPt="/pt/corrections/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENCY</p>
+    <h1>Correções are<br><em>public.</em></h1>
+    <p class="dek">Não one is perfectly neutral. That's why Abwägen depends on feedback and constructive criticism - so errors, gaps and imbalances can become visible.</p>
+  </section>
+
+  <section class="content">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Report an error or imbalance</h2>
+        <p>The most helpful report includes the page link, a short description, and (if possible) a better primary source.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Open a GitHub issue</a>
+          <a class="btn" href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">View open issues</a>
+        </div>
+        <p class="footer-note">GitHub is preferred because reports stay public and traceable.</p>
+      </div>
+      <div class="card">
+        <h2>Why feedback matters</h2>
+        <ul class="list-clean">
+          <li><strong>Verifiability needs review.</strong> Fontes can be misread.</li>
+          <li><strong>Selection can be skewed.</strong> Mesmas regras don't prevent every gap.</li>
+          <li><strong>Criticism improves the project.</strong> Substantive objections are welcome.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="card">
+      <h2>Contacto</h2>
+      <p class="small muted">For traceable public feedback, GitHub is preferred. Alternatively, this form opens an email draft in your mail app (to the address listed in the imprint once set).</p>
+      <form id="contact-form" class="stack" style="margin-top:14px;">
+        <div class="field"><label for="name">Name (optional)</label><input id="name" name="name" type="text" autocomplete="name" /></div>
+        <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="page">Affected page / link (optional)</label><input id="page" name="page" type="text" placeholder="e.g. /pt/parties/" /></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="What did you notice? If possible, include a source."></textarea></div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Send message</button>
+          <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Use GitHub issue instead</a>
+        </div>
+        <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Changelog</h2>
+    <div class="stack">
+      {sorted.map((entry) => (
+        <article class="card">
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{entry.date}</span><span class="tag">{entry.type}</span><span class="tag">{entry.area}</span>
+            <span class={`status-pill ${entry.status === 'veröffentlicht' ? 'done' : 'open'}`}>{entry.status === 'veröffentlicht' ? 'published' : entry.status}</span>
+          </div>
+          <h3>{entry.title}</h3>
+          <p>{entry.details}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const subject = encodeURIComponent('Abwägen feedback: ' + (data.get('page') || 'General'));
+      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nEmail: ' + (data.get('email')||'-') + '\nPage/source: ' + (data.get('page')||'-') + '\n\nMessage:\n' + (data.get('message')||''));
+      window.location.href = 'mailto:kontakt@abwaegen.de?subject=' + subject + '&body=' + body;
+      if (status) status.textContent = 'Your mail app should open a draft now. If no recipient is configured yet, add the address from the imprint or use GitHub Issues.';
+    });
+  </script>
+</Base>
