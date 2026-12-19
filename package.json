@@ -18,7 +18,8 @@
     "summarize:programme": "node scripts/summarize-programme.mjs",
     "check:ki": "node scripts/check-ki-summaries.mjs",
     "check:links:internal": "node scripts/check-internal-links.mjs",
-    "check:locale": "node scripts/check-locale-parity.mjs"
+    "check:locale": "node scripts/check-locale-parity.mjs",
+    "check:headings": "node scripts/check-headings.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",
