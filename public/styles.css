@@ -162,3 +162,9 @@ main:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
   .search-link{flex-direction:column;gap:8px}
   .search-kbd{display:none}
 }
+
+/* Share button */
+.share-btn{position:relative}
+.share-feedback{position:absolute;top:calc(100% + 8px);right:0;background:var(--color-text);color:var(--color-bg);padding:6px 8px;font-size:.68rem;line-height:1.2;white-space:nowrap;border-radius:4px;opacity:0;transform:translateY(-2px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.share-feedback.is-visible{opacity:1;transform:none}
+@media (max-width:900px){.share-feedback{right:auto;left:50%;transform:translate(-50%,-2px)}.share-feedback.is-visible{transform:translate(-50%,0)}}
