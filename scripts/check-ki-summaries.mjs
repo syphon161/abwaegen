@@ -80,9 +80,14 @@ async function checkProgramme(errors, warnings, biasWords) {
         totalChars += text.length;
         totalStatements += 1;
 
-        // page number required
-        const hasPage = /\bS\.\s*\d{1,4}\b/i.test(text) || Number.isFinite(Number(st?.page));
-        if (!hasPage) pushErr(errors, `${loc}: Seitenangabe fehlt ("S. <n>").`);
+        // page number belongs to the "page" field only
+        const pageNum = Number(st?.page);
+        if (!Number.isInteger(pageNum) || pageNum <= 0) {
+          pushErr(errors, `${loc}: Seitenangabe im Feld "page" fehlt oder ist ungültig.`);
+        }
+        if (/\b(?:S\.|Seite)\s*\d{1,4}\b/i.test(text)) {
+          pushErr(errors, `${loc}: Seitenzahl darf nicht im Text stehen (nur im Feld "page").`);
+        }
 
         // source reference required (program file / party program)
         if (!normalize(party.programFile) && !normalize(st?.source)) {
@@ -93,8 +98,16 @@ async function checkProgramme(errors, warnings, biasWords) {
         const biasHits = findBiasHits(text, biasWords);
         if (biasHits.length > 0) pushErr(errors, `${loc}: wertende Wörter gefunden (${biasHits.join(', ')}): "${text}"`);
 
-        // max length guard (same frame)
-        if (text.length > 260) pushErr(errors, `${loc}: Aussage zu lang (${text.length} Zeichen, max 260 inkl. Seitenangabe).`);
+        // cleaned statement + max length guard
+        if (text.length > 220) pushErr(errors, `${loc}: Aussage zu lang (${text.length} Zeichen, max 220).`);
+        if (/…|\.{3,}/.test(text)) pushErr(errors, `${loc}: abgeschnittene Aussage (Auslassungszeichen) gefunden.`);
+        if (/^(?:[-–—•·]\s*)?\d{1,4}\s*[-–—]/.test(text)) pushErr(errors, `${loc}: führender Seitenmarker im Text gefunden.`);
+        if (!/^[„“»"'(]?[\p{Lu}]/u.test(text) || !/[.!?]["“”')\]]?$/u.test(text)) {
+          pushErr(errors, `${loc}: Satz beginnt/endet nicht an einer Satzgrenze.`);
+        }
+        if (/\p{L}-\s+(?!(?:und|oder|sowie|bzw|beziehungsweise|bis|als|wie|aber|doch|denn|sondern)\b)\p{Ll}/u.test(text) || /www\.|main\s*menu|skip\s+to\s+content|zum\s+seitenanfang/i.test(text)) {
+          pushErr(errors, `${loc}: Silbentrennung/Web-Artefakt im Text gefunden.`);
+        }
       }
 
       // "Nicht behandelt" must be explicit when no statements
@@ -126,7 +139,9 @@ async function checkProgramme(errors, warnings, biasWords) {
     for (const s of withContent) {
       const charRatio = avgChars > 0 ? s.totalChars / avgChars : 1;
       const stmtRatio = avgStmts > 0 ? s.totalStatements / avgStmts : 1;
-      if (charRatio < 0.5 || charRatio > 1.8) {
+      if (charRatio < 0.4 || charRatio > 1.8) {
+        // Lower bound allows legitimately short-sentence programmes (e.g. Leichte Sprache)
+        // while statement count is balanced separately below.
         pushErr(errors, `programme ${s.id}: Textlänge auffällig (${s.totalChars} Zeichen, Ø ${Math.round(avgChars)}; Verhältnis ${charRatio.toFixed(2)}).`);
       }
       if (stmtRatio < 0.5 || stmtRatio > 1.8) {
