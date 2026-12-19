@@ -4,6 +4,7 @@ import parties from "../../data/parties.json";
 import btw from "../../data/btw2025.json";
 import landtagswahlen from "../../data/landtagswahlen.json";
 import landesData from "../../data/landesparteien.json";
+import topicsData from "../../data/topics.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
@@ -16,14 +17,7 @@ function btwFor(id) {
   });
   return {national, byState};
 }
-const topics = [
-  { id: "wirtschaft", label: "Economy & budget" },
-  { id: "migration", label: "Migration" },
-  { id: "klima", label: "Climate & energy" },
-  { id: "soziales", label: "Social policy" },
-  { id: "sicherheit", label: "Security" },
-  { id: "wohnen", label: "Housing & construction" },
-];
+const topics = topicsData.map((t) => ({ id: t.id, label: t.label.es || t.label.de, simple: t.simple.es || t.simple.de, sourceLabel: t.sourceLabel, sourceUrl: t.sourceUrl }));
 ---
 <Base lang="es" title="Partidos - Abwägen" description="Perfiles de partidos comparados con los mismos criterios y fuentes." active="parteien" altDe="/parteien/" altEn="/en/parties/">
   <section class="page-hero">
@@ -182,6 +176,11 @@ const topics = [
         <details class="card" open={i === 0}>
           <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">{t.label}</summary>
           <div class="stack" style="margin-top:16px;">
+            <div class="notice" style="margin:0 0 8px 0;">
+              <p style="margin:0 0 6px 0;"><strong>Explicado de forma simple</strong></p>
+              <p class="small" style="margin:0;">{t.simple}</p>
+              <p class="small muted" style="margin:8px 0 0 0;">Fuente: <a class="inline" href={t.sourceUrl} target="_blank" rel="noopener noreferrer">{t.sourceLabel}</a></p>
+            </div>
             {parties.map((p) => {
               const d = p.topics?.[t.id] || {};
               return (
