@@ -178,3 +178,8 @@
 .bento-card .bento-cta svg{width:16px;height:16px;display:block;flex:0 0 auto}
 html.dark .hero-balance-wrap .balance{filter:brightness(0) invert(1) opacity(.86) drop-shadow(0 14px 24px rgba(0,0,0,.2))}
 html.dark .hero-balance-wrap{background:linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 8%, var(--color-bg-muted)) 0%, var(--color-bg-muted) 100%)}
+
+/* Locale staleness notice */
+.stale-notice-wrap{max-width:var(--max);margin:0 auto;padding:20px var(--space-5) 0}
+.stale-notice{margin:0}
+@media (width<=760px){.stale-notice-wrap{padding:16px 18px 0}}
