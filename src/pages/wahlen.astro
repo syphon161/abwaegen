@@ -71,6 +71,8 @@ const mapStates = deMap.states.map(s => {
   const leader = btwState?.leader || {name:'offen', value:0};
   const resultParties = (last && last.result && last.result.parties) ? last.result.parties : null;
   const turnout = (last && last.result && last.result.turnoutPct) || null;
+  const landtagLeaderEntry = resultParties ? Object.entries(resultParties).sort((a,b)=>(b[1]??-1)-(a[1]??-1))[0] : null;
+  const landtagLeader = landtagLeaderEntry ? { name: landtagLeaderEntry[0], value: landtagLeaderEntry[1] } : {name:'offen', value:0};
   const resultSource = (last && last.result && last.result.sourceUrl) ? {url:last.result.sourceUrl, label: last?.source?.label || ltw.sourceLabel || 'Quelle', date:last.result.sourceDate||null} : (last?.source || (ltw.sourceUrl ? {url:ltw.sourceUrl,label:ltw.sourceLabel} : null));
   const nextSource = (next?.source) || (ltw.sourceUrl ? {url:ltw.sourceUrl,label:ltw.sourceLabel} : null);
   const gov = ltw.government || {};
@@ -81,6 +83,7 @@ const mapStates = deMap.states.map(s => {
     lastDate, lastStatus, lastName: last?.name || ltw.name || null,
     resultParties, turnout, resultSource,
     btwLeader: leader.name, btwLeaderValue: leader.value,
+    landtagLeader: landtagLeader.name, landtagLeaderValue: landtagLeader.value,
     landesregierung: gov.coalition || 'nicht im Datensatz hinterlegt',
     landesregierungHead: gov.head || 'nicht im Datensatz hinterlegt',
     landesregierungSource: gov.sourceUrl || statePortals[s.name] || null,
@@ -121,7 +124,8 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     <div class="map-controls card" role="group" aria-label="Kartenansicht">
       <span class="small muted" style="font-weight:600;">Färbung:</span>
       <button type="button" class="compare-chip" data-map-mode="next" aria-pressed="false">Nächste Wahl</button>
-      <button type="button" class="compare-chip is-active" data-map-mode="leader" aria-pressed="true">Stärkste Kraft je Bundesland (BTW 2025)</button>
+      <button type="button" class="compare-chip is-active" data-map-mode="leader" aria-pressed="true">Stärkste Kraft (Bundestag 2025)</button>
+      <button type="button" class="compare-chip" data-map-mode="landtag" aria-pressed="false">Stärkste Kraft (Landtagswahl)</button>
       <span class="small muted map-controls-note" id="map-mode-note">Farben kennzeichnen die stärkste Partei (BTW 2025, Zweitstimme) zur Orientierung.</span>
     </div>
 
@@ -149,6 +153,8 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
                     {legendNext.map((l) => <span class="legend-item" data-legend="next" hidden><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
           {legendLeader.map((l) => <span class="legend-item" data-legend="leader"><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
           <span class="legend-item" data-legend="leader"><i class="dot" style="background:#CFCBC4"></i>Sonstige / offen</span>
+          {legendLeader.map((l) => <span class="legend-item" data-legend="landtag" hidden><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
+          <span class="legend-item" data-legend="landtag" hidden><i class="dot" style="background:#CFCBC4"></i>Sonstige / offen</span>
         </div>
         <p class="small muted" style="margin-top:10px;">Kartengrundlage: vereinfachte Geometrie aus offenen Geodaten (isellsoap/deutschlandGeoJSON, ODbL 1.0), lokal eingebettet. Keine externen Anfragen beim Laden.</p>
       </div>
@@ -410,6 +416,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
 
       function colorFor(s) {
         if (mode === 'leader') return leaderPalette[s.btwLeader] || '#CFCBC4';
+        if (mode === 'landtag') return leaderPalette[s.landtagLeader] || '#CFCBC4';
         return bucketColor[s.nextBucket] || '#D8D5CE';
       }
 
@@ -426,8 +433,10 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         });
         const note = document.getElementById('map-mode-note');
         if (note) note.textContent = mode === 'leader'
-          ? 'Farben kennzeichnen die stärkste Partei (BTW 2025, Zweitstimme) zur Orientierung.'
-          : 'Neutrale Kategorienpalette nach Termin-Nähe (keine Parteifarben).';
+          ? 'Farben kennzeichnen die stärkste Partei (Bundestagswahl 2025, Zweitstimme) zur Orientierung.'
+          : (mode === 'landtag'
+            ? 'Farben kennzeichnen die stärkste Partei der letzten Landtagswahl (amtliches Endergebnis; Quelle im Panel).'
+            : 'Neutrale Kategorienpalette nach Termin-Nähe (keine Parteifarben).');
       }
 
       function showTooltip(s, evt) {
