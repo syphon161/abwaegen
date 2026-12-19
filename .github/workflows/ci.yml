@@ -26,14 +26,18 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Build static site
+      - name: Build
+        env:
+          SKIP_LINK_CHECK: "1"
         run: npm run build
+      - name: Lint
+        run: npm run lint:neutrality
+      - name: Link check
+        run: node scripts/check-external-links.mjs
       - name: Test
         run: npm test
       - name: Security audit
         run: npm run audit:security
-      - name: Neutrality lint
-        run: npm run lint:neutrality
       - name: Dependency audit
         run: npm audit --audit-level=high
       - name: Scan source for secrets
