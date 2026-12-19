@@ -399,6 +399,12 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('resize', sync);
 })();
 
+// Print buttons
+document.addEventListener('click', (e) => {
+  const btn = e.target instanceof Element ? e.target.closest('[data-print="page"]') : null;
+  if (btn) window.print();
+});
+
 // Share button (Web Share API + copy fallback, no tracking)
 (() => {
   const btn = document.getElementById('share-toggle');

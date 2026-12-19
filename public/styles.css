@@ -168,3 +168,35 @@ main:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
 .share-feedback{position:absolute;top:calc(100% + 8px);right:0;background:var(--color-text);color:var(--color-bg);padding:6px 8px;font-size:.68rem;line-height:1.2;white-space:nowrap;border-radius:4px;opacity:0;transform:translateY(-2px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
 .share-feedback.is-visible{opacity:1;transform:none}
 @media (max-width:900px){.share-feedback{right:auto;left:50%;transform:translate(-50%,-2px)}.share-feedback.is-visible{transform:translate(-50%,0)}}
+
+/* Print view */
+@media print {
+  :root { --color-bg:#fff; --color-text:#111; --color-text-muted:#444; --color-border:#bbb; }
+  html, body { background:#fff !important; color:#111 !important; }
+  .site-top, .primary-nav, .mobile-tabbar, .back-to-top-fab, .skip, .lang-menu-wrap, #search-toggle, #share-toggle, .nav-toggle, .breadcrumbs, .search-dialog, .share-feedback { display:none !important; }
+  .hero-actions, .print-actions, .actions .btn[data-print], .actions [data-print] { display:none !important; }
+  .actions button:not([data-print]), .actions .btn { display:none !important; }
+  .compass-q input[type="radio"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .masthead { padding:0 0 10px !important; border-bottom:1px solid #999 !important; }
+  .site-footer { padding:16px 0 0 !important; border-top:1px solid #999 !important; }
+  .footer-cols, .footer-bottom .back-to-top { display:none !important; }
+  .footer-top { display:block !important; }
+  .page-hero, .content, .manifesto, .modules-section, .how-it-works, .proof, .faq, .honesty { padding-left:0 !important; padding-right:0 !important; }
+  a[href]::after { content:""; }
+  .card, .notice, .compass-q, .result-bar, .metric-card, .explore-card { break-inside: avoid; page-break-inside: avoid; }
+  .result-bar { border:1px solid #999 !important; background:#eee !important; }
+  .result-bar > span { background:#444 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .btn, button { box-shadow:none !important; }
+  details { break-inside: avoid; }
+  .lead-grid { grid-template-columns:1fr !important; }
+  .balance-panel { display:none !important; }
+  .action-main, .action-secondary { display:none !important; }
+  .table-wrap { overflow:visible !important; }
+  table { min-width:0 !important; width:100% !important; font-size:10pt; }
+  th, td { padding:6px 6px !important; }
+  body { font-size:11pt; line-height:1.5; }
+  h1 { font-size:24pt !important; }
+  h2 { font-size:16pt !important; }
+  h3 { font-size:13pt !important; }
+  @page { margin: 16mm; }
+}
