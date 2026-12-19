@@ -4,6 +4,7 @@ import Icon from "../components/Icon.astro";
 import CiteButton from "../components/CiteButton.astro";
 import SettingsPanel from "../components/SettingsPanel.astro";
 import BrandLockup from "../components/BrandLockup.astro";
+import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState } from "../lib/locale-routes.mjs";
 
 interface Props {
   title: string;
@@ -154,58 +155,25 @@ const copy = {
 const t = copy[lang] || copy.de;
 const nav = t.nav.map(([href,id,label]) => ({href,id,label}));
 
-const pairs: Record<string, Record<Locale,string>> = {
-  "/": {de:"/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/", pt:"/pt/"},
-  "/brief/": {de:"/brief/", en:"/en/brief/", fr:"/fr/brief/", tr:"/tr/brief/", es:"/es/brief/", it:"/it/brief/", pl:"/pl/brief/", pt:"/pt/brief/"},
-  "/wahlen/": {de:"/wahlen/", en:"/en/elections/", fr:"/fr/elections/", tr:"/tr/elections/", es:"/es/elections/", it:"/it/elections/", pl:"/pl/elections/", pt:"/pt/elections/"},
-  "/parteien/": {de:"/parteien/", en:"/en/parties/", fr:"/fr/parties/", tr:"/tr/parties/", es:"/es/parties/", it:"/it/parties/", pl:"/pl/parties/", pt:"/pt/parties/"},
-  "/argumente/": {de:"/argumente/", en:"/en/arguments/", fr:"/fr/arguments/", tr:"/tr/arguments/", es:"/es/arguments/", it:"/it/arguments/", pl:"/pl/arguments/", pt:"/pt/arguments/"},
-  "/wahlkompass/": {de:"/wahlkompass/", en:"/en/compass/", fr:"/fr/compass/", tr:"/tr/compass/", es:"/es/compass/", it:"/it/compass/", pl:"/pl/compass/", pt:"/pt/compass/"},
-  "/regeln/": {de:"/regeln/", en:"/en/rules/", fr:"/fr/rules/", tr:"/tr/rules/", es:"/es/rules/", it:"/it/rules/", pl:"/pl/rules/", pt:"/pt/rules/"},
-  "/charta/": {de:"/charta/", en:"/en/charter/", fr:"/fr/rules/", tr:"/tr/rules/", es:"/es/rules/", it:"/it/rules/", pl:"/pl/rules/", pt:"/pt/charter/"},
-  "/methodik/": {de:"/methodik/", en:"/en/method/", fr:"/fr/method/", tr:"/tr/method/", es:"/es/method/", it:"/it/method/", pl:"/pl/method/", pt:"/pt/method/"},
-  "/quellen/": {de:"/quellen/", en:"/en/sources/", fr:"/fr/sources/", tr:"/tr/sources/", es:"/es/sources/", it:"/it/sources/", pl:"/pl/sources/", pt:"/pt/sources/"},
-  "/quellen-blacklist/": {de:"/quellen-blacklist/", en:"/en/source-blacklist/", fr:"/fr/source-blacklist/", tr:"/tr/source-blacklist/", es:"/es/source-blacklist/", it:"/it/source-blacklist/", pl:"/pl/source-blacklist/", pt:"/pt/source-blacklist/"},
-  "/quellen-profile/": {de:"/quellen-profile/", en:"/en/source-profiles/", fr:"/fr/source-profiles/", tr:"/tr/source-profiles/", es:"/es/source-profiles/", it:"/it/source-profiles/", pl:"/pl/source-profiles/", pt:"/pt/source-profiles/"},
-  "/korrekturen/": {de:"/korrekturen/", en:"/en/corrections/", fr:"/fr/corrections/", tr:"/tr/corrections/", es:"/es/corrections/", it:"/it/corrections/", pl:"/pl/corrections/", pt:"/pt/corrections/"},
-  "/datenschutz/": {de:"/datenschutz/", en:"/en/privacy/", fr:"/fr/privacy/", tr:"/tr/privacy/", es:"/es/privacy/", it:"/it/privacy/", pl:"/pl/privacy/", pt:"/pt/privacy/"},
-  "/impressum/": {de:"/impressum/", en:"/en/imprint/", fr:"/fr/imprint/", tr:"/tr/imprint/", es:"/es/imprint/", it:"/it/imprint/", pl:"/pl/imprint/", pt:"/pt/imprint/"},
-  "/barrierefreiheit/": {de:"/barrierefreiheit/", en:"/en/accessibility/", fr:"/fr/accessibility/", tr:"/tr/accessibility/", es:"/es/accessibility/", it:"/it/accessibility/", pl:"/pl/accessibility/", pt:"/pt/accessibility/"},
-  "/ki-transparenz/": {de:"/ki-transparenz/", en:"/en/ai-transparency/", fr:"/fr/ai-transparency/", tr:"/tr/ai-transparency/", es:"/es/ai-transparency/", it:"/it/ai-transparency/", pl:"/pl/ai-transparency/", pt:"/pt/ai-transparency/"},
-  "/neutralitaet/": {de:"/neutralitaet/", en:"/en/neutrality/", fr:"/fr/neutrality/", tr:"/tr/neutrality/", es:"/es/neutrality/", it:"/it/neutrality/", pl:"/pl/neutrality/", pt:"/pt/neutrality/"},
-  "/einstellungen/": {de:"/einstellungen/", en:"/en/settings/", fr:"/fr/settings/", tr:"/tr/settings/", es:"/es/settings/", it:"/it/settings/", pl:"/pl/settings/", pt:"/pt/settings/"},
-  "/politik-check/": {de:"/politik-check/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/", pt:"/pt/"},
-  "/glossar/": {de:"/glossar/", en:"/en/glossary/", fr:"/fr/glossary/", tr:"/tr/glossary/", es:"/es/glossary/", it:"/it/glossary/", pl:"/pl/glossary/", pt:"/pt/glossary/"},
-  "/seitenuebersicht/": {de:"/seitenuebersicht/", en:"/en/site-overview/", fr:"/fr/site-overview/", tr:"/tr/site-overview/", es:"/es/site-overview/", it:"/it/site-overview/", pl:"/pl/site-overview/", pt:"/pt/site-overview/"}
-};
 const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
 const pageUrl = canonical || Astro.url.pathname;
-const current = normalize(pageUrl);
-const findKey = () => {
-  for (const [k,v] of Object.entries(pairs)) {
-    if (Object.values(v).includes(current) || k === current) return k;
-  }
-  return null;
-};
-const key = findKey();
-const urlFor = (l: Locale) => {
-  if (key && pairs[key]) return pairs[key][l];
-  if (lang === l) return current;
-  // fallback: swap prefix
-  if (l === 'de') return current.replace(/^\/(en|fr|tr|es|it|pl|pt)\//,'/').replace(/^\/(en|fr|tr|es|it|pl|pt)$/,'/');
-  if (/^\/(en|fr|tr|es|it|pl|pt)\//.test(current) || /^\/(en|fr|tr|es|it|pl|pt)$/.test(current)) {
-    return current.replace(/^\/(en|fr|tr|es|it|pl|pt)(?=\/|$)/, '/' + l);
-  }
-  return '/' + l + (current.startsWith('/') ? current : '/' + current);
-};
-const deUrl = altDe || urlFor('de');
-const enUrl = altEn || urlFor('en');
-const frUrl = altFr || urlFor('fr');
-const trUrl = altTr || urlFor('tr');
-const esUrl = altEs || urlFor('es');
-const itUrl = altIt || urlFor('it');
-const plUrl = altPl || urlFor('pl');
-const ptUrl = altPt || urlFor('pt');
+const current = normalize(pageUrl.split(/[?#]/)[0]);
+const localeTargets = getLocaleTargets(current).targets;
+const translationState = getPageTranslationState(current, lang);
+const showStaleNotice = lang !== "de" && translationState.stale;
+const languageChoices = ALL_LOCALES.map((code) => ({
+  code,
+  label: LOCALE_LABELS[code],
+  href: localeTargets[code],
+}));
+const deUrl = altDe || localeTargets.de;
+const enUrl = altEn || localeTargets.en;
+const frUrl = altFr || localeTargets.fr;
+const trUrl = altTr || localeTargets.tr;
+const esUrl = altEs || localeTargets.es;
+const itUrl = altIt || localeTargets.it;
+const plUrl = altPl || localeTargets.pl;
+const ptUrl = altPt || localeTargets.pt;
 const localeUrls: Record<Locale,string> = noindex
   ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/',pt:'/pt/'}
   : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl,pt:ptUrl};
@@ -352,7 +320,7 @@ const structuredData = {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <div class="lang-menu settings-menu settings-popover" id="settings-menu" aria-label={t.settings} hidden>
-          <SettingsPanel lang={lang} idPrefix="header" compact={true} />
+          <SettingsPanel lang={lang} idPrefix="header" compact={true} path={current} />
         </div>
       </div>
     </div>
@@ -397,6 +365,11 @@ const structuredData = {
           })}
         </ol>
       </nav>
+    )}
+    {showStaleNotice && (
+      <div class="stale-notice-wrap">
+        <div class="notice stale-notice" role="note" lang="de">Diese Seite ist noch nicht auf dem aktuellen Stand, Deutsch ist maßgeblich.</div>
+      </div>
     )}
     <slot />
   </main>
