@@ -7,6 +7,7 @@ import landtagswahlen from "../../data/landtagswahlen.json";
 import FinanceBlock from "../../components/FinanceBlock.astro";
 import tatenVotes from "../../data/taten/bundestag-21-abstimmungen.json";
 import regierungen from "../../data/taten/regierungsbeteiligungen.json";
+import versprechenData from "../../data/versprechen.json";
 
 export function getStaticPaths() {
   return parties.map((p) => ({ params: { id: p.id }, props: { party: p } }));
@@ -74,6 +75,8 @@ const topVotes = fraction ? voteItems.slice(0,8).map(v => {
   return { title: v.title, date: v.date, result: v.result, source: v.source, majority: fr?.majority || null, counts: fr?.counts || null };
 }) : [];
 const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)', abstain:'Enthalten (Mehrheit)', no_show:'Überwiegend nicht beteiligt', other:'keine Angabe'}[m] || 'keine Angabe');
+const partyPromises = (versprechenData?.items || []).filter((it) => (it.parties||[]).some((name) => name === p.name || (p.id==='cdu-csu' && (name==='CDU/CSU'||name==='CDU'||name==='CSU')) || (p.id==='gruene' && /Gr(ü|u)ne/i.test(name))));
+const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] = (acc[it.status]||0)+1; return acc; }, {});
 ---
 <Base title={`${p.name} - Abw├ñgen`} description={`Parteiprofil ${p.name}: ├£berblick, Programmauszug nach Themen, Wahlergebnisse und Bilanz.`} active="parteien">
   <section class="page-hero">
@@ -253,6 +256,24 @@ const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)'
 
             <h3 style="margin-top:18px;">Eingebrachte Gesetze / Anträge</h3>
             <p class="small muted">Keine belegte, maschinell zugeordnete Übersicht im Datensatz hinterlegt (würde Quellen-URL pro Eintrag erfordern). Lücke offen.</p>
+
+            <h3 style="margin-top:18px;">Versprechen-Tracker (Zusammenfassung)</h3>
+            {partyPromises.length > 0 ? (
+              <div>
+                <p class="small muted">Einträge aus dem Versprechen-Tracker, bei denen diese Partei genannt ist. Status nur nach offenen Kriterien, mit Fundstelle und Belegen.</p>
+                <div class="page-meta" style="margin:8px 0 10px 0;">
+                  {Object.entries(promiseStatusCounts).map(([k,v]) => <span class="badge">{k}: {v}</span>)}
+                </div>
+                <ul class="list-clean">
+                  {partyPromises.slice(0,5).map((it) => (
+                    <li><a class="inline" href="/versprechen/">{it.title}</a> <span class="small muted">- {it.status} ({it.fundstelle?.page || 'Fundstelle keine Angabe'})</span></li>
+                  ))}
+                </ul>
+                <p class="small" style="margin-top:8px;"><a class="inline" href="/versprechen/">Alle Einträge im Versprechen-Tracker</a></p>
+              </div>
+            ) : (
+              <p class="small muted">Keine Einträge im aktuellen Versprechen-Tracker (Startdatensatz: Koalitionsvertrag 2025, CDU/CSU und SPD). <a class="inline" href="/versprechen/">Zum Tracker</a></p>
+            )}
 
             <h3 style="margin-top:18px;">Abstimmverhalten bei großen Abstimmungen (21. Bundestag)</h3>
             {!fraction ? (

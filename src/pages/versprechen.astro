@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import data from "../data/versprechen.json";
+const items = data.items || [];
+const statuses = ["Umgesetzt","Teilweise","In Arbeit","Nicht umgesetzt","Ausdrücklich zurückgenommen"];
+function statusBadge(s){
+  if(s==="Umgesetzt") return "ok";
+  if(s==="Teilweise"||s==="In Arbeit") return "warn";
+  if(s==="Ausdrücklich zurückgenommen"||s==="Nicht umgesetzt") return "danger";
+  return "";
+}
+function fmt(d){ if(!d) return "keine Angabe"; const p=String(d).split("-"); return p.length===3? p[2]+"."+p[1]+"."+p[0]: d; }
+const byStatus = Object.fromEntries(statuses.map(s=>[s, items.filter(i=>i.status===s).length]));
+---
+<Base title="Versprechen-Tracker - Abwägen" description="Wahl- und Koalitionsversprechen: Fundstelle, Status und Belege. Neutral, quellenbasiert, korrigierbar." active="">
+  <section class="page-hero">
+    <p class="kicker">Versprechen-Tracker</p>
+    <h1>Versprechen.<br><em>Belegt nachverfolgt.</em></h1>
+    <p class="dek">Tracker für Wahl- und Koalitionsversprechen von Parteien, die regieren oder regiert haben. Start: Koalitionsvertrag 2025 (CDU/CSU und SPD). Später können Landesregierungen ergänzt werden.</p>
+    <div class="page-meta">
+      <span class="badge">Quellenbasiert</span>
+      <span class="badge">{items.length} Einträge</span>
+      <span class="badge">Stand {fmt(data.meta?.generatedAt)}</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice">
+      <strong>Status-Regeln (offen einsehbar):</strong>
+      <ul class="list-clean" style="margin-top:8px;">
+        {Object.entries(data.meta?.criteria || {}).map(([k,v]) => <li><strong>{k}:</strong> {v}</li>)}
+      </ul>
+      <p class="small muted" style="margin-top:8px;">{data.meta?.note} „Gebrochen“ wird nur als „Ausdrücklich zurückgenommen“ geführt, wenn eine ausdrückliche Rücknahme belegt ist; sonst „Nicht umgesetzt“.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="section-index"><span>Übersicht</span><span>nach Status</span></div>
+    <div class="people-grid" style="margin-bottom:18px;">
+      {statuses.map(s => (
+        <div class="card"><div class="small muted">{s}</div><div style="font-size:1.6rem;font-weight:700;">{byStatus[s]}</div></div>
+      ))}
+    </div>
+
+    <div class="section-index"><span>Einträge</span><span>Fundstelle und Belege</span></div>
+    <div class="stack">
+      {items.map((item) => {
+        const issueTitle = encodeURIComponent(`Versprechen-Check: ${item.id}`);
+        const issueBody = encodeURIComponent(`Eintrag: ${item.title}\nID: ${item.id}\nAktueller Status: ${item.status}\nQuelle/Fundstelle: ${item.fundstelle?.url || ''} (Seite ${item.fundstelle?.page || ''})\n\nWas ist falsch/unvollständig?\n\nBeleg-URL:\nBeleg-Datum:\n`);
+        const issueUrl = `https://github.com/syphon161/abwaegen/issues/new?title=${issueTitle}&body=${issueBody}&labels=korrektur`;
+        return (
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+              <div>
+                <p class="small muted" style="margin:0 0 6px 0;">{item.government} · {item.parties?.join(', ')}</p>
+                <h2 style="margin:0;font-size:1.2rem;">{item.title}</h2>
+              </div>
+              <span class={`badge ${statusBadge(item.status)}`}>{item.status}</span>
+            </div>
+            <p style="margin:10px 0 0 0;">{item.summary}</p>
+
+            <div class="kv-list" style="margin-top:12px;">
+              <div><span>Fundstelle</span><b><a class="inline" href={item.fundstelle?.url} target="_blank" rel="noopener noreferrer">{item.fundstelle?.document || 'Quelle'}</a> ({item.fundstelle?.page || 'Seite keine Angabe'})</b></div>
+              <div><span>Datum (Fundstelle)</span><b>{fmt(item.fundstelle?.date || item.date)}</b></div>
+              <div><span>Status-Kriterium</span><b>{item.statusCriterion || 'keine Angabe'}</b></div>
+              <div><span>Stand (Einordnung)</span><b>{fmt(data.meta?.generatedAt)}</b></div>
+            </div>
+
+            {item.note ? <p class="small muted" style="margin-top:10px;"><strong>Hinweis:</strong> {item.note}</p> : null}
+
+            <details class="details" style="margin-top:12px;">
+              <summary>Belege / Quellen</summary>
+              <ul class="list-clean" style="margin-top:10px;">
+                {(item.evidence || []).map((e) => (
+                  <li><a class="inline" href={e.url} target="_blank" rel="noopener noreferrer">{e.label || e.url}</a>{e.date ? <span class="small muted"> (Stand/Abruf: {fmt(e.date)})</span> : <span class="small muted"> (Stand/Abruf: keine Angabe)</span>}</li>
+                ))}
+              </ul>
+            </details>
+
+            <p style="margin-top:12px;"><a class="btn" href={issueUrl} target="_blank" rel="noopener noreferrer">Fehler melden</a></p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</Base>
