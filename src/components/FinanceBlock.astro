@@ -14,11 +14,11 @@ const cls = status === "beziffert" ? "finance-ok" : status === "teilweise beziff
     <span class:list={["badge", status !== "beziffert" && "warn"]}>{label}</span>
   </div>
   <dl class="finance-dl">
-    <div><dt>Betrag</dt><dd>{finance?.amount || "keine Angabe"}</dd></div>
-    <div><dt>Zeitraum</dt><dd>{finance?.timeframe || "keine Angabe"}</dd></div>
+    <div><dt>Betrag</dt><dd>{finance?.amount || "nicht angegeben"}</dd></div>
+    <div><dt>Zeitraum</dt><dd>{finance?.timeframe || "nicht angegeben"}</dd></div>
     <div><dt>Gegenfinanzierung (laut Programm)</dt><dd>{finance?.counterfinancing || "nicht belegt"}</dd></div>
     <div><dt>Quelle</dt><dd>
-      {finance?.source ? <a class="inline" href={finance.source} target="_blank" rel="noopener noreferrer">Programmquelle</a> : <span class="muted">keine Angabe</span>}
+      {finance?.source ? <a class="inline" href={finance.source} target="_blank" rel="noopener noreferrer">Programmquelle</a> : <span class="muted">nicht angegeben</span>}
       {finance?.sourceDate ? <span class="small muted"> ({finance.sourceDate})</span> : null}
     </dd></div>
   </dl>
