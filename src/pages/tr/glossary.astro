@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import glossary from "../../data/glossary.json";
+const lang = "tr";
+const sourceLabel = "Kaynak";
+---
+<Base lang="tr" title="Sözlük - Abwägen" description="Siyasi terimlerin kısa ve tarafsız açıklamaları. Kaynaklı." active="methodik" altDe="/glossar/" altEn="/en/glossary/">
+  <section class="page-hero">
+    <p class="kicker">Terimler</p>
+    <h1>Sözlük.<br><em>Kısaca açıklandı.</em></h1>
+    <p class="dek">Siyasi terimlerin kısa ve tarafsız açıklamaları. Değerlendirme yok, doğrulanabilir kaynaklarla.</p>
+  </section>
+  <section class="content">
+    <div class="stack">
+      {glossary.map((entry) => (
+        <article class="card" id={entry.id}>
+          <h2 style="margin-bottom:8px;">{entry.term[lang] || entry.term.de}</h2>
+          <p style="margin:0;">{entry.def[lang] || entry.def.de}</p>
+          <p class="small muted" style="margin-top:10px;">{sourceLabel}: <a class="inline" href="/tr/method/">Yöntem</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

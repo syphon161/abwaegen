@@ -399,6 +399,93 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('resize', sync);
 })();
 
+// Auto-link glossary terms (first match per term, main content only)
+(() => {
+  const TERMS = {"de":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"Zweitstimme"},{"id":"erststimme","t":"Erststimme"},{"id":"fuenf-prozent-huerde","t":"Fünf-Prozent-Hürde"},{"id":"koalition","t":"Koalition"},{"id":"opposition","t":"Opposition"},{"id":"fraktion","t":"Fraktion"},{"id":"haushalt","t":"Haushalt"},{"id":"schuldenbremse","t":"Schuldenbremse"},{"id":"mindestlohn","t":"Mindestlohn"},{"id":"inflation","t":"Inflation"},{"id":"buergergeld","t":"Bürgergeld"},{"id":"europaeische-union","t":"Europäische Union"},{"id":"nato","t":"NATO"},{"id":"abschiebung","t":"Abschiebung"}],"en":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"Second vote"},{"id":"erststimme","t":"First vote"},{"id":"fuenf-prozent-huerde","t":"Five-percent threshold"},{"id":"koalition","t":"Coalition"},{"id":"opposition","t":"Opposition"},{"id":"fraktion","t":"Parliamentary group"},{"id":"haushalt","t":"Budget"},{"id":"schuldenbremse","t":"Debt brake"},{"id":"mindestlohn","t":"Minimum wage"},{"id":"inflation","t":"Inflation"},{"id":"buergergeld","t":"Citizen's benefit"},{"id":"europaeische-union","t":"European Union"},{"id":"nato","t":"NATO"},{"id":"abschiebung","t":"Deportation"}],"fr":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"Deuxième voix"},{"id":"erststimme","t":"Première voix"},{"id":"fuenf-prozent-huerde","t":"Seuil de 5 %"},{"id":"koalition","t":"Coalition"},{"id":"opposition","t":"Opposition"},{"id":"fraktion","t":"Groupe parlementaire"},{"id":"haushalt","t":"Budget"},{"id":"schuldenbremse","t":"Frein à l'endettement"},{"id":"mindestlohn","t":"Salaire minimum"},{"id":"inflation","t":"Inflation"},{"id":"buergergeld","t":"Allocation citoyenne"},{"id":"europaeische-union","t":"Union européenne"},{"id":"nato","t":"OTAN"},{"id":"abschiebung","t":"Expulsion"}],"tr":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"İkinci oy"},{"id":"erststimme","t":"Birinci oy"},{"id":"fuenf-prozent-huerde","t":"Yüzde beş barajı"},{"id":"koalition","t":"Koalisyon"},{"id":"opposition","t":"Muhalefet"},{"id":"fraktion","t":"Parlamento grubu"},{"id":"haushalt","t":"Bütçe"},{"id":"schuldenbremse","t":"Borç freni"},{"id":"mindestlohn","t":"Asgari ücret"},{"id":"inflation","t":"Enflasyon"},{"id":"buergergeld","t":"Vatandaşlık parası"},{"id":"europaeische-union","t":"Avrupa Birliği"},{"id":"nato","t":"NATO"},{"id":"abschiebung","t":"Sınır dışı etme"}],"es":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"Segundo voto"},{"id":"erststimme","t":"Primer voto"},{"id":"fuenf-prozent-huerde","t":"Umbral del cinco por ciento"},{"id":"koalition","t":"Coalición"},{"id":"opposition","t":"Oposición"},{"id":"fraktion","t":"Grupo parlamentario"},{"id":"haushalt","t":"Presupuesto"},{"id":"schuldenbremse","t":"Freno de deuda"},{"id":"mindestlohn","t":"Salario mínimo"},{"id":"inflation","t":"Inflación"},{"id":"buergergeld","t":"Prestación ciudadana"},{"id":"europaeische-union","t":"Unión Europea"},{"id":"nato","t":"OTAN"},{"id":"abschiebung","t":"Deportación"}],"it":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"Secondo voto"},{"id":"erststimme","t":"Primo voto"},{"id":"fuenf-prozent-huerde","t":"Soglia del cinque per cento"},{"id":"koalition","t":"Coalizione"},{"id":"opposition","t":"Opposizione"},{"id":"fraktion","t":"Gruppo parlamentare"},{"id":"haushalt","t":"Bilancio"},{"id":"schuldenbremse","t":"Freno al debito"},{"id":"mindestlohn","t":"Salario minimo"},{"id":"inflation","t":"Inflazione"},{"id":"buergergeld","t":"Sussidio di cittadinanza tedesco"},{"id":"europaeische-union","t":"Unione europea"},{"id":"nato","t":"NATO"},{"id":"abschiebung","t":"Espulsione"}],"pl":[{"id":"bundestag","t":"Bundestag"},{"id":"bundesrat","t":"Bundesrat"},{"id":"zweitstimme","t":"Drugi głos"},{"id":"erststimme","t":"Pierwszy głos"},{"id":"fuenf-prozent-huerde","t":"Próg pięcioprocentowy"},{"id":"koalition","t":"Koalicja"},{"id":"opposition","t":"Opozycja"},{"id":"fraktion","t":"Frakcja parlamentarna"},{"id":"haushalt","t":"Budżet"},{"id":"schuldenbremse","t":"Hamulec zadłużenia"},{"id":"mindestlohn","t":"Płaca minimalna"},{"id":"inflation","t":"Inflacja"},{"id":"buergergeld","t":"Świadczenie obywatelskie"},{"id":"europaeische-union","t":"Unia Europejska"},{"id":"nato","t":"NATO"},{"id":"abschiebung","t":"Deportacja"}]};
+  const PATHS = {"de":"/glossar/","en":"/en/glossary/","fr":"/fr/glossary/","tr":"/tr/glossary/","es":"/es/glossary/","it":"/it/glossary/","pl":"/pl/glossary/"};
+  const lang = (document.documentElement.lang || 'de').toLowerCase();
+  const terms = (TERMS[lang] || TERMS.de || []).slice().sort((a,b) => b.t.length - a.t.length);
+  const base = PATHS[lang] || PATHS.de;
+  if (!terms.length || !base) return;
+  // don't self-link on glossary pages
+  const p = location.pathname.replace(/\/+$/, '') || '/';
+  if (p === base.replace(/\/+$/, '')) return;
+  const root = document.querySelector('main');
+  if (!root) return;
+  const skipTags = new Set(['A','BUTTON','SCRIPT','STYLE','CODE','PRE','TEXTAREA','SELECT','OPTION','LABEL','H1','H2','H3','SUMMARY']);
+  const linked = new Set();
+
+  function walk(node) {
+    if (!node) return;
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const el = node;
+      if (skipTags.has(el.tagName)) return;
+      if (el.closest('.no-glossary,.mobile-tabbar,.site-footer,.site-top,.search-dialog,.compare-picker')) return;
+      if (el.classList && (el.classList.contains('brand') || el.classList.contains('kicker'))) return;
+      const kids = Array.from(el.childNodes);
+      for (const k of kids) walk(k);
+      return;
+    }
+    if (node.nodeType !== Node.TEXT_NODE) return;
+    const text = node.nodeValue || '';
+    if (!text.trim()) return;
+    const lower = text.toLowerCase();
+    let best = null;
+    for (const term of terms) {
+      if (linked.has(term.id)) continue;
+      const needle = term.t.toLowerCase();
+      const idx = lower.indexOf(needle);
+      if (idx === -1) continue;
+      // word boundary check
+      const before = idx === 0 ? ' ' : lower[idx - 1];
+      const afterIdx = idx + needle.length;
+      const after = afterIdx >= lower.length ? ' ' : lower[afterIdx];
+      const isWord = (ch) => /[A-Za-zÀ-ÖØ-öø-ÿ0-9_ÄÖÜäöüß]/.test(ch);
+      if (isWord(before) || isWord(after)) continue;
+      if (!best || idx < best.idx) best = { idx, term, needle };
+    }
+    if (!best) return;
+    const { idx, term } = best;
+    const before = text.slice(0, idx);
+    const match = text.slice(idx, idx + term.t.length);
+    const after = text.slice(idx + term.t.length);
+    const frag = document.createDocumentFragment();
+    if (before) frag.appendChild(document.createTextNode(before));
+    const a = document.createElement('a');
+    a.className = 'glossary-link';
+    a.href = base + '#' + term.id;
+    a.textContent = match;
+    a.title = term.t;
+    frag.appendChild(a);
+    if (after) frag.appendChild(document.createTextNode(after));
+    node.parentNode.replaceChild(frag, node);
+    linked.add(term.id);
+    // continue scanning after text (newly inserted tail is last child of frag's parent context)
+    // easiest: walk parent again lightly by scanning remaining text nodes via a follow-up
+  }
+
+  // walk text nodes in order
+  function walkAll(rootEl) {
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (skipTags.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+        if (p.closest('a,button,script,style,code,pre,textarea,select,label,nav,.mobile-tabbar,.site-footer,.site-top,.search-dialog,.compare-picker,.brand,.no-glossary')) return NodeFilter.FILTER_REJECT;
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      if (!n.isConnected) continue;
+      walk(n);
+    }
+  }
+  walkAll(root);
+})();
+
 // Print buttons
 document.addEventListener('click', (e) => {
   const btn = e.target instanceof Element ? e.target.closest('[data-print="page"]') : null;
