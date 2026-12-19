@@ -33,9 +33,15 @@ function applyTheme(theme) {
 }
 
 function applyTextSize(size) {
-  const val = size === 'xlarge' ? '20px' : size === 'large' ? '18px' : size === 'small' ? '15px' : '16px';
+  const normalized = (size === 'small' || size === 'large' || size === 'xlarge') ? size : 'normal';
+  const val = normalized === 'xlarge' ? '20px' : normalized === 'large' ? '18px' : normalized === 'small' ? '15px' : '16px';
   document.documentElement.style.fontSize = val;
-  document.documentElement.dataset.textSize = size || 'normal';
+  document.documentElement.dataset.textSize = normalized;
+  document.querySelectorAll('[data-text-size]').forEach((el) => {
+    const active = (el.getAttribute('data-text-size') || 'normal') === normalized;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 }
 
 function preferredContrast() {
@@ -48,15 +54,16 @@ function applyContrast(on) {
     btn.setAttribute('aria-pressed', String(!!on));
     const lang = document.documentElement.lang || 'de';
     const labels = {
-      de: on ? 'Hoher Kontrast: an' : 'Hoher Kontrast: aus',
-      en: on ? 'High contrast: on' : 'High contrast: off',
-      fr: on ? 'Contraste élevé : actif' : 'Contraste élevé : inactif',
-      tr: on ? 'Yüksek kontrast: açık' : 'Yüksek kontrast: kapalı',
-      es: on ? 'Contraste alto: activado' : 'Contraste alto: desactivado',
-      it: on ? 'Contrasto alto: attivo' : 'Contrasto alto: disattivo',
-      pl: on ? 'Wysoki kontrast: wł.' : 'Wysoki kontrast: wył.',
+      de: on ? 'Kontrast: an' : 'Kontrast: aus',
+      en: on ? 'Contrast: on' : 'Contrast: off',
+      fr: on ? 'Contraste : on' : 'Contraste : off',
+      tr: on ? 'Kontrast: açık' : 'Kontrast: kapalı',
+      es: on ? 'Contraste: sí' : 'Contraste: no',
+      it: on ? 'Contrasto: on' : 'Contrasto: off',
+      pl: on ? 'Kontrast: wł.' : 'Kontrast: wył.',
     };
     btn.textContent = labels[lang] || labels.en;
+    btn.title = btn.textContent;
   }
 }
 

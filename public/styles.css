@@ -48,3 +48,13 @@
   .tab-icon{width:19px;height:19px}
 }
 html.dark .mobile-tabbar{box-shadow:none;border-top-color:var(--color-border)}
+
+/* Compact accessibility/settings menu */
+.settings-menu{min-width:min(240px,calc(100vw - 24px));padding:4px}
+.menu-section-compact{padding:8px 8px}
+.menu-section-compact .menu-label{margin:0 0 6px;font-size:.64rem}
+.menu-row-compact{gap:6px;align-items:center}
+.menu-action-compact{min-height:32px;padding:6px 10px;font-size:.74rem;line-height:1;white-space:nowrap}
+.menu-action-compact[data-text-size]{min-width:40px;justify-content:center}
+.menu-action-compact.is-active,.menu-action-compact[aria-pressed="true"]{background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-accent)}
+.settings-menu .menu-link{padding:4px 2px;font-size:.78rem}

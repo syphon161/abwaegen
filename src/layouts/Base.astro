@@ -318,23 +318,22 @@ const structuredData = {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <div class="lang-menu settings-menu" id="settings-menu" role="menu" aria-label={t.settings} hidden>
-          <div class="menu-section">
-            <p class="menu-label">{lang==='de' ? 'Darstellung' : lang==='fr' ? 'Apparence' : lang==='tr' ? 'Görünüm' : lang==='es' ? 'Apariencia' : lang==='it' ? 'Aspetto' : lang==='pl' ? 'Wygląd' : 'Theme'}</p>
-            <button type="button" class="menu-action" id="menu-theme">{lang==='de' ? 'Hell/Dunkel' : lang==='fr' ? 'Clair/Sombre' : lang==='tr' ? 'Açık/Koyu' : lang==='es' ? 'Claro/Oscuro' : lang==='it' ? 'Chiaro/Scuro' : lang==='pl' ? 'Jasny/Ciemny' : 'Light/Dark'}</button>
-          </div>
-          <div class="menu-section">
-            <p class="menu-label">{lang==='de' ? 'Kontrast' : lang==='fr' ? 'Contraste' : lang==='tr' ? 'Kontrast' : lang==='es' ? 'Contraste' : lang==='it' ? 'Contrasto' : lang==='pl' ? 'Kontrast' : 'Contrast'}</p>
-            <button type="button" class="menu-action" id="menu-contrast" aria-pressed="false">{lang==='de' ? 'Kontrast erhöhen' : lang==='fr' ? 'Contraste élevé' : lang==='tr' ? 'Yüksek kontrast' : lang==='es' ? 'Contraste alto' : lang==='it' ? 'Contrasto alto' : lang==='pl' ? 'Wysoki kontrast' : 'High contrast'}</button>
-          </div>
-          <div class="menu-section">
-            <p class="menu-label">{lang==='de' ? 'Textgröße' : lang==='fr' ? 'Taille du texte' : lang==='tr' ? 'Yazı boyutu' : lang==='es' ? 'Tamaño del texto' : lang==='it' ? 'Dimensione testo' : lang==='pl' ? 'Rozmiar tekstu' : 'Text size'}</p>
-            <div class="menu-row">
-              <button type="button" class="menu-action" data-text-size="small">A-</button>
-              <button type="button" class="menu-action" data-text-size="normal">A</button>
-              <button type="button" class="menu-action" data-text-size="large" style="font-size:1.1rem">A+</button>
+          <div class="menu-section menu-section-compact">
+            <p class="menu-label">{lang==='de' ? 'Darstellung' : lang==='fr' ? 'Affichage' : lang==='tr' ? 'Görünüm' : lang==='es' ? 'Visualización' : lang==='it' ? 'Aspetto' : lang==='pl' ? 'Widok' : 'Display'}</p>
+            <div class="menu-row menu-row-compact">
+              <button type="button" class="menu-action menu-action-compact" id="menu-theme" title={lang==='de' ? 'Hell/Dunkel' : lang==='fr' ? 'Clair/Sombre' : lang==='tr' ? 'Açık/Koyu' : lang==='es' ? 'Claro/Oscuro' : lang==='it' ? 'Chiaro/Scuro' : lang==='pl' ? 'Jasny/Ciemny' : 'Light/Dark'}>{lang==='de' ? 'Hell/Dunkel' : lang==='fr' ? 'Clair/Sombre' : lang==='tr' ? 'Açık/Koyu' : lang==='es' ? 'Claro/Oscuro' : lang==='it' ? 'Chiaro/Scuro' : lang==='pl' ? 'Jasny/Ciemny' : 'Light/Dark'}</button>
+              <button type="button" class="menu-action menu-action-compact" id="menu-contrast" aria-pressed="false" title={lang==='de' ? 'Kontrast' : 'Contrast'}>{lang==='de' ? 'Kontrast' : lang==='fr' ? 'Contraste' : lang==='tr' ? 'Kontrast' : lang==='es' ? 'Contraste' : lang==='it' ? 'Contrasto' : lang==='pl' ? 'Kontrast' : 'Contrast'}</button>
             </div>
           </div>
-          <div class="menu-section">
+          <div class="menu-section menu-section-compact">
+            <p class="menu-label">{lang==='de' ? 'Textgröße' : lang==='fr' ? 'Taille du texte' : lang==='tr' ? 'Yazı boyutu' : lang==='es' ? 'Tamaño del texto' : lang==='it' ? 'Dimensione testo' : lang==='pl' ? 'Rozmiar tekstu' : 'Text size'}</p>
+            <div class="menu-row menu-row-compact" role="group" aria-label={lang==='de' ? 'Textgröße' : lang==='fr' ? 'Taille du texte' : lang==='tr' ? 'Yazı boyutu' : lang==='es' ? 'Tamaño del texto' : lang==='it' ? 'Dimensione testo' : lang==='pl' ? 'Rozmiar tekstu' : 'Text size'}>
+              <button type="button" class="menu-action menu-action-compact" data-text-size="small" aria-label={lang==='de' ? 'Text kleiner' : 'Smaller text'}>A−</button>
+              <button type="button" class="menu-action menu-action-compact" data-text-size="normal" aria-label={lang==='de' ? 'Text normal' : 'Normal text'}>A</button>
+              <button type="button" class="menu-action menu-action-compact" data-text-size="large" aria-label={lang==='de' ? 'Text größer' : 'Larger text'}>A+</button>
+            </div>
+          </div>
+          <div class="menu-section menu-section-compact">
             <a role="menuitem" href={t.paths.settings} class="menu-link">{lang==='de' ? 'Alle Einstellungen' : lang==='fr' ? 'Tous les paramètres' : lang==='tr' ? 'Tüm ayarlar' : lang==='es' ? 'Todos los ajustes' : lang==='it' ? 'Tutte le impostazioni' : lang==='pl' ? 'Wszystkie ustawienia' : 'All settings'}</a>
           </div>
         </div>
