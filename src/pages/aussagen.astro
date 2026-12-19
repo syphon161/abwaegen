@@ -77,7 +77,7 @@ const items = data.items || [];
     const $ = (id)=>document.getElementById(id);
     let idx=0; let answers={};
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtDate(d){ if(!d) return 'keine Angabe'; const p=String(d).split('-'); return p.length===3? p[2]+'.'+p[1]+'.'+p[0]:d; }
+    function fmtDate(d){ if(!d) return 'nicht angegeben'; const p=String(d).split('-'); return p.length===3? p[2]+'.'+p[1]+'.'+p[0]:d; }
     function load(){ try{ const raw=localStorage.getItem(STORAGE); if(!raw) return; const o=JSON.parse(raw); if(o&&typeof o==='object'){answers=o.answers||{}; idx=Math.min(Number(o.idx||0), Math.max(0,items.length-1));}}catch{} }
     function save(){ try{ localStorage.setItem(STORAGE, JSON.stringify({answers,idx})); }catch{} }
     function label(a){ return ({agree:'Stimme zu', disagree:'Stimme nicht zu', unsure:'Unsicher', skip:'Übersprungen'}[a]||''); }
@@ -91,17 +91,17 @@ const items = data.items || [];
       $('as-topic').textContent = it.topic || 'Aussage';
       $('as-date').textContent = fmtDate(it.date) + ' · Quelle verlinkt';
       $('as-quote').textContent = '„' + it.quote + '“';
-      $('as-source').innerHTML = it.source?.url ? ('Quelle: <a class="inline" href="'+esc(it.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.source.label||'Quelle')+'</a> ('+esc(fmtDate(it.source.date))+')') : 'Quelle: keine Angabe';
+      $('as-source').innerHTML = it.source?.url ? ('Quelle: <a class="inline" href="'+esc(it.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.source.label||'Quelle')+'</a> ('+esc(fmtDate(it.source.date))+')') : 'Quelle: nicht angegeben';
       const a = answers[it.id]?.answer;
       const revealed = !!a;
       $('as-reveal').hidden = !revealed;
       if(revealed){
-        $('as-speaker').textContent = (it.speaker?.name||'keine Angabe') + ' (' + (it.speaker?.party||'keine Angabe') + ')';
+        $('as-speaker').textContent = (it.speaker?.name||'nicht angegeben') + ' (' + (it.speaker?.party||'nicht angegeben') + ')';
         $('as-context').textContent = (it.context?.where||'') + ' · ' + (it.context?.what||'');
         $('as-when').textContent = fmtDate(it.context?.when || it.date);
-        $('as-full').textContent = it.fullText || 'keine Angabe';
-        $('as-fact').innerHTML = '<span class="badge '+factBadge(it.factcheck?.status)+'">'+esc(it.factcheck?.status||'keine Angabe')+'</span> <span class="small muted">'+esc(it.factcheck?.note||'')+'</span>';
-        $('as-fact-sources').innerHTML = (it.factcheck?.sources||[]).map(s=>'<div>Quelle: <a class="inline" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label||s.url)+'</a>'+(s.date?' ('+esc(fmtDate(s.date))+')':'')+'</div>').join('') || '<div class="small muted">keine Angabe</div>';
+        $('as-full').textContent = it.fullText || 'nicht angegeben';
+        $('as-fact').innerHTML = '<span class="badge '+factBadge(it.factcheck?.status)+'">'+esc(it.factcheck?.status||'nicht angegeben')+'</span> <span class="small muted">'+esc(it.factcheck?.note||'')+'</span>';
+        $('as-fact-sources').innerHTML = (it.factcheck?.sources||[]).map(s=>'<div>Quelle: <a class="inline" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label||s.url)+'</a>'+(s.date?' ('+esc(fmtDate(s.date))+')':'')+'</div>').join('') || '<div class="small muted">nicht angegeben</div>';
         $('as-counter').innerHTML = (it.counterPositions||[]).map(c=>'<div class="card" style="background:var(--color-bg-muted);"><div class="small muted" style="margin-bottom:6px;"><strong>'+esc(c.party)+'</strong> · '+esc(c.speaker||'')+'</div><p style="margin:0 0 6px 0;">„'+esc(c.quote)+'“</p><p class="small muted" style="margin:0;">'+esc(c.summary||'')+' <a class="inline" href="'+esc(c.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></p></div>').join('') || '<p class="small muted">Keine Gegenposition im Datensatz hinterlegt.</p>';
       }
       renderSummary();
@@ -119,7 +119,7 @@ const items = data.items || [];
       if(!seen.length){ $('as-summary-body').innerHTML=''; return; }
       $('as-summary-body').innerHTML = '<ul class="list-clean">'+seen.map(it=>{
         const a=answers[it.id]?.answer;
-        return '<li class="compass-detail-item"><div><strong>'+esc(it.topic)+'</strong> <span class="small muted">('+esc(fmtDate(it.date))+')</span></div><div class="small muted">Deine Antwort: '+esc(label(a))+'</div><div class="small muted">Sprecher/Partei: '+esc(it.speaker?.name||'keine Angabe')+' ('+esc(it.speaker?.party||'keine Angabe')+')</div><div style="margin-top:4px;">„'+esc(it.quote)+'“</div><div class="small muted" style="margin-top:4px;">Faktencheck: '+esc(it.factcheck?.status||'keine Angabe')+' · <a class="inline" href="'+esc(it.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></div></li>';
+        return '<li class="compass-detail-item"><div><strong>'+esc(it.topic)+'</strong> <span class="small muted">('+esc(fmtDate(it.date))+')</span></div><div class="small muted">Deine Antwort: '+esc(label(a))+'</div><div class="small muted">Sprecher/Partei: '+esc(it.speaker?.name||'nicht angegeben')+' ('+esc(it.speaker?.party||'nicht angegeben')+')</div><div style="margin-top:4px;">„'+esc(it.quote)+'“</div><div class="small muted" style="margin-top:4px;">Faktencheck: '+esc(it.factcheck?.status||'nicht angegeben')+' · <a class="inline" href="'+esc(it.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></div></li>';
       }).join('')+'</ul>';
     }
 

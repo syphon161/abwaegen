@@ -15,7 +15,7 @@ export function getStaticPaths() {
 
 const { party: p } = Astro.props;
 const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Gr├╝ne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie W├ñhler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["├ûDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"]};
-const noData = "keine Angabe";
+const noData = "nicht angegeben";
 function btwFor(id) {
   if (id === "cdu-csu") {
     const v = btw.national?.["CDU/CSU"];
@@ -74,7 +74,7 @@ const topVotes = fraction ? voteItems.slice(0,8).map(v => {
   const fr = (v.factions||[]).find(f=>f.fraction===fraction);
   return { title: v.title, date: v.date, result: v.result, source: v.source, majority: fr?.majority || null, counts: fr?.counts || null };
 }) : [];
-const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)', abstain:'Enthalten (Mehrheit)', no_show:'Überwiegend nicht beteiligt', other:'keine Angabe'}[m] || 'keine Angabe');
+const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)', abstain:'Enthalten (Mehrheit)', no_show:'Überwiegend nicht beteiligt', other:'nicht angegeben'}[m] || 'nicht angegeben');
 const partyPromises = (versprechenData?.items || []).filter((it) => (it.parties||[]).some((name) => name === p.name || (p.id==='cdu-csu' && (name==='CDU/CSU'||name==='CDU'||name==='CSU')) || (p.id==='gruene' && /Gr(ü|u)ne/i.test(name))));
 const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] = (acc[it.status]||0)+1; return acc; }, {});
 ---
@@ -90,7 +90,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
     </div>
     <div class="page-meta">
       <span class="badge">Bundestag (Zweitstimme BTW 2025): {fmt(r.national)}</span>
-      <span class="badge">Gleiches Layout f├╝r alle Parteien</span>
+      <span class="badge">Gleiches Layout für alle Parteien</span>
       {p.website ? <a class="chip-link" href={p.website} target="_blank" rel="noopener noreferrer">Offizielle Website</a> : <span class="badge warn">Website: {noData}</span>}
       {p.programUrl ? <a class="chip-link" href={p.programUrl} target="_blank" rel="noopener noreferrer">Programmquelle</a> : <span class="badge warn">Programm: {noData}</span>}
     </div>
@@ -148,8 +148,8 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
       <div class="tab-panel" role="tabpanel" id="tab-programm" aria-labelledby="tabbtn-programm" hidden>
         <div class="card">
           <h2>Programm nach Themen</h2>
-          <p class="small muted">Gleiches Schema f├╝r alle Parteien. Ausz├╝ge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht ÔÇ×Nicht behandeltÔÇ£ oder ÔÇ×keine AngabeÔÇ£.</p>
-          <p class="small muted">Spalten ÔÇ×MachbarkeitÔÇ£, ÔÇ×KritikÔÇ£ und ÔÇ×FaktencheckÔÇ£ sind noch nicht als belegte Datens├ñtze hinterlegt und werden deshalb als ÔÇ×keine AngabeÔÇ£ gezeigt.</p>
+          <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht ÔÇ×Nicht behandeltÔÇ£ oder ÔÇ×nicht angegebenÔÇ£.</p>
+          <p class="small muted">Spalten „Machbarkeit“, „Kritik“ und „Faktencheck“ sind noch nicht als belegte Datensätze hinterlegt und werden deshalb als „nicht belegt“ gezeigt.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label={`Programm nach Themen: ${p.name}`}>
             <table class="program-table">
               <thead><tr><th scope="col">Thema</th><th scope="col">Position (Auszug)</th><th scope="col">Kosten / Finanzierung</th><th scope="col">Machbarkeit</th><th scope="col">Kritik</th><th scope="col">Faktencheck</th><th scope="col">Quelle</th></tr></thead>
@@ -211,7 +211,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                     <tr>
                       <td>{row.state}</td>
                       <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : noData}</td>
-                      <td>{row.entry ? (typeof row.entry.resultPercent === "number" ? row.entry.resultPercent.toFixed(1).replace(".", ",") + " %" : "nicht angetreten / keine Angabe") : "keine Angabe"}</td>
+                      <td>{row.entry ? (typeof row.entry.resultPercent === "number" ? row.entry.resultPercent.toFixed(1).replace(".", ",") + " %" : "nicht angetreten / nicht angegeben") : "nicht angegeben"}</td>
                       <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">Landeswahlleiter</a> : <span class="muted">{noData}</span>}</td>
                     </tr>
                   ))}
@@ -240,7 +240,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         <td>{g.level || noData}</td>
                         <td>{g.body || noData}</td>
                         <td>{g.role || noData}</td>
-                        <td>{g.periodStart || 'keine Angabe'} - {g.periodEnd || 'heute'}</td>
+                        <td>{g.periodStart || 'nicht angegeben'} - {g.periodEnd || 'heute'}</td>
                         <td>{g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">{noData}</span>}{g.source?.date ? <span class="small muted"> ({g.source.date})</span> : ''}</td>
                       </tr>
                     ))}
@@ -266,7 +266,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                 </div>
                 <ul class="list-clean">
                   {partyPromises.slice(0,5).map((it) => (
-                    <li><a class="inline" href="/versprechen/">{it.title}</a> <span class="small muted">- {it.status} ({it.fundstelle?.page || 'Fundstelle keine Angabe'})</span></li>
+                    <li><a class="inline" href="/versprechen/">{it.title}</a> <span class="small muted">- {it.status} ({it.fundstelle?.page || 'Fundstelle nicht angegeben'})</span></li>
                   ))}
                 </ul>
                 <p class="small" style="margin-top:8px;"><a class="inline" href="/versprechen/">Alle Einträge im Versprechen-Tracker</a></p>
@@ -277,7 +277,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
 
             <h3 style="margin-top:18px;">Abstimmverhalten bei großen Abstimmungen (21. Bundestag)</h3>
             {!fraction ? (
-              <p class="small muted">Keine Fraktionszuordnung im Abstimmungsdatensatz (Partei derzeit nicht als Fraktion im 21. Bundestag hinterlegt) - keine Angabe.</p>
+              <p class="small muted">Keine Fraktionszuordnung im Abstimmungsdatensatz (Partei derzeit nicht als Fraktion im 21. Bundestag hinterlegt) - nicht angegeben.</p>
             ) : (
               <div class="table-wrap" tabindex="0" role="region" aria-label="Abstimmverhalten">
                 <table>

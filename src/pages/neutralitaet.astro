@@ -3,9 +3,9 @@ import Base from "../layouts/Base.astro";
 import report from "../data/neutrality-report.json";
 import changelog from "../data/changelog.json";
 
-const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "keine Angabe");
-const pct1 = (n) => (typeof n === "number" ? `${(n * 100).toFixed(1).replace('.', ',')} %` : "keine Angabe");
-const num = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n) : "keine Angabe");
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "nicht angegeben");
+const pct1 = (n) => (typeof n === "number" ? `${(n * 100).toFixed(1).replace('.', ',')} %` : "nicht angegeben");
+const num = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n) : "nicht angegeben");
 const bar = (n) => Math.max(0, Math.min(100, Math.round((Number(n) || 0) * 100)));
 const detail = report.sourceCoverageDetail || {};
 const gaps = Array.isArray(report.gaps) ? report.gaps : [];
@@ -21,8 +21,8 @@ const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), fa
     <h1>Neutralität nicht behaupten. <em>Prüfbar machen.</em></h1>
     <p class="dek">Diese Seite zeigt, wie vollständig Quellen belegt sind, wo Lücken bestehen und wie Fehler korrigiert werden. Alle Kennzahlen werden beim Build automatisch aus den Daten berechnet.</p>
     <div class="page-meta">
-      <span class="badge">Stand: {report.generatedAt || "keine Angabe"}</span>
-      <span class:list={["badge", gapCount > 0 ? "warn" : ""]}>{report.status || "keine Angabe"}</span>
+      <span class="badge">Stand: {report.generatedAt || "nicht angegeben"}</span>
+      <span class:list={["badge", gapCount > 0 ? "warn" : ""]}>{report.status || "nicht angegeben"}</span>
       <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Eine Verzerrung melden</a>
     </div>
   </section>
@@ -56,7 +56,7 @@ const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), fa
 
       <div class="metric-card">
         <span class="metric-label">Pro/Contra-Balance</span>
-        <b class="metric-value">{report.proContraBalance ?? "keine Angabe"}</b>
+        <b class="metric-value">{report.proContraBalance ?? "nicht angegeben"}</b>
         <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.proContraBalance ? Math.max(0, 100 - Math.abs(1 - report.proContraBalance) * 100) : 0}%`}></i></div>
         <p class="small muted" style="margin:8px 0 0 0;">Verhältnis Pro/Contra: {num(report.proCount)} / {num(report.contraCount)} (1,0 = gleich viele). Sagt nichts über inhaltliche Qualität.</p>
       </div>
@@ -107,7 +107,7 @@ const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), fa
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:12px;"><strong>Methode:</strong> {factionShare.method || "keine Angabe"}</p>
+      <p class="small muted" style="margin-top:12px;"><strong>Methode:</strong> {factionShare.method || "nicht angegeben"}</p>
       <p class="small muted" style="margin-top:6px;">Grundlage: {num(factionShare.totalBriefs)} Brief-Einträge. Mehrfachnennungen sind möglich.</p>
     </div>
   </section>
@@ -146,7 +146,7 @@ const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), fa
       </details>
       <details class="card faq-item">
         <summary><span class="faq-q">4. Sichtbare Lücken</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Fehlende Daten werden nicht versteckt oder geschätzt. Sie bleiben als „keine Angabe“ oder Lücke sichtbar.</p></div>
+        <div class="faq-a"><p>Fehlende Daten werden nicht versteckt oder geschätzt. Sie bleiben als „nicht angegeben“ oder Lücke sichtbar.</p></div>
       </details>
       <details class="card faq-item">
         <summary><span class="faq-q">5. Öffentliche Korrektur</span><span class="faq-icon" aria-hidden="true"></span></summary>
@@ -170,7 +170,7 @@ const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), fa
       <div class="stack">
         {corrections.map((c) => (
           <article class="card">
-            <p class="small muted" style="margin:0 0 6px 0;">{c.date || "keine Angabe"}{c.type ? ` · ${c.type}` : ""}</p>
+            <p class="small muted" style="margin:0 0 6px 0;">{c.date || "nicht angegeben"}{c.type ? ` · ${c.type}` : ""}</p>
             <h3 style="margin-top:0;">{c.title || "Ohne Titel"}</h3>
             {c.description ? <p style="margin-bottom:0;">{c.description}</p> : <p class="small muted" style="margin-bottom:0;">Keine Beschreibung.</p>}
             {c.url ? <p class="small" style="margin:10px 0 0 0;"><a class="inline" href={c.url} target="_blank" rel="noopener noreferrer">Nachweis / Diskussion</a></p> : null}

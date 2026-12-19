@@ -19,7 +19,7 @@ const allParties = compass.parties;
   </section>
 
   <section class="content">
-    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: keine Angabe / nicht beziffert.'}} compact={true} />
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: nicht angegeben / nicht beziffert.'}} compact={true} />
   </section>
   <section class="content">
     <div class="notice">
@@ -130,7 +130,7 @@ const allParties = compass.parties;
     }
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtDate(d){ if(!d) return 'keine Angabe'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+    function fmtDate(d){ if(!d) return 'Datum nicht angegeben'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
     function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
     function userLabel(v){ return ({'-2':'Stimme nicht zu','-1':'Eher nicht','0':'Neutral','1':'Eher zu','2':'Stimme zu'}[String(v)] || String(v)); }
 
@@ -149,7 +149,7 @@ const allParties = compass.parties;
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight>1 ? ' (doppelt gewichtet)' : ''}</div>
             <div class="small muted">Partei: ${esc(d.partyLabel)}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
-            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'keine Angabe')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Quelle nicht angegeben')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
           </li>`;
         const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
         return `
