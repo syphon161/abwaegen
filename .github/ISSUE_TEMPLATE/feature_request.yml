@@ -1,0 +1,37 @@
+name: Idee oder Verbesserung
+description: Ein neues Feature, eine bessere Darstellung oder ein inhaltlicher Ausbau.
+title: "[Idee] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Die Idee
+      description: Was soll dazukommen oder besser werden?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Warum ist das nützlich?
+      description: Welches Problem löst es, für wen?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Bereich
+      options:
+        - Inhalt / Quellen
+        - Design / Darstellung
+        - Barrierefreiheit
+        - Technik / Performance
+        - Übersetzung
+        - Dokumentation
+        - Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Skizzen, Links oder Beispiele

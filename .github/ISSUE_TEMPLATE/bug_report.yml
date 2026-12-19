@@ -1,0 +1,47 @@
+name: Fehler melden
+description: Etwas funktioniert nicht, sieht falsch aus oder eine Angabe ist unklar.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung! Bitte keine Sicherheitslücken hier posten – dafür gibt es [SECURITY.md](https://github.com/syphon161/abwaegen/blob/main/SECURITY.md).
+  - type: input
+    id: page
+    attributes:
+      label: Betroffene Seite
+      placeholder: https://abwaegen.de/…
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was ist das Problem?
+      description: Was ist passiert, was hättest du erwartet?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primärquelle (bei inhaltlichen Fehlern)
+      description: Link + Datum, wenn möglich.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Gerät
+      options:
+        - Desktop
+        - Smartphone
+        - Tablet
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Betriebssystem
+      placeholder: z. B. Firefox 133, Windows 11
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots oder weitere Hinweise
