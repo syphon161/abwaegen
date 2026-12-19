@@ -1,0 +1,165 @@
+﻿import fs from 'fs';
+import path from 'path';
+
+const root = process.cwd();
+const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
+const isoDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(new Date(s + 'T00:00:00Z').getTime());
+const isUrl = (s) => typeof s === 'string' && /^https?:\/\/[^\s]+$/i.test(s);
+const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
+
+const errors = [];
+const warn = [];
+const err = (msg) => errors.push(msg);
+const w = (msg) => warn.push(msg);
+
+function checkBrief() {
+  const items = read('src/data/brief.json');
+  if (!Array.isArray(items) || items.length === 0) { err('brief.json: expected non-empty array'); return; }
+  const ids = new Set();
+  items.forEach((b, i) => {
+    const loc = `brief[${i}](${b?.id ?? '?'})`;
+    if (!nonEmpty(b.id)) err(`${loc}: missing id`);
+    if (ids.has(b.id)) err(`${loc}: duplicate id`);
+    ids.add(b.id);
+    if (!isoDate(b.date)) err(`${loc}: invalid/missing date (YYYY-MM-DD)`);
+    if (!nonEmpty(b.title)) err(`${loc}: missing title`);
+    if (!nonEmpty(b.summary)) err(`${loc}: missing summary`);
+    if (!Array.isArray(b.sources) || b.sources.length === 0) err(`${loc}: missing sources`);
+    (b.sources || []).forEach((s, j) => {
+      const sl = `${loc}.sources[${j}]`;
+      if (!nonEmpty(s.label)) err(`${sl}: missing label`);
+      if (!isUrl(s.url)) err(`${sl}: invalid/missing url`);
+      if (!isoDate(s.date)) err(`${sl}: invalid/missing date (YYYY-MM-DD)`);
+    });
+  });
+}
+
+function checkArguments() {
+  const items = read('src/data/arguments.json');
+  if (!Array.isArray(items) || items.length === 0) { err('arguments.json: expected non-empty array'); return; }
+  const ids = new Set();
+  items.forEach((a, i) => {
+    const loc = `arguments[${i}](${a?.id ?? '?'})`;
+    if (!nonEmpty(a.id)) err(`${loc}: missing id`);
+    if (ids.has(a.id)) err(`${loc}: duplicate id`);
+    ids.add(a.id);
+    if (!nonEmpty(a.title)) err(`${loc}: missing title`);
+    if (!isoDate(a.updatedAt)) err(`${loc}: invalid/missing updatedAt (YYYY-MM-DD)`);
+    for (const side of ['pro', 'contra']) {
+      const arr = a[side];
+      if (!Array.isArray(arr) || arr.length === 0) { err(`${loc}: missing ${side} entries`); continue; }
+      arr.forEach((c, j) => {
+        const cl = `${loc}.${side}[${j}]`;
+        if (!nonEmpty(c.claim)) err(`${cl}: missing claim`);
+        if (!isUrl(c.sourceUrl)) err(`${cl}: invalid/missing sourceUrl`);
+        if (!isoDate(c.sourceDate)) err(`${cl}: invalid/missing sourceDate (YYYY-MM-DD)`);
+        if (!nonEmpty(c.sourceLabel)) err(`${cl}: missing sourceLabel`);
+        if (c.source2Url && !isUrl(c.source2Url)) err(`${cl}: invalid source2Url`);
+        if (c.source2Url && !isoDate(c.source2Date)) err(`${cl}: source2Url present but invalid/missing source2Date`);
+        if (c.source2Date && !c.source2Url) err(`${cl}: source2Date present but missing source2Url`);
+      });
+    }
+  });
+}
+
+function checkElections() {
+  const items = read('src/data/elections.json');
+  if (!Array.isArray(items) || items.length === 0) { err('elections.json: expected non-empty array'); return; }
+  const ids = new Set();
+  items.forEach((e, i) => {
+    const loc = `elections[${i}](${e?.id ?? '?'})`;
+    if (!nonEmpty(e.id)) err(`${loc}: missing id`);
+    if (ids.has(e.id)) err(`${loc}: duplicate id`);
+    ids.add(e.id);
+    if (!nonEmpty(e.name)) err(`${loc}: missing name`);
+    if (!isoDate(e.date)) err(`${loc}: invalid/missing date (YYYY-MM-DD)`);
+    if (!e.source || !isUrl(e.source.url)) err(`${loc}: missing/invalid source.url`);
+    if (!e.source || !nonEmpty(e.source.label)) err(`${loc}: missing source.label`);
+    if (!nonEmpty(e.level)) err(`${loc}: missing level`);
+  });
+}
+
+function checkParties() {
+  const items = read('src/data/parties.json');
+  if (!Array.isArray(items) || items.length === 0) { err('parties.json: expected non-empty array'); return; }
+  const ids = new Set();
+  const topicKeys = new Set();
+  items.forEach((p) => Object.keys(p.topics || {}).forEach((k) => topicKeys.add(k)));
+  items.forEach((p, i) => {
+    const loc = `parties[${i}](${p?.id ?? '?'})`;
+    if (!nonEmpty(p.id)) err(`${loc}: missing id`);
+    if (ids.has(p.id)) err(`${loc}: duplicate id`);
+    ids.add(p.id);
+    if (!nonEmpty(p.name)) err(`${loc}: missing name`);
+    if (!isUrl(p.programUrl)) err(`${loc}: invalid/missing programUrl`);
+    if (!isoDate(p.sourceDate)) err(`${loc}: invalid/missing sourceDate (YYYY-MM-DD)`);
+    if (!nonEmpty(p.overview)) err(`${loc}: missing overview`);
+    for (const key of topicKeys) {
+      const t = p.topics?.[key];
+      const tl = `${loc}.topics.${key}`;
+      if (!t) { err(`${tl}: missing topic entry`); continue; }
+      if (!nonEmpty(t.position)) err(`${tl}: missing position`);
+      if (!isUrl(t.source)) err(`${tl}: invalid/missing source`);
+      if (!nonEmpty(t.costs)) err(`${tl}: missing costs`);
+      if (!nonEmpty(t.feasibility)) err(`${tl}: missing feasibility`);
+      if (!nonEmpty(t.criticism)) err(`${tl}: missing criticism`);
+      if (!nonEmpty(t.factcheck)) err(`${tl}: missing factcheck`);
+    }
+  });
+}
+
+function checkTopics() {
+  const items = read('src/data/topics.json');
+  if (!Array.isArray(items) || items.length === 0) { err('topics.json: expected non-empty array'); return; }
+  const ids = new Set();
+  for (const t of items) {
+    const loc = `topics(${t?.id ?? '?'})`;
+    if (!nonEmpty(t.id)) err(`${loc}: missing id`);
+    if (ids.has(t.id)) err(`${loc}: duplicate id`);
+    ids.add(t.id);
+    for (const lang of ['de','en','fr','tr','es','it','pl']) {
+      if (!nonEmpty(t.label?.[lang])) err(`${loc}: missing label.${lang}`);
+      const s = t.simple?.[lang];
+      if (!nonEmpty(s)) err(`${loc}: missing simple.${lang}`);
+      else {
+        const sentences = (s.match(/[.!?](\s|$)/g) || []).length;
+        if (sentences < 3) err(`${loc}: simple.${lang} should contain at least 3 sentences`);
+      }
+    }
+    if (!isUrl(t.sourceUrl)) err(`${loc}: invalid/missing sourceUrl`);
+    if (!nonEmpty(t.sourceLabel)) err(`${loc}: missing sourceLabel`);
+  }
+}
+
+function checkGlossary() {
+  const items = read('src/data/glossary.json');
+  if (!Array.isArray(items) || items.length === 0) { err('glossary.json: expected non-empty array'); return; }
+  const ids = new Set();
+  for (const g of items) {
+    const loc = `glossary(${g?.id ?? '?'})`;
+    if (!nonEmpty(g.id)) err(`${loc}: missing id`);
+    if (ids.has(g.id)) err(`${loc}: duplicate id`);
+    ids.add(g.id);
+    for (const lang of ['de','en','fr','tr','es','it','pl']) {
+      if (!nonEmpty(g.term?.[lang])) err(`${loc}: missing term.${lang}`);
+      if (!nonEmpty(g.def?.[lang])) err(`${loc}: missing def.${lang}`);
+    }
+  }
+}
+
+checkBrief();
+checkArguments();
+checkElections();
+checkParties();
+checkTopics();
+checkGlossary();
+
+console.log(`[validate-data] errors: ${errors.length}, warnings: ${warn.length}`);
+for (const m of warn) console.warn('  WARN:', m);
+for (const m of errors) console.error('  ERROR:', m);
+
+if (errors.length > 0) {
+  console.error(`[validate-data] Failed with ${errors.length} error(s).`);
+  process.exit(1);
+}
+console.log('[validate-data] OK');
