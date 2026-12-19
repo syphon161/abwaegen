@@ -10,12 +10,30 @@ import partiesMissing from "../data/parties-missing.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
+const noDataLabel = "keine Angabe";
 function btwFor(id) {
   const keys = btwKeyMap[id] || [];
-  const national = keys.length ? +keys.reduce((sum,k)=>sum+((btw.national[k]||0)),0).toFixed(1) : null;
+  let national = null;
+  if (id === "cdu-csu") {
+    const v = btw.national?.["CDU/CSU"];
+    national = (typeof v === "number" && Number.isFinite(v)) ? +v.toFixed(1) : null;
+  } else if (keys.length) {
+    let found = false;
+    let sum = 0;
+    for (const k of keys) {
+      const v = btw.national?.[k];
+      if (typeof v === "number" && Number.isFinite(v)) { found = true; sum += v; }
+    }
+    national = found ? +sum.toFixed(1) : null;
+  }
   const byState = (btw.states||[]).map(s => {
-    const v = keys.length ? +keys.reduce((sum,k)=>sum+(((s.results||{})[k]||0)),0).toFixed(1) : null;
-    return {state:s.name, value:v};
+    let found = false;
+    let sum = 0;
+    for (const k of keys) {
+      const v = (s.results||{})[k];
+      if (typeof v === "number" && Number.isFinite(v)) { found = true; sum += v; }
+    }
+    return {state:s.name, value: found ? +sum.toFixed(1) : null};
   });
   return {national, byState};
 }
@@ -148,12 +166,12 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Wahlergebnisse (Bundestagswahl 2025, Zweitstimme)</summary>
-              <p class="small muted" style="margin-top:8px;">Bundesweit: <strong>{r.national === null ? "-" : r.national.toFixed(1).replace('.', ',') + " %"}</strong> · Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (amtliches Endergebnis, 23.02.2025)</p>
+              <p class="small muted" style="margin-top:8px;">Bundesweit: <strong>{r.national === null ? noDataLabel : r.national.toFixed(1).replace('.', ',') + " %"}</strong> · Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (amtliches Endergebnis, 23.02.2025)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
                   <thead><tr><th>Bundesland</th><th>Ergebnis</th></tr></thead>
                   <tbody>
-                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1).replace('.', ',') + " %"}</td></tr>))}
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? noDataLabel : s.value.toFixed(1).replace('.', ',') + " %"}</td></tr>))}
                   </tbody>
                 </table>
               </div>

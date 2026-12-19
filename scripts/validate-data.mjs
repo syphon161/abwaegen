@@ -181,7 +181,40 @@ checkElections();
 checkParties();
 checkTopics();
 checkGlossary();
+
+function checkBtw2025() {
+  const data = read('src/data/btw2025.json');
+  if (!data || typeof data !== 'object') { err('btw2025.json: expected object'); return; }
+  const n = data.national;
+  if (!n || typeof n !== 'object') { err('btw2025.json: missing national'); return; }
+  if (!isUrl(data.meta?.sourceUrl)) err('btw2025.json: missing/invalid meta.sourceUrl');
+  if (!nonEmpty(data.meta?.sourceLabel)) err('btw2025.json: missing meta.sourceLabel');
+
+  // Union must be combined nationally (official Bundestag result key)
+  if (!Object.prototype.hasOwnProperty.call(n, 'CDU/CSU')) err('btw2025.json: national missing CDU/CSU (combined Union)');
+  if (Object.prototype.hasOwnProperty.call(n, 'CDU')) err('btw2025.json: national should not contain separate CDU key (use CDU/CSU)');
+  if (Object.prototype.hasOwnProperty.call(n, 'CSU')) err('btw2025.json: national should not contain separate CSU key (use CDU/CSU)');
+
+  let sum = 0;
+  let hasSonstige = false;
+  for (const [k,v] of Object.entries(n)) {
+    if (v === null || v === undefined) continue; // no data
+    if (typeof v !== 'number' || !Number.isFinite(v)) { err(`btw2025.json: national.${k} must be number or null`); continue; }
+    if (v < 0 || v > 100) err(`btw2025.json: national.${k} out of range`);
+    sum += v;
+    if (k === 'Sonstige') hasSonstige = true;
+  }
+  if (!hasSonstige) err('btw2025.json: national missing Sonstige');
+  if (Math.abs(sum - 100) > 0.25) err(`btw2025.json: sum of national parties + Sonstige is ${sum.toFixed(2)}% (expected ~100%)`);
+  else console.log(`[validate-data] btw2025 national sum: ${sum.toFixed(2)}%`);
+
+  // basic state checks
+  const states = data.states;
+  if (!Array.isArray(states) || states.length !== 16) err(`btw2025.json: expected 16 states, got ${Array.isArray(states)?states.length:0}`);
+}
+
 checkWahlen();
+checkBtw2025();
 
 console.log(`[validate-data] errors: ${errors.length}, warnings: ${warn.length}`);
 for (const m of warn) console.log('  WARN:', m);
