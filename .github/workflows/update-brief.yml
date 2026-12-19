@@ -27,6 +27,8 @@ jobs:
         run: npm run update:wahlen
 
       - name: Update brief data
+        env:
+          BRIEF_FORCE: "1"
         run: node scripts/fetch-brief.mjs
 
       - name: Commit and push if changed
