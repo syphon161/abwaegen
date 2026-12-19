@@ -78,6 +78,14 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
   </section>
 
   <section class="content">
+    <h2 class="section-title">Nicht erfasste Parteien</h2>
+    <div class="notice">
+      <p><strong>Transparenz:</strong> Diese Seite zeigt nur Parteien, für die ein Datensatz mit gleicher Struktur vorliegt. Weitere Parteien sind aktuell <strong>nicht erfasst</strong> (kein Eintrag), bis Primärquellen geprüft und im gleichen Raster ergänzt wurden.</p>
+      <p class="small muted" style="margin-top:8px;">Fehlt eine Partei? <a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Issue erstellen</a> (mit Primärquelle/Programm-Link). Keine Bewertung, nur dokumentierter Status.</p>
+    </div>
+  </section>
+
+  <section class="content">
     <h2 class="section-title">Kurzüberblick</h2>
     <div class="grid-2">
       {parties.map((p) => (

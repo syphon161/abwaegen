@@ -83,7 +83,7 @@ const fmtMonth = (ym) => {
           <h2>{item.title}</h2>
           <p>{item.summary}</p>
           <p class="small"><strong>Warum das relevant ist:</strong> {item.why}</p>
-          {item.sources?.[0] && <p class="small muted">Quelle: <a href={item.sources[0].url} rel="noopener noreferrer" target="_blank">{item.sources[0].label}</a> <span>({item.sources[0].date || item.date})</span></p>}
+          {item.sources?.[0] && <p class="small muted">Quelle: <a href={item.sources[0].url} rel="noopener noreferrer" target="_blank">{item.sources[0].label}</a> <span>({item.sources[0].date || item.date}{item.sources[0].page ? ', S. ' + item.sources[0].page : ''})</span></p>}
           <details class="details">
             <summary>Quellen anzeigen</summary>
             <ul class="source-list">

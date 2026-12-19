@@ -66,8 +66,8 @@ const topics = [...new Set(items.map((i) => {
                 {item.pro.map((p, i) => (
                   <li id={item.id + '-pro-' + i}>
                     <p>{p.claim}</p>
-                    <p class="small muted">Quelle: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
-                    {p.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date})` : ""}</p>}
+                    <p class="small muted">Quelle: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate}{p.sourcePage ? `, S. ${p.sourcePage}` : ""})</p>
+                    {p.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date}${p.source2Page ? `, S. ${p.source2Page}` : ""})` : (p.source2Page ? ` (S. ${p.source2Page})` : "")}</p>}
                     {p.sourceNote && <p class="small note-warn">Hinweis zur Quelle: {p.sourceNote}</p>}
                     {item.contra[i] && <p class="small"><a class="inline" href={'#' + item.id + '-contra-' + i}>Zum Gegenargument ↓</a></p>}
                   </li>
@@ -80,8 +80,8 @@ const topics = [...new Set(items.map((i) => {
                 {item.contra.map((c, i) => (
                   <li id={item.id + '-contra-' + i}>
                     <p>{c.claim}</p>
-                    <p class="small muted">Quelle: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
-                    {c.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date})` : ""}</p>}
+                    <p class="small muted">Quelle: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate}{c.sourcePage ? `, S. ${c.sourcePage}` : ""})</p>
+                    {c.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date}${c.source2Page ? `, S. ${c.source2Page}` : ""})` : (c.source2Page ? ` (S. ${c.source2Page})` : "")}</p>}
                     {c.sourceNote && <p class="small note-warn">Hinweis zur Quelle: {c.sourceNote}</p>}
                     {item.pro[i] && <p class="small"><a class="inline" href={'#' + item.id + '-pro-' + i}>Zum Gegenargument ↑</a></p>}
                   </li>
