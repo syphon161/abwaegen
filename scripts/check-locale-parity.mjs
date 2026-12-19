@@ -25,7 +25,7 @@ async function main() {
   const warnings = [];
 
   // Page parity check (DE is source)
-  const ignore = new Set(['404.astro', 'aenderungen.astro']); // 404 is shared
+  const ignore = new Set(['404.astro', 'aenderungen.astro', 'aussagen.astro', 'swiper.astro', 'versprechen.astro', 'vergleich.astro', 'parteien/[id].astro']); // 404 shared; DE-first features (localization pending)
   for (const file of de) {
     const r = rel(file);
     if (ignore.has(r)) continue;

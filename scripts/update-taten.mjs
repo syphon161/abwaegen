@@ -95,7 +95,7 @@ async function main() {
   let i = 0;
   for (const p of polls) {
     i++;
-    const sourceUrl = p.abgeordnetenwatch_url || p.api_url;
+    const sourceUrl = (p.abgeordnetenwatch_url || p.api_url || '').replace('https://api.abgeordnetenwatch.de/bundestag/', 'https://www.abgeordnetenwatch.de/bundestag/');
     if (!sourceUrl) continue; // rule: no source URL => discard
     const id = `aw-poll-${p.id}`;
     if (byId.has(id)) { items.push(byId.get(id)); continue; }
