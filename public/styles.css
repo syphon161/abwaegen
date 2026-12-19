@@ -81,3 +81,11 @@ html.dark .mobile-tabbar{box-shadow:none;border-top-color:var(--color-border)}
 .breadcrumbs [aria-current="page"]{color:var(--color-text);font-weight:500}
 .breadcrumbs-sep{color:var(--color-text-muted);opacity:.7}
 @media (max-width:760px){.breadcrumbs{padding:12px 18px 0}}
+
+/* Back to top floating button */
+.back-to-top-fab{position:fixed;right:18px;bottom:18px;z-index:110;width:46px;height:46px;border:1px solid var(--color-border-strong);background:color-mix(in srgb,var(--color-bg) 92%, transparent);color:var(--color-text);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 18px #00000014;cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s ease,transform .18s ease,background-color .18s ease}
+.back-to-top-fab:hover{background:var(--color-bg-muted)}
+.back-to-top-fab:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.back-to-top-fab.is-visible{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:900px){.back-to-top-fab{bottom:calc(84px + env(safe-area-inset-bottom));right:14px}}
+@media (prefers-reduced-motion:reduce){.back-to-top-fab{transition:none}}
