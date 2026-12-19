@@ -6,6 +6,7 @@ import landtagswahlen from "../data/landtagswahlen.json";
 import landesData from "../data/landesparteien.json";
 import topicsData from "../data/topics.json";
 import programmeSummary from "../../data/programme-zusammenfassung.json";
+import partiesMissing from "../data/parties-missing.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
@@ -82,6 +83,21 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
     <div class="notice">
       <p><strong>Transparenz:</strong> Diese Seite zeigt nur Parteien, für die ein Datensatz mit gleicher Struktur vorliegt. Weitere Parteien sind aktuell <strong>nicht erfasst</strong> (kein Eintrag), bis Primärquellen geprüft und im gleichen Raster ergänzt wurden.</p>
       <p class="small muted" style="margin-top:8px;">Fehlt eine Partei? <a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Issue erstellen</a> (mit Primärquelle/Programm-Link). Keine Bewertung, nur dokumentierter Status.</p>
+    </div>
+    <div class="table-wrap" style="margin-top:12px;">
+      <table class="tbl">
+        <thead><tr><th>Partei / Gruppe</th><th>Status</th><th>Grund</th><th>Quelle</th></tr></thead>
+        <tbody>
+          {(partiesMissing || []).map((p) => (
+            <tr>
+              <td>{p.name}</td>
+              <td>{p.status}</td>
+              <td>{p.reason}</td>
+              <td><a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">{p.sourceLabel}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </section>
 
