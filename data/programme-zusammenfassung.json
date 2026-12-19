@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "kind": "programme-zusammenfassung",
+    "status": "KI-Entwurf",
+    "model": "@cf/meta/llama-3.1-8b-instruct",
+    "generatedAt": "2026-12-19T11:20:22.699Z",
+    "sourceDir": "data/programme",
+    "rules": [
+      "Fasse Programmtext neutral zusammen.",
+      "Keine Wertung, keine Empfehlung, keine Bias-Adjektive.",
+      "Nur Inhalte aus dem gegebenen Quelltext.",
+      "Keine Zahlen, Namen oder Fakten erfinden.",
+      "Maximallänge pro Aussage: 220 Zeichen.",
+      "Jede Aussage braucht eine Seitenangabe im Format \"S. <n>\" mit Seitenzahl aus dem Quelltext.",
+      "Wenn das Thema im Quelltext nicht vorkommt: exakt \"Nicht behandelt\"."
+    ],
+    "topicCount": 8,
+    "partyCount": 15,
+    "note": "Automatisch erzeugt. Aussagen ohne verifizierte Seitenangabe werden verworfen. Fehlende Themen: \"Nicht behandelt\"."
+  },
+  "topics": [
+    {
+      "id": "wirtschaft",
+      "label": "Wirtschaft & Arbeit"
+    },
+    {
+      "id": "migration",
+      "label": "Migration & Integration"
+    },
+    {
+      "id": "klima",
+      "label": "Klima & Energie"
+    },
+    {
+      "id": "soziales",
+      "label": "Soziales & Rente"
+    },
+    {
+      "id": "sicherheit",
+      "label": "Innere Sicherheit"
+    },
+    {
+      "id": "wohnen",
+      "label": "Wohnen & Bauen"
+    },
+    {
+      "id": "europa",
+      "label": "Europa & Außenpolitik"
+    },
+    {
+      "id": "bildung_digitalisierung",
+      "label": "Bildung & Digitalisierung"
+    }
+  ],
+  "parties": [
+    {
+      "id": "cdu-csu",
+      "name": "CDU/CSU",
+      "short": "Union",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "spd",
+      "name": "SPD",
+      "short": "SPD",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "gruene",
+      "name": "Bündnis 90/Die Grünen",
+      "short": "Grüne",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "fdp",
+      "name": "FDP",
+      "short": "FDP",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "linke",
+      "name": "Die Linke",
+      "short": "Linke",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "afd",
+      "name": "AfD",
+      "short": "AfD",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "bsw",
+      "name": "BSW (Bündnis Sahra Wagenknecht)",
+      "short": "BSW",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "freie-waehler",
+      "name": "Freie Wähler",
+      "short": "FW",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "volt",
+      "name": "Volt Deutschland",
+      "short": "Volt",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "tierschutzpartei",
+      "name": "Partei Mensch Umwelt Tierschutz (Tierschutzpartei)",
+      "short": "Tierschutzpartei",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "die-partei",
+      "name": "Die PARTEI",
+      "short": "Die PARTEI",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "oedp",
+      "name": "ÖDP (Ökologisch-Demokratische Partei)",
+      "short": "ÖDP",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "piraten",
+      "name": "Piratenpartei Deutschland",
+      "short": "Piraten",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "die-heimat",
+      "name": "Die Heimat (vormals NPD)",
+      "short": "Die Heimat",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    },
+    {
+      "id": "dkp",
+      "name": "DKP (Deutsche Kommunistische Partei)",
+      "short": "DKP",
+      "programFile": null,
+      "status": "kein_programmtext",
+      "note": "Keine Programmdatei in data/programme gefunden.",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Nicht behandelt",
+          "statements": [],
+          "note": "Kein Programmtext mit Seitenbezug verfügbar."
+        }
+      }
+    }
+  ]
+}
