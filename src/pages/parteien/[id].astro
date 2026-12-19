@@ -149,7 +149,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
         <div class="card">
           <h2>Programm nach Themen</h2>
           <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht ÔÇ×Nicht behandeltÔÇ£ oder ÔÇ×nicht angegebenÔÇ£.</p>
-          <p class="small muted">Spalten „Machbarkeit“, „Kritik“ und „Faktencheck“ sind noch nicht als belegte Datensätze hinterlegt und werden deshalb als „nicht belegt“ gezeigt.</p>
+          <p class="small muted">„Machbarkeit“ wird für ausgewählte Themen als unabhängige Einordnung mit Quelle/Datum gezeigt; wo keine belastbare Einordnung hinterlegt ist, steht „nicht belegt“. „Kritik“ und „Faktencheck“ werden nur angezeigt, wenn sie als belegte Datensätze vorliegen.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label={`Programm nach Themen: ${p.name}`}>
             <table class="program-table">
               <thead><tr><th scope="col">Thema</th><th scope="col">Position (Auszug)</th><th scope="col">Kosten / Finanzierung</th><th scope="col">Machbarkeit</th><th scope="col">Kritik</th><th scope="col">Faktencheck</th><th scope="col">Quelle</th></tr></thead>
@@ -166,7 +166,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       <th scope="row">{row.label}</th>
                       <td>{pos}</td>
                       <td><FinanceBlock finance={finance} compact={true} /></td>
-                      <td><span class="muted">{noData}</span></td>
+                      <td>{row.t?.machbarkeit?.text ? <div><div>{row.t.machbarkeit.text}</div>{row.t.machbarkeit.source ? <div class="small muted" style="margin-top:6px;">Quelle: <a class="inline" href={row.t.machbarkeit.source} target="_blank" rel="noopener noreferrer">{row.t.machbarkeit.sourceLabel || "Quelle"}</a>{row.t.machbarkeit.sourceDate ? ` (${row.t.machbarkeit.sourceDate})` : ""}</div> : null}</div> : <span class="muted">nicht belegt</span>}</td>
                       <td><span class="muted">{noData}</span></td>
                       <td><span class="muted">{noData}</span></td>
                       <td>{src ? <a class="inline" href={src} target="_blank" rel="noopener noreferrer">{srcLabel}</a> : <span class="muted">{noData}</span>}{srcDate ? <span class="small muted"> ({srcDate})</span> : ""}</td>
