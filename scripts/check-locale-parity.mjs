@@ -67,6 +67,7 @@ function mapDeToLocale(r, lang) {
     'parteien.astro': `${lang}/parties.astro`,
     'argumente.astro': `${lang}/arguments.astro`,
     'wahlkompass.astro': `${lang}/compass.astro`,
+    'wahlkompass/index.astro': `${lang}/compass.astro`,
     'barrierefreiheit.astro': `${lang}/accessibility.astro`,
     'datenschutz.astro': `${lang}/privacy.astro`,
     'impressum.astro': `${lang}/imprint.astro`,
