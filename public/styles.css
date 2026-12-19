@@ -331,3 +331,5 @@ html.dark .card-politik-check{--card-accent:#a3b09c}
 }
 @media(max-width:760px){.honesty{width:calc(100% - 24px);padding:26px 20px}}
 @media(max-width:600px){.module-row.module-grid{grid-template-columns:1fr}}
+
+.inline-copy{margin-left:8px;border:1px solid var(--color-border);background:transparent;color:var(--color-text-muted);border-radius:999px;padding:2px 8px;font:inherit;font-size:.72rem;cursor:pointer}.inline-copy:hover{color:var(--color-text);border-color:var(--color-border-strong)}

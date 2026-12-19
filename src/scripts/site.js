@@ -596,6 +596,28 @@ document.addEventListener('click', (e) => {
       li.className = 'search-empty';
       li.textContent = t.empty;
       results.appendChild(li);
+      // suggestions
+      const sugg = (data || []).filter((it) => (it.lang||'de') === lang).slice(0, 4);
+      if (sugg.length) {
+        const head = document.createElement('li');
+        head.className = 'search-empty';
+        head.style.opacity = '0.75';
+        head.textContent = (lang==='de'?'Vorschläge:':lang==='fr'?'Suggestions :':lang==='tr'?'Öneriler:':lang==='es'?'Sugerencias:':lang==='it'?'Suggerimenti:':lang==='pl'?'Sugestie:':'Suggestions:');
+        results.appendChild(head);
+        for (const item of sugg) {
+          const li2 = document.createElement('li');
+          li2.className = 'search-item';
+          const a = document.createElement('a');
+          a.className = 'search-link';
+          a.href = item.u;
+          a.innerHTML = '<span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
+          a.querySelector('.search-item-title').textContent = item.t || '';
+          a.querySelector('.search-item-desc').textContent = item.d || '';
+          a.querySelector('.search-kind').textContent = item.kl || item.k || '';
+          li2.appendChild(a);
+          results.appendChild(li2);
+        }
+      }
       return;
     }
     meta.textContent = t.count(items.length);

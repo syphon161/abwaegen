@@ -267,4 +267,38 @@ const winnerShort = (w) => {
       apply();
     })();
   </script>
+
+  <script define:vars={{ elections }}>
+    (() => {
+      const btn = document.getElementById('ics-download');
+      if (!btn) return;
+      const toIcsDate = (d) => String(d||'').replaceAll('-','');
+      const esc = (v) => String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+      btn.addEventListener('click', () => {
+        const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abwaegen//Wahlen//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+        for (const e of (elections||[])) {
+          if (!e.date) continue;
+          const dt = toIcsDate(e.date);
+          const uid = (e.id || e.name || dt) + '@abwaegen.de';
+          lines.push('BEGIN:VEVENT');
+          lines.push('UID:' + esc(uid));
+          lines.push('DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'));
+          lines.push('DTSTART;VALUE=DATE:' + dt);
+          lines.push('DTEND;VALUE=DATE:' + dt);
+          lines.push('SUMMARY:' + esc(e.name || 'Wahl'));
+          const desc = [e.status ? ('Status: ' + e.status) : '', e.sourceLabel ? ('Quelle: ' + e.sourceLabel) : '', e.sourceUrl || ''].filter(Boolean).join('\n');
+          if (desc) lines.push('DESCRIPTION:' + esc(desc));
+          if (e.sourceUrl) lines.push('URL:' + esc(e.sourceUrl));
+          lines.push('END:VEVENT');
+        }
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'abwaegen-wahltermine.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+    })();
+  </script>
 </Base>
