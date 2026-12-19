@@ -374,7 +374,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         <label for="wk-party">Partei / Mandat</label>
         <select id="wk-party">
           <option value="">Alle</option>
-          {[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}
+          {(() => { const arr=[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')); const spd=arr.indexOf('SPD'); if(spd>0){ arr.splice(spd,1); arr.splice(spd-1,0,'SPD'); } const kein=arr.findIndex(x=>x.toLowerCase().includes('kein wahlkreismandat')); if(kein>-1){ const [v]=arr.splice(kein,1); arr.push(v); } return arr.map((w)=> <option value={w}>{w}</option>); })()}
         </select>
       </div>
     </div>
