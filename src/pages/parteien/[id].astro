@@ -84,7 +84,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
     <div class="party-profile-head">
       <span class="party-monogram party-monogram-lg" aria-hidden="true">{monogram}</span>
       <div>
-        <h1>{p.name}</h1>
+        <h1><span class="party-dot" style={`--party-color:${p.color || "#6b7280"};width:14px;height:14px;margin-right:10px;vertical-align:0.1em;`} aria-hidden="true"></span>{p.name}</h1>
         <p class="dek">{p.overview || "Keine Kurzbeschreibung verf├╝gbar."}</p>
       </div>
     </div>
@@ -186,14 +186,14 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
             <p class="small muted">Zweitstimmen. Quelle: {btw.meta?.sourceLabel || "Bundeswahlleiterin"} ({btw.meta?.sourceDate || "2025-02-23"}). {btw.meta?.sourceUrl ? <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">amtliches Ergebnis</a> : ""}</p>
             <div class="result-bars" aria-label="Wahlergebnisse als Balken">
               <div class="result-bar-row">
-                <span class="result-bar-label">Bund (Zweitstimme)</span>
-                <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${Math.max(0, Math.min(100, (r.national || 0)))}%`}></i></div>
+                <span class="result-bar-label"><span class="party-dot" style={`--party-color:${p.color || '#6b7280'}`} aria-hidden="true"></span>Bund (Zweitstimme)</span>
+                <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${Math.max(0, Math.min(100, (r.national || 0)))}%;--bar-color:${p.color || 'var(--color-primary)'}`}></i></div>
                 <span class="result-bar-value">{fmt(r.national)}</span>
               </div>
               {r.byState.map((s) => (
                 <div class="result-bar-row">
-                  <span class="result-bar-label">{s.state}</span>
-                  <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%`}></i></div>
+                  <span class="result-bar-label"><span class="party-dot" style={`--party-color:${p.color || '#6b7280'}`} aria-hidden="true"></span>{s.state}</span>
+                  <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%;--bar-color:${p.color || 'var(--color-primary)'}`}></i></div>
                   <span class="result-bar-value">{fmt(s.value)}</span>
                 </div>
               ))}
