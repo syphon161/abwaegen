@@ -34,6 +34,9 @@ jobs:
         run: npm run build
       - name: Check internal links
         run: node scripts/check-internal-links.mjs
+
+      - name: Check heading hierarchy
+        run: node scripts/check-headings.mjs
       - name: Lint
         run: npm run lint:neutrality
       - name: Link check
