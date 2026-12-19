@@ -361,23 +361,9 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
   </section>
 
   <section class="content section-divider-top">
-    <div class="section-index"><span>03 / Wahlkreise (Bundestagswahl 2025)</span><span>299 Wahlkreise</span></div>
+    <div class="section-index"><span>Wahlkreise (Bundestag 2025)</span><span>299 Wahlkreise</span></div>
     <h2 class="section-heading">Erststimmen-Gewinner je Wahlkreis</h2>
-    <div class="card card-pad overflow-auto" style="margin:14px 0;">
-      <p class="small" style="margin:0 0 10px 0;"><strong>Schematische Wahlkreis-Karte (299 Wahlkreise)</strong> <span class="muted">– Farbe = Gewinner/Mandat (Erststimme, Zweitstimmendeckung). Keine exakte Geografie; reale amtliche Daten.</span></p>
-      <img src="/images/btw2025-wahlkreise-map.svg" alt="Schematische Deutschlandkarte: Gewinner der 299 Wahlkreise bei der Bundestagswahl 2025 nach Erststimme/Mandatszuweisung" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;" />
-      <div class="map-legend" aria-label="Legende Wahlkreiskarte" style="margin-top:10px;">
-        <span><i class="dot" style="background:#2f5f93"></i>CDU</span>
-        <span><i class="dot" style="background:#4a78ad"></i>CSU</span>
-        <span><i class="dot" style="background:#d54a4a"></i>SPD</span>
-        <span><i class="dot" style="background:#4ea45f"></i>Grüne</span>
-        <span><i class="dot" style="background:#6ea0d8"></i>AfD</span>
-        <span><i class="dot" style="background:#b85a95"></i>Die Linke</span>
-        <span><i class="dot" style="background:#999"></i>Kein Wahlkreismandat</span>
-      </div>
-      <p class="small muted" style="margin-top:8px;">Offizielle geografische Karte: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin – Wahlkreiskarte/Wahlatlas</a>.</p>
-    </div>
-    <p class="small muted" style="max-width:900px;">Amtliche Wahlkreis-Ergebnisse (Erststimme, zugewiesenes Wahlkreismandat nach Zweitstimmendeckung). „Kein Wahlkreismandat“ bedeutet: kein Mandat nach der neuen Wahlrechtsregel zugewiesen. Quelle: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin Open Data (CSV, kerg.csv)</a> / <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Ergebnisse</a>.</p>
+    <p class="small muted" style="max-width:900px;">Amtliche Wahlkreis-Ergebnisse (Erststimme, zugewiesenes Wahlkreismandat nach Zweitstimmendeckung). „Kein Wahlkreismandat“ bedeutet: kein Mandat nach der Wahlrechtsregel zugewiesen. Klick auf eine Zeile zeigt Details.</p>
 
     <div class="split" style="gap:12px;margin:14px 0;">
       <div class="field" style="max-width:420px;margin:0;">
@@ -393,23 +379,27 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
       </div>
     </div>
 
+    <div class="card" id="wk-detail" style="padding:14px 16px;margin:0 0 12px 0;" aria-live="polite">
+      <p class="small muted" style="margin:0;"><strong>Details:</strong> <span id="wk-detail-text">Wähle einen Wahlkreis aus der Tabelle oder der Karte.</span></p>
+    </div>
+
     <div class="table-wrap" tabindex="0" role="region" aria-label="Wahlkreisergebnisse">
       <table class="tbl" id="wk-table">
         <thead><tr><th>Nr.</th><th>Wahlkreis</th><th>Bundesland</th><th>Gewählt / Mandat</th></tr></thead>
         <tbody>
           {wahlkreise.map((w) => (
-            <tr data-search={`${w.nr} ${w.name} ${w.state} ${w.winner}`.toLowerCase()}>
+            <tr class="wk-row" data-search={`${w.nr} ${w.name} ${w.state} ${w.winner}`.toLowerCase()} data-nr={String(w.nr)} data-name={w.name} data-state={w.state} data-winner={w.winner} tabindex="0">
               <td>{w.nr}</td>
-              <td>{w.name}</td>
+              <td><strong>{w.name}</strong></td>
               <td>{w.state}</td>
-              <td>{w.winner}</td>
+              <td><span class="party-dot" style={`--party-color:${wkLeaderPalette[w.winner] || '#9ca3af'}`} aria-hidden="true"></span>{w.winner}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
     <p class="small muted" id="wk-count" style="margin-top:8px;"></p>
-    <p class="footer-note">Für die geografische Wahlkreiskarte siehe auch den offiziellen <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Wahlkreiskarten/Wahlatlas der Bundeswahlleiterin</a>. Daten: Bundeswahlleiterin, Open-Data-CSV (kerg.csv), Endergebnis 14.03.2025.</p>
+    <p class="footer-note">Daten: {btw.meta.sourceLabel} ({btw.meta.sourceDate}). <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Quelle</a></p>
   </section>
 
   <section class="content section-divider-top">
@@ -434,22 +424,38 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
       const party = document.getElementById('wk-party');
       const table = document.getElementById('wk-table');
       const count = document.getElementById('wk-count');
+      const detail = document.getElementById('wk-detail-text');
       if (!input || !table) return;
       const rows = Array.from(table.querySelectorAll('tbody tr'));
+      let activeRow = null;
+      function showDetail(r){
+        if(!r) return;
+        if(activeRow) activeRow.classList.remove('is-selected');
+        activeRow = r;
+        r.classList.add('is-selected');
+        const nr=r.dataset.nr||''; const name=r.dataset.name||''; const st=r.dataset.state||''; const win=r.dataset.winner||'';
+        if(detail) detail.innerHTML = '<strong>WK ' + nr + ' · ' + name + '</strong> (' + st + ') — Gewinner/Mandat: <strong>' + win + '</strong>. Quelle: Bundeswahlleiterin, BTW 2025 Endergebnis (kerg.csv, 14.03.2025).';
+      }
       function apply() {
         const q = (input.value || '').toLowerCase().trim();
-        const p = (party?.value || '').toLowerCase().trim();
+        const p = (party?.value || '').trim();
         let shown = 0;
         rows.forEach((r) => {
           const hay = (r.getAttribute('data-search') || '').toLowerCase();
+          const winner = (r.getAttribute('data-winner') || '');
           const hitQ = !q || hay.includes(q);
-          const hitP = !p || hay.includes(p);
+          const hitP = !p || winner === p;
           const hit = hitQ && hitP;
           r.style.display = hit ? '' : 'none';
           if (hit) shown++;
         });
         if (count) count.textContent = shown + ' von ' + rows.length + ' Wahlkreisen angezeigt.';
       }
+      rows.forEach(r => {
+        r.style.cursor='pointer';
+        r.addEventListener('click', ()=>showDetail(r));
+        r.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showDetail(r); } });
+      });
       input.addEventListener('input', apply);
       party && party.addEventListener('change', apply);
       apply();
