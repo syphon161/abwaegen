@@ -99,6 +99,94 @@ const topics = [
     </div>
   </section>
 
+  <section class="content section-divider-top" id="vergleich">
+    <div class="section-index"><span>Vergleich</span><span>2 bis 3 Parteien</span></div>
+    <h2 class="section-heading">Vergleichsmodus</h2>
+    <p class="small muted" style="max-width:900px;">Wähle 2 bis 3 Parteien. Du siehst dieselben Felder im gleichen Raster nebeneinander. Keine Bewertung, keine Empfehlung.</p>
+    <div class="compare-picker" id="compare-picker" aria-label="Parteien für Vergleich auswählen">
+      {parties.map((p) => (
+        <label class="compare-pick">
+          <input type="checkbox" name="compare-party" value={p.id} />
+          <span>{p.name}</span>
+        </label>
+      ))}
+    </div>
+    <p class="small muted" id="compare-hint" aria-live="polite">Bitte 2 bis 3 Parteien auswählen.</p>
+    <div class="compare-grid" id="compare-grid" data-cols="2" aria-live="polite"></div>
+  </section>
+
+  <script define:vars={{ parties, topics }}>
+    (() => {
+      const picker = document.getElementById('compare-picker');
+      const grid = document.getElementById('compare-grid');
+      const hint = document.getElementById('compare-hint');
+      if (!picker || !grid || !hint) return;
+      const boxes = Array.from(picker.querySelectorAll('input[name="compare-party"]'));
+      const labels = {
+        hint: 'Bitte 2 bis 3 Parteien auswählen.',
+        max: 'Maximal 3 Parteien gleichzeitig. Entferne zuerst eine Auswahl.',
+        overview: 'Überblick',
+        program: 'Programm / Primärquelle',
+        no: 'Keine Angabe.',
+        source: 'Quelle',
+        pos: 'Position',
+        costs: 'Kosten / Finanzierung',
+        feas: 'Realisierbarkeit',
+        crit: 'Kritik / Gegenargumente',
+        fact: 'Faktencheck-Hinweis'
+      };
+      const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      function selected() {
+        const ids = boxes.filter(b => b.checked).map(b => b.value);
+        return parties.filter(p => ids.includes(p.id));
+      }
+      function render() {
+        const sel = selected();
+        grid.innerHTML = '';
+        grid.dataset.cols = String(Math.max(2, sel.length || 2));
+        if (sel.length < 2) { hint.textContent = labels.hint; return; }
+        if (sel.length > 3) { hint.textContent = labels.max; return; }
+        hint.textContent = sel.length + ' Parteien im Vergleich. Gleiches Raster, gleiche Felder.';
+        grid.innerHTML = sel.map((p) => {
+          const topicBlocks = topics.map((t) => {
+            const d = (p.topics && p.topics[t.id]) || {};
+            const src = d.source || p.programUrl || '#';
+            return '<details class="compare-topic">' +
+              '<summary>' + esc(t.label) + '</summary>' +
+              '<div class="compare-block" style="border-top:0;padding-top:0;margin-top:0">' +
+                '<dl>' +
+                  '<dt>' + labels.pos + '</dt><dd>' + esc(d.position || labels.no) + '</dd>' +
+                  '<dt>' + labels.costs + '</dt><dd>' + esc(d.costs || labels.no) + '</dd>' +
+                  '<dt>' + labels.feas + '</dt><dd>' + esc(d.feasibility || labels.no) + '</dd>' +
+                  '<dt>' + labels.crit + '</dt><dd>' + esc(d.criticism || labels.no) + '</dd>' +
+                  '<dt>' + labels.fact + '</dt><dd>' + esc(d.factcheck || labels.no) + '</dd>' +
+                  '<dt>' + labels.source + '</dt><dd><a class="inline" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">' + esc(labels.program) + '</a></dd>' +
+                '</dl>' +
+              '</div>' +
+            '</details>';
+          }).join('');
+          return '<article class="compare-col">' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<p class="compare-muted">' + esc(p.short || '') + '</p>' +
+            '<div class="compare-block"><h4>' + labels.overview + '</h4><p>' + esc(p.overview || labels.no) + '</p></div>' +
+            '<div class="compare-block"><h4>' + labels.program + '</h4><p><a class="inline" href="' + esc(p.programUrl || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(p.program || p.programUrl || labels.no) + '</a></p></div>' +
+            '<div class="compare-block"><h4>Themen</h4>' + topicBlocks + '</div>' +
+          '</article>';
+        }).join('');
+      }
+      picker.addEventListener('change', (e) => {
+        const checked = boxes.filter(b => b.checked);
+        if (checked.length > 3 && e.target && e.target.checked) {
+          e.target.checked = false;
+          hint.textContent = labels.max;
+          return;
+        }
+        render();
+      });
+      render();
+    })();
+  </script>
+
   <section class="content">
     <h2 class="section-title">Themenfelder im Detail</h2>
     <p class="small muted" style="margin-bottom:18px;">Pro Thema dieselben Felder für jede Partei: Position, Kosten/Finanzierung, Realisierbarkeit, Kritik/Gegenargumente, Faktencheck-Hinweis.</p>

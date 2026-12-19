@@ -200,3 +200,32 @@ main:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
   h3 { font-size:13pt !important; }
   @page { margin: 16mm; }
 }
+
+/* Party compare */
+.compare-picker{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0 18px}
+.compare-pick{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--color-text);cursor:pointer}
+.compare-pick input{width:18px;height:18px;margin:0}
+.compare-grid{display:grid;gap:16px;align-items:stretch}
+.compare-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compare-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compare-col{min-width:0;border:1px solid var(--color-border);background:var(--color-surface);padding:18px}
+.compare-col h3{margin:0 0 10px 0;font-size:1.15rem}
+.compare-block{padding-top:12px;margin-top:12px;border-top:1px solid var(--color-border)}
+.compare-block h4{margin:0 0 8px 0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.compare-block p,.compare-block dd{margin:0;font-size:.88rem;line-height:1.7;color:var(--color-text);overflow-wrap:anywhere}
+.compare-block dt{margin:10px 0 4px 0;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-muted)}
+.compare-block dt:first-child{margin-top:0}
+.compare-block dl{margin:0}
+.compare-muted{color:var(--color-text-muted);font-size:.84rem}
+.compare-topic{padding-top:12px;margin-top:12px;border-top:1px solid var(--color-border)}
+.compare-topic > summary{cursor:pointer;font-weight:700;font-size:.95rem;color:var(--color-text)}
+.compare-topic[open] > summary{margin-bottom:10px}
+@media (max-width:900px){
+  .compare-grid[data-cols="2"],.compare-grid[data-cols="3"]{grid-template-columns:1fr}
+}
+@media print{
+  .compare-picker{display:none !important}
+  .compare-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .compare-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .compare-col{break-inside:avoid;page-break-inside:avoid}
+}
