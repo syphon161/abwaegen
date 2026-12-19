@@ -17,3 +17,8 @@ run_worker_first = true
 #   GITHUB_WORKFLOW="update-brief.yml"
 [triggers]
 crons = ["17 4 * * *"]
+
+
+# Workers AI binding for Daily Brief summarization (no secret in repo)
+[ai]
+binding = "AI"
