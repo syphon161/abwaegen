@@ -1,0 +1,220 @@
+/* Abwägen Design Tokens
+   Zentraler Design-System-Token-Layer. Wird auf allen Seiten geladen.
+   Richtung: ruhig, hochwertig, redaktionell.
+*/
+
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* Farben */
+  --color-bg:#F7F6F2;
+  --color-bg-muted:#F1EFEB;
+  --color-bg-subtle:#ECEAE5;
+  --color-surface:#FCFBF8;
+  --color-surface-alt:#F3F1EC;
+  --color-text:#14171F;
+  --color-text-muted:#5C6068;
+  --color-text-soft:#2E333B;
+  --color-border:#D9D6CF;
+  --color-border-strong:#14171F;
+  --color-primary:#0F5C5C; /* Petrol */
+  --color-accent:#C08A2E;  /* Messing */
+  --color-accent-soft:#F3EBDD;
+  --color-primary-soft:#E7F1F1;
+  --color-warn:#8A5A12;
+  --color-ok:#2F6A57;
+  --color-focus:#0F5C5C;
+  --color-overlay:rgba(247,246,242,0.92);
+
+  /* Kompatibilität zu bestehendem CSS */
+  --paper:var(--color-bg);
+  --paper-2:var(--color-bg-muted);
+  --ink:var(--color-text);
+  --muted:var(--color-text-muted);
+  --rule:var(--color-border);
+  --rule-strong:var(--color-border-strong);
+  --accent:var(--color-primary);
+  --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn);
+  --ok:var(--color-ok);
+
+  /* Typografie */
+  --font-serif:"Source Serif 4","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --font-sans:"Inter","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --serif:var(--font-serif);
+  --sans:var(--font-sans);
+  --text-base-size:18px;
+  --leading-base:1.65;
+  --leading-tight:1.08;
+  --leading-snug:1.35;
+  --leading-relaxed:1.75;
+
+  /* Abstände */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --space-9:80px;
+  --space-10:96px;
+
+  /* Radien */
+  --radius-sm:10px;
+  --radius-md:16px; /* Karten */
+  --radius-lg:24px;
+  --radius-pill:999px; /* Buttons, Chips */
+
+  /* Schatten */
+  --shadow-sm:0 1px 2px rgba(20,23,31,0.04), 0 4px 10px rgba(20,23,31,0.03);
+  --shadow-md:0 8px 24px rgba(20,23,31,0.08), 0 2px 6px rgba(20,23,31,0.04);
+  --shadow-lg:0 18px 40px rgba(20,23,31,0.10);
+
+  /* Layout / Motion */
+  --max:1240px;
+  --header-blur:10px;
+  --transition-fast:.16s ease;
+  --transition-base:.22s ease;
+  --focus-ring:2px solid var(--color-focus);
+  --focus-offset:3px;
+}
+
+html{font-size:18px;}
+body{
+  background:var(--color-bg);
+  color:var(--color-text);
+  font-family:var(--font-sans);
+  font-size:1rem;
+  line-height:var(--leading-base);
+}
+h1,h2,h3,h4,.section-heading,.hero-title,.wordmark{
+  font-family:var(--font-serif);
+  letter-spacing:-0.01em;
+}
+a{color:inherit;}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:var(--focus-ring);
+  outline-offset:var(--focus-offset);
+}
+
+/* Dunkelvariante */
+html.dark{
+  --color-bg:#14171F;
+  --color-bg-muted:#1B2029;
+  --color-bg-subtle:#222833;
+  --color-surface:#191D26;
+  --color-surface-alt:#1F2430;
+  --color-text:#F3F2EE;
+  --color-text-muted:#C3C7CF;
+  --color-text-soft:#E2E4E8;
+  --color-border:#3A4150;
+  --color-border-strong:#F3F2EE;
+  --color-primary:#7FC7C2;
+  --color-accent:#D8AE63;
+  --color-accent-soft:#3A3122;
+  --color-primary-soft:#1D3336;
+  --color-warn:#E7C27A;
+  --color-ok:#8FD0B2;
+  --color-focus:#D8AE63;
+  --color-overlay:rgba(20,23,31,0.92);
+  --paper:var(--color-bg);
+  --paper-2:var(--color-bg-muted);
+  --ink:var(--color-text);
+  --muted:var(--color-text-muted);
+  --rule:var(--color-border);
+  --rule-strong:var(--color-border-strong);
+  --accent:var(--color-primary);
+  --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn);
+  --ok:var(--color-ok);
+  color-scheme:dark;
+}
+
+/* Hoch-Kontrast-Variante (kombinierbar mit hell/dunkel) */
+html.contrast{
+  --color-bg:#FFFFFF;
+  --color-bg-muted:#F2F2F2;
+  --color-bg-subtle:#F2F2F2;
+  --color-surface:#FFFFFF;
+  --color-surface-alt:#F2F2F2;
+  --color-text:#000000;
+  --color-text-muted:#111111;
+  --color-text-soft:#000000;
+  --color-border:#4A4A4A;
+  --color-border-strong:#000000;
+  --color-primary:#003A3A;
+  --color-accent:#7A4A00;
+  --color-accent-soft:#FFF4D6;
+  --color-primary-soft:#E6F2F2;
+  --color-warn:#7A3D00;
+  --color-ok:#0B5A2A;
+  --color-focus:#003A3A;
+  --color-overlay:#FFFFFF;
+  --paper:var(--color-bg);
+  --paper-2:var(--color-bg-muted);
+  --ink:var(--color-text);
+  --muted:var(--color-text-muted);
+  --rule:var(--color-border);
+  --rule-strong:var(--color-border-strong);
+  --accent:var(--color-primary);
+  --accent-soft:var(--color-primary-soft);
+  --shadow-sm:none;
+  --shadow-md:none;
+  --shadow-lg:none;
+}
+html.dark.contrast{
+  --color-bg:#000000;
+  --color-bg-muted:#111111;
+  --color-bg-subtle:#111111;
+  --color-surface:#000000;
+  --color-surface-alt:#111111;
+  --color-text:#FFFFFF;
+  --color-text-muted:#F0F0F0;
+  --color-text-soft:#FFFFFF;
+  --color-border:#BDBDBD;
+  --color-border-strong:#FFFFFF;
+  --color-primary:#7FE3DF;
+  --color-accent:#FFD36A;
+  --color-accent-soft:#2A2200;
+  --color-primary-soft:#002A2A;
+  --color-warn:#FFD36A;
+  --color-ok:#9BE0B5;
+  --color-focus:#FFD36A;
+  --color-overlay:#000000;
+  --paper:var(--color-bg);
+  --paper-2:var(--color-bg-muted);
+  --ink:var(--color-text);
+  --muted:var(--color-text-muted);
+  --rule:var(--color-border);
+  --rule-strong:var(--color-border-strong);
+  --accent:var(--color-primary);
+  --accent-soft:var(--color-primary-soft);
+  color-scheme:dark;
+}
+
+/* Grundkomponenten (token-basiert) */
+.card,.panel,.surface,.box,.notice,.metric-card,.teaser-card,.module-grid > .explore-card,.faq-item,.state-empty,.state-loading,.state-error,.search-dialog,.lang-menu,.map-frame,.notfound-visual{
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);
+}
+.btn,.action-main,.action-secondary,.menu-action,.icon-btn,.theme,.nav-toggle,.page-btn,.inline-copy,.cite-btn,button.filter-chip,.view-btn,.badge,.tag,.status-pill,.search-kbd,.source-chip{
+  border-radius:var(--radius-pill);
+}
+.btn,.action-main,.action-secondary,.menu-action,.icon-btn,.theme,.nav-toggle,.page-btn,.inline-copy,.cite-btn,button.filter-chip,.view-btn{
+  min-height:44px;
+}
+input[type=search],input[type=text],input[type=email],input[type=url],input[type=number],textarea,select{
+  border-radius:12px;
+  min-height:44px;
+  font:inherit;
+}
+.table-wrap{border-radius:var(--radius-md); overflow:auto;}
