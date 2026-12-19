@@ -2,29 +2,204 @@
   "title": "Wahlkompass",
   "version": "2026-12-18",
   "note": "Der Wahlkompass hilft dir, Positionen zu vergleichen. Er gibt keine Wahlempfehlung. Antworten werden nur im Browser verarbeitet und nicht gespeichert.",
-  "topics": ["wirtschaft", "migration", "klima", "soziales"],
+  "topics": [
+    "wirtschaft",
+    "migration",
+    "klima",
+    "soziales"
+  ],
   "questions": [
-    { "id": "q1", "topic": "wirtschaft", "text": "Der Staat soll Unternehmen stärker entlasten, auch wenn dafür weniger Spielraum für neue Ausgaben bleibt." },
-    { "id": "q2", "topic": "migration", "text": "Irreguläre Migration soll stärker begrenzt werden, auch durch härtere Maßnahmen." },
-    { "id": "q3", "topic": "klima", "text": "Klimaschutz soll auch dann Priorität haben, wenn er kurzfristig Kosten verursacht." },
-    { "id": "q4", "topic": "soziales", "text": "Der Sozialstaat soll Leistungen ausweiten, auch wenn das höhere Abgaben erfordern kann." },
-    { "id": "q5", "topic": "wirtschaft", "text": "Der Mindestlohn soll politisch stärker angehoben werden." },
-    { "id": "q6", "topic": "klima", "text": "Beim Klimaschutz soll der Staat vor allem auf Technologie und Innovation setzen statt auf Verbote." }
+    {
+      "id": "q1",
+      "topic": "wirtschaft",
+      "text": "Der Staat soll Unternehmen stärker entlasten, auch wenn dafür weniger Spielraum für neue Ausgaben bleibt."
+    },
+    {
+      "id": "q2",
+      "topic": "migration",
+      "text": "Irreguläre Migration soll stärker begrenzt werden, auch durch härtere Maßnahmen."
+    },
+    {
+      "id": "q3",
+      "topic": "klima",
+      "text": "Klimaschutz soll auch dann Priorität haben, wenn er kurzfristig Kosten verursacht."
+    },
+    {
+      "id": "q4",
+      "topic": "soziales",
+      "text": "Der Sozialstaat soll Leistungen ausweiten, auch wenn das höhere Abgaben erfordern kann."
+    },
+    {
+      "id": "q5",
+      "topic": "wirtschaft",
+      "text": "Der Mindestlohn soll politisch stärker angehoben werden."
+    },
+    {
+      "id": "q6",
+      "topic": "klima",
+      "text": "Beim Klimaschutz soll der Staat vor allem auf Technologie und Innovation setzen statt auf Verbote."
+    }
   ],
   "scale": [
-    { "value": 2, "label": "Stimme zu" },
-    { "value": 1, "label": "Eher zu" },
-    { "value": 0, "label": "Neutral" },
-    { "value": -1, "label": "Eher nicht" },
-    { "value": -2, "label": "Stimme nicht zu" }
+    {
+      "value": 2,
+      "label": "Stimme zu"
+    },
+    {
+      "value": 1,
+      "label": "Eher zu"
+    },
+    {
+      "value": 0,
+      "label": "Neutral"
+    },
+    {
+      "value": -1,
+      "label": "Eher nicht"
+    },
+    {
+      "value": -2,
+      "label": "Stimme nicht zu"
+    }
   ],
   "parties": [
-    { "id": "cdu-csu", "name": "CDU/CSU", "positions": { "q1": 2, "q2": 2, "q3": 0, "q4": -1, "q5": -1, "q6": 2 } },
-    { "id": "spd", "name": "SPD", "positions": { "q1": -1, "q2": 0, "q3": 1, "q4": 2, "q5": 2, "q6": 0 } },
-    { "id": "gruene", "name": "Bündnis 90/Die Grünen", "positions": { "q1": -1, "q2": -1, "q3": 2, "q4": 1, "q5": 1, "q6": 0 } },
-    { "id": "fdp", "name": "FDP", "positions": { "q1": 2, "q2": 1, "q3": 0, "q4": -2, "q5": -2, "q6": 2 } },
-    { "id": "linke", "name": "Die Linke", "positions": { "q1": -2, "q2": -2, "q3": 2, "q4": 2, "q5": 2, "q6": -1 } },
-    { "id": "afd", "name": "AfD", "positions": { "q1": 2, "q2": 2, "q3": -2, "q4": -1, "q5": -1, "q6": 1 } }
+    {
+      "id": "cdu-csu",
+      "name": "CDU/CSU",
+      "positions": {
+        "q1": 2,
+        "q2": 2,
+        "q3": 0,
+        "q4": -1,
+        "q5": -1,
+        "q6": 2
+      }
+    },
+    {
+      "id": "spd",
+      "name": "SPD",
+      "positions": {
+        "q1": -1,
+        "q2": 0,
+        "q3": 1,
+        "q4": 2,
+        "q5": 2,
+        "q6": 0
+      }
+    },
+    {
+      "id": "gruene",
+      "name": "Bündnis 90/Die Grünen",
+      "positions": {
+        "q1": -1,
+        "q2": -1,
+        "q3": 2,
+        "q4": 1,
+        "q5": 1,
+        "q6": 0
+      }
+    },
+    {
+      "id": "fdp",
+      "name": "FDP",
+      "positions": {
+        "q1": 2,
+        "q2": 1,
+        "q3": 0,
+        "q4": -2,
+        "q5": -2,
+        "q6": 2
+      }
+    },
+    {
+      "id": "linke",
+      "name": "Die Linke",
+      "positions": {
+        "q1": -2,
+        "q2": -2,
+        "q3": 2,
+        "q4": 2,
+        "q5": 2,
+        "q6": -1
+      }
+    },
+    {
+      "id": "afd",
+      "name": "AfD",
+      "positions": {
+        "q1": 2,
+        "q2": 2,
+        "q3": -2,
+        "q4": -1,
+        "q5": -1,
+        "q6": 1
+      }
+    },
+    {
+      "id": "bsw",
+      "name": "BSW (Bündnis Sahra Wagenknecht)",
+      "positions": null
+    },
+    {
+      "id": "fw",
+      "name": "Freie Wähler",
+      "positions": null
+    },
+    {
+      "id": "volt",
+      "name": "Volt Deutschland",
+      "positions": null
+    },
+    {
+      "id": "tierschutz",
+      "name": "Tierschutzpartei",
+      "positions": null
+    },
+    {
+      "id": "die-partei",
+      "name": "Die PARTEI",
+      "positions": null
+    },
+    {
+      "id": "oedp",
+      "name": "ÖDP",
+      "positions": null
+    },
+    {
+      "id": "piraten",
+      "name": "Piratenpartei",
+      "positions": null
+    },
+    {
+      "id": "die-heimat",
+      "name": "Die Heimat (vormals NPD)",
+      "positions": null
+    },
+    {
+      "id": "dkp",
+      "name": "DKP",
+      "positions": null
+    }
   ],
-  "disclaimer": "Die hinterlegten Positionen sind vereinfachte Näherungen auf Basis öffentlicher Programmatik und keine offiziellen Antworten der Parteien. Für eine Entscheidung lies die verlinkten Programme."
+  "disclaimer": "Nur Parteien mit hinterlegten, vereinfachten Positions-Näherungen werden gewertet. Für andere Parteien fehlen noch belegte Positionsdaten im gleichen Format. Für eine Entscheidung lies die verlinkten Programme.",
+  "modes": [
+    {
+      "id": "kurz",
+      "label": "Kurz",
+      "count": 6,
+      "description": "6 Thesen, schneller Überblick"
+    },
+    {
+      "id": "mittel",
+      "label": "Mittel",
+      "count": 6,
+      "description": "Aktuell gleiche Fragenbasis (mehr nur mit belegten Positionsdaten)"
+    },
+    {
+      "id": "ausfuehrlich",
+      "label": "Ausführlich",
+      "count": 6,
+      "description": "Aktuell gleiche Fragenbasis (mehr nur mit belegten Positionsdaten)"
+    }
+  ]
 }
