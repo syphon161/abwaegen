@@ -30,6 +30,7 @@ function checkBrief() {
       if (!nonEmpty(s.label)) err(`${sl}: missing label`);
       if (!isUrl(s.url)) err(`${sl}: invalid/missing url`);
       if (!isoDate(s.date)) err(`${sl}: invalid/missing date (YYYY-MM-DD)`);
+      if (s.page !== undefined && s.page !== null && !(typeof s.page === 'number' && Number.isFinite(s.page) && s.page > 0) && !(typeof s.page === 'string' && s.page.trim().length > 0)) err(`${sl}: invalid page`);
     });
   });
 }
@@ -57,6 +58,8 @@ function checkArguments() {
         if (c.source2Url && !isUrl(c.source2Url)) err(`${cl}: invalid source2Url`);
         if (c.source2Url && !isoDate(c.source2Date)) err(`${cl}: source2Url present but invalid/missing source2Date`);
         if (c.source2Date && !c.source2Url) err(`${cl}: source2Date present but missing source2Url`);
+        if (c.sourcePage !== undefined && c.sourcePage !== null && !(typeof c.sourcePage === 'number' && Number.isFinite(c.sourcePage) && c.sourcePage > 0) && !(typeof c.sourcePage === 'string' && c.sourcePage.trim().length > 0)) err(`${cl}: invalid sourcePage`);
+        if (c.source2Page !== undefined && c.source2Page !== null && !(typeof c.source2Page === 'number' && Number.isFinite(c.source2Page) && c.source2Page > 0) && !(typeof c.source2Page === 'string' && c.source2Page.trim().length > 0)) err(`${cl}: invalid source2Page`);
       });
     }
   });
