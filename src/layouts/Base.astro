@@ -157,7 +157,9 @@ const pairs: Record<string, Record<Locale,string>> = {
   "/ki-transparenz/": {de:"/ki-transparenz/", en:"/en/ai-transparency/", fr:"/fr/ai-transparency/", tr:"/tr/ai-transparency/", es:"/es/ai-transparency/", it:"/it/ai-transparency/", pl:"/pl/ai-transparency/"},
   "/neutralitaet/": {de:"/neutralitaet/", en:"/en/neutrality/", fr:"/fr/neutrality/", tr:"/tr/neutrality/", es:"/es/neutrality/", it:"/it/neutrality/", pl:"/pl/neutrality/"},
   "/einstellungen/": {de:"/einstellungen/", en:"/en/settings/", fr:"/fr/settings/", tr:"/tr/settings/", es:"/es/settings/", it:"/it/settings/", pl:"/pl/settings/"},
-  "/politik-check/": {de:"/politik-check/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/"}
+  "/politik-check/": {de:"/politik-check/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/"},
+  "/glossar/": {de:"/glossar/", en:"/en/glossary/", fr:"/fr/glossary/", tr:"/tr/glossary/", es:"/es/glossary/", it:"/it/glossary/", pl:"/pl/glossary/"},
+  "/seitenuebersicht/": {de:"/seitenuebersicht/", en:"/en/site-overview/", fr:"/fr/site-overview/", tr:"/tr/site-overview/", es:"/es/site-overview/", it:"/it/site-overview/", pl:"/pl/site-overview/"}
 };
 const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
 const pageUrl = canonical || Astro.url.pathname;
@@ -174,7 +176,10 @@ const urlFor = (l: Locale) => {
   if (lang === l) return current;
   // fallback: swap prefix
   if (l === 'de') return current.replace(/^\/(en|fr|tr|es|it|pl)\//,'/').replace(/^\/(en|fr|tr|es|it|pl)$/,'/');
-  return current.replace(/^\/(en|fr|tr|es|it|pl)\//, '/' + l + '/').replace(/^\//,'/' + l + '/');
+  if (/^\/(en|fr|tr|es|it|pl)\//.test(current) || /^\/(en|fr|tr|es|it|pl)$/.test(current)) {
+    return current.replace(/^\/(en|fr|tr|es|it|pl)(?=\/|$)/, '/' + l);
+  }
+  return '/' + l + (current.startsWith('/') ? current : '/' + current);
 };
 const deUrl = altDe || urlFor('de');
 const enUrl = altEn || urlFor('en');
