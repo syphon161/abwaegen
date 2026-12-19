@@ -670,12 +670,33 @@ document.addEventListener('click', (e) => {
     search(input.value);
   });
 
+  const HISTORY_KEY = 'abwaegen-search-history';
+  function readHistory(){ try { const v = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(v) ? v.filter(x=>typeof x==='string').slice(0,5) : []; } catch { return []; } }
+  function saveHistory(q){ const v = String(q||'').trim(); if(!v) return; const next = [v, ...readHistory().filter(x=>x.toLowerCase()!==v.toLowerCase())].slice(0,5); try { localStorage.setItem(HISTORY_KEY, JSON.stringify(next)); } catch {} }
+  function renderHistory(){ const items = readHistory(); results.innerHTML=''; if(!items.length){ meta.textContent = t.idle; return; } meta.textContent = t.idle; const frag=document.createDocumentFragment(); for(const q of items){ const li=document.createElement('li'); li.className='search-item'; const b=document.createElement('button'); b.type='button'; b.className='search-link'; b.style.width='100%'; b.style.textAlign='left'; b.style.background='transparent'; b.style.border='0'; b.style.cursor='pointer'; b.textContent=q; b.addEventListener('click', ()=>{ input.value=q; if(data) search(q); }); li.appendChild(b); frag.appendChild(li);} results.appendChild(frag); }
+
+  const _openDialog = openDialog;
+  openDialog = async function(){
+    if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); } else { dialog.setAttribute('open',''); }
+    try { await ensureData(); } catch { meta.textContent = t.error; return; }
+    input.focus();
+    if (input.value.trim()) search(input.value); else renderHistory();
+  };
+
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveHistory(input.value); });
+
   document.addEventListener('keydown', (e) => {
     const key = String(e.key || '').toLowerCase();
     if ((e.ctrlKey || e.metaKey) && key === 'k') {
       e.preventDefault();
       if (dialog.open) closeDialog();
       else void openDialog();
+      return;
+    }
+    if (key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      const editable = document.activeElement && (document.activeElement.isContentEditable || tag === 'input' || tag === 'textarea' || tag === 'select');
+      if (!editable && !dialog.open) { e.preventDefault(); void openDialog(); }
     }
   });
 })();

@@ -2,3 +2,13 @@
 @import "@fontsource-variable/source-sans-3";
 @import "tailwindcss";
 @import "../public/styles.css";
+
+
+/* touch targets */
+@media (pointer: coarse) {
+  .btn, .nav a, .nav-btn, .tab-item, .lang-trigger, .lang-menu a, .footer a, .share-btn, .back-to-top, .search-hit {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .nav a, .tab-item, .lang-menu a, .footer a { display: inline-flex; align-items: center; }
+}
