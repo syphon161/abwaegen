@@ -2,18 +2,18 @@
 import FinanceBlock from "../../components/FinanceBlock.astro";
 import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
-const scoredParties = compass.parties.filter((p) => p.positions && Object.keys(p.positions).length > 0);
-const unscoredParties = compass.parties.filter((p) => !p.positions || Object.keys(p.positions).length === 0);
+const scoredParties = compass.parties.filter((p) => p.positions && Object.values(p.positions).some((x) => x && x.stance && x.stance !== 'keine_aussage'));
+const allParties = compass.parties;
 ---
 <Base title="Wahlkompass - Abwägen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
   <section class="page-hero">
     <p class="kicker">Wahlkompass</p>
     <h1>Vergleichen.<br><em>Selbst urteilen.</em></h1>
-    <p class="dek">Beantworte Thesen und sieh, wo deine Antworten näher an hinterlegten Positions-Näherungen liegen. Keine Wahlempfehlung.</p>
+    <p class="dek">Beantworte Thesen und vergleiche deine Antworten mit belegten Parteipositionen. Keine Wahlempfehlung.</p>
     <div class="page-meta">
       <span class="badge">Keine Wahlempfehlung</span>
       <span class="badge">Lokal im Browser</span>
-      <span class="badge">{scoredParties.length} Parteien auswertbar</span>
+      <span class="badge">{allParties.length} Parteien</span>
       <span class="badge">{compass.questions.length} Thesen</span>
     </div>
   </section>
@@ -29,38 +29,15 @@ const unscoredParties = compass.parties.filter((p) => !p.positions || Object.key
 
   <section class="content">
     <div class="card" style="margin-bottom:16px;">
-      <div class="section-index" style="margin-bottom:10px;"><span>Modus</span><span id="mode-label">Kurz</span></div>
-      <div class="actions" style="margin-top:0;">
-        <button type="button" class="btn primary" data-mode="kurz">Kurz (6)</button>
-        <button type="button" class="btn" data-mode="mittel">Mittel (6)</button>
-        <button type="button" class="btn" data-mode="ausfuehrlich">Ausführlich (6)</button>
-      </div>
-      <p class="small muted" style="margin-top:10px;">Mehr Thesen/Positionen werden erst ergänzt, wenn sie je Partei im gleichen Format belegbar sind. Aktuell sind {scoredParties.length} von {compass.parties.length} Parteien auswertbar.</p>
-      <div style="margin-top:14px;">
-        <div class="small muted" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;"><span>Fortschritt</span><span id="progress-text">0 / {compass.questions.length}</span></div>
-        <div class="result-bar" aria-hidden="true"><span id="progress-bar" style="width:0%"></span></div>
-      </div>
+      <div class="section-index" style="margin-bottom:10px;"><span>Fortschritt</span><span id="mode-label">Kurz</span></div>
+      <div class="small muted" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;"><span id="progress-text">0 / {compass.questions.length} beantwortet</span><span id="progress-pct">0 %</span></div>
+      <div class="result-bar" aria-hidden="true"><span id="progress-bar" style="width:0%"></span></div>
+      <p class="small muted" style="margin-top:10px;">Du kannst Thesen überspringen, doppelt gewichten oder zurückgehen. Dein Zwischenstand wird nur lokal in diesem Browser gespeichert.</p>
     </div>
 
     <form id="compass-form" class="stack" aria-describedby="compass-note">
-      <details class="details" style="margin:0 0 8px 0;">
-        <summary>Parteien auswählen (optional)</summary>
-        <p class="small muted" style="margin:8px 0;">Nur ausgewählte Parteien werden berechnet. Standard: alle auswertbaren Parteien.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
-          {compass.parties.map((p) => {
-            const hasData = !!(p.positions && Object.keys(p.positions).length > 0);
-            return (
-              <label class="small" style={`display:flex;gap:8px;align-items:flex-start;opacity:${hasData ? 1 : 0.72};`}>
-                <input type="checkbox" name="party" value={p.name} checked={hasData} disabled={!hasData} />
-                <span>{p.name}{!hasData && <span class="muted"> (noch nicht hinterlegt)</span>}</span>
-              </label>
-            );
-          })}
-        </div>
-      </details>
-
       {compass.questions.map((q, i) => (
-        <fieldset class="compass-q card" data-question-index={i}>
+        <fieldset class="compass-q card" data-question-index={i} data-qid={q.id}>
           <legend class="small muted" style="padding:0 6px;">These {i + 1} · {q.topic}</legend>
           <p id={`label-${q.id}`} style="font-size:1.05rem;line-height:1.55;margin-top:4px;"><strong>{q.text}</strong></p>
           <div class="scale" role="radiogroup" aria-labelledby={`label-${q.id}`} style="margin-top:14px;">
@@ -71,69 +48,68 @@ const unscoredParties = compass.parties.filter((p) => !p.positions || Object.key
               </label>
             ))}
           </div>
-          <label class="small muted" style="display:inline-flex;gap:8px;align-items:center;margin-top:14px;">
-            <input type="checkbox" name={`weight_${q.id}`} value="2" />
-            <span>Diese These doppelt gewichten</span>
-          </label>
+          <div class="compass-q-actions">
+            <label class="small muted" style="display:inline-flex;gap:8px;align-items:center;">
+              <input type="checkbox" name={`weight_${q.id}`} value="2" />
+              <span>Diese These doppelt gewichten</span>
+            </label>
+            <button type="button" class="btn" data-skip={q.id}>Überspringen</button>
+          </div>
         </fieldset>
       ))}
       <div class="actions">
+        <button type="button" class="btn" id="compass-back">Zurück</button>
         <button type="submit" class="btn primary">Auswertung anzeigen</button>
         <button type="reset" class="btn">Zurücksetzen</button>
         <button type="button" class="btn" data-print="compass">Drucken / PDF</button>
         <button type="button" class="btn" data-export="compass-image">Als Bild speichern</button>
       </div>
-      <p id="compass-note" class="small muted">Die Auswertung wird nur auf dieser Seite berechnet. Es wird nichts gesendet oder gespeichert.</p>
+      <p id="compass-note" class="small muted">Die Auswertung wird nur auf dieser Seite berechnet. Es wird nichts gesendet. Zwischenstand bleibt nur lokal im Browser (localStorage).</p>
     </form>
   </section>
 
   <section class="content" aria-live="polite" aria-label="Ergebnis">
     <h2 class="section-title">Ergebnis (Näherung)</h2>
-    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit hinterlegten Positions-Näherungen. Höher = mehr Übereinstimmung bei diesen Thesen. Das ist keine Empfehlung.</p>
+    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit belegten Parteipositionen. Höher = mehr Übereinstimmung bei diesen Thesen. <strong>Das ist keine Wahlempfehlung.</strong></p>
     <div id="results" class="stack"></div>
 
-    {unscoredParties.length > 0 && (
-      <details class="details" style="margin-top:16px;">
-        <summary>Noch nicht auswertbar (fehlende Positionsdaten)</summary>
-        <ul class="list-clean" style="margin-top:10px;">
-          {unscoredParties.map((p) => <li><strong>{p.name}</strong> <span class="muted">- keine hinterlegten Positions-Näherungen im Wahlkompass-Datensatz.</span></li>)}
-        </ul>
-      </details>
-    )}
+    <details class="details" style="margin-top:16px;">
+      <summary>Hinweise zur Methode und Lücken</summary>
+      <ul class="list-clean" style="margin-top:10px;">
+        <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
+        <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
+        <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Doppelt gewichtete Thesen zählen doppelt.</li>
+        <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
+      </ul>
+    </details>
   </section>
 
   <script define:vars={{ compass }}>
     const form = document.getElementById('compass-form');
     const results = document.getElementById('results');
-    const maxDistPerQ = 4;
-    const STORAGE_KEY = 'abwaegen_compass_v2';
     const progressText = document.getElementById('progress-text');
     const progressBar = document.getElementById('progress-bar');
-    const modeLabel = document.getElementById('mode-label');
+    const progressPct = document.getElementById('progress-pct');
+    const STORAGE_KEY = 'abwaegen_compass_v3';
     const allQuestions = Array.isArray(compass.questions) ? compass.questions : [];
-    const modes = { kurz: 6, mittel: 6, ausfuehrlich: 6 };
+    const maxDistPerQ = 4;
+    const stanceToNum = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
 
-    function activeQuestionIds() {
-      return new Set(allQuestions.map((q) => q.id));
-    }
-
+    function qCards(){ return Array.from(form.querySelectorAll('[data-qid]')); }
     function updateProgress() {
       const data = new FormData(form);
-      const ids = activeQuestionIds();
       let answered = 0;
-      for (const q of allQuestions) if (data.get(q.id) !== null && data.get(q.id) !== '') answered++;
-      if (progressText) progressText.textContent = answered + ' / ' + allQuestions.length;
-      if (progressBar) progressBar.style.width = (allQuestions.length ? (answered / allQuestions.length * 100) : 0) + '%';
+      for (const q of allQuestions) { const v = data.get(q.id); if (v !== null && v !== '') answered++; }
+      const pct = allQuestions.length ? Math.round((answered / allQuestions.length) * 100) : 0;
+      if (progressText) progressText.textContent = answered + ' / ' + allQuestions.length + ' beantwortet';
+      if (progressBar) progressBar.style.width = pct + '%';
+      if (progressPct) progressPct.textContent = pct + ' %';
     }
-
     function saveState() {
       try {
         const data = new FormData(form);
         const obj = {};
-        for (const [k,v] of data.entries()) {
-          if (k === 'party') { (obj.parties ||= []).push(v); continue; }
-          obj[k] = v;
-        }
+        for (const [k,v] of data.entries()) obj[k] = v;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
       } catch {}
     }
@@ -143,89 +119,149 @@ const unscoredParties = compass.parties.filter((p) => !p.positions || Object.key
         if (!raw) return;
         const obj = JSON.parse(raw);
         if (!obj || typeof obj !== 'object') return;
-        const partyVals = Array.isArray(obj.parties) ? new Set(obj.parties.map(String)) : null;
-        if (partyVals) {
-          form.querySelectorAll('input[name="party"]').forEach((el) => { if (!el.disabled) el.checked = partyVals.has(el.value); });
-        }
         for (const [k,v] of Object.entries(obj)) {
-          if (k === 'parties') continue;
           const els = form.querySelectorAll('[name="'+CSS.escape(k)+'"]');
           els.forEach((el) => {
             if (el.type === 'radio') el.checked = (String(el.value) === String(v));
-            if (el.type === 'checkbox' && k.startsWith('weight_')) el.checked = String(v) === '2';
+            if (el.type === 'checkbox') el.checked = String(v) === '2' || String(v) === 'on';
           });
         }
       } catch {}
     }
 
-    function render(scores, answered) {
-      if (!answered) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Auswertung anzeigen“.</p>'; return; }
-      if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbare Partei ausgewählt. Wähle mindestens eine Partei mit hinterlegten Positionsdaten aus.</p>'; return; }
-      const sorted = [...scores].sort((a,b) => b.pct - a.pct);
-      results.innerHTML = sorted.map((s, idx) => `
+    function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function fmtDate(d){ if(!d) return 'keine Angabe'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+    function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
+    function userLabel(v){ return ({'-2':'Stimme nicht zu','-1':'Eher nicht','0':'Neutral','1':'Eher zu','2':'Stimme zu'}[String(v)] || String(v)); }
+
+    function render(scores, answeredCount) {
+      if (!answeredCount) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Auswertung anzeigen“.</p>'; return; }
+      if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbaren Parteipositionen für die beantworteten Thesen (fehlende belegte Fundstellen).</p>'; return; }
+      const anyCompared = scores.some(s => s.compared > 0);
+      const sorted = [...scores].sort((a,b) => b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name,'de'));
+      results.innerHTML = sorted.map((s, idx) => {
+        const agree = s.details.filter(d => d.kind === 'agree');
+        const disagree = s.details.filter(d => d.kind === 'disagree');
+        const missing = s.details.filter(d => d.kind === 'missing');
+        const neutral = s.details.filter(d => d.kind === 'neutral');
+        const detailRow = (d) => `
+          <li class="compass-detail-item">
+            <div><strong>${esc(d.question)}</strong></div>
+            <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight>1 ? ' (doppelt gewichtet)' : ''}</div>
+            <div class="small muted">Partei: ${esc(d.partyLabel)}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
+            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'keine Angabe')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+          </li>`;
+        const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h4>${esc(title)} (${arr.length})</h4><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
+        return `
         <div class="card" style="padding:18px;">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;">
-            <div><span class="small muted">#${idx+1}</span> <strong style="font-size:1.05rem;">${s.name}</strong></div>
-            <span class="badge ${idx===0?'ok':''}">${s.pct}% Übereinstimmung</span>
+            <div><span class="small muted">#${idx+1}</span> <strong style="font-size:1.05rem;">${esc(s.name)}</strong></div>
+            <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + '% Übereinstimmung' : 'Nicht vergleichbar'}</span>
           </div>
-          <div class="result-bar" aria-hidden="true" style="margin-top:12px;"><span style="width:${s.pct}%"></span></div>
-          <p class="small muted" style="margin-top:10px;">Basiert auf ${answered} beantworteten These(n). Vereinfachte Positions-Näherungen, keine offiziellen Parteiantworten.${s.weighted ? ' Gewichtete Thesen wurden doppelt gezählt.' : ''}</p>
-        </div>
-      `).join('');
+          <div class="result-bar" aria-hidden="true" style="margin-top:12px;"><span style="width:${s.compared>0 ? s.pct : 0}%"></span></div>
+          <p class="small muted" style="margin-top:10px;">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte Parteiposition zu den beantworteten Thesen im Datensatz.`} ${s.missingCount} ohne belegte Parteiaussage. ${s.weighted ? 'Doppelt gewichtete Thesen wurden berücksichtigt.' : ''}</p>
+          <details class="details" style="margin-top:10px;">
+            <summary>Hier stimmt ihr überein / nicht überein</summary>
+            <div style="margin-top:10px;">
+              ${section('Stimmt eher überein', agree)}
+              ${section('Stimmt eher nicht überein', disagree)}
+              ${section('Neutral / differenziert', neutral)}
+              ${section('Keine Aussage im Programm (nicht gewertet)', missing)}
+              ${(!agree.length && !disagree.length && !neutral.length && !missing.length) ? '<p class="small muted">Keine Details.</p>' : ''}
+            </div>
+          </details>
+        </div>`;
+      }).join('');
     }
 
-    render([], 0);
     loadState();
     updateProgress();
+    render([], 0);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
-      const selectedParties = new Set(data.getAll('party').map(String));
-      const activeParties = (compass.parties || []).filter((p) => p.positions && Object.keys(p.positions).length > 0).filter((p) => selectedParties.size === 0 ? true : selectedParties.has(p.name));
-      let answered = 0;
+      let answeredCount = 0;
       let weightedUsed = false;
-      const scores = activeParties.map((p) => {
-        let dist = 0;
-        let max = 0;
-        let count = 0;
+      const scores = (compass.parties || []).map((p) => {
+        let dist = 0, max = 0, compared = 0, missingCount = 0;
+        const details = [];
         for (const q of allQuestions) {
           const v = data.get(q.id);
           if (v === null || v === '') continue;
-          count++;
           const weight = Number(data.get('weight_' + q.id) || 1) === 2 ? 2 : 1;
           if (weight > 1) weightedUsed = true;
           const user = Number(v);
-          const party = Number(p.positions[q.id] ?? 0);
-          dist += Math.abs(user - party) * weight;
+          const pos = (p.positions || {})[q.id] || { stance: 'keine_aussage' };
+          const hasNumeric = Object.prototype.hasOwnProperty.call(stanceToNum, pos.stance);
+          const base = {
+            question: q.text,
+            user,
+            weight,
+            partyLabel: stanceLabel(pos.stance),
+            rationale: pos.rationale || '',
+            sourceLabel: pos.sourceLabel || null,
+            sourceUrl: pos.sourceUrl || null,
+            sourcePage: pos.sourcePage || null,
+            sourceDate: pos.sourceDate || null,
+          };
+          if (!hasNumeric || pos.stance === 'keine_aussage') {
+            missingCount++;
+            details.push({ ...base, kind: 'missing' });
+            continue;
+          }
+          const party = stanceToNum[pos.stance];
+          const d = Math.abs(user - party);
+          dist += d * weight;
           max += maxDistPerQ * weight;
+          compared++;
+          const kind = d <= 1 ? 'agree' : (d >= 3 ? 'disagree' : 'neutral');
+          details.push({ ...base, kind });
         }
-        answered = Math.max(answered, count);
+        answeredCount = Math.max(answeredCount, allQuestions.filter(q => { const v=data.get(q.id); return v!==null && v!==''; }).length);
         const pct = max === 0 ? 0 : Math.round((1 - dist / Math.max(1, max)) * 100);
-        return { name: p.name, pct, weighted: weightedUsed };
-      });
-      render(scores, answered);
+        return { name: p.name, pct, compared, missingCount, weighted: weightedUsed, details };
+      }).filter(s => s.compared > 0 || s.missingCount > 0);
+      // show all parties; those without comparable positions are marked clearly
+      render(scores, answeredCount);
       document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    form.addEventListener('reset', () => { try { localStorage.removeItem(STORAGE_KEY); } catch {} setTimeout(() => { render([], 0); updateProgress(); }, 0); });
+    form.addEventListener('reset', () => { try { localStorage.removeItem(STORAGE_KEY); } catch {} setTimeout(() => { updateProgress(); render([], 0); }, 0); });
     form.addEventListener('change', () => { saveState(); updateProgress(); });
 
-    // Mode buttons (currently same question set until more sourced positions exist)
-    document.querySelectorAll('[data-mode]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('primary', b === btn));
-        if (modeLabel) modeLabel.textContent = btn.textContent || 'Modus';
+    // skip buttons
+    form.querySelectorAll('[data-skip]').forEach(btn => btn.addEventListener('click', () => {
+      const qid = btn.getAttribute('data-skip');
+      form.querySelectorAll('input[type="radio"][name="'+CSS.escape(qid)+'"]').forEach(r => { r.checked = false; });
+      saveState(); updateProgress();
+      // move focus to next question
+      const cards = qCards();
+      const idx = cards.findIndex(c => c.getAttribute('data-qid') === qid);
+      const next = cards[idx+1];
+      if (next) next.querySelector('input, button')?.focus();
+    }));
+
+    // back button (scroll/focus to previous unanswered or previous question)
+    document.getElementById('compass-back')?.addEventListener('click', () => {
+      const cards = qCards();
+      const focusEl = document.activeElement;
+      let idx = cards.findIndex(c => c.contains(focusEl));
+      if (idx <= 0) idx = cards.findIndex(c => {
+        const qid = c.getAttribute('data-qid');
+        return !form.querySelector('input[type="radio"][name="'+CSS.escape(qid)+'"]:checked');
       });
+      const target = cards[Math.max(0, idx - 1)];
+      target?.scrollIntoView({behavior:'smooth', block:'center'});
+      target?.querySelector('input, button')?.focus();
     });
 
     document.querySelector('[data-print="compass"]')?.addEventListener('click', () => window.print());
     document.querySelector('[data-export="compass-image"]')?.addEventListener('click', async () => {
       const cards = Array.from(results.querySelectorAll('.card'));
-      if (!cards.length) { alert("Noch keine Auswertung zum Exportieren."); return; }
+      if (!cards.length) { alert('Noch keine Auswertung zum Exportieren.'); return; }
       const title = document.querySelector('h1')?.textContent?.replace(/\s+/g,' ').trim() || 'Wahlkompass';
-      const subtitle = document.querySelector('.page-hero .dek')?.textContent?.replace(/\s+/g,' ').trim() || '';
-      const note = 'Keine Wahlempfehlung. Lokal berechnet. Vereinfachte Positions-Näherungen.';
+      const subtitle = 'Keine Wahlempfehlung. Lokal berechnet. Nur belegte Fundstellen werden gewertet.';
       const rows = cards.map((card) => {
         const name = card.querySelector('strong')?.textContent?.trim() || '';
         const pctText = card.querySelector('.badge')?.textContent?.trim() || '';
@@ -237,20 +273,20 @@ const unscoredParties = compass.parties.filter((p) => !p.positions || Object.key
       const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext('2d'); if (!ctx) return;
       ctx.fillStyle = '#f7f6f2'; ctx.fillRect(0,0,width,height);
-      ctx.fillStyle = '#1a1a1a'; ctx.font = '700 18px Arial, sans-serif'; ctx.fillText('Abwägen', pad, pad);
+      ctx.fillStyle = '#14171F'; ctx.font = '700 18px Arial, sans-serif'; ctx.fillText('Abwägen', pad, pad);
       ctx.font = '700 42px Georgia, serif'; ctx.fillText(title.slice(0, 60), pad, pad + 58);
-      ctx.font = '400 18px Arial, sans-serif'; ctx.fillStyle = '#555'; ctx.fillText(subtitle.slice(0, 95), pad, pad + 92);
+      ctx.font = '400 18px Arial, sans-serif'; ctx.fillStyle = '#555'; ctx.fillText(subtitle.slice(0, 110), pad, pad + 92);
       ctx.fillText(new Date().toLocaleDateString('de-DE') + ' · ' + rows.length + ' Parteien', pad, pad + 122);
       const top = pad + headerH;
       rows.forEach((row, i) => {
         const y = top + i * rowH;
-        ctx.fillStyle = '#1a1a1a'; ctx.font = '600 20px Arial, sans-serif'; ctx.fillText(String(i+1).padStart(2,'0') + '  ' + row.name.slice(0, 50), pad, y);
-        ctx.font = '400 18px Arial, sans-serif'; ctx.fillStyle = '#444'; ctx.fillText(row.pctText, width - pad - 220, y);
+        ctx.fillStyle = '#14171F'; ctx.font = '600 20px Arial, sans-serif'; ctx.fillText(String(i+1).padStart(2,'0') + '  ' + row.name.slice(0, 50), pad, y);
+        ctx.font = '400 18px Arial, sans-serif'; ctx.fillStyle = '#444'; ctx.fillText(row.pctText, width - pad - 240, y);
         const barX = pad; const barY = y + 14; const barW = width - pad * 2; const barH = 10;
         ctx.fillStyle = '#d8d5ce'; ctx.fillRect(barX, barY, barW, barH);
-        ctx.fillStyle = '#4f6d5a'; ctx.fillRect(barX, barY, Math.max(0, Math.min(barW, barW * (row.pct/100))), barH);
+        ctx.fillStyle = '#0F5C5C'; ctx.fillRect(barX, barY, Math.max(0, Math.min(barW, barW * (row.pct/100))), barH);
       });
-      ctx.fillStyle = '#666'; ctx.font = '400 15px Arial, sans-serif'; ctx.fillText(note, pad, height - pad + 10);
+      ctx.fillStyle = '#666'; ctx.font = '400 15px Arial, sans-serif'; ctx.fillText('Keine Wahlempfehlung. Nur lokal berechnet.', pad, height - pad + 10);
       ctx.fillText(location.href, pad, height - pad + 34);
       const link = document.createElement('a'); link.download = 'abwaegen-wahlkompass-ergebnis.png'; link.href = canvas.toDataURL('image/png'); link.click();
     });

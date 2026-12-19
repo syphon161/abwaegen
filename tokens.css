@@ -493,3 +493,10 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
   .map-panel.is-open{display:block}
   .map-controls-note{margin-left:0;width:100%}
 }
+
+/* Compass */
+.compass-q-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.compass-detail-group{margin-top:10px}
+.compass-detail-group h4{margin:0 0 8px 0;font-size:.9rem}
+.compass-detail-item{padding:10px 0;border-bottom:1px solid var(--color-border)}
+.compass-detail-item:last-child{border-bottom:0}
