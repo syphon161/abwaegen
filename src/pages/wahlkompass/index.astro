@@ -1,12 +1,12 @@
+﻿---
+import Base from "../../layouts/Base.astro";
+import compass from "../../data/compass.json";
 ---
-import Base from "../layouts/Base.astro";
-import compass from "../data/compass.json";
----
-<Base title="Wahlkompass - Abwägen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
+<Base title="Wahlkompass - Abw├ñgen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
   <section class="page-hero">
     <p class="kicker">Wahlkompass</p>
     <h1>Vergleichen.<br><em>Selbst urteilen.</em></h1>
-    <p class="dek">Beantworte ein paar Aussagen und sieh, wo deine Antworten bei diesen Thesen näher dran liegen oder abweichen. Keine Wahlempfehlung.</p>
+    <p class="dek">Beantworte ein paar Aussagen und sieh, wo deine Antworten bei diesen Thesen n├ñher dran liegen oder abweichen. Keine Wahlempfehlung.</p>
     <div class="page-meta">
       <span class="badge">Keine Wahlempfehlung</span>
       <span class="badge">Lokal im Browser</span>
@@ -22,9 +22,21 @@ import compass from "../data/compass.json";
 
   <section class="content">
     <form id="compass-form" class="stack" aria-describedby="compass-note">
+      <details class="details" style="margin:0 0 8px 0;">
+        <summary>Parteien auswählen (optional)</summary>
+        <p class="small muted" style="margin:8px 0;">Nur ausgewählte Parteien werden berechnet. Standard: alle.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;">
+          {compass.parties.map((p) => (
+            <label class="small" style="display:flex;gap:8px;align-items:flex-start;">
+              <input type="checkbox" name="party" value={p.name} checked />
+              <span>{p.name}</span>
+            </label>
+          ))}
+        </div>
+      </details>
       {compass.questions.map((q, i) => (
         <fieldset class="compass-q">
-          <legend class="small muted">Frage {i + 1} · {q.topic}</legend>
+          <legend class="small muted">Frage {i + 1} ┬À {q.topic}</legend>
           <p id={`label-${q.id}`}>{q.text}</p>
           <div class="scale" role="radiogroup" aria-labelledby={`label-${q.id}`}>
             {compass.scale.map((s) => (
@@ -34,11 +46,15 @@ import compass from "../data/compass.json";
               </label>
             ))}
           </div>
+          <label class="small muted" style="display:inline-flex;gap:8px;align-items:center;margin-top:10px;">
+            <input type="checkbox" name={`weight_${q.id}`} value="2" />
+            <span>Diese Frage doppelt gewichten</span>
+          </label>
         </fieldset>
       ))}
       <div class="actions">
         <button type="submit" class="btn primary">Auswertung anzeigen</button>
-        <button type="reset" class="btn">Zurücksetzen</button>
+        <button type="reset" class="btn">Zur├╝cksetzen</button>
         <button type="button" class="btn" data-print="compass">Drucken / PDF</button>
         <button type="button" class="btn" data-export="compass-image">Als Bild speichern</button>
       </div>
@@ -47,8 +63,8 @@ import compass from "../data/compass.json";
   </section>
 
   <section class="content" aria-live="polite" aria-label="Ergebnis">
-    <h2 class="section-title">Ergebnis (Näherung)</h2>
-    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit den hinterlegten Positions-Näherungen. Höher = mehr Übereinstimmung bei diesen Thesen. Das ist keine Empfehlung.</p>
+    <h2 class="section-title">Ergebnis (N├ñherung)</h2>
+    <p class="small muted">Zeigt die ├£bereinstimmung deiner Antworten mit den hinterlegten Positions-N├ñherungen. H├Âher = mehr ├£bereinstimmung bei diesen Thesen. Das ist keine Empfehlung.</p>
     <div id="results" class="stack"></div>
   </section>
 
@@ -58,6 +74,7 @@ import compass from "../data/compass.json";
     const maxDistPerQ = 4; // max distance between -2 and 2
     function render(scores, answered) {
       if (!answered) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Auswertung anzeigen“.</p>'; return; }
+      if (!scores.length) { results.innerHTML = '<p class="empty">Keine Partei ausgewählt. Wähle mindestens eine Partei aus.</p>'; return; }
       const sorted = [...scores].sort((a,b) => b.pct - a.pct);
       results.innerHTML = sorted.map((s) => `
         <div class="card">
@@ -66,7 +83,7 @@ import compass from "../data/compass.json";
             <span class="muted">${s.pct}% Übereinstimmung</span>
           </div>
           <div class="result-bar" aria-hidden="true"><span style="width:${s.pct}%"></span></div>
-          <p class="small muted" style="margin-top:10px;">Basiert auf ${answered} beantworteten Frage(n). Vereinfachte Positions-N?herungen, keine offiziellen Parteiantworten.</p>
+          <p class="small muted" style="margin-top:10px;">Basiert auf ${answered} beantworteten Frage(n). Vereinfachte Positions-Näherungen, keine offiziellen Parteiantworten.${s.weighted ? ' Gewichtete Fragen wurden doppelt gezählt.' : ''}</p>
         </div>
       `).join('');
     }
@@ -74,22 +91,29 @@ import compass from "../data/compass.json";
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
+      const selectedParties = new Set(data.getAll('party').map(String));
+      const activeParties = compass.parties.filter((p) => selectedParties.size === 0 ? true : selectedParties.has(p.name));
       let answered = 0;
-      const scores = compass.parties.map((p) => {
+      let weightedUsed = false;
+      const scores = activeParties.map((p) => {
         let dist = 0;
+        let max = 0;
         let count = 0;
         for (const q of compass.questions) {
           const v = data.get(q.id);
           if (v === null || v === '') continue;
           count++;
+          const weight = Number(data.get('weight_' + q.id) || 1) === 2 ? 2 : 1;
+          if (weight > 1) weightedUsed = true;
           const user = Number(v);
           const party = Number(p.positions[q.id] ?? 0);
-          dist += Math.abs(user - party);
+          dist += Math.abs(user - party) * weight;
+          max += maxDistPerQ * weight;
         }
         answered = Math.max(answered, count);
-        const max = Math.max(1, count) * maxDistPerQ;
-        const pct = Math.round((1 - dist / max) * 100);
-        return { name: p.name, pct };
+        const denom = Math.max(1, max);
+        const pct = max === 0 ? 0 : Math.round((1 - dist / denom) * 100);
+        return { name: p.name, pct, weighted: weightedUsed };
       });
       render(scores, answered);
       document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -119,7 +143,6 @@ import compass from "../data/compass.json";
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-      // background
       ctx.fillStyle = '#f7f6f2';
       ctx.fillRect(0,0,width,height);
       ctx.fillStyle = '#1a1a1a';
@@ -131,7 +154,6 @@ import compass from "../data/compass.json";
       ctx.fillStyle = '#555';
       ctx.fillText(subtitle.slice(0, 90), pad, pad + 92);
       ctx.fillText(new Date().toLocaleDateString('de-DE'), pad, pad + 122);
-      // rows
       const top = pad + headerH;
       rows.forEach((row, i) => {
         const y = top + i * rowH;
@@ -141,7 +163,6 @@ import compass from "../data/compass.json";
         ctx.font = '400 18px Arial, sans-serif';
         ctx.fillStyle = '#444';
         ctx.fillText(row.pctText, width - pad - 220, y);
-        // bar
         const barX = pad;
         const barY = y + 14;
         const barW = width - pad * 2;
@@ -151,7 +172,6 @@ import compass from "../data/compass.json";
         ctx.fillStyle = '#4f6d5a';
         ctx.fillRect(barX, barY, Math.max(0, Math.min(barW, barW * (row.pct/100))), barH);
       });
-      // footer
       ctx.fillStyle = '#666';
       ctx.font = '400 15px Arial, sans-serif';
       ctx.fillText(note, pad, height - pad + 10);
