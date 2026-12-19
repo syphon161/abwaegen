@@ -8,7 +8,7 @@ interface Props {
   title: string;
   description?: string;
   active?: string;
-  lang?: "de" | "en" | "fr" | "tr" | "es" | "it" | "pl";
+  lang?: "de" | "en" | "fr" | "tr" | "es" | "it" | "pl" | "pt";
   altDe?: string;
   altEn?: string;
   altFr?: string;
@@ -16,6 +16,7 @@ interface Props {
   altEs?: string;
   altIt?: string;
   altPl?: string;
+  altPt?: string;
   canonical?: string;
   noindex?: boolean;
   image?: string;
@@ -32,6 +33,7 @@ const {
   altEs,
   altIt,
   altPl,
+  altPt,
   canonical,
   noindex = false,
   image = "/og.png",
@@ -133,6 +135,18 @@ const copy = {
     ai: "Transparentność AI", settings: "Ustawienia", langLabel: "Język", home:"/pl/",
     nav: [["/pl/brief/","brief","Brief"],["/pl/elections/","wahlen","Wybory"],["/pl/parties/","parteien","Partie"],["/pl/arguments/","argumente","Argumenty"],["/pl/compass/","wahlkompass","Kompas"]],
     paths: {rules:"/pl/rules/",method:"/pl/method/",glossary:"/pl/glossary/",sources:"/pl/sources/",blacklist:"/pl/source-blacklist/",profiles:"/pl/source-profiles/",corrections:"/pl/corrections/",privacy:"/pl/privacy/",imprint:"/pl/imprint/",accessibility:"/pl/accessibility/",settings:"/pl/settings/",ai:"/pl/ai-transparency/",neutrality:"/pl/neutrality/"}
+  },
+  pt: {
+    skip: "Saltar para o conteúdo", note: "O PANORAMA POLÍTICO<br><b>ALEMANHA - INDEPENDENTE</b>",
+    trust: "Verificar neutralidade", theme: "Aspeto", navLabel: "Navegação principal",
+    tagline: "SEM PUBLICIDADE - SEM RASTREAMENTO",
+    footerLine: "Um projeto de informação independente.<br>Primeiro pesar. Depois votar.",
+    info: "Informações", status: "ESTADO: BASEADO EM FONTES - ATUALIZADO CONTINUAMENTE",
+    rules: "Regras", method: "Metodologia", sources: "Fontes", corrections: "Correções",
+    privacy: "Privacidade", imprint: "Impressão", accessibility: "Acessibilidade",
+    ai: "Transparência de IA", settings: "Definições", langLabel: "Idioma", home:"/pt/",
+    nav: [["/pt/brief/","brief","Brief"],["/pt/elections/","wahlen","Eleições"],["/pt/parties/","parteien","Partidos"],["/pt/arguments/","argumente","Argumentos"],["/pt/compass/","wahlkompass","Bússola"]],
+    paths: {rules:"/pt/rules/",method:"/pt/method/",glossary:"/pt/glossary/",sources:"/pt/sources/",blacklist:"/pt/source-blacklist/",profiles:"/pt/source-profiles/",corrections:"/pt/corrections/",privacy:"/pt/privacy/",imprint:"/pt/imprint/",accessibility:"/pt/accessibility/",settings:"/pt/settings/",ai:"/pt/ai-transparency/",neutrality:"/pt/neutrality/"}
   }
 } as const;
 
@@ -140,28 +154,28 @@ const t = copy[lang] || copy.de;
 const nav = t.nav.map(([href,id,label]) => ({href,id,label}));
 
 const pairs: Record<string, Record<Locale,string>> = {
-  "/": {de:"/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/"},
-  "/brief/": {de:"/brief/", en:"/en/brief/", fr:"/fr/brief/", tr:"/tr/brief/", es:"/es/brief/", it:"/it/brief/", pl:"/pl/brief/"},
-  "/wahlen/": {de:"/wahlen/", en:"/en/elections/", fr:"/fr/elections/", tr:"/tr/elections/", es:"/es/elections/", it:"/it/elections/", pl:"/pl/elections/"},
-  "/parteien/": {de:"/parteien/", en:"/en/parties/", fr:"/fr/parties/", tr:"/tr/parties/", es:"/es/parties/", it:"/it/parties/", pl:"/pl/parties/"},
-  "/argumente/": {de:"/argumente/", en:"/en/arguments/", fr:"/fr/arguments/", tr:"/tr/arguments/", es:"/es/arguments/", it:"/it/arguments/", pl:"/pl/arguments/"},
-  "/wahlkompass/": {de:"/wahlkompass/", en:"/en/compass/", fr:"/fr/compass/", tr:"/tr/compass/", es:"/es/compass/", it:"/it/compass/", pl:"/pl/compass/"},
-  "/regeln/": {de:"/regeln/", en:"/en/rules/", fr:"/fr/rules/", tr:"/tr/rules/", es:"/es/rules/", it:"/it/rules/", pl:"/pl/rules/"},
-  "/charta/": {de:"/charta/", en:"/en/charter/", fr:"/fr/rules/", tr:"/tr/rules/", es:"/es/rules/", it:"/it/rules/", pl:"/pl/rules/"},
-  "/methodik/": {de:"/methodik/", en:"/en/method/", fr:"/fr/method/", tr:"/tr/method/", es:"/es/method/", it:"/it/method/", pl:"/pl/method/"},
-  "/quellen/": {de:"/quellen/", en:"/en/sources/", fr:"/fr/sources/", tr:"/tr/sources/", es:"/es/sources/", it:"/it/sources/", pl:"/pl/sources/"},
-  "/quellen-blacklist/": {de:"/quellen-blacklist/", en:"/en/source-blacklist/", fr:"/fr/source-blacklist/", tr:"/tr/source-blacklist/", es:"/es/source-blacklist/", it:"/it/source-blacklist/", pl:"/pl/source-blacklist/"},
-  "/quellen-profile/": {de:"/quellen-profile/", en:"/en/source-profiles/", fr:"/fr/source-profiles/", tr:"/tr/source-profiles/", es:"/es/source-profiles/", it:"/it/source-profiles/", pl:"/pl/source-profiles/"},
-  "/korrekturen/": {de:"/korrekturen/", en:"/en/corrections/", fr:"/fr/corrections/", tr:"/tr/corrections/", es:"/es/corrections/", it:"/it/corrections/", pl:"/pl/corrections/"},
-  "/datenschutz/": {de:"/datenschutz/", en:"/en/privacy/", fr:"/fr/privacy/", tr:"/tr/privacy/", es:"/es/privacy/", it:"/it/privacy/", pl:"/pl/privacy/"},
-  "/impressum/": {de:"/impressum/", en:"/en/imprint/", fr:"/fr/imprint/", tr:"/tr/imprint/", es:"/es/imprint/", it:"/it/imprint/", pl:"/pl/imprint/"},
-  "/barrierefreiheit/": {de:"/barrierefreiheit/", en:"/en/accessibility/", fr:"/fr/accessibility/", tr:"/tr/accessibility/", es:"/es/accessibility/", it:"/it/accessibility/", pl:"/pl/accessibility/"},
-  "/ki-transparenz/": {de:"/ki-transparenz/", en:"/en/ai-transparency/", fr:"/fr/ai-transparency/", tr:"/tr/ai-transparency/", es:"/es/ai-transparency/", it:"/it/ai-transparency/", pl:"/pl/ai-transparency/"},
-  "/neutralitaet/": {de:"/neutralitaet/", en:"/en/neutrality/", fr:"/fr/neutrality/", tr:"/tr/neutrality/", es:"/es/neutrality/", it:"/it/neutrality/", pl:"/pl/neutrality/"},
-  "/einstellungen/": {de:"/einstellungen/", en:"/en/settings/", fr:"/fr/settings/", tr:"/tr/settings/", es:"/es/settings/", it:"/it/settings/", pl:"/pl/settings/"},
-  "/politik-check/": {de:"/politik-check/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/"},
-  "/glossar/": {de:"/glossar/", en:"/en/glossary/", fr:"/fr/glossary/", tr:"/tr/glossary/", es:"/es/glossary/", it:"/it/glossary/", pl:"/pl/glossary/"},
-  "/seitenuebersicht/": {de:"/seitenuebersicht/", en:"/en/site-overview/", fr:"/fr/site-overview/", tr:"/tr/site-overview/", es:"/es/site-overview/", it:"/it/site-overview/", pl:"/pl/site-overview/"}
+  "/": {de:"/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/", pt:"/pt/"},
+  "/brief/": {de:"/brief/", en:"/en/brief/", fr:"/fr/brief/", tr:"/tr/brief/", es:"/es/brief/", it:"/it/brief/", pl:"/pl/brief/", pt:"/pt/brief/"},
+  "/wahlen/": {de:"/wahlen/", en:"/en/elections/", fr:"/fr/elections/", tr:"/tr/elections/", es:"/es/elections/", it:"/it/elections/", pl:"/pl/elections/", pt:"/pt/elections/"},
+  "/parteien/": {de:"/parteien/", en:"/en/parties/", fr:"/fr/parties/", tr:"/tr/parties/", es:"/es/parties/", it:"/it/parties/", pl:"/pl/parties/", pt:"/pt/parties/"},
+  "/argumente/": {de:"/argumente/", en:"/en/arguments/", fr:"/fr/arguments/", tr:"/tr/arguments/", es:"/es/arguments/", it:"/it/arguments/", pl:"/pl/arguments/", pt:"/pt/arguments/"},
+  "/wahlkompass/": {de:"/wahlkompass/", en:"/en/compass/", fr:"/fr/compass/", tr:"/tr/compass/", es:"/es/compass/", it:"/it/compass/", pl:"/pl/compass/", pt:"/pt/compass/"},
+  "/regeln/": {de:"/regeln/", en:"/en/rules/", fr:"/fr/rules/", tr:"/tr/rules/", es:"/es/rules/", it:"/it/rules/", pl:"/pl/rules/", pt:"/pt/rules/"},
+  "/charta/": {de:"/charta/", en:"/en/charter/", fr:"/fr/rules/", tr:"/tr/rules/", es:"/es/rules/", it:"/it/rules/", pl:"/pl/rules/", pt:"/pt/charter/"},
+  "/methodik/": {de:"/methodik/", en:"/en/method/", fr:"/fr/method/", tr:"/tr/method/", es:"/es/method/", it:"/it/method/", pl:"/pl/method/", pt:"/pt/method/"},
+  "/quellen/": {de:"/quellen/", en:"/en/sources/", fr:"/fr/sources/", tr:"/tr/sources/", es:"/es/sources/", it:"/it/sources/", pl:"/pl/sources/", pt:"/pt/sources/"},
+  "/quellen-blacklist/": {de:"/quellen-blacklist/", en:"/en/source-blacklist/", fr:"/fr/source-blacklist/", tr:"/tr/source-blacklist/", es:"/es/source-blacklist/", it:"/it/source-blacklist/", pl:"/pl/source-blacklist/", pt:"/pt/source-blacklist/"},
+  "/quellen-profile/": {de:"/quellen-profile/", en:"/en/source-profiles/", fr:"/fr/source-profiles/", tr:"/tr/source-profiles/", es:"/es/source-profiles/", it:"/it/source-profiles/", pl:"/pl/source-profiles/", pt:"/pt/source-profiles/"},
+  "/korrekturen/": {de:"/korrekturen/", en:"/en/corrections/", fr:"/fr/corrections/", tr:"/tr/corrections/", es:"/es/corrections/", it:"/it/corrections/", pl:"/pl/corrections/", pt:"/pt/corrections/"},
+  "/datenschutz/": {de:"/datenschutz/", en:"/en/privacy/", fr:"/fr/privacy/", tr:"/tr/privacy/", es:"/es/privacy/", it:"/it/privacy/", pl:"/pl/privacy/", pt:"/pt/privacy/"},
+  "/impressum/": {de:"/impressum/", en:"/en/imprint/", fr:"/fr/imprint/", tr:"/tr/imprint/", es:"/es/imprint/", it:"/it/imprint/", pl:"/pl/imprint/", pt:"/pt/imprint/"},
+  "/barrierefreiheit/": {de:"/barrierefreiheit/", en:"/en/accessibility/", fr:"/fr/accessibility/", tr:"/tr/accessibility/", es:"/es/accessibility/", it:"/it/accessibility/", pl:"/pl/accessibility/", pt:"/pt/accessibility/"},
+  "/ki-transparenz/": {de:"/ki-transparenz/", en:"/en/ai-transparency/", fr:"/fr/ai-transparency/", tr:"/tr/ai-transparency/", es:"/es/ai-transparency/", it:"/it/ai-transparency/", pl:"/pl/ai-transparency/", pt:"/pt/ai-transparency/"},
+  "/neutralitaet/": {de:"/neutralitaet/", en:"/en/neutrality/", fr:"/fr/neutrality/", tr:"/tr/neutrality/", es:"/es/neutrality/", it:"/it/neutrality/", pl:"/pl/neutrality/", pt:"/pt/neutrality/"},
+  "/einstellungen/": {de:"/einstellungen/", en:"/en/settings/", fr:"/fr/settings/", tr:"/tr/settings/", es:"/es/settings/", it:"/it/settings/", pl:"/pl/settings/", pt:"/pt/settings/"},
+  "/politik-check/": {de:"/politik-check/", en:"/en/", fr:"/fr/", tr:"/tr/", es:"/es/", it:"/it/", pl:"/pl/", pt:"/pt/"},
+  "/glossar/": {de:"/glossar/", en:"/en/glossary/", fr:"/fr/glossary/", tr:"/tr/glossary/", es:"/es/glossary/", it:"/it/glossary/", pl:"/pl/glossary/", pt:"/pt/glossary/"},
+  "/seitenuebersicht/": {de:"/seitenuebersicht/", en:"/en/site-overview/", fr:"/fr/site-overview/", tr:"/tr/site-overview/", es:"/es/site-overview/", it:"/it/site-overview/", pl:"/pl/site-overview/", pt:"/pt/site-overview/"}
 };
 const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
 const pageUrl = canonical || Astro.url.pathname;
@@ -177,9 +191,9 @@ const urlFor = (l: Locale) => {
   if (key && pairs[key]) return pairs[key][l];
   if (lang === l) return current;
   // fallback: swap prefix
-  if (l === 'de') return current.replace(/^\/(en|fr|tr|es|it|pl)\//,'/').replace(/^\/(en|fr|tr|es|it|pl)$/,'/');
-  if (/^\/(en|fr|tr|es|it|pl)\//.test(current) || /^\/(en|fr|tr|es|it|pl)$/.test(current)) {
-    return current.replace(/^\/(en|fr|tr|es|it|pl)(?=\/|$)/, '/' + l);
+  if (l === 'de') return current.replace(/^\/(en|fr|tr|es|it|pl|pt)\//,'/').replace(/^\/(en|fr|tr|es|it|pl|pt)$/,'/');
+  if (/^\/(en|fr|tr|es|it|pl|pt)\//.test(current) || /^\/(en|fr|tr|es|it|pl|pt)$/.test(current)) {
+    return current.replace(/^\/(en|fr|tr|es|it|pl|pt)(?=\/|$)/, '/' + l);
   }
   return '/' + l + (current.startsWith('/') ? current : '/' + current);
 };
@@ -190,9 +204,10 @@ const trUrl = altTr || urlFor('tr');
 const esUrl = altEs || urlFor('es');
 const itUrl = altIt || urlFor('it');
 const plUrl = altPl || urlFor('pl');
+const ptUrl = altPt || urlFor('pt');
 const localeUrls: Record<Locale,string> = noindex
-  ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/'}
-  : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl};
+  ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/',pt:'/pt/'}
+  : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl,pt:ptUrl};
 const homeLabel: Record<Locale,string> = {de:"Start",en:"Home",fr:"Accueil",tr:"Ana sayfa",es:"Inicio",it:"Home",pl:"Start"};
 const navLabels: Record<Locale, Record<string,string>> = {
   de: {brief:"Daily Brief",wahlen:"Wahlen",parteien:"Parteien",argumente:"Argumente",wahlkompass:"Wahlkompass",neutrality:"Neutralität",rules:"Regeln",method:"Methodik",sources:"Quellen",corrections:"Korrekturen",imprint:"Impressum",privacy:"Datenschutz",accessibility:"Barrierefreiheit",ai:"KI-Transparenz",settings:"Einstellungen",about:"Über Abwägen",glossary:"Glossar",faq:"FAQ",learning:"Lernen",funding:"Finanzierung",education:"Bildung"},
@@ -203,7 +218,7 @@ const navLabels: Record<Locale, Record<string,string>> = {
   it: {brief:"Brief quotidiano",wahlen:"Elezioni",parteien:"Partiti",argumente:"Argomenti",wahlkompass:"Bussola",neutrality:"Neutralità",rules:"Regole",method:"Metodo",sources:"Fonti",corrections:"Correzioni",imprint:"Note legali",privacy:"Privacy",accessibility:"Accessibilità",ai:"Trasparenza IA",settings:"Impostazioni",about:"Chi siamo",glossary:"Glossario",faq:"FAQ",learning:"Imparare",funding:"Finanziamento",education:"Educazione"},
   pl: {brief:"Brief dzienny",wahlen:"Wybory",parteien:"Partie",argumente:"Argumenty",wahlkompass:"Kompas",neutrality:"Neutralność",rules:"Zasady",method:"Metoda",sources:"Źródła",corrections:"Korekty",imprint:"Impressum",privacy:"Prywatność",accessibility:"Dostępność",ai:"Transparentność AI",settings:"Ustawienia",about:"O projekcie",glossary:"Słownik",faq:"FAQ",learning:"Nauka",funding:"Finansowanie",education:"Edukacja"},
 };
-const pathParts = current.replace(/^\/(en|fr|tr|es|it|pl)\//,'/').replace(/^\/(en|fr|tr|es|it|pl)$/,'/').replace(/\/$/,'').split('/').filter(Boolean);
+const pathParts = current.replace(/^\/(en|fr|tr|es|it|pl|pt)\//,'/').replace(/^\/(en|fr|tr|es|it|pl|pt)$/,'/').replace(/\/$/,'').split('/').filter(Boolean);
 const homeUrl = absolute(t.home);
 const breadcrumbItems = [
   { "@type":"ListItem", position: 1, name: homeLabel[lang] || "Home", item: homeUrl }
@@ -291,6 +306,7 @@ const structuredData = {
       <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
       <link rel="alternate" hreflang="it" href={absolute(itUrl)} />
       <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
+      <link rel="alternate" hreflang="pt" href={absolute(ptUrl)} />
       <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
     </>
   )}

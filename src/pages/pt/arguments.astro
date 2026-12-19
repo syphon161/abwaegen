@@ -1,0 +1,121 @@
+---
+import Base from "../../layouts/Base.astro";
+import FinanceBlock from "../../components/FinanceBlock.astro";
+import items from "../../data/arguments.json";
+const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); const m = t.match(/^([^:]+):/); return m ? m[1].trim() : t; }))];
+---
+<Base lang="pt" title="Argumentos - Abwägen" description="Prós e contras com fontes, custos, viabilidade e notas de verificação de factos." active="argumente" altDe="/argumente/" altEn="/en/arguments/" altPt="/pt/arguments/">
+  <section class="page-hero">
+    <p class="kicker">Argumentos</p>
+    <h1>Prós e contras.<br><em>Com provas.</em></h1>
+    <p class="dek">Argumentos a favor e contra - com fontes, custos, viabilidade e notas de verificação de factos. Foco atual: posições da AfD (baseadas em fontes).</p>
+    <div class="page-meta">
+      <span class="badge">Focus: AfD</span>
+      <span class="badge">{items.length} topics</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceData:null, note:'Funding figures are shown only when documented in the programme/source text. Without evidence: no data / not quantified.'}} compact={true} />
+  </section>
+  <section class="content">
+    <div class="notice" style="margin-bottom:18px;max-width:860px;">
+      <strong>Fonte mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Fontes with a recognizable interest or framing are labeled transparently. <span class="muted">Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ checked</span> = reviewed/mapped in the Abwägen process.</span>
+    </div>
+    <div class="archive-controls" aria-label="Pesquisar" style="margin-bottom:20px;">
+      <label class="field" style="grid-column: span 2;">
+        <span>Pesquisar</span>
+        <input id="arg-search" type="search" placeholder="Pesquisar tema, termo ou palavra-chave …" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Tema</span>
+        <select id="arg-topic">
+          <option value="">Tudo topics</option>
+          {topics.map((t) => <option value={t}>{t}</option>)}
+        </select>
+      </label>
+      <div class="field archive-actions">
+        <span>&nbsp;</span>
+        <button type="button" class="btn" id="arg-reset">Reset filters</button>
+      </div>
+    </div>
+    <p class="small muted" id="arg-count" aria-live="polite" style="margin:-6px 0 16px;">{items.length} / {items.length}</p>
+
+    <div class="stack" id="arg-list">
+      {items.map((item) => (
+        <article class="card arg-item" id={item.id} data-topic={((String(item.title||'').match(/^([^:]+):/)||[])[1]||String(item.title||'')).trim()} data-search={[item.title, item.context, item.costs, item.feasibility, item.factcheck, ...(item.pro||[]).map((p)=>p.claim), ...(item.contra||[]).map((cc)=>cc.claim)].join(' ').toLowerCase()}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{item.updatedAt}</span>
+            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "checked" : item.status}</span>
+          </div>
+          <h2>{item.title}</h2>
+          <p>{item.context}</p>
+          <div class="split" style="margin-top:18px;">
+            <div>
+              <h3>Pro</h3>
+              <ul class="list-clean">
+                {item.pro.map((p) => (
+                  <li>
+                    <p>{p.claim}</p>
+                    <p class="small muted">Fonte: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceData}{p.sourcePage ? `, S. ${p.sourcePage}` : ""})</p>
+                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Data ? ` (${p.source2Data}${p.source2Page ? `, S. ${p.source2Page}` : ""})` : (p.source2Page ? ` (S. ${p.source2Page})` : "")}</p>}
+                    {p.sourceNãote && <p class="small note-warn">Fonte note: {p.sourceNãote}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Contra</h3>
+              <ul class="list-clean">
+                {item.contra.map((c) => (
+                  <li>
+                    <p>{c.claim}</p>
+                    <p class="small muted">Fonte: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceData}{c.sourcePage ? `, S. ${c.sourcePage}` : ""})</p>
+                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Data ? ` (${c.source2Data}${c.source2Page ? `, S. ${c.source2Page}` : ""})` : (c.source2Page ? ` (S. ${c.source2Page})` : "")}</p>}
+                    {c.sourceNãote && <p class="small note-warn">Fonte note: {c.sourceNãote}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <dl class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--color-border);">
+            <dt>Costs</dt><dd>{item.costs || "Não entry."}</dd>
+            <dt>Feasibility</dt><dd>{item.feasibility || "Não entry."}</dd>
+            <dt>Fact-check note</dt><dd>{item.factcheck || "Não entry."}</dd>
+          </dl>
+          {item.notes && <p class="footer-note">{item.notes}</p>}
+        </article>
+      ))}
+    </div>
+    <p class="small muted" id="arg-empty" hidden>Não topic matches this search/filter.</p>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const search = document.getElementById('arg-search');
+      const topic = document.getElementById('arg-topic');
+      const reset = document.getElementById('arg-reset');
+      const count = document.getElementById('arg-count');
+      const empty = document.getElementById('arg-empty');
+      const cards = Array.from(document.querySelectorTudo('.arg-item'));
+      function apply() {
+        const q = (search?.value || '').trim().toLowerCase();
+        const t = topic?.value || '';
+        let shown = 0;
+        cards.forEach((card) => {
+          const hay = (card.getAttribute('data-search') || '').toLowerCase();
+          const top = card.getAttribute('data-topic') || '';
+          const ok = (!q || hay.includes(q)) && (!t || top === t);
+          card.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (count) count.textContent = shown + " of " + cards.length + " topics";
+        if (empty) empty.hidden = shown !== 0;
+      }
+      search?.addEventListener('input', apply);
+      topic?.addEventListener('change', apply);
+      reset?.addEventListener('click', () => { if(search) search.value=''; if(topic) topic.value=''; apply(); search?.focus(); });
+      apply();
+    })();
+  </script>
+</Base>

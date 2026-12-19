@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
+---
+<Base lang="pt" title="AI Transparency - Abwägen" description="How Abwägen uses AI: models, purposes, review rules, and how to report errors." altDe="/ki-transparenz/" altEn="/en/ai-transparency/" altPt="/pt/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENCY</p>
+    <h1>Transparência de IA.</h1>
+    <p class="dek">AI can prepare drafts. Publication and context remain tied to source review.</p>
+  </section>
+
+  <section class="content prose">
+    <h2>Label</h2>
+    <p>AI-assisted text is visibly labeled as <span class="badge warn">KI-Entwurf / AI draft</span> and links to this page. AI drafts are not voting recommendations and not a substitute for the original source.</p>
+
+    <h2>Which models are used</h2>
+    <ul>
+      <li><strong>Brief diário (summaries):</strong> Cloudflare Workers AI binding (<code>{model}</code>) in the cron worker when configured. Optional REST fallback via Cloudflare Workers AI (same model) only with env secrets. Without AI, a rule-based extractive fallback is used (source text only).</li>
+      <li><strong>Program summaries:</strong> script <code>scripts/summarize-programme.mjs</code> (default model: <code>{model}</code>, dataset date: {generatedAt}). Without program text/page reference, no claims are invented; topics are marked as "Nãot covered".</li>
+    </ul>
+
+    <h2>What AI is used for</h2>
+    <ul>
+      <li><strong>Brief diário:</strong> short neutral summaries of official reports (e.g. Bundestag RSS) in at most 3 sentences.</li>
+      <li><strong>Program summaries:</strong> thematic draft summaries of program texts (8 compass topics).</li>
+      <li><strong>Nãot used for:</strong> no voting recommendation, no unsourced rating, no automatic publication without source/rule checks.</li>
+    </ul>
+
+    <h2>Review rules (automatic)</h2>
+    <ul>
+      <li><strong>Fonte-bound:</strong> brief summaries use source text only; no invented numbers/names. Outputs with numbers/names not present in the source are rejected.</li>
+      <li><strong>Program page reference:</strong> every program statement needs a page reference (<code>p. &lt;n&gt;</code> / <code>S. &lt;n&gt;</code>). Statements without a verified page reference are rejected.</li>
+      <li><strong>Neutralidade/format:</strong> no bias words (<code>data/bias-woerter.json</code>), same frame per party/topic, same limits.</li>
+      <li><strong>Visible gaps:</strong> if a topic is not covered in the program text, it is marked "Nãot covered" instead of guessing.</li>
+      <li><strong>Build check:</strong> <code>npm run check:ki</code> / build fails with a clear list on violations.</li>
+    </ul>
+
+    <h2>Report errors</h2>
+    <p>Please report errors, missing sources, or possible bias publicly (with page link, short description, and a better primary source if available):</p>
+    <p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Create a GitHub issue</a></p>
+    <p class="small muted">Correções are documented traceably in the repo/changelog.</p>
+  </section>
+</Base>
