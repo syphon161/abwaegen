@@ -13,7 +13,8 @@
     "report:neutrality": "node scripts/report-neutrality.mjs",
     "fetch:brief": "node scripts/fetch-brief.mjs",
     "check:elections": "node scripts/check-election-dates.mjs",
-    "lint": "npm run lint:neutrality"
+    "lint": "npm run lint:neutrality",
+    "update:wahlen": "node scripts/fetch-wahlen.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",
