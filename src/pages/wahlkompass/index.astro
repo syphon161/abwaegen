@@ -2,11 +2,11 @@
 import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
 ---
-<Base title="Wahlkompass - Abw├ñgen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
+<Base title="Wahlkompass - Abwägen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
   <section class="page-hero">
     <p class="kicker">Wahlkompass</p>
     <h1>Vergleichen.<br><em>Selbst urteilen.</em></h1>
-    <p class="dek">Beantworte ein paar Aussagen und sieh, wo deine Antworten bei diesen Thesen n├ñher dran liegen oder abweichen. Keine Wahlempfehlung.</p>
+    <p class="dek">Beantworte ein paar Aussagen und sieh, wo deine Antworten bei diesen Thesen näher dran liegen oder abweichen. Keine Wahlempfehlung.</p>
     <div class="page-meta">
       <span class="badge">Keine Wahlempfehlung</span>
       <span class="badge">Lokal im Browser</span>
@@ -54,7 +54,7 @@ import compass from "../../data/compass.json";
       ))}
       <div class="actions">
         <button type="submit" class="btn primary">Auswertung anzeigen</button>
-        <button type="reset" class="btn">Zur├╝cksetzen</button>
+        <button type="reset" class="btn">Zurücksetzen</button>
         <button type="button" class="btn" data-print="compass">Drucken / PDF</button>
         <button type="button" class="btn" data-export="compass-image">Als Bild speichern</button>
       </div>
@@ -63,8 +63,8 @@ import compass from "../../data/compass.json";
   </section>
 
   <section class="content" aria-live="polite" aria-label="Ergebnis">
-    <h2 class="section-title">Ergebnis (N├ñherung)</h2>
-    <p class="small muted">Zeigt die ├£bereinstimmung deiner Antworten mit den hinterlegten Positions-N├ñherungen. H├Âher = mehr ├£bereinstimmung bei diesen Thesen. Das ist keine Empfehlung.</p>
+    <h2 class="section-title">Ergebnis (Näherung)</h2>
+    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit den hinterlegten Positions-Näherungen. Höher = mehr Übereinstimmung bei diesen Thesen. Das ist keine Empfehlung.</p>
     <div id="results" class="stack"></div>
   </section>
 
