@@ -8,12 +8,30 @@ import topicsData from "../../data/topics.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
+const noDataLabel = "no data";
 function btwFor(id) {
   const keys = btwKeyMap[id] || [];
-  const national = keys.length ? +keys.reduce((sum,k)=>sum+((btw.national[k]||0)),0).toFixed(1) : null;
+  let national = null;
+  if (id === "cdu-csu") {
+    const v = btw.national?.["CDU/CSU"];
+    national = (typeof v === "number" && Number.isFinite(v)) ? +v.toFixed(1) : null;
+  } else if (keys.length) {
+    let found = false;
+    let sum = 0;
+    for (const k of keys) {
+      const v = btw.national?.[k];
+      if (typeof v === "number" && Number.isFinite(v)) { found = true; sum += v; }
+    }
+    national = found ? +sum.toFixed(1) : null;
+  }
   const byState = (btw.states||[]).map(s => {
-    const v = keys.length ? +keys.reduce((sum,k)=>sum+(((s.results||{})[k]||0)),0).toFixed(1) : null;
-    return {state:s.name, value:v};
+    let found = false;
+    let sum = 0;
+    for (const k of keys) {
+      const v = (s.results||{})[k];
+      if (typeof v === "number" && Number.isFinite(v)) { found = true; sum += v; }
+    }
+    return {state:s.name, value: found ? +sum.toFixed(1) : null};
   });
   return {national, byState};
 }
