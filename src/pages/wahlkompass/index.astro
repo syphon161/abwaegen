@@ -19,7 +19,7 @@ const allParties = compass.parties;
   </section>
 
   <section class="content">
-    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: nicht angegeben / nicht beziffert.'}} compact={true} />
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg bleibt der Status transparent als „nicht beziffert“.'}} compact={true} />
   </section>
   <section class="content">
     <div class="notice">
@@ -160,16 +160,17 @@ const allParties = compass.parties;
     }
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtDate(d){ if(!d) return 'Datum nicht angegeben'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+    function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
     function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
     function userLabel(v){ return ({'-2':'Stimme nicht zu','-1':'Eher nicht','0':'Neutral','1':'Eher zu','2':'Stimme zu'}[String(v)] || String(v)); }
 
     function render(scores, answeredCount) {
-      if (!answeredCount) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Auswertung anzeigen“.</p>'; return; }
-      if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbaren Parteipositionen für die beantworteten Thesen (fehlende belegte Fundstellen).</p>'; return; }
+            if (!answeredCount) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf "Auswertung anzeigen".</p>'; return; }
+      if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbaren Parteipositionen für die beantworteten Thesen.</p>'; return; }
       const anyCompared = scores.some(s => s.compared > 0);
       const sorted = [...scores].sort((a,b) => b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name,'de'));
-      results.innerHTML = sorted.map((s, idx) => {
+      const coverageNote = !anyCompared ? '<div class="notice" style="margin-bottom:12px;"><strong>Transparenter Stand:</strong> Für die gewählten Thesen sind im Datensatz noch keine themenspezifisch zugeordneten Partei-Positionen hinterlegt (alle als „keine Aussage im Programm“ markiert). Die Thesen und Programmquellen sind hinterlegt; die Zuordnung wird nur mit belegten Aussagen ergänzt.</div>' : '';
+      results.innerHTML = coverageNote + sorted.map((s, idx) => {
         const agree = s.details.filter(d => d.kind === 'agree');
         const disagree = s.details.filter(d => d.kind === 'disagree');
         const missing = s.details.filter(d => d.kind === 'missing');
@@ -179,7 +180,7 @@ const allParties = compass.parties;
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight>1 ? ' (doppelt gewichtet)' : ''}</div>
             <div class="small muted">Partei: ${esc(d.partyLabel)}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
-            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Quelle nicht angegeben')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')} ${d.sourcePage ? `(Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
           </li>`;
         const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
         return `
@@ -223,7 +224,9 @@ const allParties = compass.parties;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
+      const qs = activeQuestions();
       let answeredCount = 0;
+      for (const q of qs) { const v = data.get(q.id); if (v !== null && v !== '') answeredCount++; }
       let weightedUsed = false;
       const scores = (compass.parties || []).map((p) => {
         let dist = 0, max = 0, compared = 0, missingCount = 0;
@@ -260,7 +263,6 @@ const allParties = compass.parties;
           const kind = d <= 1 ? 'agree' : (d >= 3 ? 'disagree' : 'neutral');
           details.push({ ...base, kind });
         }
-        answeredCount = Math.max(answeredCount, allQuestions.filter(q => { const v=data.get(q.id); return v!==null && v!==''; }).length);
         const pct = max === 0 ? 0 : Math.round((1 - dist / Math.max(1, max)) * 100);
         return { id: p.id, name: p.name, pct, compared, missingCount, weighted: weightedUsed, details };
       }).filter(s => s.compared > 0 || s.missingCount > 0);
