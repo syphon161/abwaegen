@@ -5,7 +5,7 @@ const items = (data.items || []).filter((x) => x && x.url);
 const okItems = items.filter((x) => x.ok);
 const broken = items.filter((x) => !x.ok);
 const types = [...new Set(okItems.map((x) => x.type || "Sonstige"))].sort((a,b)=>a.localeCompare(b,'de'));
-const fmtDate = (d) => d || "keine Angabe";
+const fmtDate = (d) => d || "nicht angegeben";
 ---
 <Base title="Quellen - Abwägen" description="Durchsuchbare Quellenbibliothek: amtliche, parlamentarische, wissenschaftliche und Medienquellen mit Abrufdatum und Verwendung.">
   <section class="page-hero">
@@ -15,7 +15,7 @@ const fmtDate = (d) => d || "keine Angabe";
     <div class="page-meta">
       <span class="badge">Geprüft: {data.meta?.okCount ?? okItems.length}</span>
       <span class="badge warn">Kaputt: {data.meta?.brokenCount ?? broken.length}</span>
-      <span class="badge">Stand: {data.meta?.generatedAt || "keine Angabe"}</span>
+      <span class="badge">Stand: {data.meta?.generatedAt || "nicht angegeben"}</span>
     </div>
   </section>
 
@@ -44,7 +44,7 @@ const fmtDate = (d) => d || "keine Angabe";
           <dl class="finance-dl" style="margin-top:10px;">
             <div><dt>URL</dt><dd><a class="inline" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></dd></div>
             <div><dt>Abrufdatum</dt><dd>{fmtDate(s.checkedAt)}</dd></div>
-            <div><dt>Wo wird sie benutzt</dt><dd>{(s.usedIn && s.usedIn.length) ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "keine Angabe")}</dd></div>
+            <div><dt>Wo wird sie benutzt</dt><dd>{(s.usedIn && s.usedIn.length) ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "nicht angegeben")}</dd></div>
           </dl>
         </article>
       ))}
@@ -64,7 +64,7 @@ const fmtDate = (d) => d || "keine Angabe";
           <tbody>
             {broken.map((b) => (
               <tr>
-                <td>{b.name || "keine Angabe"}</td>
+                <td>{b.name || "nicht angegeben"}</td>
                 <td>{b.httpStatus || b.error || "Fehler"}</td>
                 <td><code>{b.url}</code></td>
               </tr>

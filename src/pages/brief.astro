@@ -17,7 +17,7 @@ const categories = ["gesetz","abstimmung","regierung","debatte","kleine-anfrage"
     <h1>Der Brief.<br><em>Kurz. Belegt. Einordnen.</em></h1>
     <p class="dek">Die wichtigsten politischen Vorgänge des Tages: Was ist passiert, warum ist es relevant, und wo steht das. Priorität: Beschlüsse, Abstimmungen, Regierungsentscheidungen, Debatten. Kleine Anfragen nur gebündelt.</p>
     <div class="page-meta">
-      <span class="badge">Stand: {today ? fmt(today) : "keine Angabe"}</span>
+      <span class="badge">Stand: {today ? fmt(today) : "nicht angegeben"}</span>
       <span class="badge">{sorted.length} Einträge</span>
       <a class="badge" href="/brief/feed.xml">RSS</a>
     </div>
@@ -36,12 +36,12 @@ const categories = ["gesetz","abstimmung","regierung","debatte","kleine-anfrage"
             <span class="small muted">{fmt(item.date)}</span>
           </div>
           <h3 style="margin:6px 0 8px 0;">{item.title}</h3>
-          <p><strong>Was ist passiert:</strong> {item.what || item.summary || "keine Angabe"}</p>
-          <p class="small"><strong>Warum relevant:</strong> {item.why || "keine Angabe"}</p>
+          <p><strong>Was ist passiert:</strong> {item.what || item.summary || "nicht angegeben"}</p>
+          <p class="small"><strong>Warum relevant:</strong> {item.why || "nicht angegeben"}</p>
           {item.category === "abstimmung" && (
-            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "keine Angabe (im Quelltext nicht ausgewiesen)"}</p>
+            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "nicht im Quelltext ausgewiesen"}</p>
           )}
-          <p class="small muted">Quelle: {item.sources?.[0]?.url ? <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a> : "keine Angabe"}{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p>
+          <p class="small muted">Quelle: {item.sources?.[0]?.url ? <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a> : "nicht angegeben"}{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p>
         </article>
       ))}
     </div>
@@ -68,12 +68,12 @@ const categories = ["gesetz","abstimmung","regierung","debatte","kleine-anfrage"
             <span class="small muted">{fmt(item.date)}</span>
           </div>
           <h3 style="margin:6px 0 8px 0;">{item.title}</h3>
-          <p><strong>Was ist passiert:</strong> {item.what || item.summary || "keine Angabe"}</p>
-          <p class="small"><strong>Warum relevant:</strong> {item.why || "keine Angabe"}</p>
+          <p><strong>Was ist passiert:</strong> {item.what || item.summary || "nicht angegeben"}</p>
+          <p class="small"><strong>Warum relevant:</strong> {item.why || "nicht angegeben"}</p>
           {item.category === "abstimmung" && (
-            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "keine Angabe (im Quelltext nicht ausgewiesen)"}</p>
+            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "nicht im Quelltext ausgewiesen"}</p>
           )}
-          <p class="small muted">Quelle: {item.sources?.[0]?.url ? <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a> : "keine Angabe"}{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p>
+          <p class="small muted">Quelle: {item.sources?.[0]?.url ? <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a> : "nicht angegeben"}{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p>
         </article>
       ))}
     </div>

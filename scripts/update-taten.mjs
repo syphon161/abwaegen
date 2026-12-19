@@ -109,7 +109,7 @@ async function main() {
         legislatureId: LEGISLATURE,
         title: p.label || 'Abstimmung',
         date: p.field_poll_date || null,
-        result: p.field_accepted === true ? 'angenommen' : p.field_accepted === false ? 'abgelehnt' : 'keine Angabe',
+        result: p.field_accepted === true ? 'angenommen' : p.field_accepted === false ? 'abgelehnt' : 'nicht angegeben',
         totals,
         factions,
         source: {

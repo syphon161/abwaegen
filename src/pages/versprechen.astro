@@ -9,7 +9,7 @@ function statusBadge(s){
   if(s==="Ausdrücklich zurückgenommen"||s==="Nicht umgesetzt") return "danger";
   return "";
 }
-function fmt(d){ if(!d) return "keine Angabe"; const p=String(d).split("-"); return p.length===3? p[2]+"."+p[1]+"."+p[0]: d; }
+function fmt(d){ if(!d) return "Datum nicht angegeben"; const p=String(d).split("-"); return p.length===3? p[2]+"."+p[1]+"."+p[0]: d; }
 const byStatus = Object.fromEntries(statuses.map(s=>[s, items.filter(i=>i.status===s).length]));
 ---
 <Base title="Versprechen-Tracker - Abwägen" description="Wahl- und Koalitionsversprechen: Fundstelle, Status und Belege. Neutral, quellenbasiert, korrigierbar." active="">
@@ -60,9 +60,9 @@ const byStatus = Object.fromEntries(statuses.map(s=>[s, items.filter(i=>i.status
             <p style="margin:10px 0 0 0;">{item.summary}</p>
 
             <div class="kv-list" style="margin-top:12px;">
-              <div><span>Fundstelle</span><b><a class="inline" href={item.fundstelle?.url} target="_blank" rel="noopener noreferrer">{item.fundstelle?.document || 'Quelle'}</a> ({item.fundstelle?.page || 'Seite keine Angabe'})</b></div>
+              <div><span>Fundstelle</span><b><a class="inline" href={item.fundstelle?.url} target="_blank" rel="noopener noreferrer">{item.fundstelle?.document || 'Quelle'}</a> ({item.fundstelle?.page || 'Seite nicht angegeben'})</b></div>
               <div><span>Datum (Fundstelle)</span><b>{fmt(item.fundstelle?.date || item.date)}</b></div>
-              <div><span>Status-Kriterium</span><b>{item.statusCriterion || 'keine Angabe'}</b></div>
+              <div><span>Status-Kriterium</span><b>{item.statusCriterion || 'nicht angegeben'}</b></div>
               <div><span>Stand (Einordnung)</span><b>{fmt(data.meta?.generatedAt)}</b></div>
             </div>
 
@@ -72,7 +72,7 @@ const byStatus = Object.fromEntries(statuses.map(s=>[s, items.filter(i=>i.status
               <summary>Belege / Quellen</summary>
               <ul class="list-clean" style="margin-top:10px;">
                 {(item.evidence || []).map((e) => (
-                  <li><a class="inline" href={e.url} target="_blank" rel="noopener noreferrer">{e.label || e.url}</a>{e.date ? <span class="small muted"> (Stand/Abruf: {fmt(e.date)})</span> : <span class="small muted"> (Stand/Abruf: keine Angabe)</span>}</li>
+                  <li><a class="inline" href={e.url} target="_blank" rel="noopener noreferrer">{e.label || e.url}</a>{e.date ? <span class="small muted"> (Stand/Abruf: {fmt(e.date)})</span> : <span class="small muted"> (Stand/Abruf: nicht angegeben)</span>}</li>
                 ))}
               </ul>
             </details>
