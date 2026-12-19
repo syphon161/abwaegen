@@ -16,6 +16,7 @@
     "lint": "npm run lint:neutrality",
     "update:wahlen": "node scripts/fetch-wahlen.mjs",
     "summarize:programme": "node scripts/summarize-programme.mjs",
+    "clean:programme": "node scripts/clean-programme-summaries.mjs",
     "check:ki": "node scripts/check-ki-summaries.mjs",
     "check:links:internal": "node scripts/check-internal-links.mjs",
     "check:locale": "node scripts/check-locale-parity.mjs",
