@@ -26,10 +26,14 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Check locale parity
+        run: node scripts/check-locale-parity.mjs
       - name: Build
         env:
           SKIP_LINK_CHECK: "1"
         run: npm run build
+      - name: Check internal links
+        run: node scripts/check-internal-links.mjs
       - name: Lint
         run: npm run lint:neutrality
       - name: Link check
