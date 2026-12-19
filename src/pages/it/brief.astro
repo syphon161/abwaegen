@@ -154,7 +154,9 @@ const fmtMonth = (ym) => {
           const tags = (card.getAttribute('data-tags') || '').split('|').filter(Boolean);
           const okTopic = !t || tags.includes(t);
           const okMonth = !m || card.getAttribute('data-month') === m;
-          return okTopic && okMonth;
+          const rv = card.getAttribute('data-reviewed');
+          const okReviewed = !reviewed || !reviewed.value || (reviewed.value === 'reviewed' ? rv === '1' : rv !== '1');
+          return okTopic && okMonth && okReviewed;
         });
         filtered.sort((a,b) => {
           const da = a.getAttribute('data-date') || '';
@@ -188,8 +190,8 @@ const fmtMonth = (ym) => {
           }
         }
       }
-      [topic, month, sort].forEach((el) => el?.addEventListener('change', () => { page = 1; apply(); }));
-      reset?.addEventListener('click', () => { if(topic) topic.value=''; if(month) month.value=''; if(sort) sort.value='newest'; page=1; apply(); });
+      [topic, month, sort, reviewed].forEach((el) => el?.addEventListener('change', () => { page = 1; apply(); }));
+      reset?.addEventListener('click', () => { if(topic) topic.value=''; if(month) month.value=''; if(sort) sort.value='newest'; if(reviewed) reviewed.value=''; page=1; apply(); });
       apply();
     })();
   </script>
