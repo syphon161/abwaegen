@@ -39,6 +39,7 @@ import compass from "../../data/compass.json";
       <div class="actions">
         <button type="submit" class="btn primary">Show result</button>
         <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" data-print="compass">Imprimir / PDF</button>
       </div>
       <p class="small muted">The calculation runs only on this page. Nothing is sent or stored.</p>
     </form>
@@ -88,5 +89,6 @@ import compass from "../../data/compass.json";
       document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     form.addEventListener('reset', () => setTimeout(() => render([], 0), 0));
+    document.querySelector('[data-print="compass"]')?.addEventListener('click', () => window.print());
   </script>
 </Base>
