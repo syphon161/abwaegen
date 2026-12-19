@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import FinanceBlock from "../../components/FinanceBlock.astro";
 import items from "../../data/arguments.json";
 const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); const m = t.match(/^([^:]+):/); return m ? m[1].trim() : t; }))];
 ---
@@ -14,6 +15,9 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
     </div>
   </section>
 
+  <section class="content">
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceDate:null, note:'Las cifras de financiación solo se muestran cuando están documentadas en el programa/la fuente. Sin evidencia: sin datos / no cuantificado.'}} compact={true} />
+  </section>
   <section class="content">
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
       <strong>Source mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Sources with a recognizable interest or framing are labeled transparently. <span class="muted">Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ verificado</span> = reviewed/mapped in the Abwägen process.</span>

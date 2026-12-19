@@ -1,4 +1,5 @@
 ---
+import FinanceBlock from "../components/FinanceBlock.astro";
 import Base from "../layouts/Base.astro";
 import items from "../data/arguments.json";
 const topics = [...new Set(items.map((i) => {
@@ -18,6 +19,9 @@ const topics = [...new Set(items.map((i) => {
     </div>
   </section>
 
+  <section class="content">
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: keine Angabe / nicht beziffert.'}} compact={true} />
+  </section>
   <section class="content">
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
       <strong>Quellenmix:</strong> Vorrang haben Primärquellen (Gesetze, Parlament, Behörden, offizielle Programme). Ergänzend nutzen wir wissenschaftliche Einordnungen und seriöse Medien aus unterschiedlichen Richtungen. Boulevardquellen (z. B. Bild) werden nicht verwendet. Bei Quellen mit erkennbarem Interessen- oder Einordnungsrahmen wird das transparent vermerkt. <span class="muted">Abwägen kann externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">Geprüft</span> = im Abwägen-Prozess gesichtet/zugeordnet.</span>

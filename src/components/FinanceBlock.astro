@@ -1,0 +1,26 @@
+---
+interface Props {
+  finance?: any;
+  compact?: boolean;
+}
+const { finance, compact = false } = Astro.props;
+const status = finance?.status || "nicht beziffert";
+const label = status === "beziffert" ? "Beziffert" : status === "teilweise beziffert" ? "Teilweise beziffert" : "Nicht beziffert";
+const cls = status === "beziffert" ? "finance-ok" : status === "teilweise beziffert" ? "finance-mid" : "finance-no";
+---
+<div class:list={["finance-block", cls, compact && "finance-block-compact"]}>
+  <div class="finance-head">
+    <span class="finance-kicker">Finanzierung</span>
+    <span class:list={["badge", status !== "beziffert" && "warn"]}>{label}</span>
+  </div>
+  <dl class="finance-dl">
+    <div><dt>Betrag</dt><dd>{finance?.amount || "keine Angabe"}</dd></div>
+    <div><dt>Zeitraum</dt><dd>{finance?.timeframe || "keine Angabe"}</dd></div>
+    <div><dt>Gegenfinanzierung (laut Programm)</dt><dd>{finance?.counterfinancing || "nicht belegt"}</dd></div>
+    <div><dt>Quelle</dt><dd>
+      {finance?.source ? <a class="inline" href={finance.source} target="_blank" rel="noopener noreferrer">Programmquelle</a> : <span class="muted">keine Angabe</span>}
+      {finance?.sourceDate ? <span class="small muted"> ({finance.sourceDate})</span> : null}
+    </dd></div>
+  </dl>
+  {finance?.note ? <p class="small muted finance-note">{finance.note}</p> : null}
+</div>

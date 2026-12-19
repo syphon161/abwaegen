@@ -4,6 +4,7 @@ import parties from "../../data/parties.json";
 import programmeSummary from "../../../data/programme-zusammenfassung.json";
 import btw from "../../data/btw2025.json";
 import landtagswahlen from "../../data/landtagswahlen.json";
+import FinanceBlock from "../../components/FinanceBlock.astro";
 
 export function getStaticPaths() {
   return parties.map((p) => ({ params: { id: p.id }, props: { party: p } }));
@@ -127,7 +128,7 @@ const fmt = (v) => (typeof v === "number" ? v.toFixed(1).replace(".", ",") + " %
                 {topics.map((row) => {
                   const st = (row.t?.statements || []);
                   const pos = st.length ? st.map((x) => x.text).join(" ") : (row.t?.status === "Nicht behandelt" ? "Nicht behandelt im extrahierten Programmtext." : noData);
-                  const fin = st.length ? (st.map((x) => x.financing).find((x) => x && x !== "nicht beziffert") || "nicht beziffert") : "nicht beziffert";
+                  const finance = row.t?.finance || { status: "nicht beziffert", amount: null, timeframe: null, counterfinancing: "nicht belegt", source: p.programUrl || null, sourceDate: p.sourceDate || null, note: "Keine belegt bezifferte Finanzierungsangabe im extrahierten Programmauszug." };
                   const src = st[0]?.source ? st[0].source : (p.programUrl || null);
                   const srcLabel = st[0]?.sourceLabel || p.program || p.name;
                   const srcDate = st[0]?.sourceDate || p.sourceDate || "";
@@ -135,7 +136,7 @@ const fmt = (v) => (typeof v === "number" ? v.toFixed(1).replace(".", ",") + " %
                     <tr>
                       <th scope="row">{row.label}</th>
                       <td>{pos}</td>
-                      <td>{fin}</td>
+                      <td><FinanceBlock finance={finance} compact={true} /></td>
                       <td><span class="muted">{noData}</span></td>
                       <td><span class="muted">{noData}</span></td>
                       <td><span class="muted">{noData}</span></td>
