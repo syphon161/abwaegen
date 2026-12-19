@@ -399,6 +399,138 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('resize', sync);
 })();
 
+// Global search (Ctrl/Cmd+K) - local index only, no tracking
+(() => {
+  const toggle = document.getElementById('search-toggle');
+  const dialog = document.getElementById('search-dialog');
+  const input = document.getElementById('search-input');
+  const results = document.getElementById('search-results');
+  const meta = document.getElementById('search-meta');
+  const closeBtn = document.getElementById('search-close');
+  if (!toggle || !dialog || !input || !results || !meta) return;
+
+  const lang = (document.documentElement.lang || 'de').toLowerCase();
+  const labels = {
+    de: { idle: 'Tippe, um zu suchen.', loading: 'Index wird geladen …', empty: 'Keine Treffer.', error: 'Suche konnte nicht geladen werden.', count: (n) => n + ' Treffer', hint: 'Strg+K' },
+    en: { idle: 'Type to search.', loading: 'Loading index…', empty: 'No results.', error: 'Search could not be loaded.', count: (n) => n + ' results', hint: 'Ctrl+K' },
+    fr: { idle: 'Tapez pour rechercher.', loading: "Chargement de l'index…", empty: 'Aucun résultat.', error: 'La recherche n’a pas pu être chargée.', count: (n) => n + ' résultats', hint: 'Ctrl+K' },
+    tr: { idle: 'Aramak için yazın.', loading: 'Dizin yükleniyor…', empty: 'Sonuç yok.', error: 'Arama yüklenemedi.', count: (n) => n + ' sonuç', hint: 'Ctrl+K' },
+    es: { idle: 'Escribe para buscar.', loading: 'Cargando índice…', empty: 'Sin resultados.', error: 'No se pudo cargar la búsqueda.', count: (n) => n + ' resultados', hint: 'Ctrl+K' },
+    it: { idle: 'Digita per cercare.', loading: 'Caricamento indice…', empty: 'Nessun risultato.', error: 'Impossibile caricare la ricerca.', count: (n) => n + ' risultati', hint: 'Ctrl+K' },
+    pl: { idle: 'Wpisz, aby wyszukać.', loading: 'Ładowanie indeksu…', empty: 'Brak wyników.', error: 'Nie udało się wczytać wyszukiwania.', count: (n) => n + ' wyników', hint: 'Ctrl+K' },
+  };
+  const t = labels[lang] || labels.en;
+  let data = null;
+  let loading = null;
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const normalize = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  async function ensureData() {
+    if (data) return data;
+    if (!loading) {
+      meta.textContent = t.loading;
+      loading = fetch('/search-index.json', { credentials: 'omit' })
+        .then((r) => { if (!r.ok) throw new Error('http'); return r.json(); })
+        .then((json) => { data = Array.isArray(json) ? json : []; return data; })
+        .catch((e) => { loading = null; throw e; });
+    }
+    return loading;
+  }
+
+  function render(items, q) {
+    results.innerHTML = '';
+    if (!q) { meta.textContent = t.idle; return; }
+    if (!items.length) {
+      meta.textContent = t.empty;
+      const li = document.createElement('li');
+      li.className = 'search-empty';
+      li.textContent = t.empty;
+      results.appendChild(li);
+      return;
+    }
+    meta.textContent = t.count(items.length);
+    const frag = document.createDocumentFragment();
+    for (const item of items.slice(0, 24)) {
+      const li = document.createElement('li');
+      li.className = 'search-item';
+      li.setAttribute('role', 'option');
+      const a = document.createElement('a');
+      a.className = 'search-link';
+      a.href = item.u;
+      a.innerHTML = '<span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
+      a.querySelector('.search-item-title').textContent = item.t || '';
+      a.querySelector('.search-item-desc').textContent = item.d || '';
+      a.querySelector('.search-kind').textContent = item.kl || item.k || '';
+      li.appendChild(a);
+      frag.appendChild(li);
+    }
+    results.appendChild(frag);
+  }
+
+  function search(q) {
+    const nq = normalize(q).trim();
+    if (!nq) { render([], ''); return; }
+    const terms = nq.split(/s+/).filter(Boolean);
+    const pool = (data || []).filter((e) => e.l === lang);
+    const scored = [];
+    for (const item of pool) {
+      const hay = normalize(item.x || (item.t + ' ' + item.d));
+      let ok = true;
+      let score = 0;
+      for (const term of terms) {
+        const idx = hay.indexOf(term);
+        if (idx === -1) { ok = false; break; }
+        score += idx === 0 ? 8 : 2;
+        if (normalize(item.t).includes(term)) score += 6;
+      }
+      if (ok) scored.push({ item, score });
+    }
+    scored.sort((a,b) => b.score - a.score || String(a.item.t).localeCompare(String(b.item.t)));
+    render(scored.map(s => s.item), nq);
+  }
+
+  async function openDialog() {
+    if (typeof dialog.showModal === 'function') {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    try { await ensureData(); } catch {
+      meta.textContent = t.error;
+      return;
+    }
+    meta.textContent = t.idle;
+    input.focus();
+    if (input.value.trim()) search(input.value);
+  }
+
+  function closeDialog() {
+    if (dialog.open) dialog.close();
+    else dialog.removeAttribute('open');
+    toggle.focus?.();
+  }
+
+  toggle.addEventListener('click', () => { void openDialog(); });
+  closeBtn?.addEventListener('click', closeDialog);
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) closeDialog();
+  });
+  input.addEventListener('input', () => {
+    if (!data) return;
+    search(input.value);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const key = String(e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && key === 'k') {
+      e.preventDefault();
+      if (dialog.open) closeDialog();
+      else void openDialog();
+    }
+  });
+})();
+
 // Back to top button
 (() => {
   const btn = document.getElementById('back-to-top-fab');
