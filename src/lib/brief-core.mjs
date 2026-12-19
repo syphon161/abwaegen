@@ -62,18 +62,31 @@ export function slug(s) {
 }
 
 function splitSentences(text) {
-  return String(text || '')
+  const safe = String(text || '')
     .replace(/\s+/g, ' ')
     .trim()
+    .replace(/\b(\d{1,2})\./g, '$1<dot>')
+    .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art|bzw|ca|vgl)\./gi, '$1<dot>');
+  return safe
     .split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"„(])/)
-    .map((s) => s.trim())
+    .map((s) => s.replace(/<dot>/g, '.').trim())
     .filter(Boolean);
 }
 
-function clampToSentences(text, max = 3) {
+function clampToSentences(text, max = 3, maxChars = 420) {
   const sentences = splitSentences(text);
-  if (sentences.length === 0) return String(text || '').trim();
-  return sentences.slice(0, max).join(' ');
+  let out = sentences.length === 0 ? String(text || '').trim() : sentences.slice(0, max).join(' ');
+  if (out.length > maxChars) {
+    // Try to cut at sentence boundary within limit
+    const parts = splitSentences(out);
+    out = '';
+    for (const p of parts) {
+      const next = out ? out + ' ' + p : p;
+      if (next.length <= maxChars) out = next; else break;
+    }
+    if (!out) out = String(text || '').slice(0, maxChars - 1).trimEnd() + '.';
+  }
+  return out.trim();
 }
 
 function normalizeForMatch(s) {
@@ -159,7 +172,7 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
   const text = typeof result?.response === 'string'
     ? result.response
     : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || JSON.stringify(result)));
-  return clampToSentences(stripBiasPhrases(String(text || '')), 3);
+  return clampToSentences(stripBiasPhrases(String(text || '')), 3, 420);
 }
 
 export async function summarizeItem(item, feed, env = {}) {
@@ -183,13 +196,13 @@ export async function summarizeItem(item, feed, env = {}) {
     mode = 'extractive-fallback';
   }
 
-  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 3);
+  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 3, 420);
   if (!summary) return { ok: false, reason: 'Leere Zusammenfassung' };
 
   const grounded = summaryIsGrounded(summary, sourceText);
   if (!grounded.ok) {
     if (mode !== 'extractive-fallback') {
-      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 3), 3);
+      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 3), 3, 420);
       const gf = summaryIsGrounded(fallback, sourceText);
       if (fallback && gf.ok) { summary = fallback; mode = 'extractive-fallback-after-ai-reject'; }
       else return { ok: false, reason: grounded.reason };

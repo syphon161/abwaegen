@@ -1,0 +1,232 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const BIAS_FILE = path.join(ROOT, 'data/bias-woerter.json');
+const PROGRAM_FILE = path.join(ROOT, 'data/programme-zusammenfassung.json');
+const BRIEF_FILES = [
+  path.join(ROOT, 'src/data/brief.json'),
+  path.join(ROOT, 'data/brief.json'),
+];
+
+function readJson(file) {
+  return fs.readFile(file, 'utf8').then((s) => JSON.parse(s));
+}
+
+function normalize(s = '') {
+  return String(s).replace(/\s+/g, ' ').trim();
+}
+
+function wordBoundaryRegex(word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  return new RegExp(`(^|[^\\p{L}\\p{N}_])(${escaped})(?=[^\\p{L}\\p{N}_]|$)`, 'iu');
+}
+
+function findBiasHits(text, biasWords) {
+  const hits = [];
+  const t = String(text || '');
+  for (const w of biasWords) {
+    if (!w) continue;
+    const re = wordBoundaryRegex(w);
+    const m = t.match(re);
+    if (!m) continue;
+    // Ignore ALL-CAPS acronym matches (e.g. STARK program name) when the source word is an acronym
+    const matched = m[2] || m[0];
+    if (matched && matched.length >= 2 && matched === matched.toUpperCase() && matched !== matched.toLowerCase()) continue;
+    hits.push(w);
+  }
+  return hits;
+}
+
+function rel(file) {
+  return path.relative(ROOT, file).replace(/\\/g, '/');
+}
+
+function pushErr(errors, msg) { errors.push(msg); }
+
+async function checkProgramme(errors, warnings, biasWords) {
+  let data;
+  try {
+    data = await readJson(PROGRAM_FILE);
+  } catch (e) {
+    pushErr(errors, `programme-zusammenfassung.json: nicht lesbar (${e?.message || e})`);
+    return;
+  }
+
+  if (data?.meta?.status !== 'KI-Entwurf') pushErr(errors, 'programme-zusammenfassung.json: meta.status muss "KI-Entwurf" sein.');
+  if (!normalize(data?.meta?.model)) pushErr(errors, 'programme-zusammenfassung.json: meta.model fehlt.');
+  if (!normalize(data?.meta?.generatedAt)) pushErr(errors, 'programme-zusammenfassung.json: meta.generatedAt fehlt.');
+
+  const parties = Array.isArray(data?.parties) ? data.parties : [];
+  if (parties.length === 0) { pushErr(errors, 'programme-zusammenfassung.json: keine Parteien.'); return; }
+
+  const stats = [];
+  for (const party of parties) {
+    const topics = party?.topics && typeof party.topics === 'object' ? party.topics : {};
+    let totalChars = 0;
+    let totalStatements = 0;
+    const topicEntries = Object.entries(topics);
+
+    for (const [topicId, topic] of topicEntries) {
+      const statements = Array.isArray(topic?.statements) ? topic.statements : [];
+      const status = String(topic?.status || '');
+      for (let i = 0; i < statements.length; i++) {
+        const st = statements[i];
+        const text = normalize(st?.text);
+        const loc = `programme ${party.id}/${topicId}#${i + 1}`;
+
+        if (!text) { pushErr(errors, `${loc}: leere Aussage.`); continue; }
+        totalChars += text.length;
+        totalStatements += 1;
+
+        // page number required
+        const hasPage = /\bS\.\s*\d{1,4}\b/i.test(text) || Number.isFinite(Number(st?.page));
+        if (!hasPage) pushErr(errors, `${loc}: Seitenangabe fehlt ("S. <n>").`);
+
+        // source reference required (program file / party program)
+        if (!normalize(party.programFile) && !normalize(st?.source)) {
+          pushErr(errors, `${loc}: Quelle/Programmdaten fehlen.`);
+        }
+
+        // bias words
+        const biasHits = findBiasHits(text, biasWords);
+        if (biasHits.length > 0) pushErr(errors, `${loc}: wertende Wörter gefunden (${biasHits.join(', ')}): "${text}"`);
+
+        // max length guard (same frame)
+        if (text.length > 260) pushErr(errors, `${loc}: Aussage zu lang (${text.length} Zeichen, max 260 inkl. Seitenangabe).`);
+      }
+
+      // "Nicht behandelt" must be explicit when no statements
+      if (statements.length === 0 && status !== 'Nicht behandelt') {
+        pushErr(errors, `programme ${party.id}/${topicId}: ohne Aussagen muss Status "Nicht behandelt" sein (ist: "${status || '-'}").`);
+      }
+      if (statements.length > 0 && status === 'Nicht behandelt') {
+        pushErr(errors, `programme ${party.id}/${topicId}: hat Aussagen, darf nicht "Nicht behandelt" sein.`);
+      }
+
+      // same topic schema across parties
+      if (!normalize(topic?.label)) pushErr(errors, `programme ${party.id}/${topicId}: Topic-Label fehlt.`);
+    }
+
+    // ensure all 8 topics present
+    const expectedTopicIds = (data.topics || []).map((t) => t.id);
+    for (const tid of expectedTopicIds) {
+      if (!topics[tid]) pushErr(errors, `programme ${party.id}: Thema fehlt (${tid}).`);
+    }
+
+    stats.push({ id: party.id, name: party.name, totalChars, totalStatements, topicCount: topicEntries.length });
+  }
+
+  // Length balance across parties (only among parties with actual content)
+  const withContent = stats.filter((s) => s.totalStatements > 0);
+  if (withContent.length >= 2) {
+    const avgChars = withContent.reduce((n, s) => n + s.totalChars, 0) / withContent.length;
+    const avgStmts = withContent.reduce((n, s) => n + s.totalStatements, 0) / withContent.length;
+    for (const s of withContent) {
+      const charRatio = avgChars > 0 ? s.totalChars / avgChars : 1;
+      const stmtRatio = avgStmts > 0 ? s.totalStatements / avgStmts : 1;
+      if (charRatio < 0.5 || charRatio > 1.8) {
+        pushErr(errors, `programme ${s.id}: Textlänge auffällig (${s.totalChars} Zeichen, Ø ${Math.round(avgChars)}; Verhältnis ${charRatio.toFixed(2)}).`);
+      }
+      if (stmtRatio < 0.5 || stmtRatio > 1.8) {
+        pushErr(errors, `programme ${s.id}: Aussagenanzahl auffällig (${s.totalStatements}, Ø ${avgStmts.toFixed(1)}; Verhältnis ${stmtRatio.toFixed(2)}).`);
+      }
+    }
+  } else {
+    warnings.push('programme-zusammenfassung.json: keine Parteien mit extrahierten Aussagen (nur "Nicht behandelt") - Längenvergleich nicht anwendbar.');
+  }
+
+  return stats;
+}
+
+async function checkBriefFile(file, errors, biasWords) {
+  let data;
+  try {
+    data = await readJson(file);
+  } catch (e) {
+    pushErr(errors, `${rel(file)}: nicht lesbar (${e?.message || e})`);
+    return;
+  }
+  if (!Array.isArray(data)) { pushErr(errors, `${rel(file)}: muss Array sein.`); return; }
+
+  const aiEntries = data.filter((e) => e?.aiDraft === true || String(e?.status || '').includes('KI-Entwurf') || (Array.isArray(e?.tags) && e.tags.includes('KI-Entwurf')));
+  const lengths = [];
+  for (const entry of aiEntries) {
+    const loc = `brief ${rel(file)} (${entry?.id || '?'})`;
+    const summary = normalize(entry?.summary);
+    if (!summary) { pushErr(errors, `${loc}: Zusammenfassung fehlt.`); continue; }
+    lengths.push(summary.length);
+
+    // source + date required
+    const src = Array.isArray(entry?.sources) ? entry.sources[0] : null;
+    if (!src || !normalize(src.url) || !normalize(src.label)) pushErr(errors, `${loc}: Quelle fehlt (Label/URL).`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(src?.date || ''))) pushErr(errors, `${loc}: Quelldatum fehlt/ungültig.`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(entry?.date || ''))) pushErr(errors, `${loc}: Eintragsdatum fehlt/ungültig.`);
+
+    // KI marker
+    if (!String(entry?.status || '').includes('KI-Entwurf') && !(Array.isArray(entry?.tags) && entry.tags.includes('KI-Entwurf'))) {
+      pushErr(errors, `${loc}: KI-Entwurf Kennzeichen fehlt.`);
+    }
+
+    // max 3 sentences / length frame
+    const sentenceCount = (summary
+      .replace(/\b(\d{1,2})\./g, '$1<dot>') // dates/ordinals
+      .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art)\./gi, '$1<dot>')
+      .match(/[.!?](\s|$)/g) || []).length;
+    if (sentenceCount > 3) pushErr(errors, `${loc}: mehr als 3 Sätze (${sentenceCount}).`);
+    if (summary.length > 420) pushErr(errors, `${loc}: Zusammenfassung zu lang (${summary.length} Zeichen).`);
+
+    // bias words
+    const biasHits = findBiasHits(`${entry?.title || ''} ${summary}`, biasWords);
+    if (biasHits.length > 0) pushErr(errors, `${loc}: wertende Wörter gefunden (${biasHits.join(', ')}).`);
+  }
+
+  if (lengths.length >= 2) {
+    const avg = lengths.reduce((a, b) => a + b, 0) / lengths.length;
+    for (let i = 0; i < aiEntries.length; i++) {
+      const len = lengths[i];
+      const ratio = avg > 0 ? len / avg : 1;
+      if (ratio < 0.35 || ratio > 2.2) {
+        pushErr(errors, `brief ${rel(file)} (${aiEntries[i]?.id || '?'}): Länge auffällig (${len} Zeichen, Ø ${Math.round(avg)}).`);
+      }
+    }
+  }
+}
+
+async function main() {
+  const errors = [];
+  const warnings = [];
+  let biasWords = [];
+  try {
+    const bias = await readJson(BIAS_FILE);
+    biasWords = Array.isArray(bias?.words) ? bias.words.map((w) => normalize(w)).filter(Boolean) : [];
+  } catch (e) {
+    pushErr(errors, `bias-woerter.json: nicht lesbar (${e?.message || e})`);
+  }
+  if (biasWords.length === 0) pushErr(errors, 'bias-woerter.json: keine Wörter geladen.');
+
+  await checkProgramme(errors, warnings, biasWords);
+  for (const file of BRIEF_FILES) {
+    try {
+      await fs.access(file);
+      await checkBriefFile(file, errors, biasWords);
+    } catch {
+      // optional file
+    }
+  }
+
+  console.log(`[check-ki-summaries] Fehler: ${errors.length}, Warnungen: ${warnings.length}`);
+  for (const w of warnings) console.log(`  WARN: ${w}`);
+  for (const e of errors) console.log(`  ERROR: ${e}`);
+
+  if (errors.length > 0) {
+    console.error(`[check-ki-summaries] Fehlgeschlagen. Bitte Daten/Regeln korrigieren.`);
+    process.exit(1);
+  }
+  console.log('[check-ki-summaries] OK');
+}
+
+main().catch((e) => {
+  console.error('[check-ki-summaries] Fehler:', e?.message || e);
+  process.exit(1);
+});
