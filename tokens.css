@@ -445,3 +445,17 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
   .compare-rowhead{width:130px;min-width:130px;position:sticky;left:0;z-index:1}
   .compare-table thead .compare-rowhead{left:0;z-index:4}
 }
+
+/* Sources library */
+.source-toolbar-row{display:flex;flex-direction:column;gap:6px}
+.source-search-label{font-size:.86rem;font-weight:600;color:var(--color-text)}
+.source-search{min-height:48px;padding:10px 14px;border:1px solid var(--color-border-strong);border-radius:12px;background:var(--color-surface);color:var(--color-text);font:inherit}
+.source-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.source-card{min-width:0}
+.source-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.source-card-title{margin:0 0 6px 0;font-size:1.05rem;line-height:1.35;word-break:break-word}
+.source-card-about{margin:0}
+.source-card dd{word-break:break-word}
+@media (max-width: 1000px){.source-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width: 640px){.source-grid{grid-template-columns:1fr;}}
