@@ -352,6 +352,53 @@ if ('serviceWorker' in navigator) {
   els.forEach((el) => { if (!el.classList.contains('is-visible')) io.observe(el); });
 })();
 
+// Sync hidden navigation controls for keyboard/tab order
+(() => {
+  const mq = window.matchMedia('(max-width: 900px)');
+  const nav = document.getElementById('primary-nav');
+  const toggle = document.getElementById('nav-toggle');
+  const tabbar = document.querySelector('.mobile-tabbar');
+  const tabLinks = tabbar ? Array.from(tabbar.querySelectorAll('a,button,[tabindex]')) : [];
+  const navLinks = nav ? Array.from(nav.querySelectorAll('a,button,[tabindex]')) : [];
+  const setHiddenState = (els, hidden) => {
+    els.forEach((el) => {
+      if (!el) return;
+      el.inert = hidden;
+      if (hidden) {
+        el.setAttribute('aria-hidden', 'true');
+        el.setAttribute('tabindex', '-1');
+      } else {
+        el.removeAttribute('aria-hidden');
+        if (el.matches('a[href],button,input,select,textarea,summary')) el.removeAttribute('tabindex');
+        else el.removeAttribute('tabindex');
+      }
+    });
+  };
+  const sync = () => {
+    const mobile = mq.matches;
+    // Hamburger toggle is no longer used (mobile tab bar replaces it).
+    setHiddenState([toggle], true);
+    // Mobile uses bottom tab bar; top nav links are hidden.
+    setHiddenState([nav, ...navLinks], mobile);
+    if (nav && mobile) nav.classList.remove('open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    // Desktop uses top nav; bottom tab bar is hidden.
+    if (tabbar) {
+      tabbar.inert = !mobile;
+      if (!mobile) tabbar.setAttribute('aria-hidden', 'true');
+      else tabbar.removeAttribute('aria-hidden');
+    }
+    tabLinks.forEach((el) => {
+      if (mobile) { el.removeAttribute('tabindex'); el.inert = false; }
+      else { el.setAttribute('tabindex', '-1'); el.inert = true; }
+    });
+  };
+  sync();
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  else if (mq.addListener) mq.addListener(sync);
+  window.addEventListener('resize', sync);
+})();
+
 // Back to top button
 (() => {
   const btn = document.getElementById('back-to-top-fab');
