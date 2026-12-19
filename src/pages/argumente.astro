@@ -42,6 +42,15 @@ const topics = [...new Set(items.map((i) => {
     </div>
     <p class="small muted" id="arg-count" aria-live="polite" style="margin:-6px 0 16px;">{items.length} von {items.length} Themen</p>
 
+    <nav class="notice" aria-label="Themenübersicht" style="margin-bottom:16px;">
+      <p class="small" style="margin:0 0 8px 0;"><strong>Direkt zu einem Thema:</strong></p>
+      <ul class="topic-jumps" style="margin:0; padding-left:18px; columns: 2 220px; gap: 8px;">
+        {items.map((item) => (
+          <li><a class="inline" href={'#' + item.id}>{item.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+
     <div class="stack" id="arg-list">
       {items.map((item) => {
         const topic = ((String(item.title||'').match(/^([^:]+):/)||[])[1]||String(item.title||'')).trim();
