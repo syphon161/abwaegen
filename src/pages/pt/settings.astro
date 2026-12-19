@@ -2,22 +2,23 @@
 import Base from "../../layouts/Base.astro";
 import SettingsPanel from "../../components/SettingsPanel.astro";
 ---
-<Base lang="pt" title="Definições - Abwägen" description="Adjust appearance, text size, contrast, and motion locally." altDe="/einstellungen/" altEn="/en/settings/" altPt="/pt/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
-  <section class="page-hero">
-    <p class="kicker">SETTINGS</p>
-    <h1>Definições.</h1>
-    <p class="dek">Local settings for this website. Não account, no tracking.</p>
+<Base lang="pt" title="Definições - Abwägen" description="Ajustar aspeto, tamanho do texto, contraste e animação localmente." altDe="/einstellungen/" altEn="/en/settings/" altPt="/pt/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
+  <section class="page-hero page-hero-compact">
+    <p class="kicker">Definições</p>
+    <h1>Definições</h1>
+    <p class="dek">Ajustar a apresentação localmente. Sem conta, sem rastreamento.</p>
   </section>
 
-  <section class="content">
-    <div class="stack">
+  <section class="content settings-page">
+    <div class="settings-page-grid">
       <div class="card settings-page-card">
         <SettingsPanel lang="pt" idPrefix="page" />
       </div>
-      <div class="card">
-        <h2>Privacidade</h2>
-        <p class="small muted">These settings are stored only locally in your browser (localStorage). Não accounts, no tracking.</p>
-      </div>
+      <aside class="card settings-side-card">
+        <h2>Nota</h2>
+        <p class="small muted">Estas definições são guardadas apenas localmente no teu navegador (localStorage). Sem contas e sem rastreamento.</p>
+        <p class="small muted" style="margin-top:10px;">Dica: com "Sistema", a apresentação segue automaticamente o teu dispositivo.</p>
+      </aside>
     </div>
   </section>
 </Base>
