@@ -53,8 +53,8 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
                 {item.pro.map((p) => (
                   <li>
                     <p>{p.claim}</p>
-                    <p class="small muted">Source: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
-                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date})` : ""}</p>}
+                    <p class="small muted">Source: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate}{p.sourcePage ? `, S. ${p.sourcePage}` : ""})</p>
+                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date}${p.source2Page ? `, S. ${p.source2Page}` : ""})` : (p.source2Page ? ` (S. ${p.source2Page})` : "")}</p>}
                     {p.sourceNote && <p class="small note-warn">Source note: {p.sourceNote}</p>}
                   </li>
                 ))}
@@ -66,8 +66,8 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
                 {item.contra.map((c) => (
                   <li>
                     <p>{c.claim}</p>
-                    <p class="small muted">Source: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
-                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date})` : ""}</p>}
+                    <p class="small muted">Source: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate}{c.sourcePage ? `, S. ${c.sourcePage}` : ""})</p>
+                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date}${c.source2Page ? `, S. ${c.source2Page}` : ""})` : (c.source2Page ? ` (S. ${c.source2Page})` : "")}</p>}
                     {c.sourceNote && <p class="small note-warn">Source note: {c.sourceNote}</p>}
                   </li>
                 ))}
