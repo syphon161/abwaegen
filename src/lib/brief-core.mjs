@@ -272,7 +272,7 @@ export async function summarizeItem(item, feed, env = {}) {
       summary,
       category,
       faction: faction || null,
-      vote: category === 'abstimmung' ? { status: 'keine Angabe', byFaction: [] } : null,
+      vote: category === 'abstimmung' ? { status: 'nicht angegeben', byFaction: [] } : null,
       status: aiUsed ? 'KI-Entwurf (quellenbasiert)' : 'Quellenbasiert (Auszug)',
       lastChecked: date,
       sources: [{ label: feed.sourceLabel, url: item.link, date }],

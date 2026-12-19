@@ -87,13 +87,13 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "Termin amtlich bekanntgegeben",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
+      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle; Koalitionsvertrag 2023-2027 verlinkt)",
+      "head": "Dr. Andreas Bovenschulte (Präsident des Senats, Bürgermeister)",
       "parties": [],
-      "sourceLabel": "Freie Hansestadt Bremen - Senat (offizielle Seite)",
-      "sourceUrl": "https://landesportal.bremen.de/senat",
+      "sourceLabel": "rathaus.bremen.de - Der Senat (offizielle Seite)",
+      "sourceUrl": "https://www.rathaus.bremen.de/senat-734",
       "sourceDate": "2026-12-19",
-      "note": "Offizielle Senatsseite verlinkt; beim Abruf war die Zusammensetzung nicht sicher extrahierbar."
+      "note": "Senatszusammensetzung und Präsident des Senats laut offizieller Seite. Koalitionsvertrag 2023-2027 ist dort verlinkt; Koalitionsparteien wurden aus dem PDF-Text nicht automatisch extrahiert."
     }
   },
   {
@@ -104,13 +104,16 @@
     "sourceUrl": "https://www.wahlen-hamburg.de/",
     "status": "voraussichtlich (Turnus, genauer Termin offen)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "Dr. Peter Tschentscher (Erster Bürgermeister); Katharina Fegebank (Zweite Bürgermeisterin)",
-      "parties": [],
-      "sourceLabel": "Hamburg.de - Der Hamburger Senat (offizielle Seite)",
-      "sourceUrl": "https://www.hamburg.de/politik-und-verwaltung/senat/der-hamburger-senat",
+      "coalition": "SPD und Bündnis 90/Die Grünen",
+      "head": "Dr. Peter Tschentscher (Erster Bürgermeister, SPD)",
+      "parties": [
+        "SPD",
+        "Bündnis 90/Die Grünen"
+      ],
+      "sourceLabel": "hamburg.de - Koalitionsvertrag 2025 (offizielle Senatsseite)",
+      "sourceUrl": "https://www.hamburg.de/politik-und-verwaltung/senat/senatsthemen/koalitionsvertrag-2025",
       "sourceDate": "2026-12-19",
-      "note": "Namen laut offizieller Senatsseite. Koalitionsbezeichnung nicht als expliziter Textauszug übernommen."
+      "note": "Koalition laut offiziellem Koalitionsvertrag 2025 (23. Legislaturperiode), unterschrieben 24.04.2025; Regierungschef laut offizieller Senatsseite."
     }
   },
   {
@@ -121,13 +124,16 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "voraussichtlich (Herbst 2028)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "Boris Rhein (Ministerpräsident)",
-      "parties": [],
-      "sourceLabel": "hessen.de - Landesregierung (offizielle Seite)",
-      "sourceUrl": "https://www.hessen.de/regierung/landesregierung",
+      "coalition": "CDU und SPD",
+      "head": "Boris Rhein (Ministerpräsident, CDU)",
+      "parties": [
+        "CDU",
+        "SPD"
+      ],
+      "sourceLabel": "Hessen.de / wissenschaft.hessen.de - Koalitionsvertrag 21. Legislaturperiode (offizielles PDF)",
+      "sourceUrl": "https://wissenschaft.hessen.de/sites/hessen.hessen.de/files/2024-01/koalitionsvertrag_fuer_die_21._legislaturperiode.pdf",
       "sourceDate": "2026-12-19",
-      "note": "Ministerpräsident laut offizieller Landesregierungsseite. Koalitionszusammensetzung bitte der offiziellen Seite entnehmen."
+      "note": "Koalition laut offiziellem Koalitionsvertrag 2024-2029 (CDU und SPD). Regierungschef laut offizieller hessen.de-Landesregierungsseite."
     }
   },
   {
@@ -141,10 +147,10 @@
       "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
       "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
       "parties": [],
-      "sourceLabel": "Regierungsportal Mecklenburg-Vorpommern - Landesregierung",
-      "sourceUrl": "https://www.regierung-mv.de/Landesregierung/",
+      "sourceLabel": "Regierungsportal MV - Staatskanzlei/Landesregierung (offizielle Seite)",
+      "sourceUrl": "https://www.regierung-mv.de/Landesregierung/stk/",
       "sourceDate": "2026-12-19",
-      "note": "Offizielle Regierungsseite verlinkt; Zusammensetzung beim Abruf nicht sicher extrahierbar."
+      "note": "Offizielle Regierungsseite verlinkt; konkrete Zusammensetzung/Regierungschef beim Abruf nicht sicher aus dem Seiteninhalt extrahiert."
     }
   },
   {
@@ -175,13 +181,16 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "Termin amtlich bekanntgegeben",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "Hendrik Wüst (Ministerpräsident)",
-      "parties": [],
-      "sourceLabel": "Land.NRW - Landeskabinett (offizielle Seite)",
+      "coalition": "CDU und Bündnis 90/Die Grünen (Koalitionsvereinbarung 2022-2027)",
+      "head": "Hendrik Wüst (Ministerpräsident, CDU)",
+      "parties": [
+        "CDU",
+        "Bündnis 90/Die Grünen"
+      ],
+      "sourceLabel": "Land.NRW - Landeskabinett (offizielle Seite) + Zukunftsvertrag CDU/GRÜNE 2022-2027 (Koalitionsvereinbarung, PDF)",
       "sourceUrl": "https://www.land.nrw/landeskabinett",
       "sourceDate": "2026-12-19",
-      "note": "Ministerpräsident laut offizieller Landeskabinett-Seite. Koalitionsbezeichnung nicht als expliziter Textauszug übernommen."
+      "note": "Ministerpräsident laut offizieller Landeskabinett-Seite. Koalitionsvereinbarung \"Zukunftsvertrag für Nordrhein-Westfalen\" (CDU und GRÜNE, 2022-2027): https://www.cdu-nrw.de/sites/www.neu.cdu-nrw.de/files/zukunftsvertrag_cdu-grune.pdf (öffentliches PDF)."
     }
   },
   {
@@ -192,13 +201,13 @@
     "sourceUrl": "https://www.wahlen.rlp.de/landtagswahl/bekanntmachungen/bekanntmachung-endergebnis-lw-2026",
     "status": "Ergebnis (amtlich, endgültig)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "Gordon Schnieder (Ministerpräsident)",
+      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle); Koalitionsvertrag 2026-2031 (CDU/SPD) öffentlich veröffentlicht",
+      "head": "Alexander Schweitzer (Ministerpräsident, laut offizieller Ministerratsseite)",
       "parties": [],
-      "sourceLabel": "RLP.de - Ministerrat/Regierung (offizielle Seite)",
+      "sourceLabel": "RLP.de Ministerrat (offizielle Seite)",
       "sourceUrl": "https://www.rlp.de/regierung/ministerrat",
       "sourceDate": "2026-12-19",
-      "note": "Ministerpräsident laut offizieller Ministerratsseite (rlp.de, abgerufen 2026-12-19). Koalitionszusammensetzung bitte der offiziellen Seite entnehmen."
+      "note": "Amtierender Ministerpräsident laut offizieller rlp.de-Ministerratsseite (abgerufen 2026-12-19). Ein Koalitionsvertrag 2026-2031 (CDU/SPD) ist öffentlich veröffentlicht (https://spd-rlp.de/wp-content/uploads/sites/1649/2026/04/KoaV_2026-2031.pdf); die aktuelle Regierungszusammensetzung wurde auf der abgerufenen offiziellen Seite nicht als eindeutiger Textauszug übernommen."
     }
   },
   {
@@ -212,7 +221,7 @@
       "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
       "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
       "parties": [],
-      "sourceLabel": "Saarland.de - Regierung (offizielles Portal)",
+      "sourceLabel": "Saarland.de - Staatskanzlei/Landesregierung (offizielles Portal)",
       "sourceUrl": "https://www.saarland.de/DE/landesregierung/landesregierung_node.html",
       "sourceDate": "2026-12-19",
       "note": "Offizielle Regierungsseite verlinkt; Abruf technisch eingeschränkt/nicht sicher extrahiert."
@@ -226,13 +235,16 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "voraussichtlich (Herbst 2029)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "Michael Kretschmer (Ministerpräsident)",
-      "parties": [],
-      "sourceLabel": "sachsen.de - Regierung/Verwaltung (offizielle Seite)",
-      "sourceUrl": "https://www.sachsen.de/regierung-verwaltung-egovernment.html",
+      "coalition": "CDU und SPD",
+      "head": "Michael Kretschmer (Ministerpräsident, CDU)",
+      "parties": [
+        "CDU",
+        "SPD"
+      ],
+      "sourceLabel": "Staatsregierung Sachsen - Koalitionsvertrag 2024-2029 (offizielles PDF)",
+      "sourceUrl": "https://staatsregierung.sachsen.de/download/staatsregierung/241204_Koalitionsvertrag_CDU_SPD.pdf",
       "sourceDate": "2026-12-19",
-      "note": "Ministerpräsident laut offizieller sachsen.de-Seite. Koalitionszusammensetzung bitte der offiziellen Staatsregierungsseite entnehmen."
+      "note": "Koalition laut offiziellem Koalitionsvertrag (staatsregierung.sachsen.de, Stand 04.12.2024). Regierungschef laut offizieller sachsen.de-Seite."
     }
   },
   {
@@ -283,7 +295,7 @@
       "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
       "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
       "parties": [],
-      "sourceLabel": "Freistaat Thüringen - Staatskanzlei/Regierung (offizielle Seite)",
+      "sourceLabel": "thueringen.de - Staatskanzlei/Regierung (offizielle Seite)",
       "sourceUrl": "https://thueringen.de/staatskanzlei/regierung",
       "sourceDate": "2026-12-19",
       "note": "Offizielle Regierungsseite verlinkt; Inhalt beim Abruf nicht sicher extrahierbar (Zugriffsschutz/Captcha)."
