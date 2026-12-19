@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import BrandMark from "../components/BrandMark.astro";
 import report from "../data/neutrality-report.json";
 import briefData from "../data/brief.json";
 import wahlenData from "../data/wahlen.json";
@@ -24,6 +25,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <div class="lead-actions">
         <a class="action-main" href="/wahlkompass/">Wahlkompass starten <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a class="action-secondary" href="/brief/">Heute im Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/swiper/">Swiper <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <div class="trust-bar hero-trust" aria-label="Grundsätze">
         <span>Ohne Werbung</span>
@@ -34,7 +36,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     </div>
     <div class="home-hero-visual" aria-hidden="true">
       <div class="hero-balance-wrap hero-balance-wrap-calm">
-        <img class="balance balance-calm" src="/assets/waage.svg" alt="" width="480" height="360" loading="eager" decoding="async" />
+        <BrandMark class="hero-mark" eager />
       </div>
     </div>
   </section>
@@ -108,6 +110,17 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
         <p>Eigene Schwerpunkte einordnen und Themen gezielter entdecken.</p>
         <p class="bento-preview">Fragen lokal, ohne Konto.</p>
         <span class="bento-cta">Politik-Check öffnen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="bento-card card-swiper" href="/swiper/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M8 3h9a2 2 0 0 1 2 2v9"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="bento-kicker">Schnell</span>
+        </div>
+        <h3>Swiper</h3>
+        <p>Echte Abstimmungen als Karten: zustimmen, ablehnen oder überspringen.</p>
+        <p class="bento-preview">Danach siehst du, wo du mit Fraktionen übereinstimmst.</p>
+        <span class="bento-cta">Swiper starten <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
     </div>
   </section>

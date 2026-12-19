@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import BrandMark from "../../components/BrandMark.astro";
 import report from "../../data/neutrality-report.json";
 import briefData from "../../data/brief.json";
 import wahlenData from "../../data/wahlen.json";
@@ -25,7 +26,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <p class="hero-quicklinks"><span>Oppure vai a:</span> <a href="/it/elections/">Elezioni</a><span aria-hidden="true">·</span><a href="/it/arguments/">Argomenti</a><span aria-hidden="true">·</span><a href="/it/compass/">Bussola</a></p>
     </div>
     <aside class="balance-panel" aria-label="Principio">
-      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Una bilancia ferma: i due piatti allo stesso livello." width="480" height="360" loading="eager" decoding="async" /></div>
+      <div class="hero-balance-wrap"><BrandMark class="hero-mark" label="Una bilancia ferma: i due piatti allo stesso livello." eager /></div>
       <div class="scale-caption"><span>Stesse regole</span><span>Per tutti</span></div>
       <p>Fonti, regole e correzioni sono pubbliche.</p>
     </aside>

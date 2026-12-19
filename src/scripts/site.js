@@ -95,6 +95,7 @@ function applyTheme(theme) {
   const normalized = normalizeTheme(theme) || 'system';
   const dark = resolvedTheme(normalized) === 'dark';
   document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.body.dataset.theme = resolvedTheme(normalized);
   document.documentElement.dataset.themeMode = normalized;
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';

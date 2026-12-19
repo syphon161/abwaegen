@@ -1,11 +1,14 @@
-const CACHE = 'abwaegen-v4';
+const CACHE = 'abwaegen-v5';
 
 const PRECACHE = [
   '/',
   '/offline.html',
   '/manifest.webmanifest',
   '/icons/icon.svg',
-  '/assets/waage.svg'
+  '/brand/logo-wordmark-light.svg',
+  '/brand/logo-wordmark-dark.svg',
+  '/brand/logo-mark-light.svg',
+  '/brand/logo-mark-dark.svg'
 ];
 
 self.addEventListener('install', (event) => {

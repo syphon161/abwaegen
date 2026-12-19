@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-wordmark-dark.svg">
+  <img src="public/brand/logo-wordmark-light.svg" alt="Abwägen" width="294" height="60">
+</picture>
+
 # Abwägen
 why did ts get nuked? will get fixed soon...
 ## Datenquellen (Taten / Abstimmungen)
