@@ -72,6 +72,39 @@ import compass from "../../data/compass.json";
     const form = document.getElementById('compass-form');
     const results = document.getElementById('results');
     const maxDistPerQ = 4; // max distance between -2 and 2
+    const STORAGE_KEY = 'abwaegen_compass_v1';
+    function saveState() {
+      try {
+        const data = new FormData(form);
+        const obj = {};
+        for (const [k,v] of data.entries()) {
+          if (k === 'party') { (obj.parties ||= []).push(v); continue; }
+          obj[k] = v;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch {}
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const obj = JSON.parse(raw);
+        if (!obj || typeof obj !== 'object') return;
+        // parties
+        const partyVals = Array.isArray(obj.parties) ? new Set(obj.parties.map(String)) : null;
+        if (partyVals) {
+          form.querySelectorAll('input[name="party"]').forEach((el) => { el.checked = partyVals.has(el.value); });
+        }
+        for (const [k,v] of Object.entries(obj)) {
+          if (k === 'parties') continue;
+          const els = form.querySelectorAll('[name="'+CSS.escape(k)+'"]');
+          els.forEach((el) => {
+            if (el.type === 'radio') el.checked = (String(el.value) === String(v));
+            if (el.type === 'checkbox' && k.startsWith('weight_')) el.checked = String(v) === '2';
+          });
+        }
+      } catch {}
+    }
     function render(scores, answered) {
       if (!answered) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Auswertung anzeigen“.</p>'; return; }
       if (!scores.length) { results.innerHTML = '<p class="empty">Keine Partei ausgewählt. Wähle mindestens eine Partei aus.</p>'; return; }
@@ -118,7 +151,9 @@ import compass from "../../data/compass.json";
       render(scores, answered);
       document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    form.addEventListener('reset', () => setTimeout(() => render([], 0), 0));
+    form.addEventListener('reset', () => { try { localStorage.removeItem(STORAGE_KEY); } catch {} setTimeout(() => render([], 0), 0); });
+    form.addEventListener('change', saveState);
+    loadState();
     document.querySelector('[data-print="compass"]')?.addEventListener('click', () => window.print());
     document.querySelector('[data-export="compass-image"]')?.addEventListener('click', async () => {
       const cards = Array.from(results.querySelectorAll('.card'));
