@@ -20,20 +20,23 @@ jobs:
         with:
           node-version: 20
 
-      - name: Update election dates
+      - name: Update election dates (wahlrecht.de)
         run: node scripts/update-elections.mjs
+
+      - name: Update election dates (official sources + Abgeordnetenwatch)
+        run: npm run update:wahlen
 
       - name: Update brief data
         run: node scripts/fetch-brief.mjs
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- src/data/brief.json src/data/elections.json src/data/landtagswahlen.json; then
+          if git diff --quiet -- src/data/brief.json src/data/elections.json src/data/landtagswahlen.json src/data/wahlen.json data/wahlen.json; then
             echo "No data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/brief.json src/data/elections.json src/data/landtagswahlen.json
+          git add src/data/brief.json src/data/elections.json src/data/landtagswahlen.json src/data/wahlen.json data/wahlen.json
           git commit -m "chore: update daily data (brief/elections)"
           git push

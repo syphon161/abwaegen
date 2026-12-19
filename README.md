@@ -68,6 +68,8 @@ Die Sprachauswahl ist über das Globus-Menü im Header erreichbar. Übersetzunge
 
 ## Automatische Daten-Updates
 
+- **Wahltermine (neu):** `npm run update:wahlen` führt `scripts/fetch-wahlen.mjs` aus, holt Termine für Bundestag + alle 16 Landtage aus offiziellen Quellen (Bundeswahlleiterin/Landeswahlleiter) und der Abgeordnetenwatch-API (ohne Key), speichert `data/wahlen.json` (und `src/data/wahlen.json`) mit Quelle + Abrufdatum. Bei Fehlern bleibt die alte Datei erhalten und es wird eine Warnung ausgegeben. Die Startseite wählt die nächste zukünftige Wahl nur aus dieser Datei.
+
 Die Daten werden täglich aktualisiert (Wahltermine und Daily Brief):
 
 - **GitHub Action:** `.github/workflows/update-brief.yml` läuft täglich per Cron (UTC) und kann manuell per `workflow_dispatch` gestartet werden.
@@ -116,6 +118,7 @@ Weitere nützliche Befehle:
 ```bash
 npm run build    # Produktionsbuild + Sitemap
 npm run preview  # lokalen Preview-Server starten
+npm run update:wahlen # Wahltermine (Bund/Länder) aus offiziellen Quellen + Abgeordnetenwatch aktualisieren
 npm run fetch:brief   # Brief-Daten manuell aktualisieren
 node scripts/update-elections.mjs  # Wahltermine manuell prüfen/aktualisieren
 ```

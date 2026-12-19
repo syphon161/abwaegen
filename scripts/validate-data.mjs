@@ -147,15 +147,41 @@ function checkGlossary() {
   }
 }
 
+function checkWahlen() {
+  const data = read('src/data/wahlen.json');
+  const items = Array.isArray(data) ? data : data.items;
+  if (!Array.isArray(items) || items.length === 0) { err('wahlen.json: expected non-empty items array'); return; }
+  if (!Array.isArray(data) && !nonEmpty(data.fetchedAt)) err('wahlen.json: missing fetchedAt');
+  const ids = new Set();
+  items.forEach((e, i) => {
+    const loc = `wahlen[${i}](${e?.id ?? '?'})`;
+    if (!nonEmpty(e.id)) err(`${loc}: missing id`);
+    if (ids.has(e.id)) err(`${loc}: duplicate id`);
+    ids.add(e.id);
+    if (!nonEmpty(e.name)) err(`${loc}: missing name`);
+    if (!nonEmpty(e.level)) err(`${loc}: missing level`);
+    if (e.date !== null && e.date !== undefined && e.date !== '' && !isoDate(e.date)) err(`${loc}: invalid date format (YYYY-MM-DD)`);
+    if (!e.date) w(`${loc}: no date (gap marked - ok)`);
+    if (!e.source || !isUrl(e.source.url)) err(`${loc}: missing/invalid source.url`);
+    if (!e.source || !nonEmpty(e.source.label)) err(`${loc}: missing source.label`);
+    if (!nonEmpty(e.fetchedAt) && !nonEmpty(data.fetchedAt)) err(`${loc}: missing fetchedAt`);
+  });
+  const hasBundestag = items.some((e) => e.type === 'bundestag');
+  const landtage = items.filter((e) => e.type === 'landtag');
+  if (!hasBundestag) err('wahlen.json: missing Bundestag entry');
+  if (landtage.length < 16) err(`wahlen.json: expected 16 Landtag entries, got ${landtage.length}`);
+}
+
 checkBrief();
 checkArguments();
 checkElections();
 checkParties();
 checkTopics();
 checkGlossary();
+checkWahlen();
 
 console.log(`[validate-data] errors: ${errors.length}, warnings: ${warn.length}`);
-for (const m of warn) console.warn('  WARN:', m);
+for (const m of warn) console.log('  WARN:', m);
 for (const m of errors) console.error('  ERROR:', m);
 
 if (errors.length > 0) {
