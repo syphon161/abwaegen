@@ -500,3 +500,14 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .compass-detail-group h4{margin:0 0 8px 0;font-size:.9rem}
 .compass-detail-item{padding:10px 0;border-bottom:1px solid var(--color-border)}
 .compass-detail-item:last-child{border-bottom:0}
+
+/* Swiper */
+.swiper-shell{display:flex;flex-direction:column;gap:14px}
+.swiper-card{padding:20px}
+.swiper-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.swiper-reveal{margin-top:14px;padding-top:14px;border-top:1px solid var(--color-border)}
+.swiper-factions{display:flex;flex-direction:column;gap:8px}
+.swiper-faction-row{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(120px,1fr) minmax(120px,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--color-border)}
+.swiper-faction-row:last-child{border-bottom:0}
+.swiper-faction-name{font-weight:600;font-size:.9rem}
+@media (max-width: 800px){ .swiper-actions{grid-template-columns:repeat(2,minmax(0,1fr));} .swiper-faction-row{grid-template-columns:1fr;gap:4px;} }
