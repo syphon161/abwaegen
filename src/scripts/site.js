@@ -1,110 +1,224 @@
-const themeButtons = [document.querySelector('#theme'), document.querySelector('#menu-theme')].filter(Boolean);
+const THEME_KEY = 'abwaegen-theme';
+const THEME_KEY_LEGACY = 'theme';
+const TEXT_KEY = 'abwaegen-text-size';
+const CONTRAST_KEY = 'abwaegen-contrast';
+const MOTION_KEY = 'abwaegen-reduce-motion';
 
+function readStorage(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function writeStorage(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+function removeStorage(key) {
+  try { localStorage.removeItem(key); } catch {}
+}
+
+function normalizeTheme(value) {
+  return (value === 'light' || value === 'dark' || value === 'system') ? value : null;
+}
 function preferredTheme() {
-  try {
-    const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {}
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  const saved = normalizeTheme(readStorage(THEME_KEY)) || normalizeTheme(readStorage(THEME_KEY_LEGACY));
+  return saved || 'system';
+}
+function resolvedTheme(theme) {
+  if (theme === 'light' || theme === 'dark') return theme;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 }
 
-function applyTheme(theme) {
-  const dark = theme === 'dark';
-  document.documentElement.classList.toggle('dark', dark);
-  document.body.dataset.theme = theme;
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  const lang = document.documentElement.lang || 'de';
-  const labels = {
-    de: dark ? 'Hell' : 'Dunkel',
-    en: dark ? 'Light' : 'Dark',
-    fr: dark ? 'Clair' : 'Sombre',
-    tr: dark ? 'Açık' : 'Koyu',
-    es: dark ? 'Claro' : 'Oscuro',
-    it: dark ? 'Chiaro' : 'Scuro',
-    pl: dark ? 'Jasny' : 'Ciemny',
-  };
-  const label = labels[lang] || labels.en;
-  themeButtons.forEach((btn) => {
-    btn.textContent = label;
-    btn.setAttribute('aria-pressed', String(dark));
-  });
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#14181d' : '#f7f6f2');
+function normalizeTextPercent(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const raw = String(value).trim().toLowerCase();
+  if (raw === 'small') return 94;
+  if (raw === 'normal') return 100;
+  if (raw === 'large') return 112;
+  if (raw === 'xlarge') return 125;
+  const n = Number(raw.replace('%', ''));
+  if (!Number.isFinite(n)) return null;
+  const clamped = Math.min(150, Math.max(100, Math.round(n / 5) * 5));
+  return clamped;
 }
-
-function applyTextSize(size) {
-  const normalized = (size === 'small' || size === 'large' || size === 'xlarge') ? size : 'normal';
-  const val = normalized === 'xlarge' ? '20px' : normalized === 'large' ? '18px' : normalized === 'small' ? '15px' : '16px';
-  document.documentElement.style.fontSize = val;
-  document.documentElement.dataset.textSize = normalized;
-  document.querySelectorAll('[data-text-size]').forEach((el) => {
-    const active = (el.getAttribute('data-text-size') || 'normal') === normalized;
-    el.classList.toggle('is-active', active);
-    el.setAttribute('aria-pressed', String(active));
-  });
+function preferredTextPercent() {
+  return normalizeTextPercent(readStorage(TEXT_KEY)) ?? 100;
 }
 
 function preferredContrast() {
-  try { return localStorage.getItem('abwaegen-contrast') === 'high'; } catch { return false; }
+  return readStorage(CONTRAST_KEY) === 'high';
 }
-function applyContrast(on) {
-  document.documentElement.classList.toggle('contrast', !!on);
-  const btn = document.getElementById('menu-contrast');
-  if (btn) {
-    btn.setAttribute('aria-pressed', String(!!on));
-    const lang = document.documentElement.lang || 'de';
-    const labels = {
-      de: on ? 'Kontrast: an' : 'Kontrast: aus',
-      en: on ? 'Contrast: on' : 'Contrast: off',
-      fr: on ? 'Contraste : on' : 'Contraste : off',
-      tr: on ? 'Kontrast: açık' : 'Kontrast: kapalı',
-      es: on ? 'Contraste: sí' : 'Contraste: no',
-      it: on ? 'Contrasto: on' : 'Contrasto: off',
-      pl: on ? 'Kontrast: wł.' : 'Kontrast: wył.',
-    };
-    btn.textContent = labels[lang] || labels.en;
-    btn.title = btn.textContent;
-  }
+function preferredMotionReduced() {
+  const saved = readStorage(MOTION_KEY);
+  if (saved === 'reduce' || saved === 'on' || saved === 'true') return true;
+  if (saved === 'full' || saved === 'off' || saved === 'false') return false;
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-function preferredTextSize() {
-  try {
-    const saved = localStorage.getItem('abwaegen-text-size');
-    if (saved === 'small' || saved === 'normal' || saved === 'large' || saved === 'xlarge') return saved;
-  } catch {}
-  return 'normal';
+function syncSettingsControls(state) {
+  document.querySelectorAll('[data-theme-choice]').forEach((el) => {
+    const value = el.getAttribute('data-theme-choice');
+    const active = value === state.theme;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
+
+  document.querySelectorAll('[data-text-size-slider]').forEach((el) => {
+    if (!(el instanceof HTMLInputElement)) return;
+    if (el.value !== String(state.textPercent)) el.value = String(state.textPercent);
+  });
+  document.querySelectorAll('[data-text-size-value]').forEach((el) => {
+    el.textContent = state.textPercent + '%';
+  });
+  document.querySelectorAll('[data-text-size-preview]').forEach((el) => {
+    if (!(el instanceof HTMLElement)) return;
+    el.style.fontSize = (state.textPercent / 100) + 'em';
+  });
+
+  document.querySelectorAll('[data-contrast-toggle]').forEach((el) => {
+    if (el instanceof HTMLInputElement) el.checked = !!state.contrast;
+    else el.setAttribute('aria-pressed', String(!!state.contrast));
+  });
+  document.querySelectorAll('[data-motion-toggle]').forEach((el) => {
+    if (el instanceof HTMLInputElement) el.checked = !!state.reduceMotion;
+    else el.setAttribute('aria-pressed', String(!!state.reduceMotion));
+  });
+}
+
+function getState() {
+  return {
+    theme: preferredTheme(),
+    textPercent: preferredTextPercent(),
+    contrast: preferredContrast(),
+    reduceMotion: preferredMotionReduced(),
+  };
+}
+
+function applyTheme(theme) {
+  const normalized = normalizeTheme(theme) || 'system';
+  const dark = resolvedTheme(normalized) === 'dark';
+  document.documentElement.classList.toggle('dark', dark);
+  document.body.dataset.theme = resolvedTheme(normalized);
+  document.documentElement.dataset.themeMode = normalized;
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#14171f' : '#f7f6f2');
+  syncSettingsControls(getState());
+}
+
+function applyTextSize(value) {
+  const percent = normalizeTextPercent(value) ?? 100;
+  const px = (18 * percent / 100).toFixed(2).replace(/\.00$/, '');
+  document.documentElement.style.fontSize = px + 'px';
+  document.documentElement.dataset.textSizePercent = String(percent);
+  // legacy compatibility
+  const legacy = percent <= 96 ? 'small' : percent >= 125 ? 'xlarge' : percent >= 110 ? 'large' : 'normal';
+  document.documentElement.dataset.textSize = legacy;
+  syncSettingsControls(getState());
+}
+
+function applyContrast(on) {
+  document.documentElement.classList.toggle('contrast', !!on);
+  document.documentElement.dataset.contrast = on ? 'high' : 'normal';
+  syncSettingsControls(getState());
+}
+
+function applyReduceMotion(on) {
+  document.documentElement.classList.toggle('reduce-motion', !!on);
+  document.documentElement.dataset.motion = on ? 'reduce' : 'full';
+  syncSettingsControls(getState());
+}
+
+function resetSettings() {
+  removeStorage(THEME_KEY);
+  removeStorage(THEME_KEY_LEGACY);
+  removeStorage(TEXT_KEY);
+  removeStorage(CONTRAST_KEY);
+  removeStorage(MOTION_KEY);
+  applyTheme('system');
+  applyTextSize(100);
+  applyContrast(false);
+  // default motion follows system preference after reset
+  applyReduceMotion(!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
 }
 
 applyTheme(preferredTheme());
-applyTextSize(preferredTextSize());
+applyTextSize(preferredTextPercent());
 applyContrast(preferredContrast());
+applyReduceMotion(preferredMotionReduced());
 
-// Follow system theme unless user explicitly chose one
+// Follow system theme unless user explicitly chose light/dark
 (() => {
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   if (!mq) return;
-  const handler = (e) => {
-    try {
-      const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
-      if (saved === 'light' || saved === 'dark') return;
-    } catch {}
-    applyTheme(e.matches ? 'dark' : 'light');
+  const handler = () => {
+    if (preferredTheme() === 'system') applyTheme('system');
+  };
+  if (mq.addEventListener) mq.addEventListener('change', handler);
+  else if (mq.addListener) mq.addListener(handler);
+})();
+// Follow system reduced-motion unless user explicitly chose
+(() => {
+  const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (!mq) return;
+  const handler = () => {
+    const saved = readStorage(MOTION_KEY);
+    if (saved === null) applyReduceMotion(!!mq.matches);
   };
   if (mq.addEventListener) mq.addEventListener('change', handler);
   else if (mq.addListener) mq.addListener(handler);
 })();
 
-themeButtons.forEach((button) => button.addEventListener('click', () => {
-  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-  applyTheme(next);
-  try { localStorage.setItem('abwaegen-theme', next); localStorage.setItem('theme', next); } catch {}
-}));
+// Settings controls (header popover + settings page)
+document.addEventListener('click', (e) => {
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
 
-const contrastBtn = document.getElementById('menu-contrast');
-contrastBtn?.addEventListener('click', () => {
-  const next = !document.documentElement.classList.contains('contrast');
-  applyContrast(next);
-  try { localStorage.setItem('abwaegen-contrast', next ? 'high' : 'normal'); } catch {}
+  const themeBtn = target.closest('[data-theme-choice]');
+  if (themeBtn) {
+    const next = normalizeTheme(themeBtn.getAttribute('data-theme-choice')) || 'system';
+    writeStorage(THEME_KEY, next);
+    writeStorage(THEME_KEY_LEGACY, next);
+    applyTheme(next);
+    return;
+  }
+
+  const resetBtn = target.closest('[data-settings-reset]');
+  if (resetBtn) {
+    resetSettings();
+    return;
+  }
+
+  // legacy text-size buttons (if any remain)
+  const sizeBtn = target.closest('[data-text-size]');
+  if (sizeBtn && !(sizeBtn instanceof HTMLInputElement)) {
+    const raw = sizeBtn.getAttribute('data-text-size') || 'normal';
+    const percent = normalizeTextPercent(raw) ?? 100;
+    writeStorage(TEXT_KEY, String(percent));
+    applyTextSize(percent);
+  }
+});
+
+document.addEventListener('input', (e) => {
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
+  if (target.matches('[data-text-size-slider]') && target instanceof HTMLInputElement) {
+    const percent = normalizeTextPercent(target.value) ?? 100;
+    writeStorage(TEXT_KEY, String(percent));
+    applyTextSize(percent);
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
+  if (target.matches('[data-contrast-toggle]') && target instanceof HTMLInputElement) {
+    const on = !!target.checked;
+    writeStorage(CONTRAST_KEY, on ? 'high' : 'normal');
+    applyContrast(on);
+  }
+  if (target.matches('[data-motion-toggle]') && target instanceof HTMLInputElement) {
+    const on = !!target.checked;
+    writeStorage(MOTION_KEY, on ? 'reduce' : 'full');
+    applyReduceMotion(on);
+  }
 });
 
 if ('serviceWorker' in navigator) {
@@ -113,36 +227,21 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Language menu (globe)
-(() => {
-  const btn = document.getElementById('lang-toggle');
-  const menu = document.getElementById('lang-menu');
-  if (!btn || !menu) return;
-  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
-  const open = () => { const sm=document.getElementById('settings-menu'); const sb=document.getElementById('settings-toggle'); if(sm){sm.hidden=true;} if(sb){sb.setAttribute('aria-expanded','false');} menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('a'); if(first) first.focus({preventScroll:true}); };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
-  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
-})();
-
-// Settings menu
+// Settings menu (header popover)
 (() => {
   const btn = document.getElementById('settings-toggle');
   const menu = document.getElementById('settings-menu');
   if (!btn || !menu) return;
   const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
-  const open = () => { const lm=document.getElementById('lang-menu'); const lb=document.getElementById('lang-toggle'); if(lm){lm.hidden=true;} if(lb){lb.setAttribute('aria-expanded','false');} menu.hidden = false; btn.setAttribute('aria-expanded','true'); const first = menu.querySelector('button, a'); if(first) first.focus({preventScroll:true}); };
+  const open = () => {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded','true');
+    const first = menu.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
+    if (first instanceof HTMLElement) first.focus({ preventScroll: true });
+  };
   btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
-
-  menu.querySelectorAll('[data-text-size]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const v = el.getAttribute('data-text-size') || 'normal';
-      applyTextSize(v);
-      try { localStorage.setItem('abwaegen-text-size', v); } catch {}
-    });
-  });
 })();
 
 
@@ -152,7 +251,7 @@ if ('serviceWorker' in navigator) {
   const img = panel?.querySelector('.balance');
   if (!panel || !img) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches) return;
+  if (reduce.matches || document.documentElement.classList.contains('reduce-motion')) return;
   let raf = 0;
   const onMove = (e) => {
     if (raf) return;
@@ -190,7 +289,7 @@ if ('serviceWorker' in navigator) {
 (() => {
   const wrap = document.querySelector('.metric-cards');
   if (!wrap) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('reduce-motion');
   const values = Array.from(wrap.querySelectorAll('.metric-value[data-count]'));
 
   const format = (el, a, b) => {
