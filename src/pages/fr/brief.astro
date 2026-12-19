@@ -2,6 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import items from "../../data/brief.json";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+const today = new Date();
+const isOld = (d) => { const dt = new Date(d); if (Number.isNaN(dt.getTime())) return false; return ((today - dt) / 86400000) > 90; };
+const isReviewed = (item) => item.status === 'geprüft' || item.status === 'checked';
 const tags = [...new Set(sorted.flatMap((i) => i.tags || []))].sort((a,b)=>a.localeCompare(b,'fr'));
 const months = [...new Set(sorted.map((i) => String(i.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
 const fmtMonth = (ym) => {
@@ -51,6 +54,14 @@ const fmtMonth = (ym) => {
           <option value="oldest">Plus ancien</option>
         </select>
       </label>
+      <label class="field">
+        <span>Statut de vérification</span>
+        <select id="brief-reviewed">
+          <option value="">Tous</option>
+          <option value="reviewed">Vérifiés seulement</option>
+          <option value="unreviewed">Non vérifiés seulement</option>
+        </select>
+      </label>
       <div class="field archive-actions">
         <span>&nbsp;</span>
         <button type="button" class="btn" id="brief-reset">Réinitialiser les filtres</button>
@@ -59,7 +70,7 @@ const fmtMonth = (ym) => {
 
     <div class="stack" id="brief-list">
       {sorted.map((item) => (
-        <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')}>
+        <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')} data-reviewed={isReviewed(item) ? '1' : '0'} data-old={isOld(item.lastChecked || item.date) ? '1' : '0'}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
             <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Vérifié" : item.status}</span>
@@ -136,6 +147,7 @@ const fmtMonth = (ym) => {
       const topic = document.getElementById('brief-topic');
       const month = document.getElementById('brief-month');
       const sort = document.getElementById('brief-sort');
+      const reviewed = document.getElementById('brief-reviewed');
       const reset = document.getElementById('brief-reset');
       const count = document.getElementById('brief-count');
       const empty = document.getElementById('brief-empty');

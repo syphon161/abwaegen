@@ -46,6 +46,10 @@ const topics = [...new Set(items.map((i) => {
       {items.map((item) => {
         const topic = ((String(item.title||'').match(/^([^:]+):/)||[])[1]||String(item.title||'')).trim();
         const search = [item.title, item.context, item.costs, item.feasibility, item.factcheck, ...(item.pro||[]).map(p=>p.claim), ...(item.contra||[]).map(c=>c.claim)].join(' ').toLowerCase();
+        const proSources = (item.pro||[]).reduce((n,p)=>n + (p.sourceUrl?1:0) + (p.source2Url?1:0), 0);
+        const contraSources = (item.contra||[]).reduce((n,c)=>n + (c.sourceUrl?1:0) + (c.source2Url?1:0), 0);
+        const totalSources = proSources + contraSources;
+        const imbalanced = totalSources > 0 && (proSources === 0 || contraSources === 0 || proSources / Math.max(1,contraSources) >= 2 || contraSources / Math.max(1,proSources) >= 2);
         return (
         <article class="card arg-item" id={item.id} data-topic={topic} data-search={search}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
@@ -54,16 +58,18 @@ const topics = [...new Set(items.map((i) => {
           </div>
           <h2>{item.title}</h2>
           <p>{item.context}</p>
+          <p class="small muted" style="margin-top:8px;">Quellen-Mix: Pro {proSources} / Contra {contraSources}.{imbalanced ? ' Hinweis: Beleglage ist nicht gleich verteilt.' : ''}</p>
           <div class="split" style="margin-top:18px;">
             <div>
               <h3>Pro</h3>
               <ul class="list-clean">
-                {item.pro.map((p) => (
-                  <li>
+                {item.pro.map((p, i) => (
+                  <li id={item.id + '-pro-' + i}>
                     <p>{p.claim}</p>
                     <p class="small muted">Quelle: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
                     {p.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date})` : ""}</p>}
                     {p.sourceNote && <p class="small note-warn">Hinweis zur Quelle: {p.sourceNote}</p>}
+                    {item.contra[i] && <p class="small"><a class="inline" href={'#' + item.id + '-contra-' + i}>Zum Gegenargument ↓</a></p>}
                   </li>
                 ))}
               </ul>
@@ -71,12 +77,13 @@ const topics = [...new Set(items.map((i) => {
             <div>
               <h3>Contra</h3>
               <ul class="list-clean">
-                {item.contra.map((c) => (
-                  <li>
+                {item.contra.map((c, i) => (
+                  <li id={item.id + '-contra-' + i}>
                     <p>{c.claim}</p>
                     <p class="small muted">Quelle: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
                     {c.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date})` : ""}</p>}
                     {c.sourceNote && <p class="small note-warn">Hinweis zur Quelle: {c.sourceNote}</p>}
+                    {item.pro[i] && <p class="small"><a class="inline" href={'#' + item.id + '-pro-' + i}>Zum Gegenargument ↑</a></p>}
                   </li>
                 ))}
               </ul>
