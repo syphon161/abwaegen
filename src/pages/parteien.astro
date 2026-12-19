@@ -65,7 +65,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
   <section class="content">
     <h2 class="section-title">Programm-Zusammenfassungen (KI-Entwurf)</h2>
     <div class="notice">
-      <p><span class="badge warn">KI-Entwurf</span> <strong>Automatisch aus Programmtexten erzeugt.</strong> (Modell: {programmeSummary?.meta?.model || "-"}, Stand: {programmeSummary?.meta?.generatedAt?.slice(0,10) || "-"}). Gleicher Prompt, gleiches Schema und gleiche Maximallänge für alle Parteien. <a class="inline" href="/ki-transparenz/">KI-Transparenz</a></p>
+      <p><span class="badge">{programmeSummary?.meta?.status || "Auszug"}</span> <strong>Aus offiziellen Programmtexten extrahiert.</strong> (Stand: {programmeSummary?.meta?.generatedAt?.slice(0,10) || "-"}{programmeSummary?.meta?.model ? `, Modell: ${programmeSummary.meta.model}` : ""}). Gleiches Schema und gleiche Themen für alle Parteien. <a class="inline" href="/ki-transparenz/">KI-Transparenz</a></p>
       <p class="small muted" style="margin-top:8px;">Regel: Jede Aussage braucht eine Seitenangabe im Originalprogramm. Aussagen ohne Seitenangabe werden verworfen. Wenn ein Thema im Programm nicht vorkommt, steht „Nicht behandelt“.</p>
     </div>
     <div class="grid-2" style="margin-top:16px;">
