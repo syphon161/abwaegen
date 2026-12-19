@@ -65,10 +65,10 @@ const mapStates = deMap.states.map(s => {
   const last = (w && w.date && w.date < today) ? w : (ltw.date && ltw.date < today ? { ...ltw, source:{label:ltw.sourceLabel,url:ltw.sourceUrl} } : null);
   const next = (w && w.date && w.date >= today) ? w : (ltw.date && ltw.date >= today ? { ...ltw, source:{label:ltw.sourceLabel,url:ltw.sourceUrl} } : null);
   const nextDate = next?.date || (ltw.date && ltw.date >= today ? ltw.date : null);
-  const nextStatus = next?.status || ltw.status || 'nicht angegeben';
+  const nextStatus = next?.status || ltw.status || 'Status offen';
   const lastDate = last?.date || (ltw.date && ltw.date < today ? ltw.date : null);
   const lastStatus = last?.status || (ltw.date && ltw.date < today ? ltw.status : null);
-  const leader = btwState?.leader || {name:'nicht angegeben', value:0};
+  const leader = btwState?.leader || {name:'offen', value:0};
   const resultParties = (last && last.result && last.result.parties) ? last.result.parties : null;
   const turnout = (last && last.result && last.result.turnoutPct) || null;
   const resultSource = (last && last.result && last.result.sourceUrl) ? {url:last.result.sourceUrl, label: last?.source?.label || ltw.sourceLabel || 'Quelle', date:last.result.sourceDate||null} : (last?.source || (ltw.sourceUrl ? {url:ltw.sourceUrl,label:ltw.sourceLabel} : null));
@@ -81,8 +81,8 @@ const mapStates = deMap.states.map(s => {
     lastDate, lastStatus, lastName: last?.name || ltw.name || null,
     resultParties, turnout, resultSource,
     btwLeader: leader.name, btwLeaderValue: leader.value,
-    landesregierung: gov.coalition || 'nicht angegeben',
-    landesregierungHead: gov.head || 'nicht angegeben',
+    landesregierung: gov.coalition || 'nicht im Datensatz hinterlegt',
+    landesregierungHead: gov.head || 'nicht im Datensatz hinterlegt',
     landesregierungSource: gov.sourceUrl || statePortals[s.name] || null,
     landesregierungSourceLabel: gov.sourceLabel || 'Offizielle Landesregierungsseite',
     landesregierungSourceDate: gov.sourceDate || null,
@@ -91,7 +91,7 @@ const mapStates = deMap.states.map(s => {
     landeswahlleiterLabel: ltw.sourceLabel || nextSource?.label || 'Landeswahlleitung',
   };
 });
-const fmtDateShort = (d) => { if(!d) return 'nicht angegeben'; const p=d.split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; };
+const fmtDateShort = (d) => { if(!d) return 'Termin offen'; const p=d.split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; };
 const mapPayload = mapStates.map(s => ({...s, nextBucket: nextBucket(s.nextDays), nextDateFmt: fmtDateShort(s.nextDate), lastDateFmt: fmtDateShort(s.lastDate)}));
 const legendNext = [
   {key:'soon', label:'nächste 6 Monate', color:'#0F5C5C'},
@@ -99,7 +99,7 @@ const legendNext = [
   {key:'later', label:'später / über 18 Monate', color:'#C9D7D5'},
   {key:'unknown', label:'Termin offen / voraussichtlich ohne Datum', color:'#D8D5CE'},
 ];
-const leaderPalette = {'CDU/CSU':'#7A8FA3','SPD':'#A98A8A','Grüne':'#7E9A86','AfD':'#8C9AA8','Die Linke':'#A8929D','FDP':'#B8AA86','BSW':'#B39A8A','Sonstige':'#CFCBC4','-':'#D8D5CE','nicht angegeben':'#D8D5CE'};
+const leaderPalette = {'CDU/CSU':'#1f2937','SPD':'#c0392b','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Sonstige':'#CFCBC4','-':'#D8D5CE','Termin offen':'#D8D5CE','offen':'#D8D5CE'};
 const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k,label:k,color:leaderPalette[k]}));
 ---
 <Base title="Wahlen - Abwägen" description="Wahltermine und amtliche Ergebnisse mit Primärquellen. Interaktive Deutschlandkarte nach Bundesland." active="wahlen">
@@ -122,7 +122,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
       <span class="small muted" style="font-weight:600;">Färbung:</span>
       <button type="button" class="compare-chip is-active" data-map-mode="next" aria-pressed="true">Nächste Wahl</button>
       <button type="button" class="compare-chip" data-map-mode="leader" aria-pressed="false">Stärkste Partei (BTW 2025, Zweitstimme)</button>
-      <span class="small muted map-controls-note">Neutrale Kategorienpalette (keine Parteifarben)</span>
+      <span class="small muted map-controls-note" id="map-mode-note">Neutrale Kategorienpalette nach Termin-Nähe (keine Parteifarben).</span>
     </div>
 
     <div class="map-layout">
@@ -137,7 +137,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
               data-state={s.slug}
               tabindex="0"
               role="button"
-              aria-label={`${s.name}: nächste Wahl ${s.nextDateFmt || 'nicht angegeben'}. Enter öffnet Details.`}
+              aria-label={`${s.name}: nächste Wahl ${s.nextDateFmt || 'Termin offen'}. Enter öffnet Details.`}
               aria-pressed="false"
               d={s.d}
             >
@@ -148,7 +148,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         <div class="map-legend" id="map-legend" aria-label="Legende">
           {legendNext.map((l) => <span class="legend-item" data-legend="next"><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
           {legendLeader.map((l) => <span class="legend-item" data-legend="leader" hidden><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
-          <span class="legend-item" data-legend="leader" hidden><i class="dot" style="background:#CFCBC4"></i>Sonstige / nicht angegeben</span>
+          <span class="legend-item" data-legend="leader" hidden><i class="dot" style="background:#CFCBC4"></i>Sonstige / offen</span>
         </div>
         <p class="small muted" style="margin-top:10px;">Kartengrundlage: vereinfachte Geometrie aus offenen Geodaten (isellsoap/deutschlandGeoJSON, ODbL 1.0), lokal eingebettet. Keine externen Anfragen beim Laden.</p>
       </div>
@@ -350,7 +350,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         <thead><tr><th>Bundesland</th><th>Wahl</th><th>Datum</th><th>Status</th><th>Quelle</th></tr></thead>
         <tbody>
           {landtagswahlen.map((l) => (
-            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || 'nicht angegeben'}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
+            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || 'Termin offen'}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
           ))}
         </tbody>
       </table>
@@ -399,12 +399,13 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
       const modeBtns = Array.from(document.querySelectorAll('[data-map-mode]'));
       const legendItems = Array.from(document.querySelectorAll('.legend-item'));
       const bucketColor = {soon:'#0F5C5C', mid:'#5F8F8B', later:'#C9D7D5', unknown:'#D8D5CE', past:'#B9B6AE'};
+      const partyBarColor = {'CDU/CSU':'#1f2937','CDU':'#1f2937','CSU':'#4b5563','SPD':'#c0392b','Grüne':'#2f855a','Bündnis 90/Die Grünen':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','FW':'#d97706','Sonstige':'#9ca3af'};
       const bucketLabel = {soon:'nächste 6 Monate', mid:'6–18 Monate', later:'später / über 18 Monate', unknown:'Termin offen', past:'bereits gewählt'};
       let mode = 'next';
       let active = null;
 
       function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-      function fmtDate(d){ if(!d) return 'nicht angegeben'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+      function fmtDate(d){ if(!d) return 'Termin offen'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
 
       function colorFor(s) {
         if (mode === 'leader') return leaderPalette[s.btwLeader] || '#CFCBC4';
@@ -422,11 +423,15 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
           const m = el.getAttribute('data-legend');
           el.hidden = m !== mode;
         });
+        const note = document.getElementById('map-mode-note');
+        if (note) note.textContent = mode === 'leader'
+          ? 'Farben kennzeichnen die stärkste Partei (BTW 2025, Zweitstimme) zur Orientierung.'
+          : 'Neutrale Kategorienpalette nach Termin-Nähe (keine Parteifarben).';
       }
 
       function showTooltip(s, evt) {
         if (!tooltip || !s) return;
-        tooltip.innerHTML = '<strong>' + esc(s.name) + '</strong><span>' + (s.nextDate ? ('Nächste Wahl: ' + esc(fmtDate(s.nextDate))) : 'Nächster Termin: nicht angegeben') + '</span>';
+        tooltip.innerHTML = '<strong>' + esc(s.name) + '</strong><span>' + (s.nextDate ? ('Nächste Wahl: ' + esc(fmtDate(s.nextDate))) : 'Nächster Termin: noch nicht amtlich festgelegt') + '</span>';
         tooltip.classList.add('is-visible');
         positionTooltip(evt);
       }
@@ -449,7 +454,8 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         const max = Math.max(...entries.map(e=>e[1]), 1);
         el.innerHTML = entries.map(([name,val]) => {
           const pct = Math.max(2, (val/max)*100);
-          return '<div class="mini-bar-row"><span class="mini-bar-label">' + esc(name) + '</span><div class="mini-bar-track"><i style="width:' + pct.toFixed(1) + '%"></i></div><span class="mini-bar-val">' + String(val).replace('.',',') + ' %</span></div>';
+          const c = partyBarColor[name] || '#6b7280';
+          return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + c + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(name) + '</span><div class="mini-bar-track"><i style="width:' + pct.toFixed(1) + '%;background:' + c + '"></i></div><span class="mini-bar-val">' + String(val).replace('.',',') + ' %</span></div>';
         }).join('');
       }
 
@@ -459,34 +465,34 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         active = slug;
         applyColors();
         panelTitle.textContent = s.name;
-        panelSub.textContent = s.nextDate ? ('Nächster Termin: ' + fmtDate(s.nextDate) + ' (' + (s.nextStatus || 'nicht angegeben') + ')') : ('Nächster Termin: nicht angegeben (' + (s.nextStatus || 'nicht angegeben') + ')');
-        document.getElementById('mp-last-meta').textContent = s.lastDate ? (s.lastName + ' · ' + fmtDate(s.lastDate) + ' · ' + (s.lastStatus || 'nicht angegeben') + (s.turnout ? (' · Wahlbeteiligung ' + String(s.turnout).replace('.',',') + ' %') : '')) : 'Keine vergangene Landtagswahl im Datensatz.';
+        panelSub.textContent = s.nextDate ? ('Nächster Termin: ' + fmtDate(s.nextDate) + ' (' + (s.nextStatus || 'Status offen') + ')') : ('Nächster Termin: noch nicht amtlich festgelegt (' + (s.nextStatus || 'Status offen') + ')');
+        document.getElementById('mp-last-meta').textContent = s.lastDate ? (s.lastName + ' · ' + fmtDate(s.lastDate) + ' · ' + (s.lastStatus || 'Status offen') + (s.turnout ? (' · Wahlbeteiligung ' + String(s.turnout).replace('.',',') + ' %') : '')) : 'Keine vergangene Landtagswahl im Datensatz.';
         renderBars(s);
         const src = document.getElementById('mp-last-source');
         if (s.resultSource && s.resultSource.url) {
           src.innerHTML = 'Quelle: <a class="inline" href="' + esc(s.resultSource.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.resultSource.label || 'Amtliche Quelle') + '</a>' + (s.resultSource.date ? ' (' + esc(s.resultSource.date) + ')' : '');
         } else {
-          src.textContent = 'Quelle: nicht angegeben.';
+          src.textContent = 'Quelle im Datensatz fehlt noch.';
         }
         document.getElementById('mp-next-name').textContent = s.nextName || 'Landtagswahl';
-        document.getElementById('mp-next-meta').textContent = s.nextDate ? (fmtDate(s.nextDate) + ' · ' + (s.nextStatus || 'nicht angegeben')) : ('Datum: nicht angegeben · ' + (s.nextStatus || 'nicht angegeben'));
+        document.getElementById('mp-next-meta').textContent = s.nextDate ? (fmtDate(s.nextDate) + ' · ' + (s.nextStatus || 'Status offen')) : ('Termin noch nicht amtlich festgelegt · ' + (s.nextStatus || 'Status offen'));
         const cd = document.getElementById('mp-countdown');
         if (typeof s.nextDays === 'number') {
           if (s.nextDays > 0) cd.textContent = 'Countdown: noch ' + s.nextDays + ' Tage';
           else if (s.nextDays === 0) cd.textContent = 'Countdown: heute';
           else cd.textContent = 'Termin liegt in der Vergangenheit (Ergebnis siehe oben)';
         } else {
-          cd.textContent = 'Countdown: nicht angegeben (kein bestätigtes Datum)';
+          cd.textContent = 'Countdown: noch kein bestätigter Termin';
         }
         const govParts = [];
-        if (s.landesregierung && s.landesregierung !== 'nicht angegeben') govParts.push(esc(s.landesregierung));
-        if (s.landesregierungHead && s.landesregierungHead !== 'nicht angegeben') govParts.push('Regierungschef/in: ' + esc(s.landesregierungHead));
-        document.getElementById('mp-gov').innerHTML = govParts.length ? govParts.join('<br>') : '<span class="muted">nicht angegeben</span>';
+        if (s.landesregierung && s.landesregierung !== 'nicht im Datensatz hinterlegt') govParts.push(esc(s.landesregierung));
+        if (s.landesregierungHead && s.landesregierungHead !== 'nicht im Datensatz hinterlegt') govParts.push('Regierungschef/in: ' + esc(s.landesregierungHead));
+        document.getElementById('mp-gov').innerHTML = govParts.length ? govParts.join('<br>') : '<span class="muted">nicht im Datensatz hinterlegt</span>';
         const govSrc = document.getElementById('mp-gov-source');
         if (s.landesregierungSource) {
           govSrc.innerHTML = 'Quelle: <a class="inline" href="' + esc(s.landesregierungSource) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landesregierungSourceLabel || 'Offizielle Landesregierungsseite') + '</a>' + (s.landesregierungSourceDate ? ' <span class="small muted">(' + esc(fmtDate(s.landesregierungSourceDate)) + ')</span>' : '') + (s.landesregierungNote ? '<br><span class="small muted">' + esc(s.landesregierungNote) + '</span>' : '');
         } else {
-          govSrc.textContent = 'Quelle: nicht angegeben.';
+          govSrc.textContent = 'Quelle im Datensatz fehlt noch.';
         }
         const links = document.getElementById('mp-links');
         const items = [];
