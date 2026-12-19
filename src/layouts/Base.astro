@@ -499,5 +499,55 @@ const structuredData = {
   <script>
     import "../scripts/site.js";
   </script>
+<script is:inline>
+(() => {
+  function placePop(btn, pop){
+    const r = btn.getBoundingClientRect();
+    const pad = 8;
+    const w = Math.min(320, window.innerWidth - pad*2);
+    pop.style.position = 'fixed';
+    pop.style.width = w + 'px';
+    pop.style.left = Math.min(Math.max(pad, r.left), window.innerWidth - w - pad) + 'px';
+    const top = r.bottom + 8;
+    const bottomSpace = window.innerHeight - top - pad;
+    pop.style.top = (bottomSpace < 120 && r.top > bottomSpace ? Math.max(pad, r.top - 8 - Math.min(220, r.top - pad)) : top) + 'px';
+    pop.style.bottom = 'auto';
+    pop.style.maxHeight = Math.max(120, window.innerHeight - pad*2) + 'px';
+    pop.style.overflowY = 'auto';
+  }
+  function closeAll(except){
+    Array.from(document.querySelectorAll('.term-hint-pop:not([hidden])')).forEach(p => {
+      if (except && p === except) return;
+      p.hidden = true;
+      const b=document.querySelector('[aria-controls="'+p.id+'"]');
+      if(b) b.setAttribute('aria-expanded','false');
+      p.style.position=''; p.style.left=''; p.style.top=''; p.style.width=''; p.style.bottom=''; p.style.maxHeight=''; p.style.overflowY='';
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.term-hint-btn');
+    if (btn) {
+      const pop = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!pop) return;
+      const willOpen = pop.hasAttribute('hidden');
+      closeAll(pop);
+      pop.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) placePop(btn, pop);
+      e.preventDefault();
+      return;
+    }
+    if (!e.target.closest('.term-hint-pop')) closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const open = document.querySelector('.term-hint-pop:not([hidden])');
+      if (open) { const b=document.querySelector('[aria-controls="'+open.id+'"]'); closeAll(); b && b.focus(); }
+    }
+  });
+  window.addEventListener('scroll', () => closeAll(), true);
+  window.addEventListener('resize', () => closeAll());
+})();
+</script>
 </body>
 </html>
