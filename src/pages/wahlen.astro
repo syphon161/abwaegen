@@ -259,6 +259,8 @@ const winnerShort = (w) => {
           if (hit) shown++;
         });
         if (count) count.textContent = shown + ' von ' + rows.length + ' Wahlkreisen angezeigt.';
+        const empty = document.getElementById('wk-empty');
+        if (empty) empty.hidden = shown !== 0;
       }
       input.addEventListener('input', apply);
       party && party.addEventListener('change', apply);
