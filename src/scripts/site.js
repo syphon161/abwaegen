@@ -374,25 +374,69 @@ if ('serviceWorker' in navigator) {
       }
     });
   };
+  const setToggleIcon = (open) => {
+    if (!toggle) return;
+    toggle.innerHTML = open
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  };
+  const closeNav = () => {
+    if (!nav) return;
+    nav.classList.remove('open');
+    document.body.classList.remove('nav-open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    setToggleIcon(false);
+  };
+  const openNav = () => {
+    if (!nav) return;
+    nav.classList.add('open');
+    document.body.classList.add('nav-open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    setToggleIcon(true);
+    const first = nav.querySelector('a,button,[tabindex]:not([tabindex="-1"])');
+    if (first) first.focus({ preventScroll: true });
+  };
   const sync = () => {
     const mobile = mq.matches;
-    // Hamburger toggle is no longer used (mobile tab bar replaces it).
-    setHiddenState([toggle], true);
-    // Mobile uses bottom tab bar; top nav links are hidden.
-    setHiddenState([nav, ...navLinks], mobile);
-    if (nav && mobile) nav.classList.remove('open');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    // Desktop uses top nav; bottom tab bar is hidden.
+    if (toggle) {
+      toggle.hidden = !mobile;
+      toggle.style.display = mobile ? '' : 'none';
+      toggle.setAttribute('aria-expanded', nav?.classList.contains('open') ? 'true' : 'false');
+    }
+    if (!mobile) {
+      closeNav();
+      if (nav) { nav.inert = false; nav.removeAttribute('aria-hidden'); }
+      navLinks.forEach((el) => { el.inert = false; el.removeAttribute('aria-hidden'); el.removeAttribute('tabindex'); });
+    } else {
+      const isOpen = !!nav?.classList.contains('open');
+      if (nav) { nav.inert = !isOpen; if (!isOpen) nav.setAttribute('aria-hidden','true'); else nav.removeAttribute('aria-hidden'); }
+      navLinks.forEach((el) => { el.inert = !isOpen; if (!isOpen) { el.setAttribute('aria-hidden','true'); el.setAttribute('tabindex','-1'); } else { el.removeAttribute('aria-hidden'); el.removeAttribute('tabindex'); } });
+      if (toggle) { toggle.inert = false; toggle.removeAttribute('aria-hidden'); toggle.removeAttribute('tabindex'); }
+    }
     if (tabbar) {
       tabbar.inert = !mobile;
       if (!mobile) tabbar.setAttribute('aria-hidden', 'true');
       else tabbar.removeAttribute('aria-hidden');
     }
     tabLinks.forEach((el) => {
-      if (mobile) { el.removeAttribute('tabindex'); el.inert = false; }
+      if (mobile) { el.removeAttribute('tabindex'); el.inert = false; el.removeAttribute('aria-hidden'); }
       else { el.setAttribute('tabindex', '-1'); el.inert = true; }
     });
   };
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.contains('open');
+      if (isOpen) closeNav(); else openNav();
+      sync();
+    });
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (a && mq.matches) { closeNav(); sync(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { closeNav(); sync(); toggle.focus(); }
+    });
+  }
   sync();
   if (mq.addEventListener) mq.addEventListener('change', sync);
   else if (mq.addListener) mq.addListener(sync);

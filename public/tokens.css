@@ -252,3 +252,29 @@ a[target="_blank"]:not(.no-external-icon)::after{
   .brand-name{font-size:1.7rem}
   .brand-mark svg{width:30px;height:30px}
 }
+
+/* Header / Nav rework */
+.site-top{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--color-bg) 84%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--color-border) 80%, transparent)}
+.masthead{align-items:center}
+.trust-link-subtle{display:inline-flex;align-items:center;gap:8px;color:var(--color-text-muted);font-size:.84rem;text-decoration:none;padding:10px 0;min-height:48px}
+.trust-link-subtle:hover{color:var(--color-text);text-decoration:underline;text-underline-offset:3px}
+.trust-link-subtle .icon{opacity:.8}
+.primary-nav a{min-height:48px;padding:10px 16px;border:1px solid transparent;border-radius:999px;background:transparent}
+.primary-nav a:hover{background:var(--color-bg-muted);border-color:var(--color-border);color:var(--color-text)}
+.primary-nav a[aria-current="page"]{background:var(--color-primary-soft);color:var(--color-primary);border-color:color-mix(in srgb,var(--color-primary) 24%, var(--color-border));font-weight:600}
+.nav-toggle{display:none !important; position:relative; z-index:1301; min-width:48px; min-height:48px}
+@media (max-width: 900px){
+  .nav-toggle{display:inline-flex !important}
+  .primary-nav{display:none;position:fixed;inset:0;z-index:1200;background:var(--color-bg);padding:92px 20px 28px;overflow:auto;border-bottom:0;flex-direction:column;align-items:stretch;gap:10px}
+  .primary-nav.open{display:flex}
+  .primary-nav a{display:flex;align-items:center;gap:12px;min-height:52px;padding:14px 16px;font-size:1rem;border:1px solid var(--color-border);background:var(--color-surface);border-radius:16px}
+  .primary-nav a[aria-current="page"]{background:var(--color-primary-soft);border-color:color-mix(in srgb,var(--color-primary) 28%, var(--color-border));color:var(--color-primary)}
+  .nav-end{margin:10px 4px 0;padding:10px 0}
+  body.nav-open{overflow:hidden}
+  body.nav-open .site-top{z-index:1305}
+  .masthead{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .brand-aside{display:none !important}
+}
+@media (min-width: 901px){
+  .primary-nav{display:flex !important}
+}
