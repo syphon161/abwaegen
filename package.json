@@ -23,7 +23,8 @@
     "test:snapshot": "node scripts/snapshot-home.mjs",
     "test:snapshot:update": "node scripts/snapshot-home.mjs --update",
     "check:sources": "node scripts/build-sources.mjs",
-    "sources:build": "node scripts/build-sources.mjs"
+    "sources:build": "node scripts/build-sources.mjs",
+    "update:taten": "node scripts/update-taten.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",
