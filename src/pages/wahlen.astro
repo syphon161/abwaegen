@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import elections from "../data/elections.json";
 import btw from "../data/btw2025.json";
 import wahlkreise from "../data/btw2025-wahlkreise.json";
+import wkMap from "../data/wahlkreise-map.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import wahlenData from "../data/wahlen.json";
 import deMap from "../data/germany-map.json";
@@ -96,6 +97,17 @@ const mapStates = deMap.states.map(s => {
 });
 const fmtDateShort = (d) => { if(!d) return 'Termin offen'; const p=d.split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; };
 const mapPayload = mapStates.map(s => ({...s, nextBucket: nextBucket(s.nextDays), nextDateFmt: fmtDateShort(s.nextDate), lastDateFmt: fmtDateShort(s.lastDate)}));
+
+const wkByNr = Object.fromEntries((wahlkreise||[]).map(w => [String(w.nr).replace(/^0+/,''), w]));
+const wkFeatures = (wkMap.features||[]).map(f => {
+  const nr = String(f.nr);
+  const info = wkByNr[nr] || wkByNr[String(Number(nr))] || null;
+  const winner = info?.winner || 'offen';
+  return { nr, name: info?.name || f.name || ('Wahlkreis ' + nr), land: info?.state || f.land || '', winner, d: f.d };
+});
+const wkStates = [...new Set(wkFeatures.map(f=>f.land).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+const wkLeaderPalette = {'CDU':'#1f2937','CSU':'#4b5563','SPD':'#c0392b','Bündnis 90/Die Grünen':'#2f855a','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','Kein Wahlkreismandat (Zweitstimmendeckung)':'#9ca3af','offen':'#D8D5CE'};
+
 const legendNext = [
   {key:'soon', label:'nächste 6 Monate', color:'#0F5C5C'},
   {key:'mid', label:'6–18 Monate', color:'#5F8F8B'},
@@ -273,7 +285,50 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     <p class="footer-note">Verbindlich sind die Angaben der zuständigen Wahlleitungen. Diese Übersicht ist ein kuratierter Einstieg, keine amtliche Veröffentlichung.</p>
   </section>
 
-  <section class="content section-divider-top">
+    <section class="content section-divider-top" aria-labelledby="wk-map-title">
+    <div class="section-index"><span>Wahlkreiskarte</span><span>Bundestag 2025 · Erststimme</span></div>
+    <h2 class="section-heading" id="wk-map-title">Wahlkreisergebnisse auf der Karte</h2>
+    <p class="section-lead">Wähle ein Bundesland, um hineinzuzoomen. Klick auf einen Wahlkreis zeigt Gewinner und Wahlkreis-Info (amtliches Endergebnis).</p>
+    <div class="map-controls card" role="group" aria-label="Wahlkreiskarten-Ansicht">
+      <label class="small muted" for="wk-state-select" style="font-weight:600;">Bundesland:</label>
+      <select id="wk-state-select" style="max-width:320px;min-height:40px;">
+        <option value="">Alle Bundesländer</option>
+        {wkStates.map((name) => <option value={name}>{name}</option>)}
+      </select>
+      <button type="button" class="btn" id="wk-zoom-reset">Zurücksetzen</button>
+      <span class="small muted">Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).</span>
+    </div>
+    <div class="map-layout">
+      <div class="map-card card">
+        <div class="map-tooltip" id="wk-tooltip" role="status" aria-live="polite"></div>
+        <svg id="wk-map" class="de-map" viewBox={wkMap.viewBox} role="img" aria-label="Wahlkreiskarte Bundestagswahl 2025" style="max-height:72vh;">
+          {wkFeatures.map((f) => (
+            <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}: ${f.winner}`} d={f.d}>
+              <title>{`WK ${f.nr} ${f.name} – ${f.winner}`}</title>
+            </path>
+          ))}
+        </svg>
+        <div class="map-legend" aria-label="Legende Wahlkreiskarte">
+          {Object.entries(wkLeaderPalette).filter(([k])=>!['offen'].includes(k)).map(([name,color]) => (
+            <span class="legend-item"><i class="dot" style={`background:${color}`}></i>{name}</span>
+          ))}
+        </div>
+        <p class="small muted" style="margin-top:10px;">Kartenquelle: {wkMap.source}. <a class="inline" href={wkMap.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: {btw.meta.sourceLabel} ({btw.meta.sourceDate}).</p>
+      </div>
+      <aside class="map-panel card" id="wk-panel">
+        <div class="map-panel-head"><p class="kicker" style="margin:0;">Wahlkreis</p></div>
+        <h3 id="wk-panel-title" style="margin:6px 0 4px 0;">Wahlkreis wählen</h3>
+        <p class="small muted" id="wk-panel-sub">Klicke auf einen Wahlkreis oder wähle ein Bundesland zum Zoomen.</p>
+        <div id="wk-panel-body" hidden>
+          <div class="map-panel-section"><h4>Gewinner (Erststimme)</h4><p id="wk-panel-winner" style="margin:0;"></p></div>
+          <div class="map-panel-section"><h4>Bundesland</h4><p id="wk-panel-land" class="small muted" style="margin:0;"></p></div>
+          <div class="map-panel-section"><h4>Quelle</h4><p class="small muted" style="margin:0;"><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> ({btw.meta.sourceDate})</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+<section class="content section-divider-top">
     <div class="section-index"><span>02 / Bundestagswahl 2025 nach Bundesländern</span><span>Zweitstimme – amtlich</span></div>
     <h2 class="section-heading">Stärkste Kraft je Bundesland (BTW 2025)</h2>
     <p class="small muted" style="margin-bottom:14px;max-width:860px;">Karte als vereinfachte Rasterkarte (keine exakte Geografie). Farbe zeigt die stärkste Partei nach Zweitstimmen im jeweiligen Bundesland. Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, amtliches Endergebnis</a>.</p>
@@ -557,6 +612,81 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
       // open from hash
       const hash = location.hash.replace('#','');
       if (hash && bySlug[hash]) openPanel(hash);
+    })();
+  </script>
+
+  <script define:vars={{ wkLeaderPalette }}>
+    (() => {
+      const svg = document.getElementById('wk-map');
+      if (!svg) return;
+      const paths = Array.from(svg.querySelectorAll('.wk-path'));
+      const tooltip = document.getElementById('wk-tooltip');
+      const select = document.getElementById('wk-state-select');
+      const reset = document.getElementById('wk-zoom-reset');
+      const panelTitle = document.getElementById('wk-panel-title');
+      const panelSub = document.getElementById('wk-panel-sub');
+      const panelBody = document.getElementById('wk-panel-body');
+      const fullView = svg.getAttribute('viewBox') || '0 0 600 820';
+      let active = null;
+
+      function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+      function color(w){ return wkLeaderPalette[w] || '#9ca3af'; }
+      function applyColors(){
+        paths.forEach(p => {
+          p.style.fill = color(p.dataset.winner);
+          p.classList.toggle('is-active', active === p.dataset.wknr);
+          const land = select && select.value;
+          p.style.opacity = (!land || p.dataset.land === land) ? '1' : '0.18';
+        });
+      }
+      function showTooltip(p, evt){
+        if(!tooltip) return;
+        tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + esc(p.dataset.land) + ' · Gewinner: ' + esc(p.dataset.winner) + '</span>';
+        tooltip.classList.add('is-visible');
+        moveTooltip(evt);
+      }
+      function moveTooltip(evt){
+        if(!tooltip || !evt) return;
+        const wrap = tooltip.parentElement.getBoundingClientRect();
+        const x = (evt.clientX||0) - wrap.left + 12;
+        const y = (evt.clientY||0) - wrap.top + 12;
+        tooltip.style.left = Math.max(8, Math.min(x, wrap.width - 240)) + 'px';
+        tooltip.style.top = Math.max(8, y) + 'px';
+      }
+      function hideTooltip(){ tooltip && tooltip.classList.remove('is-visible'); }
+
+      function zoomToLand(land){
+        if(!land){ svg.setAttribute('viewBox', fullView); applyColors(); return; }
+        const sel = paths.filter(p => p.dataset.land === land);
+        if(!sel.length){ svg.setAttribute('viewBox', fullView); applyColors(); return; }
+        let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
+        sel.forEach(p => { const b=p.getBBox(); x1=Math.min(x1,b.x); y1=Math.min(y1,b.y); x2=Math.max(x2,b.x+b.width); y2=Math.max(y2,b.y+b.height); });
+        const pad=10; svg.setAttribute('viewBox', [x1-pad,y1-pad,(x2-x1)+pad*2,(y2-y1)+pad*2].join(' '));
+        applyColors();
+      }
+
+      function openPanel(p){
+        active = p.dataset.wknr;
+        applyColors();
+        panelTitle.textContent = 'WK ' + p.dataset.wknr + ' · ' + p.dataset.name;
+        panelSub.textContent = p.dataset.land || '';
+        document.getElementById('wk-panel-winner').innerHTML = '<span class="party-dot" style="--party-color:' + esc(color(p.dataset.winner)) + '" aria-hidden="true"></span><strong>' + esc(p.dataset.winner) + '</strong>';
+        document.getElementById('wk-panel-land').textContent = p.dataset.land || '';
+        panelBody.hidden = false;
+      }
+
+      paths.forEach(p => {
+        p.addEventListener('mouseenter', (e)=> showTooltip(p,e));
+        p.addEventListener('mousemove', moveTooltip);
+        p.addEventListener('mouseleave', hideTooltip);
+        p.addEventListener('focus', ()=> showTooltip(p,{clientX:p.getBoundingClientRect().left+20,clientY:p.getBoundingClientRect().top+20}));
+        p.addEventListener('blur', hideTooltip);
+        p.addEventListener('click', ()=> openPanel(p));
+        p.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPanel(p); } });
+      });
+      select && select.addEventListener('change', ()=> { zoomToLand(select.value); });
+      reset && reset.addEventListener('click', ()=> { if(select) select.value=''; active=null; panelBody.hidden=true; panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis oder wähle ein Bundesland zum Zoomen.'; zoomToLand(''); });
+      applyColors();
     })();
   </script>
 </Base>
