@@ -13,10 +13,10 @@ const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.dat
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
 <Base altTr="/tr/" altFr="/fr/" lang="tr" title="Abwägen - Siyaseti anlayın. Kararınızı kendiniz verin." description="Kaynaklı bağımsız siyasi bilgi. Brief, seçimler, partiler, argümanlar ve pusula." active="" altDe="/" altEn="/en/">
-  <section class="lead-grid">
+  <section class="lead-grid hero-home">
     <div class="lead-main">
       <p class="kicker">Önce tart. Sonra seç.</p>
-      <h1>Siyaseti anlayın.<br><em>Kararınızı verin.</em></h1>
+      <h1 class="hero-title">Siyaseti anlayın.<br><em>Kararınızı verin.</em></h1>
       <p class="dek">Slogan değil kaynak. Aynı kurallar, açık kanıtlar, kamuya açık düzeltmeler.</p>
       <div class="lead-actions">
         <a class="action-main" href="/tr/brief/">Daily Brief'e git <span aria-hidden="true">-&gt;</span></a>
