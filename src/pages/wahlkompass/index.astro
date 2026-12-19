@@ -14,12 +14,12 @@ const allParties = compass.parties;
       <span class="badge">Keine Wahlempfehlung</span>
       <span class="badge">Lokal im Browser</span>
       <span class="badge">{allParties.length} Parteien</span>
-      <span class="badge">{compass.questions.length} Thesen</span>
+      <span class="badge">{compass.questions.length} Thesen (Kurz/Mittel/Ausführlich)</span>
     </div>
   </section>
 
   <section class="content">
-    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: nicht angegeben / nicht beziffert.'}} compact={true} />
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: nicht angegeben / nicht beziffert.'}} compact={true} />
   </section>
   <section class="content">
     <div class="notice">
@@ -28,11 +28,20 @@ const allParties = compass.parties;
   </section>
 
   <section class="content">
+    <div class="card" style="padding:14px 16px; margin-bottom:12px;">
+      <div class="small muted" style="margin-bottom:8px;"><strong>Umfang wählen</strong></div>
+      <div class="mode-switch" role="radiogroup" aria-label="Wahlkompass-Umfang" style="display:flex;gap:10px;flex-wrap:wrap;">
+        {compass.modes.map((m) => (
+          <label class="mode-pill" style="display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg);cursor:pointer;"><input type="radio" name="compass_mode" value={m.id} checked={m.id === 'kurz'} /> <span><strong>{m.label}</strong> <span class="small muted">({m.count})</span></span></label>
+        ))}
+      </div>
+      <p class="small muted" id="mode-desc" style="margin:8px 0 0 0;">20 Thesen für einen schnellen Überblick</p>
+    </div>
     <div class="card" style="margin-bottom:16px;">
       <div class="section-index" style="margin-bottom:10px;"><span>Fortschritt</span><span id="mode-label">Kurz</span></div>
-      <div class="small muted" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;"><span id="progress-text">0 / {compass.questions.length} beantwortet</span><span id="progress-pct">0 %</span></div>
+      <div class="small muted" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;"><span id="progress-text">0 / 20 beantwortet</span><span id="progress-pct">0 %</span></div>
       <div class="result-bar" aria-hidden="true"><span id="progress-bar" style="width:0%"></span></div>
-      <p class="small muted" style="margin-top:10px;">Du kannst Thesen überspringen, doppelt gewichten oder zurückgehen. Dein Zwischenstand wird nur lokal in diesem Browser gespeichert.</p>
+      <p class="small muted" style="margin-top:10px;">Wähle Umfang (Kurz 20 / Mittel 50 / Ausführlich 75). Du kannst Thesen überspringen, doppelt gewichten oder zurückgehen. Dein Zwischenstand wird nur lokal in diesem Browser gespeichert.</p>
     </div>
 
     <form id="compass-form" class="stack" aria-describedby="compass-note">
@@ -92,24 +101,40 @@ const allParties = compass.parties;
     const progressPct = document.getElementById('progress-pct');
     const STORAGE_KEY = 'abwaegen_compass_v3';
     const allQuestions = Array.isArray(compass.questions) ? compass.questions : [];
+    const modes = Array.isArray(compass.modes) ? compass.modes : [{id:'kurz',label:'Kurz',count:allQuestions.length,description:''}];
+    let activeMode = modes[0]?.id || 'kurz';
+    function modeDef(id){ return modes.find(m=>m.id===id) || modes[0]; }
+    function activeQuestions(){ const m=modeDef(activeMode); const n=Math.max(1, Math.min(allQuestions.length, Number(m?.count || allQuestions.length))); return allQuestions.slice(0,n); }
+    function activeIdSet(){ return new Set(activeQuestions().map(q=>q.id)); }
     const maxDistPerQ = 4;
     const stanceToNum = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
 
     function qCards(){ return Array.from(form.querySelectorAll('[data-qid]')); }
+    function applyMode(){
+      const m = modeDef(activeMode);
+      const ids = activeIdSet();
+      qCards().forEach(card => { card.hidden = !ids.has(card.dataset.qid); });
+      const label = document.getElementById('mode-label');
+      const desc = document.getElementById('mode-desc');
+      if (label) label.textContent = m?.label || 'Modus';
+      if (desc) desc.textContent = m?.description || '';
+      document.querySelectorAll('input[name="compass_mode"]').forEach(r => { r.checked = r.value === activeMode; });
+    }
     function updateProgress() {
+      const qs = activeQuestions();
       const data = new FormData(form);
       let answered = 0;
-      for (const q of allQuestions) { const v = data.get(q.id); if (v !== null && v !== '') answered++; }
-      const pct = allQuestions.length ? Math.round((answered / allQuestions.length) * 100) : 0;
-      if (progressText) progressText.textContent = answered + ' / ' + allQuestions.length + ' beantwortet';
+      for (const q of qs) { const v = data.get(q.id); if (v !== null && v !== '') answered++; }
+      const pct = qs.length ? Math.round((answered / qs.length) * 100) : 0;
+      if (progressText) progressText.textContent = answered + ' / ' + qs.length + ' beantwortet';
       if (progressBar) progressBar.style.width = pct + '%';
       if (progressPct) progressPct.textContent = pct + ' %';
     }
     function saveState() {
       try {
         const data = new FormData(form);
-        const obj = {};
-        for (const [k,v] of data.entries()) obj[k] = v;
+        const obj = { __mode: activeMode };
+        for (const [k,v] of data.entries()) { if (k !== 'compass_mode') obj[k] = v; }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
       } catch {}
     }
@@ -119,7 +144,9 @@ const allParties = compass.parties;
         if (!raw) return;
         const obj = JSON.parse(raw);
         if (!obj || typeof obj !== 'object') return;
+        if (obj.__mode && modes.some(m=>m.id===obj.__mode)) activeMode = obj.__mode;
         for (const [k,v] of Object.entries(obj)) {
+          if (k === '__mode') continue;
           const els = form.querySelectorAll('[name="'+CSS.escape(k)+'"]');
           els.forEach((el) => {
             if (el.type === 'radio') el.checked = (String(el.value) === String(v));
@@ -175,8 +202,20 @@ const allParties = compass.parties;
     }
 
     loadState();
+    applyMode();
     updateProgress();
     render([], 0);
+
+    document.querySelectorAll('input[name="compass_mode"]').forEach(r => {
+      r.addEventListener('change', () => {
+        if (!r.checked) return;
+        activeMode = r.value;
+        applyMode();
+        updateProgress();
+        saveState();
+        render([], 0);
+      });
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -186,7 +225,7 @@ const allParties = compass.parties;
       const scores = (compass.parties || []).map((p) => {
         let dist = 0, max = 0, compared = 0, missingCount = 0;
         const details = [];
-        for (const q of allQuestions) {
+        for (const q of activeQuestions()) {
           const v = data.get(q.id);
           if (v === null || v === '') continue;
           const weight = Number(data.get('weight_' + q.id) || 1) === 2 ? 2 : 1;
