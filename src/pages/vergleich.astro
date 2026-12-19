@@ -1,0 +1,213 @@
+---
+import Base from "../layouts/Base.astro";
+import parties from "../data/parties.json";
+import programmeSummary from "../../data/programme-zusammenfassung.json";
+import btw from "../data/btw2025.json";
+
+const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));
+const byId = Object.fromEntries((programmeSummary?.parties || []).map((p) => [p.id, p]));
+
+function btwNational(id) {
+  if (id === "cdu-csu") return typeof btw.national?.["CDU/CSU"] === "number" ? btw.national["CDU/CSU"] : null;
+  const map = {"spd":"SPD","gruene":"Grüne","fdp":"FDP","linke":"Die Linke","afd":"AfD","bsw":"BSW","freie-waehler":"Freie Wähler","volt":"Volt","tierschutzpartei":"Tierschutzpartei","die-partei":"Die PARTEI","oedp":"ÖDP","piraten":"Piraten","die-heimat":"Die Heimat","dkp":"DKP"};
+  const key = map[id]; const v = key ? btw.national?.[key] : null;
+  return typeof v === "number" ? v : null;
+}
+
+const payload = parties.map((p) => {
+  const prog = byId[p.id] || {};
+  const tmap = {};
+  for (const t of topics) {
+    const it = (prog.topics || {})[t.id] || {};
+    const stmts = it.statements || [];
+    tmap[t.id] = {
+      status: it.status || "Nicht behandelt",
+      position: stmts.length ? stmts.map(x => x.text).join(" ") : (it.status === "Nicht behandelt" ? "Nicht behandelt im extrahierten Programmtext." : "keine Angabe"),
+      financing: stmts.length ? (stmts.map(x => x.financing).find(x => x && x !== "nicht beziffert") || "nicht beziffert") : "nicht beziffert",
+      finance: it.finance || { status: "nicht beziffert", amount: null, timeframe: null, counterfinancing: "nicht belegt", source: p.programUrl || null, sourceDate: p.sourceDate || null, note: "Keine belegt bezifferte Finanzierungsangabe im extrahierten Programmauszug." },
+      machbarkeit: "keine Angabe",
+      kritik: "keine Angabe",
+      faktencheck: "keine Angabe",
+      source: stmts[0]?.source || p.programUrl || null,
+      sourceLabel: stmts[0]?.sourceLabel || p.program || p.name,
+      sourceDate: stmts[0]?.sourceDate || p.sourceDate || null,
+    };
+  }
+  return {
+    id: p.id,
+    name: p.name,
+    short: p.short || p.name,
+    overview: p.overview || "",
+    btw2025: btwNational(p.id),
+    programTitle: prog.programTitle || p.program || null,
+    programYear: prog.programYear || null,
+    topics: tmap,
+  };
+});
+---
+<Base title="Vergleich - Abwägen" description="Parteien im gleichen Raster vergleichen: Position, Finanzierung, Machbarkeit, Kritik, Faktencheck und Quelle." active="parteien">
+  <section class="page-hero">
+    <p class="kicker">VERGLEICH</p>
+    <h1>Parteien vergleichen. <em>Gleiches Raster.</em></h1>
+    <p class="dek">Wähle 2 bis 3 Parteien. Jede Spalte zeigt dieselben Zeilen. Keine Empfehlung, keine Rangfolge.</p>
+    <div class="page-meta">
+      <span class="badge">2 bis 3 Parteien</span>
+      <span class="badge">URL teilbar</span>
+      <span class="badge">Mobil: horizontal wischen</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="compare-shell" id="compare-shell">
+      <div class="compare-controls card">
+        <div class="compare-controls-head">
+          <h2>Parteien wählen</h2>
+          <p class="small muted" id="compare-count">0 ausgewählt (max. 3)</p>
+        </div>
+        <div class="compare-chips" id="compare-chips" aria-label="Parteien auswählen">
+          {payload.map((p) => (
+            <button type="button" class="compare-chip" data-party={p.id} aria-pressed="false">
+              <span class="compare-chip-mono" aria-hidden="true">{(p.short || p.name).slice(0,4).toUpperCase()}</span>
+              <span>{p.short || p.name}</span>
+            </button>
+          ))}
+        </div>
+        <p class="small muted" style="margin-top:10px;">Tipp: Die Auswahl wird in die URL übernommen. Link kopieren = gleicher Vergleich.</p>
+      </div>
+
+      <div class="compare-topic-tabs" id="compare-topic-tabs" role="tablist" aria-label="Themen">
+        {topics.map((t, i) => (
+          <button type="button" role="tab" class:list={["tab-btn", i===0 && "is-active"]} data-topic-tab={t.id} aria-selected={i===0 ? "true":"false"} tabindex={i===0 ? 0 : -1}>{t.label}</button>
+        ))}
+      </div>
+
+      <div class="compare-wrap" id="compare-wrap" tabindex="0" role="region" aria-label="Vergleichstabelle">
+        <div class="compare-empty card" id="compare-empty">
+          <p><strong>Wähle 2 bis 3 Parteien aus.</strong></p>
+          <p class="small muted">Dann erscheint hier der Vergleich im gleichen Raster.</p>
+        </div>
+        <table class="compare-table" id="compare-table" hidden>
+          <thead id="compare-thead"></thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px;">Hinweis: „Machbarkeit“, „Kritik“ und „Faktencheck“ werden nur angezeigt, wenn sie als belegte Datensätze vorliegen. Aktuell: keine Angabe.</p>
+    </div>
+  </section>
+
+  <script define:vars={{ payload, topics }}>
+    const byId = Object.fromEntries(payload.map(p => [p.id, p]));
+    const chips = Array.from(document.querySelectorAll('[data-party]'));
+    const topicTabs = Array.from(document.querySelectorAll('[data-topic-tab]'));
+    const thead = document.getElementById('compare-thead');
+    const tbody = document.getElementById('compare-tbody');
+    const table = document.getElementById('compare-table');
+    const empty = document.getElementById('compare-empty');
+    const count = document.getElementById('compare-count');
+    const max = 3;
+    let selected = [];
+    let activeTopic = topics[0]?.id || '';
+
+    function getIdsFromUrl() {
+      const sp = new URLSearchParams(location.search);
+      const raw = (sp.get('p') || '').split(',').map(s=>s.trim()).filter(Boolean);
+      return raw.filter(id => byId[id]).slice(0, max);
+    }
+    function setUrl() {
+      const url = new URL(location.href);
+      if (selected.length) url.searchParams.set('p', selected.join(','));
+      else url.searchParams.delete('p');
+      if (activeTopic) url.searchParams.set('t', activeTopic);
+      history.replaceState(null, '', url);
+    }
+    function getTopicFromUrl() {
+      const sp = new URLSearchParams(location.search);
+      const t = sp.get('t');
+      return topics.some(x=>x.id===t) ? t : (topics[0]?.id || '');
+    }
+
+    function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function fmtPct(v){ return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : 'keine Angabe'; }
+
+    function financeCell(f) {
+      const status = f?.status || 'nicht beziffert';
+      const label = status === 'beziffert' ? 'Beziffert' : status === 'teilweise beziffert' ? 'Teilweise beziffert' : 'Nicht beziffert';
+      const cls = status === 'beziffert' ? 'finance-ok' : status === 'teilweise beziffert' ? 'finance-mid' : 'finance-no';
+      return `<div class="finance-block finance-block-compact ${cls}">
+        <div class="finance-head"><span class="finance-kicker">Finanzierung</span><span class="badge ${status!=='beziffert'?'warn':''}">${esc(label)}</span></div>
+        <dl class="finance-dl">
+          <div><dt>Betrag</dt><dd>${esc(f?.amount || 'keine Angabe')}</dd></div>
+          <div><dt>Zeitraum</dt><dd>${esc(f?.timeframe || 'keine Angabe')}</dd></div>
+          <div><dt>Gegenfinanzierung (laut Programm)</dt><dd>${esc(f?.counterfinancing || 'nicht belegt')}</dd></div>
+          <div><dt>Quelle</dt><dd>${f?.source ? `<a class="inline" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Programmquelle</a>${f?.sourceDate ? ` <span class="small muted">(${esc(f.sourceDate)})</span>` : ''}` : '<span class="muted">keine Angabe</span>'}</dd></div>
+        </dl>
+        ${f?.note ? `<p class="small muted finance-note">${esc(f.note)}</p>` : ''}
+      </div>`;
+    }
+
+    function render() {
+      chips.forEach((btn) => {
+        const id = btn.getAttribute('data-party');
+        const on = selected.includes(id);
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.disabled = !on && selected.length >= max;
+      });
+      count.textContent = selected.length + ' ausgewählt (max. ' + max + ')';
+      topicTabs.forEach((btn) => {
+        const on = btn.getAttribute('data-topic-tab') === activeTopic;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', String(on));
+        btn.tabIndex = on ? 0 : -1;
+      });
+
+      if (selected.length < 2) {
+        table.hidden = true; empty.hidden = false; setUrl(); return;
+      }
+      table.hidden = false; empty.hidden = true;
+      const cols = selected.map(id => byId[id]).filter(Boolean);
+      thead.innerHTML = '<tr><th scope="col" class="compare-rowhead">Zeile</th>' + cols.map(p => `<th scope="col"><div class="compare-colhead"><span class="compare-chip-mono" aria-hidden="true">${esc((p.short||p.name).slice(0,4).toUpperCase())}</span><div><strong>${esc(p.name)}</strong><div class="small muted">BTW 2025: ${esc(fmtPct(p.btw2025))}</div></div></div></th>`).join('') + '</tr>';
+      const rows = [
+        { key:'position', label:'Position (Auszug)' },
+        { key:'finance', label:'Finanzierbarkeit', highlight:true },
+        { key:'kosten', label:'Kosten / Finanzierung (Kurz)' },
+        { key:'machbarkeit', label:'Machbarkeit' },
+        { key:'kritik', label:'Kritik' },
+        { key:'faktencheck', label:'Faktencheck' },
+        { key:'quelle', label:'Quelle' },
+      ];
+      tbody.innerHTML = rows.map(row => {
+        const tds = cols.map(p => {
+          const t = (p.topics || {})[activeTopic] || {};
+          if (row.key === 'finance') return '<td class="finance-cell">' + financeCell(t.finance) + '</td>';
+          if (row.key === 'quelle') {
+            if (t.source) return `<td><a class="inline" href="${esc(t.source)}" target="_blank" rel="noopener noreferrer">${esc(t.sourceLabel || 'Quelle')}</a>${t.sourceDate ? `<div class="small muted">${esc(t.sourceDate)}</div>` : ''}</td>`;
+            return '<td><span class="muted">keine Angabe</span></td>';
+          }
+          const val = row.key === 'kosten' ? (t.financing || 'nicht beziffert') : (t[row.key] || 'keine Angabe');
+          return `<td>${esc(val)}</td>`;
+        }).join('');
+        return `<tr class="${row.highlight ? 'compare-row-highlight' : ''}"><th scope="row" class="compare-rowhead">${esc(row.label)}</th>${tds}</tr>`;
+      }).join('');
+      setUrl();
+    }
+
+    chips.forEach((btn) => btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-party');
+      if (!id) return;
+      if (selected.includes(id)) selected = selected.filter(x => x !== id);
+      else if (selected.length < max) selected = [...selected, id];
+      render();
+    }));
+
+    topicTabs.forEach((btn) => btn.addEventListener('click', () => {
+      activeTopic = btn.getAttribute('data-topic-tab') || activeTopic;
+      render();
+    }));
+
+    activeTopic = getTopicFromUrl();
+    selected = getIdsFromUrl();
+    if (selected.length === 0) selected = ['spd','cdu-csu','gruene'].filter(id => byId[id]).slice(0,3);
+    render();
+  </script>
+</Base>

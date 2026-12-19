@@ -1,4 +1,5 @@
 ﻿---
+import FinanceBlock from "../../components/FinanceBlock.astro";
 import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
 const scoredParties = compass.parties.filter((p) => p.positions && Object.keys(p.positions).length > 0);
@@ -17,6 +18,9 @@ const unscoredParties = compass.parties.filter((p) => !p.positions || Object.key
     </div>
   </section>
 
+  <section class="content">
+    <FinanceBlock finance={{status:'nicht beziffert', amount:null, timeframe:null, counterfinancing:'nicht belegt', source:null, sourceDate:null, note:'Finanzierungsangaben werden nur gezeigt, wenn sie im Programm/Quelltext belegt sind. Ohne Beleg: keine Angabe / nicht beziffert.'}} compact={true} />
+  </section>
   <section class="content">
     <div class="notice">
       <strong>Wichtig:</strong> {compass.note} {compass.disclaimer}
