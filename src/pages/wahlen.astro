@@ -122,11 +122,20 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     <p class="section-lead">Klicke oder wähle ein Bundesland (Tastatur: Tab, Enter/Leertaste). Hover oder Fokus zeigt Name und nächsten Wahltermin.</p>
 
     <div class="map-controls card" role="group" aria-label="Kartenansicht">
-      <span class="small muted" style="font-weight:600;">Färbung:</span>
-      <button type="button" class="compare-chip" data-map-mode="next" aria-pressed="false">Nächste Wahl</button>
-      <button type="button" class="compare-chip is-active" data-map-mode="leader" aria-pressed="true">Stärkste Kraft (Bundestag 2025)</button>
-      <button type="button" class="compare-chip" data-map-mode="landtag" aria-pressed="false">Stärkste Kraft (Landtagswahl)</button>
-      <span class="small muted map-controls-note" id="map-mode-note">Farben kennzeichnen die stärkste Partei (BTW 2025, Zweitstimme) zur Orientierung.</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%;">
+        <span class="small muted" style="font-weight:600;">Ansicht:</span>
+        <button type="button" class="compare-chip" data-map-mode="next" aria-pressed="false">Nächste Wahl</button>
+        <button type="button" class="compare-chip is-active" data-map-mode="leader" aria-pressed="true">Stärkste Kraft (Bundestag 2025)</button>
+        <button type="button" class="compare-chip" data-map-mode="landtag" aria-pressed="false">Stärkste Kraft (Landtagswahl)</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%;margin-top:10px;">
+        <label class="small muted" for="map-state-select" style="font-weight:600;">Bundesland:</label>
+        <select id="map-state-select" style="max-width:320px;min-height:40px;">
+          <option value="">Bundesland wählen</option>
+          {mapPayload.map((s) => <option value={s.slug}>{s.name}</option>)}
+        </select>
+        <span class="small muted map-controls-note" id="map-mode-note">Farben kennzeichnen die stärkste Partei (BTW 2025, Zweitstimme) zur Orientierung.</span>
+      </div>
     </div>
 
     <div class="map-layout">
@@ -473,11 +482,16 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         const s = bySlug[slug];
         if (!s) return;
         active = slug;
+        if (stateSelect) stateSelect.value = slug;
         applyColors();
         panelTitle.textContent = s.name;
         panelSub.textContent = s.nextDate ? ('Nächster Termin: ' + fmtDate(s.nextDate) + ' (' + (s.nextStatus || 'Status offen') + ')') : ('Nächster Termin: noch nicht amtlich festgelegt (' + (s.nextStatus || 'Status offen') + ')');
         const leaderEl = document.getElementById('mp-leader');
-        if (leaderEl) leaderEl.textContent = s.btwLeader ? ('Stärkste Kraft (BTW 2025, Zweitstimme): ' + s.btwLeader + (s.btwLeaderValue ? ' (' + String(s.btwLeaderValue).replace('.',',') + ' %)' : '')) : '';
+        if (leaderEl) {
+          const btw = s.btwLeader ? ('Bundestag 2025 (Zweitstimme): ' + s.btwLeader + (s.btwLeaderValue ? ' (' + String(s.btwLeaderValue).replace('.',',') + ' %)' : '')) : '';
+          const lt = s.landtagLeader ? ('Letzte Landtagswahl: ' + s.landtagLeader + (s.landtagLeaderValue ? ' (' + String(s.landtagLeaderValue).replace('.',',') + ' %)' : '')) : '';
+          leaderEl.innerHTML = [btw, lt].filter(Boolean).map(x=>esc(x)).join('<br>');
+        }
         document.getElementById('mp-last-meta').textContent = s.lastDate ? (s.lastName + ' · ' + fmtDate(s.lastDate) + ' · ' + (s.lastStatus || 'Status offen') + (s.turnout ? (' · Wahlbeteiligung ' + String(s.turnout).replace('.',',') + ' %') : '')) : 'Keine vergangene Landtagswahl im Datensatz.';
         renderBars(s);
         const src = document.getElementById('mp-last-source');
@@ -528,13 +542,16 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         p.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openPanel(slug); } });
       });
 
-      closeBtn && closeBtn.addEventListener('click', ()=>{ panel.classList.remove('is-open'); panelBody.hidden = true; panelTitle.textContent='Bundesland wählen'; panelSub.textContent='Klicke auf ein Bundesland, um Details zu sehen.'; active=null; applyColors(); });
+      closeBtn && closeBtn.addEventListener('click', ()=>{ panel.classList.remove('is-open'); panelBody.hidden = true; panelTitle.textContent='Bundesland wählen'; panelSub.textContent='Klicke auf ein Bundesland, um Details zu sehen.'; const leaderEl=document.getElementById('mp-leader'); if(leaderEl) leaderEl.textContent=''; const ss=document.getElementById('map-state-select'); if(ss) ss.value=''; active=null; applyColors(); });
 
       modeBtns.forEach(btn => btn.addEventListener('click', () => {
         mode = btn.getAttribute('data-map-mode') || 'next';
         modeBtns.forEach(b => { const on = b.getAttribute('data-map-mode')===mode; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
         applyColors();
       }));
+
+      const stateSelect = document.getElementById('map-state-select');
+      stateSelect && stateSelect.addEventListener('change', () => { if (stateSelect.value) openPanel(stateSelect.value); });
 
       applyColors();
       // open from hash
