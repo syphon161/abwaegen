@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: "header" | "footer";
+  lazy?: boolean;
+}
+const { href, label, variant = "header", lazy = false } = Astro.props as Props;
+const loading = lazy ? "lazy" : "eager";
+---
+<a class:list={["brand-lockup", `brand-lockup-${variant}`]} href={href} aria-label={label}>
+  <span class="brand-wordmark" aria-hidden="true">
+    <img class="brand-img-light" src="/brand/logo-wordmark-light.svg" alt="" width="294" height="60" loading={loading} decoding="async" />
+    <img class="brand-img-dark" src="/brand/logo-wordmark-dark.svg" alt="" width="294" height="60" loading={loading} decoding="async" />
+  </span>
+  <span class="brand-mark-mobile" aria-hidden="true">
+    <img class="brand-img-light" src="/brand/logo-mark-light.svg" alt="" width="256" height="224" loading={loading} decoding="async" />
+    <img class="brand-img-dark" src="/brand/logo-mark-dark.svg" alt="" width="256" height="224" loading={loading} decoding="async" />
+  </span>
+</a>

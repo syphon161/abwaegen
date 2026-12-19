@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import BrandMark from "../../components/BrandMark.astro";
 import report from "../../data/neutrality-report.json";
 import briefData from "../../data/brief.json";
 import wahlenData from "../../data/wahlen.json";
@@ -25,7 +26,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <p class="hero-quicklinks"><span>Ya da doğrudan:</span> <a href="/tr/elections/">Seçimler</a><span aria-hidden="true">·</span><a href="/tr/arguments/">Argümanlar</a><span aria-hidden="true">·</span><a href="/tr/compass/">Pusula</a></p>
     </div>
     <aside class="balance-panel" aria-label="İlke">
-      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Sakin bir terazi: iki kefede denge." width="480" height="360" loading="eager" decoding="async" /></div>
+      <div class="hero-balance-wrap"><BrandMark class="hero-mark" label="Sakin bir terazi: iki kefede denge." eager /></div>
       <div class="scale-caption"><span>Aynı kurallar</span><span>Herkes için</span></div>
       <p>Kaynaklar, kurallar ve düzeltmeler kamuya açıktır.</p>
     </aside>
