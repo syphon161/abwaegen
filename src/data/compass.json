@@ -1,7 +1,7 @@
 {
   "title": "Wahlkompass",
-  "version": "2026-12-18",
-  "note": "Der Wahlkompass hilft dir, Positionen zu vergleichen. Er gibt keine Wahlempfehlung. Antworten werden nur im Browser verarbeitet und nicht gespeichert.",
+  "version": "2026-12-19",
+  "note": "Der Wahlkompass hilft dir, Positionen zu vergleichen. Er gibt keine Wahlempfehlung. Antworten werden nur lokal im Browser verarbeitet und gespeichert.",
   "topics": [
     "wirtschaft",
     "migration",
@@ -67,121 +67,994 @@
       "id": "cdu-csu",
       "name": "CDU/CSU",
       "positions": {
-        "q1": 2,
-        "q2": 2,
-        "q3": 0,
-        "q4": -1,
-        "q5": -1,
-        "q6": 2
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
+          "sourceUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+          "sourcePage": 57,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
+          "sourceUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+          "sourcePage": 25,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
+          "sourceUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+          "sourcePage": 65,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
+          "sourceUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+          "sourcePage": 36,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
+          "sourceUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+          "sourcePage": 57,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
+          "sourceUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+          "sourcePage": 65,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
       }
     },
     {
       "id": "spd",
       "name": "SPD",
       "positions": {
-        "q1": -1,
-        "q2": 0,
-        "q3": 1,
-        "q4": 2,
-        "q5": 2,
-        "q6": 0
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
+          "sourcePage": 8,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
+          "sourcePage": null,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
+          "sourcePage": 6,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
+          "sourcePage": 2,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
+          "sourcePage": 8,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
+          "sourcePage": 6,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
       }
     },
     {
       "id": "gruene",
       "name": "Bündnis 90/Die Grünen",
       "positions": {
-        "q1": -1,
-        "q2": -1,
-        "q3": 2,
-        "q4": 1,
-        "q5": 1,
-        "q6": 0
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Zusammen wachsen. Regierungsprogramm 2025 (Bundestagswahl 2025)",
+          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
+          "sourcePage": 67,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Zusammen wachsen. Regierungsprogramm 2025 (Bundestagswahl 2025)",
+          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
+          "sourcePage": 130,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Zusammen wachsen. Regierungsprogramm 2025 (Bundestagswahl 2025)",
+          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
+          "sourcePage": 44,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Zusammen wachsen. Regierungsprogramm 2025 (Bundestagswahl 2025)",
+          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
+          "sourcePage": 93,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Zusammen wachsen. Regierungsprogramm 2025 (Bundestagswahl 2025)",
+          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
+          "sourcePage": 67,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Zusammen wachsen. Regierungsprogramm 2025 (Bundestagswahl 2025)",
+          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
+          "sourcePage": 44,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
       }
     },
     {
       "id": "fdp",
       "name": "FDP",
       "positions": {
-        "q1": 2,
-        "q2": 1,
-        "q3": 0,
-        "q4": -2,
-        "q5": -2,
-        "q6": 2
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Alles lässt sich ändern. Das Wahlprogramm der Freien Demokraten (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
+          "sourcePage": 14,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Alles lässt sich ändern. Das Wahlprogramm der Freien Demokraten (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
+          "sourcePage": 28,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Alles lässt sich ändern. Das Wahlprogramm der Freien Demokraten (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
+          "sourcePage": 40,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Alles lässt sich ändern. Das Wahlprogramm der Freien Demokraten (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
+          "sourcePage": 21,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Alles lässt sich ändern. Das Wahlprogramm der Freien Demokraten (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
+          "sourcePage": 14,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Alles lässt sich ändern. Das Wahlprogramm der Freien Demokraten (Bundestagswahl 2025)",
+          "sourceUrl": "https://www.fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
+          "sourcePage": 40,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
       }
     },
     {
       "id": "linke",
       "name": "Die Linke",
       "positions": {
-        "q1": -2,
-        "q2": -2,
-        "q3": 2,
-        "q4": 2,
-        "q5": 2,
-        "q6": -1
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der Partei Die Linke",
+          "sourceUrl": "https://www.die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
+          "sourcePage": 55,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der Partei Die Linke",
+          "sourceUrl": "https://www.die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
+          "sourcePage": 68,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der Partei Die Linke",
+          "sourceUrl": "https://www.die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
+          "sourcePage": 80,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der Partei Die Linke",
+          "sourceUrl": "https://www.die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
+          "sourcePage": 57,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der Partei Die Linke",
+          "sourceUrl": "https://www.die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
+          "sourcePage": 55,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der Partei Die Linke",
+          "sourceUrl": "https://www.die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
+          "sourcePage": 80,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
       }
     },
     {
       "id": "afd",
       "name": "AfD",
       "positions": {
-        "q1": 2,
-        "q2": 2,
-        "q3": -2,
-        "q4": -1,
-        "q5": -1,
-        "q6": 1
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Alternative für Deutschland",
+          "sourceUrl": "https://www.afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
+          "sourcePage": 74,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Alternative für Deutschland",
+          "sourceUrl": "https://www.afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
+          "sourcePage": 63,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Alternative für Deutschland",
+          "sourceUrl": "https://www.afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
+          "sourcePage": 81,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Alternative für Deutschland",
+          "sourceUrl": "https://www.afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
+          "sourcePage": 37,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Alternative für Deutschland",
+          "sourceUrl": "https://www.afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
+          "sourcePage": 74,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Alternative für Deutschland",
+          "sourceUrl": "https://www.afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
+          "sourcePage": 81,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
       }
     },
     {
       "id": "bsw",
       "name": "BSW (Bündnis Sahra Wagenknecht)",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Programm des BSW zur Europawahl 2024",
+          "sourceUrl": "https://bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
+          "sourcePage": 7,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Programm des BSW zur Europawahl 2024",
+          "sourceUrl": "https://bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
+          "sourcePage": 17,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Programm des BSW zur Europawahl 2024",
+          "sourceUrl": "https://bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
+          "sourcePage": 10,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Programm des BSW zur Europawahl 2024",
+          "sourceUrl": "https://bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
+          "sourcePage": 13,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Programm des BSW zur Europawahl 2024",
+          "sourceUrl": "https://bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
+          "sourcePage": 7,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Programm des BSW zur Europawahl 2024",
+          "sourceUrl": "https://bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
+          "sourcePage": 10,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "fw",
       "name": "Freie Wähler",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "volt",
       "name": "Volt Deutschland",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Wahlprogramm Bundestagswahl 2025 (Volt Deutschland)",
+          "sourceUrl": "https://voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
+          "sourcePage": 22,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Wahlprogramm Bundestagswahl 2025 (Volt Deutschland)",
+          "sourceUrl": "https://voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
+          "sourcePage": 135,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Wahlprogramm Bundestagswahl 2025 (Volt Deutschland)",
+          "sourceUrl": "https://voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
+          "sourcePage": 68,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Wahlprogramm Bundestagswahl 2025 (Volt Deutschland)",
+          "sourceUrl": "https://voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
+          "sourcePage": 92,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Wahlprogramm Bundestagswahl 2025 (Volt Deutschland)",
+          "sourceUrl": "https://voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
+          "sourcePage": 22,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Wahlprogramm Bundestagswahl 2025 (Volt Deutschland)",
+          "sourceUrl": "https://voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
+          "sourcePage": 68,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "tierschutz",
       "name": "Tierschutzpartei",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": null,
+          "sourceUrl": null,
+          "sourcePage": null,
+          "sourceDate": null,
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "die-partei",
       "name": "Die PARTEI",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "PARTEI-Programm (offizielle Programmseite)",
+          "sourceUrl": "https://www.die-partei.de/programm/",
+          "sourcePage": 3,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": "PARTEI-Programm (offizielle Programmseite)",
+          "sourceUrl": "https://www.die-partei.de/programm/",
+          "sourcePage": null,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "PARTEI-Programm (offizielle Programmseite)",
+          "sourceUrl": "https://www.die-partei.de/programm/",
+          "sourcePage": 5,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "PARTEI-Programm (offizielle Programmseite)",
+          "sourceUrl": "https://www.die-partei.de/programm/",
+          "sourcePage": 4,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "PARTEI-Programm (offizielle Programmseite)",
+          "sourceUrl": "https://www.die-partei.de/programm/",
+          "sourcePage": 3,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "PARTEI-Programm (offizielle Programmseite)",
+          "sourceUrl": "https://www.die-partei.de/programm/",
+          "sourcePage": 5,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "oedp",
       "name": "ÖDP",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Ökologisch-Demokratischen Partei (ÖDP)",
+          "sourceUrl": "https://www.oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
+          "sourcePage": 10,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Ökologisch-Demokratischen Partei (ÖDP)",
+          "sourceUrl": "https://www.oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
+          "sourcePage": 17,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Ökologisch-Demokratischen Partei (ÖDP)",
+          "sourceUrl": "https://www.oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
+          "sourcePage": 11,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Ökologisch-Demokratischen Partei (ÖDP)",
+          "sourceUrl": "https://www.oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
+          "sourcePage": 14,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Ökologisch-Demokratischen Partei (ÖDP)",
+          "sourceUrl": "https://www.oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
+          "sourcePage": 10,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Ökologisch-Demokratischen Partei (ÖDP)",
+          "sourceUrl": "https://www.oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
+          "sourcePage": 11,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "piraten",
       "name": "Piratenpartei",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Piratenpartei Deutschland (Wiki, offizielle Quelle)",
+          "sourceUrl": "https://wiki.piratenpartei.de/Parteiprogramm",
+          "sourcePage": 2,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Piratenpartei Deutschland (Wiki, offizielle Quelle)",
+          "sourceUrl": "https://wiki.piratenpartei.de/Parteiprogramm",
+          "sourcePage": 47,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Piratenpartei Deutschland (Wiki, offizielle Quelle)",
+          "sourceUrl": "https://wiki.piratenpartei.de/Parteiprogramm",
+          "sourcePage": 40,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Piratenpartei Deutschland (Wiki, offizielle Quelle)",
+          "sourceUrl": "https://wiki.piratenpartei.de/Parteiprogramm",
+          "sourcePage": 44,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Piratenpartei Deutschland (Wiki, offizielle Quelle)",
+          "sourceUrl": "https://wiki.piratenpartei.de/Parteiprogramm",
+          "sourcePage": 2,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Piratenpartei Deutschland (Wiki, offizielle Quelle)",
+          "sourceUrl": "https://wiki.piratenpartei.de/Parteiprogramm",
+          "sourcePage": 40,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "die-heimat",
       "name": "Die Heimat (vormals NPD)",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Partei Die Heimat",
+          "sourceUrl": "https://die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
+          "sourcePage": 48,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Partei Die Heimat",
+          "sourceUrl": "https://die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
+          "sourcePage": 15,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Partei Die Heimat",
+          "sourceUrl": "https://die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
+          "sourcePage": 60,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Partei Die Heimat",
+          "sourceUrl": "https://die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
+          "sourcePage": 26,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Partei Die Heimat",
+          "sourceUrl": "https://die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
+          "sourcePage": 48,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Grundsatzprogramm der Partei Die Heimat",
+          "sourceUrl": "https://die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
+          "sourcePage": 60,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     },
     {
       "id": "dkp",
       "name": "DKP",
-      "positions": null
+      "positions": {
+        "q1": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der DKP (offizielle Programmseite)",
+          "sourceUrl": "https://www.dkp.de/programm/",
+          "sourcePage": 1,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q2": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der DKP (offizielle Programmseite)",
+          "sourceUrl": "https://www.dkp.de/programm/",
+          "sourcePage": 1,
+          "sourceDate": "2026-12-19",
+          "topic": "migration"
+        },
+        "q3": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": "Parteiprogramm der DKP (offizielle Programmseite)",
+          "sourceUrl": "https://www.dkp.de/programm/",
+          "sourcePage": null,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        },
+        "q4": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der DKP (offizielle Programmseite)",
+          "sourceUrl": "https://www.dkp.de/programm/",
+          "sourcePage": 1,
+          "sourceDate": "2026-12-19",
+          "topic": "soziales"
+        },
+        "q5": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Im extrahierten Programmauszug zum Thema wurde keine eindeutige, belegte Position zu dieser konkreten These zugeordnet.",
+          "sourceLabel": "Parteiprogramm der DKP (offizielle Programmseite)",
+          "sourceUrl": "https://www.dkp.de/programm/",
+          "sourcePage": 1,
+          "sourceDate": "2026-12-19",
+          "topic": "wirtschaft"
+        },
+        "q6": {
+          "stance": "keine_aussage",
+          "label": "keine Aussage im Programm",
+          "rationale": "Keine belegte Fundstelle im extrahierten Programmauszug gefunden.",
+          "sourceLabel": "Parteiprogramm der DKP (offizielle Programmseite)",
+          "sourceUrl": "https://www.dkp.de/programm/",
+          "sourcePage": null,
+          "sourceDate": "2026-12-19",
+          "topic": "klima"
+        }
+      }
     }
   ],
-  "disclaimer": "Nur Parteien mit hinterlegten, vereinfachten Positions-Näherungen werden gewertet. Für andere Parteien fehlen noch belegte Positionsdaten im gleichen Format. Für eine Entscheidung lies die verlinkten Programme.",
+  "disclaimer": "Ausgewertet werden nur Thesen mit belegter Parteiposition (Fundstelle im Programm). Ohne belegte Fundstelle wird „keine Aussage im Programm“ angezeigt. Das ist keine Wahlempfehlung.",
   "modes": [
     {
       "id": "kurz",
