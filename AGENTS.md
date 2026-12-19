@@ -2,7 +2,27 @@
 
 ## Verbindliche Regeln
 
-1. Heutiges Datum ist der 18.12.2026. Dein Trainingswissen über Wahlen, Termine, Ergebnisse und Politiker ist veraltet.
-2. Verwende für Wahltermine, Ergebnisse und politische Fakten ausschließlich Daten aus den Dateien im Repo oder aus abgerufenen offiziellen Quellen (Bundeswahlleiterin, Landeswahlleiter, Bundestag), niemals dein Gedächtnis.
-3. Wenn eine Quelle fehlt, markiere die Lücke statt zu raten.
-4. Parteien, Argumente und Programme werden immer im gleichen Format und mit gleichem Umfang behandelt.
+1. **Aktualität:** Heutiges Datum ist der 18.12.2026. Dein Trainingswissen über Wahlen, Termine, Ergebnisse und Politiker ist veraltet.
+2. **Quellenpflicht:** Verwende für Wahltermine, Ergebnisse und politische Fakten ausschließlich Daten aus den Dateien im Repo oder aus abgerufenen offiziellen Quellen (z. B. Bundeswahlleiterin, Landeswahlleiter, Bundestag), niemals dein Gedächtnis. Jede inhaltliche Aussage braucht eine Quell-URL und ein Datum; sonst wird sie nicht angezeigt. Nichts erfinden. Bei fehlenden Daten steht "keine Angabe".
+3. **Lücken markieren:** Wenn eine Quelle fehlt oder ein Fakt nicht belegbar ist, markiere die Lücke klar statt zu raten.
+4. **Neutralität & Gleichbehandlung:** Alle Parteien, Argumente und Programme werden im selben Schema, mit gleichem Umfang und gleicher Darstellungslogik behandelt. Reihenfolge nicht wertend (alphabetisch, sofern keine andere neutrale fachliche Ordnung nötig ist). Parteifarben werden nie als Akzent benutzt.
+5. **Keine externen Abhängigkeiten beim Laden:** Keine externen Requests beim Laden, kein Tracking. Schriften und Icons lokal.
+6. **Sprache/Encoding:** Alle Texte auf Deutsch mit echten Umlauten, UTF-8.
+7. **Arbeitsweise:** Arbeite jede Aufgabe selbstständig bis zum Ende, stelle keine Rückfragen, behebe gefundene Probleme sofort selbst, teste lokal und committe am Ende.
+
+## Projekt: Build, Start, Test
+
+- **Paketmanager/Runtime:** Node.js (siehe `package.json`, engines: `>=22`), npm.
+- **Abhängigkeiten installieren:** `npm install`
+- **Lokal starten (Dev):** `npm run dev` (Astro Dev-Server)
+- **Build:** `npm run build`
+  - läuft Datenvalidierung, KI-Summary-Checks, Neutralitätsreport, Wahltermin-Check, Astro-Build, OG/Sitemap/Search/RSS-Generierung, externen Link-Check und Dist-Optimierung.
+- **Tests/Checks lokal:**
+  - `npm run test` (Datenvalidierung)
+  - `npm run lint` (Neutralitäts-Lint)
+  - `npm run check:ki` (KI-Summary-Prüfung)
+  - `npm run check:links:internal` (interne Links)
+  - `npm run check:locale` (Locale-Parität)
+  - `npm run check:headings` (Heading-Hierarchie)
+  - `npm run test:snapshot` (Startseiten-Snapshot)
+- **Hinweis:** Für lokale Builds ohne externen Link-Check kann `SKIP_LINK_CHECK=1` gesetzt werden.
