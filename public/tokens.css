@@ -236,3 +236,19 @@ a[target="_blank"]:not(.no-external-icon)::after{
   opacity:.8;
 }
 .masthead a[target="_blank"]::after,.primary-nav a[target="_blank"]::after,.mobile-tabbar a[target="_blank"]::after,.brand-row a[target="_blank"]::after,.no-external-icon::after{display:none !important}
+
+/* Brand lockup */
+.brand-lockup{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--color-text);min-width:0}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;color:var(--color-primary);flex:none}
+.brand-mark svg{display:block;width:34px;height:34px}
+.brand-name{font-family:var(--font-serif);font-size:2rem;line-height:1;letter-spacing:-0.01em;font-weight:600;color:var(--color-text);text-transform:none}
+.footer-brand-lockup .brand-mark svg{width:30px;height:30px}
+.footer-brand-lockup .brand-name{font-size:1.7rem}
+.brand-aside{display:none;color:var(--color-text-muted);font-size:.84rem;line-height:1.5;max-width:280px}
+@media (min-width: 1100px){
+  .brand-aside{display:block;justify-self:start;align-self:center}
+}
+@media (max-width: 700px){
+  .brand-name{font-size:1.7rem}
+  .brand-mark svg{width:30px;height:30px}
+}
