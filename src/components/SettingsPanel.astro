@@ -1,0 +1,181 @@
+---
+interface Props { lang?: string; idPrefix?: string; compact?: boolean; }
+const { lang = "de", idPrefix = "settings", compact = false } = Astro.props;
+const t = {
+  de: {
+    appearance: "Darstellung", appearanceHelp: "Wählt das Farbschema. „System“ folgt deiner Geräteeinstellung.",
+    light:"Hell", dark:"Dunkel", system:"System",
+    textSize:"Textgröße", textSizeHelp:"Stellt die Schriftgröße von 100 % bis 150 % ein. Die Vorschau ändert sich sofort.",
+    contrast:"Hoher Kontrast", contrastHelp:"Erhöht Kontraste für bessere Lesbarkeit.",
+    motion:"Weniger Animation", motionHelp:"Reduziert Bewegungen und Übergänge.",
+    reset:"Zurücksetzen", resetHelp:"Setzt Darstellung, Textgröße, Kontrast und Animation auf Standard zurück.",
+    language:"Sprache", languageHelp:"Wählt die Sprache der Oberfläche. Nur vorhandene Übersetzungen werden angezeigt.",
+    preview:"Vorschau: So groß wird Text angezeigt.",
+  },
+  en: {
+    appearance:"Appearance", appearanceHelp:"Chooses the color scheme. “System” follows your device setting.",
+    light:"Light", dark:"Dark", system:"System",
+    textSize:"Text size", textSizeHelp:"Sets text size from 100% to 150%. The preview updates immediately.",
+    contrast:"High contrast", contrastHelp:"Increases contrast for better readability.",
+    motion:"Less motion", motionHelp:"Reduces movement and transitions.",
+    reset:"Reset", resetHelp:"Resets appearance, text size, contrast, and motion to defaults.",
+    language:"Language", languageHelp:"Chooses the interface language. Only existing translations are shown.",
+    preview:"Preview: This is how text size will look.",
+  },
+  fr: {
+    appearance:"Apparence", appearanceHelp:"Choisit le thème de couleur. « Système » suit le réglage de votre appareil.",
+    light:"Clair", dark:"Sombre", system:"Système",
+    textSize:"Taille du texte", textSizeHelp:"Règle la taille du texte de 100 % à 150 %. L’aperçu change immédiatement.",
+    contrast:"Contraste élevé", contrastHelp:"Augmente le contraste pour une meilleure lisibilité.",
+    motion:"Moins d’animations", motionHelp:"Réduit les mouvements et transitions.",
+    reset:"Réinitialiser", resetHelp:"Rétablit l’apparence, la taille du texte, le contraste et les animations.",
+    language:"Langue", languageHelp:"Choisit la langue de l’interface. Seules les traductions existantes sont affichées.",
+    preview:"Aperçu : voici la taille du texte.",
+  },
+  tr: {
+    appearance:"Görünüm", appearanceHelp:"Renk temasını seçer. “Sistem”, cihaz ayarınızı izler.",
+    light:"Açık", dark:"Koyu", system:"Sistem",
+    textSize:"Yazı boyutu", textSizeHelp:"Yazı boyutunu %100 ile %150 arasında ayarlar. Önizleme hemen değişir.",
+    contrast:"Yüksek kontrast", contrastHelp:"Daha iyi okunabilirlik için kontrastı artırır.",
+    motion:"Daha az animasyon", motionHelp:"Hareketleri ve geçişleri azaltır.",
+    reset:"Sıfırla", resetHelp:"Görünüm, yazı boyutu, kontrast ve animasyonu varsayılana döndürür.",
+    language:"Dil", languageHelp:"Arayüz dilini seçer. Yalnızca mevcut çeviriler gösterilir.",
+    preview:"Önizleme: Metin boyutu böyle görünecek.",
+  },
+  es: {
+    appearance:"Apariencia", appearanceHelp:"Elige el esquema de color. “Sistema” sigue el ajuste de tu dispositivo.",
+    light:"Claro", dark:"Oscuro", system:"Sistema",
+    textSize:"Tamaño del texto", textSizeHelp:"Ajusta el tamaño del texto del 100 % al 150 %. La vista previa cambia al instante.",
+    contrast:"Alto contraste", contrastHelp:"Aumenta el contraste para facilitar la lectura.",
+    motion:"Menos animación", motionHelp:"Reduce movimientos y transiciones.",
+    reset:"Restablecer", resetHelp:"Restablece apariencia, tamaño de texto, contraste y animación.",
+    language:"Idioma", languageHelp:"Elige el idioma de la interfaz. Solo se muestran traducciones disponibles.",
+    preview:"Vista previa: así se verá el tamaño del texto.",
+  },
+  it: {
+    appearance:"Aspetto", appearanceHelp:"Sceglie il tema colore. “Sistema” segue l’impostazione del dispositivo.",
+    light:"Chiaro", dark:"Scuro", system:"Sistema",
+    textSize:"Dimensione testo", textSizeHelp:"Imposta la dimensione del testo dal 100% al 150%. L’anteprima cambia subito.",
+    contrast:"Contrasto elevato", contrastHelp:"Aumenta il contrasto per una migliore leggibilità.",
+    motion:"Meno animazioni", motionHelp:"Riduce movimenti e transizioni.",
+    reset:"Ripristina", resetHelp:"Ripristina aspetto, dimensione testo, contrasto e animazioni.",
+    language:"Lingua", languageHelp:"Sceglie la lingua dell’interfaccia. Sono mostrate solo le traduzioni disponibili.",
+    preview:"Anteprima: il testo apparirà così.",
+  },
+  pl: {
+    appearance:"Wygląd", appearanceHelp:"Wybiera motyw kolorów. „System” korzysta z ustawienia urządzenia.",
+    light:"Jasny", dark:"Ciemny", system:"System",
+    textSize:"Rozmiar tekstu", textSizeHelp:"Ustawia rozmiar tekstu od 100% do 150%. Podgląd zmienia się od razu.",
+    contrast:"Wysoki kontrast", contrastHelp:"Zwiększa kontrast dla lepszej czytelności.",
+    motion:"Mniej animacji", motionHelp:"Ogranicza ruch i przejścia.",
+    reset:"Resetuj", resetHelp:"Przywraca wygląd, rozmiar tekstu, kontrast i animacje do domyślnych.",
+    language:"Język", languageHelp:"Wybiera język interfejsu. Pokazywane są tylko istniejące tłumaczenia.",
+    preview:"Podgląd: tak będzie wyglądał tekst.",
+  }
+}[lang] || t.de;
+
+const languages = [
+  { code:"de", label:"Deutsch", href:"/einstellungen/" },
+  { code:"en", label:"English", href:"/en/settings/" },
+  { code:"fr", label:"Français", href:"/fr/settings/" },
+  { code:"tr", label:"Türkçe", href:"/tr/settings/" },
+  { code:"es", label:"Español", href:"/es/settings/" },
+  { code:"it", label:"Italiano", href:"/it/settings/" },
+  { code:"pl", label:"Polski", href:"/pl/settings/" },
+];
+const sliderId = idPrefix + "-text-size";
+const previewId = idPrefix + "-text-preview";
+const textValueId = idPrefix + "-text-value";
+---
+<div class:list={["settings-panel", compact && "settings-panel-compact"]} data-settings-panel>
+  <div class="settings-block">
+    <div class="settings-block-head">
+      <p class="settings-label">{t.appearance}</p>
+      <p class="settings-help">{t.appearanceHelp}</p>
+    </div>
+    <div class="segmented" role="radiogroup" aria-label={t.appearance}>
+      <button type="button" class="segmented-btn" data-theme-choice="light" aria-pressed="false">
+        <span class="segmented-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2 12h2.5M19.5 12H22M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/></svg>
+        </span>
+        <span>{t.light}</span>
+      </button>
+      <button type="button" class="segmented-btn" data-theme-choice="system" aria-pressed="false">
+        <span class="segmented-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/></svg>
+        </span>
+        <span>{t.system}</span>
+      </button>
+      <button type="button" class="segmented-btn" data-theme-choice="dark" aria-pressed="false">
+        <span class="segmented-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7.5 7.5 0 1 0 9 9A9 9 0 1 1 12 3Z"/></svg>
+        </span>
+        <span>{t.dark}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <div class="settings-block-head settings-block-head-row">
+      <div>
+        <p class="settings-label" id={sliderId + "-label"}>{t.textSize}</p>
+        <p class="settings-help">{t.textSizeHelp}</p>
+      </div>
+      <output class="settings-value" id={textValueId} data-text-size-value>100%</output>
+    </div>
+    <div class="text-size-control">
+      <span class="text-size-mark" aria-hidden="true">A</span>
+      <input id={sliderId} class="text-size-slider" type="range" min="100" max="150" step="5" value="100" data-text-size-slider aria-labelledby={sliderId + "-label"} />
+      <span class="text-size-mark text-size-mark-large" aria-hidden="true">A</span>
+    </div>
+    <p class="settings-preview" id={previewId} data-text-size-preview>{t.preview}</p>
+  </div>
+
+  <div class="settings-block">
+    <label class="toggle-row">
+      <span class="toggle-text">
+        <span class="settings-label">{t.contrast}</span>
+        <span class="settings-help">{t.contrastHelp}</span>
+      </span>
+      <span class="switch">
+        <input type="checkbox" data-contrast-toggle />
+        <span class="switch-ui" aria-hidden="true"></span>
+      </span>
+    </label>
+  </div>
+
+  <div class="settings-block">
+    <label class="toggle-row">
+      <span class="toggle-text">
+        <span class="settings-label">{t.motion}</span>
+        <span class="settings-help">{t.motionHelp}</span>
+      </span>
+      <span class="switch">
+        <input type="checkbox" data-motion-toggle />
+        <span class="switch-ui" aria-hidden="true"></span>
+      </span>
+    </label>
+  </div>
+
+  <div class="settings-block settings-block-footer">
+    <div>
+      <p class="settings-help">{t.resetHelp}</p>
+    </div>
+    <button type="button" class="btn" data-settings-reset>{t.reset}</button>
+  </div>
+
+  <div class="settings-block">
+    <div class="settings-block-head">
+      <p class="settings-label">{t.language}</p>
+      <p class="settings-help">{t.languageHelp}</p>
+    </div>
+    <div class="lang-choice-list" aria-label={t.language}>
+      {languages.map((l) => (
+        <a class:list={["lang-choice", l.code === lang && "is-active"]} href={l.href} aria-current={l.code === lang ? "page" : undefined}>
+          <span class="lang-code">{l.code.toUpperCase()}</span>
+          <span class="lang-name">{l.label}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>

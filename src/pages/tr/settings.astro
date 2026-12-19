@@ -1,107 +1,23 @@
 ---
 import Base from "../../layouts/Base.astro";
+import SettingsPanel from "../../components/SettingsPanel.astro";
 ---
-<Base lang="tr" title="Ayarlar - Abwägen" description="Abwägen için görünüm ve yerel ayarlar." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
+<Base lang="tr" title="Ayarlar - Abwägen" description="Görünüm, yazı boyutu, kontrast ve animasyonu yerel olarak ayarlayın." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
   <section class="page-hero">
     <p class="kicker">AYARLAR</p>
     <h1>Ayarlar.</h1>
-    <p class="dek">Bu site için yerel ayarlar. Hesap yok, takip yok.</p>
+    <p class="dek">Bu site için yerel ayarlar. Hesap yok, izleme yok.</p>
   </section>
 
   <section class="content">
     <div class="stack">
-      <div class="card">
-        <h2>Görünüm</h2>
-        <p class="small muted">Açık, koyu veya sistem seçin. Ayar yalnızca tarayıcınızda saklanır.</p>
-        <div class="actions">
-          <button class="btn" type="button" data-theme-set="light">Açık</button>
-          <button class="btn" type="button" data-theme-set="dark">Koyu</button>
-          <button class="btn" type="button" data-theme-set="system">Sistem</button>
-        </div>
-        <p class="small muted" style="margin-top:10px;" data-theme-status></p>
+      <div class="card settings-page-card">
+        <SettingsPanel lang="tr" idPrefix="page" />
       </div>
-
-      <div class="card">
-        <h2>Yazı boyutu</h2>
-        <p class="small muted">Metni büyütür veya küçültür. Yalnızca yerelde saklanır.</p>
-        <div class="actions" role="group" aria-label="Yazı boyutu">
-          <button class="btn" type="button" data-text-size="small" aria-pressed="false">A</button>
-          <button class="btn" type="button" data-text-size="normal" aria-pressed="false">A</button>
-          <button class="btn" type="button" data-text-size="large" aria-pressed="false">A+</button>
-        </div>
-        <p class="small muted" style="margin-top:10px;" data-text-status></p>
-      </div>
-
-      <div class="card">
-        <h2>Dil</h2>
-        <p class="small muted">Arayüz dilini seçin.</p>
-        <div class="actions">
-          <select id="lang-select" style="max-width:260px;">
-            <option value="/einstellungen/">Deutsch</option>
-            <option value="/en/settings/">English</option>
-            <option value="/fr/settings/">Français</option>
-            <option value="/tr/settings/">Türkçe</option>
-            <option value="/es/settings/">Español</option>
-            <option value="/it/settings/">Italiano</option>
-            <option value="/pl/settings/">Polski</option>
-          </select>
-          <button class="btn primary" type="button" id="lang-apply">Uygula</button>
-        </div>
-      </div>
-
       <div class="card">
         <h2>Gizlilik</h2>
-        <p class="small muted">Bu ayarlar yalnızca tarayıcınızda (localStorage) saklanır. Hesap yok, takip yok.</p>
+        <p class="small muted">Bu ayarlar yalnızca tarayıcınızda yerel olarak saklanır (localStorage). Hesap yok, izleme yok.</p>
       </div>
     </div>
   </section>
-
-  <script is:inline>
-    (() => {
-      const root = document.documentElement;
-      const themeStatus = document.querySelector('[data-theme-status]');
-      const textStatus = document.querySelector('[data-text-status]');
-      const langSelect = document.getElementById('lang-select');
-      const langApply = document.getElementById('lang-apply');
-      const txtLabels = { small: "Küçük", normal: "Normal", large: "Büyük" };
-      const themeLabels = { light: "Açık", dark: "Koyu", system: "Sistem" };
-      const on = "Açık", off = "Kapalı", active = "Etkin", chosen = "Seçilen";
-
-      const syncTheme = () => {
-        const cur = localStorage.getItem('theme') || 'system';
-        if (themeStatus) themeStatus.textContent = `${active}: ${themeLabels[cur] || cur}`;
-      };
-      const applyText = (size) => {
-        const v = ['small','normal','large'].includes(size) ? size : 'normal';
-        root.dataset.text = v;
-        localStorage.setItem('abwaegen-text-size', v);
-        document.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-text-size') === v)));
-        if (textStatus) textStatus.textContent = `${chosen}: ${txtLabels[v] || v}`;
-      };
-
-      document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = btn.getAttribute('data-theme-set') || 'system';
-          localStorage.setItem('theme', next);
-          if (next === 'dark') { root.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; }
-          else if (next === 'light') { root.classList.remove('dark'); document.documentElement.style.colorScheme = 'light'; }
-          else { const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; root.classList.toggle('dark', prefersDark); document.documentElement.style.colorScheme = prefersDark ? 'dark' : 'light'; }
-          syncTheme();
-        });
-      });
-      document.querySelectorAll('[data-text-size]').forEach((btn) => btn.addEventListener('click', () => applyText(btn.getAttribute('data-text-size') || 'normal')));
-
-      const current = location.pathname.startsWith('/en/') ? '/en/settings/'
-        : location.pathname.startsWith('/fr/') ? '/fr/settings/'
-        : location.pathname.startsWith('/tr/') ? '/tr/settings/'
-        : location.pathname.startsWith('/es/') ? '/es/settings/'
-        : location.pathname.startsWith('/it/') ? '/it/settings/'
-        : location.pathname.startsWith('/pl/') ? '/pl/settings/' : '/einstellungen/';
-      if (langSelect) langSelect.value = current;
-      langApply?.addEventListener('click', () => { if (langSelect && langSelect.value) location.href = langSelect.value; });
-
-      syncTheme();
-      applyText(localStorage.getItem('abwaegen-text-size') || 'normal');
-    })();
-  </script>
 </Base>
