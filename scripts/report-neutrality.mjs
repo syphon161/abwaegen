@@ -15,7 +15,7 @@ const totalItems = brief.length + argClaims.length;
 const sourcedItems = briefWithSource + argWithSource;
 const sourceCoverage = totalItems === 0 ? 0 : Number((sourcedItems / totalItems).toFixed(2));
 
-const topicIds = ['wirtschaft', 'migration', 'klima', 'soziales'];
+const topicIds = [...new Set(parties.flatMap((p) => Object.keys(p.topics || {})))];
 const topicCoverage = topicIds.map((id) => {
   const covered = parties.filter((p) => p.topics?.[id]?.source).length;
   return { topic: id, covered, total: parties.length };
