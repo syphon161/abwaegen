@@ -78,18 +78,25 @@ Die Daten werden täglich aktualisiert (Wahltermine und Daily Brief):
 
 ### Cloudflare Cron einrichten (ohne Secrets im Repo)
 
-Secrets werden **nicht** in der Repo-Konfiguration gespeichert, sondern in Cloudflare gesetzt:
+Secrets werden **nicht** in der Repo-Konfiguration gespeichert, sondern als Cloudflare-Secrets/Variablen gesetzt. Für lokale Entwicklung gehört `.dev.vars` (siehe `.dev.vars.example`) – `.dev.vars` ist gitignored.
 
 ```bash
 # Secret in Cloudflare setzen (nicht committen)
 npx wrangler secret put GITHUB_TOKEN
 ```
 
-Benötigte Cloudflare-Variablen/Secrets:
+Benötigte Variablen/Secrets:
 
-- `GITHUB_TOKEN` (Secret): Fine-grained PAT mit Berechtigung zum Auslösen von GitHub Actions (Workflow dispatch) für dieses Repo.
-- `GITHUB_REPO` (optional, Variable): Standard ist `syphon161/abwaegen`.
-- `GITHUB_WORKFLOW` (optional, Variable): Standard ist `update-brief.yml`.
+- `GITHUB_TOKEN` (**Cloudflare Secret**, Pflicht für Cron-Dispatch): GitHub Fine-grained Personal Access Token mit **Actions: Read and write** (nur für dieses Repo). Gratis erstellen: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.
+- `GITHUB_REPO` (optional, Variable): Standard `syphon161/abwaegen`.
+- `GITHUB_WORKFLOW` (optional, Variable): Standard `update-brief.yml`.
+- `CRON_TEST_TOKEN` (optional, Secret): schützt den lokalen/manuellen `/__scheduled`-Test-Endpunkt.
+- `CLOUDFLARE_ACCOUNT_ID` (optional, nur für REST-Fallback von `scripts/fetch-brief.mjs`): Cloudflare Dashboard → Workers & Pages → Account ID (kostenloser Account reicht).
+- `CLOUDFLARE_API_TOKEN` / `CF_AI_TOKEN` (optional, nur für REST-Fallback): Cloudflare Dashboard → My Profile → API Tokens → Create Token (kostenlos; für Workers AI entsprechendes Recht vergeben).
+
+Hinweise:
+- **Keine API-Keys im Repo/Client-Code.** Der Worker nutzt nur `env.*` Bindings/Secrets; Client-Code enthält keine Secrets.
+- Workers-AI-Binding (`AI`) ist in `wrangler.toml` als Binding konfiguriert (kein Secret).
 
 Lokaler Test des Cron-Triggers:
 

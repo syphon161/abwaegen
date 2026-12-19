@@ -1,0 +1,12 @@
+# Lokale Entwicklung (NICHT committen). Echte Werte in .dev.vars setzen.
+# Cloudflare Worker Secret lokal (nur für wrangler dev --test-scheduled):
+GITHUB_TOKEN=
+# Optional: Ziel-Repo/Workflow für Cron-Trigger
+GITHUB_REPO=syphon161/abwaegen
+GITHUB_WORKFLOW=update-brief.yml
+# Optional: Lokaler Test des /__scheduled Endpunkts
+CRON_TEST_TOKEN=
+
+# Optional für scripts/fetch-brief.mjs via Workers AI REST (statt Binding):
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
