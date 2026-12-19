@@ -87,13 +87,17 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "Termin amtlich bekanntgegeben",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle; Koalitionsvertrag 2023-2027 verlinkt)",
-      "head": "Dr. Andreas Bovenschulte (Präsident des Senats, Bürgermeister)",
-      "parties": [],
-      "sourceLabel": "rathaus.bremen.de - Der Senat (offizielle Seite)",
+      "coalition": "SPD, Bündnis 90/Die Grünen und Die Linke",
+      "head": "Dr. Andreas Bovenschulte (Präsident des Senats, Bürgermeister, SPD)",
+      "parties": [
+        "SPD",
+        "Bündnis 90/Die Grünen",
+        "Die Linke"
+      ],
+      "sourceLabel": "rathaus.bremen.de - Senat/Koalitionsvertrag 2023-2027 (offiziell) + Bundesrat Mitglieder",
       "sourceUrl": "https://www.rathaus.bremen.de/senat-734",
       "sourceDate": "2026-12-19",
-      "note": "Senatszusammensetzung und Präsident des Senats laut offizieller Seite. Koalitionsvertrag 2023-2027 ist dort verlinkt; Koalitionsparteien wurden aus dem PDF-Text nicht automatisch extrahiert."
+      "note": "Senatszusammensetzung/Regierungschef laut offizieller Senatsseite. Koalitionsvertrag 2023-2027 (rathaus.bremen.de, PDF) von SPD, Bündnis 90/Die Grünen und Die Linke unterzeichnet (3. Juli 2023). Bestätigt durch Bundesrat: https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-6"
     }
   },
   {
@@ -144,13 +148,17 @@
     "sourceUrl": "https://laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/",
     "status": "Ergebnis (amtlich, endgültig)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "parties": [],
-      "sourceLabel": "Regierungsportal MV - Staatskanzlei/Landesregierung (offizielle Seite)",
-      "sourceUrl": "https://www.regierung-mv.de/Landesregierung/stk/",
+      "coalition": "SPD, Die Linke und Bündnis 90/Die Grünen",
+      "head": "Manuela Schwesig (Ministerpräsidentin, SPD)",
+      "parties": [
+        "SPD",
+        "Die Linke",
+        "Bündnis 90/Die Grünen"
+      ],
+      "sourceLabel": "Bundesrat - Mitglieder aus Mecklenburg-Vorpommern (offizielle Seite)",
+      "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-9",
       "sourceDate": "2026-12-19",
-      "note": "Offizielle Regierungsseite verlinkt; konkrete Zusammensetzung/Regierungschef beim Abruf nicht sicher aus dem Seiteninhalt extrahiert."
+      "note": "Regierungschef und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19)."
     }
   },
   {
@@ -201,13 +209,16 @@
     "sourceUrl": "https://www.wahlen.rlp.de/landtagswahl/bekanntmachungen/bekanntmachung-endergebnis-lw-2026",
     "status": "Ergebnis (amtlich, endgültig)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle); Koalitionsvertrag 2026-2031 (CDU/SPD) öffentlich veröffentlicht",
-      "head": "Alexander Schweitzer (Ministerpräsident, laut offizieller Ministerratsseite)",
-      "parties": [],
-      "sourceLabel": "RLP.de Ministerrat (offizielle Seite)",
-      "sourceUrl": "https://www.rlp.de/regierung/ministerrat",
+      "coalition": "CDU und SPD",
+      "head": "Gordon Schnieder (Ministerpräsident, CDU)",
+      "parties": [
+        "CDU",
+        "SPD"
+      ],
+      "sourceLabel": "Bundesrat - Mitglieder aus Rheinland-Pfalz (offizielle Seite)",
+      "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-12",
       "sourceDate": "2026-12-19",
-      "note": "Amtierender Ministerpräsident laut offizieller rlp.de-Ministerratsseite (abgerufen 2026-12-19). Ein Koalitionsvertrag 2026-2031 (CDU/SPD) ist öffentlich veröffentlicht (https://spd-rlp.de/wp-content/uploads/sites/1649/2026/04/KoaV_2026-2031.pdf); die aktuelle Regierungszusammensetzung wurde auf der abgerufenen offiziellen Seite nicht als eindeutiger Textauszug übernommen."
+      "note": "Regierungschef und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19). Koalitionsvertrag 2026-2031 (CDU/SPD) öffentlich: https://spd-rlp.de/wp-content/uploads/sites/1649/2026/04/KoaV_2026-2031.pdf"
     }
   },
   {
@@ -218,13 +229,15 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "Termin amtlich bekanntgegeben",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "parties": [],
-      "sourceLabel": "Saarland.de - Staatskanzlei/Landesregierung (offizielles Portal)",
-      "sourceUrl": "https://www.saarland.de/DE/landesregierung/landesregierung_node.html",
+      "coalition": "SPD (Alleinregierung)",
+      "head": "Anke Rehlinger (Ministerpräsidentin, SPD)",
+      "parties": [
+        "SPD"
+      ],
+      "sourceLabel": "Bundesrat - Mitglieder aus dem Saarland (offizielle Seite)",
+      "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-13",
       "sourceDate": "2026-12-19",
-      "note": "Offizielle Regierungsseite verlinkt; Abruf technisch eingeschränkt/nicht sicher extrahiert."
+      "note": "Regierungschefin und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19)."
     }
   },
   {
@@ -255,13 +268,15 @@
     "sourceUrl": "https://wahlen.sachsen-anhalt.de/zu-den-wahlen/landtagswahl/ergebnisse-der-landtagswahl-am-6-september-2026",
     "status": "Ergebnis (amtlich, endgültig)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "parties": [],
-      "sourceLabel": "Sachsen-Anhalt.de - Landesregierung (offizielle Seite)",
-      "sourceUrl": "https://www.sachsen-anhalt.de/lj/politik-und-verwaltung/die-landesregierung",
+      "coalition": "AfD-geführte Landesregierung (Kabinett laut Bundesrat: AfD und parteilos)",
+      "head": "Ulrich Siegmund (Ministerpräsident, AfD)",
+      "parties": [
+        "AfD"
+      ],
+      "sourceLabel": "Bundesrat - Mitglieder aus Sachsen-Anhalt (offizielle Seite)",
+      "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-15",
       "sourceDate": "2026-12-19",
-      "note": "Offizielle Landesregierungsseite verlinkt; Abruf technisch eingeschränkt/nicht sicher extrahiert."
+      "note": "Regierungschef und Kabinettszusammensetzung laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19); im Kabinett auch parteilose Minister."
     }
   },
   {
@@ -292,13 +307,17 @@
     "sourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "status": "voraussichtlich (Herbst 2029)",
     "government": {
-      "coalition": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "head": "nicht sicher aus offizieller Seite extrahiert (siehe Quelle)",
-      "parties": [],
-      "sourceLabel": "thueringen.de - Staatskanzlei/Regierung (offizielle Seite)",
-      "sourceUrl": "https://thueringen.de/staatskanzlei/regierung",
+      "coalition": "CDU, Thüringen.Gerecht und SPD",
+      "head": "Mario Voigt (Ministerpräsident, CDU)",
+      "parties": [
+        "CDU",
+        "Thüringen.Gerecht",
+        "SPD"
+      ],
+      "sourceLabel": "Bundesrat - Mitglieder aus dem Freistaat Thüringen (offizielle Seite)",
+      "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-17",
       "sourceDate": "2026-12-19",
-      "note": "Offizielle Regierungsseite verlinkt; Inhalt beim Abruf nicht sicher extrahierbar (Zugriffsschutz/Captcha)."
+      "note": "Regierungschef und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19). Parteibezeichnung „Thüringen.Gerecht“ gemäß Bundesrat-Angabe."
     }
   }
 ]
