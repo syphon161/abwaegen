@@ -11,6 +11,8 @@
  * - GITHUB_WORKFLOW: workflow file name (optional, defaults to "update-brief.yml")
  */
 
+import { FEEDS, fetchFeed, summarizeItem } from './lib/brief-core.mjs';
+
 const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";
 
@@ -120,6 +122,83 @@ async function withCacheAndSecurity(request, env) {
   }
 
   return new Response(assetResponse.body, { status: assetResponse.status, statusText: assetResponse.statusText, headers });
+}
+
+async function githubGetFile(env, repo, filePath) {
+  const token = env.GITHUB_TOKEN;
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
+    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'abwaegen-worker-cron' }
+  });
+  if (!res.ok) return { sha: null, content: null, status: res.status };
+  const json = await res.json();
+  const text = json.content ? decodeURIComponent(escape(atob(String(json.content).replace(/\n/g, '')))) : null;
+  const content = text ? JSON.parse(text) : null;
+  return { sha: json.sha || null, content };
+}
+
+async function githubPutFile(env, repo, filePath, content, message, sha) {
+  const token = env.GITHUB_TOKEN;
+  const body = {
+    message,
+    content: btoa(unescape(encodeURIComponent(content))),
+    branch: 'main',
+  };
+  if (sha) body.sha = sha;
+  const res = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
+    method: 'PUT',
+    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'abwaegen-worker-cron', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const text = await res.text();
+  return { ok: res.ok, status: res.status, text: text.slice(0, 300) };
+}
+
+async function runBriefPipelineWithAI(env) {
+  if (!env?.AI || typeof env.AI.run !== 'function') {
+    return { ok: false, skipped: true, reason: 'AI binding not configured' };
+  }
+  const repo = env.GITHUB_REPO || DEFAULT_REPO;
+  if (!env.GITHUB_TOKEN) {
+    return { ok: false, skipped: true, reason: 'GITHUB_TOKEN not configured' };
+  }
+
+  const existingSrc = await githubGetFile(env, repo, 'src/data/brief.json');
+  const previous = Array.isArray(existingSrc.content) ? existingSrc.content : [];
+  const manual = previous.filter((e) => !e.auto);
+
+  let auto = [];
+  let rejected = 0;
+  for (const feed of FEEDS) {
+    try {
+      const { items } = await fetchFeed(feed);
+      for (const item of items) {
+        if (!item.link || !item.title) continue;
+        const result = await summarizeItem(item, feed, env);
+        if (result.ok) auto.push(result.entry);
+        else rejected++;
+      }
+    } catch (e) {
+      console.warn('[brief-ai] feed failed', feed.url, e?.message || e);
+    }
+  }
+
+  const seen = new Set();
+  auto = auto.filter((e) => {
+    const key = e.sources?.[0]?.url || e.id;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  auto.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
+  auto = auto.slice(0, 24);
+  const merged = [...auto, ...manual].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const json = JSON.stringify(merged, null, 2) + '\n';
+
+  const put1 = await githubPutFile(env, repo, 'src/data/brief.json', json, 'chore: update daily brief (AI draft)', existingSrc.sha);
+  if (!put1.ok) return { ok: false, stage: 'src/data/brief.json', ...put1, auto: auto.length, rejected };
+  const dataExisting = await githubGetFile(env, repo, 'data/brief.json');
+  const put2 = await githubPutFile(env, repo, 'data/brief.json', json, 'chore: update daily brief data (AI draft)', dataExisting.sha);
+  return { ok: put2.ok, auto: auto.length, rejected, src: put1.status, data: put2.status, dataError: put2.ok ? undefined : put2.text };
 }
 
 async function triggerGithubWorkflow(env) {
