@@ -13,10 +13,10 @@ const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.dat
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
 <Base altTr="/tr/" altFr="/fr/" lang="fr" title="Abwägen - Comprendre la politique. Décider par soi-même." description="Informations politiques indépendantes, avec sources. Brief, élections, partis, arguments et boussole." active="" altDe="/" altEn="/en/">
-  <section class="lead-grid">
+  <section class="lead-grid hero-home">
     <div class="lead-main">
       <p class="kicker">D'abord peser. Puis voter.</p>
-      <h1>Comprendre la politique.<br><em>Décider soi-même.</em></h1>
+      <h1 class="hero-title">Comprendre la politique.<br><em>Décider soi-même.</em></h1>
       <p class="dek">Des sources plutôt que des slogans. Mêmes règles, preuves ouvertes, corrections publiques.</p>
       <div class="lead-actions">
         <a class="action-main" href="/fr/brief/">Voir le Daily Brief <span aria-hidden="true">-&gt;</span></a>

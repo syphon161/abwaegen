@@ -13,10 +13,10 @@ const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.dat
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
 <Base altTr="/tr/" altFr="/fr/" lang="en" title="Abwägen - Understand politics. Decide for yourself." description="Independent political information with sources. Brief, elections, parties, arguments and compass." active="" altDe="/" altEn="/en/">
-  <section class="lead-grid">
+  <section class="lead-grid hero-home">
     <div class="lead-main">
       <p class="kicker">Weigh first. Then vote.</p>
-      <h1>Politics you can<br><em>verify.</em></h1>
+      <h1 class="hero-title">Politics you can<br><em>verify.</em></h1>
       <p class="dek">Sources over slogans. Same rules, open evidence, public corrections.</p>
       <div class="lead-actions">
         <a class="action-main" href="/en/brief/">Go to Daily Brief <span aria-hidden="true">-&gt;</span></a>
