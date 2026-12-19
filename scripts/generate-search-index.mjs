@@ -1,0 +1,151 @@
+import fs from 'fs';
+import path from 'path';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+
+const langs = ['de','en','fr','tr','es','it','pl'];
+const sectionPath = {
+  brief:      {de:'/brief/',      en:'/en/brief/',      fr:'/fr/brief/',      tr:'/tr/brief/',      es:'/es/brief/',      it:'/it/brief/',      pl:'/pl/brief/'},
+  parties:    {de:'/parteien/',   en:'/en/parties/',    fr:'/fr/parties/',    tr:'/tr/parties/',    es:'/es/parties/',    it:'/it/parties/',    pl:'/pl/parties/'},
+  arguments:  {de:'/argumente/',  en:'/en/arguments/',  fr:'/fr/arguments/',  tr:'/tr/arguments/',  es:'/es/arguments/',  it:'/it/arguments/',  pl:'/pl/arguments/'},
+  elections:  {de:'/wahlen/',     en:'/en/elections/',  fr:'/fr/elections/',  tr:'/tr/elections/',  es:'/es/elections/',  it:'/it/elections/',  pl:'/pl/elections/'},
+};
+const kindLabel = {
+  brief:     {de:'Brief',en:'Brief',fr:'Brief',tr:'Özet',es:'Brief',it:'Brief',pl:'Brief'},
+  party:     {de:'Partei',en:'Party',fr:'Parti',tr:'Parti',es:'Partido',it:'Partito',pl:'Partia'},
+  argument:  {de:'Argument',en:'Argument',fr:'Argument',tr:'Argüman',es:'Argumento',it:'Argomento',pl:'Argument'},
+  election:  {de:'Wahl',en:'Election',fr:'Élection',tr:'Seçim',es:'Elección',it:'Elezione',pl:'Wybory'},
+};
+
+function readJson(rel){ return JSON.parse(fs.readFileSync(path.join(root,rel),'utf8')); }
+function norm(s){ return String(s ?? '').replace(/\s+/g,' ').trim(); }
+function clip(s,n=160){ s=norm(s); return s.length>n ? s.slice(0,n-1).trimEnd()+'…' : s; }
+function parseFrontmatter(md){
+  const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!m) return {};
+  const out = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const mm = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (!mm) continue;
+    let v = mm[2].trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1,-1);
+    out[mm[1]] = v;
+  }
+  return out;
+}
+
+const entries = [];
+
+// Brief
+const briefJson = path.join(root, 'src/data/brief.json');
+if (fs.existsSync(briefJson)) {
+  const items = readJson('src/data/brief.json');
+  const list = Array.isArray(items) ? items : (items.items || []);
+  for (const item of list) {
+    const title = norm(item.title || item.id || '');
+    const desc = clip(item.summary || item.why || '');
+    const date = norm(item.date || '');
+    const tags = Array.isArray(item.tags) ? item.tags.join(' ') : norm(item.tags || '');
+    for (const lang of langs) {
+      entries.push({
+        t: title,
+        d: desc || date,
+        u: sectionPath.brief[lang],
+        k: 'brief',
+        kl: kindLabel.brief[lang],
+        l: lang,
+        x: norm([title, desc, date, tags].join(' ')).toLowerCase()
+      });
+    }
+  }
+} else {
+  const briefDir = path.join(root, 'src/content/brief');
+  if (fs.existsSync(briefDir)) {
+    for (const file of fs.readdirSync(briefDir).filter(f=>f.endsWith('.md')).sort().reverse()) {
+      const md = fs.readFileSync(path.join(briefDir, file), 'utf8');
+      const fm = parseFrontmatter(md);
+      const title = norm(fm.title || file.replace(/\.md$/,''));
+      const desc = clip(fm.summary || fm.description || '');
+      const date = norm(fm.date || '');
+      const tags = norm(fm.tags || '');
+      for (const lang of langs) {
+        entries.push({
+          t: title,
+          d: desc || date,
+          u: sectionPath.brief[lang],
+          k: 'brief',
+          kl: kindLabel.brief[lang],
+          l: lang,
+          x: norm([title, desc, date, tags].join(' ')).toLowerCase()
+        });
+      }
+    }
+  }
+}
+
+// Parties
+for (const p of readJson('src/data/parties.json')) {
+  const name = norm(p.name);
+  const short = norm(p.short || '');
+  const overview = clip(p.overview || '');
+  for (const lang of langs) {
+    entries.push({
+      t: short ? `${name} (${short})` : name,
+      d: overview,
+      u: sectionPath.parties[lang],
+      k: 'party',
+      kl: kindLabel.party[lang],
+      l: lang,
+      x: norm([name, short, overview].join(' ')).toLowerCase()
+    });
+  }
+}
+
+// Arguments
+for (const a of readJson('src/data/arguments.json')) {
+  const title = norm(a.title);
+  const context = clip(a.context || '');
+  for (const lang of langs) {
+    entries.push({
+      t: title,
+      d: context,
+      u: sectionPath.arguments[lang],
+      k: 'argument',
+      kl: kindLabel.argument[lang],
+      l: lang,
+      x: norm([title, context, norm(a.id)].join(' ')).toLowerCase()
+    });
+  }
+}
+
+// Elections
+for (const e of readJson('src/data/elections.json')) {
+  const name = norm(e.name);
+  const notes = clip([e.level, e.date, e.notes].filter(Boolean).join(' · '));
+  for (const lang of langs) {
+    entries.push({
+      t: name,
+      d: notes,
+      u: sectionPath.elections[lang],
+      k: 'election',
+      kl: kindLabel.election[lang],
+      l: lang,
+      x: norm([name, notes, e.level, e.status].join(' ')).toLowerCase()
+    });
+  }
+}
+
+// de-dup
+const seen = new Set();
+const deduped = [];
+for (const e of entries) {
+  const key = e.l + '|' + e.k + '|' + e.u + '|' + e.t;
+  if (seen.has(key)) continue;
+  seen.add(key);
+  deduped.push(e);
+}
+
+fs.mkdirSync(dist, { recursive: true });
+fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(deduped), 'utf8');
+console.log(`search-index: ${deduped.length} entries`);
