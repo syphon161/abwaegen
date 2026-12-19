@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Cloudflare Worker (static assets + scheduled cron trigger)
  *
  * - Serves static assets (Astro dist) via env.ASSETS
@@ -7,13 +7,13 @@
  *
  * Required secrets/vars (configure in Cloudflare dashboard / wrangler secret, NOT in repo):
  * - GITHUB_TOKEN: fine-grained PAT with Actions: Read and write (or repo workflow) for this repo
- * - GITHUB_REPO: "owner/repo" (optional, defaults to "syphon161/abwaegen")
+ * - GITHUB_REPO: "owner/repo" (optional, defaults to "syphon161/politix")
  * - GITHUB_WORKFLOW: workflow file name (optional, defaults to "update-brief.yml")
  */
 
 import { FEEDS, fetchFeed, summarizeItem } from './lib/brief-core.mjs';
 
-const DEFAULT_REPO = "syphon161/abwaegen";
+const DEFAULT_REPO = "syphon161/politix";
 const DEFAULT_WORKFLOW = "update-brief.yml";
 
 const SECURITY_HEADERS = {
@@ -127,7 +127,7 @@ async function withCacheAndSecurity(request, env) {
 async function githubGetFile(env, repo, filePath) {
   const token = env.GITHUB_TOKEN;
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
-    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'abwaegen-worker-cron' }
+    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'politix-worker-cron' }
   });
   if (!res.ok) return { sha: null, content: null, status: res.status };
   const json = await res.json();
@@ -146,7 +146,7 @@ async function githubPutFile(env, repo, filePath, content, message, sha) {
   if (sha) body.sha = sha;
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
     method: 'PUT',
-    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'abwaegen-worker-cron', 'Content-Type': 'application/json' },
+    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'politix-worker-cron', 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
   const text = await res.text();
@@ -215,7 +215,7 @@ async function triggerGithubWorkflow(env) {
     headers: {
       "Accept": "application/vnd.github+json",
       "Authorization": `Bearer ${token}`,
-      "User-Agent": "abwaegen-cron-worker",
+      "User-Agent": "politix-cron-worker",
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json"
     },
@@ -254,3 +254,5 @@ export default {
     })());
   }
 };
+
+

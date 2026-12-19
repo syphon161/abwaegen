@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs/promises';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, SYSTEM_PROMPT } from '../src/lib/brief-core.mjs';
@@ -7,8 +7,8 @@ const ROOT = process.cwd();
 const OUT_SRC = path.join(ROOT, 'src/data/brief.json');
 const OUT_DATA = path.join(ROOT, 'data/brief.json');
 
-function clampToSentences(text, max = 3, maxChars = 420) {
-  const sentences = String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"„(])/).map(s=>s.trim()).filter(Boolean);
+function clampToSentences(text, max = 2, maxChars = 360) {
+  const sentences = String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9""(])/).map(s=>s.trim()).filter(Boolean);
   let out = sentences.length === 0 ? String(text || '').trim() : sentences.slice(0, max).join(' ');
   if (out.length > maxChars) {
     const parts = out.split(/(?<=[.!?])\s+/).filter(Boolean);
@@ -40,22 +40,70 @@ async function summarizeWithCloudflareRest(sourceText, title) {
   const json = await res.json();
   const text = json?.result?.response;
   if (typeof text !== 'string' || !text.trim()) throw new Error('Workers AI REST: leere Antwort');
-  return clampToSentences(text, 3, 420);
+  return clampToSentences(text, 2, 360);
 }
 
 async function summarizeWithRestFallback(item, feed) {
-  // Try REST AI if env configured; else use core extractive path (no AI binding in Node)
   const sourceText = `${item.title || ''}. ${item.description || ''}`.replace(/\s+/g, ' ').trim();
   const rest = await summarizeWithCloudflareRest(sourceText, item.title || '').catch((e) => {
     console.warn('[fetch-brief] Workers AI REST fehlgeschlagen:', e?.message || e);
     return null;
   });
   if (rest) {
-    // Re-run through core validator by simulating an AI result: use core but inject via env-like object
     const fakeEnv = { AI: { run: async () => ({ response: rest }) } };
     return summarizeItem(item, feed, fakeEnv);
   }
   return summarizeItem(item, feed, {});
+}
+
+function normalizeExistingEntry(e) {
+  const out = { ...e };
+  const aiUsed = out.aiMode === 'workers-ai-binding';
+  out.aiDraft = !!aiUsed;
+  if (!aiUsed) {
+    out.status = out.status && !String(out.status).includes('KI-Entwurf') ? out.status : 'Quellenbasiert (Auszug)';
+    out.tags = (out.tags || []).filter((t) => t !== 'KI-Entwurf');
+    if (typeof out.why === 'string' && out.why.includes('KI-Entwurf')) {
+      out.why = 'Offizielle Parlamentsquelle. Zusammenfassung ist ein Auszug aus der Originalmeldung.';
+    }
+  }
+  if (!out.what && out.summary) out.what = out.summary;
+  if (!out.category) out.category = 'meldung';
+  return out;
+}
+
+function selectBalancedKleineAnfragen(items, maxPerDay = 3) {
+  const byDay = new Map();
+  for (const it of items) {
+    const day = it.date || '';
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(it);
+  }
+  const selected = [];
+  for (const [day, arr] of byDay.entries()) {
+    const byFaction = new Map();
+    for (const it of arr) {
+      const f = it.faction || 'Unbekannt';
+      if (!byFaction.has(f)) byFaction.set(f, []);
+      byFaction.get(f).push(it);
+    }
+    const factions = [...byFaction.keys()].sort((a,b)=>a.localeCompare(b,'de'));
+    const pick = [];
+    while (pick.length < maxPerDay && factions.some(f => (byFaction.get(f)||[]).length)) {
+      for (const f of factions) {
+        const q = byFaction.get(f);
+        if (!q || !q.length) continue;
+        pick.push(q.shift());
+        if (pick.length >= maxPerDay) break;
+      }
+    }
+    selected.push(...pick);
+  }
+  return selected;
+}
+
+function priorityRank(cat) {
+  return ({ gesetz: 0, abstimmung: 1, regierung: 2, debatte: 3, meldung: 4, 'kleine-anfrage': 5 })[cat] ?? 9;
 }
 
 export async function buildBrief({ env = process.env, existing = null } = {}) {
@@ -63,7 +111,7 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   if (!previous) {
     try { previous = JSON.parse(await fs.readFile(OUT_SRC, 'utf8')); } catch { previous = []; }
   }
-  const manual = (Array.isArray(previous) ? previous : []).filter((e) => !e.auto);
+  const manual = (Array.isArray(previous) ? previous : []).filter((e) => !e.auto).map(normalizeExistingEntry);
 
   let auto = [];
   let rejected = 0;
@@ -96,11 +144,16 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     return true;
   });
 
-  auto.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
-  auto = auto.slice(0, 24);
+  const nonKA = auto.filter((e) => e.category !== 'kleine-anfrage');
+  const ka = selectBalancedKleineAnfragen(auto.filter((e) => e.category === 'kleine-anfrage'), 3);
+  const selected = [...nonKA, ...ka]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)) || priorityRank(a.category) - priorityRank(b.category) || String(a.title).localeCompare(String(b.title)))
+    .slice(0, 40);
 
-  const merged = [...auto, ...manual].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  return { merged, autoCount: auto.length, manualCount: manual.length, rejected };
+  const merged = [...selected, ...manual]
+    .map(normalizeExistingEntry)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)) || priorityRank(a.category) - priorityRank(b.category));
+  return { merged, autoCount: selected.length, manualCount: manual.length, rejected };
 }
 
 async function main() {
@@ -111,7 +164,7 @@ async function main() {
       const existing = JSON.parse(await fs.readFile(OUT_SRC, 'utf8'));
       const hasBindingAi = Array.isArray(existing) && existing.some((e) => e && e.auto && e.aiMode === 'workers-ai-binding');
       if (hasBindingAi) {
-        console.log('[fetch-brief] Bestehende Workers-AI-Binding-Einträge gefunden; überspringe Überschreiben ohne REST-AI. (BRIEF_FORCE=1 erzwingt)');
+        console.log('[fetch-brief] Bestehende Workers-AI-Binding-Einträge gefunden; überschreibe ohne REST-AI nicht. (BRIEF_FORCE=1 erzwingt)');
         return;
       }
     } catch {}
@@ -122,7 +175,7 @@ async function main() {
   const json = JSON.stringify(merged, null, 2) + '\n';
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
-  console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) / src/data/brief.json + data/brief.json`);
+  console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

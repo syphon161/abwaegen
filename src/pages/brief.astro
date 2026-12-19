@@ -1,248 +1,102 @@
 ---
 import Base from "../layouts/Base.astro";
 import items from "../data/brief.json";
-const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
-const today = new Date();
-const isOld = (d) => { const dt = new Date(d); if (Number.isNaN(dt.getTime())) return false; return ((today - dt) / 86400000) > 90; };
-const isReviewed = (item) => item.status === 'geprüft' || item.status === 'checked';
-const tags = [...new Set(sorted.flatMap((i) => i.tags || []))].sort((a,b)=>a.localeCompare(b,'de'));
-const months = [...new Set(sorted.map((i) => String(i.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
-const fmtMonth = (ym) => {
-  try { return new Date(ym + '-01T00:00:00').toLocaleDateString('de-DE', { month:'long', year:'numeric' }); } catch { return ym; }
-};
+
+const sorted = items.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const today = sorted[0]?.date || null;
+const todayItems = today ? sorted.filter((i) => i.date === today) : sorted.slice(0,5);
+const priority = { gesetz:0, abstimmung:1, regierung:2, debatte:3, meldung:4, "kleine-anfrage":5 };
+const top = todayItems.slice().sort((a,b)=>(priority[a.category]??9)-(priority[b.category]??9)).slice(0,5);
+const catLabel = (c) => ({gesetz:"Gesetz/ Beschluss", abstimmung:"Abstimmung", regierung:"Regierung", debatte:"Debatte", "kleine-anfrage":"Kleine Anfrage", meldung:"Meldung"}[c] || "Meldung");
+const fmt = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
+const categories = ["gesetz","abstimmung","regierung","debatte","kleine-anfrage","meldung"].filter(c => sorted.some(i=>i.category===c));
 ---
-<Base title="Daily Brief - Abwägen" description="Kurze politische Einordnung mit Primärquellen, Datum und Prüfstatus." active="brief">
+<Base title="Der Brief - Abwägen" description="Täglich wichtig: Was passiert ist, warum es relevant ist, mit Quelle." active="brief">
   <section class="page-hero">
-    <p class="kicker">Daily Brief</p>
-    <h1>Was wichtig ist.<br><em>Belegt.</em></h1>
-    <p class="dek">Kurze Einordnungen zu politischen Vorgängen. Jede Karte nennt Datum, Quelle und Prüfstatus. Keine Empfehlung, kein Kommentar als Nachricht.</p>
+    <p class="kicker">TÄGLICH</p>
+    <h1>Der Brief.<br><em>Kurz. Belegt. Einordnen.</em></h1>
+    <p class="dek">Die wichtigsten politischen Vorgänge des Tages: Was ist passiert, warum ist es relevant, und wo steht das. Priorität: Beschlüsse, Abstimmungen, Regierungsentscheidungen, Debatten. Kleine Anfragen nur gebündelt.</p>
     <div class="page-meta">
-      <span class="badge warn">Quellenbasiert</span>
-      <span class="badge">Stand: {sorted[0]?.date ?? "-"}</span>
+      <span class="badge">Stand: {today ? fmt(today) : "keine Angabe"}</span>
       <span class="badge">{sorted.length} Einträge</span>
+      <a class="badge" href="/brief/feed.xml">RSS</a>
     </div>
   </section>
 
-  <section class="content">
-    <div class="notice">
-      <strong>Hinweis zur Aktualisierung:</strong> Der Brief wird täglich automatisch aus offiziellen Bundestags-RSS-Quellen aktualisiert (Quellenbasiert). Zusätzlich können kuratierte Einträge mit Prüfstatus ergänzt werden. Abwägen kann verlinkte externe Quellen nicht jederzeit vollständig unabhängig bestätigen; maßgeblich ist die Originalquelle. Verlinkungen sind keine Zustimmung. <span class="badge ok" style="margin-left:4px;">Geprüft</span> = im Abwägen-Prozess gesichtet/zugeordnet.
-    </div>
-  </section>
-
-  <section class="content" aria-labelledby="brief-archive-title">
-    <div class="section-index"><span>Archiv</span><span id="brief-count" aria-live="polite">{sorted.length} Einträge</span></div>
-    <h2 class="section-heading" id="brief-archive-title">Alle Brief-Einträge</h2>
-    <div class="archive-controls" aria-label="Brief filtern">
-      <label class="field">
-        <span>Thema</span>
-        <select id="brief-topic">
-          <option value="">Alle Themen</option>
-          {tags.map((t) => <option value={t}>{t}</option>)}
-        </select>
-      </label>
-      <label class="field">
-        <span>Monat</span>
-        <select id="brief-month">
-          <option value="">Alle Monate</option>
-          {months.map((m) => <option value={m}>{fmtMonth(m)}</option>)}
-        </select>
-      </label>
-      <label class="field">
-        <span>Sortierung</span>
-        <select id="brief-sort">
-          <option value="newest">Neu zuerst</option>
-          <option value="oldest">Alt zuerst</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Prüfstatus</span>
-        <select id="brief-reviewed">
-          <option value="">Alle</option>
-          <option value="reviewed">Nur geprüft</option>
-          <option value="unreviewed">Nur ungeprüft</option>
-        </select>
-      </label>
-      <div class="field archive-actions">
-        <span>&nbsp;</span>
-        <button type="button" class="btn" id="brief-reset">Filter zurücksetzen</button>
-      </div>
-    </div>
-
-    <div class="stack" id="brief-list">
-      {sorted.map((item, idx) => {
-        const month = String(item.date||'').slice(0,7);
-        const prev = idx > 0 ? String(sorted[idx-1].date||'').slice(0,7) : '';
-        const showMonth = month && month !== prev;
-        return (
-        <>
-        {showMonth && <h3 class="section-heading brief-month-group" data-month-group={month} style="margin:8px 0 0;">{fmtMonth(month)}</h3>}
-        <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')} data-reviewed={isReviewed(item) ? '1' : '0'} data-old={isOld(item.lastChecked || item.date) ? '1' : '0'}>
-          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
-            <span class="badge">{item.date}</span>
-            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Geprüft" : item.status}</span>
-            {!isReviewed(item) && <span class="badge warn">Ungeprüft</span>}
-            {isOld(item.lastChecked || item.date) && <span class="badge warn">Älter als 90 Tage</span>}
-            {(item.aiDraft || String(item.status || '').includes('KI-Entwurf') || (item.tags || []).includes('KI-Entwurf')) && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
-            <span class="badge">Zuletzt geprüft: {item.lastChecked || item.date}</span>
-            {item.tags?.map((t) => <span class="tag">{t}</span>)}
+  <section class="content" aria-labelledby="heute-title">
+    <div class="section-index"><span>Heute</span><span>{today ? fmt(today) : "Aktuell"}</span></div>
+    <h2 class="section-heading" id="heute-title">Heute: die wichtigsten Punkte</h2>
+    <div class="stack">
+      {top.map((item) => (
+        <article class="card brief-card">
+          <div class="brief-card-top">
+            <span class="badge">{catLabel(item.category)}</span>
+            {item.faction ? <span class="badge">{item.faction}</span> : null}
+            {(item.aiDraft || String(item.status||'').includes('KI-Entwurf')) && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
+            <span class="small muted">{fmt(item.date)}</span>
           </div>
-          <h2>{item.title}</h2>
-          <p>{item.summary}</p>
-          <p class="small"><strong>Warum das relevant ist:</strong> {item.why}</p>
-          {item.sources?.[0] && <p class="small muted">Quelle: <a href={item.sources[0].url} rel="noopener noreferrer" target="_blank">{item.sources[0].label}</a> <span>({item.sources[0].date || item.date}{item.sources[0].page ? ', S. ' + item.sources[0].page : ''})</span></p>}
-          <details class="details">
-            <summary>Quellen anzeigen</summary>
-            <ul class="source-list">
-              {item.sources.map((s) => (
-                <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a> <span class="muted">({s.date})</span></li>
-              ))}
-            </ul>
-          </details>
-          <div class="actions">
-            <button class="btn" type="button" data-cite="text" data-id={item.id}>Zitat kopieren</button>
-            <button class="btn" type="button" data-cite="bibtex" data-id={item.id}>BibTeX</button>
-            <button class="btn" type="button" data-cite="csl" data-id={item.id}>CSL-JSON</button>
-          </div>
+          <h3 style="margin:6px 0 8px 0;">{item.title}</h3>
+          <p><strong>Was ist passiert:</strong> {item.what || item.summary || "keine Angabe"}</p>
+          <p class="small"><strong>Warum relevant:</strong> {item.why || "keine Angabe"}</p>
+          {item.category === "abstimmung" && (
+            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "keine Angabe (im Quelltext nicht ausgewiesen)"}</p>
+          )}
+          <p class="small muted">Quelle: {item.sources?.[0]?.url ? <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a> : "keine Angabe"}{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p>
         </article>
-        </>
-      );})}
+      ))}
     </div>
-    <p class="small muted" id="brief-empty" hidden>Keine Einträge für diesen Filter.</p>
-    <nav class="pagination" aria-label="Archiv-Seiten" id="brief-pagination"></nav>
-    <p class="footer-note">Der Zitier-Export erzeugt BibTeX/CSL-JSON/Text auf Basis der hinterlegten Quellenangaben. Bitte prüfe die Angaben vor der Verwendung in wissenschaftlichen Arbeiten.</p>
   </section>
 
-  <script define:vars={{ items: sorted }}>
-    const byId = Object.fromEntries(items.map((i) => [i.id, i]));
-    const today = new Date().toISOString().slice(0, 10);
-    function asText(item) {
-      const src = item.sources?.[0];
-      return `${item.title}. Abwägen Daily Brief, ${item.date}. Quelle: ${src?.label || ''} ${src?.url || ''} (abgerufen ${today}).`;
-    }
-    function asBib(item) {
-      const key = item.id.replace(/[^a-z0-9]+/gi, '');
-      const src = item.sources?.[0] || {};
-      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.de/brief/'}},\n  note = {Quelle: ${src.label || ''}. Abgerufen am ${today}}\n}`;
-    }
-    function asCsl(item) {
-      const src = item.sources?.[0] || {};
-      return JSON.stringify({
-        id: `abwaegen-${item.id}`,
-        type: 'webpage',
-        title: item.title,
-        author: [{ literal: 'Abwägen' }],
-        issued: { 'date-parts': [item.date.split('-').map(Number)] },
-        accessed: { 'date-parts': [today.split('-').map(Number)] },
-        URL: src.url || 'https://abwaegen.de/brief/',
-        publisher: 'Abwägen',
-        note: `Primärquelle: ${src.label || ''}`
-      }, null, 2);
-    }
-    async function copy(text, btn) {
-      try { await navigator.clipboard.writeText(text); const old = btn.textContent; btn.textContent = 'Kopiert'; setTimeout(() => btn.textContent = old, 1200); }
-      catch { window.prompt('Kopieren:', text); }
-    }
-    function download(name, text) {
-      const a = document.createElement('a');
-      const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
-      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 500);
-    }
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-cite]');
-      if (!btn) return;
-      const item = byId[btn.dataset.id];
-      if (!item) return;
-      const kind = btn.dataset.cite;
-      if (kind === 'text') copy(asText(item), btn);
-      if (kind === 'bibtex') { copy(asBib(item), btn); download(`${item.id}.bib`, asBib(item)); }
-      if (kind === 'csl') { copy(asCsl(item), btn); download(`${item.id}.csl.json`, asCsl(item)); }
-    });
+  <section class="content" aria-labelledby="archiv-title">
+    <div class="section-index"><span>Archiv</span><span id="brief-count" aria-live="polite">{sorted.length} Einträge</span></div>
+    <h2 class="section-heading" id="archiv-title">Archiv</h2>
+    <div class="card brief-toolbar">
+      <div class="source-filters" aria-label="Filter">
+        <button type="button" class="compare-chip is-active" data-brief-filter="all" aria-pressed="true">Alle</button>
+        {categories.map((c) => <button type="button" class="compare-chip" data-brief-filter={c} aria-pressed="false">{catLabel(c)}</button>)}
+      </div>
+      <p class="small muted" style="margin-top:10px;">Kleine Anfragen werden gesammelt angezeigt (max. 3 pro Tag, gleich verteilt nach Fraktionen).</p>
+    </div>
 
-    // Archive filter + pagination
-    (() => {
-      const list = document.getElementById('brief-list');
-      if (!list) return;
-      const cards = Array.from(list.querySelectorAll('.brief-item'));
-      const topic = document.getElementById('brief-topic');
-      const month = document.getElementById('brief-month');
-      const sort = document.getElementById('brief-sort');
-      const reviewed = document.getElementById('brief-reviewed');
-      const reset = document.getElementById('brief-reset');
-      const count = document.getElementById('brief-count');
-      const empty = document.getElementById('brief-empty');
-      const pager = document.getElementById('brief-pagination');
-      const perPage = 6;
-      let page = 1;
+    <div class="stack" id="brief-archive">
+      {sorted.map((item) => (
+        <article class="card brief-card brief-archive-item" data-category={item.category || "meldung"}>
+          <div class="brief-card-top">
+            <span class="badge">{catLabel(item.category)}</span>
+            {item.faction ? <span class="badge">{item.faction}</span> : null}
+            {(item.aiDraft || String(item.status||'').includes('KI-Entwurf')) && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
+            <span class="small muted">{fmt(item.date)}</span>
+          </div>
+          <h3 style="margin:6px 0 8px 0;">{item.title}</h3>
+          <p><strong>Was ist passiert:</strong> {item.what || item.summary || "keine Angabe"}</p>
+          <p class="small"><strong>Warum relevant:</strong> {item.why || "keine Angabe"}</p>
+          {item.category === "abstimmung" && (
+            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "keine Angabe (im Quelltext nicht ausgewiesen)"}</p>
+          )}
+          <p class="small muted">Quelle: {item.sources?.[0]?.url ? <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a> : "keine Angabe"}{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p>
+        </article>
+      ))}
+    </div>
+  </section>
 
-      function apply() {
-        const t = topic?.value || '';
-        const m = month?.value || '';
-        const sVal = sort?.value || 'newest';
-        const rVal = reviewed?.value || '';
-        const filtered = cards.filter((card) => {
-          const tags = (card.getAttribute('data-tags') || '').split('|').filter(Boolean);
-          const okTopic = !t || tags.includes(t);
-          const okMonth = !m || card.getAttribute('data-month') === m;
-          const rv = card.getAttribute('data-reviewed');
-          const okReviewed = !rVal || (rVal === 'reviewed' ? rv === '1' : rv !== '1');
-          return okTopic && okMonth && okReviewed;
-        });
-        filtered.sort((a,b) => {
-          const da = a.getAttribute('data-date') || '';
-          const db = b.getAttribute('data-date') || '';
-          return sVal === 'oldest' ? da.localeCompare(db) : db.localeCompare(da);
-        });
-
-        const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-        if (page > totalPages) page = totalPages;
-        const start = (page - 1) * perPage;
-        const visible = new Set(filtered.slice(start, start + perPage));
-
-        cards.forEach((card) => { card.hidden = !visible.has(card); });
-        // keep DOM order stable for accessibility by appending in sorted order
-        filtered.forEach((card) => list.appendChild(card));
-
-        // Month group headings: show only when a visible card follows in same group
-        const groups = [...list.querySelectorAll('[data-month-group]')];
-        groups.forEach((g) => { g.hidden = true; });
-        groups.forEach((g) => {
-          const mGroup = g.getAttribute('data-month-group');
-          let next = g.nextElementSibling;
-          let hasVisible = false;
-          while (next && !next.hasAttribute('data-month-group')) {
-            if (next.classList && next.classList.contains('brief-item') && !next.hidden) { hasVisible = true; break; }
-            next = next.nextElementSibling;
-          }
-          g.hidden = !hasVisible;
-        });
-
-        if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'Eintrag' : 'Einträge');
-        if (empty) empty.hidden = filtered.length !== 0;
-
-        if (pager) {
-          pager.innerHTML = '';
-          if (totalPages > 1) {
-            const makeBtn = (label, p, opts={}) => {
-              const b = document.createElement('button');
-              b.type = 'button';
-              b.className = 'page-btn' + (opts.active ? ' is-active' : '');
-              b.textContent = label;
-              b.disabled = !!opts.disabled;
-              if (opts.active) b.setAttribute('aria-current', 'page');
-              b.addEventListener('click', () => { page = p; apply(); list.scrollIntoView({block:'start', behavior:'smooth'}); });
-              return b;
-            };
-            pager.appendChild(makeBtn('Zurück', Math.max(1, page - 1), {disabled: page === 1}));
-            for (let i = 1; i <= totalPages; i++) pager.appendChild(makeBtn(String(i), i, {active: i === page}));
-            pager.appendChild(makeBtn('Weiter', Math.min(totalPages, page + 1), {disabled: page === totalPages}));
-          }
-        }
+  <script>
+    const buttons = Array.from(document.querySelectorAll('[data-brief-filter]'));
+    const items = Array.from(document.querySelectorAll('.brief-archive-item'));
+    const count = document.getElementById('brief-count');
+    let active = 'all';
+    function apply() {
+      let n = 0;
+      for (const el of items) {
+        const ok = active === 'all' || el.getAttribute('data-category') === active;
+        el.hidden = !ok;
+        if (ok) n++;
       }
-
-      [topic, month, sort, reviewed].forEach((el) => el?.addEventListener('change', () => { page = 1; apply(); }));
-      reset?.addEventListener('click', () => { if(topic) topic.value=''; if(month) month.value=''; if(sort) sort.value='newest'; if(reviewed) reviewed.value=''; page=1; apply(); });
+      if (count) count.textContent = n + ' Einträge';
+    }
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      active = btn.getAttribute('data-brief-filter') || 'all';
+      buttons.forEach(b => { const on = b.getAttribute('data-brief-filter') === active; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
       apply();
-    })();
+    }));
   </script>
 </Base>

@@ -68,7 +68,7 @@ function splitSentences(text) {
     .replace(/\b(\d{1,2})\./g, '$1<dot>')
     .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art|bzw|ca|vgl)\./gi, '$1<dot>');
   return safe
-    .split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"„(])/)
+    .split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"\(])/)
     .map((s) => s.replace(/<dot>/g, '.').trim())
     .filter(Boolean);
 }
@@ -77,7 +77,6 @@ function clampToSentences(text, max = 3, maxChars = 420) {
   const sentences = splitSentences(text);
   let out = sentences.length === 0 ? String(text || '').trim() : sentences.slice(0, max).join(' ');
   if (out.length > maxChars) {
-    // Try to cut at sentence boundary within limit
     const parts = splitSentences(out);
     out = '';
     for (const p of parts) {
@@ -145,7 +144,7 @@ function stripBiasPhrases(text) {
   return s;
 }
 
-function extractiveFallbackSummary(sourceText, maxSentences = 3) {
+function extractiveFallbackSummary(sourceText, maxSentences = 2) {
   const cleaned = normalizeForMatch(sourceText);
   const sentences = splitSentences(cleaned);
   if (sentences.length === 0) return cleaned.slice(0, 280);
@@ -157,6 +156,43 @@ function extractiveFallbackSummary(sourceText, maxSentences = 3) {
   }
   const out = (picked.length ? picked : sentences.slice(0, maxSentences)).slice(0, maxSentences).join(' ');
   return out.trim();
+}
+
+export function detectCategory(title = '', description = '', url = '') {
+  const t = `${title} ${description} ${url}`.toLowerCase();
+  if (/kleine anfrage/.test(t)) return 'kleine-anfrage';
+  if (/abstimm|namentlich|angenommen|abgelehnt|beschlossen/.test(t)) return 'abstimmung';
+  if (/gesetz|gesetzentwurf|verabschied|beschluss/.test(t)) return 'gesetz';
+  if (/regierung|bundeskabinett|minister|bundesregierung/.test(t)) return 'regierung';
+  if (/debatte|plenum|beratung|erste lesung|zweite lesung|dritte lesung/.test(t)) return 'debatte';
+  return 'meldung';
+}
+
+export function detectFaction(title = '', description = '') {
+  const t = `${title} ${description}`.toLowerCase();
+  const map = [
+    ['AfD', /\bafd\b|afd-fraktion|alternative für deutschland/i],
+    ['SPD', /\bspd\b|spd-fraktion|sozialdemokrat/i],
+    ['CDU/CSU', /\bcdu\b|\bcsu\b|union|cdu\/csu|unionsfraktion/i],
+    ['Bündnis 90/Die Grünen', /grüne|gruene|bündnis 90/i],
+    ['Die Linke', /\bdie linke\b|linksfraktion|gruppe die linke/i],
+    ['FDP', /\bfdp\b/i],
+    ['BSW', /\bbsw\b|sahra wagenknecht/i],
+    ['fraktionslos', /fraktionslos/i],
+  ];
+  for (const [name, re] of map) if (re.test(t)) return name;
+  return null;
+}
+
+function relevanceFor(category) {
+  switch (category) {
+    case 'gesetz': return 'Kann verbindliche Regeln ändern, wenn das Verfahren abgeschlossen wird.';
+    case 'abstimmung': return 'Zeigt, wie über einen konkreten Antrag oder eine Vorlage entschieden wurde.';
+    case 'regierung': return 'Kann politische Umsetzung oder Verwaltungspraxis beeinflussen.';
+    case 'debatte': return 'Zeigt, welche Themen im Parlament beraten werden.';
+    case 'kleine-anfrage': return 'Kleine Anfrage: Die Regierung liefert Informationen auf Anfrage einer Fraktion.';
+    default: return 'Offizielle Parlamentsmeldung mit möglicher politischer Relevanz.';
+  }
 }
 
 export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
@@ -179,6 +215,9 @@ export async function summarizeItem(item, feed, env = {}) {
   const sourceText = normalizeForMatch(`${item.title || ''}. ${item.description || ''}`);
   if (!sourceText || sourceText.length < 20) return { ok: false, reason: 'Quelltext zu kurz' };
 
+  const category = detectCategory(item.title || '', item.description || '', item.link || '');
+  const faction = detectFaction(item.title || '', item.description || '');
+
   let summary = null;
   let mode = 'extractive-fallback';
 
@@ -192,17 +231,17 @@ export async function summarizeItem(item, feed, env = {}) {
   }
 
   if (!summary) {
-    summary = extractiveFallbackSummary(sourceText, 3);
+    summary = extractiveFallbackSummary(sourceText, 2);
     mode = 'extractive-fallback';
   }
 
-  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 3, 420);
+  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 2, 360);
   if (!summary) return { ok: false, reason: 'Leere Zusammenfassung' };
 
   const grounded = summaryIsGrounded(summary, sourceText);
   if (!grounded.ok) {
     if (mode !== 'extractive-fallback') {
-      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 3), 3, 420);
+      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 2), 2, 360);
       const gf = summaryIsGrounded(fallback, sourceText);
       if (fallback && gf.ok) { summary = fallback; mode = 'extractive-fallback-after-ai-reject'; }
       else return { ok: false, reason: grounded.reason };
@@ -212,20 +251,34 @@ export async function summarizeItem(item, feed, env = {}) {
   }
 
   const date = item.date || new Date().toISOString().slice(0, 10);
+  const aiUsed = mode === 'workers-ai-binding';
+  const tags = [feed.tag, 'Automatisch'];
+  if (category === 'kleine-anfrage') tags.push('Kleine Anfrage');
+  if (category === 'abstimmung') tags.push('Abstimmung');
+  if (category === 'gesetz') tags.push('Gesetz');
+  if (category === 'regierung') tags.push('Regierung');
+  if (category === 'debatte') tags.push('Debatte');
+  if (faction) tags.push(faction);
+  if (aiUsed) tags.push('KI-Entwurf');
+
   return {
     ok: true,
     entry: {
       id: `auto-${slug(item.link || item.title).slice(0, 60)}`,
       date,
       title: item.title || 'Meldung',
+      what: summary,
+      why: relevanceFor(category),
       summary,
-      why: 'Offizielle Parlamentsquelle. Zusammenfassung ist ein KI-Entwurf und muss mit der Originalmeldung geprüft werden.',
-      status: 'KI-Entwurf (quellenbasiert)',
+      category,
+      faction: faction || null,
+      vote: category === 'abstimmung' ? { status: 'keine Angabe', byFaction: [] } : null,
+      status: aiUsed ? 'KI-Entwurf (quellenbasiert)' : 'Quellenbasiert (Auszug)',
       lastChecked: date,
       sources: [{ label: feed.sourceLabel, url: item.link, date }],
-      tags: [feed.tag, 'Automatisch', 'KI-Entwurf'],
+      tags,
       auto: true,
-      aiDraft: true,
+      aiDraft: aiUsed,
       aiMode: mode,
     }
   };
