@@ -1,0 +1,239 @@
+---
+import Base from "../../layouts/Base.astro";
+import parties from "../../data/parties.json";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+import btw from "../../data/btw2025.json";
+import landtagswahlen from "../../data/landtagswahlen.json";
+
+export function getStaticPaths() {
+  return parties.map((p) => ({ params: { id: p.id }, props: { party: p } }));
+}
+
+const { party: p } = Astro.props;
+const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"]};
+const noData = "keine Angabe";
+function btwFor(id) {
+  if (id === "cdu-csu") {
+    const v = btw.national?.["CDU/CSU"];
+    return { national: (typeof v === "number" ? +v.toFixed(1) : null), byState: (btw.states||[]).map(s => {
+      const cdu = s.results?.CDU; const csu = s.results?.CSU;
+      const has = (typeof cdu === "number") || (typeof csu === "number");
+      return { state: s.name, value: has ? +(((typeof cdu === "number"?cdu:0) + (typeof csu === "number"?csu:0)).toFixed(1)) : null };
+    }) };
+  }
+  const keys = btwKeyMap[id] || [];
+  let national = null;
+  if (keys.length) {
+    let found = false; let sum = 0;
+    for (const k of keys) { const v = btw.national?.[k]; if (typeof v === "number") { found = true; sum += v; } }
+    national = found ? +sum.toFixed(1) : null;
+  }
+  const byState = (btw.states||[]).map(s => {
+    let found = false; let sum = 0;
+    for (const k of keys) { const v = (s.results||{})[k]; if (typeof v === "number") { found = true; sum += v; } }
+    return { state: s.name, value: found ? +sum.toFixed(1) : null };
+  });
+  return { national, byState };
+}
+const r = btwFor(p.id);
+const maxState = Math.max(1, ...r.byState.map(x => typeof x.value === "number" ? x.value : 0));
+const prog = (programmeSummary?.parties || []).find((x) => x.id === p.id);
+const topics = (programmeSummary?.topics || []).map(t => ({ id: t.id, label: t.label, t: (prog?.topics||{})[t.id] }));
+const landtagRows = (landtagswahlen || []).map((row) => ({
+  state: row.state,
+  date: row.date,
+  url: row.officialUrl,
+  entry: (row.parties || []).find((x) => x.id === p.id) || null,
+}));
+const monogram = (p.short || p.name || "").trim().slice(0,4).toUpperCase();
+const fmt = (v) => (typeof v === "number" ? v.toFixed(1).replace(".", ",") + " %" : noData);
+---
+<Base title={`${p.name} - Abwägen`} description={`Parteiprofil ${p.name}: Überblick, Programmauszug nach Themen, Wahlergebnisse und Bilanz.`} active="parteien">
+  <section class="page-hero">
+    <p class="kicker"><a class="inline" href="/parteien/">Parteien</a> / Profil</p>
+    <div class="party-profile-head">
+      <span class="party-monogram party-monogram-lg" aria-hidden="true">{monogram}</span>
+      <div>
+        <h1>{p.name}</h1>
+        <p class="dek">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
+      </div>
+    </div>
+    <div class="page-meta">
+      <span class="badge">Bundestag (Zweitstimme BTW 2025): {fmt(r.national)}</span>
+      <span class="badge">Gleiches Layout für alle Parteien</span>
+      {p.website ? <a class="chip-link" href={p.website} target="_blank" rel="noopener noreferrer">Offizielle Website</a> : <span class="badge warn">Website: {noData}</span>}
+      {p.programUrl ? <a class="chip-link" href={p.programUrl} target="_blank" rel="noopener noreferrer">Programmquelle</a> : <span class="badge warn">Programm: {noData}</span>}
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="Parteiprofil">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-ueberblick" id="tabbtn-ueberblick" data-tab="ueberblick">Überblick</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-programm" id="tabbtn-programm" data-tab="programm" tabindex="-1">Programm nach Themen</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-wahlen" id="tabbtn-wahlen" data-tab="wahlen" tabindex="-1">Wahlergebnisse</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-bilanz" id="tabbtn-bilanz" data-tab="bilanz" tabindex="-1">Bilanz</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-ueberblick" aria-labelledby="tabbtn-ueberblick">
+        <div class="stack">
+          <div class="card">
+            <h2>Überblick</h2>
+            <p>{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
+            <div class="kv-list">
+              <div><span>Programmtitel</span><b>{prog?.programTitle || p.program || noData}</b></div>
+              <div><span>Programmjahr</span><b>{prog?.programYear || noData}</b></div>
+              <div><span>Quelle / Datei</span><b>{prog?.programFile || noData}</b></div>
+              <div><span>Abruf / Stand</span><b>{prog?.retrievedAt || p.sourceDate || noData}</b></div>
+            </div>
+            {p.sourceWarning && <p class="small note-warn" style="margin-top:12px;">Hinweis zur Quelle: {p.sourceWarning}</p>}
+          </div>
+
+          {p.verfassungsschutz && (
+            <div class="card notice notice-vs">
+              <h3>Einordnung / Verfassungsschutz</h3>
+              <p style="margin:0 0 6px 0;"><span class="badge warn">Verfassungsschutz: {p.verfassungsschutz.status}</span> <span class="small muted">{p.verfassungsschutz.level}{p.verfassungsschutz.date ? " · Stand: " + p.verfassungsschutz.date : ""}</span></p>
+              <p class="small" style="margin:0;">{p.verfassungsschutz.summary}</p>
+              <p class="small muted" style="margin:8px 0 0 0;">Quelle: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a>{p.verfassungsschutz.sourceDate ? " (" + p.verfassungsschutz.sourceDate + ")" : ""}</p>
+            </div>
+          )}
+
+          {Array.isArray(p.controversies) && p.controversies.length > 0 && (
+            <div class="card">
+              <h3>Kritische Aussagen / Kontroversen (mit Quelle)</h3>
+              <div class="stack" style="gap:10px; margin-top:10px;">
+                {p.controversies.map((c) => (
+                  <div class="notice" style="margin:0;">
+                    <p style="margin:0 0 6px 0;"><strong>{c.title}</strong> {c.status ? <span class="badge warn">{c.status}</span> : null}</p>
+                    <p class="small" style="margin:0;">{c.summary}</p>
+                    <p class="small muted" style="margin:8px 0 0 0;">Quelle: <a class="inline" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">{c.sourceLabel}</a>{c.sourceDate ? " (" + c.sourceDate + ")" : ""}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-programm" aria-labelledby="tabbtn-programm" hidden>
+        <div class="card">
+          <h2>Programm nach Themen</h2>
+          <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht „Nicht behandelt“ oder „keine Angabe“.</p>
+          <p class="small muted">Spalten „Machbarkeit“, „Kritik“ und „Faktencheck“ sind noch nicht als belegte Datensätze hinterlegt und werden deshalb als „keine Angabe“ gezeigt.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label={`Programm nach Themen: ${p.name}`}>
+            <table class="program-table">
+              <thead><tr><th scope="col">Thema</th><th scope="col">Position (Auszug)</th><th scope="col">Kosten / Finanzierung</th><th scope="col">Machbarkeit</th><th scope="col">Kritik</th><th scope="col">Faktencheck</th><th scope="col">Quelle</th></tr></thead>
+              <tbody>
+                {topics.map((row) => {
+                  const st = (row.t?.statements || []);
+                  const pos = st.length ? st.map((x) => x.text).join(" ") : (row.t?.status === "Nicht behandelt" ? "Nicht behandelt im extrahierten Programmtext." : noData);
+                  const fin = st.length ? (st.map((x) => x.financing).find((x) => x && x !== "nicht beziffert") || "nicht beziffert") : "nicht beziffert";
+                  const src = st[0]?.source ? st[0].source : (p.programUrl || null);
+                  const srcLabel = st[0]?.sourceLabel || p.program || p.name;
+                  const srcDate = st[0]?.sourceDate || p.sourceDate || "";
+                  return (
+                    <tr>
+                      <th scope="row">{row.label}</th>
+                      <td>{pos}</td>
+                      <td>{fin}</td>
+                      <td><span class="muted">{noData}</span></td>
+                      <td><span class="muted">{noData}</span></td>
+                      <td><span class="muted">{noData}</span></td>
+                      <td>{src ? <a class="inline" href={src} target="_blank" rel="noopener noreferrer">{srcLabel}</a> : <span class="muted">{noData}</span>}{srcDate ? <span class="small muted"> ({srcDate})</span> : ""}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-wahlen" aria-labelledby="tabbtn-wahlen" hidden>
+        <div class="stack">
+          <div class="card">
+            <h2>Wahlergebnisse (Bundestagswahl 2025)</h2>
+            <p class="small muted">Zweitstimmen. Quelle: {btw.meta?.sourceLabel || "Bundeswahlleiterin"} ({btw.meta?.sourceDate || "2025-02-23"}). {btw.meta?.sourceUrl ? <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">amtliches Ergebnis</a> : ""}</p>
+            <div class="result-bars" aria-label="Wahlergebnisse als Balken">
+              <div class="result-bar-row">
+                <span class="result-bar-label">Bund (Zweitstimme)</span>
+                <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${Math.max(0, Math.min(100, (r.national || 0)))}%`}></i></div>
+                <span class="result-bar-value">{fmt(r.national)}</span>
+              </div>
+              {r.byState.map((s) => (
+                <div class="result-bar-row">
+                  <span class="result-bar-label">{s.state}</span>
+                  <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%`}></i></div>
+                  <span class="result-bar-value">{fmt(s.value)}</span>
+                </div>
+              ))}
+            </div>
+            <p class="small muted" style="margin-top:10px;">Hinweis: Für die Union wird CDU/CSU bundesweit zusammengefasst; auf Landesebene CSU nur in Bayern, CDU sonst.</p>
+          </div>
+
+          <div class="card">
+            <h3>Landtagswahlen (letzte verfügbare Angabe im Datensatz)</h3>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahl-Ergebnisse">
+              <table>
+                <thead><tr><th scope="col">Bundesland</th><th scope="col">Wahl</th><th scope="col">Ergebnis</th><th scope="col">Quelle</th></tr></thead>
+                <tbody>
+                  {landtagRows.map((row) => (
+                    <tr>
+                      <td>{row.state}</td>
+                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : noData}</td>
+                      <td>{row.entry ? (typeof row.entry.resultPercent === "number" ? row.entry.resultPercent.toFixed(1).replace(".", ",") + " %" : "nicht angetreten / keine Angabe") : "keine Angabe"}</td>
+                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">Landeswahlleiter</a> : <span class="muted">{noData}</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted" style="margin-top:10px;">Die zentrale Übersicht aller Landtagswahlen steht auf <a class="inline" href="/wahlen/">/wahlen</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-bilanz" aria-labelledby="tabbtn-bilanz" hidden>
+        <div class="card">
+          <h2>Bilanz</h2>
+          <p class="muted">Kommt später. Hier werden belegte Regierungs-/Oppositionsbilanzen mit Quellen ergänzt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Simple tabs (no external deps)
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+    const activate = (id, focus = false) => {
+      for (const b of buttons) {
+        const on = b.getAttribute('data-tab') === id;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      }
+      for (const p of panels) {
+        const on = p.id === 'tab-' + id;
+        p.hidden = !on;
+      }
+      try { history.replaceState(null, '', '#' + id); } catch {}
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => activate(b.getAttribute('data-tab') || 'ueberblick')));
+    root.addEventListener('keydown', (e) => {
+      const i = buttons.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = buttons[(i + dir + buttons.length) % buttons.length];
+        activate(next.getAttribute('data-tab') || 'ueberblick', true);
+      }
+    });
+    const hash = (location.hash || '').replace('#','');
+    if (hash && buttons.some(b => b.getAttribute('data-tab') === hash)) activate(hash);
+  });
+</script>
