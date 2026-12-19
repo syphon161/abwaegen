@@ -151,7 +151,7 @@ Meldung erstellen: [GitHub Issues](https://github.com/syphon161/abwaegen/issues)
 
 Danke an die Mitwirkenden, deren Beiträge in das Projekt eingeflossen sind:
 
-- [@Vibes-repos](https://github.com/Vibes-repos) für Beiträge aus [PR #10](https://github.com/syphon161/abwaegen/pull/10) (SEO/Meta-Verbesserungen, strukturierte Daten, Sitemap/Robots, Zitat-Button/Sharing-Verbesserungen, PWA-/Icon-Anpassungen; selektiv in `main` übernommen)
+- [@silasnetwin](https://github.com/silasnetwin) für Beiträge aus [PR #10](https://github.com/syphon161/abwaegen/pull/10) (SEO/Meta-Verbesserungen, strukturierte Daten, Sitemap/Robots, Zitat-Button/Sharing-Verbesserungen, PWA-/Icon-Anpassungen; selektiv in `main` übernommen)
 
 ## Lizenz
 
