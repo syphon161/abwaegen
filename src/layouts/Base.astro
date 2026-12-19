@@ -377,6 +377,22 @@ const structuredData = {
   </nav>
   </div>
   <main id="main">
+    {breadcrumbItems.length > 1 && (
+      <nav class="breadcrumbs" aria-label={lang==='de' ? 'Brotkrumen' : lang==='fr' ? "Fil d'Ariane" : lang==='tr' ? 'Gezinti yolu' : lang==='es' ? 'Migas de pan' : lang==='it' ? 'Percorso' : lang==='pl' ? 'Okruszki' : 'Breadcrumb'}>
+        <ol class="breadcrumbs-list">
+          {breadcrumbItems.map((item, i) => {
+            const href = new URL(item.item).pathname;
+            const isLast = i === breadcrumbItems.length - 1;
+            return (
+              <li class="breadcrumbs-item">
+                {isLast ? <span aria-current="page">{item.name}</span> : <a href={href}>{item.name}</a>}
+                {!isLast && <span class="breadcrumbs-sep" aria-hidden="true">/</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    )}
     <slot />
   </main>
   <nav class="mobile-tabbar" aria-label={t.navLabel}>
