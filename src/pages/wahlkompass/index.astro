@@ -36,7 +36,7 @@ import compass from "../../data/compass.json";
       </details>
       {compass.questions.map((q, i) => (
         <fieldset class="compass-q">
-          <legend class="small muted">Frage {i + 1} ┬À {q.topic}</legend>
+          <legend class="small muted">Frage {i + 1} · {q.topic}</legend>
           <p id={`label-${q.id}`}>{q.text}</p>
           <div class="scale" role="radiogroup" aria-labelledby={`label-${q.id}`}>
             {compass.scale.map((s) => (
