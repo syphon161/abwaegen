@@ -5,6 +5,7 @@ import btw from "../data/btw2025.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import landesData from "../data/landesparteien.json";
 import topicsData from "../data/topics.json";
+import programmeSummary from "../../data/programme-zusammenfassung.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
@@ -39,6 +40,40 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
       <strong>Wichtig:</strong> Kurzfassungen sind Einstieg, keine Bewertung und kein Ersatz fürs Programm. Kosten/Finanzierung sind oft nur teilweise beziffert - wo unklar, steht das ausdrücklich dabei. Prüfe die Primärquelle.
       <br /><br />
       <strong>Kriterium für Kleinparteien:</strong> aufgenommen wurden Parteien, die mindestens 0,5 % bei mindestens einer Landtagswahl erreicht haben (oder darüber). Historisch verbotene Parteien (z. B. KPD, verboten 1956) werden nicht als wählbare Option geführt. Für einzelne Kleinparteien können Quellenlage/Programmtiefe dünner sein - das wird offen angezeigt.
+    </div>
+  </section>
+
+  <section class="content">
+    <h2 class="section-title">Programm-Zusammenfassungen (KI-Entwurf)</h2>
+    <div class="notice">
+      <p><strong>KI-Entwurf.</strong> Automatisch aus Programmtexten in <code>data/programme</code> erzeugt (Modell: {programmeSummary?.meta?.model || "-"}, Stand: {programmeSummary?.meta?.generatedAt?.slice(0,10) || "-"}). Gleicher Prompt, gleiches Schema und gleiche Maximallänge für alle Parteien.</p>
+      <p class="small muted" style="margin-top:8px;">Regel: Jede Aussage braucht eine Seitenangabe im Originalprogramm. Aussagen ohne Seitenangabe werden verworfen. Wenn ein Thema im Programm nicht vorkommt, steht „Nicht behandelt“.</p>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      {(programmeSummary?.parties || []).map((p) => (
+        <details class="card" style="padding:16px;">
+          <summary style="cursor:pointer; font-weight:600;">{p.name} <span class="badge" style="margin-left:8px;">{p.status === 'verarbeitet' ? 'KI-Entwurf' : 'Keine Programmdatei'}</span></summary>
+          <p class="small muted" style="margin-top:10px;">Quelle/Datei: {p.programFile ? <code>{p.programFile}</code> : 'Keine Datei in data/programme gefunden.'}</p>
+          {p.note && <p class="small muted">{p.note}</p>}
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="tbl">
+              <thead><tr><th>Thema</th><th>Zusammenfassung (mit Seitenangabe)</th></tr></thead>
+              <tbody>
+                {Object.values(p.topics || {}).map((t) => (
+                  <tr>
+                    <td>{t.label}</td>
+                    <td>
+                      {t.status === 'Nicht behandelt' || !(t.statements || []).length
+                        ? <span class="muted">Nicht behandelt</span>
+                        : <ul style="margin:0; padding-left:18px;">{t.statements.map((s) => <li>{s.text}</li>)}</ul>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ))}
     </div>
   </section>
 
