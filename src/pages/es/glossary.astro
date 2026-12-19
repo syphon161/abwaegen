@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import glossary from "../../data/glossary.json";
+const lang = "es";
+const sourceLabel = "Fuente";
+---
+<Base lang="es" title="Glosario - Abwägen" description="Explicaciones breves y neutrales de términos políticos. Con fuentes." active="methodik" altDe="/glossar/" altEn="/en/glossary/">
+  <section class="page-hero">
+    <p class="kicker">Términos</p>
+    <h1>Glosario.<br><em>Explicado de forma simple.</em></h1>
+    <p class="dek">Explicaciones breves y neutrales de términos políticos. Sin valoración, con fuentes verificables.</p>
+  </section>
+  <section class="content">
+    <div class="stack">
+      {glossary.map((entry) => (
+        <article class="card" id={entry.id}>
+          <h2 style="margin-bottom:8px;">{entry.term[lang] || entry.term.de}</h2>
+          <p style="margin:0;">{entry.def[lang] || entry.def.de}</p>
+          <p class="small muted" style="margin-top:10px;">{sourceLabel}: <a class="inline" href="/es/method/">Metodología</a></p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

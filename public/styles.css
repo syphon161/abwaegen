@@ -229,3 +229,7 @@ main:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
   .compare-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
   .compare-col{break-inside:avoid;page-break-inside:avoid}
 }
+
+/* Glossary */
+.glossary-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:2px}
+.glossary-link:hover{color:var(--color-accent)}
