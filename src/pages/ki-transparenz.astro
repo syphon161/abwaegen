@@ -1,26 +1,45 @@
 ---
 import Base from "../layouts/Base.astro";
+import programmeSummary from "../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base title="KI-Transparenz - Abwägen" description="Wie Abwägen KI einsetzt und kennzeichnet.">
+<Base title="KI-Transparenz - Abwägen" description="Wie Abwägen KI einsetzt: Modelle, Zwecke, Prüfregeln und Fehler melden.">
   <section class="page-hero">
     <p class="kicker">Grundlage</p>
     <h1>KI-Transparenz.</h1>
-    <p class="dek">KI kann bei Entwürfen helfen. Verantwortung, Einordnung und Veröffentlichung bleiben an Quellenprüfung gebunden.</p>
+    <p class="dek">KI kann Entwürfe vorbereiten. Veröffentlichung und Einordnung bleiben an Quellenprüfung gebunden.</p>
   </section>
+
   <section class="content prose">
-    <h2>Regel</h2>
-    <p>KI-unterstützte Entwürfe werden als <span class="badge warn">KI-Entwurf</span> gekennzeichnet. Veröffentlicht werden Inhalte nur mit nachvollziehbarer Primärquelle.</p>
-    <h2>Wo KI helfen darf</h2>
+    <h2>Kennzeichnung</h2>
+    <p>KI-unterstützte Texte werden sichtbar als <span class="badge warn">KI-Entwurf</span> gekennzeichnet und verlinken auf diese Seite. KI-Entwürfe sind keine Wahlempfehlung und kein Ersatz für die Originalquelle.</p>
+
+    <h2>Welche Modelle genutzt werden</h2>
     <ul>
-      <li>Strukturierung von langen Dokumenten (als Entwurf, vor Prüfung).</li>
-      <li>Sprachliche Glättung ohne Bedeutungsänderung (als Entwurf, vor Prüfung).</li>
-      <li>Technische Hilfen bei Code/Build.</li>
+      <li><strong>Daily Brief (Zusammenfassung):</strong> Cloudflare Workers AI Binding (<code>{model}</code>) im Cron-Worker, wenn konfiguriert. Optionaler REST-Fallback über Cloudflare Workers AI (gleiches Modell) nur mit Env-Secret. Ohne AI läuft ein regelbasierter extraktiver Fallback (nur Quelltext).</li>
+      <li><strong>Programm-Zusammenfassungen:</strong> Skript <code>scripts/summarize-programme.mjs</code> (Standardmodell: <code>{model}</code>, Stand im Datensatz: {generatedAt}). Ohne Programmtext/PDF-Seitenbezug werden keine Aussagen erfunden; Themen werden als „Nicht behandelt“ markiert.</li>
     </ul>
-    <h2>Wo KI nicht entscheidet</h2>
+
+    <h2>Wofür KI genutzt wird</h2>
     <ul>
-      <li>Keine Wahlempfehlung.</li>
-      <li>Keine Bewertung von Parteien ohne Beleg.</li>
-      <li>Keine Veröffentlichung ohne Quellenprüfung.</li>
+      <li><strong>Daily Brief:</strong> kurze neutrale Zusammenfassung offizieller Meldungen (z. B. Bundestag-RSS) in maximal 3 Sätzen.</li>
+      <li><strong>Programm-Zusammenfassungen:</strong> thematische Kurz-Zusammenfassungen von Programmtexten (8 Wahlkompass-Themen) als Entwurf.</li>
+      <li><strong>Nicht:</strong> keine Wahlempfehlung, keine Bewertung ohne Beleg, keine automatische Veröffentlichung ohne Quellen-/Regelprüfung.</li>
     </ul>
+
+    <h2>Prüfregeln (automatisch)</h2>
+    <ul>
+      <li><strong>Quellbindung:</strong> Brief-Zusammenfassungen nur aus dem Quelltext; keine erfundenen Zahlen/Namen. Aussagen mit nicht im Quelltext vorkommenden Zahlen/Namen werden verworfen.</li>
+      <li><strong>Programm-Seitenangabe:</strong> jede Programmaussage braucht eine Seitenangabe (<code>S. &lt;n&gt;</code>). Aussagen ohne verifizierte Seitenangabe werden verworfen.</li>
+      <li><strong>Neutralität/Format:</strong> keine wertenden Wörter (Liste: <code>data/bias-woerter.json</code>), gleicher Rahmen pro Partei/Thema, gleiche Limits.</li>
+      <li><strong>Lücken sichtbar:</strong> fehlt ein Thema im Programmtext, steht „Nicht behandelt“ statt einer erfundenen Aussage.</li>
+      <li><strong>Build-Check:</strong> <code>npm run check:ki</code> / Build schlägt bei Verstößen mit klarer Liste fehl.</li>
+    </ul>
+
+    <h2>Fehler melden</h2>
+    <p>Fehler, fehlende Quellen oder mögliche Verzerrungen bitte öffentlich melden (mit Seitenlink, kurzer Beschreibung und besserer Primärquelle, wenn vorhanden):</p>
+    <p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issue erstellen</a></p>
+    <p class="small muted">Korrekturen werden nachvollziehbar im Repo/Changelog dokumentiert.</p>
   </section>
 </Base>
