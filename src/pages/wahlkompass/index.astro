@@ -151,7 +151,7 @@ const allParties = compass.parties;
             <div class="small muted">Partei: ${esc(d.partyLabel)}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
             <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'keine Angabe')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
           </li>`;
-        const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h4>${esc(title)} (${arr.length})</h4><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
+        const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
         return `
         <div class="card" style="padding:18px;">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;">
@@ -292,3 +292,4 @@ const allParties = compass.parties;
     });
   </script>
 </Base>
+

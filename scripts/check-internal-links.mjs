@@ -19,7 +19,11 @@ function extractLinks(html) {
   const out = [];
   const re = /\b(?:href|src)=["']([^"'#]+)(?:#[^"']*)?["']/g;
   let m;
-  while ((m = re.exec(html)) !== null) out.push(m[1]);
+  while ((m = re.exec(html)) !== null) {
+    const raw = m[1];
+    if (raw.includes('${')) continue; // template placeholder in client-side JS
+    out.push(raw);
+  }
   return out;
 }
 

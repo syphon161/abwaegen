@@ -15,16 +15,17 @@ const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
     <h2>Kennzeichnung</h2>
     <p>KI-unterstützte Texte werden sichtbar als <span class="badge warn">KI-Entwurf</span> gekennzeichnet und verlinken auf diese Seite. KI-Entwürfe sind keine Wahlempfehlung und kein Ersatz für die Originalquelle.</p>
 
-    <h2>Welche Modelle genutzt werden</h2>
+    <h2>Wo KI genutzt wird (und wo nicht)</h2>
     <ul>
-      <li><strong>Daily Brief (Zusammenfassung):</strong> Cloudflare Workers AI Binding (<code>{model}</code>) im Cron-Worker, wenn konfiguriert. Optionaler REST-Fallback über Cloudflare Workers AI (gleiches Modell) nur mit Env-Secret. Ohne AI läuft ein regelbasierter extraktiver Fallback (nur Quelltext).</li>
+      <li><strong>Daily Brief (Zusammenfassung):</strong> Cloudflare Workers AI Binding (<code>{model}</code>) im Cron-Worker, wenn konfiguriert. Optionaler REST-Fallback über Cloudflare Workers AI (gleiches Modell) nur mit Env-Secret. Ohne AI läuft ein regelbasierter extraktiver Fallback (nur Quelltext). „KI-Entwurf“ wird nur angezeigt, wenn tatsächlich KI verwendet wurde.</li>
       <li><strong>Programm-Zusammenfassungen:</strong> Skript <code>scripts/summarize-programme.mjs</code> (Standardmodell: <code>{model}</code>, Stand im Datensatz: {generatedAt}). Ohne Programmtext/PDF-Seitenbezug werden keine Aussagen erfunden; Themen werden als „Nicht behandelt“ markiert.</li>
+      <li><strong>Wahlkompass, Swiper, Aussagen, Versprechen-Tracker:</strong> keine KI-generierten Bewertungen oder Empfehlungen. Diese Features arbeiten regelbasiert mit statischen, quellenbelegten Daten; Auswertungen passieren lokal im Browser.</li>
     </ul>
 
     <h2>Wofür KI genutzt wird</h2>
     <ul>
-      <li><strong>Daily Brief:</strong> kurze neutrale Zusammenfassung offizieller Meldungen (z. B. Bundestag-RSS) in maximal 3 Sätzen.</li>
-      <li><strong>Programm-Zusammenfassungen:</strong> thematische Kurz-Zusammenfassungen von Programmtexten (8 Wahlkompass-Themen) als Entwurf.</li>
+      <li><strong>Daily Brief:</strong> kurze neutrale Zusammenfassung offizieller Meldungen in wenigen Sätzen (nur aus Quelltext).</li>
+      <li><strong>Programm-Zusammenfassungen:</strong> thematische Kurz-Zusammenfassungen von Programmtexten (Wahlkompass-Themen) als Entwurf.</li>
       <li><strong>Nicht:</strong> keine Wahlempfehlung, keine Bewertung ohne Beleg, keine automatische Veröffentlichung ohne Quellen-/Regelprüfung.</li>
     </ul>
 

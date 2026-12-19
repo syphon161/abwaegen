@@ -10,14 +10,26 @@ import Base from "../layouts/Base.astro";
   <section class="content prose">
     <h2>Grundsatz</h2>
     <p>Keine Werbung, kein Tracking, keine Analyse-Tracker, keine Konto-Pflicht.</p>
+
     <h2>Beim Besuch der Website</h2>
     <p>Beim Aufruf werden technisch notwendige Verbindungsdaten durch den Hosting-/CDN-Anbieter verarbeitet (z. B. IP-Adresse, Zeitpunkt, angeforderte Ressource, User-Agent), um die Seite auszuliefern und abzusichern. Die konkrete Verarbeitung hängt vom Betreiber/Hosting ab und sollte vom Betreiber ergänzt werden.</p>
+
     <h2>Lokale Speicherung im Browser</h2>
-    <p>Abwägen speichert nur dann lokal Daten, wenn du es auslöst (z. B. die Darstellungseinstellung Hell/Dunkel). Diese Einstellung liegt im <code>localStorage</code> deines Browsers und wird nicht an Abwägen-Server übertragen. Der Wahlkompass berechnet Ergebnisse im Browser; Antworten werden nicht gespeichert.</p>
+    <p>Abwägen speichert nur dann lokal Daten, wenn du es auslöst oder eine lokale Einstellung nutzt. Diese Daten bleiben im <code>localStorage</code> deines Browsers und werden nicht an Abwägen-Server übertragen.</p>
+    <ul>
+      <li><strong>Darstellung/Einstellungen:</strong> z. B. Hell/Dunkel/System, Textgröße, Kontrast, Animation.</li>
+      <li><strong>Wahlkompass:</strong> Antworten/Zwischenstand werden lokal gespeichert, damit du fortsetzen kannst. Die Auswertung passiert im Browser.</li>
+      <li><strong>Swiper:</strong> Antworten/Fortschritt werden lokal gespeichert. Die Auswertung passiert im Browser.</li>
+      <li><strong>Aussagen:</strong> Antworten/Fortschritt werden lokal gespeichert. Die Anzeige passiert im Browser.</li>
+    </ul>
+    <p>Du kannst diese lokalen Daten jederzeit über die Browser-Einstellungen oder die „Zurücksetzen“-Funktion auf der jeweiligen Seite löschen.</p>
+
     <h2>Externe Links</h2>
-    <p>Externe Links (z. B. zu Quellen) führen zu anderen Anbietern. Dort gelten deren Datenschutzbestimmungen.</p>
+    <p>Externe Links (z. B. zu Quellen) führen zu anderen Anbietern. Dort gelten deren Datenschutzbestimmungen. Beim normalen Laden der Seite werden keine externen Ressourcen nachgeladen.</p>
+
     <h2>Kontakt / Meldungen</h2>
-    <p>Wenn du eine Korrektur per E-Mail meldest, werden die von dir übermittelten Daten zur Bearbeitung der Meldung verwendet. Bitte sende keine unnötigen personenbezogenen Daten.</p>
-    <p class="notice"><strong>Hinweis:</strong> Diese Datenschutzhinweise sind als transparente Grundlage formuliert und ersetzen keine individuelle Rechtsberatung. Der Betreiber sollte die Angaben (Verantwortlicher, Hosting, Rechtsgrundlagen, Betroffenenrechte) passend zum tatsächlichen Betrieb vervollständigen.<br><span class="small">Kostenlose Generatoren als Hilfe (Angaben selbst prüfen): <a class="inline" href="https://www.e-recht24.de/muster-datenschutzerklaerung.html" target="_blank" rel="noopener noreferrer">eRecht24 Datenschutz-Generator/Muster</a>, <a class="inline" href="https://impressum-generator.de/datenschutzerklaerung-generator" target="_blank" rel="noopener noreferrer">impressum-generator.de Datenschutz</a>.</span></p>
+    <p>Wenn du eine Korrektur per GitHub Issue meldest, werden die von dir übermittelten Daten auf GitHub verarbeitet. Bitte sende keine unnötigen personenbezogenen Daten.</p>
+
+    <p class="notice"><strong>Hinweis:</strong> Diese Datenschutzhinweise sind als transparente Grundlage formuliert und ersetzen keine individuelle Rechtsberatung. Der Betreiber sollte die Angaben (Verantwortlicher, Hosting, Rechtsgrundlagen, Betroffenenrechte) passend zum tatsächlichen Betrieb vervollständigen.</p>
   </section>
 </Base>
