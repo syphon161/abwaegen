@@ -115,3 +115,23 @@ html,body{overflow-x:hidden}
   .kv dt,.kv dd{min-width:0;max-width:100%}
   .kv dd{overflow-wrap:anywhere;word-break:break-word}
 }
+
+/* Keyboard focus (a11y) */
+:where(a,button,input,select,textarea,summary,[role="menuitem"],[role="button"],[tabindex]):focus-visible{
+  outline:2px solid var(--color-focus) !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--color-focus) 18%, transparent);
+}
+:where(a,button,input,select,textarea,summary,[role="menuitem"]):focus:not(:focus-visible){
+  outline:none;
+}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:var(--color-bg-muted);text-decoration:none}
+.menu-action:hover,.menu-action:focus-visible{background:var(--color-bg-muted)}
+.menu-link:focus-visible,.footer-col a:focus-visible,.back-to-top:focus-visible,.trust-link:focus-visible,.under-link:focus-visible,.teaser-main:focus-visible,.notfound-card:focus-visible,.breadcrumbs a:focus-visible,.primary-nav a:focus-visible,.mobile-tab:focus-visible,.page-btn:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--color-focus) !important;
+  outline-offset:3px !important;
+}
+main:focus{outline:none}
+main:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
+.mobile-tab:focus-visible{border-radius:6px}
+.skip:focus,.skip:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
