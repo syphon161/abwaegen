@@ -1,0 +1,36 @@
+﻿name: Update taten (weekly)
+
+on:
+  schedule:
+    - cron: "23 3 * * 1" # weekly Monday (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-taten:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Update Bundestag votes (abgeordnetenwatch API)
+        run: node scripts/update-taten.mjs
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- data/taten src/data/taten; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/taten src/data/taten
+          git commit -m "chore(data): update taten (abstimmungen)"
+          git push
