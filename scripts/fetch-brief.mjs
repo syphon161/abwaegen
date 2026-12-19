@@ -7,10 +7,16 @@ const ROOT = process.cwd();
 const OUT_SRC = path.join(ROOT, 'src/data/brief.json');
 const OUT_DATA = path.join(ROOT, 'data/brief.json');
 
-function clampToSentences(text, max = 3) {
+function clampToSentences(text, max = 3, maxChars = 420) {
   const sentences = String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"„(])/).map(s=>s.trim()).filter(Boolean);
-  if (sentences.length === 0) return String(text || '').trim();
-  return sentences.slice(0, max).join(' ');
+  let out = sentences.length === 0 ? String(text || '').trim() : sentences.slice(0, max).join(' ');
+  if (out.length > maxChars) {
+    const parts = out.split(/(?<=[.!?])\s+/).filter(Boolean);
+    out = '';
+    for (const p of parts) { const next = out ? out + ' ' + p : p; if (next.length <= maxChars) out = next; else break; }
+    if (!out) out = String(text || '').slice(0, maxChars - 1).trimEnd() + '.';
+  }
+  return out.trim();
 }
 
 async function summarizeWithCloudflareRest(sourceText, title) {
@@ -34,7 +40,7 @@ async function summarizeWithCloudflareRest(sourceText, title) {
   const json = await res.json();
   const text = json?.result?.response;
   if (typeof text !== 'string' || !text.trim()) throw new Error('Workers AI REST: leere Antwort');
-  return clampToSentences(text, 3);
+  return clampToSentences(text, 3, 420);
 }
 
 async function summarizeWithRestFallback(item, feed) {
