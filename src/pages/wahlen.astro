@@ -190,9 +190,18 @@ const winnerShort = (w) => {
     </div>
     <p class="small muted" style="max-width:900px;">Amtliche Wahlkreis-Ergebnisse (Erststimme, zugewiesenes Wahlkreismandat nach Zweitstimmendeckung). „Kein Wahlkreismandat“ bedeutet: kein Mandat nach der neuen Wahlrechtsregel zugewiesen. Quelle: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin Open Data (CSV, kerg.csv)</a> / <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Ergebnisse</a>.</p>
 
-    <div class="field" style="margin:14px 0;max-width:420px;">
-      <label for="wk-filter">Wahlkreis oder Bundesland filtern</label>
-      <input id="wk-filter" type="search" placeholder="z. B. Berlin, Leipzig, 001 …" />
+    <div class="split" style="gap:12px;margin:14px 0;">
+      <div class="field" style="max-width:420px;margin:0;">
+        <label for="wk-filter">Wahlkreis oder Bundesland filtern</label>
+        <input id="wk-filter" type="search" placeholder="z. B. Berlin, Leipzig, 001 …" />
+      </div>
+      <div class="field" style="max-width:280px;margin:0;">
+        <label for="wk-party">Partei / Mandat</label>
+        <select id="wk-party">
+          <option value="">Alle</option>
+          {[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}
+        </select>
+      </div>
     </div>
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Wahlkreisergebnisse">
@@ -232,21 +241,27 @@ const winnerShort = (w) => {
   <script is:inline>
     (() => {
       const input = document.getElementById('wk-filter');
+      const party = document.getElementById('wk-party');
       const table = document.getElementById('wk-table');
       const count = document.getElementById('wk-count');
       if (!input || !table) return;
       const rows = Array.from(table.querySelectorAll('tbody tr'));
       function apply() {
         const q = (input.value || '').toLowerCase().trim();
+        const p = (party?.value || '').toLowerCase().trim();
         let shown = 0;
         rows.forEach((r) => {
-          const hit = !q || (r.getAttribute('data-search') || '').includes(q);
+          const hay = (r.getAttribute('data-search') || '').toLowerCase();
+          const hitQ = !q || hay.includes(q);
+          const hitP = !p || hay.includes(p);
+          const hit = hitQ && hitP;
           r.style.display = hit ? '' : 'none';
           if (hit) shown++;
         });
         if (count) count.textContent = shown + ' von ' + rows.length + ' Wahlkreisen angezeigt.';
       }
       input.addEventListener('input', apply);
+      party && party.addEventListener('change', apply);
       apply();
     })();
   </script>
