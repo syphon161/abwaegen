@@ -78,7 +78,7 @@ const topics = [...new Set(items.map((i) => {
                     <p class="small muted">Quelle: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate}{p.sourcePage ? `, S. ${p.sourcePage}` : ""}) <button type="button" class="inline-copy" data-copy-url={p.sourceUrl}>Link kopieren</button></p>
                     {p.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date}${p.source2Page ? `, S. ${p.source2Page}` : ""})` : (p.source2Page ? ` (S. ${p.source2Page})` : "")} <button type="button" class="inline-copy" data-copy-url={p.source2Url}>Link kopieren</button></p>}
                     {p.sourceNote && <p class="small note-warn">Hinweis zur Quelle: {p.sourceNote}</p>}
-                    {item.contra[i] && <p class="small"><a class="inline" href={'#' + item.id + '-contra-' + i}>Zum Gegenargument ↓</a></p>}
+                    {item.contra[i] && <p class="small"><a class="inline" href={'#' + item.id + '-contra-' + i}>Zum Gegenargument <svg class="icon icon-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a></p>}
                   </li>
                 ))}
               </ul>
@@ -92,7 +92,7 @@ const topics = [...new Set(items.map((i) => {
                     <p class="small muted">Quelle: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate}{c.sourcePage ? `, S. ${c.sourcePage}` : ""}) <button type="button" class="inline-copy" data-copy-url={c.sourceUrl}>Link kopieren</button></p>
                     {c.source2Url && <p class="small muted">Zusätzliche Quelle: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date}${c.source2Page ? `, S. ${c.source2Page}` : ""})` : (c.source2Page ? ` (S. ${c.source2Page})` : "")} <button type="button" class="inline-copy" data-copy-url={c.source2Url}>Link kopieren</button></p>}
                     {c.sourceNote && <p class="small note-warn">Hinweis zur Quelle: {c.sourceNote}</p>}
-                    {item.pro[i] && <p class="small"><a class="inline" href={'#' + item.id + '-pro-' + i}>Zum Gegenargument ↑</a></p>}
+                    {item.pro[i] && <p class="small"><a class="inline" href={'#' + item.id + '-pro-' + i}>Zum Gegenargument <svg class="icon icon-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></p>}
                   </li>
                 ))}
               </ul>

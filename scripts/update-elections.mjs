@@ -68,7 +68,7 @@ async function main() {
       return false;
     });
     if (row && e.date !== row.date) {
-      console.log(`elections: ${e.name}: ${e.date} -> ${row.date}`);
+      console.log(`elections: ${e.name}: ${e.date} / ${row.date}`);
       e.date = row.date;
       e.notes = (e.notes || '') + '';
       electionsChanged++;
@@ -108,7 +108,7 @@ async function main() {
       // Only update if the row is for a future/relevant scheduled election or same election; be conservative.
       // If we find a date, update date+status when date differs.
       if (l.date !== row.date) {
-        console.log(`landtags: ${l.state}: ${l.date} -> ${row.date}`);
+        console.log(`landtags: ${l.state}: ${l.date} / ${row.date}`);
         l.date = row.date;
         // keep status but mark as scheduled if in future
         const today = new Date().toISOString().slice(0,10);

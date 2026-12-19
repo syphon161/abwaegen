@@ -25,7 +25,7 @@ async function main() {
     if (h1 !== 1) errors.push(`${path.relative(DIST,file).replace(/\\/g,'/')}: expected exactly 1 h1, found ${h1}`);
     let prev = 1;
     for (const n of hs) {
-      if (n > prev + 1) { errors.push(`${path.relative(DIST,file).replace(/\\/g,'/')}: heading jump h${prev} -> h${n}`); break; }
+      if (n > prev + 1) { errors.push(`${path.relative(DIST,file).replace(/\\/g,'/')}: heading jump h${prev} / h${n}`); break; }
       prev = n;
     }
   }

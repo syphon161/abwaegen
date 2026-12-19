@@ -68,4 +68,4 @@ ${itemXml}
 
 fs.mkdirSync(path.join(dist,'brief'), { recursive: true });
 fs.writeFileSync(path.join(dist,'brief','feed.xml'), xml, 'utf8');
-console.log(`brief rss: ${items.length} items -> dist/brief/feed.xml`);
+console.log(`brief rss: ${items.length} items / dist/brief/feed.xml`);

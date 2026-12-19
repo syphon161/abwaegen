@@ -46,7 +46,7 @@ let out = purge[0]?.css || css;
 const min = transform({ filename: 'styles.css', code: Buffer.from(out), minify: true });
 if (min.warnings?.length) console.log('css warnings', min.warnings.length);
 fs.writeFileSync(cssFile, min.code);
-console.log(`styles.css: ${css.length} -> ${min.code.length} bytes`);
+console.log(`styles.css: ${css.length} / ${min.code.length} bytes`);
 
 // Remove unused legacy JS
 const appJs = path.join(DIST, 'app.js');
@@ -76,7 +76,7 @@ if (fs.existsSync(sw)) {
     .trim() + '\n';
   if (m.length < before.length) {
     fs.writeFileSync(sw, m, 'utf8');
-    console.log(`sw.js: ${before.length} -> ${m.length} bytes`);
+    console.log(`sw.js: ${before.length} / ${m.length} bytes`);
   } else {
     console.log(`sw.js: ${before.length} (unchanged)`);
   }

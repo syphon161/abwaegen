@@ -19,8 +19,8 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <h1 class="hero-title">Capire la politica.<br><em>Decidere da soli.</em></h1>
       <p class="dek">Fonti prima degli slogan. Stesse regole, prove aperte, correzioni pubbliche.</p>
       <div class="lead-actions">
-        <a class="action-main" href="/it/brief/">Vai al Daily Brief <span aria-hidden="true">-&gt;</span></a>
-        <a class="action-secondary" href="/it/parties/">Confronta i partiti <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-main" href="/it/brief/">Vai al Daily Brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/it/parties/">Confronta i partiti <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <p class="hero-quicklinks"><span>Oppure vai a:</span> <a href="/it/elections/">Elezioni</a><span aria-hidden="true">·</span><a href="/it/arguments/">Argomenti</a><span aria-hidden="true">·</span><a href="/it/compass/">Bussola</a></p>
     </div>
@@ -39,7 +39,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
 
   <section class="teaser-strip" aria-label="In evidenza">
     <div class="teaser-card">
-      <div class="teaser-top"><span class="kicker">Ultimo brief</span><a class="under-link" href="/it/brief/">Tutti i brief <span aria-hidden="true">-&gt;</span></a></div>
+      <div class="teaser-top"><span class="kicker">Ultimo brief</span><a class="under-link" href="/it/brief/">Tutti i brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       {latestBrief ? (
         <a class="teaser-main" href="/it/brief/">
           <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
@@ -51,7 +51,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       )}
     </div>
     <div class="teaser-card">
-      <div class="teaser-top"><span class="kicker">Prossima elezione</span><a class="under-link" href="/it/elections/">Tutte le elezioni <span aria-hidden="true">-&gt;</span></a></div>
+      <div class="teaser-top"><span class="kicker">Prossima elezione</span><a class="under-link" href="/it/elections/">Tutte le elezioni <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       {nextElection ? (
         <a class="teaser-main" href="/it/elections/">
           <p class="teaser-date">{fmtDate(nextElection.date)}</p>
@@ -69,11 +69,11 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     <h2 class="section-heading">Da dove vuoi iniziare?</h2>
     <p class="section-lead">Scegli l’area che corrisponde alla tua domanda. Ogni percorso porta a fonti e contesto verificabile.</p>
     <div class="module-row module-grid">
-      <a class="explore-card card-brief" href="/it/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Il Brief</h3><p>Ciò che conta oggi in politica, con fonti.</p><small class="card-preview">Panoramica del giorno · 18/12/2026</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlen" href="/it/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Elezioni</h3><p>Date, risultati e fonti ufficiali.</p><small class="card-preview">Bundestag + 16 Länder</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-parteien" href="/it/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Partiti</h3><p>Programmi nella stessa griglia.</p><small class="card-preview">15 partiti a confronto</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-argumente" href="/it/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argomenti</h3><p>Pro e contro con prove.</p><small class="card-preview">Pro e contro con fonti</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlkompass" href="/it/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Bussola</h3><p>Confronta le posizioni, decidi tu.</p><small class="card-preview">8 temi, in locale</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-brief" href="/it/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Il Brief</h3><p>Ciò che conta oggi in politica, con fonti.</p><small class="card-preview">Panoramica del giorno · 18/12/2026</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlen" href="/it/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Elezioni</h3><p>Date, risultati e fonti ufficiali.</p><small class="card-preview">Bundestag + 16 Länder</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-parteien" href="/it/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Partiti</h3><p>Programmi nella stessa griglia.</p><small class="card-preview">15 partiti a confronto</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-argumente" href="/it/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argomenti</h3><p>Pro e contro con prove.</p><small class="card-preview">Pro e contro con fonti</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlkompass" href="/it/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Bussola</h3><p>Confronta le posizioni, decidi tu.</p><small class="card-preview">8 temi, in locale</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </section>
   
@@ -122,7 +122,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <div>
         <h2>Non fidarti di noi.<br><em>Verifica.</em></h2>
         <p>La neutralità non è un distintivo. Abwägen pubblica apertamente metriche, copertura delle fonti e lacune. Ciò che manca viene indicato, non nascosto.</p>
-        <a class="under-link" href="/it/neutrality/">Apri il controllo <span aria-hidden="true">-&gt;</span></a>
+        <a class="under-link" href="/it/neutrality/">Apri il controllo <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <div class="metric-cards" aria-label="Dati chiave">
         <div class="metric-card">
@@ -177,7 +177,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     <h2>La neutralità perfetta<br>non esiste.</h2>
     <div>
       <p>Anche la scelta dei temi può spostare la prospettiva. Per questo Abwägen non rivendica la neutralità come etichetta, ma rende verificabili selezione, fonti, regole e correzioni.</p>
-      <a class="under-link" href="/it/corrections/">Segnala uno squilibrio <span aria-hidden="true">-&gt;</span></a>
+      <a class="under-link" href="/it/corrections/">Segnala uno squilibrio <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
     <div class="not-list">
       <span>Cosa non facciamo</span>

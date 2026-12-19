@@ -136,7 +136,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
               </div>
             </details>
           )}
-          <p class="small"><a class="inline" href="#landesebene">Landesverbände / Landeswahlprogramm nach Bundesland wählen →</a></p>
+          <p class="small"><a class="inline" href="#landesebene">Landesverbände / Landeswahlprogramm nach Bundesland wählen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
           {p.sourceWarning && <p class="small note-warn">Hinweis zur Quelle: {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
             <p style="margin:0 0 6px 0;"><span class="badge warn">Verfassungsschutz: {p.verfassungsschutz.status}</span> <span class="small muted">{p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · Stand: ' + p.verfassungsschutz.date : ''}</span></p>
