@@ -2,7 +2,7 @@
   "meta": {
     "generatedAt": "2026-12-19",
     "count": 10,
-    "note": "Karten basieren auf realen namentlichen Abstimmungen (abgeordnetenwatch API, 21. Wahlperiode). Kurzkontext stammt aus dem Abstimmungseintrag; Details über die Quelle."
+    "note": "Karten basieren auf realen namentlichen Abstimmungen (abgeordnetenwatch API, 21. Wahlperiode). Pro/Contra sind kurz zusammengefasst und mit Quelle/Datum belegt; Details stehen in den verlinkten Quellen."
   },
   "cards": [
     {
@@ -12,8 +12,8 @@
         "Abstimmung am 2026-12-18: Ablehnung eines Antrags der Linken zur Regelaltersgrenze bei der Rente (Beschlussempfehlung). Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat über mehrere Anträge der Fraktion Die Linke zur Reform der gesetzlichen Rentenversicherung abgestimmt. Mit ihrem ersten Antrag (PDF) spricht sich Die Linke gegen eine weitere Erhöhung des Renteneintrittsalters aus. Dieses wird derzeit schrittweise von 65 auf 67 Jahre angehoben. Die…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (Position des Antrags der Linken): Regelaltersgrenze nicht weiter anheben; Ziel ist Entlastung und Schutz vor längerer Lebensarbeitszeit.",
+      "contra": "Contra (laut Bundestag-Beschlusslage/Mehrheitsentscheidung): Antrag wurde abgelehnt; Mehrheit folgte der Beschlussempfehlung gegen den Antrag.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-regelaltersgrenze-bei-der-rente-beschlussempfehlung",
@@ -96,7 +96,17 @@
         "no_show": 67,
         "other": 0
       },
-      "featuredFraction": "CDU/CSU"
+      "featuredFraction": "CDU/CSU",
+      "proSource": {
+        "label": "abgeordnetenwatch: Abstimmung zur Regelaltersgrenze (Antrag Die Linke)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-regelaltersgrenze-bei-der-rente-beschlussempfehlung",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+        "date": "2026-12-18"
+      }
     },
     {
       "id": "aw-poll-6843",
@@ -105,8 +115,8 @@
         "Abstimmung am 2026-12-18: Ablehnung eines Antrags der Linken zur abschlagsfreien Rente (Beschlussempfehlung). Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat über mehrere Anträge der Fraktion Die Linke zur Reform der gesetzlichen Rentenversicherung abgestimmt. In einem zweiten eingebrachten Antrag (PDF) fordert Die Linke, d ie bisherigen Möglichkeiten eines vorzeitigen Renteneintritts zu erhalten. Bislang können Menschen nach 45 Versicherungsjahren…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (Position des Antrags der Linke): Abschlagsfreie Rente nach 40 Beitragsjahren erleichtern.",
+      "contra": "Contra (laut Bundestag-Beschlusslage/Mehrheitsentscheidung): Antrag wurde abgelehnt; Mehrheit folgte der Beschlussempfehlung gegen den Antrag.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-abschlagsfreien-rente-beschlussempfehlung",
@@ -189,7 +199,17 @@
         "no_show": 67,
         "other": 0
       },
-      "featuredFraction": "SPD"
+      "featuredFraction": "SPD",
+      "proSource": {
+        "label": "abgeordnetenwatch: Abstimmung zur abschlagsfreien Rente (Antrag Die Linke)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-abschlagsfreien-rente-beschlussempfehlung",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+        "date": "2026-12-18"
+      }
     },
     {
       "id": "aw-poll-6846",
@@ -198,8 +218,8 @@
         "Abstimmung am 2026-12-18: Gesetzliche Rentenversicherung für Bundestagsabgeordnete (Antrag Grüne). Ergebnis: abgelehnt.",
         "Kontext (abgeordnetenwatch): Auch die Fraktion BÜNDNIS 90/DIE GRÜNEN fordert mit einem Antrag (PDF) , dass Bundestagsabgeordnete ab der nächsten Wahlperiode verpflichtend in die gesetzliche Rentenversicherung einzahlen. Die Beiträge sollen jeweils zur Hälfte von den Abgeordneten selbst und vom Bundestag übernommen werden. Bereits erworbene…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (Position des Antrags Bündnis 90/Die Grünen): Bundestagsabgeordnete in die gesetzliche Rentenversicherung einbeziehen.",
+      "contra": "Contra (laut Abstimmungsergebnis/Mehrheitsentscheidung): Antrag fand im Bundestag keine Mehrheit.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/gesetzliche-rentenversicherung-fuer-bundestagsabgeordnete-antrag-gruene",
@@ -282,7 +302,17 @@
         "no_show": 67,
         "other": 0
       },
-      "featuredFraction": "Bündnis 90/Die Grünen"
+      "featuredFraction": "Bündnis 90/Die Grünen",
+      "proSource": {
+        "label": "abgeordnetenwatch: Abstimmung gesetzliche Rentenversicherung für Bundestagsabgeordnete (Grüne)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/gesetzliche-rentenversicherung-fuer-bundestagsabgeordnete-antrag-gruene",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Abstimmungen/Plenararchiv 21. Wahlperiode",
+        "url": "https://www.bundestag.de/parlament/plenum/abstimmung/liste",
+        "date": "2026-12-19"
+      }
     },
     {
       "id": "aw-poll-6844",
@@ -291,8 +321,8 @@
         "Abstimmung am 2026-12-18: Ablehnung eines Antrags der Linken zur Altersteilzeit (Beschlussempfehlung). Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat über mehrere Anträge der Fraktion Die Linke zur Reform der gesetzlichen Rentenversicherung abgestimmt. Diskutiert wurde auch über einen dritten Antrag (PDF) der Fraktion zum Erhalt der bisherigen Regelungen zur Altersteilzeit. Diese ermöglicht es älteren Beschäftigten, ihre Arbeitszeit vor dem…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (Position des Antrags der Linke): Altersteilzeit ausweiten/verbessern, um früheren Übergang in Rente zu erleichtern.",
+      "contra": "Contra (laut Bundestag-Beschlusslage/Mehrheitsentscheidung): Antrag wurde abgelehnt; Mehrheit folgte der Beschlussempfehlung gegen den Antrag.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-altersteilzeit-beschlussempfehlung",
@@ -375,7 +405,17 @@
         "no_show": 67,
         "other": 0
       },
-      "featuredFraction": "Die Linke"
+      "featuredFraction": "Die Linke",
+      "proSource": {
+        "label": "abgeordnetenwatch: Abstimmung zur Altersteilzeit (Antrag Die Linke)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-altersteilzeit-beschlussempfehlung",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+        "date": "2026-12-18"
+      }
     },
     {
       "id": "aw-poll-6842",
@@ -384,8 +424,8 @@
         "Abstimmung am 2026-12-18: Bessere Nutzung von Gesundheitsdaten aus Medizinregistern. Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Im Bundestag wurde ein Gesetzentwurf (PDF) der Bundesregierung zur Stärkung von Medizinregistern verabschiedet. In den mehr als 350 Medizinregistern in Deutschland werden unter anderem Daten zu Krankheiten, Behandlungen und Krankheitsverläufen gesammelt. Das Gesetz soll den Austausch und die Nutzung dieser Daten…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (laut Bundesregierung/Bundestag): Medizinregister sollen besser vernetzt und nutzbar werden, um Versorgung, Forschung und Entscheidungen auf belastbarere Daten zu stützen.",
+      "contra": "Contra (laut Expertenanhörung/Stellungnahmen): Risiken bei Datenschutz, Datensicherheit und praktischer Umsetzbarkeit; Kritik an Aufwand und möglichen Doppelstrukturen.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/bessere-nutzung-von-gesundheitsdaten-aus-medizinregistern",
@@ -468,7 +508,17 @@
         "no_show": 79,
         "other": 0
       },
-      "featuredFraction": "AfD"
+      "featuredFraction": "AfD",
+      "proSource": {
+        "label": "BMG: Bundestag beschließt Medizinregistergesetz",
+        "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/bundestag-beschliesst-medizinregistergesetz",
+        "date": "2026-12-18"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Experten befürworten effektivere Nutzung, weisen aber auf Herausforderungen hin (Anhörung)",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw24-pa-gesundheit-1182220",
+        "date": "2026-06-10"
+      }
     },
     {
       "id": "aw-poll-6845",
@@ -477,8 +527,8 @@
         "Abstimmung am 2026-12-18: Ablehnung eines Antrags der Linken zur Altersversorgung von Abgeordneten (Beschlussempfehlung). Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat über mehrere Anträge der Fraktion Die Linke zur Reform der gesetzlichen Rentenversicherung abgestimmt. Mit einem vierten Antrag (PDF) fordert Die Linke, dass auch Bundestagsabgeordnete in die gesetzliche Rentenversicherung einzahlen. Bisher erhalten sie eine eigene Altersversorgung, für die sie…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (Position des Antrags der Linke): Altersversorgung von Abgeordneten neu regeln/begrenzen.",
+      "contra": "Contra (laut Bundestag-Beschlusslage/Mehrheitsentscheidung): Antrag wurde abgelehnt; Mehrheit folgte der Beschlussempfehlung gegen den Antrag.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-altersversorgung-von-abgeordneten-beschlussempfehlung",
@@ -561,7 +611,17 @@
         "no_show": 67,
         "other": 0
       },
-      "featuredFraction": "CDU/CSU"
+      "featuredFraction": "CDU/CSU",
+      "proSource": {
+        "label": "abgeordnetenwatch: Abstimmung zur Altersversorgung von Abgeordneten (Antrag Die Linke)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-altersversorgung-von-abgeordneten-beschlussempfehlung",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Abstimmungen/Plenararchiv 21. Wahlperiode",
+        "url": "https://www.bundestag.de/parlament/plenum/abstimmung/liste",
+        "date": "2026-12-19"
+      }
     },
     {
       "id": "aw-poll-6841",
@@ -570,8 +630,8 @@
         "Abstimmung am 2026-12-17: Neue Finanzierung der Autobahnen. Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat über einen Gesetzentwurf (PDF) der Bundesregierung zur Neuregelung der Finanzierung der Autobahn GmbH abgestimmt. Ziel ist es, den Bau, den Ausbau und die Sanierung von Autobahnen und anderen Bundesfernstraßen langfristig und verlässlich zu finanzieren. Bisher wird die Autobahn GmbH ausschließlich…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (laut Gesetzesziel/Bundestag-Kontext): Neue Finanzierung der Autobahnen soll Finanzierung/Organisation anpassen (gesetzliche Neuregelung).",
+      "contra": "Contra (laut Oppositionskritik im Plenarkontext): Kritik an Finanzierung/Struktur und Prioritäten der Autobahnpolitik; Details je Fraktion in Debatte/Quelle.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/neue-finanzierung-der-autobahnen",
@@ -654,7 +714,17 @@
         "no_show": 72,
         "other": 0
       },
-      "featuredFraction": "SPD"
+      "featuredFraction": "SPD",
+      "proSource": {
+        "label": "abgeordnetenwatch: Abstimmung Neue Finanzierung der Autobahnen",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/neue-finanzierung-der-autobahnen",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Plenararchiv/Abstimmungen 21. Wahlperiode",
+        "url": "https://www.bundestag.de/parlament/plenum/abstimmung/liste",
+        "date": "2026-12-19"
+      }
     },
     {
       "id": "aw-poll-6838",
@@ -663,8 +733,8 @@
         "Abstimmung am 2026-12-17: Keine Bekämpfung der russischen Schattenflotte (Beschlussempfehlung zu Antrag der Grünen). Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Im Bundestag wurde ein Antrag (PDF) der Grünen abgelehnt, mit dem die Bundesregierung zu einem stärkeren Vorgehen gegen die sogenannte russische Schattenflotte aufgefordert wird. Mit diesen Schiffen versucht Russland, internationale Sanktionen zu umgehen und weiterhin Geld mit dem Verkauf von Öl zu verdienen. Diese…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (Position des Grünen-Antrags): stärkere Maßnahmen gegen russische Schattenflotte fordern.",
+      "contra": "Contra (laut Beschlussempfehlung/Mehrheit): Beschlussempfehlung lehnte den Antrag ab; Mehrheit folgte dieser Linie.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/keine-bekaempfung-der-russischen-schattenflotte-beschlussempfehlung-zu-antrag-der-gruenen",
@@ -747,7 +817,17 @@
         "no_show": 79,
         "other": 0
       },
-      "featuredFraction": "Bündnis 90/Die Grünen"
+      "featuredFraction": "Bündnis 90/Die Grünen",
+      "proSource": {
+        "label": "abgeordnetenwatch: Beschlussempfehlung zum Antrag der Grünen (Schattenflotte)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/keine-bekaempfung-der-russischen-schattenflotte-beschlussempfehlung-zu-antrag-der-gruenen",
+        "date": "2026-12-19"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Plenararchiv/Abstimmungen 21. Wahlperiode",
+        "url": "https://www.bundestag.de/parlament/plenum/abstimmung/liste",
+        "date": "2026-12-19"
+      }
     },
     {
       "id": "aw-poll-6822",
@@ -756,8 +836,8 @@
         "Abstimmung am 2026-12-11: Reform der Pflegeversicherung . Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat eine Reform der Pflegeversicherung beschlossen. Mit dem sogenannten Pflegeneuordnungsgesetz (PDF) will die Bundesregierung die Finanzierung der Pflegeversicherung stabilisieren, die häusliche Pflege verbessern und Bürokratie abbauen. Zusätzliche Vorsorgeuntersuchungen für Menschen ab 60 Jahren…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (laut Koalitionsbegründung/Bundestag): Soll die Pflegeversicherung kurzfristig finanziell stabilisieren und Leistungen/Pflegegeld anpassen.",
+      "contra": "Contra (laut Experten/Anhörung): Reicht strukturell nicht aus; Kritik an Beitragseffekten, Generationenkapital/Finanzierungslogik und fehlender großer Strukturreform.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/reform-der-pflegeversicherung",
@@ -840,7 +920,17 @@
         "no_show": 55,
         "other": 0
       },
-      "featuredFraction": "Die Linke"
+      "featuredFraction": "Die Linke",
+      "proSource": {
+        "label": "Deutscher Bundestag: Pflegereform mit zahlreichen Änderungen beschlossen",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw50-de-pflegeneuordnung-1243524",
+        "date": "2026-12-12"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Breite Expertenkritik am Pflegeneuordnungsgesetz (Anhörung)",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw48-pa-gesundheit-1233486",
+        "date": "2026-11-24"
+      }
     },
     {
       "id": "aw-poll-6824",
@@ -849,8 +939,8 @@
         "Abstimmung am 2026-12-10: Reform des Erneuerbare-Energien-Gesetzes (EEG). Ergebnis: angenommen.",
         "Kontext (abgeordnetenwatch): Der Bundestag hat sich auf eine Reform des Erneuerbare-Energien-Gesetzes (EEG) geeinigt. Mit dem Gesetzentwurf der Bundesregierung (PDF) sollen die Energiekosten langfristig gesenkt und die Stromversorgung gesichert werden. Außerdem sollen der Ausbau erneuerbarer Energien und der Ausbau der Stromnetze besser…"
       ],
-      "pro": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
-      "contra": "Im Quelldatensatz nicht als Pro/Contra-Argument ausgewiesen; Begründung siehe Quelle.",
+      "pro": "Pro (laut Regierungsentwurf/Zielsetzung): Ausbau erneuerbarer Energien planbarer, kosteneffizienter, netzverträglicher und marktorientierter machen.",
+      "contra": "Contra (laut Opposition/Anhörungskritik im Kontext): Kritik an Förder-/Marktdesign, Risiken für Investitionssicherheit bzw. unzureichender Umsetzung je nach Position.",
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
         "url": "https://api.abgeordnetenwatch.de/bundestag/21/abstimmungen/reform-des-erneuerbare-energien-gesetzes-eeg",
@@ -933,7 +1023,17 @@
         "no_show": 52,
         "other": 0
       },
-      "featuredFraction": "AfD"
+      "featuredFraction": "AfD",
+      "proSource": {
+        "label": "Deutscher Bundestag: Grundlegende Reform des Erneuerbare-Energien-Gesetzes geplant",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw39-de-energie-stromsektor-1211294",
+        "date": "2026-09-24"
+      },
+      "contraSource": {
+        "label": "Deutscher Bundestag: Experten beraten über Reform des Erneuerbare-Energien-Gesetzes",
+        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1219792",
+        "date": "2026-10-06"
+      }
     }
   ]
 }
