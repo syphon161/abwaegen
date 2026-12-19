@@ -69,7 +69,13 @@ const fmtMonth = (ym) => {
     </div>
 
     <div class="stack" id="brief-list">
-      {sorted.map((item) => (
+      {sorted.map((item, idx) => {
+        const month = String(item.date||'').slice(0,7);
+        const prev = idx > 0 ? String(sorted[idx-1].date||'').slice(0,7) : '';
+        const showMonth = month && month !== prev;
+        return (
+        <>
+        {showMonth && <h3 class="section-heading brief-month-group" data-month-group={month} style="margin:8px 0 0;">{fmtMonth(month)}</h3>}
         <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')} data-reviewed={isReviewed(item) ? '1' : '0'} data-old={isOld(item.lastChecked || item.date) ? '1' : '0'}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
@@ -96,7 +102,8 @@ const fmtMonth = (ym) => {
             <button class="btn" type="button" data-cite="csl" data-id={item.id}>CSL-JSON</button>
           </div>
         </article>
-      ))}
+        </>
+      );})}
     </div>
     <p class="small muted" id="brief-empty" hidden>No hay entradas para este filtro.</p>
     <nav class="pagination" aria-label="Pagination" id="brief-pagination"></nav>
@@ -177,6 +184,18 @@ const fmtMonth = (ym) => {
         const visible = new Set(filtered.slice(start, start + perPage));
         cards.forEach((card) => { card.hidden = !visible.has(card); });
         filtered.forEach((card) => list.appendChild(card));
+        // Month group headings: show only when a visible card follows in same group
+        const groups = [...list.querySelectorAll('[data-month-group]')];
+        groups.forEach((g) => { g.hidden = true; });
+        groups.forEach((g) => {
+          let next = g.nextElementSibling;
+          let hasVisible = false;
+          while (next && !next.hasAttribute('data-month-group')) {
+            if (next.classList && next.classList.contains('brief-item') && !next.hidden) { hasVisible = true; break; }
+            next = next.nextElementSibling;
+          }
+          g.hidden = !hasVisible;
+        });
         if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? labels.entry : labels.entries);
         if (empty) empty.hidden = filtered.length !== 0;
         if (pager) {
