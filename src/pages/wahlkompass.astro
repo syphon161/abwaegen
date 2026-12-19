@@ -40,6 +40,7 @@ import compass from "../data/compass.json";
         <button type="submit" class="btn primary">Auswertung anzeigen</button>
         <button type="reset" class="btn">Zurücksetzen</button>
         <button type="button" class="btn" data-print="compass">Drucken / PDF</button>
+        <button type="button" class="btn" data-export="compass-image">Als Bild speichern</button>
       </div>
       <p id="compass-note" class="small muted">Die Auswertung wird nur auf dieser Seite berechnet. Es wird nichts gesendet oder gespeichert.</p>
     </form>
@@ -95,5 +96,70 @@ import compass from "../data/compass.json";
     });
     form.addEventListener('reset', () => setTimeout(() => render([], 0), 0));
     document.querySelector('[data-print="compass"]')?.addEventListener('click', () => window.print());
+    document.querySelector('[data-export="compass-image"]')?.addEventListener('click', async () => {
+      const cards = Array.from(results.querySelectorAll('.card'));
+      if (!cards.length) { alert("Noch keine Auswertung zum Exportieren."); return; }
+      const title = document.querySelector('h1')?.textContent?.replace(/\s+/g,' ').trim() || 'Wahlkompass';
+      const subtitle = document.querySelector('.page-hero .dek')?.textContent?.replace(/\s+/g,' ').trim() || '';
+      const note = 'Keine Wahlempfehlung / No recommendation. Lokal berechnet / calculated locally.';
+      const rows = cards.map((card) => {
+        const name = card.querySelector('strong')?.textContent?.trim() || '';
+        const pctText = card.querySelector('.muted')?.textContent?.trim() || '';
+        const pct = Number((pctText.match(/(\d+)%/)||[])[1] || 0);
+        return { name, pctText, pct };
+      });
+      const width = 1200;
+      const pad = 56;
+      const rowH = 54;
+      const headerH = 170;
+      const footerH = 70;
+      const height = headerH + rows.length * rowH + footerH + pad * 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      // background
+      ctx.fillStyle = '#f7f6f2';
+      ctx.fillRect(0,0,width,height);
+      ctx.fillStyle = '#1a1a1a';
+      ctx.font = '700 18px Arial, sans-serif';
+      ctx.fillText('Abwägen', pad, pad);
+      ctx.font = '700 42px Georgia, serif';
+      ctx.fillText(title.slice(0, 60), pad, pad + 58);
+      ctx.font = '400 18px Arial, sans-serif';
+      ctx.fillStyle = '#555';
+      ctx.fillText(subtitle.slice(0, 90), pad, pad + 92);
+      ctx.fillText(new Date().toLocaleDateString('de-DE'), pad, pad + 122);
+      // rows
+      const top = pad + headerH;
+      rows.forEach((row, i) => {
+        const y = top + i * rowH;
+        ctx.fillStyle = '#1a1a1a';
+        ctx.font = '600 20px Arial, sans-serif';
+        ctx.fillText(row.name.slice(0, 60), pad, y);
+        ctx.font = '400 18px Arial, sans-serif';
+        ctx.fillStyle = '#444';
+        ctx.fillText(row.pctText, width - pad - 220, y);
+        // bar
+        const barX = pad;
+        const barY = y + 14;
+        const barW = width - pad * 2;
+        const barH = 10;
+        ctx.fillStyle = '#d8d5ce';
+        ctx.fillRect(barX, barY, barW, barH);
+        ctx.fillStyle = '#4f6d5a';
+        ctx.fillRect(barX, barY, Math.max(0, Math.min(barW, barW * (row.pct/100))), barH);
+      });
+      // footer
+      ctx.fillStyle = '#666';
+      ctx.font = '400 15px Arial, sans-serif';
+      ctx.fillText(note, pad, height - pad + 10);
+      ctx.fillText(location.href, pad, height - pad + 34);
+      const link = document.createElement('a');
+      link.download = 'abwaegen-wahlkompass-ergebnis.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
   </script>
 </Base>
