@@ -1,7 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base lang="pl" title="Transparentność AI - Abwägen" description="Jak Abwägen używa AI." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
-  <section class="page-hero"><p class="kicker">FUNDAMENT</p><h1>Transparentność AI.</h1></section>
-  <section class="content prose"><p>AI może pomagać przy szkicach lub strukturze, ale nie zastępuje weryfikacji źródeł.</p><p>Publikowane treści muszą być powiązane ze sprawdzalnymi źródłami. Niepewne twierdzenia są oznaczane lub niepublikowane.</p></section>
+<Base lang="pl" title="Transparentność AI - Abwägen" description="Jak Abwägen używa AI: modele, cele, zasady kontroli i zgłaszanie błędów." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENTNOŚĆ</p>
+    <h1>Transparentność AI.</h1>
+    <p class="dek">AI może przygotować szkice. Publikacja i kontekst pozostają powiązane z weryfikacją źródeł.</p>
+  </section>
+
+  <section class="content prose">
+    <h2>Oznaczenie</h2>
+    <p>Teksty wspierane przez AI są wyraźnie oznaczone jako <span class="badge warn">KI-Entwurf / szkic AI</span> i prowadzą do tej strony. Szkic AI nie jest rekomendacją wyborczą ani zamiennikiem źródła.</p>
+
+    <h2>Jakie modele są używane</h2>
+    <ul>
+      <li><strong>Daily Brief (streszczenia):</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) w cron workerze, jeśli skonfigurowano. Opcjonalny fallback REST przez Cloudflare Workers AI (ten sam model) tylko z sekretami env. Bez AI działa regułowy fallback ekstrakcyjny (tylko tekst źródłowy).</li><li><strong>Streszczenia programów:</strong> skrypt <code>scripts/summarize-programme.mjs</code> (domyślny model: <code>@cf/meta/llama-3.1-8b-instruct</code>). Bez tekstu programu/odniesienia do strony nie są wymyślane twierdzenia; tematy oznacza się jako „Nie ujęto”.</li>
+    </ul>
+
+    <h2>Do czego używane jest AI</h2>
+    <ul>
+      <li><strong>Daily Brief:</strong> krótkie neutralne streszczenia oficjalnych komunikatów (np. RSS Bundestagu), maks. 3 zdania.</li><li><strong>Streszczenia programów:</strong> tematyczne szkice streszczeń tekstów programowych (8 tematów kompasu wyborczego).</li><li><strong>Nie używane do:</strong> rekomendacji wyborczych, ocen bez źródła, automatycznej publikacji bez kontroli.</li>
+    </ul>
+
+    <h2>Zasady kontroli (automatyczne)</h2>
+    <ul>
+      <li><strong>Powiązanie ze źródłem:</strong> streszczenia briefu tylko z tekstu źródłowego; bez wymyślonych liczb/nazw. Wyniki z liczbami/nazwami spoza źródła są odrzucane.</li><li><strong>Odniesienie do strony programu:</strong> każde twierdzenie programowe wymaga odniesienia do strony (<code>S. &lt;n&gt;</code>). Twierdzenia bez zweryfikowanego odniesienia są odrzucane.</li><li><strong>Neutralność/format:</strong> brak słów nacechowanych (<code>data/bias-woerter.json</code>), ten sam format dla partii/tematu, te same limity.</li><li><strong>Widoczne luki:</strong> jeśli temat nie występuje w programie, oznaczany jest jako „Nie ujęto”, zamiast zgadywania.</li><li><strong>Kontrola build:</strong> <code>npm run check:ki</code> / build kończy się błędem z jasną listą naruszeń.</li>
+    </ul>
+
+    <h2>Zgłoś błąd</h2>
+    <p>Zgłaszaj błędy, brakujące źródła lub możliwe zniekształcenia publicznie (z linkiem, krótkim opisem i lepszym źródłem pierwotnym, jeśli jest):</p><p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Utwórz issue na GitHub</a></p><p class="small muted">Korekty są dokumentowane w sposób możliwy do prześledzenia w repo/changelog.</p>
+  </section>
 </Base>

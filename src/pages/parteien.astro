@@ -46,13 +46,13 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
   <section class="content">
     <h2 class="section-title">Programm-Zusammenfassungen (KI-Entwurf)</h2>
     <div class="notice">
-      <p><strong>KI-Entwurf.</strong> Automatisch aus Programmtexten in <code>data/programme</code> erzeugt (Modell: {programmeSummary?.meta?.model || "-"}, Stand: {programmeSummary?.meta?.generatedAt?.slice(0,10) || "-"}). Gleicher Prompt, gleiches Schema und gleiche Maximallänge für alle Parteien.</p>
+      <p><span class="badge warn">KI-Entwurf</span> <strong>Automatisch aus Programmtexten erzeugt.</strong> (Modell: {programmeSummary?.meta?.model || "-"}, Stand: {programmeSummary?.meta?.generatedAt?.slice(0,10) || "-"}). Gleicher Prompt, gleiches Schema und gleiche Maximallänge für alle Parteien. <a class="inline" href="/ki-transparenz/">KI-Transparenz</a></p>
       <p class="small muted" style="margin-top:8px;">Regel: Jede Aussage braucht eine Seitenangabe im Originalprogramm. Aussagen ohne Seitenangabe werden verworfen. Wenn ein Thema im Programm nicht vorkommt, steht „Nicht behandelt“.</p>
     </div>
     <div class="grid-2" style="margin-top:16px;">
       {(programmeSummary?.parties || []).map((p) => (
         <details class="card" style="padding:16px;">
-          <summary style="cursor:pointer; font-weight:600;">{p.name} <span class="badge" style="margin-left:8px;">{p.status === 'verarbeitet' ? 'KI-Entwurf' : 'Keine Programmdatei'}</span></summary>
+          <summary style="cursor:pointer; font-weight:600;">{p.name} <span class="badge warn" style="margin-left:8px;">{p.status === 'verarbeitet' ? 'KI-Entwurf' : 'Keine Programmdatei'}</span></summary>
           <p class="small muted" style="margin-top:10px;">Quelle/Datei: {p.programFile ? <code>{p.programFile}</code> : 'Keine Datei in data/programme gefunden.'}</p>
           {p.note && <p class="small muted">{p.note}</p>}
           <div class="table-wrap" style="margin-top:10px;">

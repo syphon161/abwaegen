@@ -1,14 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base lang="tr" title="Yapay zeka şeffaflığı - Abwägen" description="Abwägen'te yapay zekâ nasıl kullanılır." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
-  <section class="page-hero"><p class="kicker">TEMEL</p><h1>Yapay zekâ şeffaflığı.</h1></section>
+<Base lang="tr" title="Yapay Zeka Şeffaflığı - Abwägen" description="Abwägen yapay zekayı nasıl kullanır: modeller, amaçlar, kontrol kuralları ve hata bildirimi." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">ŞEFFAFLIK</p>
+    <h1>Yapay zeka şeffaflığı.</h1>
+    <p class="dek">Yapay zeka taslak hazırlayabilir. Yayın ve bağlam kaynak kontrolüne bağlı kalır.</p>
+  </section>
+
   <section class="content prose">
-    <p>Yapay zekâ araçları taslak hazırlamaya veya içeriği yapılandırmaya yardımcı olabilir. Kaynak kontrolünün yerini almaz.</p>
+    <h2>Etiket</h2>
+    <p>Yapay zeka destekli metinler görünür şekilde <span class="badge warn">KI-Entwurf / AI taslağı</span> olarak etiketlenir ve bu sayfaya bağlanır. AI taslakları oy tavsiyesi değildir ve asıl kaynağın yerine geçmez.</p>
+
+    <h2>Kullanılan modeller</h2>
     <ul>
-      <li>Yayınlanan içerikler doğrulanabilir kaynaklara bağlı olmalıdır.</li>
-      <li>Belirsiz iddialar işaretlenir veya yayınlanmaz.</li>
-      <li>Hatalar kamuya açık şekilde düzeltilir.</li>
+      <li><strong>Daily Brief (özetler):</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) cron worker içinde (yapılandırıldıysa). İsteğe bağlı REST yedek yolu yalnızca env secret ile aynı model. AI yoksa yalnızca kaynak metne dayalı kural tabanlı çıkarımsal yedek kullanılır.</li><li><strong>Program özetleri:</strong> <code>scripts/summarize-programme.mjs</code> betiği (varsayılan model: <code>@cf/meta/llama-3.1-8b-instruct</code>). Program metni/sayfa referansı yoksa iddia uydurulmaz; konu "Ele alınmadı" olarak işaretlenir.</li>
     </ul>
+
+    <h2>Yapay zeka ne için kullanılır</h2>
+    <ul>
+      <li><strong>Daily Brief:</strong> resmi duyuruların (ör. Bundestag RSS) en fazla 3 cümlelik kısa tarafsız özetleri.</li><li><strong>Program özetleri:</strong> program metinlerinin 8 seçim pusulası konusu için tematik taslak özetleri.</li><li><strong>Kullanılmadığı yerler:</strong> oy tavsiyesi yok, kaynaksız değerlendirme yok, kaynak/kural kontrolü olmadan otomatik yayın yok.</li>
+    </ul>
+
+    <h2>Kontrol kuralları (otomatik)</h2>
+    <ul>
+      <li><strong>Kaynağa bağlı:</strong> brief özetleri yalnızca kaynak metinden; uydurma sayı/isim yok. Kaynakta geçmeyen sayı/isim içeren sonuçlar reddedilir.</li><li><strong>Program sayfa referansı:</strong> her program ifadesi sayfa referansı gerektirir (<code>S. &lt;n&gt;</code>). Doğrulanmış sayfa referansı olmayan ifadeler reddedilir.</li><li><strong>Tarafsızlık/biçim:</strong> taraflı kelime yok (<code>data/bias-woerter.json</code>), her parti/konu için aynı çerçeve ve limit.</li><li><strong>Görünür boşluklar:</strong> konu programda yoksa tahmin yerine "Ele alınmadı" yazılır.</li><li><strong>Build kontrolü:</strong> <code>npm run check:ki</code> / ihlalde build net listeyle başarısız olur.</li>
+    </ul>
+
+    <h2>Hata bildir</h2>
+    <p>Hataları, eksik kaynakları veya olası taraflılığı lütfen herkese açık bildirin (sayfa bağlantısı, kısa açıklama ve varsa daha iyi birincil kaynak ile):</p><p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub issue oluştur</a></p><p class="small muted">Düzeltmeler repo/changelog içinde izlenebilir şekilde belgelenir.</p>
   </section>
 </Base>

@@ -1,7 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base lang="it" title="Trasparenza IA - Abwägen" description="Come Abwägen usa l’IA." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
-  <section class="page-hero"><p class="kicker">FUNDAMENT</p><h1>Trasparenza IA.</h1></section>
-  <section class="content prose"><p>L’IA può aiutare con bozze o struttura, ma non sostituisce la verifica delle fonti.</p><p>I contenuti pubblicati devono essere collegati a fonti verificabili. Le affermazioni incerte vengono segnalate o non pubblicate.</p></section>
+<Base lang="it" title="Trasparenza IA - Abwägen" description="Come Abwägen usa l'IA: modelli, scopi, regole di controllo e segnalazione errori." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">TRASPARENZA</p>
+    <h1>Trasparenza IA.</h1>
+    <p class="dek">L'IA può preparare bozze. Pubblicazione e contesto restano legati alla verifica delle fonti.</p>
+  </section>
+
+  <section class="content prose">
+    <h2>Etichetta</h2>
+    <p>I testi assistiti da IA sono contrassegnati in modo visibile come <span class="badge warn">KI-Entwurf / bozza IA</span> e rimandano a questa pagina. Una bozza IA non è una raccomandazione di voto e non sostituisce la fonte originale.</p>
+
+    <h2>Quali modelli vengono usati</h2>
+    <ul>
+      <li><strong>Daily Brief (riassunti):</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) nel cron worker, se configurato. Fallback REST opzionale via Cloudflare Workers AI (stesso modello) solo con secret env. Senza IA, si usa un fallback estrattivo basato su regole (solo testo fonte).</li><li><strong>Riassunti dei programmi:</strong> script <code>scripts/summarize-programme.mjs</code> (modello predefinito: <code>@cf/meta/llama-3.1-8b-instruct</code>). Senza testo del programma/riferimento di pagina, non vengono inventate affermazioni; i temi sono segnati come "Non trattato".</li>
+    </ul>
+
+    <h2>Per cosa viene usata l'IA</h2>
+    <ul>
+      <li><strong>Daily Brief:</strong> brevi riassunti neutrali di comunicazioni ufficiali (es. RSS Bundestag), massimo 3 frasi.</li><li><strong>Riassunti dei programmi:</strong> bozze tematiche dei testi programmatici (8 temi della bussola elettorale).</li><li><strong>Non usata per:</strong> raccomandazioni di voto, valutazioni senza fonte, pubblicazione automatica senza controlli.</li>
+    </ul>
+
+    <h2>Regole di controllo (automatiche)</h2>
+    <ul>
+      <li><strong>Legato alla fonte:</strong> i riassunti del brief usano solo il testo fonte; nessun numero/nome inventato. I risultati con numeri/nomi non presenti nella fonte vengono scartati.</li><li><strong>Riferimento di pagina del programma:</strong> ogni affermazione del programma necessita di riferimento di pagina (<code>S. &lt;n&gt;</code>). Le affermazioni senza riferimento verificato vengono scartate.</li><li><strong>Neutralità/formato:</strong> nessuna parola di bias (<code>data/bias-woerter.json</code>), stesso quadro per partito/tema, stessi limiti.</li><li><strong>Lacune visibili:</strong> se un tema non è trattato nel programma, si indica "Non trattato" invece di indovinare.</li><li><strong>Controllo build:</strong> <code>npm run check:ki</code> / la build fallisce con elenco chiaro in caso di violazioni.</li>
+    </ul>
+
+    <h2>Segnalare errori</h2>
+    <p>Segnala errori, fonti mancanti o possibili distorsioni pubblicamente (con link, breve descrizione e migliore fonte primaria se disponibile):</p><p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Crea una issue GitHub</a></p><p class="small muted">Le correzioni sono documentate in modo tracciabile nel repo/changelog.</p>
+  </section>
 </Base>

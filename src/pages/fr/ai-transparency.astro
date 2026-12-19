@@ -1,14 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base lang="fr" title="Transparence IA - Abwägen" description="Comment l'IA est utilisée chez Abwägen." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
-  <section class="page-hero"><p class="kicker">FONDEMENT</p><h1>Transparence IA.</h1></section>
+<Base lang="fr" title="Transparence IA - Abwägen" description="Comment Abwägen utilise l'IA : modèles, usages, règles de contrôle et signalement des erreurs." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENCE</p>
+    <h1>Transparence IA.</h1>
+    <p class="dek">L'IA peut préparer des brouillons. La publication reste liée à la vérification des sources.</p>
+  </section>
+
   <section class="content prose">
-    <p>Des outils d'IA peuvent aider à formuler des brouillons ou à structurer du contenu. Ils ne remplacent pas la vérification des sources.</p>
+    <h2>Étiquette</h2>
+    <p>Les textes assistés par IA sont marqués visiblement comme <span class="badge warn">KI-Entwurf / brouillon IA</span> et renvoient vers cette page. Un brouillon IA n'est pas une recommandation de vote et ne remplace pas la source originale.</p>
+
+    <h2>Modèles utilisés</h2>
     <ul>
-      <li>Les contenus publiés doivent être reliés à des sources vérifiables.</li>
-      <li>Les affirmations incertaines sont signalées ou ne sont pas publiées.</li>
-      <li>Les erreurs sont corrigées publiquement.</li>
+      <li><strong>Daily Brief (résumés) :</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) dans le cron worker, si configuré. Repli REST optionnel via Cloudflare Workers AI (même modèle) uniquement avec secrets d'environnement. Sans IA, un repli extractif basé sur des règles est utilisé (texte source uniquement).</li><li><strong>Résumés de programmes :</strong> script <code>scripts/summarize-programme.mjs</code> (modèle par défaut : <code>@cf/meta/llama-3.1-8b-instruct</code>). Sans texte de programme/référence de page, aucune affirmation n'est inventée ; les thèmes sont marqués « Non traité ».</li>
     </ul>
+
+    <h2>À quoi sert l'IA</h2>
+    <ul>
+      <li><strong>Daily Brief :</strong> résumés neutres courts de messages officiels (ex. RSS du Bundestag), 3 phrases max.</li><li><strong>Résumés de programmes :</strong> brouillons thématiques de textes de programme (8 thèmes du boussole électorale).</li><li><strong>Pas utilisé pour :</strong> recommandation de vote, évaluation sans source, publication automatique sans contrôle.</li>
+    </ul>
+
+    <h2>Règles de contrôle (automatiques)</h2>
+    <ul>
+      <li><strong>Lié à la source :</strong> résumés du brief uniquement à partir du texte source ; aucun chiffre/nom inventé. Les résultats contenant des chiffres/noms absents de la source sont rejetés.</li><li><strong>Référence de page programme :</strong> chaque affirmation de programme doit avoir une référence de page (<code>S. &lt;n&gt;</code>). Les affirmations sans référence vérifiée sont rejetées.</li><li><strong>Neutralité/format :</strong> pas de mots biaisés (<code>data/bias-woerter.json</code>), même cadre par parti/thème, mêmes limites.</li><li><strong>Lacunes visibles :</strong> si un thème n'est pas traité, afficher « Non traité » au lieu de deviner.</li><li><strong>Contrôle build :</strong> <code>npm run check:ki</code> / le build échoue avec une liste claire en cas de violation.</li>
+    </ul>
+
+    <h2>Signaler une erreur</h2>
+    <p>Merci de signaler erreurs, sources manquantes ou biais possibles publiquement (avec lien, description courte et meilleure source primaire si possible) :</p><p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Créer une issue GitHub</a></p><p class="small muted">Les corrections sont documentées de manière traçable dans le dépôt/changelog.</p>
   </section>
 </Base>

@@ -1,7 +1,36 @@
 ---
 import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base lang="es" title="Transparencia de IA - Abwägen" description="Cómo usa Abwägen la IA." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
-  <section class="page-hero"><p class="kicker">FUNDAMENT</p><h1>Transparencia de IA.</h1></section>
-  <section class="content prose"><p>La IA puede apoyar borradores o estructura, pero no sustituye la verificación de fuentes.</p><p>El contenido publicado debe estar vinculado a fuentes verificables. Las afirmaciones inciertas se marcan o no se publican.</p></section>
+<Base lang="es" title="Transparencia de IA - Abwägen" description="Cómo usa Abwägen la IA: modelos, fines, reglas de revisión y reporte de errores." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARENCIA</p>
+    <h1>Transparencia de IA.</h1>
+    <p class="dek">La IA puede preparar borradores. La publicación sigue ligada a la revisión de fuentes.</p>
+  </section>
+
+  <section class="content prose">
+    <h2>Etiqueta</h2>
+    <p>Los textos asistidos por IA se marcan de forma visible como <span class="badge warn">KI-Entwurf / borrador de IA</span> y enlazan a esta página. Un borrador de IA no es una recomendación de voto ni sustituye la fuente original.</p>
+
+    <h2>Qué modelos se usan</h2>
+    <ul>
+      <li><strong>Daily Brief (resúmenes):</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) en el cron worker, si está configurado. Alternativa REST opcional por Cloudflare Workers AI (mismo modelo) solo con secretos de entorno. Sin IA, se usa un respaldo extractivo basado en reglas (solo texto fuente).</li><li><strong>Resúmenes de programas:</strong> script <code>scripts/summarize-programme.mjs</code> (modelo por defecto: <code>@cf/meta/llama-3.1-8b-instruct</code>). Sin texto del programa/referencia de página, no se inventan afirmaciones; los temas se marcan como "No tratado".</li>
+    </ul>
+
+    <h2>Para qué se usa la IA</h2>
+    <ul>
+      <li><strong>Daily Brief:</strong> resúmenes neutrales breves de mensajes oficiales (p. ej. RSS del Bundestag), máximo 3 frases.</li><li><strong>Resúmenes de programas:</strong> borradores temáticos de textos de programas (8 temas de la brújula electoral).</li><li><strong>No se usa para:</strong> recomendaciones de voto, valoración sin fuente, publicación automática sin revisión.</li>
+    </ul>
+
+    <h2>Reglas de revisión (automáticas)</h2>
+    <ul>
+      <li><strong>Vinculado a la fuente:</strong> los resúmenes del brief usan solo el texto fuente; sin números/nombres inventados. Se rechazan resultados con números/nombres no presentes en la fuente.</li><li><strong>Referencia de página del programa:</strong> cada afirmación del programa necesita referencia de página (<code>S. &lt;n&gt;</code>). Se rechazan afirmaciones sin referencia verificada.</li><li><strong>Neutralidad/formato:</strong> sin palabras sesgadas (<code>data/bias-woerter.json</code>), mismo marco por partido/tema, mismos límites.</li><li><strong>Lagunas visibles:</strong> si un tema no aparece en el programa, se marca "No tratado" en vez de adivinar.</li><li><strong>Control de build:</strong> <code>npm run check:ki</code> / el build falla con una lista clara ante incumplimientos.</li>
+    </ul>
+
+    <h2>Reportar errores</h2>
+    <p>Informa errores, fuentes faltantes o posible sesgo de forma pública (con enlace, descripción breve y mejor fuente primaria si existe):</p><p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Crear issue en GitHub</a></p><p class="small muted">Las correcciones se documentan de forma trazable en el repo/changelog.</p>
+  </section>
 </Base>

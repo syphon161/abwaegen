@@ -63,6 +63,7 @@ const fmtMonth = (ym) => {
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
             <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Sprawdzone" : item.status}</span>
+            {(item.aiDraft || String(item.status || '').includes('KI-Entwurf') || (item.tags || []).includes('KI-Entwurf')) && <a class="badge warn" href="/pl/ai-transparency/">KI-Entwurf</a>}
             <span class="badge">Ostatnio sprawdzono: {item.lastChecked || item.date}</span>
             {item.tags?.map((tag) => <span class="tag">{tag}</span>)}
           </div>
