@@ -149,7 +149,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
         <div class="card">
           <h2>Programm nach Themen</h2>
           <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht ÔÇ×Nicht behandeltÔÇ£ oder ÔÇ×nicht angegebenÔÇ£.</p>
-          <p class="small muted">„Machbarkeit“ wird für ausgewählte Themen als unabhängige Einordnung mit Quelle/Datum gezeigt; wo keine belastbare Einordnung hinterlegt ist, steht „nicht belegt“. „Kritik“ und „Faktencheck“ werden nur angezeigt, wenn sie als belegte Datensätze vorliegen.</p>
+          <p class="small muted">„Machbarkeit“ zeigt pro Thema eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit/Finanzierung (allgemein, keine Bewertung einzelner Parteivorschläge). „Kritik“ und „Faktencheck“ werden nur angezeigt, wenn sie als belegte Datensätze vorliegen.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label={`Programm nach Themen: ${p.name}`}>
             <table class="program-table">
               <thead><tr><th scope="col">Thema</th><th scope="col">Position (Auszug)</th><th scope="col">Kosten / Finanzierung</th><th scope="col">Machbarkeit</th><th scope="col">Kritik</th><th scope="col">Faktencheck</th><th scope="col">Quelle</th></tr></thead>
