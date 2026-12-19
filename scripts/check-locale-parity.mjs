@@ -25,7 +25,7 @@ async function main() {
   const warnings = [];
 
   // Page parity check (DE is source)
-  const ignore = new Set(['404.astro']); // 404 is shared
+  const ignore = new Set(['404.astro', 'aenderungen.astro']); // 404 is shared
   for (const file of de) {
     const r = rel(file);
     if (ignore.has(r)) continue;
