@@ -7,149 +7,152 @@ const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
 const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
 const briefItems = (briefData.items || briefData || []).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
 const latestBrief = briefItems[0];
-const electionsAll = (Array.isArray(wahlenData?.items) ? wahlenData.items : (Array.isArray(wahlenData) ? wahlenData : [])).filter((x)=>x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
+const electionsAll = (Array.isArray(wahlenData?.items) ? wahlenData.items : (Array.isArray(wahlenData) ? wahlenData : [])).filter((x)=>x.date && /^d{4}-d{2}-d{2}$/.test(x.date));
 const today = new Date().toISOString().slice(0,10);
 const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
-<Base title="Abwägen - Politik verstehen. Selbst entscheiden." description="Unabhängige politische Informationen mit Quellen. Brief, Wahlen, Parteien, Argumente und Wahlkompass." active="">
-  <section class="lead-grid hero-home">
-    <div class="lead-main">
-      <p class="kicker">Erst abwägen, dann wählen.</p>
-      <h1 class="hero-title">Politik verstehen.<br><em>Selbst entscheiden.</em></h1>
-      <p class="dek">Quellen statt Schlagzeilen. Gleiche Regeln, offene Belege, öffentliche Korrekturen.</p>
+<Base title="Abwägen - Politik verstehen. Selbst entscheiden." description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Ohne Wahlempfehlung." active="">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero-copy">
+      <p class="kicker">Politik verstehen. Selbst entscheiden.</p>
+      <h1 class="hero-title" id="home-title">Abwägen zeigt dir, was Parteien versprechen, was sie getan haben und wie das belegt ist: ohne Wahlempfehlung.</h1>
+      <p class="dek">Quellen, gleiche Regeln und öffentliche Korrekturen. Damit du dir selbst ein Bild machen kannst.</p>
       <div class="lead-actions">
-        <a class="action-main" href="/brief/">Zum Daily Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="action-secondary" href="/parteien/">Parteien vergleichen <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-main" href="/wahlkompass/">Wahlkompass starten <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/brief/">Heute im Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-      <p class="hero-quicklinks"><span>Oder direkt:</span> <a href="/wahlen/">Wahlen</a><span aria-hidden="true">·</span><a href="/argumente/">Argumente</a><span aria-hidden="true">·</span><a href="/wahlkompass/">Wahlkompass</a></p>
+      <div class="trust-bar hero-trust" aria-label="Grundsätze">
+        <span>Ohne Werbung</span>
+        <span>Ohne Tracking</span>
+        <span>Mit Quellen</span>
+        <span>Open Source</span>
+      </div>
     </div>
-    <aside class="balance-panel" aria-label="Grundsatz">
-      <div class="hero-balance-wrap"><img class="balance" src="/assets/waage.svg" alt="Eine ruhige Waage: beide Waagschalen auf gleicher Höhe." width="480" height="360" loading="eager" decoding="async" /></div>
-      <div class="scale-caption"><span>Gleiche Regeln</span><span>Für alle</span></div>
-      <p>Quellen, Regeln und Korrekturen sind öffentlich einsehbar.</p>
-    </aside>
-  </section>
-  <div class="trust-bar" aria-label="Trust">
-    <span>Ohne Werbung</span>
-    <span>Ohne Tracking</span>
-    <span>Mit Quellen</span>
-    <span>Open Source</span>
-  </div>
-
-  <section class="teaser-strip" aria-label="Aktuelle Teaser">
-    <div class="teaser-card">
-      <div class="teaser-top"><span class="kicker">Neu im Brief</span><a class="under-link" href="/brief/">Alle Briefs <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-      {latestBrief ? (
-        <a class="teaser-main" href="/brief/">
-          <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
-          <h2 class="teaser-title">{latestBrief.title}</h2>
-          <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Quelle: ${latestBrief.sources[0].label}` : "Mit Quellen"}</p>
-        </a>
-      ) : (
-        <p class="teaser-meta state-empty">Noch kein Brief verfügbar.</p>
-      )}
-    </div>
-    <div class="teaser-card">
-      <div class="teaser-top"><span class="kicker">Nächste Wahl</span><a class="under-link" href="/wahlen/">Zu den Wahlen <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
-      {nextElection ? (
-        <a class="teaser-main" href="/wahlen/">
-          <p class="teaser-date">{fmtDate(nextElection.date)}</p>
-          <h2 class="teaser-title">{nextElection.name || nextElection.state}</h2>
-          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Ergebnis ansehen">{fmtDate(nextElection.date)}</span></p>
-        </a>
-      ) : (
-        <p class="teaser-meta state-empty">Keine Wahltermine im Datensatz.</p>
-      )}
+    <div class="home-hero-visual" aria-hidden="true">
+      <div class="hero-balance-wrap hero-balance-wrap-calm">
+        <img class="balance balance-calm" src="/assets/waage.svg" alt="" width="480" height="360" loading="eager" decoding="async" />
+      </div>
     </div>
   </section>
 
-<section class="modules-section">
-    <div class="section-index"><span>Start</span><span>Wähle einen Einstieg</span></div>
-    <h2 class="section-heading">Womit willst du anfangen?</h2>
-    <p class="section-lead">Wähle den Bereich, der zu deiner Frage passt. Jeder Einstieg führt zu Quellen und nachvollziehbaren Einordnungen.</p>
-    <div class="module-row module-grid">
-      <a class="explore-card card-brief" href="/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist - mit Quelle.</p><small class="card-preview">Tagesstand · 18.12.2026</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a class="explore-card card-wahlen" href="/wahlen/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p><small class="card-preview">Bundestag + 16 Landtage</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a class="explore-card card-parteien" href="/parteien/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p><small class="card-preview">15 Parteien im Raster</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a class="explore-card card-argumente" href="/argumente/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p><small class="card-preview">Pro & Contra belegt</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a class="explore-card card-wahlkompass" href="/wahlkompass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p><small class="card-preview">8 Themen, lokal</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <a class="explore-card card-politik-check" href="/politik-check/"><span class="card-index">06</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><div><h3>Politik-Check</h3><p>Eigene Schwerpunkte reflektieren.</p><small class="card-preview">Fragen, lokal</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  <section class="modules-section" aria-labelledby="bereiche-title">
+    <div class="section-index"><span>Überblick</span><span>Alle Bereiche</span></div>
+    <h2 class="section-heading" id="bereiche-title">Alle Bereiche auf einen Blick</h2>
+    <p class="section-lead">Wähle den Einstieg, der zu deiner Frage passt.</p>
+    <div class="bento-grid">
+      <a class="bento-card bento-feature card-brief" href="/brief/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span>
+          <span class="bento-kicker">Täglich</span>
+        </div>
+        <h3>Der Brief</h3>
+        <p>Was heute politisch wichtig ist, kurz eingeordnet und mit Quelle.</p>
+        <p class="bento-preview">{latestBrief ? `Aktuell: ${fmtDate(latestBrief.date)} · ${latestBrief.title}` : "Aktuell: noch kein Brief verfügbar."}</p>
+        <span class="bento-cta">Zum Brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="bento-card card-wahlen" href="/wahlen/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span>
+          <span class="bento-kicker">Termine</span>
+        </div>
+        <h3>Wahlen</h3>
+        <p>Termine, Ergebnisse und amtliche Quellen auf einen Blick.</p>
+        <p class="bento-preview">{nextElection ? `Nächste Wahl: ${fmtDate(nextElection.date)} · ${nextElection.name || nextElection.state}` : "Nächste Wahl: keine Angabe im Datensatz."}</p>
+        <span class="bento-cta">Zu den Wahlen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="bento-card card-parteien" href="/parteien/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="bento-kicker">Vergleich</span>
+        </div>
+        <h3>Parteien</h3>
+        <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
+        <p class="bento-preview">{report.partyCount || 0} Parteien im Überblick.</p>
+        <span class="bento-cta">Parteien ansehen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="bento-card card-argumente" href="/argumente/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
+          <span class="bento-kicker">Pro & Contra</span>
+        </div>
+        <h3>Argumente</h3>
+        <p>Pro und Contra zu wichtigen Fragen, jeweils mit Belegen.</p>
+        <p class="bento-preview">{report.argumentCount || 0} Argumente im gleichen Format.</p>
+        <span class="bento-cta">Argumente lesen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="bento-card card-wahlkompass" href="/wahlkompass/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span>
+          <span class="bento-kicker">Lokal</span>
+        </div>
+        <h3>Wahlkompass</h3>
+        <p>Eigene Positionen mit Parteipositionen vergleichen, ohne Empfehlung.</p>
+        <p class="bento-preview">Antworten bleiben nur in deinem Browser.</p>
+        <span class="bento-cta">Starten <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+
+      <a class="bento-card card-politik-check" href="/politik-check/">
+        <div class="bento-card-top">
+          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
+          <span class="bento-kicker">Reflexion</span>
+        </div>
+        <h3>Politik-Check</h3>
+        <p>Eigene Schwerpunkte einordnen und Themen gezielter entdecken.</p>
+        <p class="bento-preview">Fragen lokal, ohne Konto.</p>
+        <span class="bento-cta">Politik-Check öffnen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
     </div>
   </section>
 
-  
-
-
-  <section class="manifesto">
-    <div class="section-index"><span>01 / Grundsatz</span><span>Prüfbarkeit statt Versprechen</span></div>
-    <div class="manifesto-head">
-      <h2>Keine Abkürzung<br>zur Meinung.</h2>
-      <p>Niemand ist völlig neutral. Deshalb setzt Abwägen nicht auf ein Versprechen, sondern auf Methode: gleiche Regeln, offene Quellen, sichtbare Lücken, öffentliche Korrekturen. Abwägen zeigt, wie Informationen ausgewählt, eingeordnet und geprüft werden.</p>
-    </div>
-    <div class="principles">
-      <article><span class="principle-no">01</span><h3>Gleiche Fläche</h3><p>Parteien und Argumente bekommen dasselbe Format und denselben Raum.</p></article>
-      <article><span class="principle-no">02</span><h3>Offene Belege</h3><p>Aussagen führen zu Quelle, Datum und - wo relevant - Fundstelle.</p></article>
-      <article><span class="principle-no">03</span><h3>Keine Empfehlung</h3><p>Wir ordnen Positionen ein. Deine Wahl bleibt deine Entscheidung.</p></article>
-      <article><span class="principle-no">04</span><h3>Privat gedacht</h3><p>Keine Konten, keine Werbung, kein Tracking. Antworten bleiben lokal.</p></article>
-      <article><span class="principle-no">05</span><h3>KI mit Kennzeichnung</h3><p>Maschinelle Entwürfe werden sichtbar markiert und belegt.</p></article>
-      <article><span class="principle-no">06</span><h3>Korrektur gehört dazu</h3><p>Fehler und mögliche Verzerrungen bekommen einen öffentlichen Weg zurück.</p></article>
-    </div>
-  </section>
-
-  
   <section class="how-it-works" aria-labelledby="how-it-works-title">
     <div class="section-index"><span>Ablauf</span><span>So funktioniert's</span></div>
     <h2 class="section-heading" id="how-it-works-title">So funktioniert's</h2>
-    <p class="section-lead">Drei Schritte, die jede Einordnung nachvollziehbar machen.</p>
+    <p class="section-lead">In drei Schritten von der Quelle zur eigenen Einordnung.</p>
     <ol class="process-timeline">
       <li class="process-step">
         <span class="process-dot" aria-hidden="true">1</span>
-        <h3>Quelle</h3>
+        <h3>Quelle prüfen</h3>
         <p>Aussagen werden mit Primärquelle, Datum und Kontext erfasst.</p>
       </li>
       <li class="process-step">
         <span class="process-dot" aria-hidden="true">2</span>
-        <h3>Einordnung</h3>
-        <p>Themen werden nach gleichen Regeln gegenübergestellt, ohne Empfehlung.</p>
+        <h3>Gleich einordnen</h3>
+        <p>Themen und Parteien erscheinen im selben Raster, ohne Empfehlung.</p>
       </li>
       <li class="process-step">
         <span class="process-dot" aria-hidden="true">3</span>
-        <h3>Prüfung</h3>
-        <p>Lücken, Belege und Korrekturen bleiben öffentlich sichtbar.</p>
+        <h3>Selbst entscheiden</h3>
+        <p>Du vergleichst die Belege und ziehst dein eigenes Fazit.</p>
       </li>
     </ol>
   </section>
-<section class="proof">
-    <div class="section-index"><span>02 / Prüfstand</span><span>Offen einsehbar</span></div>
+
+  <section class="proof home-neutrality" aria-labelledby="neutrality-title">
+    <div class="section-index"><span>Neutralität</span><span>Öffentlich prüfbar</span></div>
     <div class="proof-layout">
       <div>
-        <h2>Vertrau uns nicht.<br><em>Prüf uns.</em></h2>
-        <p>Neutralität ist kein Siegel. Deshalb veröffentlicht Abwägen Kennzahlen, Quellenlage und Lücken offen. Was fehlt, wird markiert - nicht versteckt.</p>
-        <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <h2 id="neutrality-title">Neutralität ist kein Siegel.</h2>
+        <p>Abwägen zeigt offen, wie Quellen ausgewählt werden, wo Lücken sind und was korrigiert wurde. Keine Werbung, kein Tracking, keine Wahlempfehlung.</p>
+        <a class="under-link" href="/neutralitaet/">Zum Prüfstand <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-      <div class="metric-cards" aria-label="Kennzahlen">
+      <div class="metric-cards metric-cards-compact" aria-label="Kennzahlen">
         <div class="metric-card">
           <span class="metric-label">Belegte Einträge</span>
           <b class="metric-value" data-count={hasContent ? Math.round(report.sourceCoverage * 100) : null} data-suffix=" %">{hasContent ? pct(report.sourceCoverage) : "-"}</b>
-          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${hasContent ? Math.round(report.sourceCoverage * 100) : 0}%`}></i></div>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">Parteien / Programme</span>
-          <b class="metric-value" data-count={report.partyCount || 0} data-count2={report.programCount || 0} data-sep=" / ">{report.partyCount || "-"} / {report.programCount || "-"}</b>
-          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.programCount ? Math.round((report.partyCount / report.programCount) * 100) : 0}%`}></i></div>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">Briefs / Argumente</span>
-          <b class="metric-value" data-count={report.briefCount || 0} data-count2={report.argumentCount || 0} data-sep=" / ">{report.briefCount || "-"} / {report.argumentCount || "-"}</b>
-          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.argumentCount ? Math.round((report.briefCount / report.argumentCount) * 100) : 0}%`}></i></div>
         </div>
         <div class="metric-card">
           <span class="metric-label">Externe Verbindungen beim Laden</span>
           <b class="metric-value" data-count={report.externalConnections ?? 0}>{report.externalConnections}</b>
-          <div class="metric-bar is-good" aria-hidden="true"><i style={`--bar:${report.externalConnections === 0 ? 100 : 0}%`}></i></div>
         </div>
-        <small class="metric-note">Datenstand {report.generatedAt} · {report.status}</small>
+        <div class="metric-card">
+          <span class="metric-label">Datenstand</span>
+          <b class="metric-value metric-value-text">{report.generatedAt || "keine Angabe"}</b>
+        </div>
       </div>
     </div>
   </section>
@@ -174,33 +177,6 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
         <summary><span class="faq-q">Wie melde ich Fehler?</span><span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-a"><p>Am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> mit Seitenlink, kurzer Beschreibung und wenn möglich einer besseren Quelle.</p></div>
       </details>
-    </div>
-  </section>
-
-  <section class="honesty">
-    <p class="kicker">Grenzen</p>
-    <h2>Perfekte Neutralität<br>gibt es nicht.</h2>
-    <div>
-      <p>Schon die Auswahl von Themen kann Perspektiven verschieben. Genau deshalb behauptet Abwägen keine Neutralität als Label, sondern macht Auswahl, Quellen, Regeln und Korrekturen öffentlich prüfbar.</p>
-      <a class="under-link" href="/korrekturen/">Eine Verzerrung melden <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    </div>
-    <div class="not-list">
-      <span>Was wir nicht tun</span>
-      <p>Keine Wahlempfehlung. Keine Parteibewertung. Keine Kommentare als Nachrichten. Keine Speicherung deiner Antworten. Kein Tracking.</p>
-    </div>
-  </section>
-
-  <section class="cta-band" aria-labelledby="cta-title">
-    <div class="cta-inner">
-      <div class="cta-copy">
-        <p class="kicker">Dein nächster Schritt</p>
-        <h2 id="cta-title">Mach dir dein eigenes Bild.</h2>
-        <p>Starte mit dem Daily Brief oder vergleiche direkt deine Positionen - ohne Empfehlung, ohne Tracking, ohne Anmeldung.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="action-main" href="/brief/">Zum Daily Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="action-secondary" href="/wahlkompass/">Wahlkompass starten <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      </div>
     </div>
   </section>
 </Base>
