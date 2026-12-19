@@ -73,6 +73,7 @@ const mapStates = deMap.states.map(s => {
   const turnout = (last && last.result && last.result.turnoutPct) || null;
   const resultSource = (last && last.result && last.result.sourceUrl) ? {url:last.result.sourceUrl, label: last?.source?.label || ltw.sourceLabel || 'Quelle', date:last.result.sourceDate||null} : (last?.source || (ltw.sourceUrl ? {url:ltw.sourceUrl,label:ltw.sourceLabel} : null));
   const nextSource = (next?.source) || (ltw.sourceUrl ? {url:ltw.sourceUrl,label:ltw.sourceLabel} : null);
+  const gov = ltw.government || {};
   return {
     slug: s.slug, name: s.name, d: s.d, cx:s.cx, cy:s.cy,
     nextDate, nextStatus, nextName: next?.name || ltw.name || 'Landtagswahl',
@@ -80,8 +81,12 @@ const mapStates = deMap.states.map(s => {
     lastDate, lastStatus, lastName: last?.name || ltw.name || null,
     resultParties, turnout, resultSource,
     btwLeader: leader.name, btwLeaderValue: leader.value,
-    landesregierung: 'keine Angabe',
-    landesregierungSource: statePortals[s.name] || null,
+    landesregierung: gov.coalition || 'keine Angabe',
+    landesregierungHead: gov.head || 'keine Angabe',
+    landesregierungSource: gov.sourceUrl || statePortals[s.name] || null,
+    landesregierungSourceLabel: gov.sourceLabel || 'Offizielle Landesregierungsseite',
+    landesregierungSourceDate: gov.sourceDate || null,
+    landesregierungNote: gov.note || '',
     landeswahlleiter: ltw.sourceUrl || nextSource?.url || null,
     landeswahlleiterLabel: ltw.sourceLabel || nextSource?.label || 'Landeswahlleitung',
   };
@@ -473,9 +478,16 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         } else {
           cd.textContent = 'Countdown: keine Angabe (kein bestätigtes Datum)';
         }
-        document.getElementById('mp-gov').textContent = s.landesregierung || 'keine Angabe';
+        const govParts = [];
+        if (s.landesregierung && s.landesregierung !== 'keine Angabe') govParts.push(esc(s.landesregierung));
+        if (s.landesregierungHead && s.landesregierungHead !== 'keine Angabe') govParts.push('Regierungschef/in: ' + esc(s.landesregierungHead));
+        document.getElementById('mp-gov').innerHTML = govParts.length ? govParts.join('<br>') : '<span class="muted">keine Angabe</span>';
         const govSrc = document.getElementById('mp-gov-source');
-        govSrc.innerHTML = s.landesregierungSource ? ('Offizielles Landesportal: <a class="inline" href="' + esc(s.landesregierungSource) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landesregierungSource) + '</a>') : 'Quelle: keine Angabe.';
+        if (s.landesregierungSource) {
+          govSrc.innerHTML = 'Quelle: <a class="inline" href="' + esc(s.landesregierungSource) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landesregierungSourceLabel || 'Offizielle Landesregierungsseite') + '</a>' + (s.landesregierungSourceDate ? ' <span class="small muted">(' + esc(fmtDate(s.landesregierungSourceDate)) + ')</span>' : '') + (s.landesregierungNote ? '<br><span class="small muted">' + esc(s.landesregierungNote) + '</span>' : '');
+        } else {
+          govSrc.textContent = 'Quelle: keine Angabe.';
+        }
         const links = document.getElementById('mp-links');
         const items = [];
         if (s.landeswahlleiter) items.push('<li><a class="inline" href="' + esc(s.landeswahlleiter) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landeswahlleiterLabel || 'Landeswahlleitung') + '</a></li>');
