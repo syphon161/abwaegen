@@ -312,13 +312,25 @@ if ('serviceWorker' in navigator) {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
   const selectors = [
+    '.lead-main',
+    '.balance-panel',
     '.teaser-strip',
     '.manifesto',
     '.how-it-works',
     '.proof',
     '.modules-section',
     '.faq',
-    '.honesty'
+    '.honesty',
+    '.page-hero',
+    '.content > .stack > article',
+    '.content > .stack > section',
+    '.content > .grid-3 > article',
+    '.content > .grid-3 > section',
+    '.content > .grid-2 > article',
+    '.content > .grid-2 > section',
+    '.module-grid > a',
+    '.notfound-visual',
+    '.notfound-copy'
   ];
   const els = Array.from(document.querySelectorAll(selectors.join(',')));
   if (!els.length) return;
