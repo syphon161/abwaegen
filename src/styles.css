@@ -9,3 +9,7 @@
   }
   .nav a, .tab-item, .lang-menu a, .footer a { display: inline-flex; align-items: center; }
 }
+
+.party-dot{display:inline-block;width:10px;height:10px;border-radius:999px;background:var(--party-color,#6b7280);margin-right:8px;vertical-align:middle;flex:none;border:1px solid rgba(0,0,0,.08)}
+.result-bar-label{display:inline-flex;align-items:center;gap:0}
+.result-bar-track>i,.result-bar>span{background:var(--bar-color,var(--accent)) !important}

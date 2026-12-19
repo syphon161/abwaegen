@@ -102,6 +102,8 @@ const allParties = compass.parties;
     const STORAGE_KEY = 'abwaegen_compass_v3';
     const allQuestions = Array.isArray(compass.questions) ? compass.questions : [];
     const modes = Array.isArray(compass.modes) ? compass.modes : [{id:'kurz',label:'Kurz',count:allQuestions.length,description:''}];
+    const partyColors = {"cdu-csu":"#1f2937","spd":"#c0392b","gruene":"#2f855a","fdp":"#c9a227","linke":"#a23b72","afd":"#3b6ea5","bsw":"#7a4a2f","fw":"#d97706","volt":"#6d28d9","mlpd":"#b91c1c","oedp":"#e07a1f","tierschutzpartei":"#4b7f52","die-partei":"#7c3aed","die-heimat":"#6b7280","pdh":"#b45309"};
+    function pColor(id){ return partyColors[id] || '#6b7280'; }
     let activeMode = modes[0]?.id || 'kurz';
     function modeDef(id){ return modes.find(m=>m.id===id) || modes[0]; }
     function activeQuestions(){ const m=modeDef(activeMode); const n=Math.max(1, Math.min(allQuestions.length, Number(m?.count || allQuestions.length))); return allQuestions.slice(0,n); }
@@ -185,7 +187,7 @@ const allParties = compass.parties;
             <div><span class="small muted">#${idx+1}</span> <strong style="font-size:1.05rem;">${esc(s.name)}</strong></div>
             <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + '% Übereinstimmung' : 'Nicht vergleichbar'}</span>
           </div>
-          <div class="result-bar" aria-hidden="true" style="margin-top:12px;"><span style="width:${s.compared>0 ? s.pct : 0}%"></span></div>
+          <div class="result-bar" aria-hidden="true" style="margin-top:12px;"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
           <p class="small muted" style="margin-top:10px;">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte Parteiposition zu den beantworteten Thesen im Datensatz.`} ${s.missingCount} ohne belegte Parteiaussage. ${s.weighted ? 'Doppelt gewichtete Thesen wurden berücksichtigt.' : ''}</p>
           <details class="details" style="margin-top:10px;">
             <summary>Hier stimmt ihr überein / nicht überein</summary>
@@ -259,7 +261,7 @@ const allParties = compass.parties;
         }
         answeredCount = Math.max(answeredCount, allQuestions.filter(q => { const v=data.get(q.id); return v!==null && v!==''; }).length);
         const pct = max === 0 ? 0 : Math.round((1 - dist / Math.max(1, max)) * 100);
-        return { name: p.name, pct, compared, missingCount, weighted: weightedUsed, details };
+        return { id: p.id, name: p.name, pct, compared, missingCount, weighted: weightedUsed, details };
       }).filter(s => s.compared > 0 || s.missingCount > 0);
       // show all parties; those without comparable positions are marked clearly
       render(scores, answeredCount);
