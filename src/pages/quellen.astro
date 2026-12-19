@@ -1,43 +1,104 @@
 ---
 import Base from "../layouts/Base.astro";
+import data from "../data/sources.json";
+const items = (data.items || []).filter((x) => x && x.url);
+const okItems = items.filter((x) => x.ok);
+const broken = items.filter((x) => !x.ok);
+const types = [...new Set(okItems.map((x) => x.type || "Sonstige"))].sort((a,b)=>a.localeCompare(b,'de'));
+const fmtDate = (d) => d || "keine Angabe";
 ---
-<Base title="Quellen - Abwägen" description="Welche Quellen Abwägen nutzt und wie sie gekennzeichnet werden.">
+<Base title="Quellen - Abwägen" description="Durchsuchbare Quellenbibliothek: amtliche, parlamentarische, wissenschaftliche und Medienquellen mit Abrufdatum und Verwendung.">
   <section class="page-hero">
     <p class="kicker">Grundlage</p>
-    <h1>Quellen.<br><em>Primär vor sekundär.</em></h1>
-    <p class="dek">Welche Quellen wir nutzen, wie wir sie priorisieren und wie sie im Produkt gekennzeichnet werden.</p>
+    <h1>Quellenbibliothek.<br><em>Durchsuchbar und geprüft.</em></h1>
+    <p class="dek">Alle im Projekt verwendeten URLs werden automatisch gesammelt und mit kuratierten Primär-/Fachquellen ergänzt. Jede URL wird per HTTP geprüft; nur geprüfte (HTTP 200) Quellen werden verlinkt.</p>
+    <div class="page-meta">
+      <span class="badge">Geprüft: {data.meta?.okCount ?? okItems.length}</span>
+      <span class="badge warn">Kaputt: {data.meta?.brokenCount ?? broken.length}</span>
+      <span class="badge">Stand: {data.meta?.generatedAt || "keine Angabe"}</span>
+    </div>
   </section>
+
   <section class="content">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Primärquellen (bevorzugt)</h2>
-        <ul class="list-clean">
-          <li><strong>Parlament:</strong> <a href="https://dip.bundestag.de/" target="_blank" rel="noopener noreferrer">DIP Bundestag</a>, <a href="https://www.bundestag.de/dokumente" target="_blank" rel="noopener noreferrer">Bundestag Dokumente</a></li>
-          <li><strong>Gesetze:</strong> <a href="https://www.gesetze-im-internet.de/" target="_blank" rel="noopener noreferrer">Gesetze im Internet</a></li>
-          <li><strong>Regierung:</strong> <a href="https://www.bundesregierung.de/" target="_blank" rel="noopener noreferrer">bundesregierung.de</a></li>
-          <li><strong>Wahlen:</strong> <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>, Landeswahlleitungen</li>
-          <li><strong>Statistik:</strong> <a href="https://www.destatis.de/" target="_blank" rel="noopener noreferrer">Destatis</a></li>
-          <li><strong>Parteien:</strong> offizielle Programme/Statuten auf den Parteidomains</li>
-        </ul>
+    <div class="card source-toolbar">
+      <div class="source-toolbar-row">
+        <label class="source-search-label" for="source-search">Suche</label>
+        <input id="source-search" class="source-search" type="search" placeholder="Name, Domain, Typ, Verwendung…" autocomplete="off" />
       </div>
-      <div class="card">
-        <h2>Sekundärquellen (nur eingeordnet)</h2>
-        <p>Sekundärquellen (Medien, Studien Dritter, Analysen) können Kontext geben, ersetzen aber keine Primärquelle. Wenn sie verwendet werden, werden sie als sekundär gekennzeichnet.</p>
-        <h2 style="margin-top:18px;">Quellenregeln</h2>
-        <ul class="list-clean">
-          <li><strong>Vielfalt:</strong> Wir mischen Primärquellen mit wissenschaftlichen, behördlichen und journalistischen Quellen aus unterschiedlichen Perspektiven.</li>
-          <li><strong>Keine Boulevardquellen:</strong> Boulevard-/Skandalmedien (z. B. Bild) werden nicht als Beleg verwendet.</li>
-          <li><strong>Hinweis bei Einordnung nötig:</strong> Bei wirtschaftsnahen, parteinahen oder meinungsstarken Quellen (z. B. Lobby-/Verbandsmedien, parteinahe Blätter) nennen wir den Einordnungsrahmen sichtbar.</li>
-          <li><span class="badge ok">geprüft</span> Quelle geprüft und Aussage abgeglichen.</li>
-          <li><span class="badge warn">In Prüfung</span> Inhalt ist quellenbasiert angelegt, aber einzelne Angaben können noch ergänzt oder präzisiert werden.</li>
-        </ul>
+      <div class="source-filters" aria-label="Filter">
+        <button type="button" class="compare-chip is-active" data-source-filter="all" aria-pressed="true">Alle</button>
+        {types.map((t) => <button type="button" class="compare-chip" data-source-filter={t} aria-pressed="false">{t}</button>)}
       </div>
+      <p class="small muted" id="source-count" style="margin-top:10px;">{okItems.length} Quellen angezeigt</p>
     </div>
-    <div class="notice" style="margin-top:18px;max-width:920px;">
-      <strong>Quellenhinweis:</strong> Abwägen verlinkt und zitiert externe Quellen zur Information. Trotz sorgfältiger Auswahl und stichprobenweiser Prüfung können wir nicht jede externe Quelle jederzeit vollständig, unabhängig oder in jeder Einzelheit bestätigen. Verlinkte Inhalte können sich ändern; maßgeblich ist die jeweilige Originalquelle. Eine Verlinkung bedeutet keine Zustimmung zu allen Inhalten oder Darstellungen der verlinkten Seite.
-      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ geprüft</span> = im Abwägen-Prozess gesichtet und der Aussage zugeordnet. <span class="badge warn">Quellenbasiert</span> = auf Primärquelle gestützt, aber noch nicht abschließend redaktionell geprüft. Hinweise auf Fehler bitte über <a class="inline" href="/korrekturen/">Korrekturen</a>.</p>
+
+    <div class="source-grid" id="source-grid">
+      {okItems.map((s) => (
+        <article class="card source-card" data-type={s.type || "Sonstige"} data-search={(s.name+' '+s.url+' '+(s.type||'')+' '+(s.about||'')+' '+(s.usedIn||[]).join(' ')).toLowerCase()}>
+          <div class="source-card-top">
+            <span class="badge">{s.type || "Sonstige"}</span>
+            <span class="small muted">HTTP {s.httpStatus || 200}</span>
+          </div>
+          <h2 class="source-card-title">{s.name || s.url}</h2>
+          <p class="small muted source-card-about">{s.about || "Keine Einordnung hinterlegt."}</p>
+          <dl class="finance-dl" style="margin-top:10px;">
+            <div><dt>URL</dt><dd><a class="inline" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></dd></div>
+            <div><dt>Abrufdatum</dt><dd>{fmtDate(s.checkedAt)}</dd></div>
+            <div><dt>Wo wird sie benutzt</dt><dd>{(s.usedIn && s.usedIn.length) ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "keine Angabe")}</dd></div>
+          </dl>
+        </article>
+      ))}
     </div>
-    <p class="footer-note">Siehe auch: <a href="/quellen-blacklist/">Quellen-Blacklist</a> · <a href="/quellen-profile/">Quellenprofile &amp; Check</a> (Häufigkeit, Score, Einordnung).</p>
-    
   </section>
+
+  <section class="content">
+    <div class="section-index"><span>Qualität</span><span>Prüfung</span></div>
+    <h2 class="section-heading">Kaputte oder nicht verlinkbare URLs</h2>
+    <p class="section-lead">Diese URLs wurden beim letzten Prüflauf nicht mit HTTP 200 bestätigt. Sie werden hier nicht als normale Quellen verlinkt.</p>
+    {broken.length === 0 ? (
+      <div class="card"><p style="margin:0;">Keine kaputten URLs im letzten Prüflauf.</p></div>
+    ) : (
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Kaputte Links">
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">URL (nicht verlinkt)</th></tr></thead>
+          <tbody>
+            {broken.map((b) => (
+              <tr>
+                <td>{b.name || "keine Angabe"}</td>
+                <td>{b.httpStatus || b.error || "Fehler"}</td>
+                <td><code>{b.url}</code></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    <p class="footer-note">Prüfskript: <code>node scripts/build-sources.mjs</code> (prüft Links, sammelt Daten-URLs, schreibt <code>src/data/sources.json</code> und <code>data/source-check-report.json</code>). Quellen aus der Blacklist werden nicht aufgenommen/verlinkt.</p>
+  </section>
+
+  <script>
+    const search = document.getElementById('source-search');
+    const cards = Array.from(document.querySelectorAll('.source-card'));
+    const buttons = Array.from(document.querySelectorAll('[data-source-filter]'));
+    const count = document.getElementById('source-count');
+    let active = 'all';
+    function apply() {
+      const q = (search?.value || '').toLowerCase().trim();
+      let n = 0;
+      for (const card of cards) {
+        const type = card.getAttribute('data-type') || '';
+        const hay = card.getAttribute('data-search') || '';
+        const ok = (active === 'all' || type === active) && (!q || hay.includes(q));
+        card.hidden = !ok;
+        if (ok) n++;
+      }
+      if (count) count.textContent = n + ' Quellen angezeigt';
+    }
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      active = btn.getAttribute('data-source-filter') || 'all';
+      buttons.forEach(b => { const on = b.getAttribute('data-source-filter') === active; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+      apply();
+    }));
+    search?.addEventListener('input', apply);
+  </script>
 </Base>
