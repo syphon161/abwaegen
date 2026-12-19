@@ -53,8 +53,9 @@ async function checkProgramme(errors, warnings, biasWords) {
     return;
   }
 
-  if (data?.meta?.status !== 'KI-Entwurf') pushErr(errors, 'programme-zusammenfassung.json: meta.status muss "KI-Entwurf" sein.');
-  if (!normalize(data?.meta?.model)) pushErr(errors, 'programme-zusammenfassung.json: meta.model fehlt.');
+  const allowedStatus = ['KI-Entwurf', 'Statischer Auszug (ohne KI)', 'Statischer Auszug'];
+  if (!allowedStatus.includes(String(data?.meta?.status || ''))) pushErr(errors, 'programme-zusammenfassung.json: meta.status muss "KI-Entwurf" oder "Statischer Auszug (ohne KI)" sein.');
+  if (String(data?.meta?.status || '') === 'KI-Entwurf' && !normalize(data?.meta?.model)) pushErr(errors, 'programme-zusammenfassung.json: meta.model fehlt.');
   if (!normalize(data?.meta?.generatedAt)) pushErr(errors, 'programme-zusammenfassung.json: meta.generatedAt fehlt.');
 
   const parties = Array.isArray(data?.parties) ? data.parties : [];
