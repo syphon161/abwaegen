@@ -99,7 +99,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
       <p class="small muted" style="margin-top:8px;">Official geographic map: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer - constituency map/atlas</a>.</p>
     </div>
     <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “No constituency seat” means no seat assigned under the 2025 election law. Source: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer Open Data (CSV, kerg.csv)</a>.</p>
-    <div class="field" style="margin:14px 0;max-width:420px;"><label for="wk-filter">Filter constituency or state</label><input id="wk-filter" type="search" placeholder="e.g. Berlin, Leipzig, 001 …" /></div>
+    <div class="split" style="gap:12px;margin:14px 0;"><div class="field" style="max-width:420px;margin:0;"><label for="wk-filter">Filter constituency or state</label><input id="wk-filter" type="search" placeholder="Berlin, 001 ..." /></div><div class="field" style="max-width:280px;margin:0;"><label for="wk-party">Party / winner</label><select id="wk-party"><option value="">All</option>{[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}</select></div></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
       <table class="tbl" id="wk-table">
         <thead><tr><th>No.</th><th>Constituency</th><th>State</th><th>Elected / seat</th></tr></thead>
@@ -109,6 +109,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
       </table>
     </div>
     <p class="small muted" id="wk-count" style="margin-top:8px;"></p>
+    <p class="small muted" id="wk-empty" hidden>No results for this filter.</p>
     <p class="footer-note">For the official geographic constituency map, see the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer’s election maps/Wahlatlas</a>. Data: Bundeswahlleiterin Open Data CSV (kerg.csv), final result 2025-03-14.</p>
   </section>
 
@@ -130,17 +131,22 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   <script is:inline>
     (() => {
       const input = document.getElementById('wk-filter');
+      const party = document.getElementById('wk-party');
       const table = document.getElementById('wk-table');
       const count = document.getElementById('wk-count');
       if (!input || !table) return;
       const rows = Array.from(table.querySelectorAll('tbody tr'));
       function apply() {
         const q = (input.value || '').toLowerCase().trim();
+        const p = (party?.value || '').toLowerCase().trim();
         let shown = 0;
-        rows.forEach((r) => { const hit = !q || (r.getAttribute('data-search') || '').includes(q); r.style.display = hit ? '' : 'none'; if (hit) shown++; });
-        if (count) count.textContent = shown + ' of ' + rows.length + ' constituencies shown.';
+        rows.forEach((r) => { const hay = (r.getAttribute('data-search') || '').toLowerCase(); const hit = (!q || hay.includes(q)) && (!p || hay.includes(p)); r.style.display = hit ? '' : 'none'; if (hit) shown++; });
+        if (count) count.textContent = shown + ' / ' + rows.length;
+        const empty = document.getElementById('wk-empty');
+        if (empty) empty.hidden = shown !== 0;
       }
       input.addEventListener('input', apply);
+      party && party.addEventListener('change', apply);
       apply();
     })();
   </script>
