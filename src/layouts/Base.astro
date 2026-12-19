@@ -275,8 +275,9 @@ const structuredData = {
   <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
   <link rel="canonical" href={canonicalUrl} />
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -313,10 +314,24 @@ const structuredData = {
   <a class="skip" href="#main">{t.skip}</a>
   <div class="site-top">
   <header class="masthead">
-    <a class="wordmark" href={t.home} aria-label="Abwägen">
-      <span>ABWÄGEN</span>
+    <a class="wordmark brand-lockup" href={t.home} aria-label="Abwägen">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 16v30"/>
+            <path d="M18 24h28"/>
+            <path d="M18 24l-7 11h14l-7-11Z"/>
+            <path d="M46 24l-7 11h14l-7-11Z"/>
+            <path d="M11 35c0 4.4 3.6 8 8 8s8-3.6 8-8"/>
+            <path d="M39 35c0 4.4 3.6 8 8 8s8-3.6 8-8"/>
+            <path d="M24 46h16"/>
+          </g>
+          <circle cx="32" cy="24" r="2.3" fill="var(--color-accent, #C08A2E)"/>
+        </svg>
+      </span>
+      <span class="brand-name">Abwägen</span>
     </a>
-    <span class="mast-note" set:html={t.note} />
+    <span class="mast-note brand-aside" set:html={t.note} />
     <a class="trust-link" href={t.paths.neutrality}>{t.trust} <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     <div class="mast-tools">
       <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label={lang==='de'?'Menü öffnen':lang==='fr'?'Ouvrir le menu':lang==='tr'?'Menüyü aç':lang==='es'?'Abrir menú':lang==='it'?'Apri menu':lang==='pl'?'Otwórz menu':'Open menu'} aria-controls="primary-nav" aria-expanded="false">
@@ -434,7 +449,17 @@ const structuredData = {
   <footer class="site-footer">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="wordmark" href={t.home}>ABWÄGEN</a>
+        <a class="wordmark brand-lockup footer-brand-lockup" href={t.home} aria-label="Abwägen">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M32 16v30"/><path d="M18 24h28"/><path d="M18 24l-7 11h14l-7-11Z"/><path d="M46 24l-7 11h14l-7-11Z"/><path d="M11 35c0 4.4 3.6 8 8 8s8-3.6 8-8"/><path d="M39 35c0 4.4 3.6 8 8 8s8-3.6 8-8"/><path d="M24 46h16"/>
+              </g>
+              <circle cx="32" cy="24" r="2.3" fill="var(--color-accent, #C08A2E)"/>
+            </svg>
+          </span>
+          <span class="brand-name">Abwägen</span>
+        </a>
         <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
         <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
         <CiteButton lang={lang} title={title} />
