@@ -332,3 +332,53 @@ if ('serviceWorker' in navigator) {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach((el) => { if (!el.classList.contains('is-visible')) io.observe(el); });
 })();
+
+// Prefetch main navigation targets on intent/idle (same-origin only, no tracking).
+(() => {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && (conn.saveData || /2g/.test(String(conn.effectiveType || '')))) return;
+
+  const seen = new Set();
+  const selector = '.primary-nav a[href^="/"], .hero-quicklinks a[href^="/"]';
+  const toUrl = (a) => {
+    try {
+      const url = new URL(a.getAttribute('href') || '', location.origin);
+      if (url.origin !== location.origin) return null;
+      if (url.pathname === location.pathname) return null;
+      url.hash = '';
+      url.search = '';
+      return url.toString();
+    } catch {
+      return null;
+    }
+  };
+
+  const prefetch = (href) => {
+    if (!href || seen.has(href)) return;
+    seen.add(href);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = href;
+    document.head.appendChild(link);
+  };
+
+  document.addEventListener('pointerover', (e) => {
+    const a = e.target.closest?.(selector);
+    if (a) prefetch(toUrl(a));
+  }, { passive: true });
+
+  document.addEventListener('focusin', (e) => {
+    const a = e.target.closest?.(selector);
+    if (a) prefetch(toUrl(a));
+  });
+
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(() => cb({ timeRemaining: () => 1 }), 1200));
+  idle(() => {
+    Array.from(document.querySelectorAll('.primary-nav a[href^="/"]'))
+      .map(toUrl)
+      .filter(Boolean)
+      .slice(0, 6)
+      .forEach(prefetch);
+  });
+})();
