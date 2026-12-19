@@ -352,6 +352,27 @@ if ('serviceWorker' in navigator) {
   els.forEach((el) => { if (!el.classList.contains('is-visible')) io.observe(el); });
 })();
 
+// Back to top button
+(() => {
+  const btn = document.getElementById('back-to-top-fab');
+  if (!btn) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toggle = () => {
+    const show = window.scrollY > 400;
+    btn.classList.toggle('is-visible', show);
+    btn.setAttribute('aria-hidden', String(!show));
+    btn.tabIndex = show ? 0 : -1;
+  };
+  window.addEventListener('scroll', toggle, { passive: true });
+  window.addEventListener('resize', toggle);
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const main = document.getElementById('main');
+    if (main) main.focus?.({ preventScroll: true });
+  });
+  toggle();
+})();
+
 // Prefetch main navigation targets on intent/idle (same-origin only, no tracking).
 (() => {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
