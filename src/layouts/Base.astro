@@ -253,6 +253,18 @@ const structuredData = {
   <meta name="color-scheme" content="light dark" />
   <meta name="description" content={description} />
   <meta name="theme-color" content="#f7f6f2" />
+  <script is:inline>
+    (() => {
+      try {
+        const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
+        const dark = saved === 'dark' ? true : saved === 'light' ? false : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        const m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#14181d' : '#f7f6f2');
+      } catch {}
+    })();
+  </script>
   <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
   <link rel="canonical" href={canonicalUrl} />
   <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
