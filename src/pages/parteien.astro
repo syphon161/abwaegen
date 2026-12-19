@@ -112,6 +112,30 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Quelle: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
+          {Array.isArray(p.moreSources) && p.moreSources.length > 0 && (
+            <details class="small" style="margin-top:8px;">
+              <summary class="muted" style="cursor:pointer;">Weitere Quellen ({p.moreSources.length})</summary>
+              <ul style="margin:8px 0 0 0;padding-left:18px;">
+                {p.moreSources.map((s) => (
+                  <li><a class="inline" href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>{s.date ? <span class="muted"> ({s.date})</span> : null}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {Array.isArray(p.controversies) && p.controversies.length > 0 && (
+            <details style="margin-top:10px;">
+              <summary style="cursor:pointer;font-weight:600;">Kontroversen / kritische Aussagen & Einordnungen (belegt)</summary>
+              <div class="stack" style="margin-top:10px;">
+                {p.controversies.map((c) => (
+                  <div class="notice" style="margin:0;">
+                    <p style="margin:0 0 6px 0;"><strong>{c.title}</strong> {c.status ? <span class="badge warn">{c.status}</span> : null}</p>
+                    <p class="small" style="margin:0;">{c.summary}</p>
+                    <p class="small muted" style="margin:8px 0 0 0;">Quelle: <a class="inline" href={c.sourceUrl} target="_blank" rel="noopener noreferrer">{c.sourceLabel}</a>{c.sourceDate ? " (" + c.sourceDate + ")" : ""}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
           <p class="small"><a class="inline" href="#landesebene">Landesverbände / Landeswahlprogramm nach Bundesland wählen →</a></p>
           {p.sourceWarning && <p class="small note-warn">Hinweis zur Quelle: {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
@@ -223,6 +247,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.de || t.label.d
             '<p class="compare-muted">' + esc(p.short || '') + '</p>' +
             '<div class="compare-block"><h4>' + labels.overview + '</h4><p>' + esc(p.overview || labels.no) + '</p></div>' +
             '<div class="compare-block"><h4>' + labels.program + '</h4><p><a class="inline" href="' + esc(p.programUrl || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(p.program || p.programUrl || labels.no) + '</a></p></div>' +
+            ((Array.isArray(p.controversies) && p.controversies.length) ? ('<div class="compare-block"><h4>Kontroversen / kritische Aussagen & Einordnungen (belegt)</h4><ul style="margin:0;padding-left:18px;">' + p.controversies.map((c)=>'<li><strong>'+esc(c.title)+'</strong> <span class="muted">(' + esc(c.status||'') + ')</span><div class="small muted">' + esc(c.summary||'') + ' <a class="inline" href="' + esc(c.sourceUrl||'#') + '" target="_blank" rel="noopener noreferrer">' + esc(c.sourceLabel||'Quelle') + '</a>' + (c.sourceDate ? ' ('+esc(c.sourceDate)+')' : '') + '</div></li>').join('') + '</ul></div>') : '') +
             '<div class="compare-block"><h4>Themen</h4>' + topicBlocks + '</div>' +
           '</article>';
         }).join('');
