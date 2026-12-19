@@ -372,7 +372,7 @@ async function main() {
   const json = JSON.stringify(out, null, 2) + '\n';
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
-  console.log(`[fetch-wahlen] OK: ${out.items.length} Einträge geschrieben -> src/data/wahlen.json + data/wahlen.json`);
+  console.log(`[fetch-wahlen] OK: ${out.items.length} Einträge geschrieben / src/data/wahlen.json + data/wahlen.json`);
   for (const it of out.items) console.log(` - ${it.date || 'OFFEN'} | ${it.name} | ${it.source?.label || ''}`);
 }
 

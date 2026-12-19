@@ -82,7 +82,7 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
           console.warn(`[fetch-brief] Verworfen: ${item.title || item.link} (${result.reason})`);
         }
       }
-      console.log(`[fetch-brief] ok ${feed.url} -> ${kept}/${items.length}`);
+      console.log(`[fetch-brief] ok ${feed.url} / ${kept}/${items.length}`);
     } catch (e) {
       console.warn(`[fetch-brief] warn ${feed.url}: ${e?.message || e}`);
     }
@@ -122,7 +122,7 @@ async function main() {
   const json = JSON.stringify(merged, null, 2) + '\n';
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
-  console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
+  console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) / src/data/brief.json + data/brief.json`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

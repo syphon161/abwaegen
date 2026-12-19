@@ -53,7 +53,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.fr || t.label.d
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
-          <p class="small"><a class="inline" href="#state-level">Choisir la section régionale / le programme régional par Land →</a></p>
+          <p class="small"><a class="inline" href="#state-level">Choisir la section régionale / le programme régional par Land <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
           {p.sourceWarning && <p class="small note-warn">Note sur la source : {p.sourceWarning}</p>}
           (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
             <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>

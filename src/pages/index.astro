@@ -19,8 +19,8 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <h1 class="hero-title">Politik verstehen.<br><em>Selbst entscheiden.</em></h1>
       <p class="dek">Quellen statt Schlagzeilen. Gleiche Regeln, offene Belege, öffentliche Korrekturen.</p>
       <div class="lead-actions">
-        <a class="action-main" href="/brief/">Zum Daily Brief <span aria-hidden="true">-&gt;</span></a>
-        <a class="action-secondary" href="/parteien/">Parteien vergleichen <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-main" href="/brief/">Zum Daily Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/parteien/">Parteien vergleichen <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <p class="hero-quicklinks"><span>Oder direkt:</span> <a href="/wahlen/">Wahlen</a><span aria-hidden="true">·</span><a href="/argumente/">Argumente</a><span aria-hidden="true">·</span><a href="/wahlkompass/">Wahlkompass</a></p>
     </div>
@@ -39,7 +39,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
 
   <section class="teaser-strip" aria-label="Aktuelle Teaser">
     <div class="teaser-card">
-      <div class="teaser-top"><span class="kicker">Neu im Brief</span><a class="under-link" href="/brief/">Alle Briefs <span aria-hidden="true">-&gt;</span></a></div>
+      <div class="teaser-top"><span class="kicker">Neu im Brief</span><a class="under-link" href="/brief/">Alle Briefs <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       {latestBrief ? (
         <a class="teaser-main" href="/brief/">
           <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
@@ -51,7 +51,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       )}
     </div>
     <div class="teaser-card">
-      <div class="teaser-top"><span class="kicker">Nächste Wahl</span><a class="under-link" href="/wahlen/">Zu den Wahlen <span aria-hidden="true">-&gt;</span></a></div>
+      <div class="teaser-top"><span class="kicker">Nächste Wahl</span><a class="under-link" href="/wahlen/">Zu den Wahlen <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
       {nextElection ? (
         <a class="teaser-main" href="/wahlen/">
           <p class="teaser-date">{fmtDate(nextElection.date)}</p>
@@ -69,12 +69,12 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     <h2 class="section-heading">Womit willst du anfangen?</h2>
     <p class="section-lead">Wähle den Bereich, der zu deiner Frage passt. Jeder Einstieg führt zu Quellen und nachvollziehbaren Einordnungen.</p>
     <div class="module-row module-grid">
-      <a class="explore-card card-brief" href="/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist - mit Quelle.</p><small class="card-preview">Tagesstand · 18.12.2026</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlen" href="/wahlen/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p><small class="card-preview">Bundestag + 16 Landtage</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-parteien" href="/parteien/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p><small class="card-preview">15 Parteien im Raster</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-argumente" href="/argumente/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p><small class="card-preview">Pro & Contra belegt</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-wahlkompass" href="/wahlkompass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p><small class="card-preview">8 Themen, lokal</small></div><b aria-hidden="true">-&gt;</b></a>
-      <a class="explore-card card-politik-check" href="/politik-check/"><span class="card-index">06</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><div><h3>Politik-Check</h3><p>Eigene Schwerpunkte reflektieren.</p><small class="card-preview">Fragen, lokal</small></div><b aria-hidden="true">-&gt;</b></a>
+      <a class="explore-card card-brief" href="/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Der Brief</h3><p>Was heute politisch relevant ist - mit Quelle.</p><small class="card-preview">Tagesstand · 18.12.2026</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlen" href="/wahlen/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Wahlen</h3><p>Termine, Ergebnisse und amtliche Quellen.</p><small class="card-preview">Bundestag + 16 Landtage</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-parteien" href="/parteien/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Parteien</h3><p>Programme im gleichen Raster.</p><small class="card-preview">15 Parteien im Raster</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-argumente" href="/argumente/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argumente</h3><p>Pro und Contra mit Belegen.</p><small class="card-preview">Pro & Contra belegt</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlkompass" href="/wahlkompass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Wahlkompass</h3><p>Positionen vergleichen, selbst urteilen.</p><small class="card-preview">8 Themen, lokal</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-politik-check" href="/politik-check/"><span class="card-index">06</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span><div><h3>Politik-Check</h3><p>Eigene Schwerpunkte reflektieren.</p><small class="card-preview">Fragen, lokal</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </section>
 
@@ -126,7 +126,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <div>
         <h2>Vertrau uns nicht.<br><em>Prüf uns.</em></h2>
         <p>Neutralität ist kein Siegel. Deshalb veröffentlicht Abwägen Kennzahlen, Quellenlage und Lücken offen. Was fehlt, wird markiert - nicht versteckt.</p>
-        <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <span aria-hidden="true">-&gt;</span></a>
+        <a class="under-link" href="/neutralitaet/">Prüfstand öffnen <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
       <div class="metric-cards" aria-label="Kennzahlen">
         <div class="metric-card">
@@ -182,7 +182,7 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     <h2>Perfekte Neutralität<br>gibt es nicht.</h2>
     <div>
       <p>Schon die Auswahl von Themen kann Perspektiven verschieben. Genau deshalb behauptet Abwägen keine Neutralität als Label, sondern macht Auswahl, Quellen, Regeln und Korrekturen öffentlich prüfbar.</p>
-      <a class="under-link" href="/korrekturen/">Eine Verzerrung melden <span aria-hidden="true">-&gt;</span></a>
+      <a class="under-link" href="/korrekturen/">Eine Verzerrung melden <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
     <div class="not-list">
       <span>Was wir nicht tun</span>
@@ -198,8 +198,8 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
         <p>Starte mit dem Daily Brief oder vergleiche direkt deine Positionen - ohne Empfehlung, ohne Tracking, ohne Anmeldung.</p>
       </div>
       <div class="cta-actions">
-        <a class="action-main" href="/brief/">Zum Daily Brief <span aria-hidden="true">-&gt;</span></a>
-        <a class="action-secondary" href="/wahlkompass/">Wahlkompass starten <span aria-hidden="true">-&gt;</span></a>
+        <a class="action-main" href="/brief/">Zum Daily Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/wahlkompass/">Wahlkompass starten <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
