@@ -63,7 +63,13 @@ const copy = {
     rules: "Regeln", method: "Methodik", sources: "Quellen", corrections: "Korrekturen",
     privacy: "Datenschutz", imprint: "Impressum", accessibility: "Barrierefreiheit",
     ai: "KI-Transparenz", settings: "Einstellungen", langLabel: "Sprache", home:"/",
-    nav: [["/brief/","brief","Brief"],["/wahlen/","wahlen","Wahlen"],["/parteien/","parteien","Parteien"],["/argumente/","argumente","Argumente"],["/wahlkompass/","wahlkompass","Wahlkompass"]],
+    nav: [["/brief/","brief","Brief"],["/wahlen/","wahlen","Wahlen"],["/parteien/","parteien","Parteien"],["/argumente/","argumente","Argumente"],["/wahlkompass/","wahlkompass","Wahlkompass"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Mehr",
+    more: [["/aussagen/","aussagen","Aussagen"],["/versprechen/","versprechen","Versprechen"],["/vergleich/","vergleich","Vergleich"],["/politik-check/","politikcheck","Politik-Check"],["/quellen/","quellen","Quellen"],["/methodik/","methodik","Methodik"]],
+    groups: [{label:"Entdecken", items:["brief","wahlen","parteien","argumente"]},{label:"Mitmachen", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparenz", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Unabhängig",
+    trustPopoverText: "Ohne Werbung · Ohne Tracking · Open Source",
+    trustPopoverLink: "Regeln lesen",
     paths: {rules:"/regeln/",method:"/methodik/",glossary:"/glossar/",sources:"/quellen/",blacklist:"/quellen-blacklist/",profiles:"/quellen-profile/",corrections:"/korrekturen/",privacy:"/datenschutz/",imprint:"/impressum/",accessibility:"/barrierefreiheit/",settings:"/einstellungen/",ai:"/ki-transparenz/",neutrality:"/neutralitaet/"}
   },
   en: {
@@ -75,7 +81,13 @@ const copy = {
     rules: "Rules", method: "Method", sources: "Sources", corrections: "Corrections",
     privacy: "Privacy", imprint: "Imprint", accessibility: "Accessibility",
     ai: "AI transparency", settings: "Settings", langLabel: "Language", home:"/en/",
-    nav: [["/en/brief/","brief","Brief"],["/en/elections/","wahlen","Elections"],["/en/parties/","parteien","Parties"],["/en/arguments/","argumente","Arguments"],["/en/compass/","wahlkompass","Compass"]],
+    nav: [["/en/brief/","brief","Brief"],["/en/elections/","wahlen","Elections"],["/en/parties/","parteien","Parties"],["/en/arguments/","argumente","Arguments"],["/en/compass/","wahlkompass","Compass"],["/en/swiper/","swiper","Swiper"]],
+    moreLabel: "More",
+    more: [["/en/statements/","aussagen","Statements"],["/en/promises/","versprechen","Promises"],["/en/compare/","vergleich","Compare"],["/en/politics-check/","politikcheck","Politics check"],["/en/sources/","quellen","Sources"],["/en/method/","methodik","Method"]],
+    groups: [{label:"Explore", items:["brief","wahlen","parteien","argumente"]},{label:"Participate", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparency", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Independent",
+    trustPopoverText: "No ads · No tracking · Open source",
+    trustPopoverLink: "Read the rules",
     paths: {rules:"/en/rules/",method:"/en/method/",glossary:"/en/glossary/",sources:"/en/sources/",blacklist:"/en/source-blacklist/",profiles:"/en/source-profiles/",corrections:"/en/corrections/",privacy:"/en/privacy/",imprint:"/en/imprint/",accessibility:"/en/accessibility/",settings:"/en/settings/",ai:"/en/ai-transparency/",neutrality:"/en/neutrality/"}
   },
   fr: {
@@ -87,7 +99,13 @@ const copy = {
     rules: "Règles", method: "Méthode", sources: "Sources", corrections: "Corrections",
     privacy: "Confidentialité", imprint: "Mentions légales", accessibility: "Accessibilité",
     ai: "Transparence IA", settings: "Paramètres", langLabel: "Langue", home:"/fr/",
-    nav: [["/fr/brief/","brief","Brief"],["/fr/elections/","wahlen","Élections"],["/fr/parties/","parteien","Partis"],["/fr/arguments/","argumente","Arguments"],["/fr/compass/","wahlkompass","Boussole"]],
+    nav: [["/fr/brief/","brief","Brief"],["/fr/elections/","wahlen","Élections"],["/fr/parties/","parteien","Partis"],["/fr/arguments/","argumente","Arguments"],["/fr/compass/","wahlkompass","Boussole"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Plus",
+    more: [["/aussagen/","aussagen","Déclarations"],["/versprechen/","versprechen","Promesses"],["/vergleich/","vergleich","Comparaison"],["/politik-check/","politikcheck","Politique-Check"],["/fr/sources/","quellen","Sources"],["/fr/method/","methodik","Méthode"]],
+    groups: [{label:"Découvrir", items:["brief","wahlen","parteien","argumente"]},{label:"Participer", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparence", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Indépendant",
+    trustPopoverText: "Sans pub · Sans pistage · Open source",
+    trustPopoverLink: "Lire les règles",
     paths: {rules:"/fr/rules/",method:"/fr/method/",glossary:"/fr/glossary/",sources:"/fr/sources/",blacklist:"/fr/source-blacklist/",profiles:"/fr/source-profiles/",corrections:"/fr/corrections/",privacy:"/fr/privacy/",imprint:"/fr/imprint/",accessibility:"/fr/accessibility/",settings:"/fr/settings/",ai:"/fr/ai-transparency/",neutrality:"/fr/neutrality/"}
   },
   tr: {
@@ -99,7 +117,13 @@ const copy = {
     rules: "Kurallar", method: "Yöntem", sources: "Kaynaklar", corrections: "Düzeltmeler",
     privacy: "Gizlilik", imprint: "Künye", accessibility: "Erişilebilirlik",
     ai: "Yapay zekâ şeffaflığı", settings: "Ayarlar", langLabel: "Dil", home:"/tr/",
-    nav: [["/tr/brief/","brief","Brief"],["/tr/elections/","wahlen","Seçimler"],["/tr/parties/","parteien","Partiler"],["/tr/arguments/","argumente","Argümanlar"],["/tr/compass/","wahlkompass","Pusula"]],
+    nav: [["/tr/brief/","brief","Brief"],["/tr/elections/","wahlen","Seçimler"],["/tr/parties/","parteien","Partiler"],["/tr/arguments/","argumente","Argümanlar"],["/tr/compass/","wahlkompass","Pusula"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Daha fazla",
+    more: [["/aussagen/","aussagen","Açıklamalar"],["/versprechen/","versprechen","Sözler"],["/vergleich/","vergleich","Karşılaştırma"],["/politik-check/","politikcheck","Politika kontrolü"],["/tr/sources/","quellen","Kaynaklar"],["/tr/method/","methodik","Yöntem"]],
+    groups: [{label:"Keşfet", items:["brief","wahlen","parteien","argumente"]},{label:"Katıl", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Şeffaflık", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Bağımsız",
+    trustPopoverText: "Reklamsız · Takipsiz · Açık kaynak",
+    trustPopoverLink: "Kuralları oku",
     paths: {rules:"/tr/rules/",method:"/tr/method/",glossary:"/tr/glossary/",sources:"/tr/sources/",blacklist:"/tr/source-blacklist/",profiles:"/tr/source-profiles/",corrections:"/tr/corrections/",privacy:"/tr/privacy/",imprint:"/tr/imprint/",accessibility:"/tr/accessibility/",settings:"/tr/settings/",ai:"/tr/ai-transparency/",neutrality:"/tr/neutrality/"}
   },
   es: {
@@ -111,7 +135,13 @@ const copy = {
     rules: "Reglas", method: "Método", sources: "Fuentes", corrections: "Correcciones",
     privacy: "Privacidad", imprint: "Aviso legal", accessibility: "Accesibilidad",
     ai: "Transparencia de IA", settings: "Ajustes", langLabel: "Idioma", home:"/es/",
-    nav: [["/es/brief/","brief","Brief"],["/es/elections/","wahlen","Elecciones"],["/es/parties/","parteien","Partidos"],["/es/arguments/","argumente","Argumentos"],["/es/compass/","wahlkompass","Brújula"]],
+    nav: [["/es/brief/","brief","Brief"],["/es/elections/","wahlen","Elecciones"],["/es/parties/","parteien","Partidos"],["/es/arguments/","argumente","Argumentos"],["/es/compass/","wahlkompass","Brújula"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Más",
+    more: [["/aussagen/","aussagen","Declaraciones"],["/versprechen/","versprechen","Promesas"],["/vergleich/","vergleich","Comparar"],["/politik-check/","politikcheck","Chequeo político"],["/es/sources/","quellen","Fuentes"],["/es/method/","methodik","Método"]],
+    groups: [{label:"Explorar", items:["brief","wahlen","parteien","argumente"]},{label:"Participar", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparencia", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Independiente",
+    trustPopoverText: "Sin publicidad · Sin rastreo · Código abierto",
+    trustPopoverLink: "Leer las reglas",
     paths: {rules:"/es/rules/",method:"/es/method/",glossary:"/es/glossary/",sources:"/es/sources/",blacklist:"/es/source-blacklist/",profiles:"/es/source-profiles/",corrections:"/es/corrections/",privacy:"/es/privacy/",imprint:"/es/imprint/",accessibility:"/es/accessibility/",settings:"/es/settings/",ai:"/es/ai-transparency/",neutrality:"/es/neutrality/"}
   },
   it: {
@@ -123,7 +153,13 @@ const copy = {
     rules: "Regole", method: "Metodo", sources: "Fonti", corrections: "Correzioni",
     privacy: "Privacy", imprint: "Note legali", accessibility: "Accessibilità",
     ai: "Trasparenza IA", settings: "Impostazioni", langLabel: "Lingua", home:"/it/",
-    nav: [["/it/brief/","brief","Brief"],["/it/elections/","wahlen","Elezioni"],["/it/parties/","parteien","Partiti"],["/it/arguments/","argumente","Argomenti"],["/it/compass/","wahlkompass","Bussola"]],
+    nav: [["/it/brief/","brief","Brief"],["/it/elections/","wahlen","Elezioni"],["/it/parties/","parteien","Partiti"],["/it/arguments/","argumente","Argomenti"],["/it/compass/","wahlkompass","Bussola"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Altro",
+    more: [["/aussagen/","aussagen","Dichiarazioni"],["/versprechen/","versprechen","Promesse"],["/vergleich/","vergleich","Confronto"],["/politik-check/","politikcheck","Politica-Check"],["/it/sources/","quellen","Fonti"],["/it/method/","methodik","Metodo"]],
+    groups: [{label:"Esplora", items:["brief","wahlen","parteien","argumente"]},{label:"Partecipa", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Trasparenza", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Indipendente",
+    trustPopoverText: "Senza pubblicità · Senza tracciamento · Open source",
+    trustPopoverLink: "Leggi le regole",
     paths: {rules:"/it/rules/",method:"/it/method/",glossary:"/it/glossary/",sources:"/it/sources/",blacklist:"/it/source-blacklist/",profiles:"/it/source-profiles/",corrections:"/it/corrections/",privacy:"/it/privacy/",imprint:"/it/imprint/",accessibility:"/it/accessibility/",settings:"/it/settings/",ai:"/it/ai-transparency/",neutrality:"/it/neutrality/"}
   },
   pl: {
@@ -135,7 +171,13 @@ const copy = {
     rules: "Zasady", method: "Metoda", sources: "Źródła", corrections: "Korekty",
     privacy: "Prywatność", imprint: "Impressum", accessibility: "Dostępność",
     ai: "Transparentność AI", settings: "Ustawienia", langLabel: "Język", home:"/pl/",
-    nav: [["/pl/brief/","brief","Brief"],["/pl/elections/","wahlen","Wybory"],["/pl/parties/","parteien","Partie"],["/pl/arguments/","argumente","Argumenty"],["/pl/compass/","wahlkompass","Kompas"]],
+    nav: [["/pl/brief/","brief","Brief"],["/pl/elections/","wahlen","Wybory"],["/pl/parties/","parteien","Partie"],["/pl/arguments/","argumente","Argumenty"],["/pl/compass/","wahlkompass","Kompas"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Więcej",
+    more: [["/aussagen/","aussagen","Wypowiedzi"],["/versprechen/","versprechen","Obietnice"],["/vergleich/","vergleich","Porównanie"],["/politik-check/","politikcheck","Polityka-Check"],["/pl/sources/","quellen","Źródła"],["/pl/method/","methodik","Metoda"]],
+    groups: [{label:"Odkrywaj", items:["brief","wahlen","parteien","argumente"]},{label:"Weź udział", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparentność", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Niezależnie",
+    trustPopoverText: "Bez reklam · Bez śledzenia · Open source",
+    trustPopoverLink: "Przeczytaj zasady",
     paths: {rules:"/pl/rules/",method:"/pl/method/",glossary:"/pl/glossary/",sources:"/pl/sources/",blacklist:"/pl/source-blacklist/",profiles:"/pl/source-profiles/",corrections:"/pl/corrections/",privacy:"/pl/privacy/",imprint:"/pl/imprint/",accessibility:"/pl/accessibility/",settings:"/pl/settings/",ai:"/pl/ai-transparency/",neutrality:"/pl/neutrality/"}
   },
   pt: {
@@ -147,13 +189,29 @@ const copy = {
     rules: "Regras", method: "Metodologia", sources: "Fontes", corrections: "Correções",
     privacy: "Privacidade", imprint: "Impressão", accessibility: "Acessibilidade",
     ai: "Transparência de IA", settings: "Definições", langLabel: "Idioma", home:"/pt/",
-    nav: [["/pt/brief/","brief","Brief"],["/pt/elections/","wahlen","Eleições"],["/pt/parties/","parteien","Partidos"],["/pt/arguments/","argumente","Argumentos"],["/pt/compass/","wahlkompass","Bússola"]],
+    nav: [["/pt/brief/","brief","Brief"],["/pt/elections/","wahlen","Eleições"],["/pt/parties/","parteien","Partidos"],["/pt/arguments/","argumente","Argumentos"],["/pt/compass/","wahlkompass","Bússola"],["/swiper/","swiper","Swiper"]],
+    moreLabel: "Mais",
+    more: [["/aussagen/","aussagen","Declarações"],["/versprechen/","versprechen","Promessas"],["/vergleich/","vergleich","Comparar"],["/politik-check/","politikcheck","Política-Check"],["/pt/sources/","quellen","Fontes"],["/pt/method/","methodik","Método"]],
+    groups: [{label:"Explorar", items:["brief","wahlen","parteien","argumente"]},{label:"Participar", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparência", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
+    trustPopoverTitle: "Independente",
+    trustPopoverText: "Sem publicidade · Sem rastreamento · Open source",
+    trustPopoverLink: "Ler as regras",
     paths: {rules:"/pt/rules/",method:"/pt/method/",glossary:"/pt/glossary/",sources:"/pt/sources/",blacklist:"/pt/source-blacklist/",profiles:"/pt/source-profiles/",corrections:"/pt/corrections/",privacy:"/pt/privacy/",imprint:"/pt/imprint/",accessibility:"/pt/accessibility/",settings:"/pt/settings/",ai:"/pt/ai-transparency/",neutrality:"/pt/neutrality/"}
   }
 } as const;
 
 const t = copy[lang] || copy.de;
 const nav = t.nav.map(([href,id,label]) => ({href,id,label}));
+const moreNav = (t.more || []).map(([href,id,label]) => ({href,id,label}));
+const allNavItems = [...nav, ...moreNav];
+const extraNavItems = [
+  { href: t.paths.rules, id: "regeln", label: t.rules },
+  { href: t.paths.neutrality, id: "neutralitaet", label: (lang==="de"?"Neutralität prüfen":lang==="en"?"Check neutrality":lang==="fr"?"Vérifier la neutralité":lang==="tr"?"Tarafsızlığı kontrol et":lang==="es"?"Comprobar neutralidad":lang==="it"?"Verifica neutralità":lang==="pt"?"Verificar neutralidade":"Sprawdź neutralność") },
+  { href: t.paths.corrections, id: "korrekturen", label: t.corrections },
+];
+const navLabelById = new Map([...allNavItems, ...extraNavItems].map(i => [i.id, i]));
+const navGroups = (t.groups || []).map(g => ({ label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) }));
+const moreActive = moreNav.some(i => i.id === active);
 
 const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
 const pageUrl = canonical || Astro.url.pathname;
@@ -305,15 +363,25 @@ const structuredData = {
   <header class="masthead">
     <BrandLockup href={t.home} label={brandLabel[lang]} variant="header" />
     <span class="mast-note brand-aside" set:html={t.note} />
-    <a class="trust-link trust-link-subtle" href={t.paths.neutrality}>
-      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-      <span>{t.trust}</span>
-    </a>
     <div class="mast-tools">
-      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label={lang==='de'?'Menü öffnen':lang==='fr'?'Ouvrir le menu':lang==='tr'?'Menüyü aç':lang==='es'?'Abrir menú':lang==='it'?'Apri menu':lang==='pl'?'Otwórz menu':'Open menu'} aria-controls="primary-nav" aria-expanded="false">
+      <div class="lang-menu-wrap trust-menu-wrap">
+        <button class="icon-btn trust-btn" id="trust-toggle" type="button" aria-label={t.trustPopoverTitle} aria-haspopup="menu" aria-expanded="false" aria-controls="trust-menu" title={t.trustPopoverTitle}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </button>
+        <div class="lang-menu trust-menu" id="trust-menu" aria-label={t.trustPopoverTitle} hidden>
+          <p class="menu-label">{t.trustPopoverTitle}</p>
+          <p class="trust-popover-text">{t.trustPopoverText}</p>
+          <a class="menu-link trust-popover-link" href={t.paths.rules}>{t.trustPopoverLink}</a>
+          <a class="menu-link trust-popover-link subtle" href={t.paths.neutrality}>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>{t.trust}</span>
+          </a>
+        </div>
+      </div>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label={lang==='de'?'Menü öffnen':lang==='fr'?'Ouvrir le menu':lang==='tr'?'Menüyü aç':lang==='es'?'Abrir menú':lang==='it'?'Apri menu':lang==='pl'?'Otwórz menu':lang==='pt'?'Abrir menu':'Open menu'} aria-controls="primary-nav" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <button class="icon-btn" id="search-toggle" type="button" aria-label={lang==='de'?'Suche öffnen (Strg+K)':lang==='fr'?'Ouvrir la recherche (Ctrl+K)':lang==='tr'?'Aramayı aç (Ctrl+K)':lang==='es'?'Abrir búsqueda (Ctrl+K)':lang==='it'?'Apri ricerca (Ctrl+K)':lang==='pl'?'Otwórz wyszukiwanie (Ctrl+K)':'Open search (Ctrl+K)'} aria-haspopup="dialog" aria-controls="search-dialog" title={lang==='de'?'Suche (Strg+K)':lang==='fr'?'Recherche (Ctrl+K)':lang==='tr'?'Arama (Ctrl+K)':lang==='es'?'Búsqueda (Ctrl+K)':lang==='it'?'Ricerca (Ctrl+K)':lang==='pl'?'Szukaj (Ctrl+K)':'Search (Ctrl+K)'}>
+      <button class="icon-btn" id="search-toggle" type="button" aria-label={lang==='de'?'Suche öffnen (Strg+K)':lang==='fr'?'Ouvrir la recherche (Ctrl+K)':lang==='tr'?'Aramayı aç (Ctrl+K)':lang==='es'?'Abrir búsqueda (Ctrl+K)':lang==='it'?'Apri ricerca (Ctrl+K)':lang==='pl'?'Otwórz wyszukiwanie (Ctrl+K)':lang==='pt'?'Abrir pesquisa (Ctrl+K)':'Open search (Ctrl+K)'} aria-haspopup="dialog" aria-controls="search-dialog" title={lang==='de'?'Suche (Strg+K)':lang==='fr'?'Recherche (Ctrl+K)':lang==='tr'?'Arama (Ctrl+K)':lang==='es'?'Búsqueda (Ctrl+K)':lang==='it'?'Ricerca (Ctrl+K)':lang==='pl'?'Szukaj (Ctrl+K)':lang==='pt'?'Pesquisa (Ctrl+K)':'Search (Ctrl+K)'}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <div class="lang-menu-wrap">
@@ -327,27 +395,79 @@ const structuredData = {
     </div>
   </header>
   <nav class="primary-nav" id="primary-nav" aria-label={t.navLabel}>
-    {nav.map((item) => (
-      <a href={item.href} aria-current={active === item.id ? "page" : undefined}>
-        {item.id === "brief" && (
-          <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg>
-        )}
-        {item.id === "wahlen" && (
-          <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg>
-        )}
-        {item.id === "parteien" && (
-          <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        )}
-        {item.id === "argumente" && (
-          <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
-        )}
-        {item.id === "wahlkompass" && (
-          <svg class="nav-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg>
-        )}
-        <span class="nav-label">{item.label}</span>
-      </a>
-    ))}
-    <span class="nav-end">{t.tagline}</span>
+    <div class="nav-primary">
+      {nav.map((item) => (
+        <a class:list={["nav-pill", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+          {item.id === "brief" && (
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg>
+          )}
+          {item.id === "wahlen" && (
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg>
+          )}
+          {item.id === "parteien" && (
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          )}
+          {item.id === "argumente" && (
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+          )}
+          {item.id === "wahlkompass" && (
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg>
+          )}
+          {item.id === "swiper" && (
+            <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m9 12 2 2 4-5"/></svg>
+          )}
+          <span class="nav-label">{item.label}</span>
+        </a>
+      ))}
+      <div class="lang-menu-wrap more-menu-wrap">
+        <button class:list={["nav-pill","nav-more-btn",{"is-active": moreActive}]} id="more-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" aria-current={moreActive ? "true" : undefined}>
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span class="nav-label">{t.moreLabel || "Mehr"}</span>
+          <svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu more-menu" id="more-menu" aria-label={t.moreLabel || "Mehr"} hidden>
+          {moreNav.map((item) => (
+            <a class="more-menu-item" href={item.href} aria-current={active === item.id ? "page" : undefined}>
+              {item.id === "aussagen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M21 12c0 4.4-4 8-9 8a10.6 10.6 0 0 1-3.8-.7L3 20l1.2-3.8A7.4 7.4 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z"/></svg>)}
+              {item.id === "versprechen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>)}
+              {item.id === "vergleich" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M17 7 7 17"/></svg>)}
+              {item.id === "politikcheck" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/></svg>)}
+              {item.id === "quellen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>)}
+              {item.id === "methodik" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 2 2 1v6l-2 1-1 2H9l-1-2-2-1V6l2-1 1-2Z"/><circle cx="12" cy="10" r="2"/></svg>)}
+              <span class="nav-label">{item.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-nav-sheet" aria-label={t.navLabel}>
+      {navGroups.map((group) => (
+        <div class="mobile-nav-group">
+          <p class="mobile-nav-group-label">{group.label}</p>
+          {group.items.map((item) => (
+            <a class:list={["mobile-nav-item", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+              {item.id === "brief" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg>)}
+              {item.id === "wahlen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg>)}
+              {item.id === "parteien" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>)}
+              {item.id === "argumente" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>)}
+              {item.id === "wahlkompass" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg>)}
+              {item.id === "swiper" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m9 12 2 2 4-5"/></svg>)}
+              {item.id === "aussagen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M21 12c0 4.4-4 8-9 8a10.6 10.6 0 0 1-3.8-.7L3 20l1.2-3.8A7.4 7.4 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z"/></svg>)}
+              {item.id === "versprechen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>)}
+              {item.id === "vergleich" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M17 7 7 17"/></svg>)}
+              {item.id === "politikcheck" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/></svg>)}
+              {item.id === "quellen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>)}
+              {item.id === "methodik" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 2 2 1v6l-2 1-1 2H9l-1-2-2-1V6l2-1 1-2Z"/><circle cx="12" cy="10" r="2"/></svg>)}
+              {item.id === "regeln" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/></svg>)}
+              {item.id === "neutralitaet" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>)}
+              {item.id === "korrekturen" && (<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>)}
+              <span class="nav-label">{item.label}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
   </nav>
   </div>
   <main id="main" tabindex="-1">
@@ -400,43 +520,51 @@ const structuredData = {
     <div class="footer-top">
       <div class="footer-brand">
         <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
-        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
+        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : lang==="pt" ? "Entender a política. Decidir por si. Com fontes, regras iguais e correções públicas." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
         <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
+        <p class="small muted footer-trustline">{lang==="de" ? "Ohne Werbung · Ohne Tracking · Open Source" : lang==="en" ? "No ads · No tracking · Open source" : lang==="fr" ? "Sans pub · Sans pistage · Open source" : lang==="tr" ? "Reklamsız · Takipsiz · Açık kaynak" : lang==="es" ? "Sin publicidad · Sin rastreo · Código abierto" : lang==="it" ? "Senza pubblicità · Senza tracciamento · Open source" : lang==="pt" ? "Sem publicidade · Sem rastreamento · Open source" : "Bez reklam · Bez śledzenia · Open source"}</p>
         <CiteButton lang={lang} title={title} />
       </div>
       <nav class="footer-cols" aria-label={t.info}>
         <div class="footer-col">
-          <p class="footer-head">{lang==="de"?"Projekt":lang==="en"?"Project":lang==="fr"?"Projet":lang==="tr"?"Proje":lang==="es"?"Proyecto":lang==="it"?"Progetto":"Projekt"}</p>
-          <a href={t.paths.rules}>{t.rules}</a>
-          <a href={t.paths.method}>{t.method}</a>
-          <a href={t.paths.glossary}>{t.glossary || (lang==='de'?'Glossar':lang==='en'?'Glossary':lang==='fr'?'Glossaire':lang==='tr'?'Sözlük':lang==='es'?'Glosario':lang==='it'?'Glossario':'Słownik')}</a>
-          <a href={t.paths.settings}>{t.settings}</a>
-          <a href={lang==="de"?"/seitenuebersicht/":`/${lang}/site-overview/`}>{lang==="de"?"Seitenübersicht":lang==="en"?"Site overview":lang==="fr"?"Aperçu du site":lang==="tr"?"Site genel bakışı":lang==="es"?"Resumen del sitio":lang==="it"?"Panoramica del sito":"Przegląd strony"}</a>
+          <p class="footer-head">{lang==="de"?"Entdecken":lang==="en"?"Explore":lang==="fr"?"Découvrir":lang==="tr"?"Keşfet":lang==="es"?"Explorar":lang==="it"?"Esplora":lang==="pt"?"Explorar":"Odkrywaj"}</p>
+          <a href={nav[0]?.href || t.home}>Brief</a>
+          <a href={nav[1]?.href || t.home}>{nav[1]?.label || "Wahlen"}</a>
+          <a href={nav[2]?.href || t.home}>{nav[2]?.label || "Parteien"}</a>
+          <a href={nav[3]?.href || t.home}>{nav[3]?.label || "Argumente"}</a>
+          <a href={nav[4]?.href || t.home}>{nav[4]?.label || "Wahlkompass"}</a>
+          <a href={nav[5]?.href || "/swiper/"}>Swiper</a>
+          <a href={lang==="de"?"/aussagen/":"/aussagen/"}>{lang==="de"?"Aussagen":lang==="en"?"Statements":lang==="fr"?"Déclarations":lang==="tr"?"Açıklamalar":lang==="es"?"Declaraciones":lang==="it"?"Dichiarazioni":lang==="pt"?"Declarações":"Wypowiedzi"}</a>
+          <a href={lang==="de"?"/versprechen/":"/versprechen/"}>{lang==="de"?"Versprechen":lang==="en"?"Promises":lang==="fr"?"Promesses":lang==="tr"?"Sözler":lang==="es"?"Promesas":lang==="it"?"Promesse":lang==="pt"?"Promessas":"Obietnice"}</a>
         </div>
         <div class="footer-col">
-          <p class="footer-head">{lang==="de"?"Transparenz":lang==="en"?"Transparency":lang==="fr"?"Transparence":lang==="tr"?"Şeffaflık":lang==="es"?"Transparencia":lang==="it"?"Trasparenza":"Transparentność"}</p>
+          <p class="footer-head">{lang==="de"?"Mitmachen":lang==="en"?"Contribute":lang==="fr"?"Participer":lang==="tr"?"Katıl":lang==="es"?"Participar":lang==="it"?"Partecipa":lang==="pt"?"Participar":"Współtwórz"}</p>
+          <a href={lang==="de"?"/vergleich/":"/vergleich/"}>{lang==="de"?"Vergleich":lang==="en"?"Compare":lang==="fr"?"Comparaison":lang==="tr"?"Karşılaştırma":lang==="es"?"Comparar":lang==="it"?"Confronto":lang==="pt"?"Comparar":"Porównanie"}</a>
+          <a href={lang==="de"?"/politik-check/":"/politik-check/"}>{lang==="de"?"Politik-Check":lang==="en"?"Politics check":lang==="fr"?"Politique-Check":lang==="tr"?"Politika kontrolü":lang==="es"?"Chequeo político":lang==="it"?"Politica-Check":lang==="pt"?"Política-Check":"Polityka-Check"}</a>
+          <a href={t.paths.settings}>{t.settings}</a>
+          <a href="https://github.com/syphon161/politix/issues/new/choose" target="_blank" rel="noopener noreferrer">{lang==="de"?"Feedback geben":lang==="en"?"Give feedback":lang==="fr"?"Donner un avis":lang==="tr"?"Geri bildirim ver":lang==="es"?"Enviar comentarios":lang==="it"?"Invia feedback":lang==="pt"?"Dar feedback":"Przekaż opinię"}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Transparenz":lang==="en"?"Transparency":lang==="fr"?"Transparence":lang==="tr"?"Şeffaflık":lang==="es"?"Transparencia":lang==="it"?"Trasparenza":lang==="pt"?"Transparência":"Transparentność"}</p>
+          <a href={t.paths.rules}>{t.rules}</a>
+          <a href={t.paths.method}>{t.method}</a>
           <a href={t.paths.sources}>{t.sources}</a>
-          <a href={t.paths.blacklist}>{lang === "de" ? "Quellen-Blacklist" : lang === "en" ? "Source blacklist" : lang === "fr" ? "Liste noire des sources" : lang === "tr" ? "Kaynak kara listesi" : lang === "es" ? "Lista negra de fuentes" : lang === "it" ? "Lista nera fonti" : "Czarna lista źródeł"}</a>
-          <a href={t.paths.profiles}>{lang === "de" ? "Quellenprofile" : lang === "en" ? "Source profiles" : lang === "fr" ? "Profils de sources" : lang === "tr" ? "Kaynak profilleri" : lang === "es" ? "Perfiles de fuentes" : lang === "it" ? "Profili fonti" : "Profile źródeł"}</a>
+          <a href={t.paths.neutrality}>{lang==="de"?"Neutralität prüfen":lang==="en"?"Check neutrality":lang==="fr"?"Vérifier la neutralité":lang==="tr"?"Tarafsızlığı kontrol et":lang==="es"?"Comprobar neutralidad":lang==="it"?"Verifica neutralità":lang==="pt"?"Verificar neutralidade":"Sprawdź neutralność"}</a>
+          <a href={t.paths.corrections}>{t.corrections}</a>
           <a href={t.paths.ai}>{t.ai}</a>
         </div>
         <div class="footer-col">
-          <p class="footer-head">{lang==="de"?"Rechtliches":lang==="en"?"Legal":lang==="fr"?"Légal":lang==="tr"?"Hukuki":lang==="es"?"Legal":lang==="it"?"Legale":"Prawne"}</p>
+          <p class="footer-head">{lang==="de"?"Rechtliches":lang==="en"?"Legal":lang==="fr"?"Légal":lang==="tr"?"Hukuki":lang==="es"?"Legal":lang==="it"?"Legale":lang==="pt"?"Legal":"Prawne"}</p>
           <a href={t.paths.privacy}>{t.privacy}</a>
           <a href={t.paths.imprint}>{t.imprint}</a>
           <a href={t.paths.accessibility}>{t.accessibility}</a>
-        </div>
-        <div class="footer-col">
-          <p class="footer-head">{lang==="de"?"Mitmachen":lang==="en"?"Contribute":lang==="fr"?"Participer":lang==="tr"?"Katıl":lang==="es"?"Participar":lang==="it"?"Partecipa":"Współtwórz"}</p>
-          <a href={t.paths.corrections}>{t.corrections}</a>
-          <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/syphon161/abwaegen/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
+          <a href={lang==="de"?"/seitenuebersicht/":`/${lang}/site-overview/`}>{lang==="de"?"Seitenübersicht":lang==="en"?"Site overview":lang==="fr"?"Aperçu du site":lang==="tr"?"Site genel bakışı":lang==="es"?"Resumen del sitio":lang==="it"?"Panoramica del sito":lang==="pt"?"Visão geral do site":"Przegląd strony"}</a>
         </div>
       </nav>
     </div>
     <div class="footer-bottom">
       <small>{t.status}</small>
-      <a class="back-to-top" href="#main"><Icon name="arrow-up" size={16} class="icon-inline" /><span>{lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pl"?"Wróć na górę":"Back to top"}</span></a>
+      <a class="back-to-top" href="#main-content">{lang==="de"?"Nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pt"?"Voltar ao topo":"Do góry"}</a>
     </div>
   </footer>
   <dialog class="search-dialog" id="search-dialog" aria-label={lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'Búsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':'Search'}>

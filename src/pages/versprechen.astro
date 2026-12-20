@@ -12,7 +12,7 @@ function statusBadge(s){
 function fmt(d){ if(!d) return "Datum nicht angegeben"; const p=String(d).split("-"); return p.length===3? p[2]+"."+p[1]+"."+p[0]: d; }
 const byStatus = Object.fromEntries(statuses.map(s=>[s, items.filter(i=>i.status===s).length]));
 ---
-<Base title="Versprechen-Tracker - Abwägen" description="Wahl- und Koalitionsversprechen: Fundstelle, Status und Belege. Neutral, quellenbasiert, korrigierbar." active="">
+<Base title="Versprechen-Tracker - Abwägen" description="Wahl- und Koalitionsversprechen: Fundstelle, Status und Belege. Neutral, quellenbasiert, korrigierbar." active="versprechen">
   <section class="page-hero">
     <p class="kicker">Versprechen-Tracker</p>
     <h1>Versprechen.<br>Belegt nachverfolgt.</h1>
