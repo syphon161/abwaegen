@@ -1,7 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import changelog from "../../data/changelog.json";
-const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 ---
 <Base lang="it" title="Correzioni e feedback - Abwägen" description="Segnala errori, lascia feedback, vedi le modifiche." altDe="/korrekturen/" altEn="/en/corrections/">
   <section class="page-hero">
@@ -51,18 +49,10 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
   </section>
 
   <section class="content">
-    <h2 class="section-title">Registro delle modifiche</h2>
-    <div class="stack">
-      {sorted.map((entry) => (
-        <article class="card">
-          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
-            <span class="badge">{entry.date}</span><span class="tag">{entry.type}</span><span class="tag">{entry.area}</span>
-            <span class={`status-pill ${entry.status === 'veröffentlicht' ? 'done' : 'open'}`}>{entry.status === 'veröffentlicht' ? 'pubblicato' : entry.status}</span>
-          </div>
-          <h3>{entry.title}</h3>
-          <p>{entry.details}</p>
-        </article>
-      ))}
+    <h2 class="section-title">Changelog</h2>
+    <div class="card">
+      <p style="margin-top:0;">Public changes are tracked in the Git history.</p>
+      <p style="margin-bottom:0;"><a class="btn" href="https://github.com/syphon161/abwaegen/commits/main" target="_blank" rel="noopener noreferrer">Open commits on GitHub</a></p>
     </div>
   </section>
 
