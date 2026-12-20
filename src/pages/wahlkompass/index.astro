@@ -28,28 +28,28 @@ const allParties = compass.parties;
   </section>
 
   <section class="content">
-    <div class="card" style="padding:14px 16px; margin-bottom:12px;">
-      <div class="small muted" style="margin-bottom:8px;"><strong>Umfang wählen</strong></div>
-      <div class="mode-switch" role="radiogroup" aria-label="Wahlkompass-Umfang" style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div class="card compass-mode-card">
+      <div class="small muted compass-mode-label"><strong>Umfang wählen</strong></div>
+      <div class="mode-switch" role="radiogroup" aria-label="Wahlkompass-Umfang">
         {compass.modes.map((m) => (
-          <label class="mode-pill" style="display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg);cursor:pointer;"><input type="radio" name="compass_mode" value={m.id} checked={m.id === 'kurz'} /> <span><strong>{m.label}</strong> <span class="small muted">({m.count})</span></span></label>
+          <label class="mode-pill"><input type="radio" name="compass_mode" value={m.id} checked={m.id === 'kurz'} /> <span><strong>{m.label}</strong> <span class="small muted">({m.count})</span></span></label>
         ))}
       </div>
-      <p class="small muted" id="mode-desc" style="margin:8px 0 0 0;">20 Thesen für einen schnellen Überblick</p>
+      <p class="small muted compass-mode-desc" id="mode-desc">20 Thesen für einen schnellen Überblick</p>
     </div>
-    <div class="card" style="margin-bottom:16px;">
-      <div class="section-index" style="margin-bottom:10px;"><span>Fortschritt</span><span id="mode-label">Kurz</span></div>
-      <div class="small muted" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;"><span id="progress-text">0 / 20 beantwortet</span><span id="progress-pct">0 %</span></div>
+    <div class="card compass-progress-card">
+      <div class="section-index compass-progress-head"><span>Fortschritt</span><span id="mode-label">Kurz</span></div>
+      <div class="small muted compass-progress-meta"><span id="progress-text">0 / 20 beantwortet</span><span id="progress-pct">0 %</span></div>
       <div class="result-bar" aria-hidden="true"><span id="progress-bar" style="width:0%"></span></div>
-      <p class="small muted" style="margin-top:10px;">Wähle Umfang (Kurz 20 / Mittel 50 / Ausführlich 75). Du kannst Thesen überspringen, doppelt gewichten oder zurückgehen. Dein Zwischenstand wird nur lokal in diesem Browser gespeichert.</p>
+      <p class="small muted compass-progress-note">Wähle Umfang (Kurz 20 / Mittel 50 / Ausführlich 75). Du kannst Thesen überspringen, doppelt gewichten oder zurückgehen. Dein Zwischenstand wird nur lokal in diesem Browser gespeichert.</p>
     </div>
 
     <form id="compass-form" class="stack" aria-describedby="compass-note">
       {compass.questions.map((q, i) => (
         <fieldset class="compass-q card" data-question-index={i} data-qid={q.id}>
-          <legend class="small muted" style="padding:0 6px;">These {i + 1} · {q.topic}</legend>
-          <p id={`label-${q.id}`} style="font-size:1.05rem;line-height:1.55;margin-top:4px;"><strong>{q.text}</strong></p>
-          <div class="scale" role="radiogroup" aria-labelledby={`label-${q.id}`} style="margin-top:14px;">
+          <legend class="small muted compass-q-legend">These {i + 1} · {q.topic}</legend>
+          <p id={`label-${q.id}`} class="compass-q-text"><strong>{q.text}</strong></p>
+          <div class="scale compass-scale" role="radiogroup" aria-labelledby={`label-${q.id}`}>
             {compass.scale.map((s) => (
               <label>
                 <input type="radio" name={q.id} value={s.value} />
@@ -58,7 +58,7 @@ const allParties = compass.parties;
             ))}
           </div>
           <div class="compass-q-actions">
-            <label class="small muted" style="display:inline-flex;gap:8px;align-items:center;">
+            <label class="small muted compass-double">
               <input type="checkbox" name={`weight_${q.id}`} value="2" />
               <span>Diese These doppelt gewichten</span>
             </label>
@@ -82,16 +82,16 @@ const allParties = compass.parties;
     <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit belegten Parteipositionen. Höher = mehr Übereinstimmung bei diesen Thesen. <strong>Das ist keine Wahlempfehlung.</strong></p>
     <div id="results" class="stack"></div>
 
-    <details class="details" style="margin-top:16px;">
+    <details class="details compass-method">
       <summary>Hinweise zur Methode und Lücken</summary>
-      <ul class="list-clean" style="margin-top:10px;">
+      <ul class="list-clean compass-method-list">
         <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
         <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
         <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Doppelt gewichtete Thesen zählen doppelt.</li>
         <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
       </ul>
     </details>
-    <p class="small muted" style="margin-top:14px;">Konzeptuell inspiriert vom <a class="inline" href="https://www.wahl-o-mat.de/" target="_blank" rel="noopener noreferrer">Wahl-O-Mat</a> der Bundeszentrale für politische Bildung (bpb). Umsetzung, Thesenauswahl und Auswertung auf Abwägen sind eigenständig.</p>
+    <p class="small muted compass-credit">Konzeptuell inspiriert vom <a class="inline" href="https://www.wahl-o-mat.de/" target="_blank" rel="noopener noreferrer">Wahl-O-Mat</a> der Bundeszentrale für politische Bildung (bpb). Umsetzung, Thesenauswahl und Auswertung auf Abwägen sind eigenständig.</p>
   </section>
 
   <script define:vars={{ compass }}>
@@ -184,16 +184,16 @@ const allParties = compass.parties;
           </li>`;
         const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
         return `
-        <div class="card" style="padding:18px;">
-          <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;">
-            <div><span class="small muted">#${idx+1}</span> <strong style="font-size:1.05rem;">${esc(s.name)}</strong></div>
+        <div class="card compass-result-card">
+          <div class="compass-result-head">
+            <div><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div>
             <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + '% Übereinstimmung' : 'Nicht vergleichbar'}</span>
           </div>
-          <div class="result-bar" aria-hidden="true" style="margin-top:12px;"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
-          <p class="small muted" style="margin-top:10px;">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte Parteiposition zu den beantworteten Thesen im Datensatz.`} ${s.missingCount} ohne belegte Parteiaussage. ${s.weighted ? 'Doppelt gewichtete Thesen wurden berücksichtigt.' : ''}</p>
-          <details class="details" style="margin-top:10px;">
+          <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
+          <p class="small muted compass-result-note">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte Parteiposition zu den beantworteten Thesen im Datensatz.`} ${s.missingCount} ohne belegte Parteiaussage. ${s.weighted ? 'Doppelt gewichtete Thesen wurden berücksichtigt.' : ''}</p>
+          <details class="details compass-result-details">
             <summary>Hier stimmt ihr überein / nicht überein</summary>
-            <div style="margin-top:10px;">
+            <div class="compass-result-body">
               ${section('Stimmt eher überein', agree)}
               ${section('Stimmt eher nicht überein', disagree)}
               ${section('Neutral / differenziert', neutral)}

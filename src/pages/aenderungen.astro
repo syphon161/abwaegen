@@ -15,14 +15,14 @@ const fmt = (d) => { try { return new Date(d + 'T00:00:00').toLocaleDateString('
     <div class="stack">
       {sorted.map((c) => (
         <article class="card">
-          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+          <div class="page-meta changelog-meta">
             <span class="badge">{fmt(c.date)}</span>
             <span class="badge">{c.type}</span>
             <span class="badge">{c.area}</span>
             <span class={`badge ${c.status === 'veröffentlicht' ? 'ok' : 'warn'}`}>{c.status}</span>
           </div>
           <h2>{c.title}</h2>
-          <p class="small muted" style="margin-top:8px;">{c.details}</p>
+          <p class="small muted changelog-details">{c.details}</p>
         </article>
       ))}
     </div>
