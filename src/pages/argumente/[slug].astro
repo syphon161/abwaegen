@@ -61,6 +61,7 @@ const stand = fmtDate(topic.stand);
                   ) : null}
                   {a.sourceType ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Typ</span><span class="arg-chip-value">{a.sourceType}</span></span> : null}
                   {yearOf(a.sourceDate) ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Jahr</span><span class="arg-chip-value">{yearOf(a.sourceDate)}</span></span> : null}
+                  {a.contested ? <span class="arg-chip arg-chip-static arg-chip-warn"><span class="arg-chip-label">Hinweis</span><span class="arg-chip-value">umstritten</span></span> : null}
                 </div>
                 <details class="arg-cite">
                   <summary>Zitieren</summary>
@@ -95,6 +96,7 @@ const stand = fmtDate(topic.stand);
                   ) : null}
                   {a.sourceType ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Typ</span><span class="arg-chip-value">{a.sourceType}</span></span> : null}
                   {yearOf(a.sourceDate) ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Jahr</span><span class="arg-chip-value">{yearOf(a.sourceDate)}</span></span> : null}
+                  {a.contested ? <span class="arg-chip arg-chip-static arg-chip-warn"><span class="arg-chip-label">Hinweis</span><span class="arg-chip-value">umstritten</span></span> : null}
                 </div>
                 <details class="arg-cite">
                   <summary>Zitieren</summary>
