@@ -6,7 +6,7 @@ const briefData = await readJson('src/data/brief.json');
 const parties = await readJson('src/data/parties.json');
 const elections = await readJson('src/data/elections.json');
 const args = await readJson('src/data/arguments.json');
-const changelog = await readJson('src/data/changelog.json');
+const changelog = []; // self-maintained changelog removed; GitHub commits are the public history
 
 const brief = Array.isArray(briefData?.items) ? briefData.items : (Array.isArray(briefData) ? briefData : []);
 const argClaims = args.flatMap((a) => [...(a.pro || []), ...(a.contra || [])]);

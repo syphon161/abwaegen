@@ -1,64 +1,49 @@
 ---
 import Base from "../layouts/Base.astro";
 import report from "../data/neutrality-report.json";
-import changelog from "../data/changelog.json";
 
-const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "nicht angegeben");
 const pct1 = (n) => (typeof n === "number" ? `${(n * 100).toFixed(1).replace('.', ',')} %` : "nicht angegeben");
 const num = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n) : "nicht angegeben");
 const bar = (n) => Math.max(0, Math.min(100, Math.round((Number(n) || 0) * 100)));
 const detail = report.sourceCoverageDetail || {};
 const gaps = Array.isArray(report.gaps) ? report.gaps : [];
 const gapCount = typeof report.gapCount === "number" ? report.gapCount : gaps.length;
-const corrections = Array.isArray(changelog) ? changelog : [];
-const factionShare = report.briefFactionShare || { items: [], noFactionRefCount: 0, noFactionRefShare: 0, totalBriefs: 0, method: "" };
-const factionItems = Array.isArray(factionShare.items) ? factionShare.items : [];
-const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), factionShare.noFactionRefCount || 0);
 ---
-<Base title="Neutralität prüfen - Abwägen" description="Prüfstand für Abwägen: Kennzahlen, Quellenlage, Lücken und Korrekturen. Automatisch aus Daten berechnet." active="">
+<Base title="Neutralität prüfen - Abwägen" description="Prüfstand: Belegquote, Lücken, Regeln und Korrekturen. Kennzahlen werden beim Build aus den Daten berechnet." active="">
   <section class="page-hero">
-    <p class="kicker">DER PRÜFSTAND</p>
-    <h1>Neutralität nicht behaupten. Prüfbar machen.</h1>
-    <p class="dek">Diese Seite zeigt, wie vollständig Quellen belegt sind, wo Lücken bestehen und wie Fehler korrigiert werden. Alle Kennzahlen werden beim Build automatisch aus den Daten berechnet.</p>
+    <p class="kicker">Der Prüfstand</p>
+    <h1>Neutralität prüfen</h1>
+    <p class="dek">Hier siehst du kurz, was belegt ist, wo Lücken offen sind und wie du Fehler melden kannst.</p>
     <div class="page-meta">
       <span class="badge">Stand: {report.generatedAt || "nicht angegeben"}</span>
-      <span class:list={["badge", gapCount > 0 ? "warn" : ""]}>{report.status || "nicht angegeben"}</span>
+      <span class:list={["badge", gapCount > 0 ? "warn" : ""]}>{gapCount > 0 ? `${num(gapCount)} Lücken sichtbar` : "Keine Lücken gemeldet"}</span>
       <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Eine Verzerrung melden</a>
     </div>
   </section>
 
   <section class="content" aria-labelledby="kennzahlen-title">
-    <div class="section-index"><span>Kennzahlen</span><span>Automatisch berechnet</span></div>
-    <h2 class="section-heading" id="kennzahlen-title">Dashboard</h2>
-    <p class="section-lead">Jede Zahl kommt aus den aktuellen Daten im Repository. Fehlendes wird als Lücke angezeigt, nicht als vollständiger Wert.</p>
-
+    <div class="section-index"><span>Kennzahlen</span><span>Beim Build berechnet</span></div>
+    <h2 class="section-heading" id="kennzahlen-title">Auf einen Blick</h2>
     <div class="metric-cards metric-cards-dashboard" aria-label="Kennzahlen">
       <div class="metric-card">
-        <span class="metric-label">Belegte Einträge (gesamt)</span>
+        <span class="metric-label">Belegquote</span>
         <b class="metric-value">{pct1(report.sourceCoverage)}</b>
         <div class="metric-bar" aria-hidden="true"><i style={`--bar:${bar(report.sourceCoverage)}%`}></i></div>
-        <p class="small muted" style="margin:8px 0 0 0;">{num(detail.sourcedItems)} von {num(detail.totalItems)} Einträgen mit Quelle belegt (Briefs, Argumente, Partei-Themenfelder).</p>
+        <p class="small muted" style="margin:8px 0 0 0;">{num(detail.sourcedItems)} von {num(detail.totalItems)} geprüften Einträgen haben Quelle und Datum.</p>
       </div>
 
       <div class="metric-card">
-        <span class="metric-label">Parteien / Programme mit URL</span>
-        <b class="metric-value">{num(report.partyCount)} / {num(report.programCount)}</b>
+        <span class="metric-label">Sichtbare Lücken</span>
+        <b class="metric-value">{num(gapCount)}</b>
+        <div class="metric-bar" aria-hidden="true"><i style={`--bar:${gapCount === 0 ? 100 : Math.max(8, 100 - Math.min(gapCount, 100))}%`}></i></div>
+        <p class="small muted" style="margin:8px 0 0 0;">Fehlende Angaben werden offen gezeigt, nicht versteckt.</p>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Programme mit URL</span>
+        <b class="metric-value">{num(report.programCount)} / {num(report.partyCount)}</b>
         <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.partyCount ? Math.round(((report.programCount || 0) / report.partyCount) * 100) : 0}%`}></i></div>
-        <p class="small muted" style="margin:8px 0 0 0;">Programme ohne URL werden als Lücke gezählt.</p>
-      </div>
-
-      <div class="metric-card">
-        <span class="metric-label">Briefs / Argumente</span>
-        <b class="metric-value">{num(report.briefCount)} / {num(report.argumentCount)}</b>
-        <div class="metric-bar" aria-hidden="true"><i style={`--bar:${Math.max(bar(detail.brief?.total ? detail.brief.sourced/detail.brief.total : 0), 0)}%`}></i></div>
-        <p class="small muted" style="margin:8px 0 0 0;">Briefs mit Quelle: {num(detail.brief?.sourced)} / {num(detail.brief?.total)}. Argumente mit Quelle: {num(detail.arguments?.sourced)} / {num(detail.arguments?.total)}.</p>
-      </div>
-
-      <div class="metric-card">
-        <span class="metric-label">Pro/Contra-Balance</span>
-        <b class="metric-value">{report.proContraBalance ?? "nicht angegeben"}</b>
-        <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.proContraBalance ? Math.max(0, 100 - Math.abs(1 - report.proContraBalance) * 100) : 0}%`}></i></div>
-        <p class="small muted" style="margin:8px 0 0 0;">Verhältnis Pro/Contra: {num(report.proCount)} / {num(report.contraCount)} (1,0 = gleich viele). Sagt nichts über inhaltliche Qualität.</p>
+        <p class="small muted" style="margin:8px 0 0 0;">Parteien mit verlinktem Primärprogramm im Datensatz.</p>
       </div>
 
       <div class="metric-card">
@@ -67,137 +52,69 @@ const maxFactionCount = Math.max(1, ...factionItems.map((i) => i.count || 0), fa
         <div class="metric-bar is-good" aria-hidden="true"><i style={`--bar:${report.externalConnections === 0 ? 100 : 0}%`}></i></div>
         <p class="small muted" style="margin:8px 0 0 0;">Ziel: 0. Schriften, Icons und Daten werden lokal ausgeliefert.</p>
       </div>
-
-      <div class="metric-card">
-        <span class="metric-label">Sichtbare Lücken</span>
-        <b class="metric-value">{num(gapCount)}</b>
-        <div class="metric-bar" aria-hidden="true"><i style={`--bar:${gapCount === 0 ? 100 : Math.max(8, 100 - Math.min(gapCount, 100))}%`}></i></div>
-        <p class="small muted" style="margin:8px 0 0 0;">{gapCount === 0 ? "Keine fehlenden Pflichtfelder gefunden." : "Fehlende Pflichtfelder werden unten offen aufgelistet."}</p>
-      </div>
     </div>
   </section>
 
-  <section class="content" aria-labelledby="fraktionen-title">
-    <div class="section-index"><span>Auswahl</span><span>Brief-Verteilung</span></div>
-    <h2 class="section-heading" id="fraktionen-title">Anteil der Brief-Einträge je Fraktion</h2>
-    <p class="section-lead">Diese Kennzahl macht sichtbar, welche Fraktionen/Parteien in Brief-Einträgen genannt werden. Sie ist ein Hinweis auf mögliche Auswahl-Verzerrung, keine Bewertung.</p>
-    <div class="card">
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Brief-Einträge je Fraktion">
-        <table>
-          <thead><tr><th scope="col">Fraktion / Bezug</th><th scope="col">Einträge</th><th scope="col">Anteil</th><th scope="col">Verteilung</th></tr></thead>
-          <tbody>
-            {factionItems.map((f) => (
-              <tr>
-                <td>{f.label}</td>
-                <td>{f.count}</td>
-                <td>{pct1(f.share)}</td>
-                <td>
-                  <div class="metric-bar" aria-hidden="true" style="min-width:120px;"><i style={`--bar:${Math.round(((f.count || 0) / maxFactionCount) * 100)}%`}></i></div>
-                </td>
-              </tr>
-            ))}
-            <tr>
-              <td>Kein Fraktionsbezug / institutionell</td>
-              <td>{num(factionShare.noFactionRefCount)}</td>
-              <td>{pct1(factionShare.noFactionRefShare)}</td>
-              <td>
-                <div class="metric-bar" aria-hidden="true" style="min-width:120px;"><i style={`--bar:${Math.round(((factionShare.noFactionRefCount || 0) / maxFactionCount) * 100)}%`}></i></div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small muted" style="margin-top:12px;"><strong>Methode:</strong> {factionShare.method || "nicht angegeben"}</p>
-      <p class="small muted" style="margin-top:6px;">Grundlage: {num(factionShare.totalBriefs)} Brief-Einträge. Mehrfachnennungen sind möglich.</p>
-    </div>
-  </section>
-
-  <section class="content" aria-labelledby="luecken-title">
-    <div class="section-index"><span>Transparenz</span><span>Lücken</span></div>
-    <h2 class="section-heading" id="luecken-title">Sichtbare Lücken</h2>
-    {gapCount === 0 ? (
-      <div class="card"><p style="margin:0;">Keine fehlenden Pflichtfelder gefunden.</p></div>
-    ) : (
-      <details class="card" open={gapCount <= 20}>
-        <summary><strong>{gapCount} Lücke(n) gefunden</strong> <span class="small muted">(automatisch aus Daten geprüft)</span></summary>
-        <ul class="list-clean" style="margin-top:12px;">
-          {gaps.slice(0, 120).map((g) => <li><span class="badge warn">Lücke</span> {g.label || g.id}</li>)}
-          {gapCount > 120 && <li class="small muted">… und {gapCount - 120} weitere Lücken (siehe neutrality-report.json).</li>}
-        </ul>
-      </details>
-    )}
+  <section class="content" aria-labelledby="pruefen-title">
+    <div class="section-index"><span>Prüfen</span><span>3 Schritte</span></div>
+    <h2 class="section-heading" id="pruefen-title">So prüfst du uns</h2>
+    <ol class="process-timeline">
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">1</span>
+        <h3>Quelle öffnen</h3>
+        <p>Öffne bei einer Aussage den Quellenlink und prüfe Datum, Autor und Originaltext.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">2</span>
+        <h3>Vergleich prüfen</h3>
+        <p>Schau, ob Parteien im selben Raster dargestellt sind. Unterschiede müssen aus Quellen stammen, nicht aus Darstellung.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">3</span>
+        <h3>Lücke melden</h3>
+        <p>Wenn etwas fehlt oder schief ist, melde es öffentlich mit Link und kurzer Begründung.</p>
+      </li>
+    </ol>
   </section>
 
   <section class="content" aria-labelledby="regeln-title">
-    <div class="section-index"><span>Regeln</span><span>Prüfbar</span></div>
+    <div class="section-index"><span>Regeln</span><span>Kompakt</span></div>
     <h2 class="section-heading" id="regeln-title">Regeln</h2>
     <div class="stack">
       <details class="card faq-item">
-        <summary><span class="faq-q">1. Kein Neutralitäts-Siegel</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Wir behaupten nicht, frei von Perspektive zu sein. Stattdessen zeigen wir Regeln, Quellen, Lücken und Korrekturen offen.</p></div>
+        <summary><span class="faq-q">Gleiche Regeln für alle</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Parteien und Positionen werden im gleichen Format dargestellt. Reihenfolge ist nicht wertend.</p></div>
       </details>
       <details class="card faq-item">
-        <summary><span class="faq-q">2. Gleiche Regeln</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Parteien und Positionen werden im gleichen Format dargestellt. Reihenfolgen sind nicht wertend.</p></div>
+        <summary><span class="faq-q">Quelle oder Lücke</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Inhaltliche Aussagen brauchen Quelle und Datum. Ohne belastbare Quelle wird die Lücke sichtbar markiert.</p></div>
       </details>
       <details class="card faq-item">
-        <summary><span class="faq-q">3. Offene Quellen</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Inhaltliche Aussagen brauchen Quelle und Datum. Ohne belastbare Quelle wird die Lücke angezeigt.</p></div>
+        <summary><span class="faq-q">Korrekturen öffentlich</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Fehler werden nicht still geändert. Meldungen und Korrekturen sind nachvollziehbar.</p></div>
       </details>
-      <details class="card faq-item">
-        <summary><span class="faq-q">4. Sichtbare Lücken</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Fehlende Daten werden nicht versteckt oder geschätzt. Sie bleiben als „nicht angegeben“ oder Lücke sichtbar.</p></div>
-      </details>
-      <details class="card faq-item">
-        <summary><span class="faq-q">5. Öffentliche Korrektur</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Fehler können gemeldet und öffentlich nachvollzogen korrigiert werden. Korrekturen werden im Log dokumentiert.</p></div>
-      </details>
+    </div>
+    <p class="small muted" style="margin-top:14px;">Ausführlich: <a class="inline" href="/regeln/">Regeln</a> · <a class="inline" href="/methodik/">Methodik</a> · <a class="inline" href="/korrekturen/">Korrekturen</a></p>
+  </section>
+
+  <section class="content" aria-labelledby="melden-title">
+    <div class="section-index"><span>Melden</span><span>Öffentlich</span></div>
+    <h2 class="section-heading" id="melden-title">Eine Verzerrung melden</h2>
+    <div class="card">
+      <p style="margin-top:0;">Du hast eine fehlende Quelle, einen Fehler oder eine mögliche Verzerrung gefunden? Melde es mit Seitenlink, kurzer Begründung und wenn möglich einer besseren Primärquelle.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Issue auf GitHub erstellen</a>
+        <a class="btn" href="/korrekturen/">Korrekturen ansehen</a>
+      </div>
     </div>
   </section>
 
-  <section class="content" aria-labelledby="korrekturen-title">
-    <div class="section-index"><span>Korrekturen</span><span>Öffentliches Log</span></div>
-    <div class="section-head-row">
-      <div>
-        <h2 class="section-heading" id="korrekturen-title">Korrekturen-Log</h2>
-        <p class="section-lead">Öffentlich nachvollziehbare Änderungen und Korrekturen.</p>
-      </div>
-      <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Eine Verzerrung melden</a>
+  <section class="content" aria-labelledby="verlauf-title">
+    <div class="section-index"><span>Verlauf</span><span>GitHub</span></div>
+    <h2 class="section-heading" id="verlauf-title">Änderungsverlauf</h2>
+    <div class="card">
+      <p style="margin-top:0;">Änderungen werden öffentlich im Git-Verlauf dokumentiert. Dort siehst du jeden Commit mit Zeitpunkt und Beschreibung.</p>
+      <p style="margin-bottom:0;"><a class="btn" href="https://github.com/syphon161/abwaegen/commits/main" target="_blank" rel="noopener noreferrer">Änderungsverlauf auf GitHub öffnen</a></p>
     </div>
-    {corrections.length === 0 ? (
-      <div class="card"><p style="margin:0;">Keine Einträge im Korrekturen-Log.</p></div>
-    ) : (
-      <div class="stack">
-        {corrections.map((c) => (
-          <article class="card">
-            <p class="small muted" style="margin:0 0 6px 0;">{c.date || "nicht angegeben"}{c.type ? ` · ${c.type}` : ""}</p>
-            <h3 style="margin-top:0;">{c.title || "Ohne Titel"}</h3>
-            {c.description ? <p style="margin-bottom:0;">{c.description}</p> : <p class="small muted" style="margin-bottom:0;">Keine Beschreibung.</p>}
-            {c.url ? <p class="small" style="margin:10px 0 0 0;"><a class="inline" href={c.url} target="_blank" rel="noopener noreferrer">Nachweis / Diskussion</a></p> : null}
-          </article>
-        ))}
-      </div>
-    )}
-  </section>
-
-  <section class="content" aria-labelledby="themen-title">
-    <div class="section-index"><span>Abdeckung</span><span>Themen</span></div>
-    <h2 class="section-heading" id="themen-title">Themenabdeckung (Parteien)</h2>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Themenabdeckung">
-      <table>
-        <thead><tr><th scope="col">Thema</th><th scope="col">Mit Quelle</th><th scope="col">Fehlt</th><th scope="col">Gesamt</th></tr></thead>
-        <tbody>
-          {(report.topicCoverage || []).map((t) => (
-            <tr>
-              <td>{t.topic}</td>
-              <td>{t.covered}</td>
-              <td>{t.missing ?? Math.max(0, (t.total||0)-(t.covered||0))}</td>
-              <td>{t.total}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p class="footer-note">Report wird beim Build aus <code>src/data/*</code> generiert (<code>scripts/report-neutrality.mjs</code>). Rohdaten: <code>public/neutrality-report.json</code>.</p>
   </section>
 </Base>

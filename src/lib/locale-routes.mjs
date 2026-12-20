@@ -63,7 +63,6 @@ const TRANSLATED_PAGE_FILES = [
 // German-only pages. They are listed explicitly by the parity check instead of
 // being ignored, and their language switcher links fall back to locale homes.
 const UNTRANSLATED_PAGE_FILES = [
-  "aenderungen.astro",
   "aussagen.astro",
   "swiper.astro",
   "vergleich.astro",
