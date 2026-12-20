@@ -19,15 +19,29 @@ const landtagStatus = (p) => {
   // factual: show whether any state election result data exists in btw2025 states (BTW is Bundestag; Landtage via /wahlen)
   return "Landtagsdaten: siehe Wahlen";
 };
-const monogram = (p) => {
-  const s = (p.short || p.name || "").trim();
-  return s.length <= 6 ? s : s.split(/s+/).map(w=>w[0]).join("").slice(0,4).toUpperCase();
+const MONO = {
+  "cdu-csu": "CDU",
+  "spd": "SPD",
+  "gruene": "GRÜ",
+  "fdp": "FDP",
+  "linke": "LINKE",
+  "afd": "AfD",
+  "bsw": "BSW",
+  "freie-waehler": "FW",
+  "volt": "VOLT",
+  "tierschutzpartei": "TIER",
+  "die-partei": "PARTEI",
+  "oedp": "ÖDP",
+  "piraten": "PIRAT",
+  "die-heimat": "HEIMAT",
+  "dkp": "DKP",
 };
+const monogram = (p) => MONO[p.id] || (p.short || p.name || "").trim().slice(0,4).toUpperCase();
 ---
 <Base title="Parteien - Abwägen" description="15 Parteien im gleichen Raster: Überblick, Programm nach Themen, Wahlergebnisse und Bilanz." active="parteien">
   <section class="page-hero">
     <p class="kicker">GLEICHE REGELN</p>
-    <h1>Parteien. <em>Gleiches Raster.</em></h1>
+    <h1>Parteien. Gleiches Raster.</h1>
     <p class="dek">Alle Parteien werden nach demselben Schema dargestellt. Keine Empfehlung, keine Rangfolge. Quellen und Lücken sind sichtbar.</p>
     <div class="page-meta">
       <span class="badge">{parties.length} Parteien</span>

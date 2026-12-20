@@ -40,7 +40,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.es || t.label.d
 <Base lang="es" title="Partidos - Abwägen" description="Perfiles de partidos comparados con los mismos criterios y fuentes." active="parteien" altDe="/parteien/" altEn="/en/parties/">
   <section class="page-hero">
     <p class="kicker">Parties</p>
-    <h1>Programs in<br><em>the same grid.</em></h1>
+    <h1>Programs in<br>the same grid.</h1>
     <p class="dek">Same topics, same questions for all: What's the position? What does it cost? Is it feasible? What argues against it? What does a fact-check note say? Always with source.</p>
     <div class="page-meta">
       <span class="badge">15 parties</span>
@@ -73,11 +73,11 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.es || t.label.d
           <p class="small muted">Source: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
           <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
           {p.sourceWarning && <p class="small note-warn">Nota sobre las fuentes: {p.sourceWarning}</p>}
-          (p) => `{p.verfassungsschutz && <div class="notice notice-vs" style="margin-top:10px;">
+          {p.verfassungsschutz && (<div class="notice notice-vs" style="margin-top:10px;">
             <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>
             <p class="small" style="margin:0;">{p.id==='afd' ? "Germany's Federal Office for the Protection of the Constitution (BfV) classified the AfD as a confirmed right-wing extremist endeavour on 2025-05-02 (federal party level). The BfV cited, among other things, an ethnicity-based concept of the people it considers incompatible with the free democratic basic order. The AfD has taken legal action against earlier classifications; the legal status may change through court decisions. This label reflects the authority's classification, not Abwägen's own assessment." : "Die Heimat (formerly NPD) is classified by Germany's Federal Office for the Protection of the Constitution (BfV) as a right-wing extremist party/endeavour. On Abwägen, its programme is linked only as evidence of the party's own positions, not as a neutral factual source. This label reflects the authority's classification, not Abwägen's own assessment."}</p>
             <p class="small muted" style="margin:8px 0 0 0;">Source: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a></p>
-          </div>}`
+          </div>)}
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Election results (Federal election 2025, second vote)</summary>
