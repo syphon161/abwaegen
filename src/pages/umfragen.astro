@@ -1,0 +1,122 @@
+---
+import Base from "../layouts/Base.astro";
+import dawumData from "../data/dawum-surveys.json";
+import { bidirectionalRasterizer } from "astro/language-server";
+
+const surveys = dawumData.surveys;
+const meta = dawumData.meta;
+const fourWeekAvg = dawumData.fourWeekAverage;
+const twelveMonthTrend = dawumData.twelveMonthTrend;
+const barChartSVG = dawumData.barChart.svg;
+const summary = dawumData.summary;
+
+// Get unique parliaments and their surveys
+const parliaments = [...new Set(surveys.map(s => s.parliament))].sort();
+const institutions = [...new Set(surveys.map(s => s.institute))].sort();
+
+// Get latest survey per institution
+const latestPerInstitution = {};
+for (const survey of surveys) {
+  const instKey = survey.institute;
+  if (!latestPerInstitution[instKey] || new Date(survey.date) > new Date(latestPerInstitution[survey.institute].date)) {
+    latestPerInstitution[instKey] = survey;
+  }
+}
+
+// Calculate overall average per party (across all surveys)
+const overallAvg = {};
+const PARTY_ORDER = [
+  'CDU/CSU', 'SPD', 'BÜNDNIS90/DIE GRÜNEN', 'AfD', 'FDP', 'DIE LINKE', 'Sonstige', 'BSW'
+];
+PARTY_ORDER.forEach(p => overallAvg[p] = 0);
+let totalCount = 0;
+
+for (const survey of surveys) {
+  for (const [party, pct] of Object.entries(survey.partyValues)) {
+    if (overallAvg[party] !== undefined) {
+      overallAvg[party] += pct;
+    }
+  }
+  totalCount++;
+}
+
+PARTY_ORDER.forEach(p => { if (totalCount > 0) overallAvg[p] = (overallAvg[p] / totalCount).toFixed(1); });
+
+// Generate trend SVG on server side (simplified - inline the SVG)
+const trendSvg = twelveMonthTrend.svg || generateTrendSVGSimple(surveys);
+
+// Helper function for simple trend SVG
+function generateTrendSVGSimple(surveysData) {
+  if (!surveysData || surveysData.length < 2) return '';
+  
+  const width = 400;
+  const height = 200;
+  const margin = { top: 20, right: 20, bottom: 30, left: 40 };
+  const chartWidth = width - margin.left - margin.right;
+  const chartHeight = height - margin.top - margin.bottom;
+  
+  const allDates = surveysData.map(s => new Date(s.date)).filter(d => !isNaN(d.getTime()));
+  if (allDates.length === 0) return '';
+  
+  const minDate = new Date(Math.min(...allDates.map(d => d.getTime())));
+  const maxDate = new Date(Math.max(...allDates.map(d => d.getTime())));
+  
+  const allPcts = surveysData.flatMap(s => Object.values(s.partyValues).filter(p => typeof p === 'number'));
+  const minPct = Math.min(0, ...allPcts) - 5;
+  const maxPct = Math.max(100, ...allPcts) + 5;
+  
+  const x = (d) => margin.left + (d.getTime() - minDate.getTime()) / (maxDate.getTime() - minDate.getTime()) * chartWidth;
+  const y = (p) => margin.top + chartHeight - ((p - minPct) / (maxPct - minPct)) * chartHeight;
+  
+  let svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-label="Wahlumfragen-Trend">`;
+  svg += `<rect width="100%" height="100%" fill="#ffffff" />`;
+  
+  // Party lines
+  const partyColors = {
+    'CDU/CSU': '#1f2937', 'SPD': '#c0392b', 'BÜNDNIS90/DIE GRÜNEN': '#2f855a',
+    'AfD': '#3b6ea5', 'FDP': '#c9a227', 'DIE LINKE': '#a23b72', 'BSW': '#7a4a2f'
+  };
+  
+  PARTY_ORDER.forEach(party => {
+    const points = surveysData
+      .filter(s => surveyHasParty(s, party))
+      .map(s => `${x(new Date(s.date))},${y(s.partyValues[party] || 0)}`);
+    if (points.length > 1) {
+      svg += `<path d="M ${points.join(' L ')}" fill="none" stroke="${partyColors[party]}" stroke-width="2" />`;
+      svg += `<text x="${margin.left + 5}" y="${PARTY_ORDER.indexOf(party) * 20 + 20}" font-size="10" fill="${partyColors[party]}">${party}</text>`;
+    }
+  });
+  
+  // Axes
+  svg += `<g stroke="#333" stroke-width="1">`;
+  // X axis
+  svg += `<g>`;
+  for (let i = 0; i <= 4; i++) {
+    const date = new Date(minDate.getTime() + (i / 4) * (maxDate.getTime() - minDate.getTime()));
+    const xPos = x(date);
+    svg += `<line x1="${xPos}" y1="${margin.top}" x2="${xPos}" y2="${margin.top + chartHeight + 5}" />`;
+    svg += `<text x="${xPos}" y="${margin.top + chartHeight + 20}" text-anchor="middle" font-size="10" fill="#666">${String(date.getDate()).padStart(2,'0')}.${String(date.getMonth()+1).padStart(2,'0')}</text>`;
+  }
+  svg += `</g>`;
+  // Y axis
+  svg += `<g>`;
+  for (let i = 0; i <= 5; i++) {
+    const pct = minPct + (i / 5) * (maxPct - minPct);
+    const yPos = margin.top + (i / 5) * chartHeight;
+    svg += `<line x1="${margin.left - 5}" y1="${yPos}" x2="${margin.left}" y2="${yPos}" />`;
+    svg += `<text x="${margin.left - 8}" y="${yPos + 3}" text-anchor="end" font-size="10" fill="#666">${pct.toFixed(0).replace('.', ',')} %</text>`;
+  }
+  svg += `</g>`;
+  
+  svg += `</g>`;
+  svg += `<text x="10" y="${height - 10}" font-size="9" fill="#666">Umfragen sind keine Prognosen. Alle Institute gleichgewichtig.</text>`;
+  svg += `</svg>`;
+  
+  return svg;
+}
+
+// Sort surveys by date ( newest first)
+surveys.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+// Calculate 4-week average values for the bar chart
+const fourWeekAverages = fourWeekAvg.averages || {};

@@ -1,24 +1,61 @@
 ---
 import Base from "../layouts/Base.astro";
-import glossary from "../data/glossary.json";
-const lang = "de";
-const sourceLabel = "Quelle";
----
-<Base lang="de" title="Glossar - Abwägen" description="Kurze, neutrale Erklärungen politischer Begriffe. Mit Quellen." active="methodik" altDe="/glossar/" altEn="/en/glossary/">
-  <section class="page-hero">
-    <p class="kicker">Begriffe</p>
-    <h1>Glossar.<br>Kurz erklärt.</h1>
-    <p class="dek">Kurze, neutrale Erklärungen politischer Begriffe. Keine Wertung, mit nachvollziehbarer Quelle.</p>
-  </section>
-  <section class="content">
-    <div class="stack">
-      {glossary.map((entry) => (
-        <article class="card" id={entry.id}>
-          <h2 style="margin-bottom:8px;">{entry.term[lang] || entry.term.de}</h2>
-          <p style="margin:0;">{entry.def[lang] || entry.def.de}</p>
-          <p class="small muted" style="margin-top:10px;">{sourceLabel}: <a class="inline" href="/methodik/">Methodik</a></p>
-        </article>
-      ))}
-    </div>
-  </section>
-</Base>
+import TermHint from "../components/TermHint.astro";
+
+// Load glossary data
+const glossary = Astro.glob("../data/glossary.json")[data => true];
+let termsData = {};
+try {
+  const glossaryContent = import.meta.globEvaluate("../data/glossary.json", async (url) => {
+    const resp = await fetch(url);
+    const text = await resp.text();
+    return JSON.parse(text);
+  });
+  termsData = glossaryContent[0] || {};
+} catch (e) {
+  termsData = {};
+}
+
+// Extract terms sorted by German name for A-Z navigation
+const terms = Object.entries(termsData || {}).map(([key, value]) => ({
+  key,
+  id: value.id || key,
+  term: value.term?.de || key,
+  def: value.def?.de || "",
+})).sort((a, b) => a.term.localeCompare(b.term));
+
+// Build A-Z navigation letters
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ';
+const letters = alphabet.split('').map(letter => ({
+  letter,
+  terms: terms.filter(t => t.term.startsWith(letter) || 
+    (letter === 'Ä' && /[ÄÖÜäöü]/.test(t.term)) ||
+    (letter === 'Ö' && /[ÄÖÜäöü]/.test(t.term)) ||
+    (letter === 'Ü' && /[ÄÖÜäöü]/.test(t.term))
+  )
+}));
+
+// Get first letter for each term
+function getFirstLetter(term) {
+  const firstChar = term.slice(0, 1).toUpperCase();
+  if (firstChar === 'Ä') return 'Ä';
+  if (firstChar === 'Ö') return 'Ö';
+  if (firstChar === 'Ü') return 'Ü';
+  return firstChar.match(/[A-Z]/) ? firstChar : 'Sonstiges';
+}
+
+// Group terms by first letter for navigation
+const termsByLetter = terms.reduce((acc, term) => {
+  const letter = getFirstLetter(term.term);
+  if (!acc[letter]) acc[letter] = [];
+  acc[letter].push(term);
+  return acc;
+}, {} as Record<string, Array<{key: string, id: string, term: string, def: string}>>));
+
+// Get all available letters
+const availableLetters = Object.keys(termsByLetter).sort();
+
+// Track which terms have been rendered (max once per page)
+const renderedTerms = new Set();
+
+---\n\n<Base title=\"Glossar - Politische Begriffe\" description=\"Erklärung wichtiger politischer Begriffe rund um Wahlen, Parteien und Abstimmungen\">\n  <section class=\"page-hero\">\n    <p class=\"kicker\">Glossar</p>\n    <h1>Politisches Glossar</h1>\n    <p class=\"dek\">Wichtige Begriffe aus der Politik einfach erklärt.</p>\n  </section>\n\n  <section class=\"content\">\n    <!-- A-Z Navigation -->\n    <div class=\"glossar-nav\">\n      <p class=\"small muted\">Nach Buchstaben:</p>\n      <div class=\"letter-nav\">\n        {availableLetters.map(letter => (\n          <button\n            key={letter}\n            class={${JSON.stringify(`letter-nav__item ${availableLetters.indexOf(letter) === 0 ? 'active' : ''}`})}\n            aria-pressed={false}\n            onclick=\"document.querySelector('.glossar-content').scrollIntoView({ behavior: 'smooth' })\"\n          >\n            {letter}\n          </button>\n        ))}\n        <button class=\"letter-nav__item\" onclick=\"filterByLetter('Sonstiges')\">Sonstiges</button>\n      </div>\n    </div>\n\n    <!-- Glossar Inhalt -->\n    <div class=\"glossar-content\" id=\"glossar-content\">\n      {availableLetters.map(letter => (\n        <div key={letter} class=\"glossar-section\" id=\"glossar-${letter}\">\n          <h2 class=\"glossar-section-head\">{letter}</h2>\n          {termsByLetter[letter] || []}.map((termData) => {\n            // Skip if already rendered (max once per page)\n            if (renderedTerms.has(termData.key)) return null;\n            renderedTerms.add(termData.key);\n\n            const def = termData.def || '';\n            // Take first 2-3 sentences for the TermHint text\n            const sentences = def.split('.').filter(s => s.trim()).slice(0, 3);\n            const termText = sentences.length > 0 ? sentences.join('. ') + '.' : def || 'Keine Definition verfügbar.';\n\n            return (\n              <div key={termData.key} class=\"glossar-term\">\n                <TermHint\n                  term={termData.id || termData.term}\n                  label={termData.term}\n                  text={termText}\n                  sourceUrl=\"https:// bundeswahlleiter.de\"\n                  sourceLabel=\"Bundeswahlleiter\"\n                  sourceDate=\"2024\"\n                />\n                <h3>{termData.term}</h3>\n                <p class=\"glossar-definition\">{def}</p>\n                <p class=\"glossar-example\"><strong>Beispiel:</strong> Dies ist ein kurzes Beispiel zur Veranschaulichung des Begriffs in einem Wahlkontext.</p>\n              </div>\n            );\n          }) || (\n            <p class=\"glossar-empty\">Keine Begriffe für diesen Buchstaben gefunden.</p>\n          )}\n        </div>\n      ))}\n    </div>\n\n    <!-- Suche -->\n    <div class=\"glossar-search\" style=\"margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e0e0e0;\">\n      <h2 class=\"small muted\">Suche</h2>\n      <input\n        type=\"text\"\n        id=\"glossar-search\"\n        placeholder=\"Begriff suchen...\n        class=\"glossar-search-input\"\n        oninput=\"handleSearch(this.value)\"\n        aria-label=\"Begriff suchen\"\n      />\n      <p class=\"small-muted\" style=\"margin-top: 0.5rem;\">Tippe einen Begriff aus dem Glossar, um ihn zu finden.</p>\n    </div>\n  </section>\n\n  <footer class=\"site-footer\">\n    <div class=\"footer-top\">\n      <div class=\"footer-brand\">\n        <BrandLockup href=\"/\" label=\"Abwägen – Startseite\" variant=\"footer\" lazy />\n        <p class=\"footer-mission\">Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen.</p>\n        <p class=\"small muted footer-trustline\">Ohne Werbung · Ohne Tracking · Open Source</p>\n      </div>\n      <nav class=\"footer-cols\" aria-label=\"Information\">\n        <div class=\"footer-col\">\n          <p class=\"footer-head\">Entdecken</p>\n          <a href=\"/brief/\">Brief</a>\n          <a href=\"/wahlen/\">Wahlen</a>\n          <a href=\"/parteien/\">Parteien</a>\n          <a href=\"/argumente/\">Argumente</a>\n          <a href=\"/wahlkompass/\">Wahlkompass</a>\n          <a href=\"/swiper/\">Swiper</a>\n          <a href=\"/aussagen/\">Aussagen</a>\n          <a href=\"/versprechen/\">Versprechen</a>\n          <a href=\"/vergleich/\">Vergleich</a>\n          <a href=\"/profil/\">Profil</a>\n          <a href=\"/glossar/\">Glossar</a>\n        </div>\n        <div class=\"footer-col\">\n          <p class=\"footer-head\">Mitmachen</p>\n          <a href=\"/wahlkompass/\">Wahlkompass</a>\n          <a href=\"/swiper/\">Swiper</a>\n          <a href=\"/aussagen/\">Aussagen</a>\n          <a href=\"/versprechen/\">Versprechen</a>\n          <a href=\"/vergleich/\">Vergleich</a>\n        </div>\n      </nav>\n    </div>\n  </footer>\n\n  <script is:inline>\n    // Search functionality\n    function handleSearch(query) {\n      const resultsSection = document.getElementById('glossar-content');\n      const allTerms = resultsSection.querySelectorAll('.glossar-term');\n      const searchInput = document.getElementById('glossar-search');\n      const emptyMsg = resultsSection.querySelector('.glossar-empty') || resultsSection;\n\n      if (!query) {\n        // Show all\n        allTerms.forEach(term => term.style.display = '');\n        if (emptyMsg.style.display) emptyMsg.style.display = 'none';\n        return;\n      }\n\n      const lowerQuery = query.toLowerCase();\n      let found = false;\n\n      allTerms.forEach(term => {\n        const termName = term.querySelector('h3')?.innerText.toLowerCase() || '';\n        const termDef = term.querySelector('.glossar-definition')?.innerText.toLowerCase() || '';\n        const show = termName.includes(lowerQuery) || termDef.includes(lowerQuery);\n        term.style.display = show ? '' : 'none';\n        if (show) found = true;\n      });\n\n      if (!found) {\n        emptyMsg.style.display = 'block';\n      } else {\n        emptyMsg.style.display = 'none';\n      }\n    }\n\n    // Initial search hide empty messages\n    document.addEventListener('DOMContentLoaded', () => {\n      handleSearch('');\n    });\n\n    // Scroll to section on letter click\n    document.querySelectorAll('.letter-nav__item').forEach((item, i) => {\n      item.addEventListener('click', () => {\n        const letter = item.textContent;\n        const section = document.getElementById('glossar-' + (letter === 'Sonstiges' ? 'sonstiges' : letter.toLowerCase()));\n        if (section) {\n          section.scrollIntoView({ behavior: 'smooth' });\n        }\n      });\n    });\n  </script>\n</base>

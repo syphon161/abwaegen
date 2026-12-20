@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, SYSTEM_PROMPT } from '../src/lib/brief-core.mjs';
+import syncData from './sync-data.mjs';
 
 const ROOT = process.cwd();
 const OUT_SRC = path.join(ROOT, 'src/data/brief.json');
@@ -106,6 +107,70 @@ function priorityRank(cat) {
   return ({ gesetz: 0, abstimmung: 1, regierung: 2, debatte: 3, meldung: 4, 'kleine-anfrage': 5 })[cat] ?? 9;
 }
 
+function loadLandtagswahlenData() {
+  try {
+    const fs = require('fs');
+    const data = fs.readFileSync('../data/landtagswahlen.json', 'utf8');
+    return JSON.parse(data);
+  } catch {
+    return [];
+  }
+}
+
+function addOutlookEntries(stories, landtagData) {
+  // Group stories by date
+  const byDay = new Map();
+  for (const story of stories) {
+    const day = story.date;
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(story);
+  }
+
+  // Check for elections/events on each date
+  const dateStrings = [...byDay.keys()];
+
+  // Build outlook for each date
+  const outlooks = {};
+  for (const date of dateStrings) {
+    outlooks[date] = {
+      stateElections: [],
+      bundestagVotes: [],
+      events: []
+    };
+
+    // Check for state elections on this date
+    if (landtagData) {
+      landtagData.forEach(lt => {
+        if (lt.nextDate === date) {
+          outlooks[date].stateElections.push({
+            state: lt.state,
+            name: lt.nextName || 'Landtagswahl',
+            date: lt.nextDate,
+            source: lt.officialUrl || 'Bundeswahlleiterin'
+          });
+        }
+      });
+    }
+
+    // Check for Bundestag votes (placeholder - would need agenda data)
+    // Could be extended to check btw2025 agenda data
+
+    // Add generic event info if no specific elections
+    if (outlooks[date].stateElections.length === 0) {
+      outlooks[date].events.push('Keine staatlichen Wahlen an diesem Tag geplant');
+    }
+  }
+
+  // Attach outlook to each story
+  stories.forEach(story => {
+    if (outlooks[story.date]) {
+      story._outlook = outlooks[story.date];
+    }
+  });
+
+  return stories;
+}
+
 export async function buildBrief({ env = process.env, existing = null } = {}) {
   let previous = existing;
   if (!previous) {
@@ -150,7 +215,13 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     .sort((a, b) => String(b.date).localeCompare(String(a.date)) || priorityRank(a.category) - priorityRank(b.category) || String(a.title).localeCompare(String(b.title)))
     .slice(0, 40);
 
-  const merged = [...selected, ...manual]
+  // Load landtag data for outlook
+  const landtagData = loadLandtagswahlenData();
+
+  // Add outlook information
+  const withOutlook = addOutlookEntries(selected, landtagData);
+
+  const merged = [...withOutlook, ...manual]
     .map(normalizeExistingEntry)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)) || priorityRank(a.category) - priorityRank(b.category));
   return { merged, autoCount: selected.length, manualCount: manual.length, rejected };
@@ -184,6 +255,14 @@ async function main() {
     console.warn('[fetch-brief] build-brief-storage failed:', e?.message || e);
   }
   console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
+
+// Sync src/data/ -> data/ for all shared data files
+try {
+  await syncData.syncData();
+  console.log('[fetch-brief] Synced src/data/ -> data/');
+} catch (e) {
+  console.warn('[fetch-brief] Sync warning:', e?.message || e);
+}
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

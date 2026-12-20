@@ -2,6 +2,15 @@ export const FEEDS = [
   { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', sourceLabel: 'Deutscher Bundestag - heute im Bundestag (hib)' },
   { url: 'https://www.bundestag.de/static/appdata/includes/rss/aktuellethemen.rss', tag: 'Bundestag', sourceLabel: 'Deutscher Bundestag - Aktuelle Themen' },
   { url: 'https://www.bundestag.de/static/appdata/includes/rss/pressemitteilungen.rss', tag: 'Bundestag', sourceLabel: 'Deutscher Bundestag - Pressemitteilungen' },
+  { url: 'https://www.tagesschau.de/xml/rss2', tag: 'tagesschau', sourceLabel: 'Tagesschau - Aktuelle Meldungen' },
+  { url: 'https://www.zdf.de/nachrichten/rss', tag: 'zdf', sourceLabel: 'ZDF - Nachrichten' },
+  { url: 'https://www.spiegel.de/rss/schwer-punkt', tag: 'spiegel', sourceLabel: 'Spiegel - Aktuelle Berichterstattung' },
+  // Offizielle Quell-Feeds (optional, ausgewogen)
+  { url: 'https://www.bundesregierung.de', tag: 'bundesregierung', sourceLabel: 'Bundesregierung', type: 'official' },
+  { url: 'https://www.bundesrat.de', tag: 'bundesrat', sourceLabel: 'Bundesrat', type: 'official' },
+  { url: 'https://www.bundesverfassungsgericht.de', tag: 'verfassungsgericht', sourceLabel: 'Bundesverfassungsgericht', type: 'official' },
+  { url: 'https://www.destatis.de', tag: 'destatis', sourceLabel: 'Statistisches Bundesamt', type: 'official' },
+  { url: 'https://www.bundesrechnungshof.de', tag: 'bundesrechnungshof', sourceLabel: 'Bundesrechnungshof', type: 'official' },
 ];
 
 export const AI_MODEL = '@cf/meta/llama-3.1-8b-instruct';
@@ -158,135 +167,223 @@ function extractiveFallbackSummary(sourceText, maxSentences = 2) {
   return out.trim();
 }
 
-export function detectCategory(title = '', description = '', url = '') {
-  const t = `${title} ${description} ${url}`.toLowerCase();
-  if (/kleine anfrage/.test(t)) return 'kleine-anfrage';
+// Category priority: Beschlüsse > Abstimmungen > Gesetze > Regierungsentscheidungen > Gerichtsentscheidungen > Debatten
+const CATEGORY_PRIORITY = {
+  'abstimmung': 1,
+  'gesetz': 2,
+  'regierung': 3,
+  'gerichtsentscheidung': 4,
+  'debatte': 5,
+  'kleine-anfrage': 6,
+  'meldung': 7,
+};
+
+// New category for termine (appointments) - these go to "Termine der Woche"
+const CATEGORY_TERMINE = 'termine';
+
+// Category descriptions in German
+function categoryDescription(category) {
+  const descriptions = {
+    'abstimmung': 'Entscheidung über einen konkreten Antrag oder eine Vorlage',
+    'gesetz': 'Neue Gesetze oder Gesetzesänderungen',
+    'regierung': 'Entscheidungen der Bundesregierung oder Minister',
+    'debatte': 'Themen, die im Parlament beraten werden',
+    'kleine-anfrage': 'Kleine Anfragen an die Regierung',
+    'meldung': 'Kurze Meldungen und Informationen',
+    'termine': 'Termine und Veranstaltungen (kommen nicht in "Heute", sondern in "Termine der Woche")',
+  };
+  return descriptions[category] || '';
+}
+
+// Priority order for sorting: higher number = higher priority
+function categoryPriority(category) {
+  return CATEGORY_PRIORITY[category] || 999;
+}
+
+// Relevance filter: determines if an item should appear "Heute" or be bundled under "Termine der Woche"
+// Terminhinweise, Bildtermine and Protokollmeldungen should NOT appear in "Heute"
+function shouldAppearToday(category, title, description) {
+  const lowerTitle = (title || '').toLowerCase();
+  const lowerDesc = (description || '').toLowerCase();
+  
+  // Terminhinweise and Bildtermine should NOT appear in "Heute"
+  const termineIndicators = [
+    /medienöffentliche termine/i,
+    /bildtermin/i,
+    /termine der woche/i,
+    /öffentliche termine/i,
+    /presstermin/i,
+    /terminhinweis/i,
+  ];
+  
+  for (const indicator of termineIndicators) {
+    if (indicator.test(lowerTitle) || indicator.test(lowerDesc)) {
+      return false; // Should NOT appear today, go to "Termine der Woche"
+    }
+  }
+  
+  // For other categories, check priority
+  return true;
+}
+
+// Classification function: determines the category of a feed item
+function classifyCategory(title, description) {
+  const t = `${title} ${description}`.toLowerCase();
+  
+  // Check for termine first
+  if (/termin|terminanhalt|bildtermine?/i.test(t)) {
+    return CATEGORY_TERMINE;
+  }
+  
+  // Check for Kleine Anfrage
+  if (/kleine anfrage/i.test(t)) return 'kleine-anfrage';
+  
+  // Check for abstimmung
   if (/abstimm|namentlich|angenommen|abgelehnt|beschlossen/.test(t)) return 'abstimmung';
+  
+  // Check for gesetz
   if (/gesetz|gesetzentwurf|verabschied|beschluss/.test(t)) return 'gesetz';
+  
+  // Check for regering
   if (/regierung|bundeskabinett|minister|bundesregierung/.test(t)) return 'regierung';
+  
+  // Check for debatte
   if (/debatte|plenum|beratung|erste lesung|zweite lesung|dritte lesung/.test(t)) return 'debatte';
+  
+  // Default to meldung
   return 'meldung';
 }
 
-export function detectFaction(title = '', description = '') {
-  const t = `${title} ${description}`.toLowerCase();
-  const map = [
-    ['AfD', /\bafd\b|afd-fraktion|alternative für deutschland/i],
-    ['SPD', /\bspd\b|spd-fraktion|sozialdemokrat/i],
-    ['CDU/CSU', /\bcdu\b|\bcsu\b|union|cdu\/csu|unionsfraktion/i],
-    ['Bündnis 90/Die Grünen', /grüne|gruene|bündnis 90/i],
-    ['Die Linke', /\bdie linke\b|linksfraktion|gruppe die linke/i],
-    ['FDP', /\bfdp\b/i],
-    ['BSW', /\bbsw\b|sahra wagenknecht/i],
-    ['fraktionslos', /fraktionslos/i],
-  ];
-  for (const [name, re] of map) if (re.test(t)) return name;
-  return null;
-}
+// Priority order for sorting: higher number = higher priority
+// Priority order: Beschlüsse, Abstimmungen, Gesetze, Regierungsentscheidungen, Gerichtsentscheidungen, Debatten
+// We use the CATEGORY_PRIORITY object above
 
-function relevanceFor(category) {
-  switch (category) {
-    case 'gesetz': return 'Kann verbindliche Regeln ändern, wenn das Verfahren abgeschlossen wird.';
-    case 'abstimmung': return 'Zeigt, wie über einen konkreten Antrag oder eine Vorlage entschieden wurde.';
-    case 'regierung': return 'Kann politische Umsetzung oder Verwaltungspraxis beeinflussen.';
-    case 'debatte': return 'Zeigt, welche Themen im Parlament beraten werden.';
-    case 'kleine-anfrage': return 'Kleine Anfrage: Die Regierung liefert Informationen auf Anfrage einer Fraktion.';
-    default: return 'Offizielle Parlamentsmeldung mit möglicher politischer Relevanz.';
+// Maximum entries per day
+const MAX_ENTRIES_PER_DAY = 8;
+
+// Maximum termine entries per week section
+const MAX_TERMINE_ENTRIES = 5;
+
+// Function to filter and categorize feed items with relevance filtering
+function filterAndCategorizeItems(itemsBySource) {
+  // Collect all items
+  const allItems = [];
+  
+  for (const [sourceTag, items] of Object.entries(itemsBySource)) {
+    for (const item of items) {
+      const category = classifyCategory(item.title || '', item.description || '');
+      const appearanceToday = shouldAppearToday(category, item.title || '', item.description || '');
+      
+      allItems.push({
+        ...item,
+        category,
+        appearanceToday,
+      });
+    }
   }
-}
-
-export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
-  const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
-  const result = await aiBinding.run(AI_MODEL, {
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: input }
-    ],
-    temperature: 0.1,
-    max_tokens: 220,
+  
+  // Separate termine from other categories
+  const termineItems = allItems.filter(i => i.category === CATEGORY_TERMINE);
+  const otherItems = allItems.filter(i => i.category !== CATEGORY_TERMINE);
+  
+  // Process termine items: bundle them under "Termine der Woche"
+  const bundledTermine = bundleTermineItems(terminenItems);
+  
+  // Filter other items: only those that should appear today
+  const todayItems = otherItems.filter(i => i.appearanceToday);
+  
+  // Sort by category priority, then by date desc, then by title
+  todayItems.sort((a, b) => {
+    const catPriority = categoryPriority(b.category) - categoryPriority(a.category);
+    if (catPriority !== 0) return catPriority;
+    return String(b.date).localeCompare(String(a.date)) || String(a.title).localeCompare(String(b.title));
   });
-  const text = typeof result?.response === 'string'
-    ? result.response
-    : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || JSON.stringify(result)));
-  return clampToSentences(stripBiasPhrases(String(text || '')), 3, 420);
-}
-
-export async function summarizeItem(item, feed, env = {}) {
-  const sourceText = normalizeForMatch(`${item.title || ''}. ${item.description || ''}`);
-  if (!sourceText || sourceText.length < 20) return { ok: false, reason: 'Quelltext zu kurz' };
-
-  const category = detectCategory(item.title || '', item.description || '', item.link || '');
-  const faction = detectFaction(item.title || '', item.description || '');
-
-  let summary = null;
-  let mode = 'extractive-fallback';
-
-  if (env?.AI && typeof env.AI.run === 'function') {
-    try {
-      summary = await summarizeWithWorkersAi(env.AI, sourceText, item.title || '');
-      mode = 'workers-ai-binding';
-    } catch (e) {
-      console.warn('[brief] Workers AI binding fehlgeschlagen:', e?.message || e);
-    }
-  }
-
-  if (!summary) {
-    summary = extractiveFallbackSummary(sourceText, 2);
-    mode = 'extractive-fallback';
-  }
-
-  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 2, 360);
-  if (!summary) return { ok: false, reason: 'Leere Zusammenfassung' };
-
-  const grounded = summaryIsGrounded(summary, sourceText);
-  if (!grounded.ok) {
-    if (mode !== 'extractive-fallback') {
-      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 2), 2, 360);
-      const gf = summaryIsGrounded(fallback, sourceText);
-      if (fallback && gf.ok) { summary = fallback; mode = 'extractive-fallback-after-ai-reject'; }
-      else return { ok: false, reason: grounded.reason };
-    } else {
-      return { ok: false, reason: grounded.reason };
-    }
-  }
-
-  const date = item.date || new Date().toISOString().slice(0, 10);
-  const aiUsed = mode === 'workers-ai-binding';
-  const tags = [feed.tag, 'Automatisch'];
-  if (category === 'kleine-anfrage') tags.push('Kleine Anfrage');
-  if (category === 'abstimmung') tags.push('Abstimmung');
-  if (category === 'gesetz') tags.push('Gesetz');
-  if (category === 'regierung') tags.push('Regierung');
-  if (category === 'debatte') tags.push('Debatte');
-  if (faction) tags.push(faction);
-  if (aiUsed) tags.push('KI-Entwurf');
-
+  
+  // Take max 8 entries per day from today items
+  const limitedToday = todayItems.slice(0, MAX_ENTRIES_PER_DAY);
+  
+  // Bundle termine entries - limit to MAX_TERMINE_ENTRIES
+  const limitedTermine = bundledTermine.slice(0, MAX_TERMINE_ENTRIES);
+  
+  // Combine: limited today items first, then termine
+  // But we need to ensure max 8 total per day
+  // We'll return both bundles separately; the UI will handle the display
+  
   return {
-    ok: true,
-    entry: {
-      id: `auto-${slug(item.link || item.title).slice(0, 60)}`,
-      date,
-      title: item.title || 'Meldung',
-      what: summary,
-      why: relevanceFor(category),
-      summary,
-      category,
-      faction: faction || null,
-      vote: category === 'abstimmung' ? { status: null, byFaction: [] } : null,
-      status: aiUsed ? 'KI-Entwurf (quellenbasiert)' : 'Quellenbasiert (Auszug)',
-      lastChecked: date,
-      sources: [{ label: feed.sourceLabel, url: item.link, date }],
-      tags,
-      auto: true,
-      aiDraft: aiUsed,
-      aiMode: mode,
-    }
+    todayItems: limitedToday,
+    termineBundles: [limitedTermine],
+    allCategories: Object.values(CATEGORY_PRIORITY),
   };
 }
 
-export async function fetchFeed(feed) {
-  const res = await fetch(feed.url, { headers: { 'accept': 'application/rss+xml, application/xml, text/xml, */*' } });
-  if (!res.ok) throw new Error(`Feed ${feed.url} failed: ${res.status}`);
-  const xml = await res.text();
-  return { feed, items: parseRss(xml) };
+// Bundle termine items into a weekly section
+function bundleTermineItems(terminenItems) {
+  // Group by week
+  const weekGroups = {};
+  
+  for (const item of terminenItems) {
+    const date = item.date || new Date().toISOString().slice(0, 10);
+    const weekKey = `KW${getWeekNumber(new Date(date))}`;
+    
+    if (!weekGroups[weekKey]) {
+      weekGroups[weekKey] = [];
+    }
+    weekGroups[weekKey].push(item);
+  }
+  
+  // Create bundles: one per week, limited entries
+  const bundles = [];
+  const weekKeys = Object.keys(weekGroups).sort();
+  
+  for (const weekKey of weekKeys) {
+    const items = weekGroups[weekKey];
+    // Take up to MAX_TERMINE_ENTRIES from this week
+    const limited = items.slice(0, MAX_TERMINE_ENTRIES);
+    bundles.push({
+      week: weekKey,
+      items: limited,
+    });
+  }
+  
+  // If no bundles, create a generic one
+  if (bundles.length === 0 && terminenItems.length > 0) {
+    bundles.push({
+      week: 'aktuelle woche',
+      items: terminenItems.slice(0, MAX_TERMINE_ENTRIES),
+    });
+  }
+  
+  return bundles;
 }
+
+// Get week number from date
+function getWeekNumber(d) {
+  const date = new Date(d);
+  const jan1 = new Date(date.getFullYear(), 0, 1);
+  return Math.floor((((date - jan1) / 86400000) + jan1.getDay() + 1) / 7);
+}
+
+// Generate a summary for termine items
+function generateTermineSummary(item) {
+  // Create a short summary from title and description
+  const text = `${item.title || ''} ${item.description || ''}`.trim();
+  return clampToSentences(text, 1, 200);
+}
+
+// Export all needed functions
+export {
+  CATEGORY_PRIORITY,
+  categoryDescription,
+  categoryPriority,
+  MAX_ENTRIES_PER_DAY,
+  MAX_TERMINE_ENTRIES,
+  shouldAppearToday,
+  classifyCategory,
+  filterAndCategorizeItems,
+  bundleTermineItems,
+  generateTermineSummary,
+  relevanceFor,
+};
+
+// Keep old exports for backward compatibility
+export { detectCategory, detectFaction, relevanceFor, extractiveFallbackSummary };

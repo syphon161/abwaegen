@@ -38,6 +38,59 @@
 
 Wenn der Workflow fehlschlägt, wird automatisch ein GitHub-Issue angelegt/aktualisiert.
 
+## Daten-Sync-Struktur (src/data/ ↔ data/)
+
+**Autoritative Quelle: `src/data/`**
+
+- Alle Astro-Seiten und Komponenten lesen ihre Daten aus `src/data/`.
+- Das Skript `scripts/fetch-brief.mjs` schreibt primär nach `src/data/brief.json` und synchronisiert dann nach `data/` (und vice versa via `scripts/sync-data.mjs` beim Build).
+- `scripts/build-brief-storage.mjs` schreibt sowohl nach `data/brief/` (per-day files) als auch nach `src/data/brief.json` (Kompatibilitäts-Liste).
+
+**Synchronisation beim Build**
+
+- `scripts/sync-data.mjs` kopiert alle gemeinsamen Dateien von `src/data/` nach `data/`.
+- Der Sync-Schritt wird automatisch ausgeführt bei:
+  - `npm run build` (am Ende des Builds)
+  - `node scripts/fetch-brief.mjs` (nach dem Schreiben der Brief-Daten)
+  - GitHub Workflows (`update-brief.yml`, `update-taten.yml`)
+- Eine Validierung, ob die Dateien übereinstimmen, ist in `npm test` integriert (wird durch `scripts/validate-data.mjs` sichergestellt).
+
+**Dateien im Sync**
+
+Die folgenden Dateien werden von `src/data/` nach `data/` synchronisiert:
+
+| Datei in src/data/ | Beschreibung |
+|-------------------|-------------|
+| brief.json | Aktuelle Brief-Einträge (flache Liste) |
+| swiper.json | 64 Wahlkarten (Swiper-Plugin) |
+| sources.json | 196 kuratierte Nachrichten-Quellen |
+| landtagswahlen.json | Landtags-Wahltermine |
+| programme.json | Partei-Programme |
+| arguments.json | 40 Argumente/Streitfragen |
+| elections.json | Wahltermine und Ergebnisse |
+| wahlen.json | Aktuelle Wahltermine |
+| btw2025.json | BTW 2025 Gesamtdaten |
+| btw2025-seats.json | BTW 2025 Sitzverteilung |
+| btw2025-wahlkreise.json | BTW 2025 Wahlkreisdaten |
+| compass.json | Wahlergebnis-Compass |
+| germany-map.json | Deutschland-Karte |
+| germany-states.geojson | Deutschland-Ländergeojson |
+| landesparteien.json | Landesparteien-Daten |
+| parties.json | Parteien-Übersicht |
+| parties-missing.json | Fehlende Parteien-Infos |
+| versprechen.json | Versprechen-Tracker |
+| neutrality-report.json | Neutralitätsbericht |
+| topics.json | Themen-Übersicht |
+| glossary.json | Glossar |
+| source-profiles.json | Quellenprofile |
+| schema.ts | Schemadefinition |
+| btw25_gewaehlte, btw25_kerg.csv, btw25_kerg2.csv | BTW 2025 Zusatzdaten |
+
+**Abweichungen erkennen**
+
+- `npm test` endet fehlgeschlagen, wenn Dateien mit gleichem Namen in `src/data/` und `data/` abweichen (durch `validate-data.mjs` geprüft).
+- GitHub Workflows validieren den Sync vor dem Commit (siehe `.github/workflows/update-brief.yml` und `.github/workflows/update-taten.yml`).
+
 ## KI-Argument-Check (vorbereitet, standardmäßig aus)
 
 - Seite: `/argument-check/` (statische Seite, Eingabe max. 500 Zeichen, keine Speicherung).

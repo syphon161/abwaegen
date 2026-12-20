@@ -1,0 +1,197 @@
+---
+import Base from "../layouts/Base.astro";
+import landtagsseiten from "../data/landtagsseiten.json";
+import {generateCountdown} from "../scripts/utils.mjs";
+import PartyLogo from "../components/PartyLogo.astro";
+import TermHint from "../components/TermHint.astro";
+
+const staat = "Saarland";
+const daten = landtagsseiten[staat];
+if (!daten) {
+  // Fallback zu state-name Key
+  const key = Object.keys(landtagsseiten).find(k => k.includes("Saarland") || k === "Saarland");
+  if (key) {
+    // use data from key
+  }
+}
+
+// Countdown bis nächste Wahl
+const nextElectionDate = new Date(daten.electionDate);
+const today = new Date();
+const daysUntil = Math.round((nextElectionDate - today) / (1000 * 60 * 60 * 24));
+const countdown = daysUntil >= 0 ? `${daysUntil} Tage` : "abgelaufen";
+
+// Letztes amtliches Ergebnis
+const letzteWahl = {
+  datum: daten.electionDate,
+ beteiligung: daten.turnout,
+ regierung: daten.currentGovernment,
+  sitzverteilung: daten.currentParliament
+};
+
+// Parteien im Landtag mit Logos
+const parteien = daten.currentParliament.parties.map(p => ({
+  name: p.name,
+  sitz: p.seats,
+  share: p.share,
+  logoId: p.name.toLowerCase().replace(/[^a-z]/g, '-'),
+  parteiLink: daten.partyManifestos?.find(m => m.party === p.name)?.url || null
+}));
+
+// Wahlrecht-Informationen
+const wahlrecht = daten.votingSystem;
+
+// Wahlkreise
+const waehkreise = daten.constituencies;
+
+// Seite Metadaten
+const title = `Wahlen in ${daten.state}`;
+const description = `Amtliche Informationen zur Landtagswahl in ${daten.state}: Ergebnisse, Wahlrecht, Parteien und Regierung.`;
+
+/// --- Ausgehende Links ---
+// Zu Landeswahlleiter
+const waehlerleiterLink = daten.electionAuthority?.url ? { url: daten.electionAuthority.url, label: daten.electionAuthority.name } : null;
+
+// Zu Landtagsprogrammen
+const parteiprogramme = daten.partyManifestos || [];
+
+// Karte und Suche später integriert
+// Sitemap-Eintrag erfolgt automatisch durch Astro
+---
+
+<Base title={title} description={description} active="wahlen">
+  <section class="page-hero">
+    <p class="kicker">Wahlen</p>
+    <h1>Landtagswahl in ${daten.state}</h1>
+    <p class="dek">Amtliche Ergebnisse und Informationen zur Wahl im ${daten.state}.</p>
+  </section>
+
+  <section class="content">
+    <div class="section-index"><span>01 / Übersicht</span><span>Landtagswahl ${daten.state}</span></div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Nächste Wahl</p>
+        <h2>${daten.electionDate}</h2>
+      </div>
+      <div class="card-body">
+        <p>Letzte Wahl: ${daten.previousElectionDate}</p>
+        <p>Wahlbeteiligung: ${daten.turnout} %</p>
+        <p>Countdown: ${countdown}</p>
+        <TermHint term="Wahlbeteiligung" text="Die Wahlbeteiligung gibt den Anteil der wahlberechtigten Personen an, die tatsächlich ihre Stimme abgegeben haben. Sie ist ein Maß für die politische Beteiligung und kann je nach Wahl und aktuellen Ereignissen stark schwanken.">
+          <a href="${waehlerleiterLink?.url || '#'}" target="_blank" rel="noopener noreferrer">${waehlerleiterLink?.label || 'Landeswahlleiter'}</a>${waehlerleiterLink?.label ? ` (${new Date().getFullYear()})` : ''}
+        </TermHint>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Sitzverteilung im Landtag</p>
+        <h2>aktuelle Verteilung (${daten.currentParliament.seatsTotal} Sitze)</h2>
+      </div>
+      <div class="card-body">
+        <div class="party-logos">
+          {parteien.map((p, i) => (
+            <PartyLogo
+              key={i}
+              partyId={p.logoId}
+              name={p.name}
+              short={p.name}
+              size="sm"
+            />)}
+        </div>
+        <p class="small">Sitze: {parteien.map(p => `${p.name}: ${p.sitz}`).join(', ')}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Aktuelle Landesregierung</p>
+        <h2>${daten.currentGovernment}</h2>
+      </div>
+      <div class="card-body">
+        <p>${daten.einwohner || 'Einwohner'}: ${daten.flaecheQuadratKilometer || 'Fläche'} km²</p>
+        ${daten.hoeheDurchschnittlich ? <p>Durchschnittliche Höhe: ${daten.hoeheDurchschnittlich}</p> : ''}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Wahlrecht</p>
+        <h2>${wahlrecht.type}</h2>
+      </div>
+      <div class="card-body">
+        <p>${wahlrecht.description}</p>
+        ${wahlrecht.type ? (
+          <TermHint term="partielle Verhältniswahl" text="Unter der partiellen Verhältniswahl werden sowohl Direktmandate als auch Listenplätze vergeben. Die genaue Zusammensetzung hängt vom jeweiligen Landeswahlgesetz ab.">
+          </TermHint>
+        ) : ''}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Wahlkreise</p>
+        <h2>Direktmandate</h2>
+      </div>
+      <div class="card-body">
+        {waehkreise.map((w, i) => (
+          <div key={i} class="wahlkreis-item">
+            <span class="wahlkreis-name">{w.name}</span>
+            <span class="wahlkreis-art">{w.type}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Landtagsprogramme der Parteien</p>
+        <h2>Offizielle Programme</h2>
+      </div>
+      <div class="card-body">
+        {parteiprogramme.map((p, i) => (
+          <div key={i} class="programm-link">
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="inline">
+              ${p.party}
+            </a>
+            <span class="small muted">${p.note || ''}</span>
+            <span class="small muted">(abgerufen: ${p.retrieved})</span>
+          </div>
+        ))}
+        {parteiprogramme.length === 0 ? (
+          <p class="small muted">Keine offiziellen Landesprogramme im Datensatz hinterlegt.</p>
+        ) : null}
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <BrandLockup href="/" label="Abwägen – Startseite" variant="footer" lazy />
+        <p class="footer-mission">Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen.</p>
+        <p class="small muted footer-trustline">Ohne Werbung · Ohne Tracking · Open Source</p>
+      </div>
+      <nav class="footer-cols" aria-label="Information">
+        <div class="footer-col">
+          <p class="footer-head">Entdecken</p>
+          <a href="/brief/">Brief</a>
+          <a href="/wahlen/">Wahlen</a>
+          <a href="/parteien/">Parteien</a>
+          <a href="/argumente/">Argumente</a>
+          <a href="/wahlkompass/">Wahlkompass</a>
+          <a href="/swiper/">Swiper</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Mitmachen</p>
+          <a href="/wahlkompass/">Wahlkompass</a>
+          <a href="/swiper/">Swiper</a>
+          <a href="/aussagen/">Aussagen</a>
+          <a href="/versprechen/">Versprechen</a>
+          <a href="/vergleich/">Vergleich</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+</Base>
