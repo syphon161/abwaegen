@@ -147,7 +147,7 @@ const cards = swiper.cards || [];
 
     function showSummary() {
       const fracs = ['CDU/CSU','SPD','Bündnis 90/Die Grünen','Die Linke','AfD'];
-      const fracColors = {'CDU/CSU':'#1f2937','SPD':'#c0392b','Bündnis 90/Die Grünen':'#2f855a','B�ndnis 90/Die Gr�nen':'#2f855a','Die Linke':'#a23b72','AfD':'#3b6ea5'};
+      const fracColors = {'CDU/CSU':'#1f2937','SPD':'#c0392b','Bündnis 90/Die Grünen':'#2f855a','Die Linke':'#a23b72','AfD':'#3b6ea5'};
       const stats = Object.fromEntries(fracs.map(f => [f,{agree:0,disagree:0,neutral:0,total:0}]));
       for (const c of cards) {
         const a = answers[c.id]?.answer;

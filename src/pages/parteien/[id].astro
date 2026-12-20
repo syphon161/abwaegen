@@ -414,27 +414,52 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
 <div class="tab-panel" role="tabpanel" id="tab-wahlen" aria-labelledby="tabbtn-wahlen" hidden>
         <div class="stack">
           <div class="card">
-            <h2>Wahlergebnisse (Bundestagswahl 2025)</h2>
-            <p class="small muted">Zweitstimmen. Quelle: {btw.meta?.sourceLabel || "Bundeswahlleiterin"} ({btw.meta?.sourceDate || "2025-02-23"}). {btw.meta?.sourceUrl ? <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">amtliches Ergebnis</a> : ""}</p>
-            <div class="result-bars" aria-label="Wahlergebnisse als Balken">
-              <div class="result-bar-row">
-                <span class="result-bar-label"><span class="party-dot" style={`--party-color:${p.color || '#6b7280'}`} aria-hidden="true"></span>Bund (Zweitstimme)</span>
-                <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${Math.max(0, Math.min(100, (r.national || 0)))}%;--bar-color:${p.color || 'var(--color-primary)'}`}></i></div>
-                <span class="result-bar-value">{fmt(r.national)}</span>
+            <div class="section-index"><span>Bundestag</span><span>Amtliches Endergebnis</span></div>
+            <h2>Bundestagswahl 2025 (Zweitstimme)</h2>
+            <div class="btw-hero-stat">
+              <div class="btw-hero-number">
+                <span class="btw-hero-value">{typeof r.national === 'number' ? r.national.toFixed(1).replace('.', ',') + ' %' : '–'}</span>
+                <span class="btw-hero-label">Zweitstimme bundesweit</span>
               </div>
-              {r.byState.map((s) => (
-                <div class="result-bar-row">
-                  <span class="result-bar-label"><span class="party-dot" style={`--party-color:${p.color || '#6b7280'}`} aria-hidden="true"></span>{s.state}</span>
-                  <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%;--bar-color:${p.color || 'var(--color-primary)'}`}></i></div>
-                  <span class="result-bar-value">{fmt(s.value)}</span>
-                </div>
-              ))}
+              <div class="btw-hero-meta">
+                <span class="badge">Quelle: {btw.meta?.sourceLabel || 'Bundeswahlleiterin'}</span>
+                {btw.meta?.sourceDate ? <span class="badge">Stand: {btw.meta.sourceDate}</span> : null}
+                {btw.meta?.sourceUrl ? <a class="chip-link" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Amtliches Ergebnis</a> : null}
+              </div>
             </div>
             <p class="small muted" style="margin-top:10px;">Hinweis: Für die Union wird CDU/CSU bundesweit zusammengefasst; auf Landesebene CSU nur in Bayern, CDU sonst.</p>
+
+            <div class="results-toolbar" style="margin-top:14px;">
+              <label class="results-filter">
+                <span>Sortierung (Bundesländer)</span>
+                <select id="btw-state-sort" class="map-select">
+                  <option value="value-desc">Ergebnis (hoch → niedrig)</option>
+                  <option value="value-asc">Ergebnis (niedrig → hoch)</option>
+                  <option value="state">Bundesland (A–Z)</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="BTW 2025 nach Bundesland">
+              <table class="btw-state-table">
+                <thead><tr><th scope="col">Bundesland</th><th scope="col">Zweitstimme</th><th scope="col" style="min-width:160px;">Anteil</th></tr></thead>
+                <tbody id="btw-state-tbody">
+                  {r.byState.map((s) => (
+                    <tr data-state={s.state} data-value={typeof s.value === 'number' ? s.value : -1}>
+                      <td>{s.state}</td>
+                      <td><strong>{fmt(s.value)}</strong></td>
+                      <td>
+                        <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%;--bar-color:var(--color-primary)`}></i></div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="card">
             <h3>Landtagswahlen (letzte amtliche Ergebnisse je Bundesland)</h3>
+            <p class="small muted">Ergebnis dieser Partei bei der jeweils letzten Landtagswahl (amtlich). Quelle je Zeile.</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahl-Ergebnisse">
               <table>
                 <thead><tr><th scope="col">Bundesland</th><th scope="col">Wahl</th><th scope="col">Ergebnis</th><th scope="col">Quelle</th></tr></thead>
@@ -442,9 +467,9 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                   {landtagRows.map((row) => (
                     <tr>
                       <td>{row.state}</td>
-                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : noData}</td>
-                      <td>{typeof row.share === "number" ? (row.share.toFixed(1).replace(".", ",") + " %" + (typeof row.seats === "number" ? " (" + row.seats + " Sitze)" : "")) : (row.hasResult ? "nicht angetreten / unter 1 % / nicht ausgewiesen" : "nicht angegeben")}</td>
-                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">{noData}</span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
+                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : '–'}</td>
+                      <td>{typeof row.share === "number" ? (row.share.toFixed(1).replace(".", ",") + " %" + (typeof row.seats === "number" ? " (" + row.seats + " Sitze)" : "")) : (row.hasResult ? "nicht angetreten / unter 1 % / nicht ausgewiesen" : "Noch keine Daten")}</td>
+                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">–</span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -455,39 +480,41 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
         </div>
       </div>
 
-            <div class="tab-panel" role="tabpanel" id="tab-bilanz" aria-labelledby="tabbtn-bilanz" hidden>
+<div class="tab-panel" role="tabpanel" id="tab-bilanz" aria-labelledby="tabbtn-bilanz" hidden>
         <div class="stack">
           <div class="card">
             <h2>Bilanz</h2>
-            <p class="small muted">Gleiches Layout für alle Parteien. Nur belegte Daten mit Quelle; fehlende Angaben werden als Lücke gezeigt.</p>
+            <p class="small muted">Gleiches Layout für alle Parteien. Nur belegte Daten mit Quelle; wo nichts erfasst ist, steht „Noch keine Daten“.</p>
 
             <h3 style="margin-top:14px;">Regierungsbeteiligungen</h3>
             {govItems.length > 0 ? (
-              <div class="table-wrap" tabindex="0" role="region" aria-label="Regierungsbeteiligungen">
-                <table>
-                  <thead><tr><th scope="col">Ebene</th><th scope="col">Gremium</th><th scope="col">Rolle</th><th scope="col">Zeitraum</th><th scope="col">Quelle</th></tr></thead>
-                  <tbody>
-                    {govItems.map((g) => (
-                      <tr>
-                        <td>{g.level || noData}</td>
-                        <td>{g.body || noData}</td>
-                        <td>{g.role || noData}</td>
-                        <td>{g.periodStart || 'nicht angegeben'} - {g.periodEnd || 'heute'}</td>
-                        <td>{g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">{noData}</span>}{g.source?.date ? <span class="small muted"> ({g.source.date})</span> : ''}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div class="gov-timeline">
+                {govItems.map((g) => (
+                  <div class="gov-timeline-item">
+                    <div class="gov-timeline-dot" aria-hidden="true"></div>
+                    <div class="gov-timeline-body">
+                      <div class="gov-timeline-head">
+                        <strong>{g.body || 'Gremium nicht angegeben'}</strong>
+                        <span class="badge">{g.level || 'Ebene offen'}</span>
+                      </div>
+                      <p class="small" style="margin:4px 0 0 0;">{g.role || 'Rolle nicht angegeben'} · {g.periodStart || 'Beginn offen'} – {g.periodEnd || 'heute'}</p>
+                      <p class="small muted" style="margin:4px 0 0 0;">
+                        Quelle: {g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">Noch keine Daten</span>}
+                        {g.source?.date ? <span> ({g.source.date})</span> : ''}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
               <div class="notice" style="margin-top:8px;">
-                <p style="margin:0;"><strong>Opposition - keine Regierungsverantwortung</strong></p>
-                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || noData}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : noData}.</p>
+                <p style="margin:0;"><strong>Opposition – keine Regierungsverantwortung</strong></p>
+                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || '–'}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'Noch keine Daten'}.</p>
               </div>
             )}
 
             <h3 style="margin-top:18px;">Eingebrachte Gesetze / Anträge</h3>
-            <p class="small muted">Keine belegte, maschinell zugeordnete Übersicht im Datensatz hinterlegt (würde Quellen-URL pro Eintrag erfordern). Lücke offen.</p>
+            <p class="small muted">{govItems.length === 0 ? 'Opposition – eingebrachte Anträge/Gesetzentwürfe: Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).' : 'Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).'}</p>
 
             <h3 style="margin-top:18px;">Versprechen-Tracker (Zusammenfassung)</h3>
             {partyPromises.length > 0 ? (
@@ -497,41 +524,56 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                   {Object.entries(promiseStatusCounts).map(([k,v]) => <span class="badge">{k}: {v}</span>)}
                 </div>
                 <ul class="list-clean">
-                  {partyPromises.slice(0,5).map((it) => (
-                    <li><a class="inline" href="/versprechen/">{it.title}</a> <span class="small muted">- {it.status} ({it.fundstelle?.page || 'Fundstelle nicht angegeben'})</span></li>
+                  {partyPromises.slice(0,6).map((it) => (
+                    <li style="padding:10px 0;border-top:1px solid var(--color-line);">
+                      <a class="inline" href="/versprechen/"><strong>{it.title}</strong></a>
+                      <div class="small muted" style="margin-top:4px;">Status: <span class="badge" style="margin-left:4px;">{it.status || 'Noch keine Daten'}</span> {it.fundstelle?.page ? <span>· Fundstelle: {it.fundstelle.page}</span> : ''}</div>
+                    </li>
                   ))}
                 </ul>
                 <p class="small" style="margin-top:8px;"><a class="inline" href="/versprechen/">Alle Einträge im Versprechen-Tracker</a></p>
               </div>
             ) : (
-              <p class="small muted">Keine Einträge im aktuellen Versprechen-Tracker (Startdatensatz: Koalitionsvertrag 2025, CDU/CSU und SPD). <a class="inline" href="/versprechen/">Zum Tracker</a></p>
+              <p class="small muted">Noch keine Daten im Versprechen-Tracker für diese Partei. <a class="inline" href="/versprechen/">Zum Tracker</a></p>
             )}
 
             <h3 style="margin-top:18px;">Abstimmverhalten bei großen Abstimmungen (21. Bundestag)</h3>
             {!fraction ? (
-              <p class="small muted">Keine Fraktionszuordnung im Abstimmungsdatensatz (Partei derzeit nicht als Fraktion im 21. Bundestag hinterlegt) - nicht angegeben.</p>
+              <p class="small muted">Keine Fraktionszuordnung im Abstimmungsdatensatz (Partei derzeit nicht als Fraktion im 21. Bundestag hinterlegt) – Noch keine Daten.</p>
+            ) : topVotes.length === 0 ? (
+              <p class="small muted">Noch keine Daten.</p>
             ) : (
-              <div class="table-wrap" tabindex="0" role="region" aria-label="Abstimmverhalten">
-                <table>
-                  <thead><tr><th scope="col">Abstimmung</th><th scope="col">Datum</th><th scope="col">Ergebnis</th><th scope="col">Fraktion: {fraction}</th><th scope="col">Quelle</th></tr></thead>
-                  <tbody>
-                    {topVotes.map((v) => (
-                      <tr>
-                        <td>{v.title}</td>
-                        <td>{v.date ? new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE') : noData}</td>
-                        <td>{v.result || noData}</td>
-                        <td>{majLabel(v.majority)}{v.counts ? <span class="small muted"> (Ja {v.counts.yes}, Nein {v.counts.no}, Enth. {v.counts.abstain}, Nicht abg. {v.counts.no_show})</span> : ''}</td>
-                        <td>{v.source?.url ? <a class="inline" href={v.source.url} target="_blank" rel="noopener noreferrer">{v.source.label || 'abgeordnetenwatch'}</a> : <span class="muted">{noData}</span>}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div class="stack" style="gap:12px;margin-top:10px;">
+                {topVotes.map((v) => {
+                  const c = v.counts || {};
+                  const total = (c.yes||0)+(c.no||0)+(c.abstain||0)+(c.no_show||0) || 1;
+                  const pct = (n) => Math.round(((n||0) / total) * 100);
+                  return (
+                    <div class="vote-card">
+                      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+                        <div>
+                          <strong>{v.title}</strong>
+                          <div class="small muted">{v.date ? new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE') : '–'} · Ergebnis: {v.result || '–'}</div>
+                        </div>
+                        <span class="badge">{majLabel(v.majority)}</span>
+                      </div>
+                      <div class="vote-bars" aria-label="Stimmenverteilung">
+                        <div class="vote-bar-row"><span class="small muted">Ja</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.yes) + '%;--bar-color:var(--color-primary)'}></i></div><span class="small">{c.yes ?? 0}</span></div>
+                        <div class="vote-bar-row"><span class="small muted">Nein</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.no) + '%;--bar-color:#8a7f73'}></i></div><span class="small">{c.no ?? 0}</span></div>
+                        <div class="vote-bar-row"><span class="small muted">Enth.</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.abstain) + '%;--bar-color:#b8b2a8'}></i></div><span class="small">{c.abstain ?? 0}</span></div>
+                        <div class="vote-bar-row"><span class="small muted">Nicht</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.no_show) + '%;--bar-color:#d8d5ce'}></i></div><span class="small">{c.no_show ?? 0}</span></div>
+                      </div>
+                      <p class="small muted" style="margin:8px 0 0 0;">Quelle: {v.source?.url ? <a class="inline" href={v.source.url} target="_blank" rel="noopener noreferrer">{v.source.label || 'abgeordnetenwatch'}</a> : 'Noch keine Daten'}</p>
+                    </div>
+                  );
+                })}
               </div>
             )}
             <p class="small muted" style="margin-top:10px;">Datenquelle: {tatenVotes?.meta?.source || 'abgeordnetenwatch API v2'} ({tatenVotes?.meta?.count || 0} Abstimmungen). Jede Zeile verlinkt auf die Originalquelle.</p>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 </Base>
@@ -578,6 +620,23 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
     topicCards.forEach((c)=>{ const ok = id === 'all' || c.getAttribute('data-topic-card') === id; c.hidden = !ok; });
   }
   filterBtns.forEach((b)=> b.addEventListener('click', ()=> applyTopicFilter(b.getAttribute('data-topic-filter') || 'all')));
+
+  // BTW state table sort
+  const btwSort = document.getElementById('btw-state-sort');
+  const btwBody = document.getElementById('btw-state-tbody');
+  if (btwSort && btwBody) {
+    btwSort.addEventListener('change', () => {
+      const v = btwSort.value;
+      const rows = Array.from(btwBody.querySelectorAll('tr'));
+      rows.sort((a,b) => {
+        if (v === 'state') return (a.getAttribute('data-state')||'').localeCompare(b.getAttribute('data-state')||'', 'de');
+        const av = parseFloat(a.getAttribute('data-value')||'-1');
+        const bv = parseFloat(b.getAttribute('data-value')||'-1');
+        return v === 'value-asc' ? (av-bv) : (bv-av);
+      });
+      rows.forEach(r => btwBody.appendChild(r));
+    });
+  }
 
   document.querySelectorAll('[data-topic-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
