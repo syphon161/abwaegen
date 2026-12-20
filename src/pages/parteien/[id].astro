@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { party: p } = Astro.props;
-const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Gr├╝ne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie W├ñhler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["├ûDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"]};
+const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"]};
 const noData = "nicht angegeben";
 function btwFor(id) {
   if (id === "cdu-csu") {
@@ -49,7 +49,24 @@ const landtagRows = (landtagswahlen || []).map((row) => ({
   url: row.officialUrl,
   entry: (row.parties || []).find((x) => x.id === p.id) || null,
 }));
-const monogram = (p.short || p.name || "").trim().slice(0,4).toUpperCase();
+const MONO = {
+  "cdu-csu": "CDU",
+  "spd": "SPD",
+  "gruene": "GRÜ",
+  "fdp": "FDP",
+  "linke": "LINKE",
+  "afd": "AfD",
+  "bsw": "BSW",
+  "freie-waehler": "FW",
+  "volt": "VOLT",
+  "tierschutzpartei": "TIER",
+  "die-partei": "PARTEI",
+  "oedp": "ÖDP",
+  "piraten": "PIRAT",
+  "die-heimat": "HEIMAT",
+  "dkp": "DKP",
+};
+const monogram = MONO[p.id] || (p.short || p.name || "").trim().slice(0,4).toUpperCase();
 const fmt = (v) => (typeof v === "number" ? v.toFixed(1).replace(".", ",") + " %" : noData);
 
 const partyToFraction = {
@@ -78,14 +95,14 @@ const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)'
 const partyPromises = (versprechenData?.items || []).filter((it) => (it.parties||[]).some((name) => name === p.name || (p.id==='cdu-csu' && (name==='CDU/CSU'||name==='CDU'||name==='CSU')) || (p.id==='gruene' && /Gr(ü|u)ne/i.test(name))));
 const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] = (acc[it.status]||0)+1; return acc; }, {});
 ---
-<Base title={`${p.name} - Abw├ñgen`} description={`Parteiprofil ${p.name}: ├£berblick, Programmauszug nach Themen, Wahlergebnisse und Bilanz.`} active="parteien">
+<Base title={`${p.name} - Abwägen`} description={`Parteiprofil ${p.name}: Überblick, Programmauszug nach Themen, Wahlergebnisse und Bilanz.`} active="parteien">
   <section class="page-hero">
     <p class="kicker"><a class="inline" href="/parteien/">Parteien</a> / Profil</p>
     <div class="party-profile-head">
       <span class="party-monogram party-monogram-lg" aria-hidden="true">{monogram}</span>
       <div>
         <h1><span class="party-dot" style={`--party-color:${p.color || "#6b7280"};width:14px;height:14px;margin-right:10px;vertical-align:0.1em;`} aria-hidden="true"></span>{p.name}</h1>
-        <p class="dek">{p.overview || "Keine Kurzbeschreibung verf├╝gbar."}</p>
+        <p class="dek">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
       </div>
     </div>
     <div class="page-meta">
@@ -99,7 +116,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
   <section class="content">
     <div class="tabs" data-tabs>
       <div class="tab-list" role="tablist" aria-label="Parteiprofil">
-        <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-ueberblick" id="tabbtn-ueberblick" data-tab="ueberblick">├£berblick</button>
+        <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-ueberblick" id="tabbtn-ueberblick" data-tab="ueberblick">Überblick</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-programm" id="tabbtn-programm" data-tab="programm" tabindex="-1">Programm nach Themen</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-wahlen" id="tabbtn-wahlen" data-tab="wahlen" tabindex="-1">Wahlergebnisse</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-bilanz" id="tabbtn-bilanz" data-tab="bilanz" tabindex="-1">Bilanz</button>
@@ -108,8 +125,8 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
       <div class="tab-panel" role="tabpanel" id="tab-ueberblick" aria-labelledby="tabbtn-ueberblick">
         <div class="stack">
           <div class="card">
-            <h2>├£berblick</h2>
-            <p>{p.overview || "Keine Kurzbeschreibung verf├╝gbar."}</p>
+            <h2>Überblick</h2>
+            <p>{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
             <div class="kv-list">
               <div><span>Programmtitel</span><b>{prog?.programTitle || p.program || noData}</b></div>
               <div><span>Programmjahr</span><b>{prog?.programYear || noData}</b></div>
@@ -122,7 +139,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
           {p.verfassungsschutz && (
             <div class="card notice notice-vs">
               <h3>Einordnung / Verfassungsschutz</h3>
-              <p style="margin:0 0 6px 0;"><span class="badge warn">Verfassungsschutz: {p.verfassungsschutz.status}</span> <span class="small muted">{p.verfassungsschutz.level}{p.verfassungsschutz.date ? " ┬À Stand: " + p.verfassungsschutz.date : ""}</span></p>
+              <p style="margin:0 0 6px 0;"><span class="badge warn">Verfassungsschutz: {p.verfassungsschutz.status}</span> <span class="small muted">{p.verfassungsschutz.level}{p.verfassungsschutz.date ? " · Stand: " + p.verfassungsschutz.date : ""}</span></p>
               <p class="small" style="margin:0;">{p.verfassungsschutz.summary}</p>
               <p class="small muted" style="margin:8px 0 0 0;">Quelle: <a class="inline" href={p.verfassungsschutz.sourceUrl} target="_blank" rel="noopener noreferrer">{p.verfassungsschutz.sourceLabel}</a>{p.verfassungsschutz.sourceDate ? " (" + p.verfassungsschutz.sourceDate + ")" : ""}</p>
             </div>
@@ -148,7 +165,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
       <div class="tab-panel" role="tabpanel" id="tab-programm" aria-labelledby="tabbtn-programm" hidden>
         <div class="card">
           <h2>Programm nach Themen</h2>
-          <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht ÔÇ×Nicht behandeltÔÇ£ oder ÔÇ×nicht angegebenÔÇ£.</p>
+          <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht „Nicht behandelt“ oder „nicht angegeben“.</p>
           <p class="small muted">„Machbarkeit“ zeigt pro Thema eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit/Finanzierung (allgemein, keine Bewertung einzelner Parteivorschläge). „Kritik“ und „Faktencheck“ werden nur angezeigt, wenn sie als belegte Datensätze vorliegen.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label={`Programm nach Themen: ${p.name}`}>
             <table class="program-table">
@@ -198,11 +215,11 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                 </div>
               ))}
             </div>
-            <p class="small muted" style="margin-top:10px;">Hinweis: F├╝r die Union wird CDU/CSU bundesweit zusammengefasst; auf Landesebene CSU nur in Bayern, CDU sonst.</p>
+            <p class="small muted" style="margin-top:10px;">Hinweis: Für die Union wird CDU/CSU bundesweit zusammengefasst; auf Landesebene CSU nur in Bayern, CDU sonst.</p>
           </div>
 
           <div class="card">
-            <h3>Landtagswahlen (letzte verf├╝gbare Angabe im Datensatz)</h3>
+            <h3>Landtagswahlen (letzte verfügbare Angabe im Datensatz)</h3>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahl-Ergebnisse">
               <table>
                 <thead><tr><th scope="col">Bundesland</th><th scope="col">Wahl</th><th scope="col">Ergebnis</th><th scope="col">Quelle</th></tr></thead>
@@ -218,7 +235,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                 </tbody>
               </table>
             </div>
-            <p class="small muted" style="margin-top:10px;">Die zentrale ├£bersicht aller Landtagswahlen steht auf <a class="inline" href="/wahlen/">/wahlen</a>.</p>
+            <p class="small muted" style="margin-top:10px;">Die zentrale Übersicht aller Landtagswahlen steht auf <a class="inline" href="/wahlen/">/wahlen</a>.</p>
           </div>
         </div>
       </div>
