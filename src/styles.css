@@ -210,3 +210,48 @@ html.dark .brand-img-dark{display:inline-block !important}
 .brand-mark-pair{display:inline-flex;align-items:center;justify-content:center}
 .brand-mark-pair img{display:block;width:min(100%,420px);height:auto}
 .hero-balance-wrap .brand-mark-pair img{width:min(100%,420px);max-width:420px}
+
+/* === Unified layout container (single source of truth, mirrored from public/tokens.css) === */
+:root{
+  --container-max: 1200px;
+  --container-pad: clamp(16px, 4vw, 32px);
+  --max: 1200px;
+}
+.masthead,
+.primary-nav,
+main > *:not(script):not(style):not(link),
+.site-footer,
+footer,
+.stale-notice-wrap{
+  box-sizing: border-box;
+  width: min(var(--container-max), calc(100% - (2 * var(--container-pad)))) !important;
+  max-width: var(--container-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.masthead{padding-top:14px !important;padding-bottom:12px !important;}
+.primary-nav{padding-top:0 !important;padding-bottom:0 !important;}
+.site-footer,footer{padding-top:40px !important;padding-bottom:28px !important;}
+.home-hero{padding-top:28px !important;padding-bottom:18px !important;}
+.page-hero{padding-top:52px !important;padding-bottom:34px !important;}
+.content{padding-top:36px !important;padding-bottom:40px !important;}
+.modules-section{padding-top:32px !important;padding-bottom:0 !important;}
+.how-it-works,.faq{padding-top:48px !important;padding-bottom:48px !important;}
+.honesty,.proof,.teaser-strip,.manifesto,.home-brief,.open-proof,.notfound{padding-top:40px !important;padding-bottom:40px !important;}
+.stale-notice-wrap{padding-top:20px !important;padding-bottom:0 !important;}
+.site-top{width:100%;}
+@media (max-width: 900px){
+  .primary-nav.open{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:92px 20px 28px !important;
+    box-sizing:border-box !important;
+  }
+}
+@media (max-width: 760px){
+  .page-hero{padding-top:40px !important;padding-bottom:28px !important;}
+  .content{padding-top:28px !important;padding-bottom:32px !important;}
+}
