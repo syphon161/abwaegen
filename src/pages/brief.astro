@@ -4,18 +4,43 @@ import items from "../data/brief.json";
 
 const sorted = items.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const today = sorted[0]?.date || null;
-const todayItems = today ? sorted.filter((i) => i.date === today) : sorted.slice(0,5);
+const todayItems = today ? sorted.filter((i) => i.date === today) : sorted.slice(0, 4);
 const priority = { gesetz:0, abstimmung:1, regierung:2, debatte:3, meldung:4, "kleine-anfrage":5 };
-const top = todayItems.slice().sort((a,b)=>(priority[a.category]??9)-(priority[b.category]??9)).slice(0,5);
-const catLabel = (c) => ({gesetz:"Gesetz/ Beschluss", abstimmung:"Abstimmung", regierung:"Regierung", debatte:"Debatte", "kleine-anfrage":"Kleine Anfrage", meldung:"Meldung"}[c] || "Meldung");
+const top = todayItems.slice().sort((a,b)=>(priority[a.category]??9)-(priority[b.category]??9));
+const hero = top[0] || null;
+const side = top.slice(1, 4);
+const rest = sorted.filter((it) => it.id !== hero?.id);
+
+const catLabel = (c) => ({gesetz:"Gesetz", abstimmung:"Abstimmung", regierung:"Regierung", debatte:"Debatte", "kleine-anfrage":"Anfragen"}[c] || "Meldung");
+const catIcon = (c) => {
+  const icons = {
+    gesetz: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+    abstimmung: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/></svg>',
+    regierung: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 22h18"/><path d="M6 18V11"/><path d="M10 18V11"/><path d="M14 18V11"/><path d="M18 18V11"/><path d="M12 2 20 7H4z"/></svg>',
+    debatte: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    "kleine-anfrage": '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+    meldung: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9h4"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>'
+  };
+  return icons[c] || icons.meldung;
+};
 const fmt = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
-const categories = ["gesetz","abstimmung","regierung","debatte","kleine-anfrage","meldung"].filter(c => sorted.some(i=>i.category===c));
+const teaser = (s, n=160) => { const t = String(s||'').replace(/\s+/g,' ').trim(); if (t.length <= n) return t; return t.slice(0, n-1).trimEnd() + '…'; };
+const hasVoteBars = (item) => item?.category === 'abstimmung' && Array.isArray(item?.vote?.byFaction) && item.vote.byFaction.length > 0;
+const voteTotal = (item) => { const v=item?.vote?.byFaction||[]; return v.length || 0; };
+const voteSummary = (item) => {
+  const v = item?.vote?.byFaction || [];
+  const yes = v.filter(x => String(x.vote||'').toLowerCase().startsWith('ja')).length;
+  const no = v.filter(x => String(x.vote||'').toLowerCase().startsWith('nein')).length;
+  const other = Math.max(0, v.length - yes - no);
+  return { yes, no, other, total: v.length };
+};
+const categories = ["alle","abstimmung","gesetz","regierung","debatte","kleine-anfrage"].filter((c,i) => c === 'alle' || sorted.some(it => it.category === c));
 ---
 <Base title="Der Brief - Abwägen" description="Täglich wichtig: Was passiert ist, warum es relevant ist, mit Quelle." active="brief">
   <section class="page-hero">
-    <p class="kicker">TÄGLICH</p>
+    <p class="kicker">Täglich</p>
     <h1>Der Brief.<br>Kurz. Belegt. Einordnen.</h1>
-    <p class="dek">Die wichtigsten politischen Vorgänge des Tages: Was ist passiert, warum ist es relevant, und wo steht das. Priorität: Beschlüsse, Abstimmungen, Regierungsentscheidungen, Debatten. Kleine Anfragen nur gebündelt.</p>
+    <p class="dek">Die wichtigsten politischen Vorgänge: Was ist passiert, warum es relevant ist, und wo das steht.</p>
     <div class="page-meta">
       {today ? <span class="badge">Stand: {fmt(today)}</span> : null}
       <span class="badge">{sorted.length} Einträge</span>
@@ -23,57 +48,106 @@ const categories = ["gesetz","abstimmung","regierung","debatte","kleine-anfrage"
     </div>
   </section>
 
-  <section class="content" aria-labelledby="heute-title">
-    <div class="section-index"><span>Heute</span><span>{today ? fmt(today) : "Aktuell"}</span></div>
-    <h2 class="section-heading" id="heute-title">Heute: die wichtigsten Punkte</h2>
-    <div class="stack">
-      {top.map((item) => (
-        <article class="card brief-card">
+  {hero && (
+    <section class="content" aria-labelledby="heute-title">
+      <div class="section-index"><span>Heute</span><span>{fmt(hero.date)}</span></div>
+      <h2 class="section-heading" id="heute-title">Das Wichtigste zuerst</h2>
+
+      <div class="brief-today">
+        <article class="card brief-hero">
           <div class="brief-card-top">
-            <span class="badge">{catLabel(item.category)}</span>
-            {item.faction ? <span class="badge">{item.faction}</span> : null}
-            {(item.aiDraft || String(item.status||'').includes('KI-Entwurf')) && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
-            <span class="small muted">{fmt(item.date)}</span>
+            <span class="badge brief-cat-badge"><span class="brief-cat-icon" set:html={catIcon(hero.category)}></span>{catLabel(hero.category)}</span>
+            <span class="small muted">{fmt(hero.date)}</span>
           </div>
-          <h3 style="margin:6px 0 8px 0;">{item.title}</h3>
-          <p><strong>Was ist passiert:</strong> {item.what || item.summary || ""}</p>
-          <p class="small"><strong>Warum relevant:</strong> {item.why || ""}</p>
-          {item.category === "abstimmung" && (
-            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "nicht im Quelltext ausgewiesen"}</p>
+          <h3 class="brief-hero-title">{hero.title}</h3>
+          <p class="brief-hero-lead">{teaser(hero.what || hero.summary || '', 220)}</p>
+          <p class="brief-hero-lead muted" style="margin-top:-4px;">{teaser(hero.why || '', 180)}</p>
+
+          {hasVoteBars(hero) && (
+            <div class="brief-vote" aria-label="Ergebnis nach Fraktionen">
+              <div class="sw-vote-bar brief-vote-bar">
+                {(() => { const s = voteSummary(hero); return (<>
+                  <span class="sw-vote-seg is-yes" style={`width:${(s.yes/Math.max(1,s.total))*100}%`}><span class="sw-vote-seg-val">Ja {s.yes}</span></span>
+                  <span class="sw-vote-seg is-no" style={`width:${(s.no/Math.max(1,s.total))*100}%`}><span class="sw-vote-seg-val">Nein {s.no}</span></span>
+                  {s.other > 0 && <span class="sw-vote-seg is-abstain" style={`width:${(s.other/Math.max(1,s.total))*100}%`}><span class="sw-vote-seg-val">{s.other}</span></span>}
+                </>); })()}
+              </div>
+              <p class="small muted" style="margin:8px 0 0 0;">Fraktionen (vereinfacht): {voteSummary(hero).yes} Ja · {voteSummary(hero).no} Nein · {voteSummary(hero).other} Enthaltung/sonstige</p>
+            </div>
           )}
-          {item.sources?.[0]?.url ? <p class="small muted">Quelle: <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a>{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p> : null}
+
+          {hero.sources?.[0]?.url && (
+            <p class="small muted" style="margin:14px 0 0 0;">
+              <a class="arg-chip" href={hero.sources[0].url} target="_blank" rel="noopener noreferrer">
+                <span class="arg-chip-label">Quelle</span>
+                <span class="arg-chip-value">{hero.sources[0].label || 'Quelle'}</span>
+              </a>
+            </p>
+          )}
         </article>
-      ))}
-    </div>
-  </section>
+
+        <div class="brief-side">
+          {side.map((item) => (
+            <article class="card brief-side-card">
+              <div class="brief-card-top">
+                <span class="badge brief-cat-badge"><span class="brief-cat-icon" set:html={catIcon(item.category)}></span>{catLabel(item.category)}</span>
+                <span class="small muted">{fmt(item.date)}</span>
+              </div>
+              <h3 class="brief-side-title">{item.title}</h3>
+              <p class="small muted" style="margin:0;">{teaser(item.what || item.summary || '', 120)}</p>
+              {item.sources?.[0]?.url && (
+                <p class="small muted" style="margin:10px 0 0 0;"><a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">Quelle</a></p>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="content" aria-labelledby="archiv-title">
-    <div class="section-index"><span>Archiv</span><span id="brief-count" aria-live="polite">{sorted.length} Einträge</span></div>
-    <h2 class="section-heading" id="archiv-title">Archiv</h2>
+    <div class="section-index"><span>Archiv</span><span id="brief-count" aria-live="polite">{rest.length} Einträge</span></div>
+    <h2 class="section-heading" id="archiv-title">Alle Meldungen</h2>
+
     <div class="card brief-toolbar">
       <div class="source-filters" aria-label="Filter">
         <button type="button" class="compare-chip is-active" data-brief-filter="all" aria-pressed="true">Alle</button>
-        {categories.map((c) => <button type="button" class="compare-chip" data-brief-filter={c} aria-pressed="false">{catLabel(c)}</button>)}
+        <button type="button" class="compare-chip" data-brief-filter="abstimmung" aria-pressed="false">Abstimmung</button>
+        <button type="button" class="compare-chip" data-brief-filter="gesetz" aria-pressed="false">Gesetz</button>
+        <button type="button" class="compare-chip" data-brief-filter="regierung" aria-pressed="false">Regierung</button>
+        <button type="button" class="compare-chip" data-brief-filter="debatte" aria-pressed="false">Debatte</button>
+        <button type="button" class="compare-chip" data-brief-filter="kleine-anfrage" aria-pressed="false">Anfragen</button>
       </div>
-      <p class="small muted" style="margin-top:10px;">Kleine Anfragen werden gesammelt angezeigt (max. 3 pro Tag, gleich verteilt nach Fraktionen).</p>
     </div>
 
-    <div class="stack" id="brief-archive">
-      {sorted.map((item) => (
-        <article class="card brief-card brief-archive-item" data-category={item.category || "meldung"}>
+    <div class="brief-grid" id="brief-archive">
+      {rest.map((item) => (
+        <article class="card brief-grid-card brief-archive-item" data-category={item.category || "meldung"}>
           <div class="brief-card-top">
-            <span class="badge">{catLabel(item.category)}</span>
-            {item.faction ? <span class="badge">{item.faction}</span> : null}
-            {(item.aiDraft || String(item.status||'').includes('KI-Entwurf')) && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
+            <span class="badge brief-cat-badge"><span class="brief-cat-icon" set:html={catIcon(item.category)}></span>{catLabel(item.category)}</span>
             <span class="small muted">{fmt(item.date)}</span>
           </div>
-          <h3 style="margin:6px 0 8px 0;">{item.title}</h3>
-          <p><strong>Was ist passiert:</strong> {item.what || item.summary || ""}</p>
-          <p class="small"><strong>Warum relevant:</strong> {item.why || ""}</p>
-          {item.category === "abstimmung" && (
-            <p class="small"><strong>Abstimmverhalten der Fraktionen:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "nicht im Quelltext ausgewiesen"}</p>
-          )}
-          {item.sources?.[0]?.url ? <p class="small muted">Quelle: <a class="inline" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">{item.sources[0].label || "Quelle"}</a>{item.sources?.[0]?.date ? " (" + fmt(item.sources[0].date) + ")" : ""}</p> : null}
+          <h3 class="brief-card-title">{item.title}</h3>
+          <p class="small muted brief-teaser">{teaser(item.what || item.summary || '', 150)}</p>
+
+          <details class="brief-details">
+            <summary>Mehr einordnen</summary>
+            <div class="brief-details-body">
+              <p class="small"><strong>Was ist passiert:</strong> {item.what || item.summary || "Keine Angabe in der Quelle."}</p>
+              <p class="small"><strong>Warum relevant:</strong> {item.why || "Keine Einordnung im Datensatz."}</p>
+              {item.category === "abstimmung" && (
+                <p class="small"><strong>Wer stimmt zu:</strong> {Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length ? item.vote.byFaction.map(v=>v.faction + ": " + v.vote).join("; ") : "nicht im Quelltext ausgewiesen"}</p>
+              )}
+              {item.sources?.[0]?.url && (
+                <p class="small" style="margin-bottom:0;">
+                  <a class="arg-chip" href={item.sources[0].url} target="_blank" rel="noopener noreferrer">
+                    <span class="arg-chip-label">Quelle</span>
+                    <span class="arg-chip-value">{item.sources[0].label || 'Quelle'}</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          </details>
         </article>
       ))}
     </div>

@@ -914,3 +914,30 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
   .sw-subactions .btn{flex:1}
   .sw-keys{display:none}
 }
+
+/* Brief redesign */
+.brief-today{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.brief-hero{padding:24px}
+.brief-hero-title{margin:8px 0 12px 0;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.2}
+.brief-hero-lead{margin:0 0 10px 0;line-height:1.7;color:var(--color-ink-soft);font-size:1rem}
+.brief-side{display:grid;gap:14px}
+.brief-side-card{padding:18px}
+.brief-side-title{margin:8px 0 8px 0;font-size:1.05rem;line-height:1.35;font-family:var(--font-body);font-weight:700}
+.brief-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.brief-cat-badge{display:inline-flex;align-items:center;gap:6px}
+.brief-cat-icon{display:inline-flex;align-items:center}
+.brief-vote{margin-top:16px}
+.brief-vote-bar{min-height:34px}
+.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.brief-grid-card{padding:18px;display:flex;flex-direction:column}
+.brief-card-title{margin:8px 0 8px 0;font-size:1.08rem;line-height:1.35;font-family:var(--font-body);font-weight:700}
+.brief-teaser{margin:0;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.brief-details{margin-top:12px;border-top:1px solid var(--color-border);padding-top:10px}
+.brief-details summary{cursor:pointer;font-weight:600;color:var(--color-primary);list-style:none}
+.brief-details summary::-webkit-details-marker{display:none}
+.brief-details summary::before{content:'+ ';color:var(--color-muted)}
+.brief-details[open] summary::before{content:'− '}
+.brief-details-body{margin-top:10px}
+.brief-details-body p{margin:0 0 10px 0}
+.brief-toolbar{padding:16px}
+@media (max-width: 980px){.brief-today{grid-template-columns:1fr}.brief-grid{grid-template-columns:1fr}}
