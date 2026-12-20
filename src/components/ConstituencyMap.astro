@@ -1,0 +1,377 @@
+---
+import TermHint from "./TermHint.astro";
+
+interface Feature { nr: string; name: string; land: string; winner: string; d: string; }
+interface Zweit { party: string; pct: number; }
+interface Detail {
+  nr: string; name: string; state: string; turnoutPct: number | null;
+  winner: string; winnerHasMandate: boolean;
+  erstLeader: { party: string; pct: number | null; votes: number | null } | null;
+  zweit: Zweit[];
+  source: { label: string; url: string; date: string };
+  sourcePage?: string;
+}
+interface Props {
+  id?: string;
+  features: Feature[];
+  details: Detail[];
+  states: string[];
+  viewBox: string;
+  mapSource: string;
+  mapSourceUrl: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  sourceDate?: string;
+  partyFilterLabel?: string;
+}
+const {
+  id = "wk",
+  features = [],
+  details = [],
+  states = [],
+  viewBox,
+  mapSource,
+  mapSourceUrl,
+  sourceLabel,
+  sourceUrl,
+  sourceDate = "",
+  partyFilterLabel = "Partei / Mandat",
+} = Astro.props as Props;
+
+const detailByNr: Record<string, Detail> = Object.fromEntries(details.map(d => [String(d.nr).replace(/^0+/, ''), d]));
+// attach turnout to features for quick access? no, keep in details
+const palette: Record<string,string> = {'CDU':'#1f2937','CSU':'#4b5563','SPD':'#c0392b','Bündnis 90/Die Grünen':'#2f855a','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','SSW':'#003c8f','Tierschutzpartei':'#2f6b4f','Volt':'#7b61ff','dieBasis':'#7a7a7a','Die PARTEI':'#7a1f1f','Kein Wahlkreismandat (Zweitstimmendeckung)':'#9ca3af','offen':'#D8D5CE'};
+
+const winners = [...new Set(features.map(f=>f.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+const spd = winners.indexOf('SPD'); if(spd>0){ winners.splice(spd,1); winners.splice(Math.max(0,spd-1),0,'SPD'); }
+const kein = winners.findIndex(x=>x.toLowerCase().includes('kein wahlkreismandat')); if(kein>-1){ const [v]=winners.splice(kein,1); winners.push(v); }
+
+const hintText = "Bei der Bundestagswahl zählt die Erststimme für die Person im Wahlkreis. Seit 2025 bekommt diese Person den Sitz aber nur, wenn ihre Partei im Bundesland genug Zweitstimmen für diese Sitze hat (Zweitstimmendeckung). Fehlt diese Deckung, bleibt der Wahlkreis ohne direkt zugewiesenes Mandat. Beispiel: Eine Person hat im Wahlkreis die meisten Erststimmen, aber ihre Partei hat im Bundesland zu wenige Zweitstimmen – dann wird dieser Wahlkreis nicht direkt vergeben.";
+const hintSourceUrl = "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html";
+const hintSourceLabel = "Bundeswahlleiterin, Wahlsystem BTW 2025";
+const hintSourceDate = "abgerufen 2026-12-19";
+---
+<div class="const-map" data-const-map id={`${id}-root`}>
+  <div class="map-controls card" role="group" aria-label="Wahlkreiskarten-Ansicht">
+    <div class="const-controls-row">
+      <label class="small muted map-toolbar-label" for={`${id}-state-select`}>Bundesland:</label>
+      <select id={`${id}-state-select`} class="map-select">
+        <option value="">Alle Bundesländer</option>
+        {states.map((name) => <option value={name}>{name}</option>)}
+      </select>
+
+      <label class="small muted map-toolbar-label" for={`${id}-party-select`}>{partyFilterLabel}:</label>
+      <select id={`${id}-party-select`} class="map-select">
+        <option value="">Alle</option>
+        {winners.map((w)=> <option value={w}>{w}</option>)}
+      </select>
+
+      <div class="zoom-controls" aria-label="Kartenzoom">
+        <button type="button" class="icon-btn" id={`${id}-zoom-in`} aria-label="Hineinzoomen" title="Hineinzoomen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id={`${id}-zoom-out`} aria-label="Herauszoomen" title="Herauszoomen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 11h6"/></svg>
+        </button>
+        <button type="button" class="btn" id={`${id}-zoom-reset`}>Zurücksetzen</button>
+      </div>
+    </div>
+    <p class="small muted" style="margin:8px 0 0 0;">Farbe = Gewinner im Wahlkreis (Erststimme, amtlich). Zoom: +/−, Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
+  </div>
+
+  <div class="map-layout">
+    <div class="map-card card">
+      <div class="map-frame wk-map-frame" id={`${id}-frame`}>
+        <div class="map-tooltip" id={`${id}-tooltip`} role="status" aria-live="polite"></div>
+        <svg id={`${id}-svg`} class="de-map wk-map-svg" viewBox={viewBox} role="img" aria-label="Wahlkreiskarte Bundestagswahl 2025" tabindex="0">
+          <title>Wahlkreiskarte: 299 Wahlkreise</title>
+          <desc>Interaktive Karte der Wahlkreise. Farbe zeigt den Gewinner der Erststimme. Klick öffnet Details.</desc>
+          <g id={`${id}-viewport`}>
+            {features.map((f) => (
+              <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}, ${f.land}: ${f.winner}`} d={f.d}>
+                <title>{`WK ${f.nr} ${f.name} – ${f.winner}`}</title>
+              </path>
+            ))}
+          </g>
+        </svg>
+      </div>
+      <div class="map-legend" aria-label="Legende Wahlkreiskarte">
+        {Object.entries(palette).filter(([k])=>!['offen'].includes(k)).map(([name,color]) => (
+          <span class="legend-item"><i class="dot" style={`background:${color}`}></i>{name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={name} label="Begriff erklären: Zweitstimmendeckung" text={hintText} sourceUrl={hintSourceUrl} sourceLabel={hintSourceLabel} sourceDate={hintSourceDate} /> : name}</span>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:10px;">Kartenquelle: {mapSource}. <a class="inline" href={mapSourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: <a class="inline" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}</a>{sourceDate ? ` (${sourceDate})` : ''}.</p>
+    </div>
+
+    <aside class="map-panel card" id={`${id}-panel`}>
+      <div class="map-panel-head">
+        <div>
+          <p class="kicker map-kicker">Wahlkreis</p>
+          <h3 id={`${id}-panel-title`} class="map-panel-title">Wahlkreis wählen</h3>
+          <p class="small muted" id={`${id}-panel-sub`}>Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.</p>
+        </div>
+        <button type="button" class="icon-btn map-panel-close" id={`${id}-panel-close`} aria-label="Panel schließen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id={`${id}-panel-body`} hidden>
+        <div class="map-panel-section">
+          <h4>Erststimmen-Gewinner</h4>
+          <p id={`${id}-panel-winner`} style="margin:0;"></p>
+          <p class="small muted" id={`${id}-panel-winner-note`} style="margin-top:6px;"></p>
+          <p class="small muted" id={`${id}-panel-person`} style="margin-top:6px;"></p>
+        </div>
+        <div class="map-panel-section">
+          <h4>Zweitstimmen im Wahlkreis</h4>
+          <div id={`${id}-panel-bars`} class="mini-bars" aria-label="Zweitstimmen"></div>
+        </div>
+        <div class="map-panel-section">
+          <h4>Wahlbeteiligung</h4>
+          <p id={`${id}-panel-turnout`} style="margin:0;"></p>
+        </div>
+        <div class="map-panel-section">
+          <h4>Quelle</h4>
+          <p class="small muted" id={`${id}-panel-source`} style="margin:0;"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script define:vars={{ id, detailByNr, palette, sourceLabel, sourceUrl, sourceDate, hintText, hintSourceUrl, hintSourceLabel, hintSourceDate }}>
+  (() => {
+    const root = document.getElementById(id + '-root');
+    if (!root) return;
+    const svg = root.querySelector('#' + id + '-svg');
+    const viewport = root.querySelector('#' + id + '-viewport');
+    const frame = root.querySelector('#' + id + '-frame');
+    const paths = Array.from(root.querySelectorAll('.wk-path'));
+    const tooltip = root.querySelector('#' + id + '-tooltip');
+    const select = root.querySelector('#' + id + '-state-select');
+    const partySelect = root.querySelector('#' + id + '-party-select');
+    const reset = root.querySelector('#' + id + '-zoom-reset');
+    const zoomInBtn = root.querySelector('#' + id + '-zoom-in');
+    const zoomOutBtn = root.querySelector('#' + id + '-zoom-out');
+    const panelTitle = root.querySelector('#' + id + '-panel-title');
+    const panelSub = root.querySelector('#' + id + '-panel-sub');
+    const panelBody = root.querySelector('#' + id + '-panel-body');
+    const panel = root.querySelector('#' + id + '-panel');
+    const panelClose = root.querySelector('#' + id + '-panel-close');
+    const fullView = (svg && svg.getAttribute('viewBox')) || '0 0 600 820';
+    let active = null;
+
+    function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : 'nicht angegeben'; }
+    function color(w){ return palette[w] || '#9ca3af'; }
+
+    function applyColors(){
+      const land = select && select.value;
+      const party = partySelect && partySelect.value;
+      paths.forEach(p => {
+        const w = p.dataset.winner || '';
+        p.style.fill = color(w);
+        p.classList.toggle('is-active', active === p.dataset.wknr);
+        const landOk = !land || p.dataset.land === land;
+        const partyOk = !party || w === party;
+        p.style.opacity = (landOk && partyOk) ? '1' : '0.18';
+        p.style.pointerEvents = (landOk && partyOk) ? 'auto' : 'none';
+      });
+    }
+
+    function showTooltip(p, evt){
+      if(!tooltip) return;
+      const nr = p.dataset.wknr;
+      const d = detailByNr[String(Number(nr))] || detailByNr[nr];
+      const extra = d && d.erstLeader ? (' · Erststimme: ' + d.erstLeader.party + ' ' + fmtPct(d.erstLeader.pct)) : '';
+      tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + esc(p.dataset.land) + ' · ' + esc(p.dataset.winner) + esc(extra) + '</span>';
+      tooltip.classList.add('is-visible');
+      moveTooltip(evt);
+    }
+    function moveTooltip(evt){
+      if(!tooltip || !frame || !evt) return;
+      const wrap = frame.getBoundingClientRect();
+      const x = (evt.clientX||0) - wrap.left + 12;
+      const y = (evt.clientY||0) - wrap.top + 12;
+      tooltip.style.left = Math.max(8, Math.min(x, wrap.width - 260)) + 'px';
+      tooltip.style.top = Math.max(8, Math.min(y, wrap.height - 70)) + 'px';
+    }
+    function hideTooltip(){ tooltip && tooltip.classList.remove('is-visible'); }
+
+    // Zoom/pan state (viewBox manipulation)
+    const vb0 = fullView.split(/\s+/).map(Number);
+    let vb = vb0.slice();
+    function setVB(next){ vb = next; svg.setAttribute('viewBox', vb.map(n=>+n.toFixed(2)).join(' ')); }
+    function resetZoom(){ setVB(vb0.slice()); }
+    function zoomAt(clientX, clientY, factor){
+      const rect = svg.getBoundingClientRect();
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      const [x,y,w,h] = vb;
+      const minW = vb0[2] / 12, minH = vb0[3] / 12;
+      const nw = Math.min(vb0[2], Math.max(minW, w * factor));
+      const nh = Math.min(vb0[3], Math.max(minH, h * factor));
+      const nx = x + (w - nw) * px;
+      const ny = y + (h - nh) * py;
+      clampAndSet(nx, ny, nw, nh);
+    }
+    function clampAndSet(nx, ny, nw, nh){
+      const [x0,y0,w0,h0] = vb0;
+      const w = Math.min(w0, nw), h = Math.min(h0, nh);
+      const x = Math.min(x0 + w0 - w, Math.max(x0, nx));
+      const y = Math.min(y0 + h0 - h, Math.max(y0, ny));
+      setVB([x,y,w,h]);
+    }
+    function zoomBy(factor){
+      const r = svg.getBoundingClientRect();
+      zoomAt(r.left + r.width/2, r.top + r.height/2, factor);
+    }
+
+    // drag pan
+    let dragging = null;
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.wk-path')) return; // let click handle
+      dragging = { id: e.pointerId, x: e.clientX, y: e.clientY, vb: vb.slice() };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.add('is-dragging');
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!dragging || dragging.id !== e.pointerId) return;
+      const rect = svg.getBoundingClientRect();
+      const dx = (e.clientX - dragging.x) / rect.width * dragging.vb[2];
+      const dy = (e.clientY - dragging.y) / rect.height * dragging.vb[3];
+      clampAndSet(dragging.vb[0] - dx, dragging.vb[1] - dy, dragging.vb[2], dragging.vb[3]);
+    });
+    function endDrag(e){ if(dragging && (!e || dragging.id === e.pointerId)){ dragging=null; svg.classList.remove('is-dragging'); } }
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    svg.addEventListener('pointerleave', (e)=>{ if(e.pointerType !== 'mouse') endDrag(e); });
+
+    // wheel zoom
+    frame && frame.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 0.86 : 1.16;
+      zoomAt(e.clientX, e.clientY, factor);
+    }, {passive:false});
+
+    // double click zoom
+    svg.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      const factor = e.shiftKey ? 1.4 : 0.7;
+      zoomAt(e.clientX, e.clientY, factor);
+    });
+
+    // pinch zoom (touch)
+    const pointers = new Map();
+    let pinchStart = null;
+    svg.addEventListener('pointerdown', (e) => { pointers.set(e.pointerId, {x:e.clientX,y:e.clientY}); if(pointers.size===2){ const pts=[...pointers.values()]; pinchStart={dist:Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y), vb:vb.slice(), mid:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2}}; dragging=null; } });
+    svg.addEventListener('pointermove', (e) => {
+      if(!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pointers.size===2 && pinchStart){
+        const pts=[...pointers.values()];
+        const dist=Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+        if(pinchStart.dist>0){
+          const factor = pinchStart.dist / dist;
+          const rect=svg.getBoundingClientRect();
+          const [x0,y0,w0,h0]=pinchStart.vb;
+          const nw=Math.min(vb0[2], Math.max(vb0[2]/12, w0*factor));
+          const nh=Math.min(vb0[3], Math.max(vb0[3]/12, h0*factor));
+          const px=(pinchStart.mid.x-rect.left)/rect.width;
+          const py=(pinchStart.mid.y-rect.top)/rect.height;
+          clampAndSet(x0+(w0-nw)*px, y0+(h0-nh)*py, nw, nh);
+        }
+      }
+    });
+    function endPinch(e){ pointers.delete(e.pointerId); if(pointers.size<2) pinchStart=null; }
+    svg.addEventListener('pointerup', endPinch);
+    svg.addEventListener('pointercancel', endPinch);
+
+    zoomInBtn && zoomInBtn.addEventListener('click', ()=>zoomBy(0.8));
+    zoomOutBtn && zoomOutBtn.addEventListener('click', ()=>zoomBy(1.25));
+    reset && reset.addEventListener('click', ()=>{ resetZoom(); if(select) select.value=''; if(partySelect) partySelect.value=''; active=null; applyColors(); panelBody.hidden=true; panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.'; });
+
+    function zoomToLand(land){
+      if(!land){ resetZoom(); applyColors(); return; }
+      const sel = paths.filter(p => p.dataset.land === land);
+      if(!sel.length){ resetZoom(); applyColors(); return; }
+      let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
+      sel.forEach(p => { const b=p.getBBox(); x1=Math.min(x1,b.x); y1=Math.min(y1,b.y); x2=Math.max(x2,b.x+b.width); y2=Math.max(y2,b.y+b.height); });
+      const pad=12; clampAndSet(x1-pad,y1-pad,(x2-x1)+pad*2,(y2-y1)+pad*2);
+      applyColors();
+    }
+
+    function winnerHtml(winner, d){
+      const w = winner || 'offen';
+      const c = color(w);
+      const base = '<span class="party-dot" style="--party-color:' + esc(c) + '" aria-hidden="true"></span><strong>' + esc(w) + '</strong>';
+      if (w === 'Kein Wahlkreismandat (Zweitstimmendeckung)') {
+        const tipId = id + '-tip-panel';
+        return base + ' <span class="term-hint-wrap"><button type="button" class="term-hint-btn" aria-expanded="false" aria-controls="' + tipId + '" aria-label="Begriff erklären: Zweitstimmendeckung" title="Begriff erklären"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button><span class="term-hint-pop" id="' + tipId + '" role="note" hidden><span class="term-hint-text">' + esc(hintText) + '</span><span class="term-hint-source">Quelle: <a class="inline" href="' + esc(hintSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(hintSourceLabel) + '</a> (' + esc(hintSourceDate) + ')</span></span></span>';
+      }
+      return base;
+    }
+
+    function renderBars(d){
+      const el = root.querySelector('#' + id + '-panel-bars');
+      if (!el) return;
+      const rows = (d && d.zweit ? d.zweit : []).slice(0, 8);
+      if (!rows.length) { el.innerHTML = '<p class="small muted" style="margin:0;">Keine Zweitstimmen-Daten im Datensatz.</p>'; return; }
+      const max = Math.max(...rows.map(r=>r.pct||0), 1);
+      el.innerHTML = rows.map(r => {
+        const pct = Math.max(2, ((r.pct||0)/max)*100);
+        const c = color(r.party);
+        return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + esc(c) + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(r.party) + '</span><div class="mini-bar-track"><i style="width:' + pct.toFixed(1) + '%;background:' + esc(c) + '"></i></div><span class="mini-bar-val">' + fmtPct(r.pct) + '</span></div>';
+      }).join('');
+    }
+
+    function openPanel(p){
+      active = p.dataset.wknr;
+      applyColors();
+      const nr = String(p.dataset.wknr || '').replace(/^0+/, '');
+      const d = detailByNr[nr] || detailByNr[p.dataset.wknr] || null;
+      panelTitle.textContent = 'WK ' + p.dataset.wknr + ' · ' + p.dataset.name;
+      panelSub.textContent = p.dataset.land || '';
+      const winner = (d && d.winner) || p.dataset.winner || 'offen';
+      root.querySelector('#' + id + '-panel-winner').innerHTML = winnerHtml(winner, d);
+      const note = root.querySelector('#' + id + '-panel-winner-note');
+      const personEl = root.querySelector('#' + id + '-panel-person');
+      if (d && d.erstLeader) {
+        const who = 'Partei (Erststimme): ' + d.erstLeader.party + ' · ' + fmtPct(d.erstLeader.pct) + (d.erstLeader.votes ? ' (' + d.erstLeader.votes.toLocaleString('de-DE') + ' Stimmen)' : '') + '.';
+        const mandate = d.winnerHasMandate ? 'Wahlkreismandat: zugewiesen.' : 'Wahlkreismandat: nicht zugewiesen (Zweitstimmendeckung).';
+        note.textContent = who + ' ' + mandate;
+        const page = d && d.sourcePage ? d.sourcePage : sourceUrl;
+        if (personEl) personEl.innerHTML = 'Gewählte Person (Name): <a class="inline" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">amtliche Wahlkreis-Seite (Bundeswahlleiterin)</a> <span class="muted">– Name nicht im eingebundenen Datensatz.</span>';
+      } else {
+        note.textContent = 'Keine Detaildaten im Datensatz.';
+        if (personEl) personEl.textContent = '';
+      }
+      renderBars(d);
+      const turnout = root.querySelector('#' + id + '-panel-turnout');
+      turnout.textContent = (d && typeof d.turnoutPct === 'number') ? ('Wahlbeteiligung: ' + fmtPct(d.turnoutPct)) : 'Wahlbeteiligung: nicht im Datensatz.';
+      const src = root.querySelector('#' + id + '-panel-source');
+      const page = d && d.sourcePage ? d.sourcePage : sourceUrl;
+      const pageLabel = d && d.sourcePage ? ('Wahlkreis-Ergebnis (Bundeswahlleiterin)') : sourceLabel;
+      src.innerHTML = '<a class="inline" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">' + esc(pageLabel) + '</a>' + (sourceDate ? ' (' + esc(sourceDate) + ')' : '') + '<br><span class="small muted">Datengrundlage: ' + esc(sourceLabel) + '</span>';
+      panelBody.hidden = false;
+      panel.classList.add('is-open');
+    }
+
+    paths.forEach(p => {
+      p.addEventListener('mouseenter', (e)=>{ showTooltip(p,e); });
+      p.addEventListener('mousemove', (e)=>{ moveTooltip(e); });
+      p.addEventListener('mouseleave', hideTooltip);
+      p.addEventListener('focus', ()=>{ const r=p.getBoundingClientRect(); showTooltip(p,{clientX:r.left+r.width/2, clientY:r.top+r.height/2}); });
+      p.addEventListener('blur', hideTooltip);
+      p.addEventListener('click', ()=>openPanel(p));
+      p.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPanel(p); } });
+    });
+
+    panelClose && panelClose.addEventListener('click', () => { active=null; applyColors(); panelBody.hidden=true; panel.classList.remove('is-open'); panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.'; });
+
+    select && select.addEventListener('change', () => { zoomToLand(select.value); });
+    partySelect && partySelect.addEventListener('change', () => { applyColors(); });
+
+    applyColors();
+  })();
+</script>

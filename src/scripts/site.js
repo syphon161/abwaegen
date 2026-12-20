@@ -991,6 +991,36 @@ document.addEventListener('click', (e) => {
   });
 })();
 
+// Term hints (delegated, works for dynamic content)
+(() => {
+  function closeAll(except){
+    document.querySelectorAll('.term-hint-btn[aria-expanded="true"]').forEach(btn => {
+      if (except && btn === except) return;
+      btn.setAttribute('aria-expanded','false');
+      const pop = document.getElementById(btn.getAttribute('aria-controls') || '');
+      if (pop) pop.hidden = true;
+      btn.closest('.term-hint-wrap')?.classList.remove('is-open');
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element ? e.target.closest('.term-hint-btn') : null;
+    if (btn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const pop = document.getElementById(btn.getAttribute('aria-controls') || '');
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      closeAll(btn);
+      btn.setAttribute('aria-expanded', String(!open));
+      if (pop) pop.hidden = open;
+      btn.closest('.term-hint-wrap')?.classList.toggle('is-open', !open);
+      return;
+    }
+    if (e.target instanceof Element && e.target.closest('.term-hint-pop')) return;
+    closeAll();
+  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+})();
+
 // Prefetch internal pages on intent
 (() => {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;

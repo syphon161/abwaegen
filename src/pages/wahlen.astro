@@ -4,7 +4,8 @@ import elections from "../data/elections.json";
 import btw from "../data/btw2025.json";
 import wahlkreise from "../data/btw2025-wahlkreise.json";
 import wkMap from "../data/wahlkreise-map.json";
-import TermHint from "../components/TermHint.astro";
+import wkDetails from "../data/btw2025-wahlkreise-detail.json";
+import ConstituencyMap from "../components/ConstituencyMap.astro";
 import landtagswahlen from "../data/landtagswahlen.json";
 import wahlenData from "../data/wahlen.json";
 import deMap from "../data/germany-map.json";
@@ -93,8 +94,6 @@ const wkFeatures = (wkMap.features||[]).map(f => {
   return { nr, name: info?.name || f.name || ('Wahlkreis ' + nr), land: info?.state || f.land || '', winner, d: f.d };
 });
 const wkStates = [...new Set(wkFeatures.map(f=>f.land).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
-const wkLeaderPalette = {'CDU':'#1f2937','CSU':'#4b5563','SPD':'#c0392b','Bündnis 90/Die Grünen':'#2f855a','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','Kein Wahlkreismandat (Zweitstimmendeckung)':'#9ca3af','offen':'#D8D5CE'};
-
 const legendNext = [
   {key:'soon', label:'nächste 6 Monate', color:'#0F5C5C'},
   {key:'mid', label:'6–18 Monate', color:'#5F8F8B'},
@@ -189,130 +188,26 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     <p class="footer-note">Verbindlich sind die Angaben der zuständigen Wahlleitungen. Diese Übersicht ist ein kuratierter Einstieg, keine amtliche Veröffentlichung.</p>
   </section>
 
-    <section class="content section-divider-top" aria-labelledby="wk-map-title">
+      <section class="content section-divider-top" aria-labelledby="wk-map-title">
     <div class="section-index"><span>Wahlkreiskarte</span><span>Bundestag 2025 · Erststimme</span></div>
     <h2 class="section-heading" id="wk-map-title">Wahlkreisergebnisse auf der Karte</h2>
-    <p class="section-lead">Wähle ein Bundesland, um hineinzuzoomen. Klick auf einen Wahlkreis zeigt Gewinner und Wahlkreis-Info (amtliches Endergebnis).</p>
-    <div class="map-controls card" role="group" aria-label="Wahlkreiskarten-Ansicht">
-      <label class="small muted" for="wk-state-select" style="font-weight:600;">Bundesland:</label>
-      <select id="wk-state-select" style="max-width:320px;min-height:40px;">
-        <option value="">Alle Bundesländer</option>
-        {wkStates.map((name) => <option value={name}>{name}</option>)}
-      </select>
-      <button type="button" class="btn" id="wk-zoom-reset">Zurücksetzen</button>
-      <span class="small muted">Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).</span>
-    </div>
-    <div class="map-layout">
-      <div class="map-card card">
-        <div class="map-tooltip" id="wk-tooltip" role="status" aria-live="polite"></div>
-        <svg id="wk-map" class="de-map" viewBox={wkMap.viewBox} role="img" aria-label="Wahlkreiskarte Bundestagswahl 2025" style="max-height:72vh;">
-          {wkFeatures.map((f) => (
-            <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}: ${f.winner}`} d={f.d}>
-              <title>{`WK ${f.nr} ${f.name} – ${f.winner}`}</title>
-            </path>
-          ))}
-        </svg>
-        <div class="map-legend" aria-label="Legende Wahlkreiskarte">
-          {Object.entries(wkLeaderPalette).filter(([k])=>!['offen'].includes(k)).map(([name,color]) => (
-            <span class="legend-item"><i class="dot" style={`background:${color}`}></i>{name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={name} label="Begriff erklären: Zweitstimmendeckung" text="Seit der Bundestagswahl 2025 erhält eine Wahlkreis-Bewerberin oder ein Wahlkreis-Bewerber das Mandat nur, wenn sie oder er die meisten Erststimmen hat und der Sitz durch Zweitstimmen der Partei im Bundesland gedeckt ist (Zweitstimmendeckung). Fehlt diese Deckung, wird kein Wahlkreismandat zugewiesen." sourceUrl="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html" sourceLabel="Bundeswahlleiterin, Wahlsystem BTW 2025" sourceDate="abgerufen 2026-12-19" /> : name}</span>
-          ))}
-        </div>
-        <p class="small muted" style="margin-top:10px;">Kartenquelle: {wkMap.source}. <a class="inline" href={wkMap.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: {btw.meta.sourceLabel}{btw.meta.sourceDate ? ` (${btw.meta.sourceDate})` : ''}.</p>
-      </div>
-      <aside class="map-panel card" id="wk-panel">
-        <div class="map-panel-head"><p class="kicker" style="margin:0;">Wahlkreis</p></div>
-        <h3 id="wk-panel-title" style="margin:6px 0 4px 0;">Wahlkreis wählen</h3>
-        <p class="small muted" id="wk-panel-sub">Klicke auf einen Wahlkreis oder wähle ein Bundesland zum Zoomen.</p>
-        <div id="wk-panel-body" hidden>
-          <div class="map-panel-section"><h4>Gewinner (Erststimme)</h4><p id="wk-panel-winner" style="margin:0;"></p></div>
-          <div class="map-panel-section"><h4>Bundesland</h4><p id="wk-panel-land" class="small muted" style="margin:0;"></p></div>
-          <div class="map-panel-section"><h4>Quelle</h4><p class="small muted" style="margin:0;"><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a>{btw.meta.sourceDate ? ` (${btw.meta.sourceDate})` : ''}</p></div>
-        </div>
-      </aside>
-    </div>
+    <p class="section-lead">Wähle ein Bundesland oder filtere nach Partei. Klick auf einen Wahlkreis zeigt die Details (amtliches Endergebnis).</p>
+    <ConstituencyMap
+      id="wk"
+      features={wkFeatures}
+      details={wkDetails}
+      states={wkStates}
+      viewBox={wkMap.viewBox}
+      mapSource={wkMap.source}
+      mapSourceUrl={wkMap.sourceUrl}
+      sourceLabel={btw.meta.sourceLabel + ', Bundestagswahl 2025 – Endergebnis'}
+      sourceUrl={btw.meta.sourceUrl}
+      sourceDate="14.03.2025"
+    />
   </section>
 
 
-  <script define:vars={{ wkLeaderPalette }}>
-    (() => {
-      const svg = document.getElementById('wk-map');
-      if (!svg) return;
-      const paths = Array.from(svg.querySelectorAll('.wk-path'));
-      const tooltip = document.getElementById('wk-tooltip');
-      const select = document.getElementById('wk-state-select');
-      const reset = document.getElementById('wk-zoom-reset');
-      const panelTitle = document.getElementById('wk-panel-title');
-      const panelSub = document.getElementById('wk-panel-sub');
-      const panelBody = document.getElementById('wk-panel-body');
-      const fullView = svg.getAttribute('viewBox') || '0 0 600 820';
-      let active = null;
-
-      function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-      function color(w){ return wkLeaderPalette[w] || '#9ca3af'; }
-      function applyColors(){
-        paths.forEach(p => {
-          p.style.fill = color(p.dataset.winner);
-          p.classList.toggle('is-active', active === p.dataset.wknr);
-          const land = select && select.value;
-          p.style.opacity = (!land || p.dataset.land === land) ? '1' : '0.18';
-        });
-      }
-      function showTooltip(p, evt){
-        if(!tooltip) return;
-        tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + esc(p.dataset.land) + ' · Gewinner: ' + esc(p.dataset.winner) + '</span>';
-        tooltip.classList.add('is-visible');
-        moveTooltip(evt);
-      }
-      function moveTooltip(evt){
-        if(!tooltip || !evt) return;
-        const wrap = tooltip.parentElement.getBoundingClientRect();
-        const x = (evt.clientX||0) - wrap.left + 12;
-        const y = (evt.clientY||0) - wrap.top + 12;
-        tooltip.style.left = Math.max(8, Math.min(x, wrap.width - 240)) + 'px';
-        tooltip.style.top = Math.max(8, y) + 'px';
-      }
-      function hideTooltip(){ tooltip && tooltip.classList.remove('is-visible'); }
-
-      function zoomToLand(land){
-        if(!land){ svg.setAttribute('viewBox', fullView); applyColors(); return; }
-        const sel = paths.filter(p => p.dataset.land === land);
-        if(!sel.length){ svg.setAttribute('viewBox', fullView); applyColors(); return; }
-        let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
-        sel.forEach(p => { const b=p.getBBox(); x1=Math.min(x1,b.x); y1=Math.min(y1,b.y); x2=Math.max(x2,b.x+b.width); y2=Math.max(y2,b.y+b.height); });
-        const pad=10; svg.setAttribute('viewBox', [x1-pad,y1-pad,(x2-x1)+pad*2,(y2-y1)+pad*2].join(' '));
-        applyColors();
-      }
-
-      function openPanel(p){
-        active = p.dataset.wknr;
-        applyColors();
-        panelTitle.textContent = 'WK ' + p.dataset.wknr + ' · ' + p.dataset.name;
-        panelSub.textContent = p.dataset.land || '';
-        const win = p.dataset.winner || '';
-        const winHtml = (win === 'Kein Wahlkreismandat (Zweitstimmendeckung)')
-          ? '<span class="term-hint-wrap"><span class="term-hint-term">' + esc(win) + '</span><button type="button" class="term-hint-btn" aria-expanded="false" aria-controls="wk-panel-tip" aria-label="Begriff erklären: Zweitstimmendeckung" title="Begriff erklären"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button><span class="term-hint-pop" id="wk-panel-tip" role="note" hidden><span class="term-hint-text">Seit der Bundestagswahl 2025 erhält eine Wahlkreis-Bewerberin oder ein Wahlkreis-Bewerber das Mandat nur, wenn sie oder er die meisten Erststimmen hat und der Sitz durch Zweitstimmen der Partei im Bundesland gedeckt ist (Zweitstimmendeckung). Fehlt diese Deckung, wird kein Wahlkreismandat zugewiesen.</span><span class="term-hint-source">Quelle: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Wahlsystem BTW 2025</a> (abgerufen 2026-12-19)</span></span></span>'
-          : esc(win);
-        document.getElementById('wk-panel-winner').innerHTML = '<span class="party-dot" style="--party-color:' + esc(color(win)) + '" aria-hidden="true"></span><strong>' + winHtml + '</strong>';
-        document.getElementById('wk-panel-land').textContent = p.dataset.land || '';
-        panelBody.hidden = false;
-      }
-
-      paths.forEach(p => {
-        p.addEventListener('mouseenter', (e)=> showTooltip(p,e));
-        p.addEventListener('mousemove', moveTooltip);
-        p.addEventListener('mouseleave', hideTooltip);
-        p.addEventListener('focus', ()=> showTooltip(p,{clientX:p.getBoundingClientRect().left+20,clientY:p.getBoundingClientRect().top+20}));
-        p.addEventListener('blur', hideTooltip);
-        p.addEventListener('click', ()=> openPanel(p));
-        p.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPanel(p); } });
-      });
-      select && select.addEventListener('change', ()=> { zoomToLand(select.value); });
-      reset && reset.addEventListener('click', ()=> { if(select) select.value=''; active=null; panelBody.hidden=true; panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis oder wähle ein Bundesland zum Zoomen.'; zoomToLand(''); });
-      applyColors();
-    })();
-  </script>
-
-  <section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">
+<section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">
     <div class="section-index"><span>Quellen</span><span>Amtlich</span></div>
     <h2 class="section-heading" id="wahlen-quellen-title">Quellen zu dieser Seite</h2>
     <div class="card">
