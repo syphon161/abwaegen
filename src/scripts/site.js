@@ -228,21 +228,32 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Settings menu (header popover)
+// Header popover menus (settings / trust / more)
 (() => {
-  const btn = document.getElementById('settings-toggle');
-  const menu = document.getElementById('settings-menu');
-  if (!btn || !menu) return;
-  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
-  const open = () => {
-    menu.hidden = false;
-    btn.setAttribute('aria-expanded','true');
-    const first = menu.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
-    if (first instanceof HTMLElement) first.focus({ preventScroll: true });
-  };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
-  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+  const pairs = [
+    ['settings-toggle','settings-menu'],
+    ['trust-toggle','trust-menu'],
+    ['more-toggle','more-menu'],
+  ];
+  const menus = [];
+  for (const [btnId, menuId] of pairs) {
+    const btn = document.getElementById(btnId);
+    const menu = document.getElementById(menuId);
+    if (!btn || !menu) continue;
+    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
+    const open = () => {
+      menus.forEach(m => { if (m.menu !== menu) m.close(); });
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded','true');
+      const first = menu.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
+      if (first instanceof HTMLElement) first.focus({ preventScroll: true });
+    };
+    const entry = {btn, menu, close, open};
+    menus.push(entry);
+    btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+  }
 })();
 
 

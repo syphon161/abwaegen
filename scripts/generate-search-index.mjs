@@ -4,18 +4,18 @@ import path from 'path';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 
-const langs = ['de','en','fr','tr','es','it','pl'];
+const langs = ['de','en','fr','tr','es','it','pl','pt'];
 const sectionPath = {
-  brief:      {de:'/brief/',      en:'/en/brief/',      fr:'/fr/brief/',      tr:'/tr/brief/',      es:'/es/brief/',      it:'/it/brief/',      pl:'/pl/brief/'},
-  parties:    {de:'/parteien/',   en:'/en/parties/',    fr:'/fr/parties/',    tr:'/tr/parties/',    es:'/es/parties/',    it:'/it/parties/',    pl:'/pl/parties/'},
-  arguments:  {de:'/argumente/',  en:'/en/arguments/',  fr:'/fr/arguments/',  tr:'/tr/arguments/',  es:'/es/arguments/',  it:'/it/arguments/',  pl:'/pl/arguments/'},
-  elections:  {de:'/wahlen/',     en:'/en/elections/',  fr:'/fr/elections/',  tr:'/tr/elections/',  es:'/es/elections/',  it:'/it/elections/',  pl:'/pl/elections/'},
+  brief:      {de:'/brief/',      en:'/en/brief/',      fr:'/fr/brief/',      tr:'/tr/brief/',      es:'/es/brief/',      it:'/it/brief/',      pl:'/pl/brief/',      pt:'/pt/brief/'},
+  parties:    {de:'/parteien/',   en:'/en/parties/',    fr:'/fr/parties/',    tr:'/tr/parties/',    es:'/es/parties/',    it:'/it/parties/',    pl:'/pl/parties/',    pt:'/pt/parties/'},
+  arguments:  {de:'/argumente/',  en:'/en/arguments/',  fr:'/fr/arguments/',  tr:'/tr/arguments/',  es:'/es/arguments/',  it:'/it/arguments/',  pl:'/pl/arguments/',  pt:'/pt/arguments/'},
+  elections:  {de:'/wahlen/',     en:'/en/elections/',  fr:'/fr/elections/',  tr:'/tr/elections/',  es:'/es/elections/',  it:'/it/elections/',  pl:'/pl/elections/',  pt:'/pt/elections/'},
 };
 const kindLabel = {
-  brief:     {de:'Brief',en:'Brief',fr:'Brief',tr:'Özet',es:'Brief',it:'Brief',pl:'Brief'},
-  party:     {de:'Partei',en:'Party',fr:'Parti',tr:'Parti',es:'Partido',it:'Partito',pl:'Partia'},
-  argument:  {de:'Argument',en:'Argument',fr:'Argument',tr:'Argüman',es:'Argumento',it:'Argomento',pl:'Argument'},
-  election:  {de:'Wahl',en:'Election',fr:'Élection',tr:'Seçim',es:'Elección',it:'Elezione',pl:'Wybory'},
+  brief:     {de:'Brief',en:'Brief',fr:'Brief',tr:'Özet',es:'Brief',it:'Brief',pl:'Brief',pt:'Brief'},
+  party:     {de:'Partei',en:'Party',fr:'Parti',tr:'Parti',es:'Partido',it:'Partito',pl:'Partia',pt:'Partido'},
+  argument:  {de:'Argument',en:'Argument',fr:'Argument',tr:'Argüman',es:'Argumento',it:'Argomento',pl:'Argument',pt:'Argumento'},
+  election:  {de:'Wahl',en:'Election',fr:'Élection',tr:'Seçim',es:'Elección',it:'Elezione',pl:'Wybory',pt:'Eleição'},
 };
 
 function readJson(rel){ return JSON.parse(fs.readFileSync(path.join(root,rel),'utf8')); }
@@ -135,6 +135,16 @@ for (const e of readJson('src/data/elections.json')) {
     });
   }
 }
+
+// Static pages (DE canonical pages)
+const staticPages = [
+  { t:'Swiper', d:'Echte Abstimmungen als Karten: zustimmen, ablehnen oder überspringen.', u:'/swiper/', k:'page', kl:'Swiper', l:'de', x:'swiper abstimmung abstimmungen karten fraktion zustimmen ablehnen' },
+  { t:'Aussagen', d:'Behauptungen im Wortlaut lesen und mit Quellen einordnen.', u:'/aussagen/', k:'page', kl:'Aussagen', l:'de', x:'aussagen behauptungen zitate faktencheck quellen kontext' },
+  { t:'Versprechen', d:'Wahlversprechen und ihr Status mit Fundstelle und Datum.', u:'/versprechen/', k:'page', kl:'Versprechen', l:'de', x:'versprechen wahlversprechen status koalitionsvertrag umgesetzt' },
+  { t:'Vergleich', d:'Parteipositionen im gleichen Raster vergleichen.', u:'/vergleich/', k:'page', kl:'Vergleich', l:'de', x:'vergleich parteien positionen raster themen' },
+  { t:'Politik-Check', d:'Eigene Position mit Parteien vergleichen - lokal, ohne Konto.', u:'/politik-check/', k:'page', kl:'Politik-Check', l:'de', x:'politik check position parteien quiz lokal' },
+];
+entries.push(...staticPages);
 
 // de-dup
 const seen = new Set();
