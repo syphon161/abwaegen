@@ -1,30 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
-import items from "../data/changelog.json";
-const sorted = [...items].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-const fmt = (d) => { try { return new Date(d + 'T00:00:00').toLocaleDateString('de-DE'); } catch { return d; } };
 ---
-<Base title="Änderungen - Abwägen" description="Öffentliches Änderungsprotokoll: Inhalt, Daten und Korrekturen." active="">
+<Base title="Änderungsverlauf - Abwägen" description="Öffentlicher Änderungsverlauf auf GitHub." noindex={true}>
   <section class="page-hero">
-    <p class="kicker">Transparenz</p>
-    <h1>Änderungen</h1>
-    <p class="dek">Öffentliches Protokoll von Inhalts- und Datenänderungen. Keine stillen Änderungen.</p>
+    <p class="kicker">Verlauf</p>
+    <h1>Änderungsverlauf</h1>
+    <p class="dek">Der öffentliche Änderungsverlauf wird direkt im GitHub-Repository gepflegt.</p>
   </section>
-
   <section class="content">
-    <div class="stack">
-      {sorted.map((c) => (
-        <article class="card">
-          <div class="page-meta changelog-meta">
-            <span class="badge">{fmt(c.date)}</span>
-            <span class="badge">{c.type}</span>
-            <span class="badge">{c.area}</span>
-            <span class={`badge ${c.status === 'veröffentlicht' ? 'ok' : 'warn'}`}>{c.status}</span>
-          </div>
-          <h2>{c.title}</h2>
-          <p class="small muted changelog-details">{c.details}</p>
-        </article>
-      ))}
+    <div class="card">
+      <p style="margin-top:0;">Jede Änderung ist als Commit mit Zeitpunkt und Beschreibung nachvollziehbar.</p>
+      <p style="margin-bottom:0;"><a class="btn" href="https://github.com/syphon161/abwaegen/commits/main" target="_blank" rel="noopener noreferrer">Commits auf GitHub öffnen</a></p>
     </div>
   </section>
 </Base>

@@ -1,7 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import changelog from "../../data/changelog.json";
-const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
 ---
 <Base lang="tr" title="Düzeltmeler - Abwägen" description="Kamuya açık düzeltme ve değişiklik kaydı." active="" altDe="/korrekturen/" altEn="/en/corrections/">
   <section class="page-hero">
@@ -41,10 +39,10 @@ const sorted = [...changelog].sort((a,b) => b.date.localeCompare(a.date));
     <div class="card" style="margin-top:22px;">
       <h2>Değişiklik kaydı</h2>
       <div class="stack" style="margin-top:12px;">
-        {sorted.length === 0 ? <p class="muted">Henüz kayıt yok.</p> : sorted.map((i) => (
-          <article class="tile"><p class="small muted">{i.date} · {i.status}</p><p style="margin-top:6px;"><strong>{i.page}</strong></p><p class="small" style="margin-top:6px;">{i.note}</p></article>
-        ))}
-      </div>
+        <div class="card">
+      <p style="margin-top:0;">Herkese açık değişiklikler Git geçmişinde izlenebilir.</p>
+      <p style="margin-bottom:0;"><a class="btn" href="https://github.com/syphon161/abwaegen/commits/main" target="_blank" rel="noopener noreferrer">GitHub'da commitleri aç</a></p>
+    </div></div>
     </div>
   </section>
   <script is:inline>
