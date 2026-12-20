@@ -567,22 +567,21 @@ const structuredData = {
       <a class="back-to-top" href="#main-content">{lang==="de"?"Nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pt"?"Voltar ao topo":"Do góry"}</a>
     </div>
   </footer>
-  <dialog class="search-dialog" id="search-dialog" aria-label={lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'Búsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':'Search'}>
+  <dialog class="search-dialog" id="search-dialog" aria-label={lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'Búsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':lang==='pt'?'Pesquisa':'Search'}>
     <div class="search-dialog-inner">
       <div class="search-dialog-head">
-        <label class="search-label" for="search-input">{lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'Búsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':'Search'}</label>
-        <button type="button" class="icon-btn search-close" id="search-close" aria-label={lang==='de'?'Schließen':lang==='fr'?'Fermer':lang==='tr'?'Kapat':lang==='es'?'Cerrar':lang==='it'?'Chiudi':lang==='pl'?'Zamknij':'Close'}>
+        <label class="search-label" for="search-input">{lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'Búsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':lang==='pt'?'Pesquisa':'Search'}</label>
+        <button type="button" class="icon-btn search-close" id="search-close" aria-label={lang==='de'?'Schließen':lang==='fr'?'Fermer':lang==='tr'?'Kapat':lang==='es'?'Cerrar':lang==='it'?'Chiudi':lang==='pl'?'Zamknij':lang==='pt'?'Fechar':'Close'}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <p class="search-hint">{lang==='de'?'Durchsuche Brief, Parteien, Argumente und Wahlen. Lokal im Browser, ohne Tracking.':lang==='en'?'Search briefs, parties, arguments and elections. Local in your browser, no tracking.':lang==='fr'?'Recherchez briefs, partis, arguments et élections. Local dans votre navigateur, sans suivi.':lang==='tr'?'Özetler, partiler, argümanlar ve seçimlerde arayın. Tarayıcıda yerel, izleme yok.':lang==='es'?'Busca briefs, partidos, argumentos y elecciones. Local en tu navegador, sin seguimiento.':lang==='it'?'Cerca brief, partiti, argomenti ed elezioni. Locale nel browser, senza tracciamento.':lang==='pl'?'Szukaj w briefach, partiach, argumentach i wyborach. Lokalnie w przeglądarce, bez śledzenia.':'Search briefs, parties, arguments and elections. Local in your browser, no tracking.'}</p>
       <div class="search-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" class="search-input" type="search" placeholder={lang==='de'?'z. B. Energie, CDU, Brief …':lang==='fr'?'p. ex. énergie, CDU, brief…':lang==='tr'?'örn. enerji, CDU, özet…':lang==='es'?'p. ej. energía, CDU, brief…':lang==='it'?'es. energia, CDU, brief…':lang==='pl'?'np. energia, CDU, brief…':'e.g. energy, CDU, brief…'} autocomplete="off" spellcheck="false" />
+        <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder={lang==='de'?'Thema, Partei, Begriff …':lang==='fr'?'Sujet, parti, terme…':lang==='tr'?'Konu, parti, kavram…':lang==='es'?'Tema, partido, término…':lang==='it'?'Tema, partito, termine…':lang==='pl'?'Temat, partia, pojęcie…':lang==='pt'?'Tema, partido, termo…':'Topic, party, term…'} autocomplete="off" spellcheck="false" />
         <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
       </div>
-      <div class="search-meta" id="search-meta" aria-live="polite"></div>
-      <ul class="search-results" id="search-results" role="listbox" aria-label={lang==='de'?'Suchergebnisse':lang==='fr'?'Résultats':lang==='tr'?'Sonuçlar':lang==='es'?'Resultados':lang==='it'?'Risultati':lang==='pl'?'Wyniki':'Results'}></ul>
+      <p class="search-meta" id="search-meta" aria-live="polite"></p>
+      <ul class="search-results" id="search-results" role="listbox" aria-label={lang==='de'?'Suchergebnisse':lang==='fr'?'Résultats':lang==='tr'?'Sonuçlar':lang==='es'?'Resultados':lang==='it'?'Risultati':lang==='pl'?'Wyniki':lang==='pt'?'Resultados':'Results'}></ul>
     </div>
   </dialog>
     <button type="button" class="back-to-top-fab" id="back-to-top-fab" aria-label={lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"Wróć na górę"}>
