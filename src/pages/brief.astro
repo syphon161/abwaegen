@@ -45,8 +45,11 @@ const stale = updatedAtDate && !Number.isNaN(updatedAtDate.getTime()) ? ((Date.n
     <h1>Der Brief.<br>Kurz. Belegt. Einordnen.</h1>
     <p class="dek">Pro Tag eine Übersicht: Was war die wichtigste Meldung, und was gab es sonst? Klick auf einen Tag öffnet alle Einträge.</p>
     <div class="page-meta">
-      {updatedAtFmt ? <span class:list={["badge", stale ? "warn" : ""]}>Stand: {updatedAtFmt}</span> : null}
-      {stale ? <span class="badge warn">Daten älter als 36 Stunden</span> : null}
+      {stale ? (
+        <span class="badge warn large">⚠ Stand: {updatedAtFmt}</span>
+        <span class="badge warn">Daten älter als 36 Stunden</span>
+      ) : updatedAtFmt ? <span class="badge">Stand: {updatedAtFmt}</span> : null}
+      {stale && <p class="small muted">Die Brief-Daten wurden zuletzt vor mehr als 36 Stunden aktualisiert. Neue Eintragungen folgen im morgendlichen Cron-Lauf (04:17 UTC / 05:17 MEZ).</p>}
       <span class="badge">{days.length} Tage</span>
       <a class="badge" href="/brief/feed.xml">RSS</a>
     </div>
