@@ -1,0 +1,170 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "../../data/argument-themen.json";
+
+export function getStaticPaths() {
+  return (data.topics || []).map((t) => ({ params: { slug: t.slug }, props: { topic: t } }));
+}
+
+const { topic } = Astro.props;
+const pageTitle = topic.question + " - Argumente - Abwägen";
+const pageDesc = "Pro und Contra zur Frage: " + topic.question;
+
+function yearOf(d) {
+  if (!d) return "";
+  const m = String(d).match(/^(\d{4})/);
+  return m ? m[1] : "";
+}
+function fmtDate(d) {
+  if (!d) return "";
+  const p = String(d).split("-");
+  return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d;
+}
+const stand = fmtDate(topic.stand);
+---
+<Base title={pageTitle} description={pageDesc} active="argumente">
+  <section class="page-hero">
+    <p class="kicker"><a class="inline" href="/argumente/">Argumente</a> · {topic.topic}</p>
+    <h1>{topic.question}</h1>
+    <p class="dek">{topic.lead}</p>
+    <div class="page-meta">
+      <span class="badge">{topic.pro.length} Pro</span>
+      <span class="badge">{topic.contra.length} Contra</span>
+      <span class="badge">Mit Quellen</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="arg-layout" data-arg-layout>
+      <div class="arg-tabs" role="tablist" aria-label="Pro oder Contra">
+        <button type="button" class="arg-tab is-active" role="tab" aria-selected="true" aria-controls="arg-pro" id="arg-tab-pro" data-arg-tab="pro">Pro ({topic.pro.length})</button>
+        <button type="button" class="arg-tab" role="tab" aria-selected="false" aria-controls="arg-contra" id="arg-tab-contra" data-arg-tab="contra" tabindex="-1">Contra ({topic.contra.length})</button>
+      </div>
+
+      <div class="arg-columns">
+        <div class="arg-col" id="arg-pro" role="tabpanel" aria-labelledby="arg-tab-pro" data-arg-panel="pro">
+          <div class="arg-col-head">
+            <h2 class="arg-col-title">Pro</h2>
+            <p class="small muted">Argumente, die die Frage eher bejahen.</p>
+          </div>
+          <div class="arg-list">
+            {topic.pro.map((a, i) => (
+              <article class="card arg-card">
+                <p class="arg-claim">{a.claim}</p>
+                {a.reasoning ? <p class="arg-reasoning small muted">{a.reasoning}</p> : null}
+                <div class="arg-evidence">
+                  {a.sourceUrl ? (
+                    <a class="arg-chip" href={a.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      <span class="arg-chip-label">Quelle</span>
+                      <span class="arg-chip-value">{a.sourceLabel || 'Quelle'}</span>
+                    </a>
+                  ) : null}
+                  {a.sourceType ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Typ</span><span class="arg-chip-value">{a.sourceType}</span></span> : null}
+                  {yearOf(a.sourceDate) ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Jahr</span><span class="arg-chip-value">{yearOf(a.sourceDate)}</span></span> : null}
+                </div>
+                <details class="arg-cite">
+                  <summary>Zitieren</summary>
+                  <div class="arg-cite-menu">
+                    <button type="button" class="btn arg-cite-btn" data-cite="plain" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>Zitat kopieren</button>
+                    <button type="button" class="btn arg-cite-btn" data-cite="apa" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>APA</button>
+                    <button type="button" class="btn arg-cite-btn" data-cite="bib" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>BibTeX</button>
+                    <span class="small muted arg-cite-status" aria-live="polite"></span>
+                  </div>
+                </details>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="arg-col" id="arg-contra" role="tabpanel" aria-labelledby="arg-tab-contra" data-arg-panel="contra">
+          <div class="arg-col-head">
+            <h2 class="arg-col-title">Contra</h2>
+            <p class="small muted">Argumente, die die Frage eher verneinen oder einwenden.</p>
+          </div>
+          <div class="arg-list">
+            {topic.contra.map((a, i) => (
+              <article class="card arg-card">
+                <p class="arg-claim">{a.claim}</p>
+                {a.reasoning ? <p class="arg-reasoning small muted">{a.reasoning}</p> : null}
+                <div class="arg-evidence">
+                  {a.sourceUrl ? (
+                    <a class="arg-chip" href={a.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      <span class="arg-chip-label">Quelle</span>
+                      <span class="arg-chip-value">{a.sourceLabel || 'Quelle'}</span>
+                    </a>
+                  ) : null}
+                  {a.sourceType ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Typ</span><span class="arg-chip-value">{a.sourceType}</span></span> : null}
+                  {yearOf(a.sourceDate) ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Jahr</span><span class="arg-chip-value">{yearOf(a.sourceDate)}</span></span> : null}
+                </div>
+                <details class="arg-cite">
+                  <summary>Zitieren</summary>
+                  <div class="arg-cite-menu">
+                    <button type="button" class="btn arg-cite-btn" data-cite="plain" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>Zitat kopieren</button>
+                    <button type="button" class="btn arg-cite-btn" data-cite="apa" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>APA</button>
+                    <button type="button" class="btn arg-cite-btn" data-cite="bib" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>BibTeX</button>
+                    <span class="small muted arg-cite-status" aria-live="polite"></span>
+                  </div>
+                </details>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <p class="small muted" style="margin:0;">{stand ? <span>Stand: {stand}. </span> : null}Quellen und Belege stehen direkt bei den Argumenten. <a class="inline" href="/methodik/">Methodik</a> · <a class="inline" href="/neutralitaet/">Prüfstand</a></p>
+  </section>
+
+  <script is:inline>
+    (function(){
+      // Mobile tabs for Pro/Contra
+      const tabs = Array.from(document.querySelectorAll('[data-arg-tab]'));
+      const panels = Array.from(document.querySelectorAll('[data-arg-panel]'));
+      function activate(name){
+        tabs.forEach((t) => {
+          const on = t.getAttribute('data-arg-tab') === name;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach((p) => {
+          const on = p.getAttribute('data-arg-panel') === name;
+          p.hidden = !on;
+          p.classList.toggle('is-active', on);
+        });
+      }
+      tabs.forEach((t) => t.addEventListener('click', () => activate(t.getAttribute('data-arg-tab') || 'pro')));
+      // On desktop show both
+      const mq = window.matchMedia('(min-width: 860px)');
+      function syncLayout(){
+        if (mq.matches) {
+          panels.forEach(p => { p.hidden = false; p.classList.add('is-active'); });
+          tabs.forEach(t => { t.setAttribute('aria-selected', t.getAttribute('data-arg-tab') === 'pro' ? 'true' : 'false'); });
+        } else {
+          const active = tabs.find(t => t.classList.contains('is-active'))?.getAttribute('data-arg-tab') || 'pro';
+          activate(active);
+        }
+      }
+      syncLayout();
+      mq.addEventListener?.('change', syncLayout);
+
+      // Cite
+      function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+      function plainText(b){ return b.claim + ' — Quelle: ' + (b.source||'') + (b.url ? ', ' + b.url : '') + (b.date ? ' ('+fmtDate(b.date)+')' : '') + '.'; }
+      function apaText(b){ const y=(b.date||'').slice(0,4) || 'o. J.'; return (b.source||'Quelle') + ' ('+y+'). ' + b.claim + (b.url ? ' ' + b.url : ''); }
+      function bibText(b){ const y=(b.date||'').slice(0,4) || 'nodate'; const key='abwaegen_' + y + '_' + Math.random().toString(36).slice(2,7); return '@misc{'+key+',\n  title = {'+b.claim.replace(/[{}]/g,'')+'},\n  author = {'+(b.source||'Abwägen')+'},\n  year = {'+y+'},\n  url = {'+(b.url||'')+'},\n  note = {Abgerufen: '+new Date().toISOString().slice(0,10)+'}\n}'; }
+      document.querySelectorAll('.arg-cite-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const b = { claim: btn.getAttribute('data-claim')||'', source: btn.getAttribute('data-source')||'', url: btn.getAttribute('data-url')||'', date: btn.getAttribute('data-date')||'' };
+          const mode = btn.getAttribute('data-cite');
+          const text = mode === 'apa' ? apaText(b) : mode === 'bib' ? bibText(b) : plainText(b);
+          const status = btn.closest('.arg-cite-menu')?.querySelector('.arg-cite-status');
+          try { await navigator.clipboard.writeText(text); if(status){ status.textContent='Kopiert.'; setTimeout(()=>status.textContent='',1500);} }
+          catch { if(status){ status.textContent='Kopieren nicht möglich.'; setTimeout(()=>status.textContent='',1500);} }
+        });
+      });
+    })();
+  </script>
+</Base>
