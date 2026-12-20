@@ -63,6 +63,8 @@ function syncSettingsControls(state) {
   document.querySelectorAll('[data-text-size-slider]').forEach((el) => {
     if (!(el instanceof HTMLInputElement)) return;
     if (el.value !== String(state.textPercent)) el.value = String(state.textPercent);
+    const pct = ((state.textPercent - 100) / 50) * 100;
+    el.style.setProperty('--p', pct + '%');
   });
   document.querySelectorAll('[data-text-size-value]').forEach((el) => {
     el.textContent = state.textPercent + '%';
@@ -166,6 +168,14 @@ applyReduceMotion(preferredMotionReduced());
   if (mq.addEventListener) mq.addEventListener('change', handler);
   else if (mq.addListener) mq.addListener(handler);
 })();
+
+// Prevent label+input double-toggle for switch controls
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t instanceof HTMLInputElement && t.closest('.switch')) {
+    e.stopPropagation();
+  }
+}, true);
 
 // Settings controls (header popover + settings page)
 document.addEventListener('click', (e) => {
