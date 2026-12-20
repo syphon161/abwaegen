@@ -135,15 +135,15 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     <p class="section-lead">Klicke oder wähle ein Bundesland (Tastatur: Tab, Enter/Leertaste). Hover oder Fokus zeigt Name und nächsten Wahltermin.</p>
 
     <div class="map-controls card" role="group" aria-label="Kartenansicht">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%;">
-        <span class="small muted" style="font-weight:600;">Ansicht:</span>
+      <div class="map-toolbar-row">
+        <span class="small muted map-toolbar-label">Ansicht:</span>
         <button type="button" class="compare-chip" data-map-mode="next" aria-pressed="false">Nächste Wahl</button>
         <button type="button" class="compare-chip is-active" data-map-mode="leader" aria-pressed="true">Stärkste Kraft (Bundestag 2025)</button>
         <button type="button" class="compare-chip" data-map-mode="landtag" aria-pressed="false">Stärkste Kraft (Landtagswahl)</button>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%;margin-top:10px;">
-        <label class="small muted" for="map-state-select" style="font-weight:600;">Bundesland:</label>
-        <select id="map-state-select" style="max-width:320px;min-height:40px;">
+      <div class="map-toolbar-row map-toolbar-row-spaced">
+        <label class="small muted map-toolbar-label" for="map-state-select">Bundesland:</label>
+        <select id="map-state-select" class="map-select">
           <option value="">Bundesland wählen</option>
           {mapPayload.map((s) => <option value={s.slug}>{s.name}</option>)}
         </select>
@@ -178,17 +178,17 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
           {legendLeader.map((l) => <span class="legend-item" data-legend="landtag" hidden><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
           <span class="legend-item" data-legend="landtag" hidden><i class="dot" style="background:#CFCBC4"></i>Sonstige / offen</span>
         </div>
-        <p class="small muted" style="margin-top:10px;">Kartengrundlage: vereinfachte Geometrie aus offenen Geodaten (isellsoap/deutschlandGeoJSON, ODbL 1.0), lokal eingebettet. Keine externen Anfragen beim Laden.</p>
+        <p class="small muted map-source-note">Kartengrundlage: vereinfachte Geometrie aus offenen Geodaten (isellsoap/deutschlandGeoJSON, ODbL 1.0), lokal eingebettet. Keine externen Anfragen beim Laden.</p>
       </div>
 
       <aside class="map-panel card" id="map-panel" aria-labelledby="map-panel-title">
         <div class="map-panel-head">
-          <p class="kicker" style="margin:0;">Bundesland</p>
+          <p class="kicker map-kicker">Bundesland</p>
           <button type="button" class="icon-btn" id="map-panel-close" aria-label="Panel schließen">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
-        <h3 id="map-panel-title" style="margin:6px 0 4px 0;">Bundesland wählen</h3>
+        <h3 id="map-panel-title" class="map-panel-title">Bundesland wählen</h3>
         <p class="small muted" id="map-panel-sub">Klicke auf ein Bundesland, um Details zu sehen.</p>
         <p class="small" id="mp-leader" style="margin:6px 0 0 0;color:var(--color-text);"></p>
 
