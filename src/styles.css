@@ -670,3 +670,31 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .topic-chip-row{display:flex;flex-wrap:wrap;gap:8px}
 .row-highlight{outline:2px solid var(--color-primary);outline-offset:-2px;background:var(--color-primary-soft)}
 @media (max-width: 700px){.steckbrief-row{grid-template-columns:1fr;gap:4px}}
+
+
+/* Programm nach Themen (Karten) */
+.program-head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.program-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.topic-filter{display:flex;flex-wrap:wrap;gap:8px}
+.topic-filter-btn.is-active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.topic-filter-btn.is-active:hover{background:var(--color-primary-hover);color:#fff}
+.topic-cards{display:flex;flex-direction:column;gap:14px}
+.topic-card{padding:0;overflow:hidden}
+.topic-details{padding:0}
+.topic-summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;cursor:pointer;padding:16px 18px}
+.topic-summary::-webkit-details-marker{display:none}
+.topic-summary-left{display:flex;flex-direction:column;gap:4px}
+.topic-title{font-weight:700;color:var(--color-ink);font-size:1rem}
+.topic-summary-right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.topic-body{padding:0 18px 18px 18px;border-top:1px solid var(--color-line)}
+.topic-statements{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.topic-statement{padding:0 0 14px 0;border-bottom:1px solid var(--color-line-soft, #eceae5)}
+.topic-statement:last-child{padding-bottom:0;border-bottom:0}
+.topic-statement-text{margin:0;color:var(--color-ink);line-height:1.7}
+.topic-statement-meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:8px}
+.topic-finance{margin-top:14px;padding:12px 14px;border:1px solid var(--color-line);border-radius:12px;background:var(--color-bg-soft)}
+@media (max-width: 700px){
+  .program-head{flex-direction:column;align-items:flex-start}
+  .topic-summary{flex-direction:column}
+  .topic-summary-right{justify-content:flex-start}
+}
