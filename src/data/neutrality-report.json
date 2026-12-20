@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-19",
-  "sourceCoverage": 0.5477,
+  "generatedAt": "2026-12-20",
+  "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 199,
-    "sourcedItems": 109,
+    "totalItems": 217,
+    "sourcedItems": 217,
     "brief": {
-      "total": 25,
-      "sourced": 25
+      "total": 43,
+      "sourced": 43
     },
     "arguments": {
       "total": 84,
@@ -14,12 +14,12 @@
     },
     "partyTopics": {
       "total": 90,
-      "sourced": 0
+      "sourced": 90
     }
   },
   "partyCount": 15,
   "programCount": 15,
-  "briefCount": 25,
+  "briefCount": 43,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -65,33 +65,33 @@
     }
   ],
   "briefSourceMix": {
-    "amtlich": 25,
+    "amtlich": 43,
     "partei": 0,
     "sonstige": 0
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 25,
-    "noFactionRefCount": 13,
-    "noFactionRefShare": 0.52,
+    "totalBriefs": 43,
+    "noFactionRefCount": 16,
+    "noFactionRefShare": 0.3721,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
-        "count": 1,
-        "share": 0.04
+        "count": 3,
+        "share": 0.0698
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
-        "count": 1,
-        "share": 0.04
+        "count": 3,
+        "share": 0.0698
       },
       {
         "id": "gruene",
         "label": "Bündnis 90/Die Grünen",
-        "count": 3,
-        "share": 0.12
+        "count": 2,
+        "share": 0.0465
       },
       {
         "id": "fdp",
@@ -102,14 +102,14 @@
       {
         "id": "afd",
         "label": "AfD",
-        "count": 7,
-        "share": 0.28
+        "count": 23,
+        "share": 0.5349
       },
       {
         "id": "linke",
         "label": "Die Linke",
-        "count": 3,
-        "share": 0.12
+        "count": 2,
+        "share": 0.0465
       },
       {
         "id": "bsw",
@@ -125,550 +125,9 @@
       }
     ]
   },
-  "gaps": [
-    {
-      "type": "party-topic",
-      "id": "cdu-csu/wirtschaft",
-      "field": "sourceDate",
-      "label": "Union / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "cdu-csu/migration",
-      "field": "sourceDate",
-      "label": "Union / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "cdu-csu/klima",
-      "field": "sourceDate",
-      "label": "Union / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "cdu-csu/soziales",
-      "field": "sourceDate",
-      "label": "Union / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "cdu-csu/sicherheit",
-      "field": "sourceDate",
-      "label": "Union / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "cdu-csu/wohnen",
-      "field": "sourceDate",
-      "label": "Union / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "spd/wirtschaft",
-      "field": "sourceDate",
-      "label": "SPD / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "spd/migration",
-      "field": "sourceDate",
-      "label": "SPD / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "spd/klima",
-      "field": "sourceDate",
-      "label": "SPD / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "spd/soziales",
-      "field": "sourceDate",
-      "label": "SPD / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "spd/sicherheit",
-      "field": "sourceDate",
-      "label": "SPD / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "spd/wohnen",
-      "field": "sourceDate",
-      "label": "SPD / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "gruene/wirtschaft",
-      "field": "sourceDate",
-      "label": "Grüne / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "gruene/migration",
-      "field": "sourceDate",
-      "label": "Grüne / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "gruene/klima",
-      "field": "sourceDate",
-      "label": "Grüne / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "gruene/soziales",
-      "field": "sourceDate",
-      "label": "Grüne / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "gruene/sicherheit",
-      "field": "sourceDate",
-      "label": "Grüne / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "gruene/wohnen",
-      "field": "sourceDate",
-      "label": "Grüne / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "fdp/wirtschaft",
-      "field": "sourceDate",
-      "label": "FDP / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "fdp/migration",
-      "field": "sourceDate",
-      "label": "FDP / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "fdp/klima",
-      "field": "sourceDate",
-      "label": "FDP / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "fdp/soziales",
-      "field": "sourceDate",
-      "label": "FDP / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "fdp/sicherheit",
-      "field": "sourceDate",
-      "label": "FDP / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "fdp/wohnen",
-      "field": "sourceDate",
-      "label": "FDP / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "linke/wirtschaft",
-      "field": "sourceDate",
-      "label": "Linke / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "linke/migration",
-      "field": "sourceDate",
-      "label": "Linke / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "linke/klima",
-      "field": "sourceDate",
-      "label": "Linke / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "linke/soziales",
-      "field": "sourceDate",
-      "label": "Linke / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "linke/sicherheit",
-      "field": "sourceDate",
-      "label": "Linke / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "linke/wohnen",
-      "field": "sourceDate",
-      "label": "Linke / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "afd/wirtschaft",
-      "field": "sourceDate",
-      "label": "AfD / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "afd/migration",
-      "field": "sourceDate",
-      "label": "AfD / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "afd/klima",
-      "field": "sourceDate",
-      "label": "AfD / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "afd/soziales",
-      "field": "sourceDate",
-      "label": "AfD / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "afd/sicherheit",
-      "field": "sourceDate",
-      "label": "AfD / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "afd/wohnen",
-      "field": "sourceDate",
-      "label": "AfD / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "bsw/wirtschaft",
-      "field": "sourceDate",
-      "label": "BSW / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "bsw/migration",
-      "field": "sourceDate",
-      "label": "BSW / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "bsw/klima",
-      "field": "sourceDate",
-      "label": "BSW / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "bsw/soziales",
-      "field": "sourceDate",
-      "label": "BSW / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "bsw/sicherheit",
-      "field": "sourceDate",
-      "label": "BSW / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "bsw/wohnen",
-      "field": "sourceDate",
-      "label": "BSW / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "freie-waehler/wirtschaft",
-      "field": "sourceDate",
-      "label": "FW / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "freie-waehler/migration",
-      "field": "sourceDate",
-      "label": "FW / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "freie-waehler/klima",
-      "field": "sourceDate",
-      "label": "FW / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "freie-waehler/soziales",
-      "field": "sourceDate",
-      "label": "FW / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "freie-waehler/sicherheit",
-      "field": "sourceDate",
-      "label": "FW / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "freie-waehler/wohnen",
-      "field": "sourceDate",
-      "label": "FW / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "volt/wirtschaft",
-      "field": "sourceDate",
-      "label": "Volt / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "volt/migration",
-      "field": "sourceDate",
-      "label": "Volt / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "volt/klima",
-      "field": "sourceDate",
-      "label": "Volt / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "volt/soziales",
-      "field": "sourceDate",
-      "label": "Volt / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "volt/sicherheit",
-      "field": "sourceDate",
-      "label": "Volt / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "volt/wohnen",
-      "field": "sourceDate",
-      "label": "Volt / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "tierschutzpartei/wirtschaft",
-      "field": "sourceDate",
-      "label": "Tierschutzpartei / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "tierschutzpartei/migration",
-      "field": "sourceDate",
-      "label": "Tierschutzpartei / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "tierschutzpartei/klima",
-      "field": "sourceDate",
-      "label": "Tierschutzpartei / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "tierschutzpartei/soziales",
-      "field": "sourceDate",
-      "label": "Tierschutzpartei / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "tierschutzpartei/sicherheit",
-      "field": "sourceDate",
-      "label": "Tierschutzpartei / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "tierschutzpartei/wohnen",
-      "field": "sourceDate",
-      "label": "Tierschutzpartei / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-partei/wirtschaft",
-      "field": "sourceDate",
-      "label": "Die PARTEI / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-partei/migration",
-      "field": "sourceDate",
-      "label": "Die PARTEI / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-partei/klima",
-      "field": "sourceDate",
-      "label": "Die PARTEI / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-partei/soziales",
-      "field": "sourceDate",
-      "label": "Die PARTEI / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-partei/sicherheit",
-      "field": "sourceDate",
-      "label": "Die PARTEI / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-partei/wohnen",
-      "field": "sourceDate",
-      "label": "Die PARTEI / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "oedp/wirtschaft",
-      "field": "sourceDate",
-      "label": "ÖDP / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "oedp/migration",
-      "field": "sourceDate",
-      "label": "ÖDP / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "oedp/klima",
-      "field": "sourceDate",
-      "label": "ÖDP / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "oedp/soziales",
-      "field": "sourceDate",
-      "label": "ÖDP / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "oedp/sicherheit",
-      "field": "sourceDate",
-      "label": "ÖDP / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "oedp/wohnen",
-      "field": "sourceDate",
-      "label": "ÖDP / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "piraten/wirtschaft",
-      "field": "sourceDate",
-      "label": "Piraten / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "piraten/migration",
-      "field": "sourceDate",
-      "label": "Piraten / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "piraten/klima",
-      "field": "sourceDate",
-      "label": "Piraten / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "piraten/soziales",
-      "field": "sourceDate",
-      "label": "Piraten / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "piraten/sicherheit",
-      "field": "sourceDate",
-      "label": "Piraten / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "piraten/wohnen",
-      "field": "sourceDate",
-      "label": "Piraten / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-heimat/wirtschaft",
-      "field": "sourceDate",
-      "label": "Die Heimat / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-heimat/migration",
-      "field": "sourceDate",
-      "label": "Die Heimat / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-heimat/klima",
-      "field": "sourceDate",
-      "label": "Die Heimat / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-heimat/soziales",
-      "field": "sourceDate",
-      "label": "Die Heimat / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-heimat/sicherheit",
-      "field": "sourceDate",
-      "label": "Die Heimat / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "die-heimat/wohnen",
-      "field": "sourceDate",
-      "label": "Die Heimat / wohnen: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "dkp/wirtschaft",
-      "field": "sourceDate",
-      "label": "DKP / wirtschaft: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "dkp/migration",
-      "field": "sourceDate",
-      "label": "DKP / migration: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "dkp/klima",
-      "field": "sourceDate",
-      "label": "DKP / klima: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "dkp/soziales",
-      "field": "sourceDate",
-      "label": "DKP / soziales: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "dkp/sicherheit",
-      "field": "sourceDate",
-      "label": "DKP / sicherheit: Quelldatum fehlt"
-    },
-    {
-      "type": "party-topic",
-      "id": "dkp/wohnen",
-      "field": "sourceDate",
-      "label": "DKP / wohnen: Quelldatum fehlt"
-    }
-  ],
-  "gapCount": 90,
+  "gaps": [],
+  "gapCount": 0,
   "correctionsCount": 6,
   "externalConnections": 0,
-  "status": "Quellenbasiert geprüft: 90 Lücke(n) sichtbar markiert"
+  "status": "Quellenbasiert geprüft: keine fehlenden Pflichtfelder gefunden"
 }

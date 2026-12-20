@@ -183,3 +183,30 @@ html.dark .hero-balance-wrap{background:linear-gradient(180deg, color-mix(in srg
 .stale-notice-wrap{max-width:var(--max);margin:0 auto;padding:20px var(--space-5) 0}
 .stale-notice{margin:0}
 @media (width<=760px){.stale-notice-wrap{padding:16px 18px 0}}
+
+/* Brand lockup */
+.brand-lockup{display:inline-flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit}
+.brand-wordmark,.brand-mark-mobile{display:inline-flex;align-items:center}
+.brand-wordmark img,.brand-mark-mobile img{display:block;height:30px;width:auto}
+.brand-mark-mobile img{height:30px;width:auto}
+.brand-img-dark{display:none !important}
+html.dark .brand-img-light{display:none !important}
+html.dark .brand-img-dark{display:inline-block !important}
+/* mobile: mark only */
+.brand-wordmark{display:none}
+.brand-mark-mobile{display:inline-flex}
+@media (min-width:760px){
+  .brand-wordmark{display:inline-flex}
+  .brand-mark-mobile{display:none}
+  .brand-aside{display:inline-flex}
+}
+@media (max-width:759px){
+  .brand-aside{display:none !important}
+}
+.brand-aside{color:var(--color-text-muted);font-size:.62rem;letter-spacing:.08em;line-height:1.5;text-transform:uppercase;max-width:220px}
+.masthead .brand-lockup{min-height:44px}
+.footer-brand .brand-lockup{margin-bottom:10px}
+.footer-brand .brand-wordmark img{height:34px}
+.brand-mark-pair{display:inline-flex;align-items:center;justify-content:center}
+.brand-mark-pair img{display:block;width:min(100%,420px);height:auto}
+.hero-balance-wrap .brand-mark-pair img{width:min(100%,420px);max-width:420px}
