@@ -1,0 +1,165 @@
+﻿import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { join, extname } from 'node:path';
+
+const dist = join(process.cwd(), 'dist');
+if (!existsSync(dist)) { console.error('dist/ fehlt'); process.exit(2); }
+const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json; charset=utf-8','.xml':'application/xml; charset=utf-8','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'};
+const server = createServer((req,res)=>{
+  try{
+    const u=new URL(req.url,'http://localhost'); let p=decodeURIComponent(u.pathname); if(p.endsWith('/')) p+='index.html';
+    let f=join(dist,p); if(!existsSync(f) && existsSync(f+'.html')) f=f+'.html';
+    if(existsSync(f) && statSync(f).isDirectory()) f=join(f,'index.html');
+    if(!existsSync(f)){res.statusCode=404;res.end('not found');return;}
+    res.setHeader('Content-Type', mime[extname(f).toLowerCase()]||'application/octet-stream');
+    res.end(readFileSync(f));
+  }catch(e){res.statusCode=500;res.end(String(e));}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base=`http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch({headless:true});
+const context = await browser.newContext({viewport:{width:1280,height:900}});
+const page = await context.newPage();
+const errors = [];
+const ok = (name, cond) => { if(cond) console.log('OK  ' + name); else { console.log('FAIL '+name); errors.push(name); } };
+
+await page.goto(base + '/einstellungen/', {waitUntil:'networkidle'});
+await page.waitForTimeout(100);
+
+// helper: visible locator
+const visible = (sel) => page.locator(sel).filter({hasNot: page.locator('[hidden]')}); // rough
+
+// Theme buttons (on page panel, not header popover)
+const pagePanel = page.locator('.settings-page-card [data-settings-panel]');
+ok('settings panel exists', await pagePanel.count() > 0);
+
+async function getState(){
+  return page.evaluate(() => ({
+    themeMode: document.documentElement.dataset.themeMode,
+    theme: document.documentElement.dataset.theme,
+    darkClass: document.documentElement.classList.contains('dark'),
+    contrast: document.documentElement.dataset.contrast,
+    contrastClass: document.documentElement.classList.contains('contrast'),
+    motion: document.documentElement.dataset.motion,
+    reduceMotionClass: document.documentElement.classList.contains('reduce-motion'),
+    textSizePercent: document.documentElement.dataset.textSizePercent,
+    fontSize: document.documentElement.style.fontSize,
+    lsTheme: localStorage.getItem('abwaegen-theme'),
+    lsText: localStorage.getItem('abwaegen-text-size'),
+    lsContrast: localStorage.getItem('abwaegen-contrast'),
+    lsMotion: localStorage.getItem('abwaegen-reduce-motion'),
+  }));
+}
+
+// Dark
+await pagePanel.locator('[data-theme-choice="dark"]').click();
+await page.waitForTimeout(50);
+let s = await getState();
+ok('dark: themeMode', s.themeMode==='dark');
+ok('dark: data-theme', s.theme==='dark');
+ok('dark: class', s.darkClass===true);
+ok('dark: localStorage', s.lsTheme==='dark');
+
+// Light
+await pagePanel.locator('[data-theme-choice="light"]').click();
+await page.waitForTimeout(50);
+s = await getState();
+ok('light: themeMode', s.themeMode==='light');
+ok('light: data-theme', s.theme==='light');
+ok('light: class removed', s.darkClass===false);
+ok('light: localStorage', s.lsTheme==='light');
+
+// System
+await pagePanel.locator('[data-theme-choice="system"]').click();
+await page.waitForTimeout(50);
+s = await getState();
+ok('system: themeMode', s.themeMode==='system');
+ok('system: localStorage', s.lsTheme==='system');
+
+// Contrast on
+const contrastToggle = pagePanel.locator('[data-contrast-toggle]');
+await contrastToggle.check({force:false});
+await page.waitForTimeout(50);
+s = await getState();
+ok('contrast on: class', s.contrastClass===true);
+ok('contrast on: data-contrast', s.contrast==='high');
+ok('contrast on: localStorage', s.lsContrast==='high');
+ok('contrast on: checked', await contrastToggle.isChecked());
+
+// Contrast off
+await contrastToggle.uncheck({force:false});
+await page.waitForTimeout(50);
+s = await getState();
+ok('contrast off: class', s.contrastClass===false);
+ok('contrast off: data-contrast', s.contrast==='normal');
+ok('contrast off: localStorage', s.lsContrast==='normal');
+
+// Motion on (reduce)
+const motionToggle = pagePanel.locator('[data-motion-toggle]');
+await motionToggle.check({force:false});
+await page.waitForTimeout(50);
+s = await getState();
+ok('motion reduce: class', s.reduceMotionClass===true);
+ok('motion reduce: data-motion', s.motion==='reduce');
+ok('motion reduce: localStorage', s.lsMotion==='reduce');
+ok('motion reduce: checked', await motionToggle.isChecked());
+
+// Motion off
+await motionToggle.uncheck({force:false});
+await page.waitForTimeout(50);
+s = await getState();
+ok('motion full: class', s.reduceMotionClass===false);
+ok('motion full: data-motion', s.motion==='full');
+ok('motion full: localStorage', s.lsMotion==='full');
+
+// Text size 125%
+const slider = pagePanel.locator('[data-text-size-slider]');
+await slider.evaluate((el) => {
+  el.value = '125';
+  el.dispatchEvent(new Event('input', {bubbles:true}));
+  el.dispatchEvent(new Event('change', {bubbles:true}));
+});
+await page.waitForTimeout(50);
+s = await getState();
+ok('text 125: data-textSizePercent', s.textSizePercent==='125');
+ok('text 125: fontSize', s.fontSize === '22.5px');
+ok('text 125: localStorage', s.lsText==='125');
+ok('text 125: value shown', (await pagePanel.locator('[data-text-size-value]').textContent())?.trim() === '125%');
+
+// Text size 150%
+await slider.evaluate((el) => { el.value='150'; el.dispatchEvent(new Event('input',{bubbles:true})); });
+await page.waitForTimeout(50);
+s = await getState();
+ok('text 150: data-textSizePercent', s.textSizePercent==='150');
+ok('text 150: fontSize', s.fontSize === '27px');
+
+// Persist after reload
+await page.reload({waitUntil:'networkidle'});
+await page.waitForTimeout(100);
+s = await getState();
+ok('reload: theme persisted', s.lsTheme==='system');
+ok('reload: contrast persisted off', s.lsContrast==='normal');
+ok('reload: motion persisted full', s.lsMotion==='full');
+ok('reload: text persisted 150', s.lsText==='150' && s.textSizePercent==='150');
+
+// Set a mixed state, reload, verify
+await pagePanel.locator('[data-theme-choice="dark"]').click();
+await pagePanel.locator('[data-contrast-toggle]').check();
+await pagePanel.locator('[data-motion-toggle]').check();
+await slider.evaluate((el)=>{ el.value='115'; el.dispatchEvent(new Event('input',{bubbles:true})); });
+await page.waitForTimeout(50);
+await page.reload({waitUntil:'networkidle'});
+await page.waitForTimeout(100);
+s = await getState();
+ok('reload2: dark', s.themeMode==='dark' && s.darkClass===true && s.lsTheme==='dark');
+ok('reload2: contrast', s.contrastClass===true && s.lsContrast==='high');
+ok('reload2: motion', s.reduceMotionClass===true && s.lsMotion==='reduce');
+ok('reload2: text 115', s.textSizePercent==='115' && s.lsText==='115' && s.fontSize==='20.7px');
+
+await browser.close();
+server.close();
+
+console.log(`\n${errors.length} failures`);
+if (errors.length) { errors.forEach(e=>console.log(' - '+e)); process.exit(1); }

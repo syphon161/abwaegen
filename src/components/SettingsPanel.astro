@@ -133,7 +133,12 @@ const textValueId = idPrefix + "-text-value";
     </div>
     <div class="text-size-control">
       <span class="text-size-mark" aria-hidden="true">A</span>
-      <input id={sliderId} class="text-size-slider" type="range" min="100" max="150" step="5" value="100" data-text-size-slider aria-labelledby={sliderId + "-label"} />
+      <div class="text-size-slider-wrap">
+        <input id={sliderId} class="text-size-slider" type="range" min="100" max="150" step="5" value="100" data-text-size-slider aria-labelledby={sliderId + "-label"} />
+        <div class="text-size-ticks" aria-hidden="true">
+          <span>100</span><span>110</span><span>125</span><span>140</span><span>150</span>
+        </div>
+      </div>
       <span class="text-size-mark text-size-mark-large" aria-hidden="true">A</span>
     </div>
     <p class="settings-preview" id={previewId} data-text-size-preview>{t.preview}</p>
