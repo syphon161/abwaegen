@@ -37,6 +37,19 @@ import Base from "../layouts/Base.astro";
       <li><strong>Daily Brief:</strong> priorisiert Beschlüsse/Abstimmungen/Regierungsentscheidungen/Debatten; Kleine Anfragen gebündelt und begrenzt. KI-Entwurf nur bei tatsächlicher KI-Nutzung.</li>
     </ul>
 
+    <details class="details" style="margin-top:12px;">
+      <summary>Berechnung Wahlkompass (transparent)</summary>
+      <ul class="list-clean" style="margin-top:10px;">
+        <li><strong>Skala:</strong> Zustimmung = +2, Eher Zustimmung = +1, Neutral = 0, Eher Ablehnung = -1, Ablehnung = -2.</li>
+        <li><strong>Pro These:</strong> Abstand = |eigene Antwort − Parteiposition| (0 bis 4). Nur wenn die Parteiposition eine belegte Fundstelle (sourceUrl) und eine zugeordnete Haltung hat; sonst zählt die These als „keine Aussage im Programm“ (nicht in die Übereinstimmung).</li>
+        <li><strong>Gewichtung:</strong> „Doppelt gewichten“ zählt Abstand und maximalen Abstand doppelt.</li>
+        <li><strong>Übereinstimmung:</strong> Übereinstimmung = 1 − (Summe Abstände / Summe maximale Abstände). Anzeige als Prozent (gerundet). 100 % = identisch bei allen vergleichbaren Thesen; 0 % = maximal entgegengesetzt.</li>
+        <li><strong>Übersprungen:</strong> Übersprungene Thesen werden nicht gewertet.</li>
+        <li><strong>Sortierung:</strong> Prozent Übereinstimmung absteigend, bei Gleichstand mehr vergleichbare Thesen, dann Name.</li>
+        <li><strong>Transparenz:</strong> Pro Partei werden übereinstimmende/abweichende Thesen, Themenprofil und Anteil „keine Aussage im Programm“ angezeigt. Berechnung ist im Code getestet (<code>scripts/test-compass-score.mjs</code>).</li>
+      </ul>
+    </details>
+
     <h2>Kennzahlen</h2>
     <p>Der <a href="/neutralitaet/">Neutralitäts-Report</a> wird aus den Daten generiert. Er zeigt Abdeckung und Quellenquote, nicht „Wahrheit“.</p>
 
