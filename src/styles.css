@@ -424,3 +424,91 @@ h1 em{
   .lang-choice-list{grid-template-columns:1fr}
   .settings-block-footer{flex-direction:column;align-items:stretch}
 }
+
+/* === Shared rounded UI primitives === */
+.card,.panel,.notice,.state-empty,.state-loading,.state-error,.map-frame,.notfound-visual,.search-dialog,.lang-menu,.map-tooltip,.map-panel,.bento-card,.party-card,.source-card,.stat-card,.evidence-card,.quote-card,.promise-card{
+  border-radius:var(--radius-md,16px);
+}
+.pill,.chip,.badge,.tag,.status-pill,.search-kbd,.source-chip,.filter-chip,.view-btn,.page-btn,.mode-pill,.compare-chip,.tab-btn,.bento-kicker{
+  border-radius:999px !important;
+}
+.field{display:flex;flex-direction:column;gap:6px}
+.field > span,.field > label{font-size:.84rem;font-weight:500;color:var(--color-text-soft)}
+input[type=text],input[type=search],input[type=email],input[type=url],input[type=number],input[type=date],select,textarea{
+  border:1px solid var(--color-border);
+  background:var(--color-surface);
+  color:var(--color-text);
+  border-radius:14px;
+  padding:10px 14px;
+  min-height:44px;
+  font:inherit;
+  line-height:1.4;
+}
+textarea{min-height:120px;resize:vertical}
+input[type=text]:focus-visible,input[type=search]:focus-visible,input[type=email]:focus-visible,input[type=url]:focus-visible,input[type=number]:focus-visible,input[type=date]:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--color-focus);
+  outline-offset:2px;
+  border-color:transparent;
+}
+select{padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) calc(50% - 2px),calc(100% - 12px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;appearance:none;-webkit-appearance:none}
+.btn,.action-main,.action-secondary,.menu-action,.icon-btn,button.filter-chip,.view-btn,.page-btn,.tab-btn{
+  border-radius:999px;
+}
+.btn{border:1px solid var(--color-border-strong);background:transparent;color:var(--color-text);padding:10px 16px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--color-bg-muted)}
+.btn.primary{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.table-wrap{border:1px solid var(--color-border);border-radius:16px;overflow:auto;background:var(--color-surface)}
+.table-wrap table{min-width:640px}
+details.details,.details{border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);padding:12px 14px}
+details.details > summary,.details > summary{cursor:pointer;font-weight:600;color:var(--color-text);list-style:none}
+details.details > summary::-webkit-details-marker,.details > summary::-webkit-details-marker{display:none}
+.popover,.lang-menu,.trust-menu,.more-menu,.settings-popover{border-radius:16px !important;border:1px solid var(--color-border);background:var(--color-surface);box-shadow:var(--shadow-md)}
+.search-dialog{border-radius:20px !important}
+.search-input-wrap{border-radius:999px !important}
+.result-bar,.dot,.chip-dot,.legend-item .dot{border-radius:999px}
+.map-select{max-width:320px}
+.mode-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg);cursor:pointer}
+.mode-pill input{margin:0}
+.scale label{border-radius:12px}
+.scale input{margin:0}
+/* No square corners on common UI */
+img,svg{border-radius:0}
+.card img,.card svg.icon,.card .card-icon{border-radius:0}
+
+/* Compass + page utility classes */
+.compass-mode-card{padding:14px 16px;margin-bottom:12px}
+.compass-mode-label{margin-bottom:8px}
+.mode-switch{display:flex;gap:10px;flex-wrap:wrap}
+.compass-mode-desc{margin:8px 0 0 0}
+.compass-progress-card{margin-bottom:16px}
+.compass-progress-head{margin-bottom:10px}
+.compass-progress-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.compass-progress-note{margin-top:10px}
+.compass-q{padding:18px}
+.compass-q-legend{padding:0 6px}
+.compass-q-text{font-size:1.05rem;line-height:1.55;margin-top:4px}
+.compass-scale{margin-top:14px}
+.compass-double{display:inline-flex;gap:8px;align-items:center}
+.compass-method{margin-top:16px}
+.compass-method-list{margin-top:10px}
+.compass-credit{margin-top:14px}
+.compass-coverage-note{margin-bottom:12px}
+.compass-result-card{padding:18px}
+.compass-result-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.compass-result-name{font-size:1.05rem}
+.compass-result-bar{margin-top:12px}
+.compass-result-note{margin-top:10px}
+.compass-result-details{margin-top:10px}
+.compass-result-body{margin-top:10px}
+
+/* Wahlen/aenderungen utility replacements */
+.map-toolbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;width:100%}
+.map-toolbar-row-spaced{margin-top:10px}
+.map-toolbar-label{font-weight:600}
+.map-select{max-width:320px;min-height:44px}
+.map-source-note{margin-top:10px}
+.map-kicker{margin:0}
+.map-panel-title{margin:6px 0 4px 0}
+.map-panel-sub{margin:0}
+.changelog-meta{margin-top:0;margin-bottom:10px}
+.changelog-details{margin-top:8px}
