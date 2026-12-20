@@ -766,3 +766,21 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
   .wk-thesis{font-size:1.45rem}
   .wk-progress-row{gap:10px}
 }
+
+
+/* Wahlkompass Ergebnis */
+.wk-results-shell{max-width:980px;margin:0 auto}
+.wk-result-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px 0}
+.wk-topic-profile{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.wk-topic-row{display:grid;grid-template-columns:minmax(120px,180px) 1fr minmax(90px,140px);gap:10px;align-items:center}
+.wk-topic-name{color:var(--color-ink)}
+.wk-topic-val{text-align:right;white-space:nowrap}
+.compass-result-card{transition:box-shadow .2s ease, border-color .2s ease}
+.compass-result-card:hover{box-shadow:var(--shadow-soft)}
+@media (max-width: 700px){
+  .wk-topic-row{grid-template-columns:1fr;gap:4px}
+  .wk-topic-val{text-align:left}
+}
+@media (prefers-reduced-motion: reduce){
+  .wk-mode-card,.wk-answer-btn,.wk-progress-track > span,.compass-result-card{transition:none !important}
+}

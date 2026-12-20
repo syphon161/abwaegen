@@ -170,9 +170,18 @@ const payload = {
   </section>
 
   <section class="content" aria-live="polite" aria-label="Ergebnis">
-    <h2 class="section-title">Ergebnis (Näherung)</h2>
-    <p class="small muted">Zeigt die Übereinstimmung deiner Antworten mit belegten Parteipositionen. Höher = mehr Übereinstimmung bei diesen Thesen. <strong>Das ist keine Wahlempfehlung.</strong></p>
-    <div id="results" class="stack"></div>
+    <div class="wk-results-shell">
+      <div class="section-index"><span>Ergebnis</span><span>Keine Wahlempfehlung</span></div>
+      <h2 class="section-title" style="margin-top:0;">Dein Ergebnis (Näherung)</h2>
+      <p class="small muted" style="max-width:760px;">Zeigt die Übereinstimmung deiner Antworten mit belegten Parteipositionen. Höher = mehr Übereinstimmung bei diesen Thesen. <strong>Das ist keine Wahlempfehlung.</strong></p>
+      <div class="wk-result-actions">
+        <button type="button" class="btn" id="wk-edit-answers">Antworten ändern</button>
+        <button type="button" class="btn" id="wk-restart-2">Neu starten</button>
+        <button type="button" class="btn" id="wk-copy-result">Ergebnis kopieren</button>
+        <span class="small muted" id="wk-copy-status" aria-live="polite"></span>
+      </div>
+      <div id="results" class="stack"></div>
+    </div>
 
     <details class="details compass-method">
       <summary>Hinweise zur Methode und Lücken</summary>
@@ -194,6 +203,10 @@ const payload = {
     const startBtn = document.getElementById('wk-start-btn');
     const showResultsBtn = document.getElementById('wk-show-results');
     const restartBtn = document.getElementById('wk-restart');
+    const restartBtn2 = document.getElementById('wk-restart-2');
+    const editBtn = document.getElementById('wk-edit-answers');
+    const copyBtn = document.getElementById('wk-copy-result');
+    const copyStatus = document.getElementById('wk-copy-status');
     const progressLeft = document.getElementById('wk-progress-left');
     const progressRight = document.getElementById('wk-progress-right');
     const progressBar = document.getElementById('wk-progress-bar');
@@ -205,18 +218,19 @@ const payload = {
     const answerBtns = Array.from(document.querySelectorAll('[data-answer]'));
 
     const STORAGE_KEY = 'abwaegen_compass_v4';
-    const modes = payload.modes || [];
     const selectedByMode = payload.selectedByMode || {};
     const compass = { parties: payload.parties || [] };
+    const topicLabels = payload.topicLabels || {};
     let activeMode = 'kurz';
     let index = 0;
     let answers = {}; // qid -> { value, weight }
+    let lastResult = null;
 
     const partyLogos = {"spd":"/parteien/spd.svg","gruene":"/parteien/gruene.svg","fdp":"/parteien/fdp.svg","linke":"/parteien/linke.svg","afd":"/parteien/afd.svg","bsw":"/parteien/bsw.svg","freie-waehler":"/parteien/freie-waehler.svg","volt":"/parteien/volt.svg","tierschutzpartei":"/parteien/tierschutzpartei.svg","piraten":"/parteien/piraten.svg","dkp":"/parteien/dkp.svg"};
     const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
-    function pColor(id){ return ({ "cdu-csu":"#1f2937","spd":"#c0392b","gruene":"#2f855a","fdp":"#c9a227","linke":"#a23b72","afd":"#3b6ea5","bsw":"#7a4a2f","fw":"#d97706","volt":"#6d28d9","mlpd":"#b91c1c","oedp":"#e07a1f","tierschutzpartei":"#4b7f52","die-partei":"#7c3aed","die-heimat":"#6b7280","pdh":"#b45309" })[id] || '#6b7280'; }
+    function pColor(id){ return ({ "cdu-csu":"#1f2937","spd":"#c0392b","gruene":"#2f855a","fdp":"#c9a227","linke":"#a23b72","afd":"#3b6ea5","bsw":"#7a4a2f","freie-waehler":"#d97706","volt":"#6d28d9","mlpd":"#b91c1c","oedp":"#e07a1f","tierschutzpartei":"#4b7f52","die-partei":"#7c3aed","die-heimat":"#6b7280","pdh":"#b45309" })[id] || '#6b7280'; }
     function pMark(id,name){
       const logo = partyLogos[id];
       if (logo) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
@@ -275,7 +289,7 @@ const payload = {
       if(index < 0) index = 0;
       if(index >= qs.length){ showDone(); return; }
       const q = qs[index];
-      topicEl.textContent = q.topicLabel || q.topic || 'Thema';
+      topicEl.textContent = q.topicLabel || topicLabels[q.topic] || q.topic || 'Thema';
       thesisEl.textContent = q.text || '';
       const current = answers[q.id];
       answerBtns.forEach((btn) => {
@@ -298,7 +312,7 @@ const payload = {
       quizEl.hidden = true;
       startEl.hidden = true;
       doneEl.hidden = false;
-      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt die Auswertung ansehen oder neu starten.';
+      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt die Auswertung ansehen oder deine Antworten ändern.';
       updateProgress();
       saveState();
     }
@@ -327,13 +341,14 @@ const payload = {
       renderQuestion();
     }
 
-    function compute(){
+    function computeScore(){
       const qs = activeQuestions();
       const maxDistPerQ = 4;
       const stanceToNum = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
       const scores = (compass.parties || []).map((p) => {
         let distance = 0, maxDistance = 0, compared = 0, missingCount = 0, weighted = 0;
         const details = [];
+        const byTopic = {};
         for (const q of qs) {
           const a = answers[q.id];
           if (!a || a.value === undefined) continue;
@@ -345,58 +360,81 @@ const payload = {
           const stance = pos?.stance || 'keine_aussage';
           const partyVal = Object.prototype.hasOwnProperty.call(stanceToNum, stance) ? stanceToNum[stance] : null;
           const hasSource = !!(pos && pos.sourceUrl);
+          const topic = q.topic || 'sonstiges';
+          if (!byTopic[topic]) byTopic[topic] = { compared: 0, distance: 0, maxDistance: 0, missing: 0 };
           if (partyVal === null || !hasSource) {
             missingCount += 1;
-            details.push({ qid:q.id, question:q.text, kind:'missing', user:userVal, weight:w, partyLabel: stanceLabel(stance), rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
+            byTopic[topic].missing += 1;
+            details.push({ qid:q.id, topic, question:q.text, kind:'missing', user:userVal, weight:w, partyLabel: stanceLabel(stance), rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
             continue;
           }
           const d = Math.abs(userVal - partyVal);
           distance += d * w;
           maxDistance += maxDistPerQ * w;
           compared += 1;
+          byTopic[topic].compared += 1;
+          byTopic[topic].distance += d * w;
+          byTopic[topic].maxDistance += maxDistPerQ * w;
           let kind = 'neutral';
           if (d <= 1) kind = 'agree';
           else if (d >= 3) kind = 'disagree';
-          details.push({ qid:q.id, question:q.text, kind, user:userVal, party:partyVal, partyLabel: stanceLabel(stance), weight:w, rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
+          details.push({ qid:q.id, topic, question:q.text, kind, user:userVal, party:partyVal, partyLabel: stanceLabel(stance), weight:w, rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
         }
         const match = maxDistance > 0 ? (1 - (distance / maxDistance)) : 0;
-        return { id:p.id, name:p.name, match, pct: Math.round(match * 100), compared, maxDistance, missingCount, weighted, details };
+        const topicProfile = Object.fromEntries(Object.entries(byTopic).map(([topic, t]) => [topic, {
+          compared: t.compared, missing: t.missing,
+          pct: t.maxDistance > 0 ? Math.round((1 - (t.distance / t.maxDistance)) * 100) : null
+        }]));
+        return { id:p.id, name:p.name, match, pct: Math.round(match * 100), compared, maxDistance, missingCount, weighted, details, topicProfile };
       });
       const answeredCount = qs.filter((q) => answers[q.id] && answers[q.id].value !== undefined).length;
-      render(scores, answeredCount);
-      results?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return { answeredCount, scores: [...scores].sort((a,b) => b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name,'de')) };
     }
 
-    function render(scores, answeredCount) {
+    function renderResult(out) {
+      const { answeredCount, scores } = out;
       if (!answeredCount) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>'; return; }
       if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbaren Parteipositionen für die beantworteten Thesen.</p>'; return; }
       const anyCompared = scores.some((s) => s.compared > 0);
-      const sorted = [...scores].sort((a,b) => b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name,'de'));
-      const coverageNote = !anyCompared ? '<div class="notice" style="margin-bottom:12px;"><strong>Transparenter Stand:</strong> Für die gewählten Thesen sind im Datensatz noch keine themenspezifisch zugeordneten Partei-Positionen hinterlegt (alle als „keine Aussage im Programm“ markiert). Die Thesen und Programmquellen sind hinterlegt; die Zuordnung wird nur mit belegten Aussagen ergänzt.</div>' : '';
-      results.innerHTML = coverageNote + sorted.map((s, idx) => {
+      const coverageNote = !anyCompared
+        ? '<div class="notice" style="margin-bottom:12px;"><strong>Transparenter Stand:</strong> Für die gewählten Thesen sind im Datensatz derzeit keine themenspezifisch zugeordneten Partei-Positionen hinterlegt (alle als „keine Aussage im Programm“ markiert). Die Berechnung funktioniert, aber ohne zugeordnete Stances gibt es keine inhaltliche Übereinstimmung zu berechnen. Quellen/Thesen bleiben sichtbar.</div>'
+        : '<div class="notice" style="margin-bottom:12px;"><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten und nur der belegten Parteipositionen.</div>';
+
+      results.innerHTML = coverageNote + scores.map((s, idx) => {
         const agree = s.details.filter((d) => d.kind === 'agree');
         const disagree = s.details.filter((d) => d.kind === 'disagree');
         const missing = s.details.filter((d) => d.kind === 'missing');
         const neutral = s.details.filter((d) => d.kind === 'neutral');
+        const comparable = s.compared + s.missingCount;
+        const missingShare = comparable > 0 ? Math.round((s.missingCount / comparable) * 100) : 0;
         const detailRow = (d) => `
           <li class="compass-detail-item">
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight>1 ? ' (doppelt gewichtet)' : ''}</div>
-            <div class="small muted">Partei: ${esc(d.partyLabel)}${d.rationale ? ' - ' + esc(d.rationale) : ''}</div>
-            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')} ${d.sourcePage ? `(Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+            <div class="small muted">Partei: ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
+            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
           </li>`;
         const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
+        const topicRows = Object.entries(s.topicProfile || {}).map(([topic, t]) => {
+          const label = topicLabels[topic] || topic;
+          const pct = t.pct === null ? 0 : t.pct;
+          const note = t.pct === null ? 'keine vergleichbare Aussage' : (pct + ' %');
+          return `<div class="wk-topic-row"><span class="small wk-topic-name">${esc(label)}</span><div class="result-bar-track" aria-hidden="true"><i style="--bar:${pct}%;--bar-color:${pColor(s.id)}"></i></div><span class="small muted wk-topic-val">${esc(note)}</span></div>`;
+        }).join('');
+
         return `
         <div class="card compass-result-card">
           <div class="compass-result-head">
-            <div style="display:flex;align-items:center;gap:10px;">${pMark(s.id, s.name)}<div><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
-            <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + '% Übereinstimmung' : 'Nicht vergleichbar'}</span>
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">${pMark(s.id, s.name)}<div style="min-width:0;"><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
+            <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar'}</span>
           </div>
           <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
-          <p class="small muted compass-result-note">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte Parteiposition zu den beantworteten Thesen im Datensatz.`} ${s.missingCount} ohne belegte Parteiaussage.${s.weighted ? ' Doppelt gewichtete Thesen wurden berücksichtigt.' : ''}</p>
+          <p class="small muted compass-result-note">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Doppelt gewichtete Thesen berücksichtigt.' : ''}</p>
+
           <details class="details compass-result-details">
-            <summary>Hier stimmt ihr überein / nicht überein</summary>
+            <summary>Themenprofil & Belege</summary>
             <div class="compass-result-body">
+              ${topicRows ? `<div class="compass-detail-group"><h3>Themenprofil (Übereinstimmung je Thema)</h3><div class="wk-topic-profile">${topicRows}</div></div>` : ''}
               ${section('Stimmt eher überein', agree)}
               ${section('Stimmt eher nicht überein', disagree)}
               ${section('Neutral / differenziert', neutral)}
@@ -406,6 +444,56 @@ const payload = {
           </details>
         </div>`;
       }).join('');
+    }
+
+    function compute(){
+      lastResult = computeScore();
+      renderResult(lastResult);
+      saveState();
+      results?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyResult(){
+      if (!lastResult) lastResult = computeScore();
+      const { answeredCount, scores } = lastResult;
+      const lines = [
+        'Wahlkompass (Abwägen) – Ergebnis (keine Wahlempfehlung)',
+        'Beantwortete Thesen: ' + answeredCount,
+        '',
+        ...scores.map((s, i) => (i+1) + '. ' + s.name + ': ' + (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar') + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')'),
+        '',
+        'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
+      ];
+      const text = lines.join('\n');
+      navigator.clipboard?.writeText(text).then(() => {
+        if (copyStatus) { copyStatus.textContent = 'Kopiert.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
+      }).catch(() => {
+        if (copyStatus) { copyStatus.textContent = 'Kopieren nicht möglich.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
+      });
+    }
+
+    function restartAll(){
+      answers = {};
+      index = 0;
+      lastResult = null;
+      saveState();
+      startEl.hidden = false;
+      quizEl.hidden = true;
+      doneEl.hidden = true;
+      results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>';
+      if (copyStatus) copyStatus.textContent = '';
+      window.scrollTo({ top: startEl.offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function editAnswers(){
+      // back to quiz at current/last position, keep answers
+      const qs = activeQuestions();
+      if (index >= qs.length) index = Math.max(0, qs.length - 1);
+      startEl.hidden = true;
+      doneEl.hidden = true;
+      quizEl.hidden = false;
+      renderQuestion();
+      quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     // mode selection
@@ -427,16 +515,10 @@ const payload = {
       quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     showResultsBtn?.addEventListener('click', compute);
-    restartBtn?.addEventListener('click', () => {
-      answers = {};
-      index = 0;
-      saveState();
-      startEl.hidden = false;
-      quizEl.hidden = true;
-      doneEl.hidden = true;
-      results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>';
-      window.scrollTo({ top: startEl.offsetTop - 20, behavior: 'smooth' });
-    });
+    restartBtn?.addEventListener('click', restartAll);
+    restartBtn2?.addEventListener('click', restartAll);
+    editBtn?.addEventListener('click', editAnswers);
+    copyBtn?.addEventListener('click', copyResult);
 
     answerBtns.forEach((btn) => btn.addEventListener('click', () => answer(btn.getAttribute('data-answer'))));
     skipBtn?.addEventListener('click', skip);
