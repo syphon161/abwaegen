@@ -2,27 +2,26 @@
 import Base from "../layouts/Base.astro";
 import parties from "../data/parties.json";
 import btw from "../data/btw2025.json";
+import landtagswahlen from "../data/landtagswahlen.json";
+import regierungen from "../data/taten/regierungsbeteiligungen.json";
 
 const btwLabel = (id) => {
+  const national = btw.national || {};
   if (id === "cdu-csu") {
-    const v = btw.national?.["CDU/CSU"];
-    return (typeof v === "number") ? v.toFixed(1).replace(".", ",") + " % (BTW 2025)" : "nicht angegeben";
+    const v = national["CDU/CSU"] ?? ((national.CDU||0) + (national.CSU||0));
+    return (typeof v === "number" && v > 0) ? v.toFixed(1).replace(".", ",") + " %" : "nicht angegeben";
   }
   const map = {"spd":"SPD","gruene":"Grüne","fdp":"FDP","linke":"Die Linke","afd":"AfD","bsw":"BSW","freie-waehler":"Freie Wähler","volt":"Volt","tierschutzpartei":"Tierschutzpartei","die-partei":"Die PARTEI","oedp":"ÖDP","piraten":"Piraten","die-heimat":"Die Heimat","dkp":"DKP"};
   const key = map[id];
-  const v = key ? btw.national?.[key] : null;
-  if (typeof v === "number") return v.toFixed(1).replace(".", ",") + " % (BTW 2025)";
+  const v = key ? national[key] : null;
+  if (typeof v === "number") return v.toFixed(1).replace(".", ",") + " %";
   return "nicht angegeben";
 };
 
-const landtagStatus = (p) => {
-  // factual: show whether any state election result data exists in btw2025 states (BTW is Bundestag; Landtage via /wahlen)
-  return "Landtagsdaten: siehe Wahlen";
-};
 const MONO = {
-  "cdu-csu": "CDU",
+  "cdu-csu": "CDU/CSU",
   "spd": "SPD",
-  "gruene": "GRÜ",
+  "gruene": "GRÜNE",
   "fdp": "FDP",
   "linke": "LINKE",
   "afd": "AfD",
@@ -37,47 +36,186 @@ const MONO = {
   "dkp": "DKP",
 };
 const monogram = (p) => MONO[p.id] || (p.short || p.name || "").trim().slice(0,4).toUpperCase();
+
+function partyMatch(partyName, partyId) {
+  const n = String(partyName || '').trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/'/g,'');
+  const map = {
+    'spd': ['spd'],
+    'cdu-csu': ['cdu','csu','cdu/csu'],
+    'gruene': ['gruene','grune','grne','b90/gruene','b90/grune','buendnis 90/die gruenen','bundnis 90/die grunen','die gruenen','die grunen','bündnis 90/die grünen'],
+    'fdp': ['fdp'],
+    'linke': ['die linke','dielinke','linke'],
+    'afd': ['afd'],
+    'bsw': ['bsw'],
+    'freie-waehler': ['freie waehler','freie wahler','fw','freie wähler'],
+    'tierschutzpartei': ['tierschutzpartei','tierschutz hier!','tierschutz'],
+    'volt': ['volt','volt deutschland'],
+    'oedp': ['oedp','odp','ödp'],
+    'piraten': ['piraten','piratenpartei'],
+    'die-partei': ['die partei'],
+    'bp': ['bp','bayernpartei']
+  };
+  const keys = map[partyId] || [partyId];
+  return keys.some(k => n === k || n.replace(/[^a-z0-9\/ ]/g,'') === k);
+}
+
+const bundestagIds = new Set(['cdu-csu','spd','gruene','linke','afd']);
+const federalGovIds = new Set((regierungen.items||[]).filter(x => x.level === 'Bund' && !x.periodEnd).map(x => {
+  const n = String(x.party||'');
+  if (/CDU|CSU/i.test(n)) return 'cdu-csu';
+  if (/SPD/i.test(n)) return 'spd';
+  if (/Gr(ü|u|ne)/i.test(n)) return 'gruene';
+  return n.toLowerCase();
+}));
+
+const inLandtag = (id) => (landtagswahlen||[]).some(l => (l.lastElection?.parties||[]).some(p => partyMatch(p.name,id) && (p.seats ?? 0) > 0 || partyMatch(p.name,id) && (p.sharePct ?? 0) > 0));
+const inStateGov = (id) => (landtagswahlen||[]).some(l => (l.government?.parties||[]).some(n => partyMatch(n,id)));
+
+const enriched = (parties||[]).map((p) => {
+  const bundestag = bundestagIds.has(p.id);
+  const landtag = inLandtag(p.id);
+  const regierung = federalGovIds.has(p.id) || inStateGov(p.id);
+  return { ...p, _btw: btwLabel(p.id), _bundestag: bundestag, _landtag: landtag, _regierung: regierung };
+});
+
+const byName = (a,b) => a.name.localeCompare(b.name, 'de');
+const inBundestag = enriched.filter(p => p._bundestag).sort(byName);
+const others = enriched.filter(p => !p._bundestag).sort(byName);
 ---
-<Base title="Parteien - Abwägen" description="15 Parteien im gleichen Raster: Überblick, Programm nach Themen, Wahlergebnisse und Bilanz." active="parteien">
+<Base title="Parteien - Abwägen" description="Parteien im gleichen Raster: Überblick, Programm nach Themen, Wahlergebnisse und Bilanz. Neutral und quellenbasiert." active="parteien">
   <section class="page-hero">
-    <p class="kicker">GLEICHE REGELN</p>
-    <h1>Parteien. Gleiches Raster.</h1>
-    <p class="dek">Alle Parteien werden nach demselben Schema dargestellt. Keine Empfehlung, keine Rangfolge. Quellen und Lücken sind sichtbar.</p>
+    <p class="kicker">Parteien</p>
+    <h1>Alle Parteien im gleichen Raster.</h1>
+    <p class="dek">Gleiche Felder, gleiche Reihenfolge, gleiche Darstellung. Keine Empfehlung, keine Rangfolge. Quellen und Lücken sind sichtbar.</p>
     <div class="page-meta">
-      <span class="badge">{parties.length} Parteien</span>
-      <span class="badge">Gleiches Layout</span>
-      <a class="chip-link" href="/vergleich/">Vergleich öffnen</a>
+      <span class="badge">{enriched.length} Parteien</span>
+      <span class="badge">Alphabetisch innerhalb der Gruppen</span>
+      <a class="action-primary" href="/vergleich/" style="margin-left:auto;">
+        Parteien vergleichen
+        <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
     </div>
   </section>
 
   <section class="content" aria-labelledby="parteien-ueberblick">
-    <div class="section-index"><span>Überblick</span><span>Alle Parteien</span></div>
-    <h2 class="section-heading" id="parteien-ueberblick">Alle Parteien im Überblick</h2>
-    <p class="section-lead">Wähle eine Partei für Überblick, Programmauszüge nach Themen, Wahlergebnisse und Bilanz.</p>
-    <div class="party-grid">
-      {parties.map((p) => (
-        <a class="party-card" href={`/parteien/${p.id}/`}>
-          <div class="party-card-top">
-            <span class="party-monogram" aria-hidden="true">{monogram(p)}</span>
-            <span class="party-card-arrow" aria-hidden="true">
-              <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </div>
-          <h2 class="party-card-name">{p.name}</h2>
-          <p class="party-card-summary">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
-          <div class="party-card-meta">
-            <span class="badge">{p.bundestagStatus || ("Bundestag: " + btwLabel(p.id))}</span>
-            <span class="small muted">Landtage: Details auf der Parteiseite</span>
-          </div>
-        </a>
-      ))}
+    <div class="section-index"><span>Überblick</span><span>Suche und Filter</span></div>
+    <h2 class="section-heading" id="parteien-ueberblick">Parteien finden</h2>
+    <div class="party-toolbar">
+      <label class="party-search">
+        <span>Suche</span>
+        <input id="party-search" class="map-select" type="search" placeholder="Name oder Kurzname …" autocomplete="off" />
+      </label>
+      <div class="party-filters" aria-label="Filter">
+        <button type="button" class="chip-link party-filter is-active" data-party-filter="all" aria-pressed="true">Alle</button>
+        <button type="button" class="chip-link party-filter" data-party-filter="bundestag" aria-pressed="false">Im Bundestag</button>
+        <button type="button" class="chip-link party-filter" data-party-filter="landtag" aria-pressed="false">In Landtagen</button>
+        <button type="button" class="chip-link party-filter" data-party-filter="regierung" aria-pressed="false">In Regierung</button>
+      </div>
+      <p class="small muted" id="party-count" aria-live="polite">{enriched.length} Parteien</p>
     </div>
+
+    <div class="party-group" data-party-group="bundestag">
+      <div class="party-group-head">
+        <h3>Im Bundestag vertreten</h3>
+        <p class="small muted">Fraktionen/Gruppen im 21. Deutschen Bundestag (Bundestagswahl 2025, amtliches Endergebnis).</p>
+      </div>
+      <div class="party-grid">
+        {inBundestag.map((p) => (
+          <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
+            <div class="party-card-top">
+              <span class="party-logo" aria-hidden="true"><span class="party-logo-text">{monogram(p)}</span></span>
+              <span class="party-card-arrow" aria-hidden="true">
+                <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+            <h3 class="party-card-name">{p.name}</h3>
+            <p class="party-card-summary">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
+            <div class="party-card-chips">
+              {p._bundestag && <span class="badge">Im Bundestag</span>}
+              {p._landtag && <span class="badge">In Landtagen</span>}
+              {p._regierung && <span class="badge">In Regierung</span>}
+            </div>
+            <p class="party-card-result"><span class="muted">BTW 2025 (Zweitstimme):</span> <strong>{p._btw}</strong></p>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="party-group" data-party-group="weitere" style="margin-top:28px;">
+      <div class="party-group-head">
+        <h3>Weitere Parteien</h3>
+        <p class="small muted">Weitere Parteien im gleichen Raster. Angaben nur mit Quelle; fehlende Werte sind als Lücke markiert.</p>
+      </div>
+      <div class="party-grid">
+        {others.map((p) => (
+          <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
+            <div class="party-card-top">
+              <span class="party-logo" aria-hidden="true"><span class="party-logo-text">{monogram(p)}</span></span>
+              <span class="party-card-arrow" aria-hidden="true">
+                <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+            <h3 class="party-card-name">{p.name}</h3>
+            <p class="party-card-summary">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
+            <div class="party-card-chips">
+              {p._bundestag && <span class="badge">Im Bundestag</span>}
+              {p._landtag && <span class="badge">In Landtagen</span>}
+              {p._regierung && <span class="badge">In Regierung</span>}
+              {!p._bundestag && !p._landtag && !p._regierung && <span class="badge" style="opacity:.75;">Keine Mandatsdaten im Datensatz</span>}
+            </div>
+            <p class="party-card-result"><span class="muted">BTW 2025 (Zweitstimme):</span> <strong>{p._btw}</strong></p>
+          </a>
+        ))}
+      </div>
+    </div>
+    <p class="small muted" id="party-empty" hidden>Keine Partei passt zu Suche/Filter.</p>
   </section>
 
   <section class="content" aria-labelledby="landesebene-hinweis">
     <div class="section-index"><span>Landesebene</span><span>Einmal zentral</span></div>
     <h2 class="section-heading" id="landesebene-hinweis">Landtagswahlen und Landesebene</h2>
-    <p class="section-lead">Die bundeslandbezogene Landtagswahl-Tabelle ist für alle gleich und wird zentral auf der Wahl-Seite gezeigt.</p>
+    <p class="section-lead">Landtagswahl-Ergebnisse sind für alle Bundesländer zentral auf der Wahl-Seite dargestellt.</p>
     <a class="action-secondary" href="/wahlen/">Zu den Wahlen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
   </section>
+
+  <script is:inline>
+    (function(){
+      var search = document.getElementById('party-search');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-party-filter]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-party-card]'));
+      var count = document.getElementById('party-count');
+      var empty = document.getElementById('party-empty');
+      if(!cards.length) return;
+      var active = 'all';
+      function apply(){
+        var q = (search && search.value || '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function(card){
+          var name = card.getAttribute('data-name') || '';
+          var okFilter = active === 'all'
+            || (active === 'bundestag' && card.getAttribute('data-bundestag') === '1')
+            || (active === 'landtag' && card.getAttribute('data-landtag') === '1')
+            || (active === 'regierung' && card.getAttribute('data-regierung') === '1');
+          var okSearch = !q || name.indexOf(q) !== -1;
+          var ok = okFilter && okSearch;
+          card.hidden = !ok;
+          if(ok) visible++;
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-party-group]')).forEach(function(g){
+          var any = g.querySelectorAll('[data-party-card]:not([hidden])').length;
+          g.hidden = any === 0;
+        });
+        if(count) count.textContent = visible + ' Parteien';
+        if(empty) empty.hidden = visible !== 0;
+      }
+      buttons.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          active = btn.getAttribute('data-party-filter') || 'all';
+          buttons.forEach(function(b){ var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          apply();
+        });
+      });
+      if(search) search.addEventListener('input', apply);
+    })();
+  </script>
 </Base>
