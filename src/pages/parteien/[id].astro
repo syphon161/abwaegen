@@ -17,7 +17,7 @@ export function getStaticPaths() {
 
 const { party: p } = Astro.props;
 const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"]};
-const noData = "nicht angegeben";
+const noData = "–";
 function btwFor(id) {
   if (id === "cdu-csu") {
     const v = btw.national?.["CDU/CSU"];
@@ -168,7 +168,7 @@ const topVotes = fraction ? voteItems.slice(0,8).map(v => {
   const fr = (v.factions||[]).find(f=>f.fraction===fraction);
   return { title: v.title, date: v.date, result: v.result, source: v.source, majority: fr?.majority || null, counts: fr?.counts || null };
 }) : [];
-const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)', abstain:'Enthalten (Mehrheit)', no_show:'Überwiegend nicht beteiligt', other:'nicht angegeben'}[m] || 'nicht angegeben');
+const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)', abstain:'Enthalten (Mehrheit)', no_show:'Überwiegend nicht beteiligt'}[m] || 'ohne klare Mehrheit');
 const partyPromises = (versprechenData?.items || []).filter((it) => (it.parties||[]).some((name) => name === p.name || (p.id==='cdu-csu' && (name==='CDU/CSU'||name==='CDU'||name==='CSU')) || (p.id==='gruene' && /Gr(ü|u)ne/i.test(name))));
 const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] = (acc[it.status]||0)+1; return acc; }, {});
 ---
@@ -240,7 +240,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                                 <summary>Landesregierungen ({f.govDetails.states.length})</summary>
                                 <ul class="list-clean small" style="margin-top:8px;">
                                   {f.govDetails.states.map((x) => (
-                                    <li><strong>{x.state}</strong>: {x.coalition || 'Koalition nicht angegeben'} · {x.sourceUrl ? <a class="inline" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">{x.sourceLabel || 'Quelle'}</a> : ''}{x.sourceDate ? <span class="muted"> ({x.sourceDate})</span> : ''}</li>
+                                    <li><strong>{x.state}</strong>{x.coalition ? ': ' + x.coalition : ''} · {x.sourceUrl ? <a class="inline" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">{x.sourceLabel || 'Quelle'}</a> : ''}{x.sourceDate ? <span class="muted"> ({x.sourceDate})</span> : ''}</li>
                                   ))}
                                 </ul>
                               </details>
@@ -346,7 +346,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
               const isMissing = row.t?.status === 'Nicht behandelt' || st.length === 0;
               const finance = row.t?.finance || null;
               const hasAmount = !!(finance && finance.amount && String(finance.amount).trim());
-              const financeStatus = finance?.status || 'nicht beziffert';
+              const financeStatus = finance?.status || '';
               return (
                 <article class="card topic-card" id={'topic-' + row.id} data-topic-card={row.id} data-topic-missing={isMissing ? '1' : '0'}>
                   <details class="topic-details" open={!isMissing}>
@@ -357,13 +357,12 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       </span>
                       <span class="topic-summary-right">
                         {hasAmount ? <span class="badge ok">Finanzierung: {finance.amount}</span> : null}
-                        {!hasAmount && financeStatus === 'teilweise beziffert' ? <span class="badge">Finanzierung: teilweise beziffert</span> : null}
                       </span>
                     </summary>
 
                     <div class="topic-body">
                       {isMissing ? (
-                        <p class="small muted" style="margin:0;">Im extrahierten Programmtext nicht als eigener Themenabschnitt belegt (Stand: {prog?.retrievedAt || p.sourceDate || 'nicht angegeben'}).</p>
+                        <p class="small muted" style="margin:0;">Im extrahierten Programmtext nicht als eigener Themenabschnitt belegt.{prog?.retrievedAt || p.sourceDate ? <span> (Stand: {prog?.retrievedAt || p.sourceDate})</span> : null}</p>
                       ) : (
                         <div class="topic-statements">
                           {st.map((stmt) => {
@@ -383,10 +382,10 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         </div>
                       )}
 
-                      {!isMissing && finance ? (
+                      {!isMissing && hasAmount ? (
                         <div class="topic-finance">
-                          <p class="small" style="margin:0;"><strong>Finanzierung:</strong> {financeStatus}{finance.amount ? ' · ' + finance.amount : ''}{finance.timeframe ? ' · ' + finance.timeframe : ''}</p>
-                          <p class="small muted" style="margin:6px 0 0 0;">Gegenfinanzierung: {finance.counterfinancing || 'nicht belegt'}</p>
+                          <p class="small" style="margin:0;"><strong>Finanzierung:</strong> {finance.amount}{finance.timeframe ? ' · ' + finance.timeframe : ''}</p>
+                          {finance.counterfinancing && finance.counterfinancing !== 'nicht belegt' && finance.counterfinancing !== 'Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)' ? <p class="small muted" style="margin:6px 0 0 0;">Gegenfinanzierung: {finance.counterfinancing}</p> : null}
                           {finance.note ? <p class="small muted" style="margin:6px 0 0 0;">{finance.note}</p> : null}
                           {finance.source ? <p class="small muted" style="margin:6px 0 0 0;">Quelle: <a class="inline" href={finance.source} target="_blank" rel="noopener noreferrer">Programmauszug</a>{finance.sourceDate ? ' (' + finance.sourceDate + ')' : ''}</p> : null}
                         </div>
@@ -494,10 +493,10 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                     <div class="gov-timeline-dot" aria-hidden="true"></div>
                     <div class="gov-timeline-body">
                       <div class="gov-timeline-head">
-                        <strong>{g.body || 'Gremium nicht angegeben'}</strong>
+                        <strong>{g.body || 'Gremium'}</strong>
                         <span class="badge">{g.level || 'Ebene offen'}</span>
                       </div>
-                      <p class="small" style="margin:4px 0 0 0;">{g.role || 'Rolle nicht angegeben'} · {g.periodStart || 'Beginn offen'} – {g.periodEnd || 'heute'}</p>
+                      <p class="small" style="margin:4px 0 0 0;">{[g.role, (g.periodStart || 'Beginn offen') + ' – ' + (g.periodEnd || 'heute')].filter(Boolean).join(' · ')}</p>
                       <p class="small muted" style="margin:4px 0 0 0;">
                         Quelle: {g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">Noch keine Daten</span>}
                         {g.source?.date ? <span> ({g.source.date})</span> : ''}

@@ -1,26 +1,19 @@
 ---
-interface Props {
-  finance?: any;
-  compact?: boolean;
-}
 const { finance, compact = false } = Astro.props;
-const status = finance?.status || "nicht beziffert";
-const label = status === "beziffert" ? "Beziffert" : status === "teilweise beziffert" ? "Teilweise beziffert" : "Nicht beziffert";
-const cls = status === "beziffert" ? "finance-ok" : status === "teilweise beziffert" ? "finance-mid" : "finance-no";
+const f = finance || {};
+const hasAmount = !!(f.amount && String(f.amount).trim());
 ---
-<div class:list={["finance-block", cls, compact && "finance-block-compact"]}>
+{hasAmount && (
+<div class={"finance-block" + (compact ? " finance-block-compact" : "")} aria-label="Finanzierung">
   <div class="finance-head">
     <span class="finance-kicker">Finanzierung</span>
-    <span class:list={["badge", status !== "beziffert" && "warn"]}>{label}</span>
+    <span class="badge ok">{f.amount}</span>
   </div>
   <dl class="finance-dl">
-    <div><dt>Betrag</dt><dd>{finance?.amount || "nicht angegeben"}</dd></div>
-    <div><dt>Zeitraum</dt><dd>{finance?.timeframe || "nicht angegeben"}</dd></div>
-    <div><dt>Gegenfinanzierung (laut Programm)</dt><dd>{finance?.counterfinancing || "nicht belegt"}</dd></div>
-    <div><dt>Quelle</dt><dd>
-      {finance?.source ? <a class="inline" href={finance.source} target="_blank" rel="noopener noreferrer">Programmquelle</a> : <span class="muted">nicht angegeben</span>}
-      {finance?.sourceDate ? <span class="small muted"> ({finance.sourceDate})</span> : null}
-    </dd></div>
+    {f.timeframe ? <div><dt>Zeitraum</dt><dd>{f.timeframe}</dd></div> : null}
+    {f.counterfinancing && !String(f.counterfinancing).startsWith('Nicht im Programm ausgewiesen') && f.counterfinancing !== 'nicht belegt' ? <div><dt>Gegenfinanzierung (laut Programm)</dt><dd>{f.counterfinancing}</dd></div> : null}
+    {f.source ? <div><dt>Quelle</dt><dd><a class="inline" href={f.source} target="_blank" rel="noopener noreferrer">Programmquelle</a>{f.sourceDate ? <span class="small muted"> ({f.sourceDate})</span> : null}</dd></div> : null}
   </dl>
-  {finance?.note ? <p class="small muted finance-note">{finance.note}</p> : null}
+  {f.note ? <p class="small muted finance-note">{f.note}</p> : null}
 </div>
+)}

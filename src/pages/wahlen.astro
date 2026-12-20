@@ -172,7 +172,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
                             <h3 class="timeline-title">{e.name}</h3>
                             <p class="small muted" style="margin:4px 0 0 0;">{e.notes || ''}</p>
                             <p class="small" style="margin:6px 0 0 0;">
-                              {e.source?.url ? <a class="inline" href={e.source.url} rel="noopener noreferrer" target="_blank">Quelle: {e.source.label}</a> : <span class="muted">Quelle: nicht angegeben</span>}
+                              {e.source?.url ? <a class="inline" href={e.source.url} rel="noopener noreferrer" target="_blank">Quelle: {e.source.label}</a> : null}
                             </p>
                           </div>
                         </article>
@@ -259,7 +259,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
                     </div>
                     <div class="result-card-badges">
                       <span class="badge">{r.status || 'Amtliches Endergebnis'}</span>
-                      {typeof r.turnoutPct === 'number' ? <span class="badge">Wahlbeteiligung {r.turnoutPct.toFixed(1).replace('.', ',')} %</span> : <span class="badge warn">Wahlbeteiligung: nicht angegeben</span>}
+                      {typeof r.turnoutPct === 'number' ? <span class="badge">Wahlbeteiligung {r.turnoutPct.toFixed(1).replace('.', ',')} %</span> : null}
                     </div>
                   </div>
 
@@ -293,7 +293,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
                   ) : null}
 
                   <p class="small muted" style="margin-top:10px;">
-                    Quelle: {r.sourceUrl ? <a class="inline" href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.sourceLabel || 'Amtliche Quelle'}</a> : <span>nicht angegeben</span>}
+                    Quelle: {r.sourceUrl ? <a class="inline" href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.sourceLabel || 'Amtliche Quelle'}</a> : <span class="muted">–</span>}
                     {r.sourceDate ? <span> (abgerufen/Stand {r.sourceDate})</span> : ''}
                   </p>
                   {r.note ? <p class="small muted" style="margin-top:4px;">Hinweis: {r.note}</p> : null}
