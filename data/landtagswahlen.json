@@ -1,6 +1,13 @@
 [
   {
+    "id": "landtag-baden-wuerttemberg",
     "state": "Baden-Württemberg",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html",
+    "nextDate": null,
+    "nextStatus": null,
+    "nextName": "Landtagswahl Baden-Württemberg 2026",
+    "nextSourceLabel": "Bundeswahlleiterin / Landeswahlleitung Baden-Württemberg",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html",
     "date": "2026-03-08",
     "name": "Landtagswahl Baden-Württemberg 2026",
     "sourceLabel": "Bundeswahlleiterin / Landeswahlleitung Baden-Württemberg",
@@ -17,10 +24,75 @@
       "sourceUrl": "https://www.baden-wuerttemberg.de/de/regierung/koalitionsvertrag-fuer-baden-wuerttemberg",
       "sourceDate": "2026-12-19",
       "note": "Koalitionsvertrag 2026-2031; Ministerpräsident laut offizieller Landesregierungsseite."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Baden-Württemberg 2026",
+      "date": "2026-03-08",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 69.6,
+      "seatsTotal": 157,
+      "parties": [
+        {
+          "name": "GRÜNE",
+          "sharePct": 30.2,
+          "seats": 56
+        },
+        {
+          "name": "CDU",
+          "sharePct": 29.7,
+          "seats": 56
+        },
+        {
+          "name": "AfD",
+          "sharePct": 18.8,
+          "seats": 35
+        },
+        {
+          "name": "SPD",
+          "sharePct": 5.5,
+          "seats": 10
+        },
+        {
+          "name": "Die Linke",
+          "sharePct": 4.4,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 4.4,
+          "seats": null
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 1.9,
+          "seats": null
+        },
+        {
+          "name": "BSW",
+          "sharePct": 1.4,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 3.7,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-8.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-bayern",
     "state": "Bayern",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": null,
+    "nextStatus": "voraussichtlich (Herbst 2028)",
+    "nextName": "Landtagswahl Bayern (voraussichtlich Herbst 2028)",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": null,
     "name": "Landtagswahl Bayern (voraussichtlich Herbst 2028)",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -37,10 +109,75 @@
       "sourceUrl": "https://www.bayern.de/staatsregierung/koalitionsvertrag-2023-2028/",
       "sourceDate": "2026-12-19",
       "note": "Koalition laut offizieller Staatsregierungsseite (Koalitionsvertrag 2023-2028)."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Bayern (voraussichtlich Herbst 2028)",
+      "date": "2023-10-08",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 73.1,
+      "seatsTotal": 203,
+      "parties": [
+        {
+          "name": "CSU",
+          "sharePct": 37,
+          "seats": 85
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 15.8,
+          "seats": 37
+        },
+        {
+          "name": "AfD",
+          "sharePct": 14.6,
+          "seats": 32
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 14.4,
+          "seats": 32
+        },
+        {
+          "name": "SPD",
+          "sharePct": 8.4,
+          "seats": 17
+        },
+        {
+          "name": "FDP",
+          "sharePct": 3,
+          "seats": null
+        },
+        {
+          "name": "ÖDP",
+          "sharePct": 1.8,
+          "seats": null
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 1.5,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 3.4,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-9.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": "Bayern: Gesamtstimmen (Erst- und Zweitstimmen) laut Bundeswahlleiterin."
     }
   },
   {
+    "id": "landtag-berlin",
     "state": "Berlin",
+    "officialUrl": "https://www.berlin.de/wahlen/pressemitteilungen/2026/pressemitteilung.1723954.php",
+    "nextDate": null,
+    "nextStatus": null,
+    "nextName": "Abgeordnetenhauswahl Berlin 2026",
+    "nextSourceLabel": "Landeswahlleiterin Berlin",
+    "nextSourceUrl": "https://www.berlin.de/wahlen/pressemitteilungen/2026/pressemitteilung.1723954.php",
     "date": "2026-09-20",
     "name": "Abgeordnetenhauswahl Berlin 2026",
     "sourceLabel": "Landeswahlleiterin Berlin",
@@ -57,10 +194,80 @@
       "sourceUrl": "https://www.berlin.de/rbmskzl/politik/senat/senatsmitglieder/",
       "sourceDate": "2026-12-19",
       "note": "Zusammensetzung und Senatsmitglieder laut offizieller Senatsseite."
+    },
+    "lastElection": {
+      "name": "Abgeordnetenhauswahl Berlin 2026",
+      "date": "2026-09-20",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 74.2,
+      "seatsTotal": 153,
+      "parties": [
+        {
+          "name": "Die Linke",
+          "sharePct": 25.7,
+          "seats": 45
+        },
+        {
+          "name": "CDU",
+          "sharePct": 18.8,
+          "seats": 33
+        },
+        {
+          "name": "AfD",
+          "sharePct": 16.3,
+          "seats": 29
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 14.3,
+          "seats": 25
+        },
+        {
+          "name": "SPD",
+          "sharePct": 12.1,
+          "seats": 21
+        },
+        {
+          "name": "BSW",
+          "sharePct": 4.7,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 2.5,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 2.1,
+          "seats": null
+        },
+        {
+          "name": "Volt",
+          "sharePct": 2.1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 1.3,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-11.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-brandenburg",
     "state": "Brandenburg",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": null,
+    "nextStatus": "voraussichtlich (Herbst 2029)",
+    "nextName": "Landtagswahl Brandenburg (voraussichtlich Herbst 2029)",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": null,
     "name": "Landtagswahl Brandenburg (voraussichtlich Herbst 2029)",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -77,10 +284,75 @@
       "sourceUrl": "https://brandenburg.de/de/landesregierung",
       "sourceDate": "2026-12-19",
       "note": "Koalitionsvertrag SPD und CDU 2026-2029 laut offizieller Landesregierungsseite."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Brandenburg (voraussichtlich Herbst 2029)",
+      "date": "2024-09-22",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 72.9,
+      "seatsTotal": 88,
+      "parties": [
+        {
+          "name": "SPD",
+          "sharePct": 30.9,
+          "seats": 32
+        },
+        {
+          "name": "AfD",
+          "sharePct": 29.2,
+          "seats": 30
+        },
+        {
+          "name": "BSW",
+          "sharePct": 13.5,
+          "seats": 14
+        },
+        {
+          "name": "CDU",
+          "sharePct": 12.1,
+          "seats": 12
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 4.1,
+          "seats": null
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 3,
+          "seats": null
+        },
+        {
+          "name": "BVB/FREIE WÄHLER",
+          "sharePct": 2.6,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 2,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.6,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-12.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-bremen",
     "state": "Bremen",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": "2027-05-30",
+    "nextStatus": "Termin amtlich bekanntgegeben",
+    "nextName": "Bürgerschaftswahl Bremen 2027",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": "2027-05-30",
     "name": "Bürgerschaftswahl Bremen 2027",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -98,10 +370,65 @@
       "sourceUrl": "https://www.rathaus.bremen.de/senat-734",
       "sourceDate": "2026-12-19",
       "note": "Senatszusammensetzung/Regierungschef laut offizieller Senatsseite. Koalitionsvertrag 2023-2027 (rathaus.bremen.de, PDF) von SPD, Bündnis 90/Die Grünen und Die Linke unterzeichnet (3. Juli 2023). Bestätigt durch Bundesrat: https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-6"
+    },
+    "lastElection": {
+      "name": "Bürgerschaftswahl Bremen 2027",
+      "date": "2023-05-14",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 56.9,
+      "seatsTotal": 87,
+      "parties": [
+        {
+          "name": "SPD",
+          "sharePct": 29.8,
+          "seats": 27
+        },
+        {
+          "name": "CDU",
+          "sharePct": 26.2,
+          "seats": 24
+        },
+        {
+          "name": "Grüne",
+          "sharePct": 11.9,
+          "seats": 11
+        },
+        {
+          "name": "Die Linke",
+          "sharePct": 10.9,
+          "seats": 10
+        },
+        {
+          "name": "Bürger in Wut",
+          "sharePct": 9.4,
+          "seats": 10
+        },
+        {
+          "name": "FDP",
+          "sharePct": 5.1,
+          "seats": 5
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 6.7,
+          "seats": 0
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-4.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": "Bremen: Stimmenanteil (Gesamtstimmen) laut Bundeswahlleiterin; keine getrennte Erst-/Zweitstimme."
     }
   },
   {
+    "id": "landtag-hamburg",
     "state": "Hamburg",
+    "officialUrl": "https://www.wahlen-hamburg.de/",
+    "nextDate": null,
+    "nextStatus": "voraussichtlich (Turnus, genauer Termin offen)",
+    "nextName": "Bürgerschaftswahl Hamburg (Termin offen)",
+    "nextSourceLabel": "Landeswahlleiterin Hamburg",
+    "nextSourceUrl": "https://www.wahlen-hamburg.de/",
     "date": null,
     "name": "Bürgerschaftswahl Hamburg (Termin offen)",
     "sourceLabel": "Landeswahlleiterin Hamburg",
@@ -118,10 +445,75 @@
       "sourceUrl": "https://www.hamburg.de/politik-und-verwaltung/senat/senatsthemen/koalitionsvertrag-2025",
       "sourceDate": "2026-12-19",
       "note": "Koalition laut offiziellem Koalitionsvertrag 2025 (23. Legislaturperiode), unterschrieben 24.04.2025; Regierungschef laut offizieller Senatsseite."
+    },
+    "lastElection": {
+      "name": "Bürgerschaftswahl Hamburg (Termin offen)",
+      "date": "2025-03-02",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 67.6,
+      "seatsTotal": 121,
+      "parties": [
+        {
+          "name": "SPD",
+          "sharePct": 33.5,
+          "seats": 45
+        },
+        {
+          "name": "CDU",
+          "sharePct": 19.8,
+          "seats": 26
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 18.5,
+          "seats": 25
+        },
+        {
+          "name": "Die Linke",
+          "sharePct": 11.2,
+          "seats": 15
+        },
+        {
+          "name": "AfD",
+          "sharePct": 7.5,
+          "seats": 10
+        },
+        {
+          "name": "Volt",
+          "sharePct": 3.2,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 2.3,
+          "seats": null
+        },
+        {
+          "name": "BSW",
+          "sharePct": 1.8,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.4,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-2.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-hessen",
     "state": "Hessen",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": null,
+    "nextStatus": "voraussichtlich (Herbst 2028)",
+    "nextName": "Landtagswahl Hessen (voraussichtlich Herbst 2028)",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": null,
     "name": "Landtagswahl Hessen (voraussichtlich Herbst 2028)",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -138,10 +530,80 @@
       "sourceUrl": "https://wissenschaft.hessen.de/sites/hessen.hessen.de/files/2024-01/koalitionsvertrag_fuer_die_21._legislaturperiode.pdf",
       "sourceDate": "2026-12-19",
       "note": "Koalition laut offiziellem Koalitionsvertrag 2024-2029 (CDU und SPD). Regierungschef laut offizieller hessen.de-Landesregierungsseite."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Hessen (voraussichtlich Herbst 2028)",
+      "date": "2023-10-08",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 66,
+      "seatsTotal": 133,
+      "parties": [
+        {
+          "name": "CDU",
+          "sharePct": 34.6,
+          "seats": 52
+        },
+        {
+          "name": "AfD",
+          "sharePct": 18.4,
+          "seats": 28
+        },
+        {
+          "name": "SPD",
+          "sharePct": 15.1,
+          "seats": 23
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 14.8,
+          "seats": 22
+        },
+        {
+          "name": "FDP",
+          "sharePct": 5,
+          "seats": 8
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 3.5,
+          "seats": null
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 3.1,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 1.5,
+          "seats": null
+        },
+        {
+          "name": "Volt",
+          "sharePct": 1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 3,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-6.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-mecklenburg-vorpommern",
     "state": "Mecklenburg-Vorpommern",
+    "officialUrl": "https://laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/",
+    "nextDate": null,
+    "nextStatus": null,
+    "nextName": "Landtagswahl Mecklenburg-Vorpommern 2026",
+    "nextSourceLabel": "Landeswahlleiterin Mecklenburg-Vorpommern",
+    "nextSourceUrl": "https://laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse/",
     "date": "2026-09-20",
     "name": "Landtagswahl Mecklenburg-Vorpommern 2026",
     "sourceLabel": "Landeswahlleiterin Mecklenburg-Vorpommern",
@@ -159,10 +621,75 @@
       "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-9",
       "sourceDate": "2026-12-19",
       "note": "Regierungschef und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19)."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Mecklenburg-Vorpommern 2026",
+      "date": "2026-09-20",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 78,
+      "seatsTotal": 71,
+      "parties": [
+        {
+          "name": "AfD",
+          "sharePct": 38.2,
+          "seats": 32
+        },
+        {
+          "name": "SPD",
+          "sharePct": 35.5,
+          "seats": 29
+        },
+        {
+          "name": "Die Linke",
+          "sharePct": 6.5,
+          "seats": 5
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 5.7,
+          "seats": 5
+        },
+        {
+          "name": "CDU",
+          "sharePct": 4.9,
+          "seats": null
+        },
+        {
+          "name": "BSW",
+          "sharePct": 4.8,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 1.1,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.4,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-13.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-niedersachsen",
     "state": "Niedersachsen",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": "2027-09-26",
+    "nextStatus": "Termin amtlich bekanntgegeben",
+    "nextName": "Landtagswahl Niedersachsen 2027",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": "2027-09-26",
     "name": "Landtagswahl Niedersachsen 2027",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -179,10 +706,75 @@
       "sourceUrl": "https://www.niedersachsen.de/politik_staat/landesregierung_ministerien/die-niedersachsische-landesregierung-20076.html",
       "sourceDate": "2026-12-19",
       "note": "Mitglieder und Parteizugehörigkeiten laut offizieller Landesregierungsseite."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Niedersachsen 2027",
+      "date": "2022-10-09",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 60.3,
+      "seatsTotal": 146,
+      "parties": [
+        {
+          "name": "SPD",
+          "sharePct": 33.4,
+          "seats": 57
+        },
+        {
+          "name": "CDU",
+          "sharePct": 28.1,
+          "seats": 47
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 14.5,
+          "seats": 24
+        },
+        {
+          "name": "AfD",
+          "sharePct": 11,
+          "seats": 18
+        },
+        {
+          "name": "FDP",
+          "sharePct": 4.7,
+          "seats": null
+        },
+        {
+          "name": "DIE LINKE.",
+          "sharePct": 2.7,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 1.5,
+          "seats": null
+        },
+        {
+          "name": "dieBasis",
+          "sharePct": 1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 3.1,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-3.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-nordrhein-westfalen",
     "state": "Nordrhein-Westfalen",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": "2027-04-25",
+    "nextStatus": "Termin amtlich bekanntgegeben",
+    "nextName": "Landtagswahl Nordrhein-Westfalen 2027",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": "2027-04-25",
     "name": "Landtagswahl Nordrhein-Westfalen 2027",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -199,10 +791,75 @@
       "sourceUrl": "https://www.land.nrw/landeskabinett",
       "sourceDate": "2026-12-19",
       "note": "Ministerpräsident laut offizieller Landeskabinett-Seite. Koalitionsvereinbarung \"Zukunftsvertrag für Nordrhein-Westfalen\" (CDU und GRÜNE, 2022-2027): https://www.cdu-nrw.de/sites/www.neu.cdu-nrw.de/files/zukunftsvertrag_cdu-grune.pdf (öffentliches PDF)."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Nordrhein-Westfalen 2027",
+      "date": "2022-05-15",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 55.5,
+      "seatsTotal": 195,
+      "parties": [
+        {
+          "name": "CDU",
+          "sharePct": 35.7,
+          "seats": 76
+        },
+        {
+          "name": "SPD",
+          "sharePct": 26.7,
+          "seats": 56
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 18.2,
+          "seats": 39
+        },
+        {
+          "name": "FDP",
+          "sharePct": 5.9,
+          "seats": 12
+        },
+        {
+          "name": "AfD",
+          "sharePct": 5.4,
+          "seats": 12
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 2.1,
+          "seats": null
+        },
+        {
+          "name": "Die PARTEI",
+          "sharePct": 1.1,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 1.1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 3.9,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-5.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-rheinland-pfalz",
     "state": "Rheinland-Pfalz",
+    "officialUrl": "https://www.wahlen.rlp.de/landtagswahl/bekanntmachungen/bekanntmachung-endergebnis-lw-2026",
+    "nextDate": null,
+    "nextStatus": null,
+    "nextName": "Landtagswahl Rheinland-Pfalz 2026",
+    "nextSourceLabel": "Landeswahlleiter Rheinland-Pfalz",
+    "nextSourceUrl": "https://www.wahlen.rlp.de/landtagswahl/bekanntmachungen/bekanntmachung-endergebnis-lw-2026",
     "date": "2026-03-22",
     "name": "Landtagswahl Rheinland-Pfalz 2026",
     "sourceLabel": "Landeswahlleiter Rheinland-Pfalz",
@@ -219,10 +876,85 @@
       "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-12",
       "sourceDate": "2026-12-19",
       "note": "Regierungschef und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19). Koalitionsvertrag 2026-2031 (CDU/SPD) öffentlich: https://spd-rlp.de/wp-content/uploads/sites/1649/2026/04/KoaV_2026-2031.pdf"
+    },
+    "lastElection": {
+      "name": "Landtagswahl Rheinland-Pfalz 2026",
+      "date": "2026-03-22",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 68.4,
+      "seatsTotal": 105,
+      "parties": [
+        {
+          "name": "CDU",
+          "sharePct": 33.9,
+          "seats": 39
+        },
+        {
+          "name": "SPD",
+          "sharePct": 28.4,
+          "seats": 32
+        },
+        {
+          "name": "AfD",
+          "sharePct": 21.3,
+          "seats": 24
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 8.6,
+          "seats": 10
+        },
+        {
+          "name": "Die Linke",
+          "sharePct": 4.8,
+          "seats": null
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 4.6,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 2.3,
+          "seats": null
+        },
+        {
+          "name": "BSW",
+          "sharePct": 2,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 1.8,
+          "seats": null
+        },
+        {
+          "name": "Volt",
+          "sharePct": 1.2,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 0.6,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-7.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-saarland",
     "state": "Saarland",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": "2027-04-18",
+    "nextStatus": "Termin amtlich bekanntgegeben",
+    "nextName": "Landtagswahl Saarland 2027",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": "2027-04-18",
     "name": "Landtagswahl Saarland 2027",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -238,10 +970,90 @@
       "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-13",
       "sourceDate": "2026-12-19",
       "note": "Regierungschefin und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19)."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Saarland 2027",
+      "date": "2022-03-27",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 61.4,
+      "seatsTotal": 51,
+      "parties": [
+        {
+          "name": "SPD",
+          "sharePct": 43.5,
+          "seats": 29
+        },
+        {
+          "name": "CDU",
+          "sharePct": 28.5,
+          "seats": 19
+        },
+        {
+          "name": "AfD",
+          "sharePct": 5.7,
+          "seats": 3
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 4.995,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 4.8,
+          "seats": null
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 2.6,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 2.3,
+          "seats": null
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 1.7,
+          "seats": null
+        },
+        {
+          "name": "dieBasis",
+          "sharePct": 1.4,
+          "seats": null
+        },
+        {
+          "name": "bunt.saar",
+          "sharePct": 1.4,
+          "seats": null
+        },
+        {
+          "name": "Die PARTEI",
+          "sharePct": 1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.1,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-10.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": "Saarland: Sitze nur für Parteien mit Sitzen laut Bundeswahlleiterin-Tabelle."
     }
   },
   {
+    "id": "landtag-sachsen",
     "state": "Sachsen",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": null,
+    "nextStatus": "voraussichtlich (Herbst 2029)",
+    "nextName": "Landtagswahl Sachsen (voraussichtlich Herbst 2029)",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": null,
     "name": "Landtagswahl Sachsen (voraussichtlich Herbst 2029)",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -258,10 +1070,80 @@
       "sourceUrl": "https://staatsregierung.sachsen.de/download/staatsregierung/241204_Koalitionsvertrag_CDU_SPD.pdf",
       "sourceDate": "2026-12-19",
       "note": "Koalition laut offiziellem Koalitionsvertrag (staatsregierung.sachsen.de, Stand 04.12.2024). Regierungschef laut offizieller sachsen.de-Seite."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Sachsen (voraussichtlich Herbst 2029)",
+      "date": "2024-09-01",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 74.4,
+      "seatsTotal": 120,
+      "parties": [
+        {
+          "name": "CDU",
+          "sharePct": 31.9,
+          "seats": 41
+        },
+        {
+          "name": "AfD",
+          "sharePct": 30.6,
+          "seats": 40
+        },
+        {
+          "name": "BSW",
+          "sharePct": 11.8,
+          "seats": 15
+        },
+        {
+          "name": "SPD",
+          "sharePct": 7.3,
+          "seats": 10
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 5.1,
+          "seats": 7
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 4.5,
+          "seats": 6
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 2.3,
+          "seats": 1
+        },
+        {
+          "name": "FREIE SACHSEN",
+          "sharePct": 2.2,
+          "seats": null
+        },
+        {
+          "name": "TIERSCHUTZ hier!",
+          "sharePct": 1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 3.3,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-14.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-sachsen-anhalt",
     "state": "Sachsen-Anhalt",
+    "officialUrl": "https://wahlen.sachsen-anhalt.de/zu-den-wahlen/landtagswahl/ergebnisse-der-landtagswahl-am-6-september-2026",
+    "nextDate": null,
+    "nextStatus": null,
+    "nextName": "Landtagswahl Sachsen-Anhalt 2026",
+    "nextSourceLabel": "Landeswahlleiterin Sachsen-Anhalt",
+    "nextSourceUrl": "https://wahlen.sachsen-anhalt.de/zu-den-wahlen/landtagswahl/ergebnisse-der-landtagswahl-am-6-september-2026",
     "date": "2026-09-06",
     "name": "Landtagswahl Sachsen-Anhalt 2026",
     "sourceLabel": "Landeswahlleiterin Sachsen-Anhalt",
@@ -277,10 +1159,80 @@
       "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-15",
       "sourceDate": "2026-12-19",
       "note": "Regierungschef und Kabinettszusammensetzung laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19); im Kabinett auch parteilose Minister."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Sachsen-Anhalt 2026",
+      "date": "2026-09-06",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 77.8,
+      "seatsTotal": 83,
+      "parties": [
+        {
+          "name": "AfD",
+          "sharePct": 43.8,
+          "seats": 39
+        },
+        {
+          "name": "CDU",
+          "sharePct": 17.2,
+          "seats": 15
+        },
+        {
+          "name": "SPD",
+          "sharePct": 9.3,
+          "seats": 8
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 8.9,
+          "seats": 8
+        },
+        {
+          "name": "Die Linke",
+          "sharePct": 8.6,
+          "seats": 8
+        },
+        {
+          "name": "BSW",
+          "sharePct": 5.3,
+          "seats": 5
+        },
+        {
+          "name": "FDP",
+          "sharePct": 2.6,
+          "seats": null
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 1.2,
+          "seats": null
+        },
+        {
+          "name": "Tierschutzpartei",
+          "sharePct": 1.1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.1,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-15.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-schleswig-holstein",
     "state": "Schleswig-Holstein",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": "2027-04-18",
+    "nextStatus": "Termin amtlich bekanntgegeben",
+    "nextName": "Landtagswahl Schleswig-Holstein 2027",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": "2027-04-18",
     "name": "Landtagswahl Schleswig-Holstein 2027",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -297,10 +1249,75 @@
       "sourceUrl": "https://www.schleswig-holstein.de/DE/landesregierung",
       "sourceDate": "2026-12-19",
       "note": "Offizielle Seite: seit 29. Juni 2022 regiert Ministerpräsident Daniel Günther (CDU) mit einer Koalition aus CDU und Grünen."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Schleswig-Holstein 2027",
+      "date": "2022-05-08",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 60.3,
+      "seatsTotal": 69,
+      "parties": [
+        {
+          "name": "CDU",
+          "sharePct": 43.4,
+          "seats": 34
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 18.3,
+          "seats": 14
+        },
+        {
+          "name": "SPD",
+          "sharePct": 16,
+          "seats": 12
+        },
+        {
+          "name": "FDP",
+          "sharePct": 6.4,
+          "seats": 5
+        },
+        {
+          "name": "SSW",
+          "sharePct": 5.7,
+          "seats": 4
+        },
+        {
+          "name": "AfD",
+          "sharePct": 4.4,
+          "seats": null
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 1.7,
+          "seats": null
+        },
+        {
+          "name": "dieBasis",
+          "sharePct": 1.1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.9,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-1.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   },
   {
+    "id": "landtag-thueringen",
     "state": "Thüringen",
+    "officialUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
+    "nextDate": null,
+    "nextStatus": "voraussichtlich (Herbst 2029)",
+    "nextName": "Landtagswahl Thüringen (voraussichtlich Herbst 2029)",
+    "nextSourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
+    "nextSourceUrl": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
     "date": null,
     "name": "Landtagswahl Thüringen (voraussichtlich Herbst 2029)",
     "sourceLabel": "Bundeswahlleiterin - Künftige Wahltermine",
@@ -318,6 +1335,69 @@
       "sourceUrl": "https://www.bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html?param1=state-17",
       "sourceDate": "2026-12-19",
       "note": "Regierungschef und Kabinettsparteien laut Bundesrat-Mitgliederübersicht (abgerufen 2026-12-19). Parteibezeichnung „Thüringen.Gerecht“ gemäß Bundesrat-Angabe."
+    },
+    "lastElection": {
+      "name": "Landtagswahl Thüringen (voraussichtlich Herbst 2029)",
+      "date": "2024-09-01",
+      "status": "Amtliches Endergebnis",
+      "turnoutPct": 73.6,
+      "seatsTotal": 88,
+      "parties": [
+        {
+          "name": "AfD",
+          "sharePct": 32.8,
+          "seats": 32
+        },
+        {
+          "name": "CDU",
+          "sharePct": 23.6,
+          "seats": 23
+        },
+        {
+          "name": "BSW",
+          "sharePct": 15.8,
+          "seats": 15
+        },
+        {
+          "name": "DIE LINKE",
+          "sharePct": 13.1,
+          "seats": 12
+        },
+        {
+          "name": "SPD",
+          "sharePct": 6.1,
+          "seats": 6
+        },
+        {
+          "name": "GRÜNE",
+          "sharePct": 3.2,
+          "seats": null
+        },
+        {
+          "name": "FREIE WÄHLER",
+          "sharePct": 1.3,
+          "seats": null
+        },
+        {
+          "name": "FDP",
+          "sharePct": 1.1,
+          "seats": null
+        },
+        {
+          "name": "TIERSCHUTZ hier!",
+          "sharePct": 1,
+          "seats": null
+        },
+        {
+          "name": "Sonstige",
+          "sharePct": 2.1,
+          "seats": null
+        }
+      ],
+      "sourceUrl": "https://www.bundeswahlleiterin.de/service/landtagswahlen/land-16.html",
+      "sourceLabel": "Bundeswahlleiterin, Landtagswahlen",
+      "sourceDate": "2026-12-20",
+      "note": ""
     }
   }
 ]
