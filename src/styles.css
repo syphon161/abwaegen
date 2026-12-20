@@ -815,6 +815,8 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .arg-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-bg-soft);color:inherit;text-decoration:none;font-size:.8rem;line-height:1.2}
 .arg-chip:hover{border-color:rgba(15,92,92,.35);background:#fff}
 .arg-chip-static{background:transparent}
+.arg-chip-warn{border-color:rgba(192,138,46,.45);background:rgba(192,138,46,.08)}
+.arg-chip-warn .arg-chip-value{color:#7a5314}
 .arg-chip-label{color:var(--color-muted);font-weight:600}
 .arg-chip-value{color:var(--color-ink);font-weight:600}
 .arg-cite{margin-top:12px}

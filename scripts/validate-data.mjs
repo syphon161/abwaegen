@@ -214,6 +214,42 @@ function checkBtw2025() {
 }
 
 checkWahlen();
+
+function checkArgumentThemen() {
+  const data = read('src/data/argument-themen.json');
+  const topics = Array.isArray(data) ? data : data?.topics;
+  if (!Array.isArray(topics) || topics.length === 0) { err('argument-themen.json: expected non-empty topics array'); return; }
+  const slugs = new Set();
+  topics.forEach((t, i) => {
+    const loc = `argument-themen[${i}](${t?.slug ?? '?'})`;
+    if (!nonEmpty(t.slug)) err(`${loc}: missing slug`);
+    if (slugs.has(t.slug)) err(`${loc}: duplicate slug`);
+    slugs.add(t.slug);
+    if (!nonEmpty(t.topic)) err(`${loc}: missing topic`);
+    if (!nonEmpty(t.question)) err(`${loc}: missing question`);
+    if (!nonEmpty(t.lead)) err(`${loc}: missing lead`);
+    if (!isoDate(t.stand)) err(`${loc}: invalid/missing stand (YYYY-MM-DD)`);
+    for (const side of ['pro', 'contra']) {
+      const arr = t[side];
+      if (!Array.isArray(arr) || arr.length < 3) { err(`${loc}: ${side} must have at least 3 entries`); continue; }
+      arr.forEach((a, j) => {
+        const al = `${loc}.${side}[${j}]`;
+        if (!nonEmpty(a.claim)) err(`${al}: missing claim`);
+        if (!nonEmpty(a.reasoning)) err(`${al}: missing reasoning`);
+        if (!isUrl(a.sourceUrl)) err(`${al}: invalid/missing sourceUrl`);
+        if (!isoDate(a.sourceDate)) err(`${al}: invalid/missing sourceDate (YYYY-MM-DD)`);
+        if (!nonEmpty(a.sourceLabel)) err(`${al}: missing sourceLabel`);
+        if (!nonEmpty(a.sourceType)) err(`${al}: missing sourceType`);
+        if (a.contested !== undefined && typeof a.contested !== 'boolean') err(`${al}: contested must be boolean when present`);
+      });
+    }
+    const n = (t.pro?.length || 0) + (t.contra?.length || 0);
+    if (t.count !== undefined && t.count !== n) err(`${loc}: count ${t.count} does not match actual ${n}`);
+  });
+  console.log(`[validate-data] argument-themen: ${topics.length} topics`);
+}
+
+checkArgumentThemen();
 checkBtw2025();
 
 console.log(`[validate-data] errors: ${errors.length}, warnings: ${warn.length}`);

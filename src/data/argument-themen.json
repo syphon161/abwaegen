@@ -1,1130 +1,343 @@
 {
   "meta": {
     "generatedAt": "2026-12-20",
-    "note": "Themenstruktur für /argumente. Argumente sind aus bestehenden, quellbelegten Einträgen in src/data/arguments.json gruppiert. Keine neuen Fakten erfunden."
+    "note": "Streitfragen mit Pro/Contra-Argumenten. Jede Aussage mit Quelle und Abrufdatum. Keine Empfehlung. Partei-Programme sind keine Belege für Sachbehauptungen."
   },
   "topics": [
     {
-      "slug": "migration-asyl",
-      "topic": "Migration & Asyl",
+      "slug": "migration-und-asyl",
+      "topic": "Migration und Asyl",
       "icon": "users",
       "question": "Wie soll Deutschland Migration und Asyl regeln?",
-      "lead": "Zwischen Kontrolle, Rechtsstaat, humanitären Pflichten und Integration.",
-      "stand": "2025-01-01",
-      "count": 12,
+      "lead": "Zwischen Schutzpflichten, Rechtsstaat, Steuerung und Integration.",
+      "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Stärkere Kontrolle und konsequenter Vollzug können Verfahren ordnen und illegale Einreisen reduzieren.",
-          "reasoning": "Die AfD fordert eine deutlich restriktivere Migrations- und Asylpolitik mit mehr Kontrolle, Zurückweisungen und Abschiebungen.",
-          "sourceLabel": "AfD Grundsatzprogramm",
-          "sourceUrl": "https://www.afd.de/grundsatzprogramm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "AfD: Migration stark begrenzen und Abschiebungen durchsetzen"
+          "claim": "Ein geordneter Zugang kann Schutzsuchende aufnehmen und staatliche Verfahren planbarer machen.",
+          "reasoning": "Nach Angaben des BAMF und Destatis erfasst Deutschland Schutzsuchende und Zuwanderung statistisch; ein geregeltes Verfahren schafft Transparenz über Zuständigkeiten und Aufenthaltstitel. Planbare Verfahren sind eine Voraussetzung dafür, dass Behörden Entscheidungen begründet und nachvollziehbar treffen können.",
+          "sourceLabel": "Destatis – Migration und Integration",
+          "sourceUrl": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/_inhalt.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Amtliche Statistik",
+          "contested": false
         },
         {
-          "claim": "Schnellere Entscheidungen können Kommunen und Behörden planbarer entlasten.",
-          "reasoning": "Die AfD fordert eine deutlich restriktivere Migrations- und Asylpolitik mit mehr Kontrolle, Zurückweisungen und Abschiebungen.",
-          "sourceLabel": "AfD Grundsatzprogramm",
-          "sourceUrl": "https://www.afd.de/grundsatzprogramm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "AfD: Migration stark begrenzen und Abschiebungen durchsetzen"
-        },
-        {
-          "claim": "Funktionsfähige Asylverfahren und konsequente Rückführungen können staatliche Glaubwürdigkeit und Aufnahmefähigkeit stärken.",
-          "reasoning": "Die Union fordert eine strengere Steuerung und Begrenzung irregulärer Migration sowie schnellere Verfahren und Rückführungen, bei gleichzeitiger Öffnung für qualifizierte Arbeitskräfte.",
-          "sourceLabel": "CDU Grundsatzprogramm 2024",
-          "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
-          "sourceDate": "2024-05-15",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "CDU/CSU: Irreguläre Migration begrenzen, legale Zuwanderung ordnen"
-        },
-        {
-          "claim": "Geordnete Fachkräftezuwanderung kann dem Arbeitskräftemangel entgegenwirken.",
-          "reasoning": "Die Union fordert eine strengere Steuerung und Begrenzung irregulärer Migration sowie schnellere Verfahren und Rückführungen, bei gleichzeitiger Öffnung für qualifizierte Arbeitskräfte.",
-          "sourceLabel": "CDU Grundsatzprogramm 2024",
-          "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
-          "sourceDate": "2024-05-15",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "CDU/CSU: Irreguläre Migration begrenzen, legale Zuwanderung ordnen"
-        },
-        {
-          "claim": "Schnellere, digitale Verfahren können Fachkräftegewinnung und Integration verbessern.",
-          "reasoning": "Die Grünen wollen legale Wege für Fachkräfte erleichtern und gleichzeitig Asylverfahren fair, digital und handlungsfähig machen.",
-          "sourceLabel": "Grüne - Wahlprogramm 2025",
-          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Grüne: Fachkräfte gewinnen, Asylverfahren ordnen"
-        },
-        {
-          "claim": "Anerkennung und Arbeitsmarktzugang sind zentrale Hebel gegen Fachkräftemangel.",
-          "reasoning": "Die Grünen wollen legale Wege für Fachkräfte erleichtern und gleichzeitig Asylverfahren fair, digital und handlungsfähig machen.",
-          "sourceLabel": "Anerkennung in Deutschland",
-          "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Grüne: Fachkräfte gewinnen, Asylverfahren ordnen"
-        }
-      ],
-      "contra": [
-        {
-          "claim": "Zurückweisungen/Abschiebungen sind an Grundgesetz, EU-Recht und internationale Verpflichtungen gebunden.",
-          "reasoning": "Die AfD fordert eine deutlich restriktivere Migrations- und Asylpolitik mit mehr Kontrolle, Zurückweisungen und Abschiebungen.",
-          "sourceLabel": "Grundgesetz / EU-Recht",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
-          "sourceDate": "2024-01-01",
+          "claim": "Humanitäre Aufnahme schützt Menschen, die vor Verfolgung oder schweren Menschenrechtsverletzungen fliehen.",
+          "reasoning": "Das deutsche und europäische Asylrecht knüpft Schutz an individuelle Prüfung und völkerrechtliche Verpflichtungen. Damit wird staatliches Handeln an Rechtsmaßstäbe gebunden statt an Einzelfallwillkür.",
+          "sourceLabel": "Grundgesetz Art. 16a GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_16a.html",
+          "sourceDate": "2026-12-20",
           "sourceType": "Gesetz",
-          "side": "contra",
-          "originTitle": "AfD: Migration stark begrenzen und Abschiebungen durchsetzen"
+          "contested": false
         },
         {
-          "claim": "Praktische Hindernisse (Identität, Herkunftsstaat, Gerichte, Personal) begrenzen Umsetzungstempo.",
-          "reasoning": "Die AfD fordert eine deutlich restriktivere Migrations- und Asylpolitik mit mehr Kontrolle, Zurückweisungen und Abschiebungen.",
-          "sourceLabel": "BAMF - Migration/Integration",
-          "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "AfD: Migration stark begrenzen und Abschiebungen durchsetzen"
+          "claim": "Arbeits- und Bildungsmigration kann dem Arbeits- und Fachkräftemangel entgegenwirken.",
+          "reasoning": "Der Migrationsbericht 2023 des BAMF zeigt, dass Migration auch zu Bildungs- und Erwerbszwecken erfolgt und einen relevanten Teil des Zuwanderungsgeschehens ausmacht. Ob der Bedarf gedeckt wird, hängt von Anerkennung, Sprache und Arbeitsmarktintegration ab.",
+          "sourceLabel": "BAMF – Migrationsbericht 2023",
+          "sourceUrl": "https://www.bamf.de/SharedDocs/Anlagen/DE/Forschung/Migrationsberichte/migrationsbericht-2023.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Amtlicher Bericht",
+          "contested": true
+        }
+      ],
+      "contra": [
+        {
+          "claim": "Hohe Zuwanderung kann Kommunen, Wohnungsmarkt und Verwaltung kurzfristig überlasten.",
+          "reasoning": "Der Migrationsbericht 2023 dokumentiert für 2023 einen hohen Wanderungssaldo und hohe Asylantragszahlen im Vergleich zum Vorjahr. Die tatsächliche Belastung unterscheidet sich regional und hängt von Finanzierung, Personal und Wohnraum ab.",
+          "sourceLabel": "BAMF – Migrationsbericht 2023",
+          "sourceUrl": "https://www.bamf.de/SharedDocs/Anlagen/DE/Forschung/Migrationsberichte/migrationsbericht-2023.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Amtlicher Bericht",
+          "contested": true
         },
         {
-          "claim": "Maßnahmen wie Zurückweisungen oder pauschale Begrenzung können rechtlich an Grenzen von Grundgesetz, EU-Recht und Genfer Flüchtlingskonvention stoßen.",
-          "reasoning": "Die Union fordert eine strengere Steuerung und Begrenzung irregulärer Migration sowie schnellere Verfahren und Rückführungen, bei gleichzeitiger Öffnung für qualifizierte Arbeitskräfte.",
-          "sourceLabel": "Grundgesetz / EU-Recht (Überblick) - Gesetze im Internet / EUR-Lex",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
-          "sourceDate": "2024-01-01",
+          "claim": "Ungeordnete oder irreguläre Migration erschwert Identitätsfeststellung und verlässliche Rückführungen.",
+          "reasoning": "Das Aufenthalts- und Asylsystem setzt Identitätsklärung und rechtsstaatliche Verfahren voraus; fehlen Dokumente oder Kooperation, verlängern sich Verfahren. Die Wirksamkeit von Rückführungen hängt deshalb stark von praktischen und rechtlichen Voraussetzungen ab.",
+          "sourceLabel": "BAMF – Migrationsbericht 2023",
+          "sourceUrl": "https://www.bamf.de/SharedDocs/Anlagen/DE/Forschung/Migrationsberichte/migrationsbericht-2023.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Amtlicher Bericht",
+          "contested": true
+        },
+        {
+          "claim": "Restriktivere Maßnahmen stoßen an verfassungs- und völkerrechtliche Grenzen.",
+          "reasoning": "Artikel 16a GG gewährt politisch Verfolgten Asyl, bindet dieses Recht aber zugleich an gesetzliche Ausgestaltung und europäische Zuständigkeitsregeln. Politik kann Verfahren steuern, jedoch nicht beliebig außerhalb dieser Rechtsbindung.",
+          "sourceLabel": "Grundgesetz Art. 16a GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_16a.html",
+          "sourceDate": "2026-12-20",
           "sourceType": "Gesetz",
-          "side": "contra",
-          "originTitle": "CDU/CSU: Irreguläre Migration begrenzen, legale Zuwanderung ordnen"
-        },
-        {
-          "claim": "Rückführungen scheitern in der Praxis oft an Identitätsfeststellung, Dokumenten, Herkunftsstaat-Kooperation und Rechtsmitteln.",
-          "reasoning": "Die Union fordert eine strengere Steuerung und Begrenzung irregulärer Migration sowie schnellere Verfahren und Rückführungen, bei gleichzeitiger Öffnung für qualifizierte Arbeitskräfte.",
-          "sourceLabel": "BAMF - Migration und Integration (Themenüberblick)",
-          "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "CDU/CSU: Irreguläre Migration begrenzen, legale Zuwanderung ordnen"
-        },
-        {
-          "claim": "Verwaltungskapazität, Wohnraum und Integration sind Engpässe, die Gesetze allein nicht lösen.",
-          "reasoning": "Die Grünen wollen legale Wege für Fachkräfte erleichtern und gleichzeitig Asylverfahren fair, digital und handlungsfähig machen.",
-          "sourceLabel": "BAMF - Themenüberblick Migration/Integration",
-          "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Grüne: Fachkräfte gewinnen, Asylverfahren ordnen"
-        },
-        {
-          "claim": "Bei Rückführung und Verfahren gibt es EU-rechtliche und praktische Grenzen.",
-          "reasoning": "Die Grünen wollen legale Wege für Fachkräfte erleichtern und gleichzeitig Asylverfahren fair, digital und handlungsfähig machen.",
-          "sourceLabel": "EUR-Lex / EU-Recht (Überblick)",
-          "sourceUrl": "https://eur-lex.europa.eu/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Grüne: Fachkräfte gewinnen, Asylverfahren ordnen"
+          "contested": false
         }
       ],
-      "sourceItems": [
-        {
-          "id": "afd-migration-grenzen",
-          "title": "AfD: Migration stark begrenzen und Abschiebungen durchsetzen",
-          "updatedAt": "2025-01-01",
-          "context": "Die AfD fordert eine deutlich restriktivere Migrations- und Asylpolitik mit mehr Kontrolle, Zurückweisungen und Abschiebungen.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "cdu-migration-steuerung",
-          "title": "CDU/CSU: Irreguläre Migration begrenzen, legale Zuwanderung ordnen",
-          "updatedAt": "2024-05-15",
-          "context": "Die Union fordert eine strengere Steuerung und Begrenzung irregulärer Migration sowie schnellere Verfahren und Rückführungen, bei gleichzeitiger Öffnung für qualifizierte Arbeitskräfte.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "gruene-fachkraefte-migration",
-          "title": "Grüne: Fachkräfte gewinnen, Asylverfahren ordnen",
-          "updatedAt": "2025-01-01",
-          "context": "Die Grünen wollen legale Wege für Fachkräfte erleichtern und gleichzeitig Asylverfahren fair, digital und handlungsfähig machen.",
-          "status": "Quellenbasiert"
-        }
-      ]
+      "count": 6
     },
     {
-      "slug": "fachkraefte-einwanderung",
-      "topic": "Fachkräfte",
-      "icon": "briefcase",
-      "question": "Wie soll Deutschland Fachkräfte gewinnen?",
-      "lead": "Arbeitskräftebedarf, Einwanderungsregeln und Integration in den Arbeitsmarkt.",
-      "stand": "2025-01-01",
-      "count": 8,
-      "pro": [
-        {
-          "claim": "Geordnete Erwerbsmigration kann Fachkräftelücken in Betrieben und im öffentlichen Dienst reduzieren.",
-          "reasoning": "Demografischer Wandel und Fachkräftemangel erhöhen den Druck auf Einwanderungs- und Anerkennungsregeln.",
-          "sourceLabel": "Make it in Germany (BMI/BAMF/Bundesregierung Portal)",
-          "sourceUrl": "https://www.make-it-in-germany.com/de/",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Wie soll Deutschland Fachkräfte gewinnen?"
-        },
-        {
-          "claim": "Schnellere Anerkennung von Abschlüssen kann Potenziale besser nutzen.",
-          "reasoning": "Demografischer Wandel und Fachkräftemangel erhöhen den Druck auf Einwanderungs- und Anerkennungsregeln.",
-          "sourceLabel": "Anerkennung in Deutschland (BMBF)",
-          "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Wie soll Deutschland Fachkräfte gewinnen?"
-        },
-        {
-          "claim": "Klarere Regeln und schnellere Verfahren können Fachkräfte anziehen.",
-          "reasoning": "Die FDP will legale Erwerbsmigration vereinfachen und zugleich irreguläre Migration klarer steuern.",
-          "sourceLabel": "FDP Programm",
-          "sourceUrl": "https://www.fdp.de/programm",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "FDP: Einwanderung in den Arbeitsmarkt erleichtern"
-        },
-        {
-          "claim": "Digitale Anerkennung kann Potenziale besser nutzen.",
-          "reasoning": "Die FDP will legale Erwerbsmigration vereinfachen und zugleich irreguläre Migration klarer steuern.",
-          "sourceLabel": "Anerkennung in Deutschland",
-          "sourceUrl": "https://www.anerkennung-in-deutschland.de/html/de/",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "FDP: Einwanderung in den Arbeitsmarkt erleichtern"
-        }
-      ],
-      "contra": [
-        {
-          "claim": "Ohne Verwaltungs-/Sprach-/Wohninfrastruktur kann Zuwanderung Integrationsprobleme verschärfen.",
-          "reasoning": "Demografischer Wandel und Fachkräftemangel erhöhen den Druck auf Einwanderungs- und Anerkennungsregeln.",
-          "sourceLabel": "BAMF - Migration und Integration",
-          "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Wie soll Deutschland Fachkräfte gewinnen?"
-        },
-        {
-          "claim": "Fachkräftezuwanderung ersetzt keine Investitionen in Ausbildung im Inland.",
-          "reasoning": "Demografischer Wandel und Fachkräftemangel erhöhen den Druck auf Einwanderungs- und Anerkennungsregeln.",
-          "sourceLabel": "BMBF - Bildung/Berufliche Bildung",
-          "sourceUrl": "https://www.bmbf.de/",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Wie soll Deutschland Fachkräfte gewinnen?"
-        },
-        {
-          "claim": "Ohne Verwaltungsmodernisierung bleiben neue Regeln zahnlos.",
-          "reasoning": "Die FDP will legale Erwerbsmigration vereinfachen und zugleich irreguläre Migration klarer steuern.",
-          "sourceLabel": "BAMF - Migration/Integration",
-          "sourceUrl": "https://www.bamf.de/DE/Themen/themen-node.html",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "FDP: Einwanderung in den Arbeitsmarkt erleichtern"
-        },
-        {
-          "claim": "Internationaler Wettbewerb um Fachkräfte ist groß; Löhne und Lebensbedingungen sind entscheidend.",
-          "reasoning": "Die FDP will legale Erwerbsmigration vereinfachen und zugleich irreguläre Migration klarer steuern.",
-          "sourceLabel": "Make it in Germany",
-          "sourceUrl": "https://www.make-it-in-germany.com/de/",
-          "sourceDate": "2024-06-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "FDP: Einwanderung in den Arbeitsmarkt erleichtern"
-        }
-      ],
-      "sourceItems": [
-        {
-          "id": "erwerbsmigration-fachkraefte",
-          "title": "Wie soll Deutschland Fachkräfte gewinnen?",
-          "updatedAt": "2024-06-01",
-          "context": "Demografischer Wandel und Fachkräftemangel erhöhen den Druck auf Einwanderungs- und Anerkennungsregeln.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "fdp-migration-fachkraefte",
-          "title": "FDP: Einwanderung in den Arbeitsmarkt erleichtern",
-          "updatedAt": "2025-01-01",
-          "context": "Die FDP will legale Erwerbsmigration vereinfachen und zugleich irreguläre Migration klarer steuern.",
-          "status": "Quellenbasiert"
-        }
-      ]
-    },
-    {
-      "slug": "klima-energie",
-      "topic": "Klima & Energie",
-      "icon": "leaf",
-      "question": "Wie soll Deutschland Klimaschutz und Energieversorgung gestalten?",
-      "lead": "Tempo, Kosten und Instrumente beim Umbau von Energie und Wirtschaft.",
-      "stand": "2025-01-01",
-      "count": 16,
-      "pro": [
-        {
-          "claim": "Mehr Wind, Solar, Netze und Speicher senken langfristig Importabhängigkeit von fossilen Energien.",
-          "reasoning": "Die Grünen wollen den Ausbau erneuerbarer Energien, Netze und Speicher beschleunigen, um Klimaziele und Versorgungssicherheit zu erreichen.",
-          "sourceLabel": "Grüne - Wahlprogramm 2025",
-          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Grüne: Schneller Klima- und Energiewende-Ausbau"
-        },
-        {
-          "claim": "Planungssicherheit kann Investitionen in klimaneutrale Technologien und Arbeitsplätze fördern.",
-          "reasoning": "Die Grünen wollen den Ausbau erneuerbarer Energien, Netze und Speicher beschleunigen, um Klimaziele und Versorgungssicherheit zu erreichen.",
-          "sourceLabel": "BMWK - Energiewende/Erneuerbare Energien",
-          "sourceUrl": "https://www.bmwk.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Grüne: Schneller Klima- und Energiewende-Ausbau"
-        },
-        {
-          "claim": "Ein CO2-Preis setzt einen klaren Anreiz, Emissionen dort zu senken, wo es am günstigsten ist.",
-          "reasoning": "Die FDP setzt auf Emissionshandel, Innovation und Technologieoffenheit statt auf Verbote.",
-          "sourceLabel": "FDP Programm",
-          "sourceUrl": "https://www.fdp.de/programm",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "FDP: Klimaschutz über Markt und Technologie"
-        },
-        {
-          "claim": "Technologieoffenheit kann kostengünstige Lösungen ermöglichen.",
-          "reasoning": "Die FDP setzt auf Emissionshandel, Innovation und Technologieoffenheit statt auf Verbote.",
-          "sourceLabel": "FDP Programm",
-          "sourceUrl": "https://www.fdp.de/programm",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "FDP: Klimaschutz über Markt und Technologie"
-        },
-        {
-          "claim": "Niedrigere Energie- und Abgabenlasten können Haushalte und Unternehmen kurzfristig entlasten.",
-          "reasoning": "Die AfD will Klima- und Energievorgaben lockern, Kosten senken und Energiepolitik stärker national/pragmatisch ausrichten.",
-          "sourceLabel": "AfD Grundsatzprogramm",
-          "sourceUrl": "https://www.afd.de/grundsatzprogramm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "AfD: Kurswechsel in Klima- und Energiepolitik"
-        },
-        {
-          "claim": "Technologieoffenheit kann laut Partei Versorgungssicherheit erhöhen.",
-          "reasoning": "Die AfD will Klima- und Energievorgaben lockern, Kosten senken und Energiepolitik stärker national/pragmatisch ausrichten.",
-          "sourceLabel": "AfD Grundsatzprogramm",
-          "sourceUrl": "https://www.afd.de/grundsatzprogramm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "AfD: Kurswechsel in Klima- und Energiepolitik"
-        },
-        {
-          "claim": "Sozialer Ausgleich kann die Akzeptanz von Klimamaßnahmen erhöhen.",
-          "reasoning": "Die Grünen verbinden Klimapolitik mit sozialem Ausgleich, damit Haushalte mit geringem Einkommen nicht überproportional belastet werden.",
-          "sourceLabel": "Grüne - Wahlprogramm 2025",
-          "sourceUrl": "https://cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Grüne: Klimaschutz sozial absichern"
-        },
-        {
-          "claim": "Gezielte Förderung kann einkommensschwache Haushalte bei Sanierung/Mobilität unterstützen.",
-          "reasoning": "Die Grünen verbinden Klimapolitik mit sozialem Ausgleich, damit Haushalte mit geringem Einkommen nicht überproportional belastet werden.",
-          "sourceLabel": "BMWSB/Bundesprogramme Wohnen & Sanierung",
-          "sourceUrl": "https://www.bmwsb.bund.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Grüne: Klimaschutz sozial absichern"
-        }
-      ],
-      "contra": [
-        {
-          "claim": "Schneller Ausbau kann teuer sein und lokal auf Akzeptanz-, Natur- und Genehmigungskonflikte treffen.",
-          "reasoning": "Die Grünen wollen den Ausbau erneuerbarer Energien, Netze und Speicher beschleunigen, um Klimaziele und Versorgungssicherheit zu erreichen.",
-          "sourceLabel": "UBA - Klimaschutz/Energiewende (Kontext)",
-          "sourceUrl": "https://www.umweltbundesamt.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Grüne: Schneller Klima- und Energiewende-Ausbau"
-        },
-        {
-          "claim": "Netzausbau und Speicher hinken dem Erzeugungsausbau oft hinterher, was Kosten und Engpässe erzeugt.",
-          "reasoning": "Die Grünen wollen den Ausbau erneuerbarer Energien, Netze und Speicher beschleunigen, um Klimaziele und Versorgungssicherheit zu erreichen.",
-          "sourceLabel": "Bundesnetzagentur - Netz/Versorgung",
-          "sourceUrl": "https://www.bundesnetzagentur.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Grüne: Schneller Klima- und Energiewende-Ausbau"
-        },
-        {
-          "claim": "CO2-Preise wirken sozial ungleich, wenn Ausgleich fehlt.",
-          "reasoning": "Die FDP setzt auf Emissionshandel, Innovation und Technologieoffenheit statt auf Verbote.",
-          "sourceLabel": "UBA - CO2-Preis (Kontext)",
-          "sourceUrl": "https://www.umweltbundesamt.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "FDP: Klimaschutz über Markt und Technologie"
-        },
-        {
-          "claim": "Allein Marktmechanismen können bei Infrastrukturausbau (Netze, Bahn) zu langsam sein.",
-          "reasoning": "Die FDP setzt auf Emissionshandel, Innovation und Technologieoffenheit statt auf Verbote.",
-          "sourceLabel": "Bundesnetzagentur",
-          "sourceUrl": "https://www.bundesnetzagentur.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "FDP: Klimaschutz über Markt und Technologie"
-        },
-        {
-          "claim": "Weniger Klimaschutz erhöht langfristige Klima- und Anpassungskosten sowie Planungsrisiken.",
-          "reasoning": "Die AfD will Klima- und Energievorgaben lockern, Kosten senken und Energiepolitik stärker national/pragmatisch ausrichten.",
-          "sourceLabel": "Umweltbundesamt (Klima/Kosten)",
-          "sourceUrl": "https://www.umweltbundesamt.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "AfD: Kurswechsel in Klima- und Energiepolitik"
-        },
-        {
-          "claim": "Nationale Alleingänge kollidieren mit EU-Recht und können Investitionsunsicherheit schaffen.",
-          "reasoning": "Die AfD will Klima- und Energievorgaben lockern, Kosten senken und Energiepolitik stärker national/pragmatisch ausrichten.",
-          "sourceLabel": "EUR-Lex / EU-Recht",
-          "sourceUrl": "https://eur-lex.europa.eu/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "AfD: Kurswechsel in Klima- und Energiepolitik"
-        },
-        {
-          "claim": "Ausgleichsmechanismen sind administrativ komplex und können langsam wirken.",
-          "reasoning": "Die Grünen verbinden Klimapolitik mit sozialem Ausgleich, damit Haushalte mit geringem Einkommen nicht überproportional belastet werden.",
-          "sourceLabel": "Bundesregierung - Förder-/Umsetzungsberichte (Kontext)",
-          "sourceUrl": "https://www.bundesregierung.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Grüne: Klimaschutz sozial absichern"
-        },
-        {
-          "claim": "Kompensationen können teuer werden und neue Haushaltskonflikte erzeugen.",
-          "reasoning": "Die Grünen verbinden Klimapolitik mit sozialem Ausgleich, damit Haushalte mit geringem Einkommen nicht überproportional belastet werden.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Grüne: Klimaschutz sozial absichern"
-        }
-      ],
-      "sourceItems": [
-        {
-          "id": "gruene-klimaschutz-ausbau",
-          "title": "Grüne: Schneller Klima- und Energiewende-Ausbau",
-          "updatedAt": "2025-01-01",
-          "context": "Die Grünen wollen den Ausbau erneuerbarer Energien, Netze und Speicher beschleunigen, um Klimaziele und Versorgungssicherheit zu erreichen.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "fdp-energie-markt",
-          "title": "FDP: Klimaschutz über Markt und Technologie",
-          "updatedAt": "2025-01-01",
-          "context": "Die FDP setzt auf Emissionshandel, Innovation und Technologieoffenheit statt auf Verbote.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "afd-energie-kehrtwende",
-          "title": "AfD: Kurswechsel in Klima- und Energiepolitik",
-          "updatedAt": "2025-01-01",
-          "context": "Die AfD will Klima- und Energievorgaben lockern, Kosten senken und Energiepolitik stärker national/pragmatisch ausrichten.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "gruene-sozial-klima",
-          "title": "Grüne: Klimaschutz sozial absichern",
-          "updatedAt": "2025-01-01",
-          "context": "Die Grünen verbinden Klimapolitik mit sozialem Ausgleich, damit Haushalte mit geringem Einkommen nicht überproportional belastet werden.",
-          "status": "Quellenbasiert"
-        }
-      ]
-    },
-    {
-      "slug": "wirtschaft-steuern",
-      "topic": "Wirtschaft & Steuern",
-      "icon": "chart",
-      "question": "Wie sollen Wirtschaft, Steuern und Staatshaushalt gestaltet werden?",
-      "lead": "Entlastung, Investitionen, Umverteilung und Rolle des Staates.",
-      "stand": "2025-01-01",
-      "count": 20,
-      "pro": [
-        {
-          "claim": "Niedrigere Unternehmens- und Arbeitskosten können Investitionen und Beschäftigung anreizen.",
-          "reasoning": "Die Union will die deutsche Wirtschaft durch niedrigere Steuern/Abgaben, weniger Bürokratie und stärkere Leistungsanreize beleben (Grundsatzprogramm 2024).",
-          "sourceLabel": "CDU Grundsatzprogramm 2024",
-          "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
-          "sourceDate": "2024-05-15",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "CDU/CSU: Wirtschaftswende durch Entlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Weniger Bürokratie kann Planungssicherheit und Umsetzungsgeschwindigkeit erhöhen.",
-          "reasoning": "Die Union will die deutsche Wirtschaft durch niedrigere Steuern/Abgaben, weniger Bürokratie und stärkere Leistungsanreize beleben (Grundsatzprogramm 2024).",
-          "sourceLabel": "CDU Grundsatzprogramm 2024",
-          "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
-          "sourceDate": "2024-05-15",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "CDU/CSU: Wirtschaftswende durch Entlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Weniger Abgaben und Regeln können Investitionen, Gründungen und Arbeitsanreize stärken.",
-          "reasoning": "Die FDP will Unternehmen und Bürger durch niedrigere Steuern/Abgaben und weniger Bürokratie entlasten.",
-          "sourceLabel": "FDP Programm",
-          "sourceUrl": "https://www.fdp.de/programm",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "FDP: Steuerentlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Bürokratieabbau reduziert laufende Kosten für Betriebe und Verwaltung.",
-          "reasoning": "Die FDP will Unternehmen und Bürger durch niedrigere Steuern/Abgaben und weniger Bürokratie entlasten.",
-          "sourceLabel": "Normenkontrollrat",
-          "sourceUrl": "https://www.normenkontrollrat.bund.de/Webs/NKR/DE/home/home_node.html",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "FDP: Steuerentlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Niedrigere Abgaben können Kaufkraft erhöhen und Betriebe entlasten.",
-          "reasoning": "Die AfD will Steuern/Abgaben senken und staatliche Aufgaben reduzieren.",
-          "sourceLabel": "AfD Grundsatzprogramm",
-          "sourceUrl": "https://www.afd.de/grundsatzprogramm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "AfD: Niedrigere Steuern, kleinerer Staat"
-        },
-        {
-          "claim": "Weniger Bürokratie kann Wirtschaftstätigkeit erleichtern.",
-          "reasoning": "Die AfD will Steuern/Abgaben senken und staatliche Aufgaben reduzieren.",
-          "sourceLabel": "AfD Grundsatzprogramm",
-          "sourceUrl": "https://www.afd.de/grundsatzprogramm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "AfD: Niedrigere Steuern, kleinerer Staat"
-        },
-        {
-          "claim": "Investitionen in kaputte Infrastruktur (Bahn, Brücken, Schulen, Netze) können Produktivität und Lebensqualität verbessern.",
-          "reasoning": "Die SPD setzt auf öffentliche und private Investitionen in Infrastruktur, Netze, Bildung und Industrieumbau, damit Wachstum und gute Arbeit zusammengehen.",
-          "sourceLabel": "SPD Programm",
-          "sourceUrl": "https://www.spd.de/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "SPD: Investitionen in Infrastruktur und Industrie"
-        },
-        {
-          "claim": "Geordnete Industriepolitik kann Transformation sichern und Arbeitsplätze in Zukunftsbranchen halten.",
-          "reasoning": "Die SPD setzt auf öffentliche und private Investitionen in Infrastruktur, Netze, Bildung und Industrieumbau, damit Wachstum und gute Arbeit zusammengehen.",
-          "sourceLabel": "SPD Programm",
-          "sourceUrl": "https://www.spd.de/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "SPD: Investitionen in Infrastruktur und Industrie"
-        },
-        {
-          "claim": "Mehr Einnahmen aus hohen Vermögen/Einkommen können öffentliche Dienste und soziale Sicherheit finanzieren.",
-          "reasoning": "Die Linke will soziale Ungleichheit durch höhere Belastung hoher Einkommen/Vermögen und stärkere öffentliche Leistungen reduzieren.",
-          "sourceLabel": "Die Linke Programm",
-          "sourceUrl": "https://www.die-linke.de/partei/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Die Linke: Umverteilung und höhere Abgaben für sehr hohe Einkommen/Vermögen"
-        },
-        {
-          "claim": "Stärkere Umverteilung kann Armutsrisiken und Ungleichheit senken.",
-          "reasoning": "Die Linke will soziale Ungleichheit durch höhere Belastung hoher Einkommen/Vermögen und stärkere öffentliche Leistungen reduzieren.",
-          "sourceLabel": "Die Linke Programm",
-          "sourceUrl": "https://www.die-linke.de/partei/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Die Linke: Umverteilung und höhere Abgaben für sehr hohe Einkommen/Vermögen"
-        }
-      ],
-      "contra": [
-        {
-          "claim": "Steuerentlastungen können Haushaltslücken erzeugen, wenn Einsparungen oder Wachstum ausbleiben.",
-          "reasoning": "Die Union will die deutsche Wirtschaft durch niedrigere Steuern/Abgaben, weniger Bürokratie und stärkere Leistungsanreize beleben (Grundsatzprogramm 2024).",
-          "sourceLabel": "Bundesministerium der Finanzen - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "CDU/CSU: Wirtschaftswende durch Entlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Bürokratieabbau ist politisch oft angekündigt, aber in der Umsetzung komplex (Zuständigkeiten Bund/Länder/EU).",
-          "reasoning": "Die Union will die deutsche Wirtschaft durch niedrigere Steuern/Abgaben, weniger Bürokratie und stärkere Leistungsanreize beleben (Grundsatzprogramm 2024).",
-          "sourceLabel": "Nationaler Normenkontrollrat (Bürokratieabbau/Better Regulation)",
-          "sourceUrl": "https://www.normenkontrollrat.bund.de/Webs/NKR/DE/home/home_node.html",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "CDU/CSU: Wirtschaftswende durch Entlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Steuerentlastungen können Finanzierungslücken in Haushalt und öffentlichen Diensten erzeugen.",
-          "reasoning": "Die FDP will Unternehmen und Bürger durch niedrigere Steuern/Abgaben und weniger Bürokratie entlasten.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "FDP: Steuerentlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Deregulierung kann Standards (Verbraucher, Umwelt, Arbeitsschutz) schwächen, wenn sie ungezielt ist.",
-          "reasoning": "Die FDP will Unternehmen und Bürger durch niedrigere Steuern/Abgaben und weniger Bürokratie entlasten.",
-          "sourceLabel": "Gesetze im Internet (Regelwerke)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Gesetz",
-          "side": "contra",
-          "originTitle": "FDP: Steuerentlastung und Bürokratieabbau"
-        },
-        {
-          "claim": "Mindereinnahmen können Defizite in Sicherheit, Infrastruktur oder Sozialstaat verursachen.",
-          "reasoning": "Die AfD will Steuern/Abgaben senken und staatliche Aufgaben reduzieren.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "AfD: Niedrigere Steuern, kleinerer Staat"
-        },
-        {
-          "claim": "Pauschale Staatskürzungen können notwendige Leistungen treffen, wenn Priorisierung fehlt.",
-          "reasoning": "Die AfD will Steuern/Abgaben senken und staatliche Aufgaben reduzieren.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "AfD: Niedrigere Steuern, kleinerer Staat"
-        },
-        {
-          "claim": "Investitionsprogramme können den Haushalt belasten und zu Zinsrisiken führen, wenn sie schuldenfinanziert sind.",
-          "reasoning": "Die SPD setzt auf öffentliche und private Investitionen in Infrastruktur, Netze, Bildung und Industrieumbau, damit Wachstum und gute Arbeit zusammengehen.",
-          "sourceLabel": "BMF - Schuldenbremse",
-          "sourceUrl": "https://www.bundestag.de/parlament/aufgaben/haushalt_neu",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "SPD: Investitionen in Infrastruktur und Industrie"
-        },
-        {
-          "claim": "Staatliche Lenkung kann Fehlallokation erzeugen, wenn Projekte politisch statt wirtschaftlich priorisiert werden.",
-          "reasoning": "Die SPD setzt auf öffentliche und private Investitionen in Infrastruktur, Netze, Bildung und Industrieumbau, damit Wachstum und gute Arbeit zusammengehen.",
-          "sourceLabel": "Bundeshaushalt (Grundsätze/Transparenz)",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "SPD: Investitionen in Infrastruktur und Industrie"
-        },
-        {
-          "claim": "Erwartete Einnahmen können ausbleiben, wenn Steuerpflichtige ausweichen oder Investitionen zurückgehen.",
-          "reasoning": "Die Linke will soziale Ungleichheit durch höhere Belastung hoher Einkommen/Vermögen und stärkere öffentliche Leistungen reduzieren.",
-          "sourceLabel": "BMF - Steuern/Haushalt (Grundlagen)",
-          "sourceUrl": "https://www.bundesfinanzministerium.de/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Die Linke: Umverteilung und höhere Abgaben für sehr hohe Einkommen/Vermögen"
-        },
-        {
-          "claim": "Vermögensbezogene Steuern sind rechtlich/organisatorisch komplex (Bewertung, Verfassung).",
-          "reasoning": "Die Linke will soziale Ungleichheit durch höhere Belastung hoher Einkommen/Vermögen und stärkere öffentliche Leistungen reduzieren.",
-          "sourceLabel": "Grundgesetz",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Gesetz",
-          "side": "contra",
-          "originTitle": "Die Linke: Umverteilung und höhere Abgaben für sehr hohe Einkommen/Vermögen"
-        }
-      ],
-      "sourceItems": [
-        {
-          "id": "cdu-wirtschaft-wende",
-          "title": "CDU/CSU: Wirtschaftswende durch Entlastung und Bürokratieabbau",
-          "updatedAt": "2024-05-15",
-          "context": "Die Union will die deutsche Wirtschaft durch niedrigere Steuern/Abgaben, weniger Bürokratie und stärkere Leistungsanreize beleben (Grundsatzprogramm 2024).",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "fdp-steuern-buerokratie",
-          "title": "FDP: Steuerentlastung und Bürokratieabbau",
-          "updatedAt": "2025-01-01",
-          "context": "Die FDP will Unternehmen und Bürger durch niedrigere Steuern/Abgaben und weniger Bürokratie entlasten.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "afd-staat-steuern",
-          "title": "AfD: Niedrigere Steuern, kleinerer Staat",
-          "updatedAt": "2025-01-01",
-          "context": "Die AfD will Steuern/Abgaben senken und staatliche Aufgaben reduzieren.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "spd-investitionen-zukunft",
-          "title": "SPD: Investitionen in Infrastruktur und Industrie",
-          "updatedAt": "2025-01-01",
-          "context": "Die SPD setzt auf öffentliche und private Investitionen in Infrastruktur, Netze, Bildung und Industrieumbau, damit Wachstum und gute Arbeit zusammengehen.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "linke-umverteilung",
-          "title": "Die Linke: Umverteilung und höhere Abgaben für sehr hohe Einkommen/Vermögen",
-          "updatedAt": "2025-01-01",
-          "context": "Die Linke will soziale Ungleichheit durch höhere Belastung hoher Einkommen/Vermögen und stärkere öffentliche Leistungen reduzieren.",
-          "status": "Quellenbasiert"
-        }
-      ]
-    },
-    {
-      "slug": "wohnen-miete",
-      "topic": "Wohnen",
-      "icon": "home",
-      "question": "Wie soll bezahlbarer Wohnraum gesichert werden?",
-      "lead": "Mietenschutz, Neubau, Regulierung und Investitionsanreize.",
-      "stand": "2025-01-01",
-      "count": 8,
-      "pro": [
-        {
-          "claim": "Mehr sozialer Wohnungsbau kann einkommensschwachen Haushalten direkt helfen.",
-          "reasoning": "Die SPD will Mieten dämpfen und mehr bezahlbaren Wohnraum schaffen - mit Neubau, sozialem Wohnungsbau und mietrechtlichen Regeln.",
-          "sourceLabel": "SPD Programm",
-          "sourceUrl": "https://www.spd.de/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "SPD: Bezahlbarer Wohnraum durch Neubau und Mietenschutz"
-        },
-        {
-          "claim": "Mietrechtliche Instrumente können starke Mietanstiege kurzfristig bremsen.",
-          "reasoning": "Die SPD will Mieten dämpfen und mehr bezahlbaren Wohnraum schaffen - mit Neubau, sozialem Wohnungsbau und mietrechtlichen Regeln.",
-          "sourceLabel": "SPD Programm",
-          "sourceUrl": "https://www.spd.de/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "SPD: Bezahlbarer Wohnraum durch Neubau und Mietenschutz"
-        },
-        {
-          "claim": "Regulierung kann bestehende Mieten kurzfristig bremsen.",
-          "reasoning": "Die Linke will Mieten stark regulieren und den gemeinwohlorientierten Wohnungsbestand ausbauen.",
-          "sourceLabel": "Die Linke Programm",
-          "sourceUrl": "https://www.die-linke.de/partei/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Die Linke: Mieten deckeln und Wohnen als Daseinsvorsorge"
-        },
-        {
-          "claim": "öffentlicher Wohnungsbau kann dauerhaft bezahlbare Wohnungen schaffen.",
-          "reasoning": "Die Linke will Mieten stark regulieren und den gemeinwohlorientierten Wohnungsbestand ausbauen.",
-          "sourceLabel": "Die Linke Programm",
-          "sourceUrl": "https://www.die-linke.de/partei/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Die Linke: Mieten deckeln und Wohnen als Daseinsvorsorge"
-        }
-      ],
-      "contra": [
-        {
-          "claim": "Zu starke Regulierung kann Investitionen in Neubau/Modernisierung abschrecken.",
-          "reasoning": "Die SPD will Mieten dämpfen und mehr bezahlbaren Wohnraum schaffen - mit Neubau, sozialem Wohnungsbau und mietrechtlichen Regeln.",
-          "sourceLabel": "BBSR/Bundesbaupolitik (Wohnungsmarkt-Kontext)",
-          "sourceUrl": "https://www.bbsr.bund.de/BBSR/DE/startseite/_node.html",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "SPD: Bezahlbarer Wohnraum durch Neubau und Mietenschutz"
-        },
-        {
-          "claim": "Neubau wirkt langsam, wenn Zinsen, Baukosten und Genehmigungen hoch/langsam sind.",
-          "reasoning": "Die SPD will Mieten dämpfen und mehr bezahlbaren Wohnraum schaffen - mit Neubau, sozialem Wohnungsbau und mietrechtlichen Regeln.",
-          "sourceLabel": "BBSR/Bundesbaupolitik (Wohnungsmarkt-Kontext)",
-          "sourceUrl": "https://www.bbsr.bund.de/BBSR/DE/startseite/_node.html",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "SPD: Bezahlbarer Wohnraum durch Neubau und Mietenschutz"
-        },
-        {
-          "claim": "Zu harte Regulierung kann Modernisierung und Neubau privat unattraktiv machen.",
-          "reasoning": "Die Linke will Mieten stark regulieren und den gemeinwohlorientierten Wohnungsbestand ausbauen.",
-          "sourceLabel": "BBSR - Wohnungsmarkt",
-          "sourceUrl": "https://www.bbsr.bund.de/BBSR/DE/startseite/_node.html",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Die Linke: Mieten deckeln und Wohnen als Daseinsvorsorge"
-        },
-        {
-          "claim": "öffentlicher Bau ist teuer und langsam (Grundstücke, Baukosten, Personal).",
-          "reasoning": "Die Linke will Mieten stark regulieren und den gemeinwohlorientierten Wohnungsbestand ausbauen.",
-          "sourceLabel": "BBSR - Wohnungsmarkt",
-          "sourceUrl": "https://www.bbsr.bund.de/BBSR/DE/startseite/_node.html",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Die Linke: Mieten deckeln und Wohnen als Daseinsvorsorge"
-        }
-      ],
-      "sourceItems": [
-        {
-          "id": "spd-mieten-wohnen",
-          "title": "SPD: Bezahlbarer Wohnraum durch Neubau und Mietenschutz",
-          "updatedAt": "2025-01-01",
-          "context": "Die SPD will Mieten dämpfen und mehr bezahlbaren Wohnraum schaffen - mit Neubau, sozialem Wohnungsbau und mietrechtlichen Regeln.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "linke-mieten",
-          "title": "Die Linke: Mieten deckeln und Wohnen als Daseinsvorsorge",
-          "updatedAt": "2025-01-01",
-          "context": "Die Linke will Mieten stark regulieren und den gemeinwohlorientierten Wohnungsbestand ausbauen.",
-          "status": "Quellenbasiert"
-        }
-      ]
-    },
-    {
-      "slug": "sozialstaat-arbeit",
-      "topic": "Soziales & Arbeit",
+      "slug": "buergergeld",
+      "topic": "Bürgergeld",
       "icon": "heart",
-      "question": "Wie sollen Sozialstaat und Arbeit gestaltet werden?",
-      "lead": "Sicherung, Löhne, Arbeitsanreize und soziale Absicherung.",
-      "stand": "2025-01-01",
-      "count": 8,
+      "question": "Soll das Bürgergeld in seiner jetzigen Form bestehen bleiben?",
+      "lead": "Zwischen Existenzsicherung, Arbeitsanreizen und Haushaltskosten.",
+      "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Ein verlässlicher Sozialstaat kann Abstiegsangst reduzieren und Übergänge (Jobverlust, Krankheit, Pflege) absichern.",
-          "reasoning": "Die SPD verbindet soziale Sicherheit (Rente, Mindestlohn, Wohnen) mit dem Ziel, Arbeit verlässlich zu bezahlen und Armut zu verhindern.",
-          "sourceLabel": "SPD Programm",
-          "sourceUrl": "https://www.spd.de/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "SPD: Sozialer Schutz und faire Arbeit"
+          "claim": "Das Bürgergeld sichert das menschenwürdige Existenzminimum für erwerbsfähige Menschen und ihre Familien.",
+          "reasoning": "SGB II §20 definiert den Regelbedarf als pauschalen Betrag für Ernährung, Kleidung, Körperpflege, Hausrat, Haushaltsenergie und persönliche Bedürfnisse des täglichen Lebens. Damit schafft das Gesetz eine einheitliche gesetzliche Grundlage für die Sicherung des Lebensunterhalts.",
+          "sourceLabel": "SGB II §20 Regelbedarf (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/sgb_2/__20.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": false
         },
         {
-          "claim": "Gute Löhne und Tarifbindung stärken Kaufkraft und können Beschäftigung stabilisieren.",
-          "reasoning": "Die SPD verbindet soziale Sicherheit (Rente, Mindestlohn, Wohnen) mit dem Ziel, Arbeit verlässlich zu bezahlen und Armut zu verhindern.",
-          "sourceLabel": "SPD Programm",
-          "sourceUrl": "https://www.spd.de/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "SPD: Sozialer Schutz und faire Arbeit"
+          "claim": "Die Leistung soll den Einstieg in Arbeit unterstützen statt nur Einkommen zu ersetzen.",
+          "reasoning": "Das BMAS beschreibt das Bürgergeld als Sicherung des Existenzminimums, die zugleich den Weg in Arbeit erleichtern soll. Ob dieser Anspruch in der Praxis erreicht wird, hängt von Vermittlung, Qualifizierung und persönlicher Lage ab.",
+          "sourceLabel": "BMAS – Bürgergeld",
+          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Grundsicherung-Buergergeld/Buergergeld/buergergeld.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": true
         },
         {
-          "claim": "Höhere Sicherung kann materielle Armut und soziale Unsicherheit direkt senken.",
-          "reasoning": "Die Linke will Armut durch höhere Sicherungsniveaus, bessere Renten und öffentliche Grundleistungen reduzieren.",
-          "sourceLabel": "Die Linke Programm",
-          "sourceUrl": "https://www.die-linke.de/partei/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Die Linke: Soziale Sicherung ausbauen"
-        },
-        {
-          "claim": "öffentliche Leistungen (Bildung, Gesundheit, Mobilität) entlasten Haushalte mit kleinen Einkommen.",
-          "reasoning": "Die Linke will Armut durch höhere Sicherungsniveaus, bessere Renten und öffentliche Grundleistungen reduzieren.",
-          "sourceLabel": "Die Linke Programm",
-          "sourceUrl": "https://www.die-linke.de/partei/programm/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Die Linke: Soziale Sicherung ausbauen"
+          "claim": "Die Höhe des Regelbedarfs wird anhand eines gesetzlich geregelten Verfahrens ermittelt.",
+          "reasoning": "Die Bundesregierung erläutert ein Verfahren zur Regelbedarfsermittlung auf Basis von Einkommens- und Verbrauchsstichprobe sowie gesetzlichen Anpassungsregeln. Das schafft Nachvollziehbarkeit, auch wenn die Methode politisch und fachlich umstritten bleibt.",
+          "sourceLabel": "Bundesregierung – Regelbedarfsermittlung (Archiv)",
+          "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/regelbedarfsermittlung-2222924",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Regierung",
+          "contested": true
         }
       ],
       "contra": [
         {
-          "claim": "Höhere Sozialleistungen können Beitrag- oder Steuerlast erhöhen und müssen langfristig finanziert werden.",
-          "reasoning": "Die SPD verbindet soziale Sicherheit (Rente, Mindestlohn, Wohnen) mit dem Ziel, Arbeit verlässlich zu bezahlen und Armut zu verhindern.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "SPD: Sozialer Schutz und faire Arbeit"
+          "claim": "Pauschale Regelbedarfe können individuelle Bedarfslagen nur begrenzt abbilden.",
+          "reasoning": "SGB II §20 setzt auf einen monatlichen Pauschalbetrag und eigenverantwortliche Verwendung durch Leistungsberechtigte. Dadurch bleibt offen, ob besondere Lebenslagen im Einzelfall ausreichend gedeckt sind oder zusätzliche Leistungen nötig werden.",
+          "sourceLabel": "SGB II §20 Regelbedarf (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/sgb_2/__20.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": true
         },
         {
-          "claim": "Zu starke Eingriffe in Lohn-/Arbeitsmarkt können Beschäftigungseffekte in einzelnen Branchen haben.",
-          "reasoning": "Die SPD verbindet soziale Sicherheit (Rente, Mindestlohn, Wohnen) mit dem Ziel, Arbeit verlässlich zu bezahlen und Armut zu verhindern.",
-          "sourceLabel": "Mindestlohnkommission - Verfahren/Einordnung",
-          "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Kommission/Kommission_node.html",
-          "sourceDate": "2025-06-27",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "SPD: Sozialer Schutz und faire Arbeit"
+          "claim": "Die Wirkung auf Arbeitsaufnahme ist empirisch umstritten und hängt von Anreizen und Rahmenbedingungen ab.",
+          "reasoning": "Das BMAS nennt das Ziel, den Weg in Arbeit zu erleichtern; die tatsächliche Wirkung hängt jedoch von Lohnabstand, Sanktionen, Betreuung und Arbeitsmarktlage ab. Einfache Ursache-Wirkungs-Aussagen sind deshalb nicht belastbar.",
+          "sourceLabel": "BMAS – Bürgergeld",
+          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Grundsicherung-Buergergeld/Buergergeld/buergergeld.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": true
         },
         {
-          "claim": "Dauerhafte Mehrkosten belasten den Haushalt und erfordern verlässliche Gegenfinanzierung.",
-          "reasoning": "Die Linke will Armut durch höhere Sicherungsniveaus, bessere Renten und öffentliche Grundleistungen reduzieren.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Die Linke: Soziale Sicherung ausbauen"
-        },
-        {
-          "claim": "Wenn Finanzierung unsicher bleibt, sinkt politische und ökonomische Verlässlichkeit der Zusagen.",
-          "reasoning": "Die Linke will Armut durch höhere Sicherungsniveaus, bessere Renten und öffentliche Grundleistungen reduzieren.",
-          "sourceLabel": "BMF - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Die Linke: Soziale Sicherung ausbauen"
+          "claim": "Die Finanzierung und Ausgestaltung des Bürgergelds steht im Konflikt mit begrenzten Haushaltsspielräumen.",
+          "reasoning": "Als steuerfinanzierte Sozialleistung konkurriert das Bürgergeld mit anderen Ausgabenprioritäten im Bundeshaushalt. Welche Höhe angemessen ist, ist eine normative und fiskalische Abwägung, keine rein rechnerische Frage.",
+          "sourceLabel": "Bundesregierung – Regelbedarfsermittlung (Archiv)",
+          "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/regelbedarfsermittlung-2222924",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Regierung",
+          "contested": true
         }
       ],
-      "sourceItems": [
-        {
-          "id": "spd-sozialstaat-arbeit",
-          "title": "SPD: Sozialer Schutz und faire Arbeit",
-          "updatedAt": "2025-01-01",
-          "context": "Die SPD verbindet soziale Sicherheit (Rente, Mindestlohn, Wohnen) mit dem Ziel, Arbeit verlässlich zu bezahlen und Armut zu verhindern.",
-          "status": "Quellenbasiert"
-        },
-        {
-          "id": "linke-sozialpaket",
-          "title": "Die Linke: Soziale Sicherung ausbauen",
-          "updatedAt": "2025-01-01",
-          "context": "Die Linke will Armut durch höhere Sicherungsniveaus, bessere Renten und öffentliche Grundleistungen reduzieren.",
-          "status": "Quellenbasiert"
-        }
-      ]
+      "count": 6
     },
     {
-      "slug": "sicherheit-verteidigung",
-      "topic": "Sicherheit",
-      "icon": "shield",
-      "question": "Wie viel soll Deutschland in Sicherheit und Verteidigung investieren?",
-      "lead": "Bundeswehr, Polizei, Zivilschutz und Prioritäten im Haushalt.",
-      "stand": "2024-05-15",
-      "count": 4,
+      "slug": "rente",
+      "topic": "Rente",
+      "icon": "scale",
+      "question": "Wie soll die gesetzliche Rente stabilisiert werden?",
+      "lead": "Zwischen Beitragssatz, Rentenniveau, Bundeszuschuss und demografischem Wandel.",
+      "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Abschreckung und Bündnisfähigkeit erfordern eine glaubwürdig ausgestattete Bundeswehr.",
-          "reasoning": "Die Union betont Sicherheitsfähigkeit nach innen und außen: bessere Ausstattung für Polizei/Justiz und eine einsatzfähige Bundeswehr im Bündnis.",
-          "sourceLabel": "CDU Grundsatzprogramm 2024",
-          "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
-          "sourceDate": "2024-05-15",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "CDU/CSU: Sicherheit stärken - Bundeswehr, Polizei, Verteidigung"
+          "claim": "Die gesetzliche Rente schafft eine standardisierte, beitragsbezogene Altersabsicherung.",
+          "reasoning": "Die Deutsche Rentenversicherung erklärt die Rentenberechnung über Entgeltpunkte, Zugangsfaktor, aktuellen Rentenwert und Rentenartfaktor. Dieses System macht Ansprüche nachvollziehbar, weil sie an beitragspflichtiges Einkommen und Versicherungsjahre gekoppelt sind.",
+          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
+          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": false
         },
         {
-          "claim": "Mehr Personal und Ausstattung bei Polizei/Justiz können Ermittlungs- und Vollzugsfähigkeit verbessern.",
-          "reasoning": "Die Union betont Sicherheitsfähigkeit nach innen und außen: bessere Ausstattung für Polizei/Justiz und eine einsatzfähige Bundeswehr im Bündnis.",
-          "sourceLabel": "CDU Grundsatzprogramm 2024",
-          "sourceUrl": "https://www.grundsatzprogramm-cdu.de/",
-          "sourceDate": "2024-05-15",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "CDU/CSU: Sicherheit stärken - Bundeswehr, Polizei, Verteidigung"
+          "claim": "Ein verlässliches Rentenniveau kann Altersarmut bei langen Versicherungsbiografien begrenzen.",
+          "reasoning": "Die Rentenformel koppelt die Höhe der Rente an Entgeltpunkte und den aktuellen Rentenwert, sodass stabile Regeln Planungssicherheit schaffen können. Wie stark Altersarmut tatsächlich sinkt, hängt aber auch von Löhnen, Erwerbsverläufen und Zuwanderung ab.",
+          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
+          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": true
+        },
+        {
+          "claim": "Beitragsfinanzierung verteilt das Risiko des Alters auf Erwerbstätige und Arbeitgeber.",
+          "reasoning": "Die gesetzliche Rentenversicherung beruht auf dem Umlage- und Beitragsprinzip, bei dem laufende Beiträge die laufenden Renten mitfinanzieren. Dadurch wirkt sie als kollektive Absicherung, ist aber zugleich von Beschäftigung und Demografie abhängig.",
+          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
+          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": false
         }
       ],
       "contra": [
         {
-          "claim": "Hohe Verteidigungsausgaben konkurrieren mit Investitionen, Sozialausgaben und Schuldenregeln.",
-          "reasoning": "Die Union betont Sicherheitsfähigkeit nach innen und außen: bessere Ausstattung für Polizei/Justiz und eine einsatzfähige Bundeswehr im Bündnis.",
-          "sourceLabel": "Bundesministerium der Finanzen - Bundeshaushalt",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "CDU/CSU: Sicherheit stärken - Bundeswehr, Polizei, Verteidigung"
+          "claim": "Demografischer Wandel erhöht den Druck auf Beitragssatz oder Bundeszuschuss.",
+          "reasoning": "Wenn weniger Erwerbstätige mehr Rentnerinnen und Rentner finanzieren, geraten Beitragssatz, Rentenniveau und Steuerzuschuss in Zielkonflikte. Die genaue Wirkung hängt von Beschäftigung, Produktivität und Zuwanderung ab.",
+          "sourceLabel": "Destatis – Migration und Integration (demografischer Kontext)",
+          "sourceUrl": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/_inhalt.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Amtliche Statistik",
+          "contested": true
         },
         {
-          "claim": "Mehr Befugnisse im Inneren müssen mit Grundrechten und Verhältnismäßigkeit vereinbar sein.",
-          "reasoning": "Die Union betont Sicherheitsfähigkeit nach innen und außen: bessere Ausstattung für Polizei/Justiz und eine einsatzfähige Bundeswehr im Bündnis.",
-          "sourceLabel": "Grundgesetz (Art. 1-20, Rechtsstaat)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/",
-          "sourceDate": "2024-01-01",
-          "sourceType": "Gesetz",
-          "side": "contra",
-          "originTitle": "CDU/CSU: Sicherheit stärken - Bundeswehr, Polizei, Verteidigung"
+          "claim": "Ein höheres Rentenniveau kann höhere Beiträge oder Steuern erfordern.",
+          "reasoning": "Die Rentenformel und die Beitragserhebung machen sichtbar, dass Leistungszusagen finanziert werden müssen. Welche Mischung aus Beitrag, Steuer und Rentenalter tragfähig ist, ist politisch und ökonomisch umstritten.",
+          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
+          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": true
+        },
+        {
+          "claim": "Die gesetzliche Rente allein gleicht niedrige Erwerbseinkommen und Erwerbsunterbrechungen nur begrenzt aus.",
+          "reasoning": "Da Entgeltpunkte an das beitragspflichtige Einkommen gekoppelt sind, führen niedrige Löhne oder lange Auszeiten zu geringeren Ansprüchen. Ob daraus Altersarmut folgt, hängt zusätzlich von Wohnen, Ersparnissen und weiterer Absicherung ab.",
+          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
+          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": false
         }
       ],
-      "sourceItems": [
-        {
-          "id": "cdu-sicherheit-verteidigung",
-          "title": "CDU/CSU: Sicherheit stärken - Bundeswehr, Polizei, Verteidigung",
-          "updatedAt": "2024-05-15",
-          "context": "Die Union betont Sicherheitsfähigkeit nach innen und außen: bessere Ausstattung für Polizei/Justiz und eine einsatzfähige Bundeswehr im Bündnis.",
-          "status": "Quellenbasiert"
-        }
-      ]
+      "count": 6
     },
     {
       "slug": "mindestlohn",
       "topic": "Mindestlohn",
       "icon": "euro",
-      "question": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?",
-      "lead": "Lohnschutz, Tarifautonomie und Auswirkungen auf Beschäftigung.",
-      "stand": "2026-01-01",
-      "count": 4,
+      "question": "Soll der gesetzliche Mindestlohn erhöht werden?",
+      "lead": "Zwischen Lohnuntergrenze, Beschäftigungseffekten und Kaufkraft.",
+      "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Eine schrittweise Anpassung über die Mindestlohnkommission schafft Berechenbarkeit für Beschäftigte und Betriebe.",
-          "reasoning": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
-          "sourceLabel": "Mindestlohnkommission - Beschlüsse und Berichte",
-          "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Beschluss/Beschluss_node.html",
-          "sourceDate": "2025-06-27",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?"
+          "claim": "Ein gesetzlicher Mindestlohn setzt eine verbindliche Lohnuntergrenze für Arbeitnehmerinnen und Arbeitnehmer.",
+          "reasoning": "Das Mindestlohngesetz gibt jeder Arbeitnehmerin und jedem Arbeitnehmer einen Anspruch auf Zahlung des Mindestlohns durch den Arbeitgeber. Die Höhe wird per Gesetz festgelegt und kann auf Vorschlag der Mindestlohnkommission angepasst werden.",
+          "sourceLabel": "Mindestlohngesetz §1 (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/milog/__1.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": false
         },
         {
-          "claim": "Ein gesetzlicher Mindestlohn setzt eine allgemein verbindliche Lohnuntergrenze.",
-          "reasoning": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
-          "sourceLabel": "BMAS - Mindestlohn",
+          "claim": "Der Mindestlohn kann niedrige Stundenlöhne anheben und damit das Bruttoeinkommen am unteren Rand erhöhen.",
+          "reasoning": "Das BMAS nennt den Mindestlohn als Schutz vor unangemessen niedrigen Löhnen und weist die gesetzlichen Stufen von 12,82 Euro ab 1. Januar 2025 sowie 13,90 Euro ab 1. Januar 2026 aus. Wie viel davon netto ankommt, hängt von Steuern, Abgaben und Arbeitszeit ab.",
+          "sourceLabel": "BMAS – Mindestlohn",
           "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
-          "sourceDate": "2026-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?"
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": false
+        },
+        {
+          "claim": "Die bisherige Forschung findet für Deutschland meist nur geringe Beschäftigungseffekte der Mindestlohnerhöhungen.",
+          "reasoning": "Eine DIW-Auswertung berichtet, dass die Auswirkungen des Mindestlohns auf Beschäftigung und Arbeitszeiten insgesamt gering ausfallen. Die Ergebnisse sind jedoch nicht für jede Branche, Region und Erhöhungshöhe identisch und bleiben Gegenstand empirischer Debatten.",
+          "sourceLabel": "DIW Aktuell 93/2024 – Mindestlohn: Auswirkungen auf Beschäftigung und Arbeitszeiten sind gering",
+          "sourceUrl": "https://www.diw.de/de/diw_01.c.897903.de/publikationen/diw_aktuell/2024_0093/mindestlohn__auswirkungen_auf_beschaeftigung_und_arbeitszeiten_sind_gering.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Studie/Institut",
+          "contested": true
         }
       ],
       "contra": [
         {
-          "claim": "Politische Festsetzungen können von der Tarifentwicklung abweichen und müssen mit wirtschaftlichen Folgen abgewogen werden.",
-          "reasoning": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
-          "sourceLabel": "Mindestlohnkommission - Kommission/Verfahren",
-          "sourceUrl": "https://www.mindestlohn-kommission.de/DE/Kommission/Kommission_node.html",
-          "sourceDate": "2025-06-27",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?"
+          "claim": "Ein höherer Mindestlohn kann für Betriebe mit geringer Produktivität oder knappen Margen zum Kostenrisiko werden.",
+          "reasoning": "Wenn Lohnkosten schneller steigen als Produktivität oder Preise, können Betriebe Arbeitszeit, Investitionen oder Einstellungen anpassen. Wie stark dieser Effekt ist, unterscheidet sich nach Branche und Region und ist empirisch umstritten.",
+          "sourceLabel": "DIW Aktuell 93/2024 – Mindestlohn: Auswirkungen auf Beschäftigung und Arbeitszeiten sind gering",
+          "sourceUrl": "https://www.diw.de/de/diw_01.c.897903.de/publikationen/diw_aktuell/2024_0093/mindestlohn__auswirkungen_auf_beschaeftigung_und_arbeitszeiten_sind_gering.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Studie/Institut",
+          "contested": true
         },
         {
-          "claim": "Eingriffe in die Lohnfindung können Zielkonflikte zwischen Lohnschutz, Beschäftigung und Tarifautonomie auslösen.",
-          "reasoning": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
-          "sourceLabel": "Bundesregierung - Koalitionsvertrag 2025 (Primärquelle)",
-          "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
-          "sourceDate": "2025-04-09",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?"
+          "claim": "Die Mindestlohnkommission bindet Anpassungen an Tarifentwicklung, was politische Schnellschüsse begrenzen soll.",
+          "reasoning": "Nach dem Mindestlohngesetz kann die Bundesregierung die Höhe auf Vorschlag einer ständigen Kommission der Tarifpartner ändern. Eine politisch gesetzte Höhe kann diesen tarifbezogenen Mechanismus schwächen oder stärken, je nach Ausgestaltung.",
+          "sourceLabel": "Mindestlohngesetz §1 (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/milog/__1.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": true
+        },
+        {
+          "claim": "Ein höherer Mindestlohn beseitigt nicht automatisch Armut oder hohe Lebenshaltungskosten.",
+          "reasoning": "Der Mindestlohn wirkt pro Arbeitsstunde, während Armutsrisiken auch von Arbeitszeit, Haushaltsgröße, Mieten und Preisen abhängen. Er ist deshalb ein Instrument unter mehreren, nicht alleinige Antwort auf finanzielle Belastung.",
+          "sourceLabel": "BMAS – Mindestlohn",
+          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": false
         }
       ],
-      "sourceItems": [
-        {
-          "id": "mindestlohn-hoehe",
-          "title": "Wie soll die Höhe des gesetzlichen Mindestlohns festgelegt werden?",
-          "updatedAt": "2026-01-01",
-          "context": "Der Mindestlohn schützt vor sehr niedrigen Löhnen. Strittig ist, ob die Mindestlohnkommission allein die Höhe bestimmen soll oder ob Politik stärker eingreift.",
-          "status": "geprüft"
-        }
-      ]
+      "count": 6
     },
     {
-      "slug": "schuldenbremse-investitionen",
-      "topic": "Haushalt & Investitionen",
-      "icon": "scale",
-      "question": "Wie sollen öffentliche Investitionen finanziert werden?",
-      "lead": "Schuldenbremse, Investitionsbedarf und haushaltspolitische Grenzen.",
-      "stand": "2025-03-18",
-      "count": 4,
+      "slug": "schuldenbremse",
+      "topic": "Schuldenbremse",
+      "icon": "chart",
+      "question": "Soll die Schuldenbremse im Grundgesetz gelockert werden?",
+      "lead": "Zwischen Haushaltsdisziplin, Investitionen und verfassungsrechtlicher Bindung.",
+      "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Investitionen in Infrastruktur und Zukunftsfähigkeit können Wachstum und staatliche Handlungsfähigkeit stärken.",
-          "reasoning": "Deutschland diskutiert, wie Investitionen in Infrastruktur, Verteidigung und Transformation finanziert werden sollen - innerhalb oder außerhalb der Schuldenbremse.",
-          "sourceLabel": "Bundesregierung - Koalitionsvertrag 2025",
-          "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
-          "sourceDate": "2025-04-09",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Wie sollen öffentliche Investitionen finanziert werden?"
+          "claim": "Eine Lockerung kann mehr fiskalischen Spielraum für Investitionen und Krisenreaktion schaffen.",
+          "reasoning": "Art. 115 GG begrenzt die strukturelle Nettokreditaufnahme des Bundes grundsätzlich auf 0,35 Prozent des nominalen Bruttoinlandsprodukts. Wer diese Grenze lockert, vergrößert den möglichen Kreditrahmen innerhalb der verfassungsrechtlichen Regeln.",
+          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": false
         },
         {
-          "claim": "Klarere Investitionsregeln können Planungssicherheit erhöhen.",
-          "reasoning": "Deutschland diskutiert, wie Investitionen in Infrastruktur, Verteidigung und Transformation finanziert werden sollen - innerhalb oder außerhalb der Schuldenbremse.",
-          "sourceLabel": "Bundesministerium der Finanzen - Schuldenbremse",
-          "sourceUrl": "https://www.bundestag.de/parlament/aufgaben/haushalt_neu",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "pro",
-          "originTitle": "Wie sollen öffentliche Investitionen finanziert werden?"
+          "claim": "Die bestehende Regel erlaubt bereits Ausnahmen für Konjunktur, Naturkatastrophen und außergewöhnliche Notlagen.",
+          "reasoning": "Art. 115 GG sieht eine konjunkturelle Komponente und Ausnahmeregelungen für Naturkatastrophen oder außergewöhnliche Notsituationen vor. Das zeigt, dass die Schuldenbremse kein starres Verbot jeder Kreditaufnahme ist, sondern an Bedingungen geknüpft ist.",
+          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": false
+        },
+        {
+          "claim": "Mehr Kreditspielraum kann langfristige Investitionen ermöglichen, deren Nutzen erst später entsteht.",
+          "reasoning": "Ob Investitionskredite gesamtwirtschaftlich sinnvoll sind, hängt von Rendite, Zinskosten und Umsetzung ab. Die Verfassung unterscheidet jedoch grundsätzlich nicht automatisch nach Investitionsarten innerhalb der regulären Kreditobergrenze, was die Reformdebatte begründet.",
+          "sourceLabel": "Grundgesetz Art. 109 GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_109.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": true
         }
       ],
       "contra": [
         {
-          "claim": "Neue Schulden verlagern Belastungen in die Zukunft und erhöhen Zinsrisiken.",
-          "reasoning": "Deutschland diskutiert, wie Investitionen in Infrastruktur, Verteidigung und Transformation finanziert werden sollen - innerhalb oder außerhalb der Schuldenbremse.",
-          "sourceLabel": "Bundesministerium der Finanzen - Schuldenbremse",
-          "sourceUrl": "https://www.bundestag.de/parlament/aufgaben/haushalt_neu",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Wie sollen öffentliche Investitionen finanziert werden?"
+          "claim": "Die Schuldenbremse begrenzt strukturelle Defizite und soll künftige Haushalte entlasten.",
+          "reasoning": "Art. 109 und 115 GG verpflichten Bund und Länder grundsätzlich zu ausgeglichenen Haushalten ohne Einnahmen aus Krediten. Die Regel soll verhindern, dass laufender Konsum dauerhaft über Schulden finanziert wird.",
+          "sourceLabel": "Grundgesetz Art. 109 GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_109.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": false
         },
         {
-          "claim": "Ohne Priorisierung können zusätzliche Mittel auch ineffizient verwendet werden.",
-          "reasoning": "Deutschland diskutiert, wie Investitionen in Infrastruktur, Verteidigung und Transformation finanziert werden sollen - innerhalb oder außerhalb der Schuldenbremse.",
-          "sourceLabel": "Bundeshaushalt/Haushaltsgrundsätze (BMF)",
-          "sourceUrl": "https://www.bundeshaushalt.de/",
-          "sourceDate": "2025-01-01",
-          "sourceType": "Programm/Quelle",
-          "side": "contra",
-          "originTitle": "Wie sollen öffentliche Investitionen finanziert werden?"
+          "claim": "Eine Lockerung kann die Zins- und Tilgungslast für zukünftige Haushalte erhöhen.",
+          "reasoning": "Kreditaufnahme verschiebt finanzielle Belastungen in die Zukunft, weil Zinsen und Rückzahlung aus späteren Einnahmen geleistet werden müssen. Wie groß diese Last wird, hängt von Zinsniveau, Wachstum und Schuldenstand ab.",
+          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": true
+        },
+        {
+          "claim": "Ausnahmen sind bereits vorgesehen, weshalb die Anwendung der bestehenden Regeln im Mittelpunkt der Debatte steht.",
+          "reasoning": "Art. 115 GG enthält eine Konjunkturkomponente sowie Ausnahmen für Naturkatastrophen und außergewöhnliche Notsituationen. Ob die Regeln zu eng sind oder nur streng angewendet werden sollten, ist politisch und ökonomisch umstritten.",
+          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
+          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Gesetz",
+          "contested": true
         }
       ],
-      "sourceItems": [
-        {
-          "id": "schuldenbremse-investitionen",
-          "title": "Wie sollen öffentliche Investitionen finanziert werden?",
-          "updatedAt": "2025-03-18",
-          "context": "Deutschland diskutiert, wie Investitionen in Infrastruktur, Verteidigung und Transformation finanziert werden sollen - innerhalb oder außerhalb der Schuldenbremse.",
-          "status": "Quellenbasiert"
-        }
-      ]
+      "count": 6
     }
   ]
 }
