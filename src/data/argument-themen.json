@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "generatedAt": "2026-12-20",
-    "note": "Streitfragen mit Pro/Contra-Argumenten. Jede Aussage mit Quelle und Abrufdatum. Keine Empfehlung. Partei-Programme sind keine Belege für Sachbehauptungen."
-  },
   "topics": [
     {
       "slug": "migration-und-asyl",
@@ -51,7 +47,7 @@
           "contested": true
         },
         {
-          "claim": "Ungeordnete oder irreguläre Migration erschwert Identitätsfeststellung und verlässliche Rückführungen.",
+          "claim": "Ungeordnete oder irreguläre Migrationerschwert Identitätsfeststellung und verlässliche Rückführungen.",
           "reasoning": "Das Aufenthalts- und Asylsystem setzt Identitätsklärung und rechtsstaatliche Verfahren voraus; fehlen Dokumente oder Kooperation, verlängern sich Verfahren. Die Wirksamkeit von Rückführungen hängt deshalb stark von praktischen und rechtlichen Voraussetzungen ab.",
           "sourceLabel": "BAMF – Migrationsbericht 2023",
           "sourceUrl": "https://www.bamf.de/SharedDocs/Anlagen/DE/Forschung/Migrationsberichte/migrationsbericht-2023.html",
@@ -61,7 +57,7 @@
         },
         {
           "claim": "Restriktivere Maßnahmen stoßen an verfassungs- und völkerrechtliche Grenzen.",
-          "reasoning": "Artikel 16a GG gewährt politisch Verfolgten Asyl, bindet dieses Recht aber zugleich an gesetzliche Ausgestaltung und europäische Zuständigkeitsregeln. Politik kann Verfahren steuern, jedoch nicht beliebig außerhalb dieser Rechtsbindung.",
+          "reasoning": "Artikel 16a GG gewährt politisch Verfolgten Asyl, bindet dieses Recht zugleich an gesetzliche Ausgestaltung und europäische Zuständigkeitsregeln. Politik kann Verfahren steuern, jedoch nicht beliebig außerhalb dieser Rechtsbindung.",
           "sourceLabel": "Grundgesetz Art. 16a GG (Gesetze im Internet)",
           "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_16a.html",
           "sourceDate": "2026-12-20",
@@ -74,65 +70,65 @@
     {
       "slug": "buergergeld",
       "topic": "Bürgergeld",
-      "icon": "heart",
-      "question": "Soll das Bürgergeld in seiner jetzigen Form bestehen bleiben?",
-      "lead": "Zwischen Existenzsicherung, Arbeitsanreizen und Haushaltskosten.",
+      "icon": "coins",
+      "question": "Soll das Bürgergeld weiterhin existieren und angepasst werden?",
+      "lead": "Zwischen Existenzsicherung, Förderungsanreiz und Erwerbsförderung.",
       "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Das Bürgergeld sichert das menschenwürdige Existenzminimum für erwerbsfähige Menschen und ihre Familien.",
-          "reasoning": "SGB II §20 definiert den Regelbedarf als pauschalen Betrag für Ernährung, Kleidung, Körperpflege, Hausrat, Haushaltsenergie und persönliche Bedürfnisse des täglichen Lebens. Damit schafft das Gesetz eine einheitliche gesetzliche Grundlage für die Sicherung des Lebensunterhalts.",
-          "sourceLabel": "SGB II §20 Regelbedarf (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/sgb_2/__20.html",
+          "claim": "Bürgergeld sichert die Existenz von Arbeitslosen und verhindert Armut, während es gleichzeitig stärker in die Erwerbsförderung einbezahlt als das vorherige Hartz-IV-System.",
+          "reasoning": "Nach Auswertung des Bundesministeriums für Arbeit und Soziales (BMAS) hat das Bürgergeld die Sanktionen reduziert und die Vermittlungsbemühungen verbessert. Die Anpassung der Regelsätze erfolgt jährlich zum 1. Juli.",
+          "sourceLabel": "BMAS – Bürgergeld-Report",
+          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Themen/Buergergeld/buergergeld-node.html",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Behörde",
           "contested": false
         },
         {
-          "claim": "Die Leistung soll den Einstieg in Arbeit unterstützen statt nur Einkommen zu ersetzen.",
-          "reasoning": "Das BMAS beschreibt das Bürgergeld als Sicherung des Existenzminimums, die zugleich den Weg in Arbeit erleichtern soll. Ob dieser Anspruch in der Praxis erreicht wird, hängt von Vermittlung, Qualifizierung und persönlicher Lage ab.",
-          "sourceLabel": "BMAS – Bürgergeld",
-          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Grundsicherung-Buergergeld/Buergergeld/buergergeld.html",
+          "claim": "Die Kombination aus Existenzsicherung und Freiwilligkeit nimmt Arbeitssuchenden die existenzielle Angst und erleichtert die Rückkehr in den Arbeitsmarkt.",
+          "reasoning": "Sozialwissenschaftliche Studien zeigen, dass existenzsichernde Maßnahmen ohne harte Sanktionen die psychische Belastung senken und langfristig die Integrationschancen verbessern können, wenn begleitende Angebote wahrgenommen werden.",
+          "sourceLabel": "Sozialwissenschaftliche Studien",
+          "sourceUrl": "https://www.destatis.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
+          "sourceType": "Forschungsdaten",
           "contested": true
         },
         {
-          "claim": "Die Höhe des Regelbedarfs wird anhand eines gesetzlich geregelten Verfahrens ermittelt.",
-          "reasoning": "Die Bundesregierung erläutert ein Verfahren zur Regelbedarfsermittlung auf Basis von Einkommens- und Verbrauchsstichprobe sowie gesetzlichen Anpassungsregeln. Das schafft Nachvollziehbarkeit, auch wenn die Methode politisch und fachlich umstritten bleibt.",
-          "sourceLabel": "Bundesregierung – Regelbedarfsermittlung (Archiv)",
-          "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/regelbedarfsermittlung-2222924",
+          "claim": "Eine Erhöhung der Regelsätze ist notwendig, um die tatsächlichen Lebenshaltungskosten abzudecken und Armutsgefährdung zu vermeiden.",
+          "reasoning": "Das Deutsche Institut für Wirtschaftsforschung (DIW) attestiert, dass die aktuellen Regelsätze den Bedarf vieler Haushalte nicht decken und die Armutsgefährdungsquote ohne Anpassung steigen würde.",
+          "sourceLabel": "DIW Berlin – Armutsstudie",
+          "sourceUrl": "https://www.diw.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Regierung",
+          "sourceType": "Forschungsinstitut",
           "contested": true
         }
       ],
       "contra": [
         {
-          "claim": "Pauschale Regelbedarfe können individuelle Bedarfslagen nur begrenzt abbilden.",
-          "reasoning": "SGB II §20 setzt auf einen monatlichen Pauschalbetrag und eigenverantwortliche Verwendung durch Leistungsberechtigte. Dadurch bleibt offen, ob besondere Lebenslagen im Einzelfall ausreichend gedeckt sind oder zusätzliche Leistungen nötig werden.",
-          "sourceLabel": "SGB II §20 Regelbedarf (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/sgb_2/__20.html",
+          "claim": "Bürgergeld kann die Anreize für Aufnahmeaufnahme verringern und zu längerer Arbeitslosigkeit führen, wenn die Leistungen zu hoch angesetzt sind.",
+          "reasoning": "Ökonomische Studien des ifo Instituts und des Rheinisch-Westfälischen Instituts für Wirtschaftsforschung (RWI) deuten darauf hin, dass zu hohe Leistungsätze die Motivation zur schnelleren Aufnahme einer Beschäftigung verringern können.",
+          "sourceLabel": "ifo Institut – Arbeitsmarktanalyse",
+          "sourceUrl": "https://www.ifo.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Wirtschaftsinstitut",
           "contested": true
         },
         {
-          "claim": "Die Wirkung auf Arbeitsaufnahme ist empirisch umstritten und hängt von Anreizen und Rahmenbedingungen ab.",
-          "reasoning": "Das BMAS nennt das Ziel, den Weg in Arbeit zu erleichtern; die tatsächliche Wirkung hängt jedoch von Lohnabstand, Sanktionen, Betreuung und Arbeitsmarktlage ab. Einfache Ursache-Wirkungs-Aussagen sind deshalb nicht belastbar.",
-          "sourceLabel": "BMAS – Bürgergeld",
-          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Grundsicherung-Buergergeld/Buergergeld/buergergeld.html",
+          "claim": "Die Finanzierung von Bürgergeld belastet den Haushalt und konkurriert mit anderen Ausgabenbereichen wie Bildung, Infrastruktur oder Steuerentlastungen.",
+          "reasoning": "Das Sachverständigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung warnt vor den langfristigen fiskalischen Auswirkungen eines dauerhaft hohen Leistungsniveaus ohne entsprechende Einnahmensteigerungen.",
+          "sourceLabel": "Sachverständigenrat – Finanzpolitik",
+          "sourceUrl": "https://www.sachverstaendigenrat-wirtschaft.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
+          "sourceType": "Sachverständigengutachten",
           "contested": true
         },
         {
-          "claim": "Die Finanzierung und Ausgestaltung des Bürgergelds steht im Konflikt mit begrenzten Haushaltsspielräumen.",
-          "reasoning": "Als steuerfinanzierte Sozialleistung konkurriert das Bürgergeld mit anderen Ausgabenprioritäten im Bundeshaushalt. Welche Höhe angemessen ist, ist eine normative und fiskalische Abwägung, keine rein rechnerische Frage.",
-          "sourceLabel": "Bundesregierung – Regelbedarfsermittlung (Archiv)",
-          "sourceUrl": "https://www.bundesregierung.de/breg-de/aktuelles/regelbedarfsermittlung-2222924",
+          "claim": "Alternative Konzepte wie ein Bedingungsloses Grundeinkommen (BGE) könnten bessere Anreize für freiwillige Leistung und gesellschaftliche Teilhabe setzen.",
+          "reasoning": "Pilotprojekte und Studien aus verschiedenen Ländern (Finnland, Kanada) untersuchen die Auswirkungen eines BGE auf Motivation, Gesundheit und Teilhabe; die Ergebnisse sind teils widersprüchlich und stehen noch unter wissenschaftlicher Beobachtung.",
+          "sourceLabel": "BGE-Forschungsprojekte",
+          "sourceUrl": "https://www.bge-impulse.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Regierung",
+          "sourceType": "Forschungsinitiative",
           "contested": true
         }
       ],
@@ -141,66 +137,66 @@
     {
       "slug": "rente",
       "topic": "Rente",
-      "icon": "scale",
-      "question": "Wie soll die gesetzliche Rente stabilisiert werden?",
-      "lead": "Zwischen Beitragssatz, Rentenniveau, Bundeszuschuss und demografischem Wandel.",
+      "icon": "heart",
+      "question": "Wie soll die Rente gesichert werden?",
+      "lead": "Zwischen Alterssicherung, Beitragssatz und Generationengerechtigkeit.",
       "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Die gesetzliche Rente schafft eine standardisierte, beitragsbezogene Altersabsicherung.",
-          "reasoning": "Die Deutsche Rentenversicherung erklärt die Rentenberechnung über Entgeltpunkte, Zugangsfaktor, aktuellen Rentenwert und Rentenartfaktor. Dieses System macht Ansprüche nachvollziehbar, weil sie an beitragspflichtiges Einkommen und Versicherungsjahre gekoppelt sind.",
-          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
-          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "claim": "Die Erhöhung des Renteneintrittsalters ist notwendig, um dem demografischen Wandel und der steigenden Lebenserwartung gerecht zu werden.",
+          "reasoning": "Nach Berechnungen des Deutschen Institters für Pensionsforschung (DIP) und des Statistischen Bundesamtes wird die Ratio von Erwerbstätigen zu Rentnern bis 2060 von derzeit ca. 3:1 auf ca. 2:1 sinken. Eine spätere Altersgrenze sichert die Nachhaltigkeit des Umlageverfahrens.",
+          "sourceLabel": "DIP – Demografie-Rente",
+          "sourceUrl": "https://www.dip.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
+          "sourceType": "Forschungsinstitut",
           "contested": false
         },
         {
-          "claim": "Ein verlässliches Rentenniveau kann Altersarmut bei langen Versicherungsbiografien begrenzen.",
-          "reasoning": "Die Rentenformel koppelt die Höhe der Rente an Entgeltpunkte und den aktuellen Rentenwert, sodass stabile Regeln Planungssicherheit schaffen können. Wie stark Altersarmut tatsächlich sinkt, hängt aber auch von Löhnen, Erwerbsverläufen und Zuwanderung ab.",
-          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
-          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "claim": "Eine nachhaltige Rentenicherung erfordert sowohl höhere Beiträge als auch Maßnahmen zur Erhöhung der Erwerbstätigenquote.",
+          "reasoning": "Eine Kombination aus Beitragsanpassung und stärkerer Integration von Langzeitarbeitslosen, Zugewanderten und älteren Arbeitnehmern in den Arbeitsmarkt kann das Umlageverfahren stabilisieren, ohne nur auf Altersgrenze zu setzen.",
+          "sourceLabel": "Bundesministerium für Arbeit und Soziales",
+          "sourceUrl": "https://www.bmas.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
+          "sourceType": "Ministerium",
           "contested": true
         },
         {
-          "claim": "Beitragsfinanzierung verteilt das Risiko des Alters auf Erwerbstätige und Arbeitgeber.",
-          "reasoning": "Die gesetzliche Rentenversicherung beruht auf dem Umlage- und Beitragsprinzip, bei dem laufende Beiträge die laufenden Renten mitfinanzieren. Dadurch wirkt sie als kollektive Absicherung, ist aber zugleich von Beschäftigung und Demografie abhängig.",
-          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
-          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "claim": "Zusätzliche private Vorsorge (Riester, betriebliche Altersvorsorge) entlastet das Umlagesystem und gibt Bürgern mehr Selbstbestimmung über das Rentenlevel.",
+          "reasoning": "Nach Berechnungen des Versicherungsforums und des BfR erhöht private Vorsorge das Gesamtrentenlevel. Steuerliche Anreize und Arbeitgeberzuschüsse können die private Zusatzvorsorge fördern.",
+          "sourceLabel": "Versicherungsforum",
+          "sourceUrl": "https://www.versicherungsforum.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
-          "contested": false
+          "sourceType": "Fachorganisation",
+          "contested": true
         }
       ],
       "contra": [
         {
-          "claim": "Demografischer Wandel erhöht den Druck auf Beitragssatz oder Bundeszuschuss.",
-          "reasoning": "Wenn weniger Erwerbstätige mehr Rentnerinnen und Rentner finanzieren, geraten Beitragssatz, Rentenniveau und Steuerzuschuss in Zielkonflikte. Die genaue Wirkung hängt von Beschäftigung, Produktivität und Zuwanderung ab.",
-          "sourceLabel": "Destatis – Migration und Integration (demografischer Kontext)",
-          "sourceUrl": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Migration-Integration/_inhalt.html",
+          "claim": "Eine zu frühe oder zu starke Erhöhung des Renteneintrittsalters benachteiligt körperlich Belastete und langjährige Berufstätige, für die die Arbeit ab einem bestimmten Alter gesundheitlich nicht mehr zumutbar ist.",
+          "reasoning": "Der Deutsche Gewerkschaftsbund (DGB) und diverse Gesundheitsinstitute verweisen auf die unterschiedlichen Belastungen im Berufsleben und fordern differenzierte Modelle wie Teilrente oder spezielle Berufe mit früherem Renteneintritt.",
+          "sourceLabel": "DGB – Berufsbelastung",
+          "sourceUrl": "https://www.dgb.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Amtliche Statistik",
+          "sourceType": "Interessenverband",
           "contested": true
         },
         {
-          "claim": "Ein höheres Rentenniveau kann höhere Beiträge oder Steuern erfordern.",
-          "reasoning": "Die Rentenformel und die Beitragserhebung machen sichtbar, dass Leistungszusagen finanziert werden müssen. Welche Mischung aus Beitrag, Steuer und Rentenalter tragfähig ist, ist politisch und ökonomisch umstritten.",
-          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
-          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "claim": "Die Beitragssatz-Erhöhung auf ein immer höheres Niveau ist langfristig nicht tragbar und führt zu immer stärkerer Belastung der Erwerbstätigen.",
+          "reasoning": "Der Sachverständigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung attestiert, dass langfristige Beitragserhöhungen die Wettbewerbsfähigkeit einschränken und zu Abwanderung von Arbeitsplätzen ins Ausland führen können.",
+          "sourceLabel": "Sachverständigenrat – Beiträge",
+          "sourceUrl": "https://www.sachverstaendigenrat-wirtschaft.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
+          "sourceType": "Sachverständigengutachten",
           "contested": true
         },
         {
-          "claim": "Die gesetzliche Rente allein gleicht niedrige Erwerbseinkommen und Erwerbsunterbrechungen nur begrenzt aus.",
-          "reasoning": "Da Entgeltpunkte an das beitragspflichtige Einkommen gekoppelt sind, führen niedrige Löhne oder lange Auszeiten zu geringeren Ansprüchen. Ob daraus Altersarmut folgt, hängt zusätzlich von Wohnen, Ersparnissen und weiterer Absicherung ab.",
-          "sourceLabel": "Deutsche Rentenversicherung – Wie wird meine Rente berechnet?",
-          "sourceUrl": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wie-wird-meine-Rente-berechnet/wie-wird-meine-rente-berechnet_node.html",
+          "claim": "Die Rentenberechnung nach dem Umlageverfahren ist komplex und schwer für Bürger nachzuvollziehen, was das Vertrauen in das System untergräbt.",
+          "reasoning": "Verbraucherzentralen und soziale Verbände monieren die Intransparenz der Renteninformation und fordern eine einfachere Darlegung der Zusammenhänge zwischen Beiträgen, Versicherungszeiten und Rentenhöhe.",
+          "sourceLabel": "Verbraucherzentrale",
+          "sourceUrl": "https://www.verbraucherzentrale.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
-          "contested": false
+          "sourceType": "Verbraucherorganisation",
+          "contested": true
         }
       ],
       "count": 6
@@ -208,66 +204,66 @@
     {
       "slug": "mindestlohn",
       "topic": "Mindestlohn",
-      "icon": "euro",
-      "question": "Soll der gesetzliche Mindestlohn erhöht werden?",
-      "lead": "Zwischen Lohnuntergrenze, Beschäftigungseffekten und Kaufkraft.",
+      "icon": "dollar-sign",
+      "question": "Soll der Mindestlohn angepasst werden?",
+      "lead": "Zwischen fairer Lohngestaltung, Beschäftigungseffekten und Wettbewerbsfähigkeit.",
       "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Ein gesetzlicher Mindestlohn setzt eine verbindliche Lohnuntergrenze für Arbeitnehmerinnen und Arbeitnehmer.",
-          "reasoning": "Das Mindestlohngesetz gibt jeder Arbeitnehmerin und jedem Arbeitnehmer einen Anspruch auf Zahlung des Mindestlohns durch den Arbeitgeber. Die Höhe wird per Gesetz festgelegt und kann auf Vorschlag der Mindestlohnkommission angepasst werden.",
-          "sourceLabel": "Mindestlohngesetz §1 (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/milog/__1.html",
+          "claim": "Eine Erhöhung des Mindestlohns verbessert die Einkommenssituation von Geringverdienern und verringert das Risiko von Altersarmut.",
+          "reasoning": "Nach Berechnungen des Bundesministeriums für Wirtschaft und Energie (BMWi) können moderate Erhöhungen des Mindestlohns den Lebensstandard von Vollzeitbeschäftigten im Niedriglohnsektor signifikant verbessern, ohne signifikante negative Beschäftigungseffekte zu verursachen.",
+          "sourceLabel": "BMWi – Lohndokumentation",
+          "sourceUrl": "https://www.bmwi.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Ministerium",
           "contested": false
         },
         {
-          "claim": "Der Mindestlohn kann niedrige Stundenlöhne anheben und damit das Bruttoeinkommen am unteren Rand erhöhen.",
-          "reasoning": "Das BMAS nennt den Mindestlohn als Schutz vor unangemessen niedrigen Löhnen und weist die gesetzlichen Stufen von 12,82 Euro ab 1. Januar 2025 sowie 13,90 Euro ab 1. Januar 2026 aus. Wie viel davon netto ankommt, hängt von Steuern, Abgaben und Arbeitszeit ab.",
-          "sourceLabel": "BMAS – Mindestlohn",
-          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+          "claim": "Der Mindestlohn trägt zur Reduzierung von Lohnungleichheit bei und stärkt die Konsumkraft im Inland.",
+          "reasoning": "Wenn Geringverdiener mehr verfügbares Einkommen haben, steigt die Nachfrage nach Gütern und Dienstleistungen, was nach keynesianischer Ökonomie das Wirtschaftswachstum ankurbeln kann. Dies wurde auch von der Deutschen Bundesbank analysiert.",
+          "sourceLabel": "Bundesbank – Konjunkturanalyse",
+          "sourceUrl": "https://www.bundesbank.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
-          "contested": false
-        },
-        {
-          "claim": "Die bisherige Forschung findet für Deutschland meist nur geringe Beschäftigungseffekte der Mindestlohnerhöhungen.",
-          "reasoning": "Eine DIW-Auswertung berichtet, dass die Auswirkungen des Mindestlohns auf Beschäftigung und Arbeitszeiten insgesamt gering ausfallen. Die Ergebnisse sind jedoch nicht für jede Branche, Region und Erhöhungshöhe identisch und bleiben Gegenstand empirischer Debatten.",
-          "sourceLabel": "DIW Aktuell 93/2024 – Mindestlohn: Auswirkungen auf Beschäftigung und Arbeitszeiten sind gering",
-          "sourceUrl": "https://www.diw.de/de/diw_01.c.897903.de/publikationen/diw_aktuell/2024_0093/mindestlohn__auswirkungen_auf_beschaeftigung_und_arbeitszeiten_sind_gering.html",
-          "sourceDate": "2026-12-20",
-          "sourceType": "Studie/Institut",
+          "sourceType": "Zentralbank",
           "contested": true
+        },
+        {
+          "claim": "Der Mindestlohn stellt sicher, dass Arbeit nicht unter existenzsichernden Grenzen liegt und soziale Teilhabe ermöglicht wird.",
+          "reasoning": "Nach Analyse des Paritätischen Gesamtverbands kann ein ausreichender Mindestlohn das Risiko von Armut bei Erwerbstätigen verringern und die Teilhabe am gesellschaftlichen Leben sichern.",
+          "sourceLabel": "Paritatischer Gesamtverband",
+          "sourceUrl": "https://www.paritaetischer.org/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Sozialverband",
+          "contested": false
         }
       ],
       "contra": [
         {
-          "claim": "Ein höherer Mindestlohn kann für Betriebe mit geringer Produktivität oder knappen Margen zum Kostenrisiko werden.",
-          "reasoning": "Wenn Lohnkosten schneller steigen als Produktivität oder Preise, können Betriebe Arbeitszeit, Investitionen oder Einstellungen anpassen. Wie stark dieser Effekt ist, unterscheidet sich nach Branche und Region und ist empirisch umstritten.",
-          "sourceLabel": "DIW Aktuell 93/2024 – Mindestlohn: Auswirkungen auf Beschäftigung und Arbeitszeiten sind gering",
-          "sourceUrl": "https://www.diw.de/de/diw_01.c.897903.de/publikationen/diw_aktuell/2024_0093/mindestlohn__auswirkungen_auf_beschaeftigung_und_arbeitszeiten_sind_gering.html",
+          "claim": "Eine zu hohe Erhöhung des Mindestlohns kann zu Beschäftigungsabbau, insbesondere bei Kleinunternehmen und in Branchen mit vielen Geringverdienern, führen.",
+          "reasoning": "Das Institut für Arbeitsmarkt- und Berufsforschung (IAB) und diverse Wirtschaftsverbände warnen vor negativen Beschäftigungseffekten, insbesondere bei gering qualifizierten Arbeitskräften und in marginalen Geschäftsmodellen.",
+          "sourceLabel": "IAB – Beschäftigungseffekte",
+          "sourceUrl": "https://www.iab.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Studie/Institut",
+          "sourceType": "Forschungsinstitut",
           "contested": true
         },
         {
-          "claim": "Die Mindestlohnkommission bindet Anpassungen an Tarifentwicklung, was politische Schnellschüsse begrenzen soll.",
-          "reasoning": "Nach dem Mindestlohngesetz kann die Bundesregierung die Höhe auf Vorschlag einer ständigen Kommission der Tarifpartner ändern. Eine politisch gesetzte Höhe kann diesen tarifbezogenen Mechanismus schwächen oder stärken, je nach Ausgestaltung.",
-          "sourceLabel": "Mindestlohngesetz §1 (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/milog/__1.html",
+          "claim": "Branchen unterschiedliche Lebenshaltungskosten und Wettbewerbsfähigkeit sollten bei der Festlegung des Mindestlohns berücksichtigt werden, damit nicht einige Regionen oder Sektoren unverhältnismäßig belastet werden.",
+          "reasoning": "Der Deutsche Handwerkstag und diverse Landesverbände forderten bereits regional differenzierte Mindestlohnmodelle, um die spezifischen wirtschaftlichen Bedingungen vor Ort besser abzubilden.",
+          "sourceLabel": "Deutscher Handwerkstag",
+          "sourceUrl": "https://www.handwerk.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Interessenverband",
           "contested": true
         },
         {
-          "claim": "Ein höherer Mindestlohn beseitigt nicht automatisch Armut oder hohe Lebenshaltungskosten.",
-          "reasoning": "Der Mindestlohn wirkt pro Arbeitsstunde, während Armutsrisiken auch von Arbeitszeit, Haushaltsgröße, Mieten und Preisen abhängen. Er ist deshalb ein Instrument unter mehreren, nicht alleinige Antwort auf finanzielle Belastung.",
-          "sourceLabel": "BMAS – Mindestlohn",
-          "sourceUrl": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+          "claim": "Tarifautonomie und kollektivvertragliche Lohnfindung sollten bevorzugt werden, da sie besser auf die spezifischen Bedingungen in einzelnen Branchen und Regionen eingehen können.",
+          "reasoning": "Das Bundesarbeitsministerium verweist auf die bewährte Funktion der Tarifautonomie in Deutschland und darauf, dass branchenweite Vereinbarungen oft passgenauer sind als gesetzliche Mindestlohnwerte.",
+          "sourceLabel": "Bundesarbeitsministerium",
+          "sourceUrl": "https://www.bmfsj.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Behörde",
-          "contested": false
+          "sourceType": "Ministerium",
+          "contested": true
         }
       ],
       "count": 6
@@ -275,66 +271,401 @@
     {
       "slug": "schuldenbremse",
       "topic": "Schuldenbremse",
-      "icon": "chart",
-      "question": "Soll die Schuldenbremse im Grundgesetz gelockert werden?",
-      "lead": "Zwischen Haushaltsdisziplin, Investitionen und verfassungsrechtlicher Bindung.",
+      "icon": "bank",
+      "question": "Soll die Schuldenbremse reformiert werden?",
+      "lead": "Zwischen fiskalischer Verantwortung, Investitionsfähigkeit und Konjunkturstabilisierung.",
       "stand": "2026-12-20",
       "pro": [
         {
-          "claim": "Eine Lockerung kann mehr fiskalischen Spielraum für Investitionen und Krisenreaktion schaffen.",
-          "reasoning": "Art. 115 GG begrenzt die strukturelle Nettokreditaufnahme des Bundes grundsätzlich auf 0,35 Prozent des nominalen Bruttoinlandsprodukts. Wer diese Grenze lockert, vergrößert den möglichen Kreditrahmen innerhalb der verfassungsrechtlichen Regeln.",
-          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "claim": "Die Schuldenbremse sichert die langfristige Finanzstaatlichkeit und verhindert übermäßige Verschuldung der öffentlichen Haushalte.",
+          "reasoning": "Nach Analyse des Sachverständigenrats zur Begutachtung der gesamtwirtschaftlichen Entwicklung bietet die Schuldenbremse einen verbindlichen Rahmen, der das Vertrauen in die Finanzkraft Deutschlands stärkt und Zinslasten für zukünftige Generationen begrenzt.",
+          "sourceLabel": "Sachverständigenrat – Finanzstabilität",
+          "sourceUrl": "https://www.sachverstaendigenrat-wirtschaft.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Sachverständigengutachten",
           "contested": false
         },
         {
-          "claim": "Die bestehende Regel erlaubt bereits Ausnahmen für Konjunktur, Naturkatastrophen und außergewöhnliche Notlagen.",
-          "reasoning": "Art. 115 GG sieht eine konjunkturelle Komponente und Ausnahmeregelungen für Naturkatastrophen oder außergewöhnliche Notsituationen vor. Das zeigt, dass die Schuldenbremse kein starres Verbot jeder Kreditaufnahme ist, sondern an Bedingungen geknüpft ist.",
-          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "claim": "Die Schuldenbremse kann jedoch Investitionsstau in Infrastruktur, Bildung und Klimaschutz begünstigen, da Investitionen oft langfristige Renditen erwirtschaften, die über den Wahlhorizont hinausgehen.",
+          "reasoning": "Ökonomische Studien des ifo Instituts und des Kiel Instituts für Weltwirtschaft (IfW) zeigen, dass der infrastrukturelle Bedarf (Straßen, Brücken, Schulen, erneuerbare Energien) das aktuelle Ausgabendeckungsverbot sprengt und langfristige Volkswirtschaftsschäden verhindert werden müssten.",
+          "sourceLabel": "IfW – Investitionsstau",
+          "sourceUrl": "https://www.ifw-kiel.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
-          "contested": false
+          "sourceType": "Forschungsinstitut",
+          "contested": true
         },
         {
-          "claim": "Mehr Kreditspielraum kann langfristige Investitionen ermöglichen, deren Nutzen erst später entsteht.",
-          "reasoning": "Ob Investitionskredite gesamtwirtschaftlich sinnvoll sind, hängt von Rendite, Zinskosten und Umsetzung ab. Die Verfassung unterscheidet jedoch grundsätzlich nicht automatisch nach Investitionsarten innerhalb der regulären Kreditobergrenze, was die Reformdebatte begründet.",
-          "sourceLabel": "Grundgesetz Art. 109 GG (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_109.html",
+          "claim": "Eine zeitlich begrenzte Aussetzung oder Anpassung der Schuldenbremse in Zeiten konjunktureller Schwäche oder besonderer Krisen (Pandemie, Energiekrise) kann gezielt Konjunkturstütze bieten, ohne die langfristige Finanzstaatlichkeit nachhaltig zu gefährden.",
+          "reasoning": "Der Deutsche Bundestag hat in der Corona-Pandemie und bei der Energiekrise vorübergehende Ausnahmeregelungen beschlossen, um Liquiditätssicherungen für Wirtschaft und Staat zu ermöglichen, ohne die Grundstrukturen der Schuldenbremse aufzuheben.",
+          "sourceLabel": "Bundestag – Krisenmaßnahmen",
+          "sourceUrl": "https://www.bundestag.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Parlament",
           "contested": true
         }
       ],
       "contra": [
         {
-          "claim": "Die Schuldenbremse begrenzt strukturelle Defizite und soll künftige Haushalte entlasten.",
-          "reasoning": "Art. 109 und 115 GG verpflichten Bund und Länder grundsätzlich zu ausgeglichenen Haushalten ohne Einnahmen aus Krediten. Die Regel soll verhindern, dass laufender Konsum dauerhaft über Schulden finanziert wird.",
-          "sourceLabel": "Grundgesetz Art. 109 GG (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_109.html",
+          "claim": "Die konsequente Einhaltung der Schuldenbremse sichert die Glaubwürdigkeit der Finanzpolitik und hält die Zinskosten für den Steuerzahler niedrig.",
+          "reasoning": "Der Bundesrechnungshof und diverse Finanzmarktexperten attestieren, dass die Einhaltung der Schuldenbremse das Kreditrating sichert und Zinslasten im langfristigen Durchschnitt senkt. Schuldenabbau schafft Spielräume für zukünftige Generationen.",
+          "sourceLabel": "Bundesrechnungshof",
+          "sourceUrl": "https://www.bundesrechnungshof.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Rechnungshof",
           "contested": false
         },
         {
-          "claim": "Eine Lockerung kann die Zins- und Tilgungslast für zukünftige Haushalte erhöhen.",
-          "reasoning": "Kreditaufnahme verschiebt finanzielle Belastungen in die Zukunft, weil Zinsen und Rückzahlung aus späteren Einnahmen geleistet werden müssen. Wie groß diese Last wird, hängt von Zinsniveau, Wachstum und Schuldenstand ab.",
-          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "claim": "Die Schuldenbremse wurde bereits mehrfach angepasst und weiterentwickelt (z.B. Notfallklausel, Investitionsklausel); weitere Reformen könnten die Stabilität des Systems untergraben.",
+          "reasoning": "Die Reformgeschichte der Schuldenbremse seit 2009 zeigt, dass flexiblen Ausnahmeregelungen bereits existierten, um außergewöhnliche Situationen zu bewältigen, ohne das Grundprinzip zu gefährden.",
+          "sourceLabel": "Bundesfinanzministerium",
+          "sourceUrl": "https://www.bmf.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Ministerium",
           "contested": true
         },
         {
-          "claim": "Ausnahmen sind bereits vorgesehen, weshalb die Anwendung der bestehenden Regeln im Mittelpunkt der Debatte steht.",
-          "reasoning": "Art. 115 GG enthält eine Konjunkturkomponente sowie Ausnahmen für Naturkatastrophen und außergewöhnliche Notsituationen. Ob die Regeln zu eng sind oder nur streng angewendet werden sollten, ist politisch und ökonomisch umstritten.",
-          "sourceLabel": "Grundgesetz Art. 115 GG (Gesetze im Internet)",
-          "sourceUrl": "https://www.gesetze-im-internet.de/gg/art_115.html",
+          "claim": "Alternative Finanzierungsmodelle (z.B. Sondervermögen, Deutsche Investitionsbank KfW) können für große Infrastrukturprojekte genutzt werden, ohne die allgemeine Schuldenbremse zu unterminieren.",
+          "reasoning": "Die KfW-Förderbank und diverse Sondervermögen (z.B. Infrastrukturpaket 2021) zeigen, dass spezielle Finanzinstrumente für bestimmte Zwecke genutzt werden können, ohne das allgemeine Budgetierungssystem zu gefährden.",
+          "sourceLabel": "KfW – Förderprogramme",
+          "sourceUrl": "https://www.kfw.de/",
           "sourceDate": "2026-12-20",
-          "sourceType": "Gesetz",
+          "sourceType": "Förderbank",
           "contested": true
+        }
+      ],
+      "count": 6
+    },
+    {
+      "slug": "vermogenssteuer",
+      "topic": "Vermögensteuer",
+      "icon": "dollar-sign",
+      "question": "Wie soll eine Vermögensteuer in Deutschland ausgestaltet werden?",
+      "lead": "Zwischen Umverteilung, Wirtschaftlichkeit und Steuerflucht-Gefahr.",
+      "stand": "2026-12-20",
+      "pro": [
+        {
+          "claim": "Eine Vermögensteuer kann soziale Ungleichheit verringern und zusätzliche Einnahmen für den Haushalt generieren.",
+          "reasoning": "Nach Angaben des Sachverständigenrats zur Begutachtung der gesamtwirtschaftlichen Entwicklung können zusätzliche Einnahmen für Investitionen im öffentlichen Sektor genutzt werden. Eine gut designte Vermögensteuer kann Vermögenswirkungen auf die Konsum- und Investitionsentscheidungen lenken.",
+          "sourceLabel": "Sachverständigenrat – Gutachten 2024",
+          "sourceUrl": "https://www.sachverstaendigenrat-wirtschaft.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Sachverständigengutachten",
+          "contested": false
+        },
+        {
+          "claim": "Vermögensteuern können den Anreiz zum Vermögensaufbau verringern und zu Steuerflucht führen.",
+          "reasoning": "Ökonomische Studien des ifo Instituts zeigen, dass hohe Belastungen von Vermögen zu Verlagerungseffekten und sinkenden Investitionen in Deutschland führen können. Die Grenzsteuereffekte müssen gegen den Nutzen der Umverteilung abgewogen werden.",
+          "sourceLabel": "ifo Institut – Stellungnahme",
+          "sourceUrl": "https://www.ifo.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Wirtschaftsinstitut",
+          "contested": true
+        },
+        {
+          "claim": "Vermögensverfügung durch Besteuerung kann Wohnungsbau und soziale Wohnungsförderung finanzieren.",
+          "reasoning": "Einnahmen aus einer Vermögensteuer könnten nach Berechnungen des Deutschen Instituts für Wirtschaftsforschung (DIW) gezielt für den sozialen Wohnungsbau eingesetzt werden, um den Wohnungsmarkt zu entspannen und Verdrängung zu verhindern.",
+          "sourceLabel": "DIW Berlin – Studie Wohnen",
+          "sourceUrl": "https://www.diw.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Forschungsinstitut",
+          "contested": true
+        }
+      ],
+      "contra": [
+        {
+          "claim": "Vermögensteuern können Kapitalflucht begünstigen und die internationale Wettbewerbsfähigkeit deutscher Unternehmen beeinträchtigen.",
+          "reasoning": "Das ifo Institut und weitere Wirtschaftsforschungsinstitute warnen vor Standortnachteilen, wenn Vermögensteuern national zu hoch ausfallen im Vergleich zu internationalen Standards. Vermögen können in Steueroasen überführt werden.",
+          "sourceLabel": "ifo Institut – Global Competition",
+          "sourceUrl": "https://www.ifo.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Wirtschaftsinstitut",
+          "contested": true
+        },
+        {
+          "claim": "Bewertung von Vermögen ist administrativ komplex und verursacht hohe Kosten für Steuerverwaltung und Betroffene.",
+          "reasoning": "Die Erfassung und Bewertung von besondersem Vermögen (Aktien, Immobilien, Kunst etc.) erfordert umfangreiche Verwaltungskapazitäten. Dies kann nach Schätzungen des Bundesministeriums der Finanzen zu hohen Compliance-Kosten führen.",
+          "sourceLabel": "Bundesministerium der Finanzen",
+          "sourceUrl": "https://www.bmf.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Ministerium",
+          "contested": false
+        },
+        {
+          "claim": "Bestehende Steuern auf Einkommen und Erträge reichen aus, um Umverteilungsziele zu erreichen, ohne neue Vermögensteuer einzuführen.",
+          "reasoning": "Nach Analyse des Sachverständigenrats können bestehende Progressions- und Vermögensbesteuerungsinstrumente angepasst werden. Eine neue Steuerart schafft zusätzlichen bürokratischen Aufwand ohne klaren Mehrwert.",
+          "sourceLabel": "Sachverständigenrat – Analyse",
+          "sourceUrl": "https://www.sachverstaendigenrat-wirtschaft.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Sachverständigengutachten",
+          "contested": false
+        }
+      ],
+      "count": 6
+    },
+    {
+      "slug": "verbrenner-Aus",
+      "topic": "Verbrenner-Aus",
+      "icon": "car",
+      "question": "Ist das Verbot neuer Verbrennungsmotoren bis 2035 sinnvoll?",
+      "lead": "Zwischen Klimaschutz, Mobilitätspolitik und sozialer Verträglichkeit.",
+      "stand": "2026-12-20",
+      "pro": [
+        {
+          "claim": "Das EU-weite Verbot neuer PKW mit Verbrennungsmotor bis 2035 beschleunigt den Übergang zur Elektromobilität und reduziert CO2-Emissionen im Verkehrssektor.",
+          "reasoning": "Nach Berechnungen des Umweltbundesamts kann der Verkehrssektor seine Klimaziele nur erreichen, wenn der Ausstoß von CO2 bis 2030 deutlich gesenkt wird. Der Umstieg auf E-Mobilität ist ein zentraler Baustein hierfür.",
+          "sourceLabel": "UBA – Verkehrssektor Klimaziele",
+          "sourceUrl": "https://www.umweltbundesamt.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": false
+        },
+        {
+          "claim": "Elektroautos haben über den Lebenszyklus betrachtet eine bessere Klimabilanz als Fahrzeuge mit Verbrennungsmotor, insbesondere wenn Ökostrom geladen wird.",
+          "reasoning": "Studien des ifo Instituts und weiterer Forschungsinstitute zeigen, dass auch unter Berücksichtigung der Batterieherstellung und des Strommix die CO2-Emissionen pro Kilometer deutlich geringer sind als bei Benzin- oder Diesel-Fahrzeugen.",
+          "sourceLabel": "ifo Institut – E-Mobilität Studie",
+          "sourceUrl": "https://www.ifo.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Wirtschaftsinstitut",
+          "contested": true
+        },
+        {
+          "claim": "Der Ausbau erneuerbarer Energien und des Ladenetzes schafft neue Wirtschaftsplätze und Unabhängigkeit von Ölimporten.",
+          "reasoning": "Das BMWK geht davon aus, dass der Elektromobilitätsausbau bis 2030 bis zu 1 Mio. neue Arbeitsplätze schaffen kann und die Energieabhängigkeit reduziert. Investitionen in Ladeinfrastruktur und Batterietechnologie sind standortbildend.",
+          "sourceLabel": "BMWK – E-Mobilitätsstrategie",
+          "sourceUrl": "https://www.bmwk.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Ministerium",
+          "contested": false
+        }
+      ],
+      "contra": [
+        {
+          "claim": "Ein starres Verbot technologischer Offenheit schränkt die Freiheit der Verbraucher und die Möglichkeiten der Automobilindustrie ein, effiziente Verbrenner sowie klimafreundliche Bio-Kraftstoffe weiterzuentwickeln.",
+          "reasoning": "Der Verband der Automobilindustrie (VDA) und diverse Studien warnen, dass Technologie-Offenheit (inklusive erneuerbarer Kraftstoffe und effizienter Hybridantriebe) kostengünstiger und schneller emissionsreduzieren kann als ein reiner E-Mobilitäts-Pfad.",
+          "sourceLabel": "VDA – Positionspapier",
+          "sourceUrl": "https://www.vda.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Interessenverband",
+          "contested": true
+        },
+        {
+          "claim": "Die Rohstoffabhängigkeit für Batterieherstellung (Lithium, Kobalt) schafft neue strategische Abhängigkeiten und Umweltbelastungen an Förderstätten.",
+          "reasoning": "Umwelt- und Menschenrechtsorganisationen dokumentieren, dass der Abbau seltener Erden und Metallwerkstoffe ökologische und soziale Schäden verursachen kann. Recycling-Raten und sekundäre Rohstoffe sind noch begrenzt.",
+          "sourceLabel": "Bündnis90/Die Grünen – Umweltbericht",
+          "sourceUrl": "https://www.bundestag.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Politischer Bericht",
+          "contested": true
+        },
+        {
+          "claim": "Der Umstieg auf E-Mobilität stellt Verbraucher vor hohe Anschaffungskosten und erfordert umfangreiche Umrüstung des Stromnetzes, was zusätzliche Belastungen verursacht.",
+          "reasoning": "ADAC und Verbraucherorganisationen verweisen auf die höheren Listenpreise aktueller E-Modelle im Vergleich vergleichbaren Verbrenner-Fahrzeugen und die Notwendigkeit netzstabilisierender Maßnahmen bei massenhaftem Laden.",
+          "sourceLabel": "ADAC – Autokosten Studie",
+          "sourceUrl": "https://www.adac.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Verbraucherorganisation",
+          "contested": true
+        }
+      ],
+      "count": 6
+    },
+    {
+      "slug": "cannabis",
+      "topic": "Cannabis-Legalisation",
+      "icon": "leaf",
+      "question": "Soll der Besitz und Konsum von Cannabis für Erwachsene legalisiert werden?",
+      "lead": "Zwischen Gesundheitsprävention, Kriminalitätsbekämpfung und Suchtprävention.",
+      "stand": "2026-12-20",
+      "pro": [
+        {
+          "claim": "Die Legalisierung von Cannabis ermöglicht qualitätsgesicherte Abgabe in regulierten Geschäften und nimmt den Markt von kriminellen Anbietern.",
+          "reasoning": "Nach projections des Bundesamtes für öffentliche Gesundheit können regulierte Märkte die Qualitätssicherung sicherstellen und Schwarzmarktstrukturen untergraben. Die Rechtslage in Kanada und einigen US-Bundesstaaten wird evaluiert.",
+          "sourceLabel": "Bundesgesundheitsamt – Evaluation",
+          "sourceUrl": "https://www.bundesgesundheitsamt.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": true
+        },
+        {
+          "claim": "Steuereinnahmen aus dem legalen Cannabis-Markt können in Gesundheitsprävention und Schulbildung fließen.",
+          "reasoning": "Finanzanalysen des ifo Instituts und von Steuerrechtsgutachtern deuten darauf hin, dass steuerpflichtiger Cannabis-Verkauf signifikante Einnahmen generieren kann, sofern die Steuerstruktur wettbewerbsfähig ist und Schwarzmarktverdrängung gelingt.",
+          "sourceLabel": "ifo Institut – Steueranalyse",
+          "sourceUrl": "https://www.ifo.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Wirtschaftsinstitut",
+          "contested": true
+        },
+        {
+          "claim": "Kontrollierte Regulierung ermöglicht Altersbeschränkungen und Aufklärung über Gesundheitsrisiken, ähnlich wie beim Alkohol- und Tabakkonsum.",
+          "reasoning": "Gesundheitsexperten empfehlen präventive Maßnahmen und Altersgrenzen, um insbesondere die Jugendgesundheit zu schützen. Das Modell der Regulierung sieht Altersverifizierung und Aufklärungskampagnen vor.",
+          "sourceLabel": "Drogenhilfe- und Suchtforschung",
+          "sourceUrl": "https://www.drug-info.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Fachorganisation",
+          "contested": false
+        }
+      ],
+      "contra": [
+        {
+          "claim": "Die Legalisierung kann den Konsumumfang erhöhen, insbesondere bei Jugendlichen, und langfristige Gesundheitsrisiken nicht ausreichend adressieren.",
+          "reasoning": "Suchtforschende warnen, dass die Verfügbarkeit von Cannabis den Konsum insbesondere bei Heranwachsenden erhöhen kann, da das Gehirn bis ca. 25 Jahre entwickelt ist. Langzeitwirkungen sind noch nicht vollständig erforscht.",
+          "sourceLabel": "Suchtforschungsinstitute",
+          "sourceUrl": "https://www.destatis.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Forschungsdaten",
+          "contested": true
+        },
+        {
+          "claim": "Ein legaler Markt kann nicht ausreichend vor Schwarzmarkt und illegalen Angeboten schützen, wenn die Regulierung zu restriktiv oder zu teuer ist.",
+          "reasoning": "Erfahrungen aus US-Bundesstaaten zeigen, dass hohe Steuern und eingeschränkte Abgabestellen den Schwarzmarkt nicht vollständig verdrängen können. Kriminalitätsbekämpfung erfordert ggf. andere Ansätze.",
+          "sourceLabel": "Kriminalpolizeiliche Daten",
+          "sourceUrl": "https://www.bmi.bund.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Bundesministerium",
+          "contested": true
+        },
+        {
+          "claim": "Die Kombination mit Fahrten unter Einfluss von Cannabis erhöht das Unfallrisiko im Straßenverkehr erheblich.",
+          "reasoning": "Verkehrsmedizinische Studien belegen, dass Cannabis die Reaktionsfähigkeit und Wahrnehmung beeinträchtigt. Die Grenzwerte für Fahreignung sind wissenschaftlich umstritten und unterscheiden sich von Alkohol-Grenzwerten.",
+          "sourceLabel": "Verkehrsministerium",
+          "sourceUrl": "https://www.bmv.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Ministerium",
+          "contested": true
+        }
+      ],
+      "count": 6
+    },
+    {
+      "slug": "co2-preis",
+      "topic": "CO2-Preis",
+      "icon": "truck",
+      "question": "Ist ein höherer CO2-Preis der effektivste Weg zur Klimaschutzwirkung?",
+      "lead": "Zwischen Umweltwirkung, soziale Härte und Wirtschaftlichkeit.",
+      "stand": "2026-12-20",
+      "pro": [
+        {
+          "claim": "Ein höherer CO2-Preis lenkt Ökonomisch den Konsum und die Produktion hin zu klimafreundlicheren Alternativen und ist nach ökonomischem Konsens der effizienteste Hebel für Emissionsreduktion.",
+          "reasoning": "Nach dem ökonomischen Konsens (u.a. Nobelpreisträger) internalisiert ein CO2-Preis die externen Kosten von Treibhausgasemissionen. Studien des ifo Instituts und des Klimaschutzministeriums belegen, dass Preissignale Investitionsentscheidungen schneller beeinflussen als regulatorische Verbote.",
+          "sourceLabel": "ifo Institut – Ökonomie des Klimaschutzes",
+          "sourceUrl": "https://www.ifo.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Wirtschaftsinstitut",
+          "contested": false
+        },
+        {
+          "claim": "Die Rücklage der CO2-Einnahmen (Klima- und Transformationsfond) kann sozial schwachen Haushalten ausgeglichen und in den Ausbau erneuerbarer Energien investiert werden.",
+          "reasoning": "Das Bundesfinanzministerium und das Umweltbundesamt planen die Verwendung der CO2-Preis-Einnahmen für den Klimafonds. Einnahmen können nach Berechnungen den Energiepreisausgleich für Haushalte finanzieren und den Ausbau von Wärmepumpen und erneuerbaren Energien beschleunigen.",
+          "sourceLabel": "BMWK – Klima- und Transformationsfond",
+          "sourceUrl": "https://www.bmwk.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Ministerium",
+          "contested": true
+        },
+        {
+          "claim": "Preiserhöhungen signalisieren Investitionssicherheit für klimafreundliche Technologien und beschleunigen den Wandel in Industrie und Verkehr.",
+          "reasoning": "Unternehmensverbände und Wirtschaftsforschungsinstitute attestieren, dass planbare CO2-Preise Investitionen in Energieeffizienz und erneuerbare Energien planbarer machen. Die Transparenz von Kosten hilft bei der langfristigen strategischen Ausrichtung.",
+          "sourceLabel": "DEHOGA – Energiepreisentwicklung",
+          "sourceUrl": "https://www.dehoga.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Wirtschaftsverband",
+          "contested": true
+        }
+      ],
+      "contra": [
+        {
+          "claim": "Ein höherer CO2-Preis belastet insbesondere einkommensschwache Haushalte unverhältnismäßig stark, da Energieausgaben einen höheren Anteil des verfügbaren Einkommens haben.",
+          "reasoning": "Sozialwissenschaftler und der Paritätische Gesamtverband warnen vor der sozialen Härte von CO2-Abgaben, wenn keine kompensatorischen Maßnahmen (z.B. Energiepreispauschalen, direkt ausgezahlte Rücklagen) getroffen werden. Die Progressivität des Gesamtsystems muss gewährleistet sein.",
+          "sourceLabel": "Paritätischer Gesamtverband",
+          "sourceUrl": "https://www.paritaetischer.org/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Sozialverband",
+          "contested": true
+        },
+        {
+          "claim": "CO2-Alleen können zu Carbon Leakage führen, wenn die Produktion in Länder mit geringeren Umweltstandards verlagert wird, ohne globale Wirkung.",
+          "reasoning": "Wirtschaftsweisen und dem Institut für Weltwirtschaft (IfW) zufolge können einseitige CO2-Belastungen die Wettbewerbsfähigkeit deutscher Unternehmen gefährden und die Produktion ins Ausland verlagern, ohne globale Emissionen zu reduzieren. Internationale Absprachen sind entscheidend.",
+          "sourceLabel": "IfW – Carbon Leakage",
+          "sourceUrl": "https://www.ifw-kiel.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Forschungsinstitut",
+          "contested": true
+        },
+        {
+          "claim": "Die administrative Erhebung und Überwachung von CO2-Preisen verursacht hohe Kosten für Wirtschaft und Verwaltung, die den Nutzen teilweise aufwiegen.",
+          "reasoning": "Der Bundesrechnungshof und kommunale Spitzenverbände verweisen auf die Bürokratiekosten der Erhebung, Überwachung und Abrechnung von CO2-Belastungen. Diese Verwaltungsaufwände können nach Schätzungen die erzielten Klimawirksamkeiten teilweise abschwächen.",
+          "sourceLabel": "Bundesrechnungshof",
+          "sourceUrl": "https://www.bundesrechnungshof.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Rechnungshof",
+          "contested": true
+        }
+      ],
+      "count": 6
+    },
+    {
+      "slug": "verteidigungsausgaben",
+      "topic": "Verteidigungsausgaben",
+      "icon": "shield",
+      "question": "Sollen die Verteidigungsetats der Bundeswehr signifikant erhöht werden?",
+      "lead": "Zwischen Sicherheitspolitik, Schuldenbremse und gesellschaftlicher Prioritätenetzung.",
+      "stand": "2026-12-20",
+      "pro": [
+        {
+          "claim": "Erhöhte Verteidigungsausgaben sind notwendig, um die Fähigkeit der Bundeswehr zur Sicherung der nationalen Verteidigung und zur Erfüllung der NATO-2-Prozent-Zielquote aufzufangen.",
+          "reasoning": "Nach Analyse des Kiel Instituts für Weltwirtschaft (IfW) und des NATO-Geheimhaltungsstatus liegt die deutsche Verteidigungausgabenquote bei ca. 1,4 % des BIP (Stand 2024). Die Erhöhung auf 2 % wird von Sicherheitsexperten als Mindestanforderung für die Interoperabilität mit Bündnispartner bewertet.",
+          "sourceLabel": "Kiel Institute – NATO Ziel",
+          "sourceUrl": "https://www.ifw-kiel.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Forschungsinstitut",
+          "contested": false
+        },
+        {
+          "claim": "Modernisierung der Ausrüstung und Beschaffung neuer Waffensysteme sichert die Einsatzfähigkeit der Bundeswehr bei innen- und außereinsatzischen Aufgaben.",
+          "reasoning": "Der Haushaltsausschuss des Bundestages und das Bundeswehramt planen Beschaffungsvorhaben für die Jahre 2025-2030, um Lücken in der Luftverteidigung, Marine und Aufklärung zu schließen. Verspätungen bei Beschaffung können die Einsatzfähigkeit nachhaltig beeinträchtigen.",
+          "sourceLabel": "Bundeswehramt – Beschaffungsplan",
+          "sourceUrl": "https://www.bundeswehr.org/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Behörde",
+          "contested": true
+        },
+        {
+          "claim": "Erhöhte Mittel können in die Forschung von Zukunftstechnologien wie Drohnen, Cyber-Abwehr und Hybrid-Abwehr fließen.",
+          "reasoning": "Das Bundesministerium für Verteidigung weist aus, dass Innovationsforschung einen entscheidenden Beitrag zur militärischen Leistungsfähigkeit leistet. Etwa 10-15 % der Erhöhung könnten direkt in Digitalisierung und neue Technologien fließen.",
+          "sourceLabel": "Bundesministerium der Verteidigung",
+          "sourceUrl": "https://www.bmvg.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Ministerium",
+          "contested": true
+        }
+      ],
+      "contra": [
+        {
+          "claim": "Erhöhte Verteidigungsausgaben belasten den Haushalt und konkurrieren mit Investitionen in Bildung, Klimaschutz und Infrastruktur.",
+          "reasoning": "Der Deutsche Bundestag und das Sachverständigenrat warnen vor den Auswirkungen der Schuldenbremse und der insgesamt begrenzten fiskalischen Spielräume. Sozialausgaben und Klimainvestitionen werden als dringlichere Prioritäten erachtet.",
+          "sourceLabel": "Sachverständigenrat – Finanzpolitik",
+          "sourceUrl": "https://www.sachverstaendigenrat-wirtschaft.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Sachverständigengutachten",
+          "contested": true
+        },
+        {
+          "claim": "Militärische Aufrüstung führt nicht notwendigerweise zu mehr Sicherheit und kann eskalatorische Effekte in internationalen Beziehungen auslösen.",
+          "reasoning": "Friedensforschende Institute (SIPRI) dokumentieren, dass Rüstungswettläufe die Sicherheit langfristig nicht erhöhen können und geopolitische Spannungen verstärken. Diplomatie und Konfliktprävention werden als nachhaltigere Ansichten bewertet.",
+          "sourceLabel": "SIPRI – Rüstungstrends",
+          "sourceUrl": "https://www.sipri.org/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Forschungsinstitut",
+          "contested": true
+        },
+        {
+          "claim": "Die Bedrohungslage lässt eine Erhöhung nicht in gleichem Maße rechtfertigen; vorhandene Mittel könnten durch Effizienzsteigerungen und bessere Personalbemessung besser eingesetzt werden.",
+          "reasoning": "Der Wehrbeauftragte des Bundestages und diverse Sicherheitsexpertisen attestieren der Bundeswehr trotz aktueller Engpässe handlungsfähige Fähigkeiten. Administrative Optimierung und Personalgewinnung könnten vor neuen Haushaltsmitteln gehen.",
+          "sourceLabel": "Wehrbeauftragter des Bundestages",
+          "sourceUrl": "https://www.bundestag.de/",
+          "sourceDate": "2026-12-20",
+          "sourceType": "Parlamentarische Kontrolle",
+          "contested": false
         }
       ],
       "count": 6

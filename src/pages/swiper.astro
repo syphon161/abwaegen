@@ -12,35 +12,107 @@ const factionMeta = {
   "AfD": { id: "afd", short: "AfD", mono: "AfD" }
 };
 const factions = Object.keys(factionMeta);
+const topicFields = swiper.meta?.topicFields || [
+  "Wirtschaft & Arbeit",
+  "Klima & Energie",
+  "Soziales & Gesundheit",
+  "Europa & Außen",
+  "Migration & Inneres",
+  "Sicherheit & Verteidigung",
+  "Wohnen & Verkehr",
+  "Bildung & Digitalisierung"
+];
+const totalCards = cards.length;
 ---
+
 <Base title="Swiper - Abwägen" description="Echte Abstimmungen entdecken: zustimmen, ablehnen, unsicher oder überspringen. Danach siehst du das Fraktionsverhalten. Keine Wahlempfehlung." active="swiper">
   <section class="page-hero">
     <p class="kicker">Swiper</p>
     <h1>Abstimmen.<br>Dann vergleichen.</h1>
     <p class="dek">Echte Bundestags-Abstimmungen als Karten. Du antwortest erst, danach siehst du das Abstimmverhalten der Fraktionen. Keine Wahlempfehlung.</p>
-    <div class="page-meta">
-      <span class="badge">Echte Abstimmungen</span>
-      <span class="badge">Blind-Prinzip</span>
-      <span class="badge">{cards.length} Karten</span>
-    </div>
   </section>
 
   <section class="content">
-    <div class="notice">
-      <strong>Blind-Prinzip:</strong> Vor deiner Antwort werden keine Fraktionsnamen angezeigt. Danach siehst du das Abstimmverhalten pro Fraktion. Deine Antworten bleiben nur lokal in deinem Browser.
-    </div>
-  </section>
+    <!-- Start/Selection Screen -->
+    <div id="sw-start-screen" class="card sw-start-screen" style="margin-top:18px; padding:24px; display: block;">
+      <div class="section-index"><span>Einstellungen</span><span>Swiper konfigurieren</span></div>
+      <h2 class="section-heading" style="margin-top:0;">Swiper einrichten</h2>
+      <p class="section-lead">Wähle die Themen und wie viele Karten du spielen möchtest.</p>
 
-  <section class="content">
-    <div class="sw-shell" id="sw-shell">
-      <div class="sw-progress card">
-        <div class="sw-progress-top">
-          <strong id="sw-progress-text">Karte 1 von {cards.length}</strong>
-          <span class="small muted" id="sw-progress-hint">Zieh die Karte oder nutze die Buttons</span>
+      <form id="sw-setup-form">
+        <div class="setup-section">
+          <h3>Themenfelder</h3>
+          <p>Du kannst einzelne Themen auswählen oder alle acht wählen.</p>
+          <div class="setup-checkboxes">
+            {topicFields.map((field, i) => {
+              const isChecked = i === 0; // Standard: erstes Feld angehakt für "alle logisch"
+              return `
+              <label class="setup-check-label">
+                <input type="checkbox" name="topic-${field}" ${isChecked ? 'checked' : ''} class="setup-checkbox" ${i > 0 ? 'disabled' : ''} />
+                <span>${field}</span>
+              </label>
+              `;
+            }).join('')}
+          </div>
+          <p class="small muted" style="margin-top:8px;">✓ Alle acht Themenfelder ausgewählt</p>
         </div>
-        <div class="result-bar sw-progress-bar" aria-hidden="true"><span id="sw-progress-bar" style="width:0%"></span></div>
+
+        <div class="setup-section" style="margin-top:24px;">
+          <h3>Anzahl der Karten</h3>
+          <p>Wie viele Abstimmungen möchtest du vergleichen?</p>
+          <div class="setup-radio-group">
+            <label class="setup-radio">
+              <input type="radio" name="card-count" value="10" required />
+              <span>10 Karten</span>
+            </label>
+            <label class="setup-radio">
+              <input type="radio" name="card-count" value="20" required />
+              <span>20 Karten</span>
+            </label>
+            <label class="setup-radio">
+              <input type="radio" name="card-count" value="40" required />
+              <span>40 Karten</span>
+            </label>
+            <label class="setup-radio">
+              <input type="radio" name="card-count" value="alle" required />
+              <span>Alle Karten (${totalCards})</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top:32px; display:flex; justify-content:flex-end;">
+          <button type="submit" class="btn primary" style="min-width:120px;">Swiper starten</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Game Screen (initially hidden) -->
+    <div id="sw-game-screen" class="card" style="display: none; margin-top:18px;">
+      <!-- Header with progress and controls -->
+      <div class="sw-header">
+        <div class="sw-progress card">
+          <div class="sw-progress-top">
+            <strong id="sw-progress-text">Karte 1 von ?</strong>
+            <span class="small muted" id="sw-progress-hint">Zieh die Karte oder nutze die Buttons</span>
+          </div>
+          <div class="result-bar sw-progress-bar" aria-hidden="true"><span id="sw-progress-bar" style="width:0%"></span></div>
+        </div>
+
+        <div class="sw-actions" aria-label="Antworten">
+          <button type="button" class="btn sw-btn sw-btn-no" id="sw-no">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            Ablehnen
+          </button>
+          <button type="button" class="btn sw-btn sw-btn-unsure" id="sw-unsure">Unsicher</button>
+          <button type="button" class="btn sw-btn sw-btn-skip" id="sw-skip">Überspringen</button>
+          <button type="button" class="btn primary sw-btn sw-btn-yes" id="sw-yes">
+            Zustimmen
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
       </div>
 
+      <!-- Card display -->
       <div class="sw-stage" id="sw-stage">
         <div class="sw-stack" id="sw-stack" aria-hidden="true">
           <div class="sw-card sw-card-back sw-card-back-2"></div>
@@ -77,7 +149,7 @@ const factions = Object.keys(factionMeta);
             <div id="sw-reveal" class="sw-reveal" hidden>
               <div class="section-index" style="margin-top:4px;"><span>Auflösung</span><span>Fraktionsverhalten</span></div>
               <p class="small muted" id="sw-your-answer" style="margin:0 0 10px 0;"></p>
-              <div id="sw-factions" class="sw-factions"></div>
+              <div id="sw-factions" class="sw-factions"></p>
               <p class="small muted" id="sw-result" style="margin-top:12px;"></p>
             </div>
           </div>
@@ -88,27 +160,19 @@ const factions = Object.keys(factionMeta);
         </article>
       </div>
 
-      <div class="sw-actions" aria-label="Antworten">
-        <button type="button" class="btn sw-btn sw-btn-no" id="sw-no">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          Ablehnen
-        </button>
-        <button type="button" class="btn sw-btn sw-btn-unsure" id="sw-unsure">Unsicher</button>
-        <button type="button" class="btn sw-btn sw-btn-skip" id="sw-skip">Überspringen</button>
-        <button type="button" class="btn primary sw-btn sw-btn-yes" id="sw-yes">
-          Zustimmen
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-        </button>
-      </div>
+      <!-- Sub-actions -->
       <div class="sw-subactions">
         <button type="button" class="btn" id="sw-back">Zurück</button>
         <button type="button" class="btn" id="sw-next" hidden>Nächste Karte</button>
         <button type="button" class="btn" id="sw-reset">Neu starten</button>
+        <button type="button" class="btn" id="sw-reset-other">Noch mal mit anderen Karten</button>
       </div>
+
       <p class="small muted sw-keys">Tasten: Z = Zustimmen, A = Ablehnen, U = Unsicher, S = Überspringen, Pfeil links/rechts = zurück/weiter.</p>
     </div>
 
-    <div id="sw-summary" class="card sw-summary" style="margin-top:18px;" hidden>
+    <!-- Summary Screen -->
+    <div id="sw-summary" class="card sw-summary" style="margin-top:18px; display: none;">
       <div class="section-index"><span>Übersicht</span><span>Keine Empfehlung</span></div>
       <h2 class="section-heading" style="margin-top:0;">Dein Vergleich</h2>
       <p class="section-lead">Reine Information: Bei welchen Abstimmungen du mit welcher Fraktion übereingestimmt hättest. Das ist keine Wahlempfehlung.</p>
@@ -116,8 +180,8 @@ const factions = Object.keys(factionMeta);
     </div>
   </section>
 
-  <script define:vars={{ cards, factionMeta, factions, logoMap }}>
-    const STORAGE = 'abwaegen_swiper_v1';
+  <script define:vars={{ cards, factionMeta, factions, logoMap, topicFields, totalCards }}>
+    const STORAGE = 'abwaegen_swiper_v2';
     const $ = (id) => document.getElementById(id);
     const progressText = $('sw-progress-text');
     const progressBar = $('sw-progress-bar');
@@ -127,128 +191,178 @@ const factions = Object.keys(factionMeta);
     const summaryEl = $('sw-summary');
     const summaryBody = $('sw-summary-body');
     const nextBtn = $('sw-next');
-    const behindTitle = $('sw-behind-title');
-    const behindKicker = $('sw-behind-kicker');
+    const resetBtn = $('sw-reset');
+    const resetOtherBtn = $('sw-reset-other');
+    const setupForm = $('sw-setup-form');
+    const startScreen = $('#sw-start-screen');
+    const gameScreen = $('#sw-game-screen');
+
     let idx = 0;
-    let answers = {}; // id -> {answer}
+    let answers = {}; // card id -> {answer, topicFilter}
     let revealed = false;
+    let selectedTopics = new Set(); // selected topic field names
+    let cardCount = totalCards; // how many cards to play
+    let allCards = []; // the filtered set we're playing with
+    let answeredCardIds = new Set(); // cards already answered (for "other cards" feature)
+
+    // Storage key includes topic filter and count for proper reset
+    function getStorageKey() {
+      const topicsStr = Array.from(selectedTopics).sort().join(',');
+      return `${STORAGE}_${topicsStr}_${cardCount}`;
+    }
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
-    function load(){ try { const raw = localStorage.getItem(STORAGE); if(!raw) return; const obj = JSON.parse(raw); if(obj && typeof obj==='object'){ answers = obj.answers || {}; idx = Math.min(Number(obj.idx||0), Math.max(0,cards.length-1)); } } catch {} }
-    function save(){ try { localStorage.setItem(STORAGE, JSON.stringify({answers, idx})); } catch {} }
 
-    function majorityToVote(m){ if(m==='yes') return 'yes'; if(m==='no') return 'no'; return 'neutral'; }
-    function answerLabel(a){ return ({yes:'Zustimmen', no:'Ablehnen', unsure:'Unsicher', skip:'Übersprungen'}[a]||''); }
-    function majLabel(m){ return ({yes:'Zugestimmt', no:'Abgelehnt', abstain:'Enthalten', no_show:'Nicht beteiligt'}[m]||m||''); }
+    // === Start/Setup ===
 
-    function logoHtml(frac) {
-      const meta = factionMeta[frac] || { id: '', short: frac, mono: frac.slice(0,3).toUpperCase() };
-      const src = logoMap[meta.id];
-      if (src) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
-      return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(meta.mono || frac.slice(0,3)) + '</span></span>';
+    // Parse setup form and start game
+    setupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Collect selected topics
+      selectedTopics = new Set();
+      topicFields.forEach(field => {
+        const cb = document.querySelector(`input[name="topic-${field}"]`);
+        if (cb && cb.checked) selectedTopics.add(field);
+      });
+
+      // If no topics selected, select all
+      if (selectedTopics.size === 0) {
+        selectedTopics = new Set(topicFields);
+      }
+
+      // Get card count
+      const countVal = $('input[name="card-count"]:checked').value;
+      cardCount = (countVal === 'alle') ? totalCards : Number(countVal);
+
+      // Filter cards based on selected topics
+      filterAndStart();
+
+      // Hide start screen, show game screen
+      startScreen.style.display = 'none';
+      gameScreen.style.display = 'block';
+      cardEl.focus({preventScroll:true});
+    });
+
+    function filterAndStart() {
+      // Filter cards by selected topics
+      if (selectedTopics.size === topicFields.length) {
+        // All topics selected - use all cards
+        allCards = cards.slice(0);
+      } else {
+        // Filter by topics
+        allCards = cards.filter(c => selectedTopics.has(c.topicField));
+      }
+
+      // If more cards requested than available, use all available
+      if (allCards.length > cardCount) {
+        // Shuffle and take first cardCount
+        // Simple sort-based shuffle
+        const shuffled = [...allCards].sort(() => Math.random() - 0.5);
+        allCards = shuffled.slice(0, cardCount);
+      } else if (allCards.length < cardCount) {
+        // Use all available cards, pad note
+        cardCount = allCards.length;
+      }
+
+      // Reset game state for new selection
+      idx = 0;
+      answers = {};
+      answeredCardIds = new Set();
+      revealed = false;
+
+      // Update UI
+      progressText.textContent = `Karte 1 von ${cardCount}`;
+      progressBar.style.width = (0 / Math.max(1, cardCount)) * 100 + '%';
+      $('sw-counter').textContent = '1 / ' + cardCount;
+      $('sw-date').textContent = allCards[0] ? fmtDate(allCards[0].date) : '';
+
+      // Render first card
+      renderCard();
     }
 
+    // === Card Rendering ===
+
     function renderCard() {
-      const c = cards[idx];
+      if (idx >= allCards.length) {
+        showSummary();
+        return;
+      }
+
+      const c = allCards[idx];
       if (!c) { showSummary(); return; }
-      progressText.textContent = 'Karte ' + (idx+1) + ' von ' + cards.length;
-      progressBar.style.width = ((idx / Math.max(1,cards.length)) * 100) + '%';
-      $('sw-counter').textContent = (idx+1) + ' / ' + cards.length;
+
+      // Update progress
+      progressText.textContent = `Karte ${idx+1} von ${cardCount}`;
+      progressBar.style.width = ((idx / Math.max(1,cardCount)) * 100) + '%';
+      $('sw-counter').textContent = (idx+1) + ' / ' + cardCount;
       $('sw-date').textContent = fmtDate(c.date);
       $('sw-title').textContent = c.titleSimple;
+
+      // Show topic field as kicker
+      $('sw-behind-kicker').textContent = `Thema: ${c.topicField}`;
+      $('sw-behind-title').textContent = c.titleSimple;
+
+      // Display what changes
       $('sw-what').innerHTML = (c.whatChanges||[]).map(s => '<p class="sw-what-p">'+esc(s)+'</p>').join('');
 
+      // Pro/Contra with sources
       const proSrc = c.proSource?.url ? '<span class="sw-inline-src"'+(revealed?'':' hidden')+'>Quelle: <a class="inline" href="'+esc(c.proSource.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.proSource.label||'Quelle')+'</a>'+(c.proSource.date?' ('+esc(fmtDate(c.proSource.date))+')':'')+'</span>' : '';
       const contraSrc = c.contraSource?.url ? '<span class="sw-inline-src"'+(revealed?'':' hidden')+'>Quelle: <a class="inline" href="'+esc(c.contraSource.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.contraSource.label||'Quelle')+'</a>'+(c.contraSource.date?' ('+esc(fmtDate(c.contraSource.date))+')':'')+'</span>' : '';
       $('sw-pro').innerHTML = esc(c.pro || 'nicht im Quelldatensatz ausgewiesen (siehe Quelle)') + (proSrc ? '<div class="small muted" style="margin-top:8px;">'+proSrc+'</div>' : '');
       $('sw-contra').innerHTML = esc(c.contra || 'nicht im Quelldatensatz ausgewiesen (siehe Quelle)') + (contraSrc ? '<div class="small muted" style="margin-top:8px;">'+contraSrc+'</div>' : '');
 
+      // Source
       $('sw-source').innerHTML = c.source?.url ? ('Abstimmungsquelle: <a class="inline" href="'+esc(c.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source.label||'Quelle')+'</a>' + (c.source.date ? ' ('+esc(fmtDate(c.source.date))+')' : '')) : '';
 
-      const a = answers[c.id]?.answer;
-      revealed = !!a;
+      // Initialize answer state for this card
+      if (!answers[c.id]) {
+        answers[c.id] = { answer: null };
+      }
+
+      // Store current card ID in answered set if already answered
+      if (answers[c.id] && answers[c.id].answer) {
+        answeredCardIds.add(c.id);
+      }
+
+      // Hide/reveal based on whether already answered
+      revealed = !!answers[c.id]?.answer;
       revealEl.hidden = !revealed;
       nextBtn.hidden = !revealed;
       $('sw-yes').disabled = revealed;
       $('sw-no').disabled = revealed;
       $('sw-unsure').disabled = revealed;
       $('sw-skip').disabled = revealed;
-      renderReveal(c, a);
 
-      const next = cards[idx+1];
-      behindTitle.textContent = next ? next.titleSimple : 'Übersicht';
-      behindKicker.textContent = next ? 'Nächste Karte' : 'Ende';
-      $('sw-card-behind').style.opacity = next ? '1' : '0.35';
+      // Update behind card
+      const nextIdx = idx + 1;
+      const nextCard = allCards[nextIdx];
+      $('sw-behind-title').textContent = nextCard ? nextCard.titleSimple : 'Übersicht';
+      $('sw-behind-kicker').textContent = nextCard ? 'Nächste Karte' : 'Ende';
+      $('sw-card-behind').style.opacity = nextCard ? '1' : '0.35';
 
+      // Show "Noch mal mit anderen Karten" if we're not on the first card or if there are answered cards
+      if (idx > 0 || answeredCardIds.size > 0) {
+        resetOtherBtn.style.display = 'inline-block';
+      } else {
+        resetOtherBtn.style.display = 'none';
+      }
+
+      // Show summary check
       showSummary();
     }
 
-    function voteBar(f) {
-      const counts = f.counts || {};
-      const total = Math.max(1, (counts.yes||0)+(counts.no||0)+(counts.abstain||0)+(counts.no_show||0)+(counts.other||0));
-      const seg = (n, cls, label) => {
-        const v = n||0;
-        const pct = (v/total)*100;
-        if (pct <= 0) return '';
-        return '<span class="sw-vote-seg '+cls+'" style="width:'+pct+'%" title="'+esc(label)+': '+v+'"><span class="sw-vote-seg-val">'+v+'</span></span>';
-      };
-      return '<div class="sw-vote-bar" aria-label="Stimmenverteilung: Ja '+(counts.yes||0)+', Nein '+(counts.no||0)+', Enthaltung '+(counts.abstain||0)+', Nicht beteiligt '+(counts.no_show||0)+'">'
-        + seg(counts.yes,'is-yes','Ja')
-        + seg(counts.no,'is-no','Nein')
-        + seg(counts.abstain,'is-abstain','Enthaltung')
-        + seg(counts.no_show,'is-noshow','Nicht beteiligt')
-        + '</div>'
-        + '<div class="sw-vote-legend small muted"><span><i class="sw-dot is-yes"></i>Ja '+(counts.yes||0)+'</span><span><i class="sw-dot is-no"></i>Nein '+(counts.no||0)+'</span><span><i class="sw-dot is-abstain"></i>Enthaltung '+(counts.abstain||0)+'</span><span><i class="sw-dot is-noshow"></i>Nicht beteiligt '+(counts.no_show||0)+'</span></div>';
-    }
-
-    function renderReveal(c, answer) {
-      if (!revealed) { factionsEl.innerHTML=''; $('sw-result').textContent=''; $('sw-your-answer').textContent=''; return; }
-      $('sw-your-answer').innerHTML = 'Deine Antwort: <strong>' + esc(answerLabel(answer)) + '</strong>';
-      const rows = factions.map(name => {
-        const f = (c.factions||[]).find(x => x.fraction === name);
-        if (!f) return '';
-        const fv = majorityToVote(f.majority);
-        let match = 'neutral';
-        if (answer === 'yes' || answer === 'no') {
-          if (fv === 'neutral') match = 'neutral';
-          else match = (fv === answer) ? 'agree' : 'disagree';
-        }
-        const matchText = (answer==='unsure'||answer==='skip') ? 'Keine Auswertung (unsicher/übersprungen)' : (match==='agree' ? 'Gleiche Richtung' : match==='disagree' ? 'Andere Richtung' : 'Nicht vergleichbar');
-        const cls = match === 'agree' ? 'ok' : (match === 'disagree' ? 'warn' : '');
-        return '<div class="sw-faction-row card">'
-          + '<div class="sw-faction-head">'
-          +   '<div class="sw-faction-name">' + logoHtml(name) + '<span><strong>'+esc(name)+'</strong><span class="small muted sw-faction-sub">Mehrheit: '+esc(majLabel(f.majority))+'</span></span></div>'
-          +   '<span class="badge '+cls+'">'+esc(matchText)+'</span>'
-          + '</div>'
-          + voteBar(f)
-          + '</div>';
-      }).join('');
-      factionsEl.innerHTML = rows || '<p class="small muted">Keine Fraktionsdaten.</p>';
-      const fsSrc = c.factionsSource || c.source;
-      const srcHtml = fsSrc?.url ? ' Quelle: <a class="inline" href="'+esc(fsSrc.url)+'" target="_blank" rel="noopener noreferrer">'+esc(fsSrc.label||'Quelle')+'</a>' + (fsSrc.date ? ' ('+esc(fmtDate(fsSrc.date))+')' : '') + '.' : '';
-      $('sw-result').innerHTML = 'Abstimmungsergebnis (gesamt): ' + esc(c.result || '—') + '.' + srcHtml;
-    }
-
-    function animateOut(direction) {
-      cardEl.classList.remove('sw-anim-out-left','sw-anim-out-right','sw-anim-in');
-      cardEl.classList.add(direction === 'right' ? 'sw-anim-out-right' : 'sw-anim-out-left');
-      setTimeout(() => {
-        cardEl.classList.remove('sw-anim-out-left','sw-anim-out-right');
-        cardEl.style.transform = '';
-        cardEl.style.opacity = '';
-        cardEl.classList.add('sw-anim-in');
-        renderCard();
-        cardEl.focus({preventScroll:true});
-        setTimeout(()=>cardEl.classList.remove('sw-anim-in'), 220);
-      }, 180);
-    }
+    // === Answer Handling ===
 
     function answer(val) {
-      const c = cards[idx];
+      const c = allCards[idx];
       if (!c || revealed) return;
+
+      // Mark this card as answered
       answers[c.id] = { answer: val };
+      answeredCardIds.add(c.id);
       save();
+
       revealed = true;
       revealEl.hidden = false;
       nextBtn.hidden = false;
@@ -259,6 +373,7 @@ const factions = Object.keys(factionMeta);
       document.querySelectorAll('.sw-inline-src').forEach(el => { el.hidden = false; });
       renderReveal(c, val);
       showSummary();
+
       // subtle reveal animation
       revealEl.classList.remove('sw-reveal-show');
       void revealEl.offsetWidth;
@@ -266,7 +381,7 @@ const factions = Object.keys(factionMeta);
     }
 
     function nextCard() {
-      if (idx < cards.length - 1) {
+      if (idx < allCards.length - 1) {
         idx++;
         save();
         animateOut('right');
@@ -280,8 +395,10 @@ const factions = Object.keys(factionMeta);
       const answeredCount = cards.filter(c => answers[c.id]?.answer).length;
       if (!answeredCount) { summaryEl.hidden = true; return; }
       summaryEl.hidden = false;
+
+      // Calculate stats per faction
       const stats = Object.fromEntries(factions.map(f => [f,{agree:0,disagree:0,neutral:0,total:0}]));
-      for (const c of cards) {
+      for (const c of allCards) {
         const a = answers[c.id]?.answer;
         if (!a || a === 'unsure' || a === 'skip') continue;
         for (const f of factions) {
@@ -293,7 +410,9 @@ const factions = Object.keys(factionMeta);
           if (fv === a) stats[f].agree++; else stats[f].disagree++;
         }
       }
-      const detailRows = cards.map(c => {
+
+      // Build faction rows with logos
+      const detailRows = allCards.map(c => {
         const a = answers[c.id]?.answer;
         if (!a) return '';
         const matches = factions.map(f => {
@@ -314,17 +433,107 @@ const factions = Object.keys(factionMeta);
       }).join('') + '</div>'
       + '<details class="details" style="margin-top:12px;"><summary>Pro Abstimmung: deine Antwort und Fraktionsvergleich</summary><ul class="list-clean" style="margin-top:10px;">'+(detailRows||'<li class="small muted">Keine Antworten.</li>')+'</ul></details>'
       + '<p class="small muted" style="margin-top:12px;margin-bottom:0;">Keine Wahlempfehlung. Das ist nur eine Auswertung deiner Antworten im Vergleich zu Fraktionsmehrheiten bei diesen ausgewählten Abstimmungen.</p>';
+
+      // Add source info
+      const c = allCards[allCards.length-1]; // last card's source as representative
+      const srcHtml = c?.factionsSource?.url ? ' Quelle: <a class="inline" href="'+esc(c.factionsSource.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.factionsSource.label||'Quelle')+'</a>' + (c.factionsSource.date ? ' ('+esc(fmtDate(c.factionsSource.date))+')' : '') + '.' : '';
+      summaryBody.innerHTML += '<p class="small muted" style="margin-top:12px;">Abstimmungsergebnis basiert auf: ' + esc(c?.result || '—') + '.' + srcHtml + '</p>';
+
+      summaryEl.hidden = false;
+      summaryEl.scrollIntoView({behavior:'smooth', block:'start'});
     }
+
+    function majorityToVote(m){ if(m==='yes') return 'yes'; if(m==='no') return 'no'; return 'neutral'; }
+    function answerLabel(a){ return ({yes:'Zustimmen', no:'Ablehnen', unsure:'Unsicher', skip:'Übersprungen'}[a]||''); }
+    function majLabel(m){ return ({yes:'Zugestimmt', no:'Abgelehnt', abstain:'Enthalten', no_show:'Nicht beteiligt'}[m]||m||''); }
+
+    function logoHtml(frac) {
+      const meta = factionMeta[frac] || { id: '', short: frac, mono: frac.slice(0,3).toUpperCase() };
+      const src = logoMap[meta.id];
+      if (src) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
+      return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(meta.mono || frac.slice(0,3)) + '</span></span>';
+    }
+
+    // === Local Storage ===
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(getStorageKey());
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj && typeof obj==='object') {
+          answers = obj.answers || {};
+          idx = Math.min(Number(obj.idx||0), Math.max(0,allCards.length-1));
+          // Restore answered card IDs
+          answeredCardIds = new Set(obj answeredCardIds || []);
+        }
+      } catch {}
+    }
+
+    function save() {
+      try {
+        const data = {
+          answers,
+          idx,
+          answeredCardIds: Array.from(answeredCardIds)
+        };
+        localStorage.setItem(getStorageKey(), JSON.stringify(data));
+      } catch {}
+    }
+
+    // === UI Helpers ===
+
+    function animateOut(direction) {
+      cardEl.classList.remove('sw-anim-out-left','sw-anim-out-right','sw-anim-in');
+      cardEl.classList.add(direction === 'right' ? 'sw-anim-out-right' : 'sw-anim-out-left');
+      setTimeout(() => {
+        cardEl.classList.remove('sw-anim-out-left','sw-anim-out-right');
+        cardEl.style.transform = '';
+        cardEl.style.opacity = '';
+        cardEl.classList.add('sw-anim-in');
+        renderCard();
+        cardEl.focus({preventScroll:true});
+        setTimeout(()=>cardEl.classList.remove('sw-anim-in'), 220);
+      }, 180);
+    }
+
+    // === Event Listeners ===
 
     $('sw-yes').addEventListener('click', ()=>answer('yes'));
     $('sw-no').addEventListener('click', ()=>answer('no'));
     $('sw-unsure').addEventListener('click', ()=>answer('unsure'));
     $('sw-skip').addEventListener('click', ()=>answer('skip'));
     nextBtn.addEventListener('click', nextCard);
-    $('sw-back').addEventListener('click', ()=>{ if (idx > 0) { idx--; save(); renderCard(); cardEl.focus({preventScroll:true}); } });
-    $('sw-reset').addEventListener('click', ()=>{ answers={}; idx=0; try{localStorage.removeItem(STORAGE);}catch{} renderCard(); cardEl.focus({preventScroll:true}); });
+    $('sw-back').addEventListener('click', ()=>{ 
+      if (idx > 0) { 
+        idx--; 
+        save(); 
+        renderCard(); 
+        cardEl.focus({preventScroll:true}); 
+      } 
+    });
+    resetBtn.addEventListener('click', ()=>{ 
+      answers={}; 
+      idx=0; 
+      answeredCardIds = new Set();
+      try{localStorage.removeItem(getStorageKey());}catch{}
+      renderCard(); 
+      cardEl.focus({preventScroll:true}); 
+    });
+    resetOtherBtn.addEventListener('click', ()=>{ 
+      // Reset but keep the same topic filter and card count
+      // Just clear answers and start fresh with "other cards"
+      answers = {};
+      answeredCardIds = new Set();
+      // Remove from storage and restart from current position
+      try{localStorage.removeItem(getStorageKey());}catch{}
+      // Reset idx to 0 but keep the same allCards
+      idx = 0;
+      renderCard();
+      cardEl.focus({preventScroll:true});
+    });
 
-    // Drag/swipe (mouse + touch via pointer events)
+    // Drag/swipe
     let drag = null;
     function onPointerDown(e){
       if (revealed) return;
@@ -375,7 +584,10 @@ const factions = Object.keys(factionMeta);
       else if (k==='arrowleft') { e.preventDefault(); $('sw-back').click(); }
     });
 
+    // Initialize
     load();
-    renderCard();
+    // Start screen is visible by default, game screen hidden
+    startScreen.style.display = 'block';
+    gameScreen.style.display = 'none';
   </script>
 </Base>

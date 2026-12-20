@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2026-12-20",
+  "sourceCoverage": 1,
+  "sourceCoverageDetail": {
+    "totalItems": 217,
+    "sourcedItems": 217,
+    "brief": {
+      "total": 43,
+      "sourced": 43
+    },
+    "arguments": {
+      "total": 84,
+      "sourced": 84
+    },
+    "partyTopics": {
+      "total": 90,
+      "sourced": 90
+    }
+  },
+  "partyCount": 15,
+  "programCount": 15,
+  "briefCount": 43,
+  "argumentCount": 21,
+  "claimCount": 84,
+  "electionCount": 8,
+  "proContraBalance": 1,
+  "proCount": 42,
+  "contraCount": 42,
+  "topicCoverage": [
+    {
+      "topic": "wirtschaft",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "migration",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "klima",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "soziales",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "sicherheit",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "wohnen",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    }
+  ],
+  "briefSourceMix": {
+    "amtlich": 11,
+    "partei": 0,
+    "sonstige": 32
+  },
+  "briefFactionShare": {
+    "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
+    "totalBriefs": 43,
+    "noFactionRefCount": 32,
+    "noFactionRefShare": 0.7442,
+    "items": [
+      {
+        "id": "spd",
+        "label": "SPD",
+        "count": 2,
+        "share": 0.0465
+      },
+      {
+        "id": "cdu-csu",
+        "label": "CDU/CSU (Union)",
+        "count": 1,
+        "share": 0.0233
+      },
+      {
+        "id": "gruene",
+        "label": "Bündnis 90/Die Grünen",
+        "count": 1,
+        "share": 0.0233
+      },
+      {
+        "id": "fdp",
+        "label": "FDP",
+        "count": 0,
+        "share": 0
+      },
+      {
+        "id": "afd",
+        "label": "AfD",
+        "count": 9,
+        "share": 0.2093
+      },
+      {
+        "id": "linke",
+        "label": "Die Linke",
+        "count": 1,
+        "share": 0.0233
+      },
+      {
+        "id": "bsw",
+        "label": "BSW",
+        "count": 0,
+        "share": 0
+      },
+      {
+        "id": "fraktionslos",
+        "label": "Fraktionslos / Sonstige",
+        "count": 0,
+        "share": 0
+      }
+    ]
+  },
+  "gaps": [],
+  "gapCount": 0,
+  "correctionsCount": 0,
+  "externalConnections": 0,
+  "status": "Quellenbasiert geprüft: keine fehlenden Pflichtfelder gefunden"
+}

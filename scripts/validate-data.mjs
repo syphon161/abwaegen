@@ -1,5 +1,6 @@
 ﻿import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 
 const root = process.cwd();
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -251,6 +252,42 @@ function checkArgumentThemen() {
 
 checkArgumentThemen();
 checkBtw2025();
+
+// Cross-directory sync validation: verify brief.json matches between src/data/ and data/
+function checkSync() {
+  const srcPath = path.join('src/data', 'brief.json');
+  const destPath = path.join('data', 'brief.json');
+
+  try {
+    const srcExists = fs.existsSync(srcPath);
+    const destExists = fs.existsSync(destPath);
+
+    if (srcExists && destExists) {
+      const srcContent = fs.readFileSync(srcPath, 'utf8');
+      const destContent = fs.readFileSync(destPath, 'utf8');
+
+      if (srcContent === destContent) {
+        console.log('[validate-data] Sync check: brief.json matches (identical content)');
+      } else {
+        const srcHash = crypto.createHash('md5').update(srcContent).digest('hex');
+        const destHash = crypto.createHash('md5').update(destContent).digest('hex');
+        if (srcHash !== destHash) {
+          err('sync: brief.json mismatch between src/data/ and data/');
+        } else {
+          console.log('[validate-data] Sync check: brief.json matches (same MD5 hash)');
+        }
+      }
+    } else if (srcExists || destExists) {
+      console.log('[validate-data] Sync check: one of brief.json locations missing (new or removed file)');
+    } else {
+      console.log('[validate-data] Sync check: brief.json not found in either location');
+    }
+  } catch (e) {
+    console.warn('[validate-data] Sync check skipped:', e.message);
+  }
+}
+
+checkSync();
 
 console.log(`[validate-data] errors: ${errors.length}, warnings: ${warn.length}`);
 for (const m of warn) console.log('  WARN:', m);

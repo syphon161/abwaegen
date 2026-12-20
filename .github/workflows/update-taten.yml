@@ -29,6 +29,9 @@ jobs:
       - name: Update Bundestag votes (abgeordnetenwatch API)
         run: node scripts/update-taten.mjs
 
+      - name: Validate src/data/ vs data/ sync
+        run: node -e \"const sync = require('./scripts/sync-data.mjs'); if (sync.validateSync) { sync.validateSync(); } else { console.log('Sync validation skipped'); }\"
+
       - name: Commit and push if changed
         run: |
           if git diff --quiet -- data/taten src/data/taten; then

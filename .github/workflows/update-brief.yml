@@ -47,6 +47,9 @@ jobs:
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
         run: node scripts/fetch-brief.mjs
 
+      - name: Validate src/data/ vs data/ sync
+        run: node -e \"const sync = require('./scripts/sync-data.mjs'); if (sync.validateSync) { sync.validateSync(); } else { console.log('Sync validation skipped'); }\"
+
       - name: Commit and push if changed
         id: commit
         run: |

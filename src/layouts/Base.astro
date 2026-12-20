@@ -5,6 +5,7 @@ import CiteButton from "../components/CiteButton.astro";
 import SettingsPanel from "../components/SettingsPanel.astro";
 import BrandLockup from "../components/BrandLockup.astro";
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState } from "../lib/locale-routes.mjs";
+import i18nStatus from "../data/i18n-status.json";
 
 interface Props {
   title: string;
@@ -63,9 +64,9 @@ const copy = {
     rules: "Regeln", method: "Methodik", sources: "Quellen", corrections: "Korrekturen",
     privacy: "Datenschutz", imprint: "Impressum", accessibility: "Barrierefreiheit",
     ai: "KI-Transparenz", settings: "Einstellungen", langLabel: "Sprache", home:"/",
-    nav: [["/brief/","brief","Brief"],["/wahlen/","wahlen","Wahlen"],["/parteien/","parteien","Parteien"],["/argumente/","argumente","Argumente"],["/wahlkompass/","wahlkompass","Wahlkompass"],["/swiper/","swiper","Swiper"]],
+    nav: [["/brief/","brief","Brief"],["/wahlen/","wahlen","Wahlen"],["/parteien/","parteien","Parteien"],["/argumente/","argumente","Argumente"],["/wahlkompass/","wahlkompass","Wahlkompass"],["/swiper/","swiper","Swiper"],["/umfragen/","umfragen","Umfragen"],["/profil/","profil","Profil"],["/glossar/","glossar","Glossar"]],
     moreLabel: "Mehr",
-    more: [["/aussagen/","aussagen","Aussagen"],["/versprechen/","versprechen","Versprechen"],["/vergleich/","vergleich","Vergleich"],["/politik-check/","politikcheck","Politik-Check"],["/quellen/","quellen","Quellen"],["/methodik/","methodik","Methodik"]],
+    more: [["/aussagen/","aussagen","Aussagen"],["/versprechen/","versprechen","Versprechen"],["/vergleich/","vergleich","Vergleich"],["/politik-check/","politikcheck","Politik-Check"],["/quellen/","quellen","Quellen"],["/umfragen/","umfragen","Umfragen"],["/methodik/","methodik","Methodik"],["/profil/","profil","Profil"],["/glossar/","glossar","Glossar"]],
     groups: [{label:"Entdecken", items:["brief","wahlen","parteien","argumente"]},{label:"Mitmachen", items:["wahlkompass","swiper","aussagen","versprechen","vergleich","politikcheck"]},{label:"Transparenz", items:["quellen","methodik","regeln","neutralitaet","korrekturen"]}],
     trustPopoverTitle: "Unabhängig",
     trustPopoverText: "Ohne Werbung · Ohne Tracking · Open Source",
@@ -218,20 +219,46 @@ const pageUrl = canonical || Astro.url.pathname;
 const current = normalize(pageUrl.split(/[?#]/)[0]);
 const localeTargets = getLocaleTargets(current).targets;
 const translationState = getPageTranslationState(current, lang);
-const showStaleNotice = lang !== "de" && translationState.stale;
-const languageChoices = ALL_LOCALES.map((code) => ({
-  code,
-  label: LOCALE_LABELS[code],
-  href: localeTargets[code],
-}));
-const deUrl = altDe || localeTargets.de;
-const enUrl = altEn || localeTargets.en;
-const frUrl = altFr || localeTargets.fr;
-const trUrl = altTr || localeTargets.tr;
-const esUrl = altEs || localeTargets.es;
-const itUrl = altIt || localeTargets.it;
-const plUrl = altPl || localeTargets.pl;
-const ptUrl = altPt || localeTargets.pt;
+// Show stale notice based on i18n status
+// "teilweise" or "nur Deutsch": notice that parts are only in German
+const pageStatus = i18nStatus[index]?.[lang] || 'vollständig';
+const showStaleNotice = lang !== "de" && (translationState.stale || pageStatus !== 'vollständig');
+const languageChoices = ALL_LOCALES.map((code) => {
+  const status = i18nStatus[index]?.[code] || 'vollständig';
+  const label = LOCALE_LABELS[code];
+  const href = localeTargets[code];
+  return {
+    code,
+    label,
+    href,
+    status,
+    // When status is 'nur Deutsch', only show German flag or link to de version
+    // When status is 'teilweise', show with notice
+  };
+});
+// Determine URLs based on i18n status
+const getLocaleUrl = (code: string, altUrl?: string) => {
+  const status = i18nStatus[index]?.[code] || 'vollständig';
+  if (status === 'nur Deutsch') {
+    // Only link to German version; other languages fall back to German homepage
+    return altDe || localeTargets.de;
+  }
+  if (status === 'teilweise') {
+    // Link available, but show notice on the page
+    return altUrl || localeTargets[code];
+  }
+  // vollständig - full translation available
+  return altUrl || localeTargets[code];
+};
+
+const deUrl = getLocaleUrl('de', altDe || localeTargets.de);
+const enUrl = getLocaleUrl('en', altEn || localeTargets.en);
+const frUrl = getLocaleUrl('fr', altFr || localeTargets.fr);
+const trUrl = getLocaleUrl('tr', altTr || localeTargets.tr);
+const esUrl = getLocaleUrl('es', altEs || localeTargets.es);
+const itUrl = getLocaleUrl('it', altIt || localeTargets.it);
+const plUrl = getLocaleUrl('pl', altPl || localeTargets.pl);
+const ptUrl = getLocaleUrl('pt', altPt || localeTargets.pt);
 const localeUrls: Record<Locale,string> = noindex
   ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/',pt:'/pt/'}
   : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl,pt:ptUrl};
@@ -489,7 +516,7 @@ const structuredData = {
     )}
     {showStaleNotice && (
       <div class="stale-notice-wrap">
-        <div class="notice stale-notice" role="note" lang="de">Diese Seite ist noch nicht auf dem aktuellen Stand, Deutsch ist maßgeblich.</div>
+        <div class="notice stale-notice" role="note" lang="de">Teile dieser Seite sind nur auf Deutsch verfügbar. Deutsch ist maßgeblich.</div>
       </div>
     )}
     <slot />

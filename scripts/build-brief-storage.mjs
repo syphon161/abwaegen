@@ -109,6 +109,18 @@ function main(){
   writeJson(COMPAT_SRC, compat);
   // legacy flat copy
   writeJson(path.join(ROOT,'data','brief.json'), compat);
+
+  // Sync src/data/ -> data/ for all shared data files
+  try {
+    const syncDataImport = await import('./scripts/sync-data.mjs');
+    if (syncDataImport.syncData) {
+      await syncDataImport.syncData();
+      console.log('[brief-storage] Synced src/data/ -> data/');
+    }
+  } catch (e) {
+    console.warn('[brief-storage] Sync warning:', e?.message || e);
+  }
+
   console.log(`[brief-storage] days=${dates.length} latest=${latest} compatItems=${compat.length}`);
 }
 

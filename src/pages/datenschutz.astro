@@ -1,35 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Datenschutz - Abwägen" description="Datenschutzhinweise: kein Tracking, keine Konten.">
+<Base title="Data Protection - Abwägen" description="Data protection notes: no tracking, no accounts.">
   <section class="page-hero">
-    <p class="kicker">Rechtliches</p>
-    <h1>Datenschutz.<br>Kurz und ernst.</h1>
-    <p class="dek">Abwägen ist so gebaut, dass möglichst wenige Daten anfallen.</p>
+    <p class="kicker">Legal</p>
+    <h1>Data protection.<br>Brief and serious.</h1>
+    <p class="dek">Abwägen is built so that as few data as possible occur.</p>
   </section>
   <section class="content prose">
-    <h2>Grundsatz</h2>
-    <p>Keine Werbung, kein Tracking, keine Analyse-Tracker, keine Konto-Pflicht.</p>
+    <h2>Principle</h2>
+    <p>No ads, no tracking, no analysis trackers, no account required.</p>
 
-    <h2>Beim Besuch der Website</h2>
-    <p>Beim Aufruf werden technisch notwendige Verbindungsdaten durch den Hosting-/CDN-Anbieter verarbeitet (z. B. IP-Adresse, Zeitpunkt, angeforderte Ressource, User-Agent), um die Seite auszuliefern und abzusichern. Die konkrete Verarbeitung hängt vom Betreiber/Hosting ab und sollte vom Betreiber ergänzt werden.</p>
+    <h2>On visiting the website</h2>
+    <p>When called up, technically necessary connection data is processed by the hosting/CDN provider (e.g. IP address, time, requested resource, user agent) in order to deliver and secure the page. The concrete processing depends on the operator/hosting and should be supplemented by the operator.</p>
 
-    <h2>Lokale Speicherung im Browser</h2>
-    <p>Abwägen speichert nur dann lokal Daten, wenn du es auslöst oder eine lokale Einstellung nutzt. Diese Daten bleiben im <code>localStorage</code> deines Browsers und werden nicht an Abwägen-Server übertragen.</p>
+    <h2>Local storage in browser</h2>
+    <p>Abwägen only stores data locally if you trigger it or use a local setting. This data remains in the <code>localStorage</code> of your browser and is not transmitted to Abwägen servers.</p>
     <ul>
-      <li><strong>Darstellung/Einstellungen:</strong> z. B. Hell/Dunkel/System, Textgröße, Kontrast, Animation.</li>
-      <li><strong>Wahlkompass:</strong> Antworten/Zwischenstand werden lokal gespeichert, damit du fortsetzen kannst. Die Auswertung passiert im Browser.</li>
-      <li><strong>Swiper:</strong> Antworten/Fortschritt werden lokal gespeichert. Die Auswertung passiert im Browser.</li>
-      <li><strong>Aussagen:</strong> Antworten/Fortschritt werden lokal gespeichert. Die Anzeige passiert im Browser.</li>
+      <li><strong>Display/settings:</strong> e.g. light/dark/system, text size, contrast, animation.</li>
+      <li><strong>Voting compass:</strong> answers/intermediate status are stored locally so you can continue. The evaluation happens in the browser.</li>
+      <li><strong>Swiper:</strong> answers/progress are stored locally. The evaluation happens in the browser.</li>
+      <li><strong>Claims:</strong> answers/progress are stored locally. The display happens in the browser.</li>
+      <li><strong>Profile:</strong> Summary of results from voting compass, swiper and claims check are stored exclusively in your browser's localStorage and never sent to a server. You can delete all data using the "Delete all" function on the profile page or export it as a JSON file.</li>
     </ul>
-    <p>Du kannst diese lokalen Daten jederzeit über die Browser-Einstellungen oder die „Zurücksetzen“-Funktion auf der jeweiligen Seite löschen.</p>
+    <p>You can delete this local data at any time via the browser settings or the "Reset" function on the respective page.</p>
 
-    <h2>Externe Links</h2>
-    <p>Externe Links (z. B. zu Quellen) führen zu anderen Anbietern. Dort gelten deren Datenschutzbestimmungen. Beim normalen Laden der Seite werden keine externen Ressourcen nachgeladen.</p>
+    <h2>External links</h2>
+    <p>External links (e.g. to sources) lead to other providers. Their data protection policies apply there. No external resources are loaded when the page is normally loaded.</p>
 
-    <h2>Kontakt / Meldungen</h2>
-    <p>Wenn du eine Korrektur per GitHub Issue meldest, werden die von dir übermittelten Daten auf GitHub verarbeitet. Bitte sende keine unnötigen personenbezogenen Daten.</p>
+    <h2>Contact / Reports</h2>
+    <p>If you report a correction via GitHub Issue, the data you submit will be processed on GitHub. Please do not send unnecessary personal data.</p>
 
-    <p class="notice"><strong>Hinweis:</strong> Diese Datenschutzhinweise sind als transparente Grundlage formuliert und ersetzen keine individuelle Rechtsberatung. Der Betreiber sollte die Angaben (Verantwortlicher, Hosting, Rechtsgrundlagen, Betroffenenrechte) passend zum tatsächlichen Betrieb vervollständigen.</p>
+    <p class="notice"><strong>Note:</strong> These data protection notes are formulated as a transparent basis and do not replace individual legal advice. The operator should complete the information (responsible party, hosting, legal bases, rights of data subjects) appropriate to the actual operation.</p>
   </section>
 </Base>
