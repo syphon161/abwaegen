@@ -1,0 +1,37 @@
+﻿import fs from 'fs';
+import path from 'path';
+
+const roots = ['src','data'];
+const exts = new Set(['.astro','.ts','.tsx','.js','.mjs','.css','.json','.md','.yml','.yaml','.html','.txt','.xml']);
+const bad = [];
+
+function walk(dir){
+  for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+    const p = path.join(dir,e.name);
+    if(e.isDirectory()) { walk(p); continue; }
+    if(!exts.has(path.extname(e.name).toLowerCase())) continue;
+    const text = fs.readFileSync(p,'utf8');
+    const lines = text.split(/\r?\n/);
+    lines.forEach((line, i) => {
+      const checks = [
+        ['replacement-char', /\uFFFD/],
+        ['mojibake-utf8-latin1', /Ã¼|Ã¶|Ã¤|ÃŸ|Ã„|Ã–|Ãœ/],
+        ['mojibake-cp1252', /â€™|â€œ|â€\x9d|â€ž|â€“|â€”|â€¦|ðŸ/],
+        ['broken-umlaut', /FǬr|FǬR|fǬr|f�r|F�r|�ber|�hn|�ff|l�sst|k�nnen|m�glich|w�hlen|f�nf|gr�n|B�ndnis|M�nchen|D�sseldorf|K�ln|W�rttemberg|Th�ringen|S�chs/],
+      ];
+      for(const [name,re] of checks){
+        if(re.test(line)) bad.push({file:p.replace(/\\/g,'/'), line:i+1, name, text:line.trim().slice(0,180)});
+      }
+    });
+  }
+}
+
+for(const r of roots) if(fs.existsSync(r)) walk(r);
+
+if (bad.length) {
+  console.error('Encoding/Mojibake gefunden:');
+  for (const b of bad.slice(0,80)) console.error(`- ${b.file}:${b.line} [${b.name}] ${b.text}`);
+  if (bad.length > 80) console.error(`... und ${bad.length-80} weitere`);
+  process.exit(1);
+}
+console.log('Encoding-Check OK (keine Mojibake-Muster gefunden).');

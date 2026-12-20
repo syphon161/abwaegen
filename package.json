@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "node scripts/validate-data.mjs && node scripts/check-ki-summaries.mjs && node scripts/report-neutrality.mjs && node scripts/check-election-dates.mjs && astro build && node scripts/generate-og-images.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-search-index.mjs && node scripts/generate-brief-rss.mjs && node scripts/check-external-links.mjs && node scripts/optimize-dist.mjs",
     "preview": "astro preview",
-    "test": "node scripts/validate-data.mjs",
+    "test": "node scripts/validate-data.mjs && node scripts/check-encoding.mjs",
     "audit:security": "node scripts/audit-security.mjs",
     "lint:neutrality": "node scripts/lint-neutrality.mjs",
     "report:neutrality": "node scripts/report-neutrality.mjs",
@@ -25,7 +25,8 @@
     "test:snapshot:update": "node scripts/snapshot-home.mjs --update",
     "check:sources": "node scripts/build-sources.mjs",
     "sources:build": "node scripts/build-sources.mjs",
-    "update:taten": "node scripts/update-taten.mjs"
+    "update:taten": "node scripts/update-taten.mjs",
+    "check:encoding": "node scripts/check-encoding.mjs"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.0",
