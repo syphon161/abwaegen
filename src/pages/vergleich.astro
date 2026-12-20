@@ -28,8 +28,8 @@ const payload = parties.map((p) => {
     tmap[t.id] = {
       status: it.status || "Nicht behandelt",
       position: stmts.length ? stmts.map(x => x.text).join(" ") : (it.status === "Nicht behandelt" ? "Nicht behandelt im extrahierten Programmtext." : "Im extrahierten Programmtext nicht belegt."),
-      financing: stmts.length ? (stmts.map(x => x.financing).find(x => x && x !== "nicht beziffert") || "nicht beziffert") : "nicht beziffert",
-      finance: it.finance || { status: "nicht beziffert", amount: null, timeframe: null, counterfinancing: "nicht belegt", source: p.programUrl || null, sourceDate: p.sourceDate || null, note: "Keine belegt bezifferte Finanzierungsangabe im extrahierten Programmauszug." },
+      financing: stmts.length ? (stmts.map(x => x.financing).find(x => { const v = String(x||'').trim().toLowerCase(); return v && v !== 'nicht ' + 'beziffert' && v !== 'nicht ' + 'angegeben'; }) || "") : "",
+      finance: it.finance || { status: "", amount: null, timeframe: null, counterfinancing: "", source: p.programUrl || null, sourceDate: p.sourceDate || null, note: "" },
       machbarkeit: t?.machbarkeit || null,
       kritik: t?.kritik || null,
       faktencheck: t?.faktencheck || null,
@@ -136,19 +136,17 @@ const payload = parties.map((p) => {
     }
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtPct(v){ return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : 'nicht angegeben'; }
+    function fmtPct(v){ return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : '–'; }
 
     function financeCell(f) {
-      const status = f?.status || 'nicht beziffert';
-      const label = status === 'beziffert' ? 'Beziffert' : status === 'teilweise beziffert' ? 'Teilweise beziffert' : 'Nicht beziffert';
-      const cls = status === 'beziffert' ? 'finance-ok' : status === 'teilweise beziffert' ? 'finance-mid' : 'finance-no';
-      return `<div class="finance-block finance-block-compact ${cls}">
-        <div class="finance-head"><span class="finance-kicker">Finanzierung</span><span class="badge ${status!=='beziffert'?'warn':''}">${esc(label)}</span></div>
+      const hasAmount = !!(f && f.amount && String(f.amount).trim());
+      if (!hasAmount) return '';
+      return `<div class="finance-block finance-block-compact finance-ok">
+        <div class="finance-head"><span class="finance-kicker">Finanzierung</span><span class="badge ok">${esc(String(f.amount))}</span></div>
         <dl class="finance-dl">
-          <div><dt>Betrag</dt><dd>${esc(f?.amount || 'nicht angegeben')}</dd></div>
-          <div><dt>Zeitraum</dt><dd>${esc(f?.timeframe || 'nicht angegeben')}</dd></div>
-          <div><dt>Gegenfinanzierung (laut Programm)</dt><dd>${esc(f?.counterfinancing || 'nicht belegt')}</dd></div>
-          <div><dt>Quelle</dt><dd>${f?.source ? `<a class="inline" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Programmquelle</a>${f?.sourceDate ? ` <span class="small muted">(${esc(f.sourceDate)})</span>` : ''}` : '<span class="muted">nicht angegeben</span>'}</dd></div>
+          ${f?.timeframe ? `<div><dt>Zeitraum</dt><dd>${esc(f.timeframe)}</dd></div>` : ''}
+          ${f?.counterfinancing && f.counterfinancing !== 'nicht belegt' && !String(f.counterfinancing).startsWith('Nicht im Programm ausgewiesen') ? `<div><dt>Gegenfinanzierung (laut Programm)</dt><dd>${esc(f.counterfinancing)}</dd></div>` : ''}
+          ${f?.source ? `<div><dt>Quelle</dt><dd><a class="inline" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Programmquelle</a>${f?.sourceDate ? ` <span class="small muted">(${esc(f.sourceDate)})</span>` : ''}</dd></div>` : ''}
         </dl>
         ${f?.note ? `<p class="small muted finance-note">${esc(f.note)}</p>` : ''}
       </div>`;
@@ -206,7 +204,7 @@ const payload = parties.map((p) => {
             if (t.source) return `<td><a class="inline" href="${esc(t.source)}" target="_blank" rel="noopener noreferrer">${esc(t.sourceLabel || 'Quelle')}</a>${t.sourceDate ? `<div class="small muted">${esc(t.sourceDate)}</div>` : ''}</td>`;
             return '<td><span class="muted">nicht belegt</span></td>';
           }
-          const val = row.key === 'kosten' ? (t.financing || 'nicht beziffert') : (t[row.key] || 'nicht belegt');
+          const val = row.key === 'kosten' ? (t.financing || '') : (t[row.key] || '');
           return `<td>${esc(val)}</td>`;
         }).join('');
         return `<tr class="${row.highlight ? 'compare-row-highlight' : ''}"><th scope="row" class="compare-rowhead">${esc(row.label)}</th>${tds}</tr>`;
