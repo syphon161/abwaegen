@@ -17,3 +17,23 @@ why did ts get nuked? will get fixed soon...
 
 - `npm run update:taten` – lädt namentliche Abstimmungen (21. WP) über abgeordnetenwatch API und schreibt `data/taten/`.
 - Workflow: `.github/workflows/update-taten.yml` (wöchentlich).
+
+## Brief-Update (automatisch)
+
+- Workflow: `.github/workflows/update-brief.yml` (täglich per Cron + manuell per `workflow_dispatch`).
+- Skript: `node scripts/fetch-brief.mjs` (holt Bundestag-RSS/hib, schreibt `src/data/brief.json` und baut Tagesdaten unter `data/brief/`).
+- Ohne KI-Key läuft der Job rein extraktiv (Titel/Quelltext-Auszug aus den offiziellen RSS-Quellen). Nur wenn ein KI-Key gesetzt ist, wird Cloudflare Workers AI für die Zusammenfassung genutzt; nur dann erhalten Einträge `KI-Entwurf`.
+
+### Secrets / Variablen
+
+- `CLOUDFLARE_ACCOUNT_ID` (optional, GitHub Actions Secret): für KI-Zusammenfassung via Workers AI REST.
+- `CLOUDFLARE_API_TOKEN` oder `CF_AI_TOKEN` (optional, GitHub Actions Secret): für KI-Zusammenfassung via Workers AI REST.
+- `CF_PAGES_DEPLOY_HOOK` (optional, GitHub Actions Secret): löst nach einem Daten-Commit einen Cloudflare-Pages-Deploy aus, falls kein Git-Deploy verbunden ist.
+- Für den Cloudflare-Worker-Cron (`wrangler.toml`, `/__scheduled`): `GITHUB_TOKEN` als Worker-Secret setzen (`wrangler secret put GITHUB_TOKEN`), optional `GITHUB_REPO`/`GITHUB_WORKFLOW` als Vars. Der Worker triggert nur den GitHub-Workflow.
+
+### Manuell starten
+
+1. GitHub → Actions → „Update data (Daily Brief + elections)“ → „Run workflow“.
+2. Oder lokal: `node scripts/fetch-brief.mjs` (optional mit `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`/`CF_AI_TOKEN` für KI-Zusammenfassung).
+
+Wenn der Workflow fehlschlägt, wird automatisch ein GitHub-Issue angelegt/aktualisiert.
