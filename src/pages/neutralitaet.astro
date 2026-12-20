@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import report from "../data/neutrality-report.json";
+import swiperIncomplete from "../data/swiper-incomplete.json";
 
 const pct1 = (n) => (typeof n === "number" ? `${(n * 100).toFixed(1).replace('.', ',')} %` : "–");
 const num = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n) : "–");
@@ -106,6 +107,30 @@ const gapCount = typeof report.gapCount === "number" ? report.gapCount : gaps.le
         <a class="btn primary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Issue auf GitHub erstellen</a>
         <a class="btn" href="/korrekturen/">Korrekturen ansehen</a>
       </div>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="swiper-incomplete-title">
+    <div class="section-index"><span>Swiper</span><span>Qualitätsgate</span></div>
+    <h2 class="section-heading" id="swiper-incomplete-title">Swiper: unvollständige Karten</h2>
+    <div class="card">
+      <p style="margin-top:0;">Nur Karten mit vollständigen Pflichtfeldern (Titel, Was-ändert-sich, Pro/Contra mit unabhängiger Quelle+Datum, Abstimmungsquelle, Fraktionsergebnis) werden veröffentlicht. Unvollständige Karten bleiben hier sichtbar.</p>
+      <p class="small muted">Stand: {swiperIncomplete?.meta?.generatedAt || "—"} · Unvollständig: {Array.isArray(swiperIncomplete?.items) ? swiperIncomplete.items.length : 0}</p>
+      {Array.isArray(swiperIncomplete?.items) && swiperIncomplete.items.length > 0 ? (
+        <details class="details" style="margin-top:10px;">
+          <summary>Liste anzeigen</summary>
+          <ul class="list-clean" style="margin-top:10px;">
+            {swiperIncomplete.items.map((it) => (
+              <li class="small muted" style="padding:8px 0;border-bottom:1px solid var(--color-border);">
+                <strong>{it.title || it.id}</strong> ({it.date || "—"}, {it.topicField || "ohne Themenfeld"}) — {it.reason || "unvollständig"}
+                {it.source?.url ? <> · <a class="inline" href={it.source.url} target="_blank" rel="noopener noreferrer">Quelle</a></> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <p class="small muted" style="margin-bottom:0;">Aktuell keine unvollständigen Karten.</p>
+      )}
     </div>
   </section>
 
