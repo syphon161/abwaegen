@@ -100,7 +100,7 @@ const MONO = {
   "die-heimat": "HEIMAT",
   "dkp": "DKP",
 };
-const monogram = MONO[p.id] || (p.short || p.name || "").trim().slice(0,4).toUpperCase();
+const monogram = MONO[p.id] || (p.short || p.name || "").trim().toUpperCase();
 
 const steckbrief = [];
 // Website

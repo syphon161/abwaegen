@@ -36,7 +36,7 @@ const MONO = {
   "die-heimat": "HEIMAT",
   "dkp": "DKP",
 };
-const monogram = (p) => MONO[p.id] || (p.short || p.name || "").trim().slice(0,4).toUpperCase();
+const monogram = (p) => MONO[p.id] || (p.short || p.name || "").trim().toUpperCase();
 
 function partyMatch(partyName, partyId) {
   const n = String(partyName || '').trim().toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/'/g,'');
