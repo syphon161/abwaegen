@@ -10,10 +10,6 @@ import wahlenData from "../data/wahlen.json";
 import deMap from "../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
 
-const partyColor = {
-  "SPD":"#e35151","CDU":"#5a8fcb","CSU":"#5a8fcb","CDU/CSU":"#5a8fcb","Grüne":"#4fa463","Bündnis 90/Die Grünen":"#4fa463",
-  "FDP":"#d7b243","AfD":"#7aa7d6","Die Linke":"#c86aa0","BSW":"#d07a4a","Freie Wähler":"#7fb0a6","SSW":"#6aa7c9"
-};
 function leaderFor(state){
   const combined = {...(state.results||{})};
   const cdu = combined['CDU']||0; const csu = combined['CSU']||0;
@@ -25,17 +21,6 @@ function leaderFor(state){
   return best;
 }
 const states = (btw.states||[]).map(s => ({...s, leader: leaderFor(s)}));
-const grid = {
-  "Schleswig-Holstein": {c:2,r:1},"Hamburg": {c:2,r:2},"Bremen": {c:1,r:2},"Mecklenburg-Vorpommern": {c:4,r:1},
-  "Niedersachsen": {c:2,r:3},"Brandenburg": {c:4,r:2},"Berlin": {c:4,r:3},"Sachsen-Anhalt": {c:3,r:3},
-  "Nordrhein-Westfalen": {c:1,r:4},"Hessen": {c:2,r:4},"Thüringen": {c:3,r:4},"Sachsen": {c:4,r:4},
-  "Rheinland-Pfalz": {c:1,r:5},"Saarland": {c:1,r:6},"Baden-Württemberg": {c:2,r:5},"Bayern": {c:3,r:5}
-};
-const cellW=118, cellH=54, gap=6, offX=20, offY=20;
-const maxC=4, maxR=6;
-const svgW = offX*2 + maxC*cellW + (maxC-1)*gap;
-const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
-
 const wahlenItems = (wahlenData.items || []).filter(x=>x.type==='landtag');
 const byStateName = Object.fromEntries(landtagswahlen.map(x=>[x.state,x]));
 const today = new Date().toISOString().slice(0,10);
@@ -232,7 +217,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
             <span class="legend-item"><i class="dot" style={`background:${color}`}></i>{name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={name} label="Begriff erklären: Zweitstimmendeckung" text="Seit der Bundestagswahl 2025 erhält eine Wahlkreis-Bewerberin oder ein Wahlkreis-Bewerber das Mandat nur, wenn sie oder er die meisten Erststimmen hat und der Sitz durch Zweitstimmen der Partei im Bundesland gedeckt ist (Zweitstimmendeckung). Fehlt diese Deckung, wird kein Wahlkreismandat zugewiesen." sourceUrl="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html" sourceLabel="Bundeswahlleiterin, Wahlsystem BTW 2025" sourceDate="abgerufen 2026-12-19" /> : name}</span>
           ))}
         </div>
-        <p class="small muted" style="margin-top:10px;">Kartenquelle: {wkMap.source}. <a class="inline" href={wkMap.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: {btw.meta.sourceLabel} ({btw.meta.sourceDate}).</p>
+        <p class="small muted" style="margin-top:10px;">Kartenquelle: {wkMap.source}. <a class="inline" href={wkMap.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: {btw.meta.sourceLabel}{btw.meta.sourceDate ? ` (${btw.meta.sourceDate})` : ''}.</p>
       </div>
       <aside class="map-panel card" id="wk-panel">
         <div class="map-panel-head"><p class="kicker" style="margin:0;">Wahlkreis</p></div>
@@ -241,152 +226,11 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
         <div id="wk-panel-body" hidden>
           <div class="map-panel-section"><h4>Gewinner (Erststimme)</h4><p id="wk-panel-winner" style="margin:0;"></p></div>
           <div class="map-panel-section"><h4>Bundesland</h4><p id="wk-panel-land" class="small muted" style="margin:0;"></p></div>
-          <div class="map-panel-section"><h4>Quelle</h4><p class="small muted" style="margin:0;"><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> ({btw.meta.sourceDate})</p></div>
+          <div class="map-panel-section"><h4>Quelle</h4><p class="small muted" style="margin:0;"><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a>{btw.meta.sourceDate ? ` (${btw.meta.sourceDate})` : ''}</p></div>
         </div>
       </aside>
     </div>
   </section>
-
-<section class="content section-divider-top">
-    <div class="section-index"><span>02 / Bundestagswahl 2025 nach Bundesländern</span><span>Zweitstimme – amtlich</span></div>
-    <h2 class="section-heading">Stärkste Kraft je Bundesland (BTW 2025)</h2>
-    <p class="small muted" style="margin-bottom:14px;max-width:860px;">Karte als vereinfachte Rasterkarte (keine exakte Geografie). Farbe zeigt die stärkste Partei nach Zweitstimmen im jeweiligen Bundesland. Quelle: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, amtliches Endergebnis</a>.</p>
-    <div class="card card-pad overflow-auto">
-      <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Rasterkarte Deutschlands: stärkste Partei nach Zweitstimmen bei der Bundestagswahl 2025 je Bundesland" style="max-width:760px;display:block;">
-        {states.map((s) => {
-          const pos = grid[s.name];
-          if(!pos) return null;
-          const x = offX + (pos.c-1)*(cellW+gap);
-          const y = offY + (pos.r-1)*(cellH+gap);
-          const color = partyColor[s.leader.name] || '#888';
-          return (
-            <g>
-              <rect x={x} y={y} width={cellW} height={cellH} rx="6" fill={color} fill-opacity="0.22" stroke={color} stroke-width="1.5" />
-              <text x={x+8} y={y+18} font-size="10" fill="currentColor" font-weight="700">{s.name === 'Mecklenburg-Vorpommern' ? 'Meckl.-Vorp.' : s.name === 'Baden-Württemberg' ? 'BaWü' : s.name === 'Nordrhein-Westfalen' ? 'NRW' : s.name === 'Rheinland-Pfalz' ? 'Rheinl.-Pfalz' : s.name === 'Sachsen-Anhalt' ? 'Sachsen-Anh.' : s.name === 'Schleswig-Holstein' ? 'Schl.-Holstein' : s.name}</text>
-              <text x={x+8} y={y+35} font-size="10" fill="currentColor">{s.leader.name}</text>
-              <text x={x+8} y={y+47} font-size="9" fill="currentColor" opacity="0.8">{s.leader.value.toFixed(1).replace('.', ',')} %</text>
-            </g>
-          );
-        })}
-      </svg>
-      <div class="map-legend" aria-label="Legende">
-        <span><i class="dot" style="background:#5a8fcb"></i>CDU/CSU</span>
-        <span><i class="dot" style="background:#7aa7d6"></i>AfD</span>
-        <span><i class="dot" style="background:#e35151"></i>SPD</span>
-        <span><i class="dot" style="background:#4fa463"></i>Grüne</span>
-        <span><i class="dot" style="background:#c86aa0"></i>Die Linke</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="content section-divider-top">
-    <div class="section-index"><span>Wahlkreise (Bundestag 2025)</span><span>299 Wahlkreise</span></div>
-    <h2 class="section-heading">Erststimmen-Gewinner je Wahlkreis</h2>
-    <p class="small muted" style="max-width:900px;">Amtliche Wahlkreis-Ergebnisse (Erststimme, zugewiesenes Wahlkreismandat nach <TermHint term="Zweitstimmendeckung" label="Begriff erklären: Zweitstimmendeckung" text="Seit der Bundestagswahl 2025 erhält eine Wahlkreis-Bewerberin oder ein Wahlkreis-Bewerber das Mandat nur, wenn sie oder er die meisten Erststimmen hat und der Sitz durch Zweitstimmen der Partei im Bundesland gedeckt ist (Zweitstimmendeckung). Fehlt diese Deckung, wird kein Wahlkreismandat zugewiesen." sourceUrl="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html" sourceLabel="Bundeswahlleiterin, Wahlsystem BTW 2025" sourceDate="abgerufen 2026-12-19" />). Klick auf eine Zeile zeigt Details.</p>
-
-    <div class="split" style="gap:12px;margin:14px 0;">
-      <div class="field" style="max-width:420px;margin:0;">
-        <label for="wk-filter">Wahlkreis oder Bundesland filtern</label>
-        <input id="wk-filter" type="search" placeholder="z. B. Berlin, Leipzig, 001 …" />
-      </div>
-      <div class="field" style="max-width:280px;margin:0;">
-        <label for="wk-party">Partei / Mandat</label>
-        <select id="wk-party">
-          <option value="">Alle</option>
-          {(() => { const arr=[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')); const spd=arr.indexOf('SPD'); if(spd>0){ arr.splice(spd,1); arr.splice(spd-1,0,'SPD'); } const kein=arr.findIndex(x=>x.toLowerCase().includes('kein wahlkreismandat')); if(kein>-1){ const [v]=arr.splice(kein,1); arr.push(v); } return arr.map((w)=> <option value={w}>{w}</option>); })()}
-        </select>
-      </div>
-    </div>
-
-    <div class="card" id="wk-detail" style="padding:14px 16px;margin:0 0 12px 0;" aria-live="polite">
-      <p class="small muted" style="margin:0;"><strong>Details:</strong> <span id="wk-detail-text">Wähle einen Wahlkreis aus der Tabelle oder der Karte.</span></p>
-    </div>
-
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Wahlkreisergebnisse">
-      <table class="tbl" id="wk-table">
-        <thead><tr><th>Nr.</th><th>Wahlkreis</th><th>Bundesland</th><th>Gewählt / Mandat</th></tr></thead>
-        <tbody>
-          {wahlkreise.map((w) => (
-            <tr class="wk-row" data-search={`${w.nr} ${w.name} ${w.state} ${w.winner}`.toLowerCase()} data-nr={String(w.nr)} data-name={w.name} data-state={w.state} data-winner={w.winner} tabindex="0">
-              <td>{w.nr}</td>
-              <td><strong>{w.name}</strong></td>
-              <td>{w.state}</td>
-              <td><span class="party-dot" style={`--party-color:${wkLeaderPalette[w.winner] || '#9ca3af'}`} aria-hidden="true"></span>{w.winner === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={w.winner} label="Begriff erklären: Zweitstimmendeckung" text="Seit der Bundestagswahl 2025 erhält eine Wahlkreis-Bewerberin oder ein Wahlkreis-Bewerber das Mandat nur, wenn sie oder er die meisten Erststimmen hat und der Sitz durch Zweitstimmen der Partei im Bundesland gedeckt ist (Zweitstimmendeckung). Fehlt diese Deckung, wird kein Wahlkreismandat zugewiesen." sourceUrl="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html" sourceLabel="Bundeswahlleiterin, Wahlsystem BTW 2025" sourceDate="abgerufen 2026-12-19" /> : w.winner}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted" id="wk-count" style="margin-top:8px;"></p>
-    <p class="footer-note">Daten: {btw.meta.sourceLabel} ({btw.meta.sourceDate}). <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Quelle</a></p>
-  </section>
-
-  <section class="content section-divider-top">
-    <div class="section-index"><span>04 / Landtagswahlen</span><span>Je Bundesland</span></div>
-    <h2 class="section-heading">Landtagswahl je Bundesland</h2>
-    <p class="small muted" style="max-width:900px;">Nächste angekündigte oder zuletzt durchgeführte Landtagswahl je Bundesland, mit Datum und amtlicher Quelle. Ergebnisse je Partei stehen in den jeweiligen Landeswahlleitungen (und auf den Parteiseiten hier als BTW-2025-Landeswerte).</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahlen je Bundesland">
-      <table class="tbl">
-        <thead><tr><th>Bundesland</th><th>Wahl</th><th>Datum</th><th>Status</th><th>Quelle</th></tr></thead>
-        <tbody>
-          {landtagswahlen.map((l) => (
-            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || 'Termin offen'}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <script is:inline>
-    (() => {
-      const input = document.getElementById('wk-filter');
-      const party = document.getElementById('wk-party');
-      const table = document.getElementById('wk-table');
-      const count = document.getElementById('wk-count');
-      const detail = document.getElementById('wk-detail-text');
-      if (!input || !table) return;
-      const rows = Array.from(table.querySelectorAll('tbody tr'));
-      let activeRow = null;
-      function winnerLabel(win){
-        const escW = String(win||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-        if (win === 'Kein Wahlkreismandat (Zweitstimmendeckung)') {
-          return '<span class="term-hint-wrap"><span class="term-hint-term">' + escW + '</span><button type="button" class="term-hint-btn" aria-expanded="false" aria-controls="wk-detail-tip" aria-label="Begriff erklären: Zweitstimmendeckung" title="Begriff erklären"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button><span class="term-hint-pop" id="wk-detail-tip" role="note" hidden><span class="term-hint-text">Seit der Bundestagswahl 2025 erhält eine Wahlkreis-Bewerberin oder ein Wahlkreis-Bewerber das Mandat nur, wenn sie oder er die meisten Erststimmen hat und der Sitz durch Zweitstimmen der Partei im Bundesland gedeckt ist (Zweitstimmendeckung). Fehlt diese Deckung, wird kein Wahlkreismandat zugewiesen.</span><span class="term-hint-source">Quelle: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Wahlsystem BTW 2025</a> (abgerufen 2026-12-19)</span></span></span>';
-        }
-        return escW;
-      }
-      function showDetail(r){
-        if(!r) return;
-        if(activeRow) activeRow.classList.remove('is-selected');
-        activeRow = r;
-        r.classList.add('is-selected');
-        const nr=r.dataset.nr||''; const name=r.dataset.name||''; const st=r.dataset.state||''; const win=r.dataset.winner||'';
-        if(detail) detail.innerHTML = '<strong>WK ' + nr + ' · ' + name + '</strong> (' + st + ') — Gewinner/Mandat: <strong>' + winnerLabel(win) + '</strong>. Quelle: Bundeswahlleiterin, BTW 2025 Endergebnis (kerg.csv, 14.03.2025).';
-      }
-      function apply() {
-        const q = (input.value || '').toLowerCase().trim();
-        const p = (party?.value || '').trim();
-        let shown = 0;
-        rows.forEach((r) => {
-          const hay = (r.getAttribute('data-search') || '').toLowerCase();
-          const winner = (r.getAttribute('data-winner') || '');
-          const hitQ = !q || hay.includes(q);
-          const hitP = !p || winner === p;
-          const hit = hitQ && hitP;
-          r.style.display = hit ? '' : 'none';
-          if (hit) shown++;
-        });
-        if (count) count.textContent = shown + ' von ' + rows.length + ' Wahlkreisen angezeigt.';
-      }
-      rows.forEach(r => {
-        r.style.cursor='pointer';
-        r.addEventListener('click', ()=>showDetail(r));
-        r.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showDetail(r); } });
-      });
-      input.addEventListener('input', apply);
-      party && party.addEventListener('change', apply);
-      apply();
-    })();
-  </script>
 
 
   <script define:vars={{ wkLeaderPalette }}>
@@ -467,4 +311,24 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
       applyColors();
     })();
   </script>
+
+  <section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">
+    <div class="section-index"><span>Quellen</span><span>Amtlich</span></div>
+    <h2 class="section-heading" id="wahlen-quellen-title">Quellen zu dieser Seite</h2>
+    <div class="card">
+      <ul class="list-clean">
+        <li><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}, {btw.meta.election} (amtliches Endergebnis)</a>{btw.meta.sourceDate ? <span class="small muted"> ({btw.meta.sourceDate})</span> : null}</li>
+        <li><a class="inline" href={wkMap.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Wahlkreiskarte BTW 2025</a> <span class="small muted">(Kartengrundlage)</span></li>
+        <li><a class="inline" href="https://www.bundeswahlleiterin.de/service/wahltermine.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Künftige Wahltermine</a></li>
+      </ul>
+      <details class="details" style="margin-top:12px;">
+        <summary>Landeswahlleitungen (16 Bundesländer)</summary>
+        <ul class="list-clean small" style="margin-top:10px;">
+          {landtagswahlen.map((l) => (
+            <li><span>{l.state}:</span> <a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </section>
 </Base>
