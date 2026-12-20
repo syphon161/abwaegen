@@ -1,0 +1,326 @@
+---
+interface StateItem {
+  slug: string; name: string; d: string;
+  nextDate: string | null; nextDateFmt: string; nextStatus: string; nextName: string; nextDays: number | null; nextBucket: string;
+  lastDate: string | null; lastDateFmt: string; lastStatus: string | null; lastName: string | null;
+  resultParties: Record<string, number> | null; turnout: number | null;
+  resultSource: {url?:string;label?:string;date?:string|null} | null;
+  btwLeader: string; btwLeaderValue: number;
+  landtagLeader: string; landtagLeaderValue: number;
+  landesregierung: string; landesregierungHead: string;
+  landesregierungSource: string | null; landesregierungSourceLabel: string; landesregierungSourceDate: string | null; landesregierungNote: string;
+  landeswahlleiter: string | null; landeswahlleiterLabel: string;
+}
+interface Props { states: StateItem[]; }
+const { states } = Astro.props as Props;
+
+function computeViewBox(items: StateItem[]): string {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const s of items) {
+    const nums = (s.d.match(/-?\d*\.?\d+/g) || []).map(Number);
+    for (let i = 0; i < nums.length; i += 2) {
+      const x = nums[i]; const y = nums[i + 1];
+      if (Number.isFinite(x) && Number.isFinite(y)) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (!Number.isFinite(minX)) return "0 0 600 520";
+  const pad = 10;
+  return `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(maxX - minX + pad * 2).toFixed(1)} ${(maxY - minY + pad * 2).toFixed(1)}`;
+}
+const viewBox = computeViewBox(states);
+
+const legendNext = [
+  {key:'soon', label:'nächste 6 Monate', color:'#0F5C5C'},
+  {key:'mid', label:'6–18 Monate', color:'#5F8F8B'},
+  {key:'later', label:'später / über 18 Monate', color:'#C9D7D5'},
+  {key:'unknown', label:'Termin offen / voraussichtlich', color:'#D8D5CE'},
+  {key:'past', label:'bereits gewählt (Termin liegt zurück)', color:'#B9B6AE'},
+];
+const leaderKeys = ['CDU/CSU','AfD','SPD','Grüne','Die Linke','FDP','BSW','Freie Wähler'];
+const leaderPalette: Record<string,string> = {'CDU/CSU':'#1f2937','SPD':'#c0392b','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','Sonstige':'#CFCBC4','-':'#D8D5CE','offen':'#D8D5CE'};
+const legendLeader = leaderKeys.map(k=>({key:k,label:k,color:leaderPalette[k]}));
+---
+<div class="state-map" data-state-map>
+  <div class="map-controls card" role="group" aria-label="Kartenansicht">
+    <div class="map-controls-top">
+      <div class="map-mode-block">
+        <span class="small muted map-toolbar-label" id="map-mode-label">Ansicht</span>
+        <div class="map-segmented" role="radiogroup" aria-labelledby="map-mode-label">
+          <button type="button" class="map-seg is-active" role="radio" aria-checked="true" data-map-mode="next">
+            <span class="map-seg-title">Nächste Wahl</span>
+            <span class="map-seg-desc">Farbe = Zeit bis zur Wahl</span>
+          </button>
+          <button type="button" class="map-seg" role="radio" aria-checked="false" data-map-mode="landtag">
+            <span class="map-seg-title">Landtag: stärkste Partei</span>
+            <span class="map-seg-desc">Letzte Landtagswahl (amtlich)</span>
+          </button>
+          <button type="button" class="map-seg" role="radio" aria-checked="false" data-map-mode="btw">
+            <span class="map-seg-title">Bundestag 2025: stärkste Partei</span>
+            <span class="map-seg-desc">Zweitstimme, amtliches Endergebnis</span>
+          </button>
+        </div>
+        <p class="small muted map-mode-note" id="map-mode-note">Neutrale Kategorienpalette nach Termin-Nähe (keine Parteifarben).</p>
+      </div>
+      <div class="map-select-block">
+        <label class="small muted map-toolbar-label" for="map-state-select">Bundesland</label>
+        <select id="map-state-select" class="map-select">
+          <option value="">Bundesland wählen</option>
+          {states.map((s) => <option value={s.slug}>{s.name}</option>)}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-layout">
+    <div class="map-card card">
+      <div class="map-frame" id="map-frame">
+        <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
+        <svg id="de-map" class="de-map" viewBox={viewBox} role="img" aria-labelledby="map-svg-title map-svg-desc" preserveAspectRatio="xMidYMid meet">
+          <title id="map-svg-title">Deutschlandkarte: 16 Bundesländer</title>
+          <desc id="map-svg-desc">Interaktive Karte der 16 Bundesländer. Farbe zeigt je nach Ansicht den Zeitraum bis zur nächsten Landtagswahl oder die stärkste Partei. Klick oder Enter öffnet Details.</desc>
+          <rect x={viewBox.split(' ')[0]} y={viewBox.split(' ')[1]} width={viewBox.split(' ')[2]} height={viewBox.split(' ')[3]} class="map-bg" aria-hidden="true"></rect>
+          {states.map((s) => (
+            <path
+              class="map-state"
+              data-state={s.slug}
+              tabindex="0"
+              role="button"
+              aria-label={`${s.name}. Nächste Wahl: ${s.nextDateFmt || 'Termin offen'}. Enter öffnet Details.`}
+              aria-pressed="false"
+              d={s.d}
+            >
+              <title>{s.name} – nächste Wahl: {s.nextDateFmt}</title>
+            </path>
+          ))}
+        </svg>
+      </div>
+      <div class="map-legend" id="map-legend" aria-label="Legende">
+        {legendNext.map((l) => <span class="legend-item" data-legend="next"><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
+        {legendLeader.map((l) => <span class="legend-item" data-legend="btw" hidden><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
+        <span class="legend-item" data-legend="btw" hidden><i class="dot" style="background:#CFCBC4"></i>Sonstige / offen</span>
+        {legendLeader.map((l) => <span class="legend-item" data-legend="landtag" hidden><i class="dot" style={`background:${l.color}`}></i>{l.label}</span>)}
+        <span class="legend-item" data-legend="landtag" hidden><i class="dot" style="background:#CFCBC4"></i>Sonstige / offen</span>
+      </div>
+      <p class="small muted map-source-note">Kartengrundlage: vereinfachte Geometrie aus offenen Geodaten (isellsoap/deutschlandGeoJSON, ODbL 1.0), lokal eingebettet. Keine externen Anfragen beim Laden.</p>
+    </div>
+
+    <aside class="map-panel card" id="map-panel" aria-labelledby="map-panel-title" data-open="false">
+      <div class="map-panel-head">
+        <div>
+          <p class="kicker map-kicker">Bundesland</p>
+          <h3 id="map-panel-title" class="map-panel-title">Bundesland wählen</h3>
+          <p class="small muted map-panel-sub" id="map-panel-sub">Klicke auf ein Bundesland oder wähle es in der Liste.</p>
+          <p class="small" id="mp-leader" style="margin:6px 0 0 0;color:var(--color-text);"></p>
+        </div>
+        <button type="button" class="icon-btn map-panel-close" id="map-panel-close" aria-label="Panel schließen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="map-panel-body" hidden>
+        <div class="map-panel-section">
+          <h4>Letzte Landtagswahl</h4>
+          <p class="small muted" id="mp-last-meta"></p>
+          <div id="mp-bars" class="mini-bars" aria-label="Ergebnis Balkendiagramm"></div>
+          <p class="small muted" id="mp-last-source"></p>
+        </div>
+        <div class="map-panel-section">
+          <h4>Nächste Wahl</h4>
+          <p id="mp-next-name" style="margin:0 0 4px 0;"></p>
+          <p class="small muted" id="mp-next-meta"></p>
+          <p class="badge" id="mp-countdown" style="margin-top:8px;"></p>
+        </div>
+        <div class="map-panel-section">
+          <h4>Aktuelle Landesregierung</h4>
+          <p id="mp-gov" style="margin:0;"></p>
+          <p class="small muted" id="mp-gov-source" style="margin-top:6px;"></p>
+        </div>
+        <div class="map-panel-section">
+          <h4>Links</h4>
+          <ul class="list-clean small" id="mp-links"></ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script define:vars={{ states, leaderPalette }}>
+  (() => {
+    const all = states || [];
+    const bySlug = Object.fromEntries(all.map(s => [s.slug, s]));
+    const root = document.querySelector('[data-state-map]');
+    if (!root) return;
+    const paths = Array.from(root.querySelectorAll('.map-state'));
+    const tooltip = root.querySelector('#map-tooltip');
+    const frame = root.querySelector('#map-frame');
+    const panel = root.querySelector('#map-panel');
+    const panelTitle = root.querySelector('#map-panel-title');
+    const panelSub = root.querySelector('#map-panel-sub');
+    const panelBody = root.querySelector('#map-panel-body');
+    const closeBtn = root.querySelector('#map-panel-close');
+    const modeBtns = Array.from(root.querySelectorAll('[data-map-mode]'));
+    const legendItems = Array.from(root.querySelectorAll('.legend-item'));
+    const note = root.querySelector('#map-mode-note');
+    const stateSelect = root.querySelector('#map-state-select');
+    const bucketColor = {soon:'#0F5C5C', mid:'#5F8F8B', later:'#C9D7D5', unknown:'#D8D5CE', past:'#B9B6AE'};
+    const partyBarColor = {'CDU/CSU':'#1f2937','CDU':'#1f2937','CSU':'#4b5563','SPD':'#c0392b','Grüne':'#2f855a','Bündnis 90/Die Grünen':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','FW':'#d97706','Sonstige':'#9ca3af'};
+    let mode = 'next';
+    let active = null;
+
+    function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function fmtDate(d){ if(!d) return 'Termin offen'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+
+    function colorFor(s) {
+      if (mode === 'btw') return leaderPalette[s.btwLeader] || '#CFCBC4';
+      if (mode === 'landtag') return leaderPalette[s.landtagLeader] || '#CFCBC4';
+      return bucketColor[s.nextBucket] || '#D8D5CE';
+    }
+
+    function applyColors() {
+      paths.forEach(p => {
+        const s = bySlug[p.getAttribute('data-state')];
+        if (!s) return;
+        p.style.fill = colorFor(s);
+        const on = active === s.slug;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-pressed', String(on));
+      });
+      legendItems.forEach(el => { el.hidden = el.getAttribute('data-legend') !== mode; });
+      if (note) note.textContent = mode === 'btw'
+        ? 'Farben zeigen die stärkste Partei bei der Bundestagswahl 2025 (Zweitstimme, amtliches Endergebnis).'
+        : (mode === 'landtag'
+          ? 'Farben zeigen die stärkste Partei der letzten Landtagswahl (amtliches Endergebnis).'
+          : 'Neutrale Kategorienpalette nach Termin-Nähe (keine Parteifarben).');
+    }
+
+    function showTooltip(s, evt) {
+      if (!tooltip || !s || !frame) return;
+      const when = s.nextDate ? ('Nächste Wahl: ' + fmtDate(s.nextDate)) : 'Nächster Termin: noch nicht amtlich festgelegt';
+      tooltip.innerHTML = '<strong>' + esc(s.name) + '</strong><span>' + esc(when) + '</span>';
+      tooltip.classList.add('is-visible');
+      positionTooltip(evt);
+    }
+    function positionTooltip(evt) {
+      if (!tooltip || !frame || !evt) return;
+      const rect = frame.getBoundingClientRect();
+      const x = (evt.clientX || 0) - rect.left + 12;
+      const y = (evt.clientY || 0) - rect.top + 12;
+      const maxX = Math.max(8, rect.width - 230);
+      tooltip.style.left = Math.max(8, Math.min(x, maxX)) + 'px';
+      tooltip.style.top = Math.max(8, Math.min(y, rect.height - 60)) + 'px';
+    }
+    function hideTooltip() { tooltip && tooltip.classList.remove('is-visible'); }
+
+    function renderBars(s) {
+      const el = root.querySelector('#mp-bars');
+      if (!el) return;
+      const entries = s.resultParties ? Object.entries(s.resultParties).sort((a,b)=>b[1]-a[1]).slice(0,6) : [];
+      if (!entries.length) { el.innerHTML = '<p class="small muted" style="margin:0;">Kein amtliches Endergebnis im Datensatz hinterlegt. Quelle unten prüfen.</p>'; return; }
+      const max = Math.max(...entries.map(e=>e[1]), 1);
+      el.innerHTML = entries.map(([name,val]) => {
+        const pct = Math.max(2, (val/max)*100);
+        const c = partyBarColor[name] || '#6b7280';
+        return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + c + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(name) + '</span><div class="mini-bar-track"><i style="width:' + pct.toFixed(1) + '%;background:' + c + '"></i></div><span class="mini-bar-val">' + String(val).replace('.',',') + ' %</span></div>';
+      }).join('');
+    }
+
+    function openPanel(slug, opts) {
+      const s = bySlug[slug];
+      if (!s) return;
+      active = slug;
+      if (stateSelect && stateSelect.value !== slug) stateSelect.value = slug;
+      applyColors();
+      panelTitle.textContent = s.name;
+      panelSub.textContent = s.nextDate ? ('Nächster Termin: ' + fmtDate(s.nextDate) + ' (' + (s.nextStatus || 'Status offen') + ')') : ('Nächster Termin: noch nicht amtlich festgelegt (' + (s.nextStatus || 'Status offen') + ')');
+      const leaderEl = root.querySelector('#mp-leader');
+      if (leaderEl) {
+        const btw = s.btwLeader ? ('Bundestag 2025 (Zweitstimme): ' + s.btwLeader + (s.btwLeaderValue ? ' (' + String(s.btwLeaderValue).replace('.',',') + ' %)' : '')) : '';
+        const lt = s.landtagLeader ? ('Letzte Landtagswahl: ' + s.landtagLeader + (s.landtagLeaderValue ? ' (' + String(s.landtagLeaderValue).replace('.',',') + ' %)' : '')) : '';
+        leaderEl.innerHTML = [btw, lt].filter(Boolean).map(x=>esc(x)).join('<br>');
+      }
+      root.querySelector('#mp-last-meta').textContent = s.lastDate ? (s.lastName + ' – ' + fmtDate(s.lastDate) + ' – ' + (s.lastStatus || 'Status offen') + (s.turnout ? (' – Wahlbeteiligung ' + String(s.turnout).replace('.',',') + ' %') : '')) : 'Keine vergangene Landtagswahl im Datensatz.';
+      renderBars(s);
+      const src = root.querySelector('#mp-last-source');
+      if (s.resultSource && s.resultSource.url) {
+        src.innerHTML = 'Quelle: <a class="inline" href="' + esc(s.resultSource.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.resultSource.label || 'Amtliche Quelle') + '</a>' + (s.resultSource.date ? ' (' + esc(s.resultSource.date) + ')' : '');
+      } else {
+        src.textContent = 'Quelle im Datensatz fehlt noch.';
+      }
+      root.querySelector('#mp-next-name').textContent = s.nextName || 'Landtagswahl';
+      root.querySelector('#mp-next-meta').textContent = s.nextDate ? (fmtDate(s.nextDate) + ' – ' + (s.nextStatus || 'Status offen')) : ('Termin noch nicht amtlich festgelegt – ' + (s.nextStatus || 'Status offen'));
+      const cd = root.querySelector('#mp-countdown');
+      if (typeof s.nextDays === 'number') {
+        if (s.nextDays > 0) cd.textContent = 'Countdown: noch ' + s.nextDays + ' Tage';
+        else if (s.nextDays === 0) cd.textContent = 'Countdown: heute';
+        else cd.textContent = 'Termin liegt in der Vergangenheit (Ergebnis siehe oben)';
+      } else {
+        cd.textContent = 'Countdown: noch kein bestätigter Termin';
+      }
+      const govParts = [];
+      if (s.landesregierung && s.landesregierung !== 'nicht im Datensatz hinterlegt') govParts.push(esc(s.landesregierung));
+      if (s.landesregierungHead && s.landesregierungHead !== 'nicht im Datensatz hinterlegt') govParts.push('Regierungschef/in: ' + esc(s.landesregierungHead));
+      root.querySelector('#mp-gov').innerHTML = govParts.length ? govParts.join('<br>') : '<span class="muted">nicht im Datensatz hinterlegt</span>';
+      const govSrc = root.querySelector('#mp-gov-source');
+      if (s.landesregierungSource) {
+        govSrc.innerHTML = 'Quelle: <a class="inline" href="' + esc(s.landesregierungSource) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landesregierungSourceLabel || 'Offizielle Landesregierungsseite') + '</a>' + (s.landesregierungSourceDate ? ' <span class="small muted">(' + esc(fmtDate(s.landesregierungSourceDate)) + ')</span>' : '') + (s.landesregierungNote ? '<br><span class="small muted">' + esc(s.landesregierungNote) + '</span>' : '');
+      } else {
+        govSrc.textContent = 'Quelle im Datensatz fehlt noch.';
+      }
+      const links = root.querySelector('#mp-links');
+      const items = [];
+      if (s.landeswahlleiter) items.push('<li><a class="inline" href="' + esc(s.landeswahlleiter) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landeswahlleiterLabel || 'Landeswahlleitung') + '</a></li>');
+      if (s.landesregierungSource) items.push('<li><a class="inline" href="' + esc(s.landesregierungSource) + '" target="_blank" rel="noopener noreferrer">Landesregierung (offizielles Portal)</a></li>');
+      items.push('<li><a class="inline" href="/parteien/">Parteiprofile und Programme auf Abwägen</a></li>');
+      links.innerHTML = items.join('');
+      panelBody.hidden = false;
+      panel.classList.add('is-open');
+      panel.dataset.open = 'true';
+      if (opts && opts.scrollPanel && window.matchMedia('(max-width: 980px)').matches) {
+        panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
+    }
+
+    function clearActive() {
+      active = null;
+      if (stateSelect) stateSelect.value = '';
+      applyColors();
+      panel.classList.remove('is-open');
+      panel.dataset.open = 'false';
+      panelBody.hidden = true;
+      panelTitle.textContent = 'Bundesland wählen';
+      panelSub.textContent = 'Klicke auf ein Bundesland oder wähle es in der Liste.';
+      const leaderEl = root.querySelector('#mp-leader'); if (leaderEl) leaderEl.textContent = '';
+    }
+
+    paths.forEach(p => {
+      const slug = p.getAttribute('data-state');
+      p.addEventListener('mouseenter', (e)=>{ showTooltip(bySlug[slug], e); });
+      p.addEventListener('mousemove', (e)=>{ positionTooltip(e); });
+      p.addEventListener('mouseleave', hideTooltip);
+      p.addEventListener('focus', ()=>{ const r=p.getBoundingClientRect(); const fr=frame.getBoundingClientRect(); showTooltip(bySlug[slug], {clientX:r.left+r.width/2, clientY:r.top+r.height/2}); });
+      p.addEventListener('blur', hideTooltip);
+      p.addEventListener('click', ()=> openPanel(slug, {scrollPanel:true}));
+      p.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openPanel(slug, {scrollPanel:true}); } });
+    });
+
+    closeBtn && closeBtn.addEventListener('click', clearActive);
+
+    modeBtns.forEach(btn => btn.addEventListener('click', () => {
+      mode = btn.getAttribute('data-map-mode') || 'next';
+      modeBtns.forEach(b => { const on = b.getAttribute('data-map-mode')===mode; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); });
+      applyColors();
+    }));
+
+    stateSelect && stateSelect.addEventListener('change', () => { if (stateSelect.value) openPanel(stateSelect.value, {scrollPanel:true}); });
+
+    // mobile bottom-sheet close on Escape
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) clearActive(); });
+
+    applyColors();
+    const hash = location.hash.replace('#','');
+    if (hash && bySlug[hash]) openPanel(hash, {scrollPanel:false});
+  })();
+</script>
