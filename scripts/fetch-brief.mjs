@@ -175,6 +175,13 @@ async function main() {
   const json = JSON.stringify(merged, null, 2) + '\n';
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
+  // Rebuild day-based storage (data/brief/YYYY-MM-DD.json + index.json) and compat src/data/brief.json
+  try {
+    const { execSync } = await import('node:child_process');
+    execSync('node scripts/build-brief-storage.mjs', { cwd: ROOT, stdio: 'inherit' });
+  } catch (e) {
+    console.warn('[fetch-brief] build-brief-storage failed:', e?.message || e);
+  }
   console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
 }
 
