@@ -309,40 +309,109 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
       </div>
 
       <div class="tab-panel" role="tabpanel" id="tab-programm" aria-labelledby="tabbtn-programm" hidden>
-        <div class="card">
-          <h2>Programm nach Themen</h2>
-          <p class="small muted">Gleiches Schema für alle Parteien. Auszüge basieren auf offiziellen Programmtexten; wo nichts Belegtes vorliegt, steht „Nicht behandelt“ oder „nicht angegeben“.</p>
-          <p class="small muted">„Machbarkeit“ zeigt pro Thema eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit/Finanzierung (allgemein, keine Bewertung einzelner Parteivorschläge). „Kritik“ und „Faktencheck“ werden nur angezeigt, wenn sie als belegte Datensätze vorliegen.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label={`Programm nach Themen: ${p.name}`}>
-            <table class="program-table">
-              <thead><tr><th scope="col">Thema</th><th scope="col">Position (Auszug)</th><th scope="col">Kosten / Finanzierung</th><th scope="col">Machbarkeit</th><th scope="col">Kritik</th><th scope="col">Faktencheck</th><th scope="col">Quelle</th></tr></thead>
-              <tbody>
-                {topics.map((row) => {
-                  const st = (row.t?.statements || []);
-                  const pos = st.length ? st.map((x) => x.text).join(" ") : (row.t?.status === "Nicht behandelt" ? "Nicht behandelt im extrahierten Programmtext." : noData);
-                  const finance = row.t?.finance || { status: "nicht beziffert", amount: null, timeframe: null, counterfinancing: "nicht belegt", source: p.programUrl || null, sourceDate: p.sourceDate || null, note: "Keine belegt bezifferte Finanzierungsangabe im extrahierten Programmauszug." };
-                  const src = st[0]?.source ? st[0].source : (p.programUrl || null);
-                  const srcLabel = st[0]?.sourceLabel || p.program || p.name;
-                  const srcDate = st[0]?.sourceDate || p.sourceDate || "";
-                  return (
-                    <tr id={'topic-' + row.id}>
-                      <th scope="row">{row.label}</th>
-                      <td>{pos}</td>
-                      <td><FinanceBlock finance={finance} compact={true} /></td>
-                      <td>{row.t?.machbarkeit?.text ? <div><div>{row.t.machbarkeit.text}</div>{row.t.machbarkeit.source ? <div class="small muted" style="margin-top:6px;">Quelle: <a class="inline" href={row.t.machbarkeit.source} target="_blank" rel="noopener noreferrer">{row.t.machbarkeit.sourceLabel || "Quelle"}</a>{row.t.machbarkeit.sourceDate ? ` (${row.t.machbarkeit.sourceDate})` : ""}</div> : null}</div> : <span class="muted">nicht belegt</span>}</td>
-                      <td><span class="muted">{noData}</span></td>
-                      <td><span class="muted">{noData}</span></td>
-                      <td>{src ? <a class="inline" href={src} target="_blank" rel="noopener noreferrer">{srcLabel}</a> : <span class="muted">{noData}</span>}{srcDate ? <span class="small muted"> ({srcDate})</span> : ""}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        <div class="stack">
+          <div class="card">
+            <div class="program-head">
+              <div>
+                <p class="kicker" style="margin-bottom:6px;">Programmauszug</p>
+                <h2 style="margin:0;">Programm nach Themen</h2>
+                <p class="small muted" style="margin:8px 0 0 0;">Auszüge aus offiziellen Programmtexten (mit Seitenangabe). Keine KI-Laufzeit-Zusammenfassung. Fehlende/ungeklärte Punkte bleiben sichtbar.</p>
+              </div>
+              {p.programUrl ? (
+                <a class="action-primary" href={p.programUrl} target="_blank" rel="noopener noreferrer">
+                  Wahlprogramm öffnen
+                  <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              ) : null}
+            </div>
+            <div class="program-meta">
+              <span class="badge">Methode: {programmeSummary?.meta?.status || 'Statischer Auszug (ohne KI)'}</span>
+              {programmeSummary?.meta?.generatedAt ? <span class="badge">Stand: {programmeSummary.meta.generatedAt}</span> : null}
+              {prog?.programTitle ? <span class="badge">Quelle: {prog.programTitle}</span> : null}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="topic-filter" id="topic-filter" aria-label="Themenfilter">
+              <button type="button" class="chip-link topic-filter-btn is-active" data-topic-filter="all" aria-pressed="true">Alle</button>
+              {topics.map((row) => (
+                <button type="button" class="chip-link topic-filter-btn" data-topic-filter={row.id} aria-pressed="false">{row.label}</button>
+              ))}
+            </div>
+          </div>
+
+          <div class="topic-cards" id="topic-cards">
+            {topics.map((row) => {
+              const st = (row.t?.statements || []).slice(0,4);
+              const isMissing = row.t?.status === 'Nicht behandelt' || st.length === 0;
+              const finance = row.t?.finance || null;
+              const hasAmount = !!(finance && finance.amount && String(finance.amount).trim());
+              const financeStatus = finance?.status || 'nicht beziffert';
+              return (
+                <article class="card topic-card" id={'topic-' + row.id} data-topic-card={row.id} data-topic-missing={isMissing ? '1' : '0'}>
+                  <details class="topic-details" open={!isMissing}>
+                    <summary class="topic-summary">
+                      <span class="topic-summary-left">
+                        <span class="topic-title">{row.label}</span>
+                        <span class="small muted">{isMissing ? 'Nicht behandelt' : (st.length + ' Aussage' + (st.length === 1 ? '' : 'n'))}</span>
+                      </span>
+                      <span class="topic-summary-right">
+                        {hasAmount ? <span class="badge ok">Finanzierung: {finance.amount}</span> : null}
+                        {!hasAmount && financeStatus === 'teilweise beziffert' ? <span class="badge">Finanzierung: teilweise beziffert</span> : null}
+                      </span>
+                    </summary>
+
+                    <div class="topic-body">
+                      {isMissing ? (
+                        <p class="small muted" style="margin:0;">Im extrahierten Programmtext nicht als eigener Themenabschnitt belegt (Stand: {prog?.retrievedAt || p.sourceDate || 'nicht angegeben'}).</p>
+                      ) : (
+                        <div class="topic-statements">
+                          {st.map((stmt) => {
+                            const page = stmt.page || stmt.sourcePage || null;
+                            const href = stmt.source ? (stmt.source + (page ? '#page=' + page : '')) : null;
+                            return (
+                              <div class="topic-statement">
+                                <p class="topic-statement-text">{stmt.text}</p>
+                                <div class="topic-statement-meta">
+                                  {page ? <span class="badge">S. {page}</span> : null}
+                                  {href ? <a class="inline" href={href} target="_blank" rel="noopener noreferrer">Im Programm lesen{page ? ' (S. ' + page + ')' : ''}</a> : <span class="small muted">Quelle: {stmt.sourceLabel || p.program || p.name}</span>}
+                                  {stmt.sourceDate ? <span class="small muted">({stmt.sourceDate})</span> : null}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {!isMissing && finance ? (
+                        <div class="topic-finance">
+                          <p class="small" style="margin:0;"><strong>Finanzierung:</strong> {financeStatus}{finance.amount ? ' · ' + finance.amount : ''}{finance.timeframe ? ' · ' + finance.timeframe : ''}</p>
+                          <p class="small muted" style="margin:6px 0 0 0;">Gegenfinanzierung: {finance.counterfinancing || 'nicht belegt'}</p>
+                          {finance.note ? <p class="small muted" style="margin:6px 0 0 0;">{finance.note}</p> : null}
+                          {finance.source ? <p class="small muted" style="margin:6px 0 0 0;">Quelle: <a class="inline" href={finance.source} target="_blank" rel="noopener noreferrer">Programmauszug</a>{finance.sourceDate ? ' (' + finance.sourceDate + ')' : ''}</p> : null}
+                        </div>
+                      ) : null}
+
+                      {!isMissing && (row.t?.machbarkeit?.text || row.t?.kritik?.text || row.t?.faktencheck?.text) ? (
+                        <details class="details" style="margin-top:10px;">
+                          <summary>Einordnung (Machbarkeit / Kritik / Faktencheck)</summary>
+                          <div class="stack" style="gap:10px;margin-top:10px;">
+                            {row.t?.machbarkeit?.text ? <div><p class="small" style="margin:0;"><strong>Machbarkeit:</strong> {row.t.machbarkeit.text}</p>{row.t.machbarkeit.source ? <p class="small muted" style="margin:6px 0 0 0;">Quelle: <a class="inline" href={row.t.machbarkeit.source} target="_blank" rel="noopener noreferrer">{row.t.machbarkeit.sourceLabel || 'Quelle'}</a>{row.t.machbarkeit.sourceDate ? ' (' + row.t.machbarkeit.sourceDate + ')' : ''}</p> : null}</div> : null}
+                            {row.t?.kritik?.text ? <div><p class="small" style="margin:0;"><strong>Kritik:</strong> {row.t.kritik.text}</p></div> : null}
+                            {row.t?.faktencheck?.text ? <div><p class="small" style="margin:0;"><strong>Faktencheck:</strong> {row.t.faktencheck.text}</p></div> : null}
+                          </div>
+                        </details>
+                      ) : null}
+                    </div>
+                  </details>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      <div class="tab-panel" role="tabpanel" id="tab-wahlen" aria-labelledby="tabbtn-wahlen" hidden>
+<div class="tab-panel" role="tabpanel" id="tab-wahlen" aria-labelledby="tabbtn-wahlen" hidden>
         <div class="stack">
           <div class="card">
             <h2>Wahlergebnisse (Bundestagswahl 2025)</h2>
@@ -501,11 +570,21 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
     if (hash && buttons.some(b => b.getAttribute('data-tab') === hash)) activate(hash);
   });
 
+  // Topic filter (Programm tab)
+  const filterBtns = Array.from(document.querySelectorAll('[data-topic-filter]'));
+  const topicCards = Array.from(document.querySelectorAll('[data-topic-card]'));
+  function applyTopicFilter(id){
+    filterBtns.forEach((b)=>{ const on = (b.getAttribute('data-topic-filter')||'all') === id; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true':'false'); });
+    topicCards.forEach((c)=>{ const ok = id === 'all' || c.getAttribute('data-topic-card') === id; c.hidden = !ok; });
+  }
+  filterBtns.forEach((b)=> b.addEventListener('click', ()=> applyTopicFilter(b.getAttribute('data-topic-filter') || 'all')));
+
   document.querySelectorAll('[data-topic-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const tid = btn.getAttribute('data-topic-jump');
       const tabBtn = document.querySelector('[data-tab="programm"]');
       if (tabBtn) tabBtn.click();
+      applyTopicFilter('all');
       requestAnimationFrame(() => {
         const row = tid ? document.getElementById('topic-' + tid) : null;
         if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.classList.add('row-highlight'); setTimeout(() => row.classList.remove('row-highlight'), 1400); }
