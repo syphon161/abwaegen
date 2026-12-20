@@ -7,11 +7,15 @@
  *
  * Required secrets/vars (configure in Cloudflare dashboard / wrangler secret, NOT in repo):
  * - GITHUB_TOKEN: fine-grained PAT with Actions: Read and write (or repo workflow) for this repo
- * - GITHUB_REPO: "owner/repo" (optional, defaults to "syphon161/politix")
+ * - GITHUB_REPO: "owner/repo" (optional, defaults to "syphon161/abwaegen")
  * - GITHUB_WORKFLOW: workflow file name (optional, defaults to "update-brief.yml")
+ * - ARGUMENT_CHECK_ENABLED: "1" to enable /api/argument-check (default: off)
  */
 
 import { FEEDS, fetchFeed, summarizeItem } from './lib/brief-core.mjs';
+import { sanitizeInput, detectAbuse, findRelevantSources, buildPrompt, postValidateAnswer, refusalForAbuse, MAX_INPUT } from './lib/argument-check.mjs';
+import argumentTopicsData from './data/argument-themen.json';
+import sourcesData from './data/sources.json';
 
 const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";
@@ -229,6 +233,101 @@ async function triggerGithubWorkflow(env) {
   return { ok: true, status: res.status, repo, workflow };
 }
 
+const AC_RATE = new Map(); // best-effort per isolate
+function acRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 10 * 60 * 1000;
+  const max = 12;
+  const key = String(ip || 'unknown');
+  const arr = (AC_RATE.get(key) || []).filter(t => now - t < windowMs);
+  arr.push(now);
+  AC_RATE.set(key, arr);
+  if (AC_RATE.size > 5000) {
+    for (const [k, v] of AC_RATE) { if (!v.length || now - v[v.length - 1] > windowMs) AC_RATE.delete(k); }
+  }
+  return { ok: arr.length <= max, remaining: Math.max(0, max - arr.length) };
+}
+
+function jsonResponse(obj, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS, ...extraHeaders }
+  });
+}
+
+async function handleArgumentCheck(request, env) {
+  if (request.method !== 'POST') return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405);
+  const enabled = String(env?.ARGUMENT_CHECK_ENABLED || '').toLowerCase() === '1' || String(env?.ARGUMENT_CHECK_ENABLED || '').toLowerCase() === 'true';
+  if (!enabled) {
+    return jsonResponse({ ok: false, disabled: true, error: 'disabled', message: 'Der KI-Argument-Check ist derzeit nicht aktiviert.' }, 503);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('x-forwarded-for') || 'unknown';
+  const rl = acRateLimit(ip);
+  if (!rl.ok) return jsonResponse({ ok: false, error: 'rate_limited', message: 'Zu viele Anfragen. Bitte später erneut versuchen.' }, 429);
+
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ ok: false, error: 'bad_json' }, 400); }
+  const sanitized = sanitizeInput(body?.question);
+  if (!sanitized.ok) {
+    const msg = sanitized.reason === 'too_long' ? `Die Eingabe ist zu lang (maximal ${MAX_INPUT} Zeichen).` : 'Bitte gib eine Frage ein.';
+    return jsonResponse({ ok: false, error: sanitized.reason, message: msg }, 400);
+  }
+
+  const abuse = detectAbuse(sanitized.value);
+  if (abuse.blocked) {
+    return jsonResponse({ ok: true, mode: 'refusal', ki: true, answer: refusalForAbuse(abuse.kind), sources: [] });
+  }
+
+  const found = findRelevantSources(sanitized.value, { argumentTopics: argumentTopicsData.topics || [], sources: sourcesData || [] });
+  if (!found.topics.length && !found.sources.length) {
+    return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
+  }
+
+  if (!env?.AI || typeof env.AI.run !== 'function') {
+    return jsonResponse({
+      ok: false,
+      error: 'ai_unavailable',
+      message: 'KI ist auf diesem System nicht konfiguriert. Der Check kann nur mit aktivierter Workers-AI-Binding ausgeführt werden.',
+      sources: found.sources
+    }, 503);
+  }
+
+  const prompt = buildPrompt(sanitized.value, found);
+  let answerText = '';
+  try {
+    const result = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      messages: [
+        { role: 'system', content: prompt.system },
+        { role: 'user', content: prompt.user }
+      ],
+      temperature: 0.1,
+      max_tokens: 500,
+    });
+    answerText = typeof result?.response === 'string'
+      ? result.response
+      : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || ''));
+  } catch (e) {
+    return jsonResponse({ ok: false, error: 'ai_error', message: 'Die KI-Anfrage konnte nicht verarbeitet werden.' }, 502);
+  }
+
+  answerText = String(answerText || '').trim();
+  if (!answerText) return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
+
+  const validation = postValidateAnswer(answerText, found.sources);
+  if (!validation.ok) {
+    return jsonResponse({
+      ok: true,
+      mode: 'fallback',
+      ki: true,
+      answer: 'Dazu habe ich keine belegten Quellen im eigenen Datenbestand, die diese Antwort sicher stützen.',
+      sources: found.sources
+    });
+  }
+
+  return jsonResponse({ ok: true, mode: 'answer', ki: true, answer: answerText, sources: found.sources, topics: found.topics.map(t => ({ slug: t.slug, question: t.question })) });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -244,6 +343,10 @@ export default {
       return Response.json(result, { status: result.ok ? 200 : 500 });
     }
 
+    if (url.pathname === '/api/argument-check') {
+      return handleArgumentCheck(request, env);
+    }
+
     return withCacheAndSecurity(request, env);
   },
 
@@ -254,5 +357,3 @@ export default {
     })());
   }
 };
-
-

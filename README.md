@@ -37,3 +37,11 @@ why did ts get nuked? will get fixed soon...
 2. Oder lokal: `node scripts/fetch-brief.mjs` (optional mit `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`/`CF_AI_TOKEN` für KI-Zusammenfassung).
 
 Wenn der Workflow fehlschlägt, wird automatisch ein GitHub-Issue angelegt/aktualisiert.
+
+## KI-Argument-Check (vorbereitet, standardmäßig aus)
+
+- Seite: `/argument-check/` (statische Seite, Eingabe max. 500 Zeichen, keine Speicherung).
+- API: `POST /api/argument-check` im Cloudflare Worker (`src/worker.js`), nur aktiv wenn `ARGUMENT_CHECK_ENABLED=1` gesetzt ist.
+- Antwort nur aus eigenem Datenbestand (`src/data/argument-themen.json`, `src/data/sources.json`); ohne Treffer: "Dazu habe ich keine belegten Quellen."
+- Benötigt Workers-AI-Binding (`[ai]` in `wrangler.toml`) und aktiviertes Feature-Flag. Ohne aktivierte KI/Flag zeigt die Seite einen Fallback-Hinweis.
+- Missbrauchsschutz: Prompt-Injection/Wahlempfehlung werden abgelehnt, Rate-Limit pro IP (best effort), Eingaben werden nicht gespeichert.

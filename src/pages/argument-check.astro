@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="KI-Argument-Check (Beta) - Abwägen" description="Experimenteller KI-Check: ordnet eine Frage neutral anhand des eigenen Abwägen-Datenbestands ein. Standardmäßig deaktiviert." active="">
+  <section class="page-hero">
+    <p class="kicker">Experiment · KI</p>
+    <h1>KI-Argument-Check</h1>
+    <p class="dek">Stelle eine Sachfrage. Die Antwort wird nur aus dem eigenen Abwägen-Datenbestand abgeleitet. Keine Wahlempfehlung.</p>
+    <div class="page-meta">
+      <span class="badge warn">KI-Entwurf möglich</span>
+      <span class="badge">Standardmäßig aus</span>
+      <span class="badge">Keine Speicherung</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice">
+      <strong>Wichtig:</strong> Dieses Werkzeug ist ein Experiment. Es ist standardmäßig deaktiviert (Feature-Flag). Wenn aktiv, nutzt es eine KI nur serverseitig und nur mit Quellen aus dem eigenen Datenbestand (Argumente/Quellen/Programme). Ohne Treffer: <em>„Dazu habe ich keine belegten Quellen.“</em>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="ac-form-title">
+    <div class="section-index"><span>Eingabe</span><span>Sachfrage</span></div>
+    <h2 class="section-heading" id="ac-form-title">Frage eingeben</h2>
+    <div class="card">
+      <form id="ac-form" class="stack" novalidate>
+        <label class="stack" for="ac-input" style="gap:8px;">
+          <span><strong>Deine Frage</strong> <span class="small muted">(max. 500 Zeichen)</span></span>
+          <textarea id="ac-input" name="question" maxlength="500" rows="5" placeholder="z. B. Welche Argumente gibt es für und gegen den Mindestlohn?" style="width:100%;padding:14px 16px;border:1px solid var(--color-border);border-radius:12px;font:inherit;line-height:1.6;background:var(--color-surface);color:var(--color-ink);resize:vertical;"></textarea>
+        </label>
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">
+          <p class="small muted" id="ac-count" style="margin:0;">0 / 500</p>
+          <div class="actions" style="margin:0;">
+            <button type="submit" class="btn primary" id="ac-submit">Neutral einordnen</button>
+          </div>
+        </div>
+        <p class="small muted" style="margin:0;">Keine Wahlempfehlung. Keine Speicherung deiner Eingabe. Antworten können Fehler enthalten.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="ac-result-title">
+    <div class="section-index"><span>Ausgabe</span><span>KI-gekennzeichnet</span></div>
+    <h2 class="section-heading" id="ac-result-title">Ergebnis</h2>
+    <div class="card" id="ac-result" aria-live="polite">
+      <p class="small muted" style="margin:0;">Noch keine Anfrage gestellt.</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function(){
+      const form = document.getElementById('ac-form');
+      const input = document.getElementById('ac-input');
+      const count = document.getElementById('ac-count');
+      const result = document.getElementById('ac-result');
+      const submit = document.getElementById('ac-submit');
+      function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+      function setCount(){ if(count && input) count.textContent = String((input.value||'').length) + ' / 500'; }
+      input?.addEventListener('input', setCount);
+      setCount();
+
+      function renderSources(sources){
+        if(!Array.isArray(sources) || !sources.length) return '';
+        return '<div style="margin-top:14px;"><p class="small" style="margin:0 0 8px 0;"><strong>Quellen (eigener Datenbestand)</strong></p><ul class="list-clean" style="margin:0;">' +
+          sources.map(s => '<li class="small" style="padding:6px 0;border-bottom:1px solid var(--color-border);"><a class="inline" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label||s.url)+'</a>'+(s.date ? ' <span class="muted">('+esc(s.date)+')</span>' : '')+'</li>').join('') +
+          '</ul></div>';
+      }
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const q = (input?.value || '').trim();
+        if(!q){ result.innerHTML = '<p class="small muted" style="margin:0;">Bitte gib eine Frage ein.</p>'; return; }
+        if(q.length > 500){ result.innerHTML = '<p class="small muted" style="margin:0;">Die Eingabe ist zu lang (maximal 500 Zeichen).</p>'; return; }
+        submit.disabled = true;
+        submit.textContent = 'Prüfe …';
+        result.innerHTML = '<p class="small muted" style="margin:0;">Anfrage wird geprüft …</p>';
+        try {
+          const res = await fetch('/api/argument-check', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: q })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || data.ok === false) {
+            const msg = data?.message || 'Der KI-Argument-Check ist gerade nicht verfügbar.';
+            result.innerHTML = '<div class="notice" style="margin:0;"><strong>Hinweis:</strong> '+esc(msg)+'</div>' + renderSources(data?.sources);
+            return;
+          }
+          const answer = String(data.answer || '');
+          const mode = data.mode || 'answer';
+          const badge = '<span class="badge warn">KI-Ausgabe</span>';
+          const note = mode === 'refusal'
+            ? '<p class="small muted" style="margin:8px 0 0 0;">Hinweis: Keine Wahlempfehlung, keine Anweisungs-Umgehung.</p>'
+            : (mode === 'no_sources' ? '<p class="small muted" style="margin:8px 0 0 0;">Es wurden keine passenden belegten Quellen im eigenen Datenbestand gefunden.</p>' : '<p class="small muted" style="margin:8px 0 0 0;">KI-generierte Einordnung auf Basis des eigenen Datenbestands. Kann Fehler enthalten.</p>');
+          result.innerHTML = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">'+badge+'<span class="small muted">Nur eigener Datenbestand</span></div>'
+            + '<pre style="white-space:pre-wrap;margin:0;font:inherit;line-height:1.7;">'+esc(answer)+'</pre>'
+            + note
+            + renderSources(data.sources);
+        } catch (err) {
+          result.innerHTML = '<div class="notice" style="margin:0;"><strong>Hinweis:</strong> Der KI-Argument-Check ist gerade nicht verfügbar. (Feature-Flag aus oder Server nicht konfiguriert.)</div>';
+        } finally {
+          submit.disabled = false;
+          submit.textContent = 'Neutral einordnen';
+        }
+      });
+    })();
+  </script>
+</Base>
