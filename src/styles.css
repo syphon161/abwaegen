@@ -512,3 +512,69 @@ img,svg{border-radius:0}
 .map-panel-sub{margin:0}
 .changelog-meta{margin-top:0;margin-bottom:10px}
 .changelog-details{margin-top:8px}
+
+/* === Germany state map (rebuilt) === */
+.state-map .map-controls{padding:16px;margin:0 0 14px 0}
+.map-controls-top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.map-mode-block{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 520px}
+.map-toolbar-label{font-weight:600;color:var(--color-text-muted)}
+.map-segmented{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.map-seg{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--color-border);background:var(--color-bg-muted);color:var(--color-text);font:inherit;cursor:pointer;text-align:left;transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+.map-seg:hover{background:var(--color-surface);border-color:color-mix(in srgb,var(--color-primary) 20%, var(--color-border))}
+.map-seg.is-active,.map-seg[aria-checked="true"]{background:var(--color-primary-soft);border-color:color-mix(in srgb,var(--color-primary) 32%, var(--color-border));color:var(--color-primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-primary) 14%, transparent)}
+.map-seg:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.map-seg-title{font-size:.9rem;font-weight:700;line-height:1.25;color:inherit}
+.map-seg-desc{font-size:.75rem;line-height:1.4;color:var(--color-text-muted);font-weight:500}
+.map-seg.is-active .map-seg-desc,.map-seg[aria-checked="true"] .map-seg-desc{color:color-mix(in srgb,var(--color-primary) 72%, var(--color-text-muted))}
+.map-mode-note{margin:0}
+.map-select-block{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:0 0 260px}
+.map-select-block .map-select{max-width:none;width:100%}
+
+.state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.state-map .map-card{padding:16px;position:relative}
+.state-map .map-frame{position:relative;background:#F3F6F5;border:1px solid var(--color-border);border-radius:16px;padding:10px;overflow:hidden}
+html.dark .state-map .map-frame{background:#EEF3F2}
+.state-map .de-map{width:100%;height:auto;display:block;aspect-ratio: 594 / 508}
+.state-map .map-bg{fill:transparent}
+.state-map .map-state{stroke:#F3F6F5;stroke-width:1.2;cursor:pointer;transition:opacity .15s ease,stroke-width .15s ease,filter .15s ease;paint-order:stroke fill}
+html.dark .state-map .map-state{stroke:#EEF3F2}
+.state-map .map-state:hover,.state-map .map-state:focus-visible{opacity:.88;stroke:var(--color-ink,#14171F);stroke-width:2;outline:none}
+.state-map .map-state.is-active{opacity:1;stroke:var(--color-ink,#14171F);stroke-width:2.8;filter:drop-shadow(0 2px 4px rgba(20,23,31,.28))}
+.state-map .map-state:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+
+.state-map .map-tooltip{position:absolute;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;background:var(--color-surface);border:1px solid var(--color-border);border-radius:12px;padding:8px 10px;box-shadow:0 6px 16px #00000014;font-size:.82rem;z-index:5;max-width:240px;color:var(--color-text)}
+.state-map .map-tooltip.is-visible{opacity:1;transform:none}
+.state-map .map-tooltip strong{display:block;color:var(--color-text);margin-bottom:2px}
+.state-map .map-tooltip span{color:var(--color-text-muted)}
+
+.state-map .map-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.state-map .legend-item{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--color-text-muted)}
+.state-map .legend-item .dot{width:10px;height:10px;border-radius:999px;border:1px solid rgba(20,23,31,.12);flex:0 0 auto}
+.state-map .map-source-note{margin-top:10px}
+
+.state-map .map-panel{padding:16px}
+.state-map .map-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.state-map .map-panel-title{margin:6px 0 4px 0}
+.state-map .map-panel-sub{margin:0}
+.state-map .map-panel-section{border-top:1px solid var(--color-border);padding-top:12px;margin-top:12px}
+.state-map .map-panel-section h4{margin:0 0 8px 0;font-size:.95rem}
+.state-map .mini-bars{display:flex;flex-direction:column;gap:8px}
+.state-map .mini-bar-row{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(0,2fr) 52px;gap:8px;align-items:center;font-size:.78rem}
+.state-map .mini-bar-label{color:var(--color-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.state-map .mini-bar-track{height:8px;background:color-mix(in srgb,var(--color-border) 60%, transparent);border-radius:999px;overflow:hidden}
+.state-map .mini-bar-track i{display:block;height:100%;border-radius:999px}
+.state-map .mini-bar-val{color:var(--color-text-muted);font-variant-numeric:tabular-nums;text-align:right}
+
+.map-panel-close{flex:0 0 auto}
+
+@media (max-width: 980px){
+  .state-map .map-layout{grid-template-columns:1fr}
+  .map-select-block{flex:1 1 220px}
+  .state-map .map-panel.is-open{position:fixed;left:12px;right:12px;bottom:12px;max-height:min(62vh,560px);overflow:auto;z-index:60;box-shadow:0 16px 40px rgba(20,23,31,.22)}
+  .state-map .map-panel.is-open .map-panel-head{position:sticky;top:0;background:var(--color-surface);padding-bottom:8px;z-index:1}
+}
+@media (max-width: 700px){
+  .map-segmented{grid-template-columns:1fr}
+  .state-map .map-frame{padding:6px}
+  .state-map .mini-bar-row{grid-template-columns:minmax(72px,1fr) minmax(0,1.6fr) 46px;font-size:.74rem}
+}
