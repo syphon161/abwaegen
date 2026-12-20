@@ -179,7 +179,12 @@ const cards = swiper.cards || [];
       summaryBody.innerHTML = '<div class="stack">' + fracs.map(f => {
         const s = stats[f];
         const pct = s.total ? Math.round((s.agree / s.total) * 100) : null;
-        const c = fracColors[f]||'#6b7280'; return '<div class="card" style="padding:16px;"><div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:8px;"><span class="party-dot" style="--party-color:'+c+'" aria-hidden="true"></span><strong>'+esc(f)+'</strong></div><span class="badge">'+(pct===null?'keine vergleichbare Antwort':pct+' % gleiche Richtung')+'</span></div><div class="result-bar" aria-hidden="true" style="margin-top:10px;"><span style="width:'+(pct||0)+'%;--bar-color:'+c+'"></span></div><p class="small muted" style="margin-top:8px;">Übereinstimmungen: '+s.agree+' · Abweichungen: '+s.disagree+' · Nicht vergleichbar: '+s.neutral+'. Basis: deine beantworteten Karten (ohne Unsicher/Übersprungen).</p></div>';
+        const c = fracColors[f]||'#6b7280';
+        const logo = logoByFrac[f];
+        const mark = logo
+          ? '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>'
+          : '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(monoByFrac[f]||f.slice(0,4)) + '</span></span>';
+        return '<div class="card" style="padding:16px;"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;"><div style="display:flex;align-items:center;gap:10px;">' + mark + '<strong>'+esc(f)+'</strong></div><span class="badge">'+(pct===null?'keine vergleichbare Antwort':pct+' % gleiche Richtung')+'</span></div><div class="result-bar" aria-hidden="true" style="margin-top:10px;"><span style="width:'+(pct||0)+'%;--bar-color:'+c+'"></span></div><p class="small muted" style="margin-top:8px;">Übereinstimmungen: '+s.agree+' · Abweichungen: '+s.disagree+' · Nicht vergleichbar: '+s.neutral+'. Basis: deine beantworteten Karten (ohne Unsicher/Übersprungen).</p></div>'
       }).join('') + '</div><details class="details" style="margin-top:12px;"><summary>Pro Abstimmung: deine Antwort und Fraktionsvergleich</summary><ul class="list-clean" style="margin-top:10px;">'+(detailRows||'<li class="small muted">Keine Antworten.</li>')+'</ul></details><p class="small muted" style="margin-top:12px;">Keine Wahlempfehlung. Das ist nur eine Auswertung deiner Antworten im Vergleich zu Fraktionsmehrheiten bei diesen ausgewählten Abstimmungen.</p>';
     }
 

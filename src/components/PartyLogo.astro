@@ -1,0 +1,39 @@
+---
+import logos from "../data/logos.json";
+
+interface Props {
+  partyId: string;
+  name: string;
+  short?: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { partyId, name, short = "", size = "md", class: cls = "" } = Astro.props;
+const MONO = {
+  "cdu-csu": "CDU/CSU",
+  "spd": "SPD",
+  "gruene": "GRÜNE",
+  "fdp": "FDP",
+  "linke": "LINKE",
+  "afd": "AfD",
+  "bsw": "BSW",
+  "freie-waehler": "FW",
+  "volt": "VOLT",
+  "tierschutzpartei": "TIER",
+  "die-partei": "PARTEI",
+  "oedp": "ÖDP",
+  "piraten": "PIRAT",
+  "die-heimat": "HEIMAT",
+  "dkp": "DKP",
+};
+const monogram = MONO[partyId] || (short || name || "").trim().slice(0, 4).toUpperCase();
+const entry = (logos || []).find((l) => l.id === partyId);
+const logoFile = entry?.status === "ok" && entry?.file ? entry.file : null;
+const sizeClass = size === "lg" ? " party-logo--lg" : size === "sm" ? " party-logo--sm" : "";
+---
+<span class={"party-logo" + sizeClass + (cls ? " " + cls : "")} aria-hidden="true">
+  {logoFile
+    ? <img src={logoFile} alt="" loading="lazy" decoding="async" class="party-logo-img" />
+    : <span class="party-logo-text">{monogram}</span>}
+</span>
