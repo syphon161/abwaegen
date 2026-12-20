@@ -12,13 +12,19 @@ jobs:
   update-taten:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout (SHA-256 repo safe)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_REF_NAME:-main}"
+          git checkout -B "${GITHUB_REF_NAME:-main}" FETCH_HEAD
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Update Bundestag votes (abgeordnetenwatch API)
         run: node scripts/update-taten.mjs
