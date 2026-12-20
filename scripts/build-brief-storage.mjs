@@ -68,7 +68,12 @@ function main(){
   const latestTime = latest ? new Date(latest+'T00:00:00Z').getTime() : Date.now();
   const cutoff = latestTime - (90 * 24 * 60 * 60 * 1000);
 
-  const index = { meta: { generatedAt: new Date().toISOString().slice(0,10), latest: latest || null, days: dates.length, rule: 'Top-Meldung: Abstimmung/Gesetz vor Regierung vor Debatte vor Anfrage; bei Gleichstand neueste. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
+  const prev = fs.existsSync(INDEX_PATH) ? JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8')) : null;
+  const nowIso = new Date().toISOString();
+  const prevUpdated = prev?.meta?.updatedAt || null;
+  // Preserve real last-update timestamp unless explicitly refreshed (fetch job) or missing.
+  const updatedAt = (process.env.BRIEF_UPDATED_NOW === '1') ? nowIso : (prevUpdated || (latest ? (latest + 'T18:00:00Z') : nowIso));
+  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung: Abstimmung/Gesetz vor Regierung vor Debatte vor Anfrage; bei Gleichstand neueste. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
   const compat = [];
 
   fs.mkdirSync(DAY_DIR, {recursive:true});
