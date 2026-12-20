@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+/**
+ * Builds day-based brief storage:
+ * - data/brief/YYYY-MM-DD.json (per day)
+ * - data/brief/index.json
+ * - src/data/brief.json (compat flattened list for existing scripts)
+ *
+ * Rule: last 90 days full; older days condensed to top message + source link.
+ * Top message rule: Abstimmung/Gesetz before Regierung before Debatte before Anfrage/Meldung,
+ * within same priority: newest/original order (stable by date desc then as-is).
+ */
+import fs from 'fs';
+import path from 'path';
+
+const ROOT = process.cwd();
+const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
+const DATA_FLAT = path.join(ROOT, 'data/brief.json');
+const DAY_DIR = path.join(ROOT, 'data/brief');
+const INDEX_PATH = path.join(DAY_DIR, 'index.json');
+const COMPAT_SRC = path.join(ROOT, 'src/data/brief.json');
+
+const priority = { abstimmung: 0, gesetz: 1, regierung: 2, debatte: 3, 'kleine-anfrage': 4, meldung: 5 };
+
+function readJson(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }
+function writeJson(p,v){ fs.mkdirSync(path.dirname(p),{recursive:true}); fs.writeFileSync(p, JSON.stringify(v,null,2) + '\n', 'utf8'); }
+function isIsoDate(s){ return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+
+function pickTop(items){
+  return items.slice().sort((a,b)=>{
+    const pa = priority[a.category] ?? 9;
+    const pb = priority[b.category] ?? 9;
+    if (pa !== pb) return pa - pb;
+    return String(b.date||'').localeCompare(String(a.date||''));
+  })[0] || null;
+}
+
+function condensedEntry(item){
+  if(!item) return null;
+  return {
+    id: item.id,
+    date: item.date,
+    title: item.title,
+    summary: item.summary || item.what || '',
+    category: item.category || 'meldung',
+    status: item.status || '',
+    sources: Array.isArray(item.sources) ? item.sources.filter(s=>s&&s.url).slice(0,1).map(s=>({label:s.label,url:s.url,date:s.date})) : [],
+    condensed: true
+  };
+}
+
+function loadFlat(){
+  // prefer src/data/brief.json as source of truth currently
+  const p = fs.existsSync(SRC_FLAT) ? SRC_FLAT : DATA_FLAT;
+  const raw = readJson(p);
+  const items = Array.isArray(raw) ? raw : (raw.items || []);
+  return items.filter(x => x && isIsoDate(x.date));
+}
+
+function main(){
+  const items = loadFlat();
+  const byDate = new Map();
+  for(const it of items){
+    if(!byDate.has(it.date)) byDate.set(it.date, []);
+    byDate.get(it.date).push(it);
+  }
+  const dates = Array.from(byDate.keys()).sort((a,b)=>b.localeCompare(a));
+  const latest = dates[0];
+  const latestTime = latest ? new Date(latest+'T00:00:00Z').getTime() : Date.now();
+  const cutoff = latestTime - (90 * 24 * 60 * 60 * 1000);
+
+  const index = { meta: { generatedAt: new Date().toISOString().slice(0,10), latest: latest || null, days: dates.length, rule: 'Top-Meldung: Abstimmung/Gesetz vor Regierung vor Debatte vor Anfrage; bei Gleichstand neueste. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
+  const compat = [];
+
+  fs.mkdirSync(DAY_DIR, {recursive:true});
+
+  // remove old day files not in set
+  const keep = new Set(dates.map(d=>d+'.json'));
+  for(const name of fs.readdirSync(DAY_DIR)){
+    if(/^\d{4}-\d{2}-\d{2}\.json$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(DAY_DIR,name));
+  }
+
+  for(const date of dates){
+    const dayItems = byDate.get(date).slice().sort((a,b)=>{
+      const pa=priority[a.category]??9, pb=priority[b.category]??9;
+      if(pa!==pb) return pa-pb;
+      return 0;
+    });
+    const top = pickTop(dayItems);
+    const dayTime = new Date(date+'T00:00:00Z').getTime();
+    const full = dayTime >= cutoff;
+    const storedItems = full ? dayItems : (top ? [condensedEntry(top)] : []);
+    const dayObj = {
+      meta: { date, count: dayItems.length, condensed: !full },
+      top: top ? { id: top.id, title: top.title, category: top.category || 'meldung', what: top.what || top.summary || '', source: top.sources?.[0] ? {label: top.sources[0].label, url: top.sources[0].url, date: top.sources[0].date} : null } : null,
+      items: storedItems
+    };
+    writeJson(path.join(DAY_DIR, `${date}.json`), dayObj);
+    index.days.push({ date, count: dayItems.length, condensed: !full, top: dayObj.top });
+    compat.push(...storedItems);
+  }
+
+  writeJson(INDEX_PATH, index);
+  // compat flattened (for existing scripts) - keep all days but older condensed
+  writeJson(COMPAT_SRC, compat);
+  // legacy flat copy
+  writeJson(path.join(ROOT,'data','brief.json'), compat);
+  console.log(`[brief-storage] days=${dates.length} latest=${latest} compatItems=${compat.length}`);
+}
+
+main();

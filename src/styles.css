@@ -941,3 +941,13 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .brief-details-body p{margin:0 0 10px 0}
 .brief-toolbar{padding:16px}
 @media (max-width: 980px){.brief-today{grid-template-columns:1fr}.brief-grid{grid-template-columns:1fr}}
+
+/* Brief day archive */
+.brief-month{margin-top:22px}
+.brief-month-title{margin:0 0 12px 0;font-size:1rem;color:var(--color-muted);font-family:var(--font-body);font-weight:700;letter-spacing:.01em}
+.brief-day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.brief-day-card{display:flex;flex-direction:column;padding:18px;text-decoration:none;color:inherit}
+.brief-day-card:hover{transform:translateY(-1px)}
+.brief-day-link{margin-top:auto;padding-top:12px;color:var(--color-primary);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.brief-pagination{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width: 980px){.brief-day-grid{grid-template-columns:1fr}}
