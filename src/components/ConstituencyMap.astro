@@ -161,7 +161,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
     let active = null;
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : 'nicht angegeben'; }
+    function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : '–'; }
     function color(w){ return palette[w] || '#9ca3af'; }
 
     function applyColors(){

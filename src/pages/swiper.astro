@@ -85,13 +85,13 @@ const cards = swiper.cards || [];
     let revealed = false;
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtDate(d){ if(!d) return 'Datum nicht angegeben'; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+    function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
     function load(){ try { const raw = localStorage.getItem(STORAGE); if(!raw) return; const obj = JSON.parse(raw); if(obj && typeof obj==='object'){ answers = obj.answers || {}; idx = Math.min(Number(obj.idx||0), Math.max(0,cards.length-1)); } } catch {} }
     function save(){ try { localStorage.setItem(STORAGE, JSON.stringify({answers, idx})); } catch {} }
 
     function majorityToVote(m){ if(m==='yes') return 'yes'; if(m==='no') return 'no'; return 'neutral'; }
     function answerLabel(a){ return ({yes:'Zustimmen', no:'Ablehnen', unsure:'Unsicher', skip:'Übersprungen'}[a]||''); }
-    function majLabel(m){ return ({yes:'Zugestimmt', no:'Abgelehnt', abstain:'Enthalten', no_show:'Nicht beteiligt', other:'nicht angegeben'}[m]||m||'nicht angegeben'); }
+    function majLabel(m){ return ({yes:'Zugestimmt', no:'Abgelehnt', abstain:'Enthalten', no_show:'Nicht beteiligt'}[m]||m||''); }
 
     function renderCard() {
       const c = cards[idx];
@@ -105,7 +105,7 @@ const cards = swiper.cards || [];
       const contraSrc = c.contraSource?.url ? '<div class="small muted sw-src" style="margin-top:6px;"'+(revealed?'':' hidden')+'>Quelle: <a class="inline" href="'+esc(c.contraSource.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.contraSource.label||'Quelle')+'</a>'+(c.contraSource.date?' ('+esc(fmtDate(c.contraSource.date))+')':'')+'</div>' : '';
       $('sw-pro').innerHTML = esc(c.pro || 'nicht im Quelldatensatz ausgewiesen (siehe Quelle)') + proSrc;
       $('sw-contra').innerHTML = esc(c.contra || 'nicht im Quelldatensatz ausgewiesen (siehe Quelle)') + contraSrc;
-      $('sw-source').innerHTML = c.source?.url ? ('Abstimmungsquelle: <a class="inline" href="'+esc(c.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source.label||'Quelle')+'</a>' + (c.source.date ? ' ('+esc(fmtDate(c.source.date))+')' : '')) : 'Quelle: nicht angegeben';
+      $('sw-source').innerHTML = c.source?.url ? ('Abstimmungsquelle: <a class="inline" href="'+esc(c.source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.source.label||'Quelle')+'</a>' + (c.source.date ? ' ('+esc(fmtDate(c.source.date))+')' : '')) : '';
       const a = answers[c.id]?.answer;
       revealed = !!a;
       revealEl.hidden = !revealed;
@@ -129,7 +129,7 @@ const cards = swiper.cards || [];
         return '<div class="swiper-faction-row"><span class="swiper-faction-name">'+esc(f.fraction)+'</span><span class="badge '+cls+'">'+esc(majLabel(f.majority))+'</span><span class="small muted">'+esc(matchText)+'</span></div>';
       }).join('');
       factionsEl.innerHTML = rows || '<p class="small muted">Keine Fraktionsdaten.</p>';
-      $('sw-result').textContent = 'Abstimmungsergebnis (gesamt): ' + (c.result || 'nicht angegeben') + '. Quelle: siehe oben.';
+      $('sw-result').textContent = 'Abstimmungsergebnis (gesamt): ' + (c.result || '–') + (c.source?.url ? '. Quelle: siehe oben.' : '.');
     }
 
     function answer(val) {
