@@ -43,12 +43,44 @@ const r = btwFor(p.id);
 const maxState = Math.max(1, ...r.byState.map(x => typeof x.value === "number" ? x.value : 0));
 const prog = (programmeSummary?.parties || []).find((x) => x.id === p.id);
 const topics = (programmeSummary?.topics || []).map(t => ({ id: t.id, label: t.label, t: (prog?.topics||{})[t.id] }));
-const landtagRows = (landtagswahlen || []).map((row) => ({
-  state: row.state,
-  date: row.date,
-  url: row.officialUrl,
-  entry: (row.parties || []).find((x) => x.id === p.id) || null,
-}));
+function partyMatch(partyName, partyId) {
+  const n = String(partyName || '').trim().toLowerCase()
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/'/g,'');
+  const map = {
+    'spd': ['spd'],
+    'cdu-csu': ['cdu','csu','cdu/csu'],
+    'gruene': ['gruene','grune','grne','b90/gruene','b90/grune','buendnis 90/die gruenen','bundnis 90/die grunen','die gruenen','die grunen','bündnis 90/die grünen'],
+    'fdp': ['fdp'],
+    'linke': ['die linke','dielinke','linke'],
+    'afd': ['afd'],
+    'bsw': ['bsw'],
+    'freie-waehler': ['freie waehler','freie wahler','fw','freie wahler','freie wähler'],
+    'tierschutzpartei': ['tierschutzpartei','tierschutz hier!','tierschutz'],
+    'volt': ['volt','volt deutschland'],
+    'oedp': ['oedp','odp','ödp'],
+    'piraten': ['piraten','piratenpartei'],
+    'die-partei': ['die partei'],
+    'bp': ['bp','bayernpartei']
+  };
+  const keys = map[partyId] || [partyId];
+  return keys.some(k => n === k || n.replace(/[^a-z0-9\/ ]/g,'') === k);
+}
+const landtagRows = (landtagswahlen || []).map((row) => {
+  const le = row.lastElection || null;
+  const parties = le?.parties || row.parties || [];
+  const entry = parties.find((x) => x.id ? x.id === p.id : partyMatch(x.name, p.id)) || null;
+  const share = entry ? (typeof entry.sharePct === 'number' ? entry.sharePct : (typeof entry.resultPercent === 'number' ? entry.resultPercent : null)) : null;
+  return {
+    state: row.state,
+    date: le?.date || row.date,
+    url: le?.sourceUrl || row.officialUrl || row.sourceUrl,
+    sourceLabel: le?.sourceLabel || row.sourceLabel || 'Quelle',
+    sourceDate: le?.sourceDate || row.sourceDate || null,
+    share,
+    seats: entry?.seats ?? null,
+    hasResult: !!le
+  };
+});
 const MONO = {
   "cdu-csu": "CDU",
   "spd": "SPD",
@@ -219,7 +251,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
           </div>
 
           <div class="card">
-            <h3>Landtagswahlen (letzte verfügbare Angabe im Datensatz)</h3>
+            <h3>Landtagswahlen (letzte amtliche Ergebnisse je Bundesland)</h3>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Landtagswahl-Ergebnisse">
               <table>
                 <thead><tr><th scope="col">Bundesland</th><th scope="col">Wahl</th><th scope="col">Ergebnis</th><th scope="col">Quelle</th></tr></thead>
@@ -228,14 +260,14 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                     <tr>
                       <td>{row.state}</td>
                       <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : noData}</td>
-                      <td>{row.entry ? (typeof row.entry.resultPercent === "number" ? row.entry.resultPercent.toFixed(1).replace(".", ",") + " %" : "nicht angetreten / nicht angegeben") : "nicht angegeben"}</td>
-                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">Landeswahlleiter</a> : <span class="muted">{noData}</span>}</td>
+                      <td>{typeof row.share === "number" ? (row.share.toFixed(1).replace(".", ",") + " %" + (typeof row.seats === "number" ? " (" + row.seats + " Sitze)" : "")) : (row.hasResult ? "nicht angetreten / unter 1 % / nicht ausgewiesen" : "nicht angegeben")}</td>
+                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">{noData}</span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p class="small muted" style="margin-top:10px;">Die zentrale Übersicht aller Landtagswahlen steht auf <a class="inline" href="/wahlen/">/wahlen</a>.</p>
+            <p class="small muted" style="margin-top:10px;">Vollständige Übersicht (alle 16 Länder, Balken, Sitze, Regierung, Quellen) auf <a class="inline" href="/wahlen/">/wahlen</a>.</p>
           </div>
         </div>
       </div>
