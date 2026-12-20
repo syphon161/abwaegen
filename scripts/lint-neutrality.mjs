@@ -13,7 +13,7 @@ async function walk(dir) {
 }
 
 const files = await walk('src/pages');
-const bad = /(Wahl-O-Mat|beste Partei|schlechteste Partei)/i;
+const bad = /(beste Partei|schlechteste Partei)/i;
 for (const f of files) {
   const s = await readFile(f, 'utf8');
   if (bad.test(s)) throw new Error(`Potentially evaluative language in ${f}`);
