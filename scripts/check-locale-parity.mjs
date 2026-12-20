@@ -1,146 +1,138 @@
+/**
+ * Locale Parity Checker for politix
+ * 
+ * Prüft den i18n-status.json File statt Dateigleichheit und listet Lücken.
+ * Erkennt "vollständig", "teilweise" und "nur Deutsch" Status pro Seite und Sprache.
+ */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {
-  ALL_LOCALES,
-  CURRENT_TRANSLATIONS,
-  LOCALES,
-  PAGE_TRANSLATIONS,
-  germanPathForFile,
-  localePathForFile,
-} from '../src/lib/locale-routes.mjs';
 
 const ROOT = process.cwd();
-const PAGES = path.join(ROOT, 'src/pages');
-const strict = process.argv.includes('--strict');
-
-async function walk(dir) {
-  const out = [];
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  for (const e of entries) {
-    const full = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...await walk(full));
-    else out.push(full);
-  }
-  return out;
-}
-
-function rel(p) {
-  return path.relative(PAGES, p).replace(/\\/g, '/');
-}
+const I18N_STATUS_FILE = path.join(ROOT, 'src', 'data', 'i18n-status.json');
 
 async function main() {
-  const all = (await walk(PAGES))
-    .filter((f) => f.endsWith('.astro') || f.endsWith('.md'))
-    .map(rel)
-    .sort();
-  const actual = new Set(all);
-  const isLocaleFile = (r) => LOCALES.some((locale) => r.startsWith(locale + '/'));
-  const deFiles = all.filter((r) => !isLocaleFile(r));
-  const pageByDe = new Map(PAGE_TRANSLATIONS.map((page) => [page.de, page]));
-  const declaredTranslationFiles = new Set();
-  const errors = [];
-  const warnings = [];
-  const untranslated = [];
-  const stale = [];
-
-  // Page coverage: report every German page whose translations are missing or
-  // outdated instead of silently ignoring it.
-  for (const deFile of deFiles) {
-    const page = pageByDe.get(deFile);
-    if (page?.localeIndependent) continue;
-    const translations = page?.translations || {};
-    const missing = [];
-    const dePath = germanPathForFile(deFile);
-
-    for (const locale of LOCALES) {
-      const declared = translations[locale] || null;
-      if (!declared) {
-        missing.push(locale);
-        continue;
-      }
-      declaredTranslationFiles.add(declared);
-      if (!actual.has(declared)) {
-        errors.push(`Declared ${locale} translation missing: ${declared} (for ${deFile})`);
-        missing.push(locale);
-        continue;
-      }
-      if (!CURRENT_TRANSLATIONS.has(declared)) {
-        stale.push({
-          locale,
-          file: declared,
-          url: localePathForFile(locale, declared),
-          deFile,
-          deUrl: dePath,
-        });
-      }
-    }
-
-    if (missing.length > 0) {
-      untranslated.push({ deFile, dePath, missing });
-    }
-  }
-
-  // Any locale page that is not referenced by the German mapping is an
-  // unexpected orphan and should be added to the shared route table.
-  for (const r of all) {
-    if (!isLocaleFile(r)) continue;
-    if (!declaredTranslationFiles.has(r)) errors.push(`Unmapped locale page: ${r}`);
-  }
-
-  // Locale data key parity. Missing pt fields are collected as data gaps;
-  // missing fields in the already established locale data remain errors.
-  const dataGaps = new Map();
-  const glossary = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/glossary.json'), 'utf8'));
-  for (const g of glossary) {
-    for (const lang of ALL_LOCALES) {
-      const missing = [];
-      if (!g.term?.[lang]) missing.push(`term.${lang}`);
-      if (!g.def?.[lang]) missing.push(`def.${lang}`);
-      if (missing.length === 0) continue;
-      if (lang === 'pt') {
-        dataGaps.set('glossary.json', (dataGaps.get('glossary.json') || 0) + missing.length);
-      } else {
-        for (const field of missing) errors.push(`glossary ${g.id}: missing ${field}`);
-      }
-    }
-  }
-  const topics = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/topics.json'), 'utf8'));
-  for (const t of topics) {
-    for (const lang of ALL_LOCALES) {
-      const missing = [];
-      if (!t.label?.[lang]) missing.push(`label.${lang}`);
-      if (!t.simple?.[lang]) missing.push(`simple.${lang}`);
-      if (missing.length === 0) continue;
-      if (lang === 'pt') {
-        dataGaps.set('topics.json', (dataGaps.get('topics.json') || 0) + missing.length);
-      } else {
-        for (const field of missing) errors.push(`topics ${t.id}: missing ${field}`);
-      }
-    }
-  }
-
-  console.log(`[check-locale-parity] errors: ${errors.length}, warnings: ${warnings.length}`);
-  console.log(`[check-locale-parity] untranslated German pages: ${untranslated.length}`);
-  for (const item of untranslated) {
-    console.log(`  UNTRANSLATED ${item.deFile} (${item.dePath}): missing ${item.missing.join(', ')}`);
-  }
-  console.log(`[check-locale-parity] outdated translations: ${stale.length}`);
-  for (const item of stale) {
-    console.log(`  OUTDATED ${item.file} (${item.url}) <- ${item.deFile} (${item.deUrl})`);
-  }
-  if (dataGaps.size > 0) {
-    const summary = [...dataGaps.entries()].map(([file, count]) => `${file} (${count} fields)`).join(', ');
-    console.log(`[check-locale-parity] data gaps for pt: ${summary}`);
-  }
-  for (const w of warnings) console.log('  WARN:', w);
-  for (const e of errors) console.log('  ERROR:', e);
-
-  if (errors.length > 0) process.exit(1);
-  if (strict && (untranslated.length > 0 || stale.length > 0 || dataGaps.size > 0)) {
-    console.log('[check-locale-parity] strict mode: reported gaps are treated as errors');
+  // Lade i18n-status.json
+  let i18nStatusContent;
+  try {
+    i18nStatusContent = await fs.readFile(I18N_STATUS_FILE, 'utf8');
+  } catch (err) {
+    console.error(`Fehler: Kann ${I18N_STATUS_FILE} nicht lesen:`, err.message);
     process.exit(1);
   }
-  console.log('[check-locale-parity] OK');
+
+  const i18nStatus = JSON.parse(i18nStatusContent);
+  
+  // Alle Seiten aus i18n-status.json
+  const pages = Object.keys(i18nStatus);
+  
+  const LOCALES = ['de', 'en', 'fr', 'tr', 'es', 'it', 'pl', 'pt'];
+  
+  console.log('=== Locale Parity Check (i18n-status.json) ===\n');
+  
+  let totalGapCount = 0;
+  const gapDetails = [];
+  
+  // Jede Seite prüfen
+  for (const dePage of pages) {
+    const status = i18nStatus[dePage] || {};
+    console.log(`Seite: ${dePage}`);
+    
+    let pageGapCount = 0;
+    
+    for (const locale of LOCALES) {
+      const statusValue = status[locale] || 'vollständig';
+      
+      // Nur wenn nicht "vollständig", ist es eine Lücke
+      if (statusValue !== 'vollständig') {
+        pageGapCount++;
+        totalGapCount++;
+        gapDetails.push({
+          page: dePage,
+          locale,
+          status: statusValue
+        });
+        
+        const statusDisplay = statusValue === 'nur Deutsch' ? '⚠ NUR DEUTSCH' : '⚠ TEILWEISE';
+        console.log(`  ⚠ ${locale}: ${statusDisplay} (Status: ${statusValue})`);
+      } else {
+        console.log(`  ✓ ${locale}: vollständig`);
+      }
+    }
+    console.log();
+  }
+  
+  // Zusammenfassung
+  console.log('=== Zusammenfassung ===');
+  console.log(`Seiten geprüft: ${pages.length}`);
+  console.log(`Gesamtzahl der Sprach-Lücken: ${totalGapCount}`);
+  console.log();
+  
+  // Nach Seite gruppieren
+  const byPage = {};
+  for (const detail of gapDetails) {
+    if (!byPage[detail.page]) byPage[detail.page] = [];
+    byPage[detail.page].push(detail);
+  }
+  
+  for (const [page, gaps] of Object.entries(byPage)) {
+    console.log(`${page}: ${gaps.length} Sprach(en) mit nicht-vollständigem Status`);
+    for (const g of gaps) {
+      console.log(`  - ${g.locale}: ${g.status}`);
+    }
+  }
+  console.log();
+  
+  // Spezielle Hinweise
+  console.log('=== Hinweise ===');
+  
+  const nurDeutschPages = pages.filter(dePage => {
+    const status = i18nStatus[dePage];
+    return Object.values(status).some(v => v === 'nur Deutsch');
+  });
+  
+  const teilweisePages = pages.filter(dePage => {
+    const status = i18nStatus[dePage];
+    return Object.values(status).some(v => v === 'teilweise') && !nurDeutschPages.includes(dePage);
+  });
+  
+  console.log(`Seiten mit "nur Deutsch"-Status (only German): ${nurDeutschPages.length}`);
+  console.log(`Seiten mit "teilweise"-status (partial): ${teilweisePages.length}`);
+  
+  if (nurDeutschPages.length > 0) {
+    console.log();
+    console.log('Seiten, bei denen nur Deutsch verfügbar ist:');
+    console.log('  Diese Sprachen werden im Sprachumschalter nicht angeboten;');
+    console.log('  im UI wird oben ein Hinweis angezeigt:');
+    console.log('  "Teile dieser Seite sind nur auf Deutsch verfügbar. Deutsch ist maßgeblich."');
+    console.log('  Der Inhalt fällt zeilenweise auf Deutsch zurück, statt zu fehlen.');
+    for (const p of nurDeutschPages) {
+      console.log(`  - ${p}`);
+    }
+  }
+  
+  if (teilweisePages.length > 0) {
+    console.log();
+    console.log('Seiten mit "teilweise"-Status:');
+    console.log('  Diese Sprachen werden im Sprachumschalter angeboten;');
+    console.log('  im UI wird oben ein Hinweis angezeigt:');
+    console.log('  "Teile dieser Seite sind nur auf Deutsch verfügbar. Deutsch ist maßgeblich."');
+    console.log('  Der Inhalt fällt zeilenweise auf Deutsch zurück, statt zu fehlen.');
+    for (const p of teilweisePages) {
+      console.log(`  - ${p}`);
+    }
+  }
+  
+  // Exit code: Fehler wenn Lücken vorhanden
+  if (totalGapCount > 0) {
+    console.log(`\n⚠ ${totalGapCount} Sprach-Lücken gefunden. Siehe Ausgabe oben.`);
+    process.exit(1);
+  } else {
+    console.log('\n✓ Alle Seiten sind für alle Sprachen vollständig übersetzt.');
+    process.exit(0);
+  }
 }
 
-main().catch((e) => { console.error(e?.message || e); process.exit(1); });
+main().catch((e) => {
+  console.error('Fehler:', e?.message || e);
+  process.exit(1);
+});

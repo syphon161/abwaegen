@@ -1,59 +1,60 @@
 ---
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Methodik - Abwägen" description="Wie Abwägen Inhalte auswählt, prüft und darstellt.">
+<Base title="Methodology - How Abwägen works" description="How Abwägen selects, checks and presents content.">
   <section class="page-hero">
-    <p class="kicker">Grundlage</p>
-    <h1>Methodik.<br>Nachvollziehbar.</h1>
-    <p class="dek">Wie wir auswählen, was wir prüfen und wie wir es darstellen.</p>
+    <p class="kicker">Basis</p>
+    <h1>Methodology.<br>Transparent.</h1>
+    <p class="dek">How we select what we check and how we present it.</p>
   </section>
   <section class="content prose">
-    <h2>Auswahl</h2>
-    <p>Relevanz entsteht aus konkreten Entscheidungen, Gesetzen, Wahlen, Programmen und belegbaren Auswirkungen. Wir priorisieren Primärquellen und amtliche Dokumente.</p>
+    <h2>Selection</h2>
+    <p>Relevance arises from concrete decisions, laws, elections, programmes and verifiable impacts. We prioritize primary sources and official documents.</p>
 
-    <h2>Prüfung</h2>
+    <h2>Verification</h2>
     <ul>
-      <li>Jede veröffentlichte Aussage braucht eine nachvollziehbare Quelle.</li>
-      <li>Datum und Fundstelle werden angegeben.</li>
-      <li>Unveröffentlichte Entwürfe werden nicht als veröffentlicht dargestellt; der Status ist sichtbar.</li>
-      <li>Widersprüche zwischen Quellen werden benannt, nicht versteckt.</li>
-      <li>Fehlende Daten werden nicht erfunden oder als Platzhalter angezeigt; Lücken werden auf dem Prüfstand gesammelt.</li>
+      <li>Every published claim needs a verifiable source.</li>
+      <li>Date and source are specified.</li>
+      <li>Unpublished drafts are not shown as published; status is visible.</li>
+      <li>Contradictions between sources are named, not hidden.</li>
+      <li>Missing data is not invented or shown as placeholder; gaps are collected on the test stand.</li>
     </ul>
 
-    <h2>Darstellung</h2>
+    <h2>Presentation</h2>
     <ul>
-      <li>Gleiches Raster für alle Parteien in Vergleichen.</li>
-      <li>Pro/Contra getrennt, mit jeweils eigener Quelle.</li>
-      <li>Keine wertenden Adjektive als Ersatz für Belege.</li>
-      <li>Keine Partei-Farben als Akzent; neutrale Darstellung.</li>
+      <li>Same grid for all parties in comparisons.</li>
+      <li>Pro/contra separate, with own source each.</li>
+      <li>No evaluative adjectives as replacement for evidence.</li>
+      <li>No party colours as accent; neutral presentation.</li>
     </ul>
 
-    <h2>Features und Datenlogik</h2>
+    <h2>Features and data logic</h2>
     <ul>
-      <li><strong>Wahlkompass:</strong> vergleicht eigene Antworten mit belegten Parteipositionen. Nur Positionen mit Fundstelle werden gewertet; ohne Fundstelle steht „keine Aussage im Programm“. Keine Wahlempfehlung. Auswertung lokal im Browser.</li>
-      <li><strong>Swiper:</strong> echte namentliche Abstimmungen aus <code>data/taten/bundestag-21-abstimmungen.json</code> (Quelle: abgeordnetenwatch API / Bundestag, 21. Wahlperiode). Der Build (<code>scripts/build-swiper.mjs</code>) holt Abstimmungsdetails (Cache: <code>data/taten/abgeordnetenwatch-polls-cache.json</code>), ordnet sie 8 Themenfeldern zu (Wirtschaft &amp; Arbeit, Klima &amp; Energie, Soziales &amp; Gesundheit, Europa &amp; Außen, Migration &amp; Inneres, Sicherheit &amp; Verteidigung, Wohnen &amp; Verkehr, Bildung &amp; Digitalisierung) und wählt per Round-Robin möglichst gleichmäßig pro Themenfeld aus. Priorität: vollständige Pflichtfelder, dann jüngstes Datum. Ziel: mindestens 60 Karten. Antragsteller-Balance (Fraktion/Regierung) wird angestrebt, ist aber durch die Datenlage begrenzt (der Quelldatensatz enthält überwiegend Regierungs-/Koalitionsvorlagen und Beschlussempfehlungen). Pro/Contra werden nur mit Quellenangabe und Datum aufgenommen; Karten mit fehlenden Pflichtfeldern werden nicht veröffentlicht, sondern als „unvollständig“ im <a class="inline" href="/neutralitaet/">Prüfstand</a> gelistet. Vor der Antwort werden keine Fraktionsnamen angezeigt. Keine Punkte/Wahlempfehlung; lokale Auswertung.</li>
-      <li><strong>Aussagen:</strong> kurze belegte Zitate aus offiziellen Protokollen (anonym bis zur Antwort), danach Kontext, Faktencheck-Einordnung und Gegenpositionen mit Quellen. Keine Punkte/Rangliste.</li>
-      <li><strong>Versprechen-Tracker:</strong> Versprechen mit Fundstelle (Seite), Datum, Status und Belegen. Status nur nach offen einsehbaren Kriterien. „Ausdrücklich zurückgenommen“ nur bei belegter Rücknahme, sonst „Nicht umgesetzt“.</li>
-      <li><strong>Daily Brief:</strong> priorisiert Beschlüsse/Abstimmungen/Regierungsentscheidungen/Debatten; Kleine Anfragen gebündelt und begrenzt. KI-Entwurf nur bei tatsächlicher KI-Nutzung.</li>
+      <li><strong>Voting compass:</strong> compares own answers with verified party positions. Only positions with source are evaluated; without source it says "no statement in programme". No voting recommendation. Evaluation local in browser.</li>
+      <li><strong>Swiper:</strong> real named votes from <code>data/taten/bundestag-21-abstimmungen.json</code> (Source: abgeordnetenwatch API / Bundestag, 21st electoral term). The build (<code>scripts/build-swiper.mjs</code>) fetches vote details (Cache: <code>data/taten/abgeordnetenwatch-polls-cache.json</code>), assigns them to 8 topic areas (Economy &amp; Work, Climate &amp; Energy, Social &amp; Health, Europe &amp; External, Migration &amp; Interior, Security &amp; Defence, Housing &amp; Digitisation) and selects as evenly as possible per topic area using round-robin. Priority: complete required fields, then most recent date. Goal: at least 60 cards. Fraction balance (faction/government) is striven for, but limited by the data situation (the source dataset contains predominantly government/coalition drafts and recommendations). Pro/contra are only included with source specification and date; cards with missing required fields are not published, but listed as "incomplete" in the <a class="inline" href="/neutralitaet/">test stand</a>. Before the answer, no faction names are shown. No points/voting recommendation; local evaluation.</li>
+      <li><strong>Claims:</strong> short verified quotes from official protocols (anonymous until answer), then context, fact-check categorisation and counter-positions with sources. No points/ranking.</li>
+      <li><strong>Promise tracker:</strong> Promises with source (page), date, status and evidence. Status only after openly visible criteria. "Explicitly withdrawn" only with verified withdrawal, otherwise "Not implemented".</li>
+      <li><strong>Daily Brief:</strong> prioritises resolutions/votes/government decisions/debates; small queries bundled and limited. KI draft only when actual KI usage.</li>
+      <li><strong>Profile:</strong> Summary of local results from voting compass, swiper and claims check. All data remains exclusively in the browser's localStorage; no server requests are made and no total score or voting recommendation is calculated. Display as separate individual results side by side with topic profile overview. Buttons for export (JSON) and import as well as for deleting all data. No persistent storage, data remains only until deletion or browser cache clear.</li>
     </ul>
 
     <details class="details" style="margin-top:12px;">
-      <summary>Berechnung Wahlkompass (transparent)</summary>
+      <summary>Transparent calculation of voting compass</summary>
       <ul class="list-clean" style="margin-top:10px;">
-        <li><strong>Skala:</strong> Zustimmung = +2, Eher Zustimmung = +1, Neutral = 0, Eher Ablehnung = -1, Ablehnung = -2.</li>
-        <li><strong>Pro These:</strong> Abstand = |eigene Antwort − Parteiposition| (0 bis 4). Nur wenn die Parteiposition eine belegte Fundstelle (sourceUrl) und eine zugeordnete Haltung hat; sonst zählt die These als „keine Aussage im Programm“ (nicht in die Übereinstimmung).</li>
-        <li><strong>Gewichtung:</strong> „Doppelt gewichten“ zählt Abstand und maximalen Abstand doppelt.</li>
-        <li><strong>Übereinstimmung:</strong> Übereinstimmung = 1 − (Summe Abstände / Summe maximale Abstände). Anzeige als Prozent (gerundet). 100 % = identisch bei allen vergleichbaren Thesen; 0 % = maximal entgegengesetzt.</li>
-        <li><strong>Übersprungen:</strong> Übersprungene Thesen werden nicht gewertet.</li>
-        <li><strong>Sortierung:</strong> Prozent Übereinstimmung absteigend, bei Gleichstand mehr vergleichbare Thesen, dann Name.</li>
-        <li><strong>Transparenz:</strong> Pro Partei werden übereinstimmende/abweichende Thesen, Themenprofil und Anteil „keine Aussage im Programm“ angezeigt. Berechnung ist im Code getestet (<code>scripts/test-compass-score.mjs</code>).</li>
+        <li><strong>Scale:</strong> Agreement = +2, Rather agreement = +1, Neutral = 0, Rather rejection = -1, Rejection = -2.</li>
+        <li><strong>Pro proposition:</strong> Distance = |own answer - party position| (0 to 4). Only if the party position has a verified source (sourceUrl) and an assigned position; otherwise the proposition counts as "no statement in programme" (not in the agreement).</li>
+        <li><strong>Weighting:</strong> "Double weight" counts distance and maximum distance twice.</li>
+        <li><strong>Agreement:</strong> Agreement = 1 - (Sum of distances / Sum of maximum distances). Display as percentage (rounded). 100 % = identical for all comparable propositions; 0 % = maximally opposed.</li>
+        <li><strong>Skipped:</strong> Skipped propositions are not evaluated.</li>
+        <li><strong>Sorting:</strong> Descending percentage of agreement, at equal sign more comparable propositions, then name.</li>
+        <li><strong>Transparency:</strong> For each party, matching/ differing propositions, topic profile and proportion "no statement in programme" are shown. Calculation is tested in code (<code>scripts/test-compass-score.mjs</code>)</li>
       </ul>
     </details>
 
-    <h2>Kennzahlen</h2>
-    <p>Der <a href="/neutralitaet/">Neutralitäts-Report</a> wird aus den Daten generiert. Er zeigt Abdeckung und Quellenquote, nicht „Wahrheit“.</p>
+    <h2>Key figures</h2>
+    <p>The <a href="/neutralitaet/">Neutrality report</a> is generated from the data. It shows coverage and source quota, not "truth".</p>
 
-    <h2>Grenzen</h2>
-    <p>Auch sorgfältige Auswahl kann Verzerrungen erzeugen. Deshalb gibt es den öffentlichen <a href="/korrekturen/">Korrekturweg</a>.</p>
+    <h2>Limitations</h2>
+    <p>Even careful selection can produce biases. That's why there's the public <a href="/korrekturen/">correction path</a>.</p>
   </section>
 </Base>

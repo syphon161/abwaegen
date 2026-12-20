@@ -1,0 +1,333 @@
+---
+import Base from "../layouts/Base.astro";
+
+// Hilfsfunktion: Daten aus localStorage laden
+function loadLocalStorage(key, defaultValue = null) {
+  try {
+    const data = localStorage.getItem(key);
+    if (data === null) return defaultValue;
+    return JSON.parse(data);
+  } catch (e) {
+    return defaultValue;
+}
+
+// Hilfsfunktion: Daten in localStorage speichern
+function saveLocalStorage(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Daten von den drei Features laden
+const wahlkompassData = loadLocalStorage('wahlkompass-data', null);
+const swiperData = loadLocalStorage('swiper-data', null);
+aussagenData = loadLocalStorage('aussagen-data', null);
+
+// Aktuelles Datum für Anzeige
+const heute = new Date().toLocaleDateString('de-DE');
+
+// Zusammengefasster Hinweis
+const privacyNotice = 'Bleibt in deinem Browser: Alle Daten werden nur in Ihrem lokalen Speicher gespeichert und an keine Server gesendet.';
+
+// Aktuelle Seite bestimmen
+const currentPath = self.location.pathname;
+
+// Navigation Highlights
+const navItems = {
+  de: {
+    moreLink: '/umfragen/',
+    wahlkompassLink: '/wahlkompass/',
+    swiperLink: '/swiper/',
+    aussagenLink: '/aussagen/',
+    datenschutzLink: '/datenschutz/',
+    methodikLink: '/methodik/'
+  }
+};
+
+const t = navItems.de;
+
+// Seite Metadaten
+const title = 'Profil - Ihre politischen Ausrichtungen';
+const description = 'Zusammenfassung Ihrer Ergebnisse aus Wahlkompass, Swiper und Aussagen-Check. Bleibt in Ihrem Browser.';
+
+---
+
+<Base title={title} description={description} active="profil">
+  <section class="page-hero">
+    <p class="kicker">Profil</p>
+    <h1>Ihr politisches Profil</h1>
+    <p class="dek">Hier finden Sie eine Übersicht Ihrer Antworten aus Wahlkompass, Swiper und Aussagen-Check.</p>
+  </section>
+
+  <section class="content">
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Datenstatus</p>
+        <h2>Lokale Speicherung</h2>
+      </div>
+      <div class="card-body">
+        <p>{privacyNotice}</p>
+      </div>
+    </div>
+
+    <!-- Wahlkompass Karte -->
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Wahlkompass</p>
+        <h2>Wahlkompass-Ergebnis</h2>
+      </div>
+      <div class="card-body">
+        {wahlkompassData ? (
+          <>
+            <p><strong>Letzte Aktualisierung:</strong> {wahlkompassData.date || '–'}</p>
+            {wahlkompassData.responses && wahlkompassData.responses.length > 0 ? (
+              <>
+                <p><strong>Beantwortete Karten:</strong> {wahlkompassData.responses.length}</p>
+                <p><strong>Top 3 Übereinstimmungen:</strong></p>
+                <ul>
+                  {wahlkompassData.topMatches || []}.map((match, i) => (
+                    <li key={i}>{match}</li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p>Keine Daten vorhanden. Bitte den Wahlkompass besuchen und absolvieren.</p>
+            )}
+            {wahlkompassData && !wahlkompassData.responses ? (
+              <p><em>Keine Antworten gespeichert.</em></p>
+            ) : null}
+          </>
+        ) : (
+          <p>Keine Daten vorhanden. Der Wahlkompass hat noch keine Ergebnisse in Ihrem Browser gespeichert.</p>
+        )}
+      </div>
+    </div>
+
+    <!-- Swiper Karte -->
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Swiper</p>
+        <h2>Swiper-Ergebnis</h2>
+      </div>
+      <div class="card-body">
+        {swiperData ? (
+          <>
+            <p><strong>Letzte Aktualisierung:</strong> {swiperData.date || '–'}</p>
+            {swiperData.responses && swiperData.responses.length > 0 ? (
+              <>
+                <p><strong>Beantwortete Karten:</strong> {swiperData.responses.length}</p>
+                <p><strong>Top 3 Übereinstimmungen:</strong></p>
+                <ul>
+                  {swiperData.topMatches || []}.map((match, i) => (
+                    <li key={i}>{match}</li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p>Keine Daten vorhanden. Bitte den Swiper besuchen und absolvieren.</p>
+            )}
+            {swiperData && !swiperData.responses ? (
+              <p><em>Keine Antworten gespeichert.</em></p>
+            ) : null}
+          </>
+        ) : (
+          <p>Keine Daten vorhanden. Der Swiper hat noch keine Ergebnisse in Ihrem Browser gespeichert.</p>
+        )}
+      </div>
+    </div>
+
+    <!-- Aussagen-Check Karte -->
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Aussagen-Check</p>
+        <h2>Aussagen-Check-Ergebnis</h2>
+      </div>
+      <div class="card-body">
+        {aussagenData ? (
+          <>
+            <p><strong>Letzte Aktualisierung:</strong> {aussagenData.date || '–'}</p>
+            {aussagenData.responses && aussagenData.responses.length > 0 ? (
+              <>
+                <p><strong>Beantwortete Aussagen:</strong> {aussagenData.responses.length}</p>
+                <p><strong>Top 3 Übereinstimmungen:</strong></p>
+                <ul>
+                  {aussagenData.topMatches || []}.map((match, i) => (
+                    <li key={i}>{match}</li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p>Keine Daten vorhanden. Bitte den Aussagen-Check absolvieren.</p>
+            )}
+            {aussagenData && !aussagenData.responses ? (
+              <p><em>Keine Antworten gespeichert.</em></p>
+            ) : null}
+          </>
+        ) : (
+          <p>Keine Daten vorhanden. Der Aussagen-Check hat noch keine Ergebnisse in Ihrem Browser gespeichert.</p>
+        )}
+      </div>
+    </div>
+
+    <!-- Themenprofil über alle drei -->
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Themenprofil</p>
+        <h2>Ihr Themenprofil über alle drei Tools</h2>
+      </div>
+      <div class="card-body">
+        {/* Themen-Analysis basierend auf gespeicherten Daten */}
+        {wahlkompassData || swiperData || aussagenData ? (
+          <div class="themen-profil">
+            <h3>Überblick</h3>
+            <p>Ihr Profil basiert auf den jeweils verfügbaren Daten der drei Tools:</p>
+            <ul>
+              {wahlkompassData && wahlkompassData.responses ? (
+                <li><strong>Wahlkompass:</strong> {wahlkompassData.responses.length} beantwortete Karten</li>
+              ) : (
+                <li><strong>Wahlkompass:</strong> keine Daten</li>
+              )}
+              {swiperData && swiperData.responses ? (
+                <li><strong>Swiper:</strong> {swiperData.responses.length} beantwortete Karten</li>
+              ) : (
+                <li><strong>Swiper:</strong> keine Daten</li>
+              )}
+              {aussagenData && aussagenData.responses ? (
+                <li><strong>Aussagen-Check:</strong> {aussagenData.responses.length} beantwortete Aussagen</li>
+              ) : (
+                <li><strong>Aussagen-Check:</strong> keine Daten</li>
+              )}
+            </ul>
+            <p class="small-muted">Hinweis: Jedes Tool erfasst unterschiedliche politische Ausrichtungen. Es gibt keine Gesamtpunktzahl oder Wahlempfehlung. Die Ergebnisse dienen der selbst-reflexiven Auseinandersetzung mit politischen Themen.</p>
+          </div>
+        ) : (
+          <p>Keine Daten für ein Themenprofil verfügbar. Absolvieren Sie die drei Tools, um ein Profil zu erhalten.</p>
+        )}
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="card" style="border-top: none;">
+      <div class="card-head">
+        <p class="small muted">Aktionen</p>
+        <h2>Verwaltung</h2>
+      </div>
+      <div class="card-body">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button 
+            id="btn-loeschen" 
+            class="btn-secondary"
+            style="grid-column: 1 / -1;"
+          >
+            Alles löschen
+          </button>
+          <button 
+            id="btn-export" 
+            class="btn-primary"
+            style="grid-column: 1 / -1;"
+          >
+            Als Datei speichern
+          </button>
+        </div>
+        <br />
+        <div style="margin-top: 10px;">
+          <label style="display: block; margin-bottom: 4px;">Importieren:</label>
+          <input 
+            type="file" 
+            id="import-file" 
+            accept="application/json"
+            style="width: 100%;"
+          />
+          <small class="small-muted">JSON-Dateien der drei Tools (.json)</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <BrandLockup href="/" label="Abwägen – Startseite" variant="footer" lazy />
+        <p class="footer-mission">Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen.</p>
+        <p class="small muted footer-trustline">Ohne Werbung · Ohne Tracking · Open Source</p>
+      </div>
+      <nav class="footer-cols" aria-label="Information">
+        <div class="footer-col">
+          <p class="footer-head">Entdecken</p>
+          <a href="/brief/">Brief</a>
+          <a href="/wahlen/">Wahlen</a>
+          <a href="/parteien/">Parteien</a>
+          <a href="/argumente/">Argumente</a>
+          <a href="/wahlkompass/">Wahlkompass</a>
+          <a href="/swiper/">Swiper</a>
+          <a href="/aussagen/">Aussagen</a>
+          <a href="/profil/">Profil</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Mitmachen</p>
+          <a href="/wahlkompass/">Wahlkompass</a>
+          <a href="/swiper/">Swiper</a>
+          <a href="/aussagen/">Aussagen</a>
+          <a href="/versprechen/">Versprechen</a>
+          <a href="/vergleich/">Vergleich</a>
+        </div>
+      </nav>
+    </div>
+  </footer>
+
+  <script is:inline>
+    // Alles löschen Button
+    document.getElementById('btn-loeschen')?.addEventListener('click', () => {
+      if (confirm('Wollen Sie wirklich alle lokalen Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
+        localStorage.removeItem('wahlkompass-data');
+        localStorage.removeItem('swiper-data');
+        localStorage.removeItem('aussagen-data');
+        alert('Alle lokalen Daten wurden gelöscht.');
+        window.location.reload();
+      }
+    });
+
+    // Als Datei speichern Button
+    document.getElementById('btn-export')?.addEventListener('click', () => {
+      const data = {
+        wahlkompassData: loadLocalStorage('wahlkompass-data'),
+        swiperData: loadLocalStorage('swiper-data'),
+        aussagenData: loadLocalStorage('aussagen-data'),
+        exportedAt: new Date().toISOString()
+      };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'politix-profil-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Import funktionieren
+    document.getElementById('import-file')?.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          // Daten auf die drei Keys verteilen
+          if (data.wahlkompassData) saveLocalStorage('wahlkompass-data', data.wahlkompassData);
+          if (data.swiperData) saveLocalStorage('swiper-data', data.swiperData);
+          if (data.aussagenData) saveLocalStorage('aussagen-data', data.aussagenData);
+          alert('Daten erfolgreich importiert.');
+          window.location.reload();
+        } catch (err) {
+          alert('Fehler beim Parsen der JSON-Datei: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+  </script>
+</base>
