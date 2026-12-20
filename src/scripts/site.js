@@ -715,20 +715,60 @@ document.addEventListener('click', (e) => {
 
   const lang = (document.documentElement.lang || 'de').toLowerCase();
   const labels = {
-    de: { idle: 'Tippe, um zu suchen.', loading: 'Index wird geladen …', empty: 'Keine Treffer.', error: 'Suche konnte nicht geladen werden.', count: (n) => n + ' Treffer', hint: 'Strg+K' },
-    en: { idle: 'Type to search.', loading: 'Loading index…', empty: 'No results.', error: 'Search could not be loaded.', count: (n) => n + ' results', hint: 'Ctrl+K' },
-    fr: { idle: 'Tapez pour rechercher.', loading: "Chargement de l'index…", empty: 'Aucun résultat.', error: 'La recherche n’a pas pu être chargée.', count: (n) => n + ' résultats', hint: 'Ctrl+K' },
-    tr: { idle: 'Aramak için yazın.', loading: 'Dizin yükleniyor…', empty: 'Sonuç yok.', error: 'Arama yüklenemedi.', count: (n) => n + ' sonuç', hint: 'Ctrl+K' },
-    es: { idle: 'Escribe para buscar.', loading: 'Cargando índice…', empty: 'Sin resultados.', error: 'No se pudo cargar la búsqueda.', count: (n) => n + ' resultados', hint: 'Ctrl+K' },
-    it: { idle: 'Digita per cercare.', loading: 'Caricamento indice…', empty: 'Nessun risultato.', error: 'Impossibile caricare la ricerca.', count: (n) => n + ' risultati', hint: 'Ctrl+K' },
-    pl: { idle: 'Wpisz, aby wyszukać.', loading: 'Ładowanie indeksu…', empty: 'Brak wyników.', error: 'Nie udało się wczytać wyszukiwania.', count: (n) => n + ' wyników', hint: 'Ctrl+K' },
+    de: { idle: 'Tippe, um zu suchen.', loading: 'Index wird geladen …', empty: 'Keine Treffer.', error: 'Suche konnte nicht geladen werden.', count: (n) => n + (n === 1 ? ' Treffer' : ' Treffer'), hint: 'Strg+K', examples: 'Beispiele', suggestions: 'Vorschläge', groups: {brief:'Brief', party:'Parteien', argument:'Argumente', election:'Wahlen', page:'Seiten'} },
+    en: { idle: 'Type to search.', loading: 'Loading index…', empty: 'No results.', error: 'Search could not be loaded.', count: (n) => n + (n === 1 ? ' result' : ' results'), hint: 'Ctrl+K', examples: 'Examples', suggestions: 'Suggestions', groups: {brief:'Brief', party:'Parties', argument:'Arguments', election:'Elections', page:'Pages'} },
+    fr: { idle: 'Tapez pour rechercher.', loading: "Chargement de l'index…", empty: 'Aucun résultat.', error: 'La recherche n’a pas pu être chargée.', count: (n) => n + (n === 1 ? ' résultat' : ' résultats'), hint: 'Ctrl+K', examples: 'Exemples', suggestions: 'Suggestions', groups: {brief:'Brief', party:'Partis', argument:'Arguments', election:'Élections', page:'Pages'} },
+    tr: { idle: 'Aramak için yazın.', loading: 'Dizin yükleniyor…', empty: 'Sonuç yok.', error: 'Arama yüklenemedi.', count: (n) => n + ' sonuç', hint: 'Ctrl+K', examples: 'Örnekler', suggestions: 'Öneriler', groups: {brief:'Brief', party:'Partiler', argument:'Argümanlar', election:'Seçimler', page:'Sayfalar'} },
+    es: { idle: 'Escribe para buscar.', loading: 'Cargando índice…', empty: 'Sin resultados.', error: 'No se pudo cargar la búsqueda.', count: (n) => n + (n === 1 ? ' resultado' : ' resultados'), hint: 'Ctrl+K', examples: 'Ejemplos', suggestions: 'Sugerencias', groups: {brief:'Brief', party:'Partidos', argument:'Argumentos', election:'Elecciones', page:'Páginas'} },
+    it: { idle: 'Digita per cercare.', loading: 'Caricamento indice…', empty: 'Nessun risultato.', error: 'Impossibile caricare la ricerca.', count: (n) => n + (n === 1 ? ' risultato' : ' risultati'), hint: 'Ctrl+K', examples: 'Esempi', suggestions: 'Suggerimenti', groups: {brief:'Brief', party:'Partiti', argument:'Argomenti', election:'Elezioni', page:'Pagine'} },
+    pl: { idle: 'Wpisz, aby wyszukać.', loading: 'Ładowanie indeksu…', empty: 'Brak wyników.', error: 'Nie udało się wczytać wyszukiwania.', count: (n) => n + (n === 1 ? ' wynik' : ' wyników'), hint: 'Ctrl+K', examples: 'Przykłady', suggestions: 'Sugestie', groups: {brief:'Brief', party:'Partie', argument:'Argumenty', election:'Wybory', page:'Strony'} },
+    pt: { idle: 'Escreva para pesquisar.', loading: 'A carregar índice…', empty: 'Sem resultados.', error: 'Não foi possível carregar a pesquisa.', count: (n) => n + (n === 1 ? ' resultado' : ' resultados'), hint: 'Ctrl+K', examples: 'Exemplos', suggestions: 'Sugestões', groups: {brief:'Brief', party:'Partidos', argument:'Argumentos', election:'Eleições', page:'Páginas'} },
   };
   const t = labels[lang] || labels.en;
   let data = null;
   let loading = null;
+  let activeIndex = -1;
 
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const normalize = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normalize = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function iconFor(kind) {
+    const icons = {
+      brief: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg>',
+      party: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+      argument: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>',
+      election: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg>',
+      page: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg>'
+    };
+    return icons[kind] || icons.page;
+  }
+
+  function highlight(text, terms) {
+    const raw = String(text || '');
+    if (!terms.length) return esc(raw);
+    let out = '';
+    let i = 0;
+    while (i < raw.length) {
+      let matchedLen = 0;
+      for (const term of terms) {
+        if (!term) continue;
+        const restNorm = normalize(raw.slice(i));
+        if (restNorm.startsWith(term)) { matchedLen = term.length; break; }
+      }
+      if (matchedLen > 0) {
+        let j = i;
+        let acc = '';
+        while (j < raw.length && normalize(raw.slice(i, j + 1)).length < matchedLen) j++;
+        j = Math.min(raw.length, j + 1);
+        out += '<mark class="search-mark">' + esc(raw.slice(i, j)) + '</mark>';
+        i = j;
+      } else {
+        out += esc(raw[i]);
+        i += 1;
+      }
+    }
+    return out;
+  }
 
   async function ensureData() {
     if (data) return data;
@@ -742,78 +782,145 @@ document.addEventListener('click', (e) => {
     return loading;
   }
 
-  function render(items, q) {
+  function groupOrder(kind) {
+    const order = { brief: 0, party: 1, argument: 2, election: 3, page: 4 };
+    return order[kind] ?? 9;
+  }
+  function groupLabel(kind) {
+    return (t.groups && t.groups[kind]) || kind || '';
+  }
+
+  function render(items, q, terms) {
     results.innerHTML = '';
-    if (!q) { meta.textContent = t.idle; return; }
+    results.scrollTop = 0;
+    activeIndex = -1;
+    const query = String(q || '').trim();
+    if (!query) {
+      meta.textContent = t.idle;
+      renderExamples();
+      return;
+    }
     if (!items.length) {
       meta.textContent = t.empty;
       const li = document.createElement('li');
-      li.className = 'search-empty';
-      li.textContent = t.empty;
+      li.className = 'search-empty-state';
+      li.innerHTML = '<p class="search-empty-title"></p><p class="search-empty-sub"></p>';
+      li.querySelector('.search-empty-title').textContent = t.empty;
+      li.querySelector('.search-empty-sub').textContent = t.suggestions + ':';
       results.appendChild(li);
-      // suggestions
-      const sugg = (data || []).filter((it) => (it.lang||'de') === lang).slice(0, 4);
-      if (sugg.length) {
-        const head = document.createElement('li');
-        head.className = 'search-empty';
-        head.style.opacity = '0.75';
-        head.textContent = (lang==='de'?'Vorschläge:':lang==='fr'?'Suggestions :':lang==='tr'?'Öneriler:':lang==='es'?'Sugerencias:':lang==='it'?'Suggerimenti:':lang==='pl'?'Sugestie:':'Suggestions:');
-        results.appendChild(head);
-        for (const item of sugg) {
-          const li2 = document.createElement('li');
-          li2.className = 'search-item';
-          const a = document.createElement('a');
-          a.className = 'search-link';
-          a.href = item.u;
-          a.innerHTML = '<span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
-          a.querySelector('.search-item-title').textContent = item.t || '';
-          a.querySelector('.search-item-desc').textContent = item.d || '';
-          a.querySelector('.search-kind').textContent = item.kl || item.k || '';
-          li2.appendChild(a);
-          results.appendChild(li2);
-        }
+      const sugg = (data || []).filter((it) => (it.lang || 'de') === lang).slice(0, 5);
+      for (const item of sugg) {
+        results.appendChild(renderItem(item, []));
       }
       return;
     }
     meta.textContent = t.count(items.length);
+    const groups = new Map();
+    for (const item of items.slice(0, 28)) {
+      const k = item.k || 'page';
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(item);
+    }
+    const sortedKinds = Array.from(groups.keys()).sort((a,b) => groupOrder(a) - groupOrder(b));
     const frag = document.createDocumentFragment();
-    for (const item of items.slice(0, 24)) {
+    for (const kind of sortedKinds) {
+      const head = document.createElement('li');
+      head.className = 'search-group-head';
+      head.setAttribute('aria-hidden', 'true');
+      head.textContent = groupLabel(kind);
+      frag.appendChild(head);
+      for (const item of groups.get(kind)) {
+        frag.appendChild(renderItem(item, terms));
+      }
+    }
+    results.appendChild(frag);
+  }
+
+  function renderItem(item, terms) {
+    const li = document.createElement('li');
+    li.className = 'search-item';
+    li.setAttribute('role', 'option');
+    const a = document.createElement('a');
+    a.className = 'search-link search-link-rich';
+    a.href = item.u;
+    a.innerHTML = '<span class="search-item-icon"></span><span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
+    a.querySelector('.search-item-icon').innerHTML = iconFor(item.k || 'page');
+    a.querySelector('.search-item-title').innerHTML = highlight(item.t || '', terms);
+    a.querySelector('.search-item-desc').innerHTML = highlight(item.d || '', terms);
+    a.querySelector('.search-kind').textContent = item.kl || groupLabel(item.k || 'page') || '';
+    li.appendChild(a);
+    return li;
+  }
+
+  function renderExamples() {
+    const examples = {
+      de: ['Mindestlohn', 'CDU/CSU', 'Energie', 'Landtagswahl', 'Swiper'],
+      en: ['Minimum wage', 'CDU/CSU', 'Energy', 'Election', 'Swiper'],
+      fr: ['Salaire minimum', 'CDU/CSU', 'Énergie', 'Élection', 'Swiper'],
+      tr: ['Asgari ücret', 'CDU/CSU', 'Enerji', 'Seçim', 'Swiper'],
+      es: ['Salario mínimo', 'CDU/CSU', 'Energía', 'Elecciones', 'Swiper'],
+      it: ['Salario minimo', 'CDU/CSU', 'Energia', 'Elezioni', 'Swiper'],
+      pl: ['Płaca minimalna', 'CDU/CSU', 'Energia', 'Wybory', 'Swiper'],
+      pt: ['Salário mínimo', 'CDU/CSU', 'Energia', 'Eleições', 'Swiper'],
+    };
+    const list = examples[lang] || examples.en;
+    const frag = document.createDocumentFragment();
+    const head = document.createElement('li');
+    head.className = 'search-group-head';
+    head.textContent = t.examples;
+    frag.appendChild(head);
+    for (const q of list) {
       const li = document.createElement('li');
       li.className = 'search-item';
-      li.setAttribute('role', 'option');
-      const a = document.createElement('a');
-      a.className = 'search-link';
-      a.href = item.u;
-      a.innerHTML = '<span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
-      a.querySelector('.search-item-title').textContent = item.t || '';
-      a.querySelector('.search-item-desc').textContent = item.d || '';
-      a.querySelector('.search-kind').textContent = item.kl || item.k || '';
-      li.appendChild(a);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'search-link search-link-rich search-example';
+      b.innerHTML = '<span class="search-item-icon"></span><span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
+      b.querySelector('.search-item-icon').innerHTML = iconFor('page');
+      b.querySelector('.search-item-title').textContent = q;
+      b.querySelector('.search-item-desc').textContent = '';
+      b.querySelector('.search-kind').textContent = '↵';
+      b.addEventListener('click', () => { input.value = q; if (data) runSearch(q); input.focus(); });
+      li.appendChild(b);
       frag.appendChild(li);
     }
     results.appendChild(frag);
   }
 
-  function search(q) {
+  function runSearch(q) {
     const nq = normalize(q).trim();
-    if (!nq) { render([], ''); return; }
-    const terms = nq.split(/s+/).filter(Boolean);
-    const pool = (data || []).filter((e) => e.l === lang);
+    if (!nq) { render([], '', []); return; }
+    const terms = nq.split(/\s+/).filter(Boolean);
+    const pool = (data || []).filter((e) => (e.l || 'de') === lang);
     const scored = [];
     for (const item of pool) {
-      const hay = normalize(item.x || (item.t + ' ' + item.d));
+      const hay = normalize(item.x || ((item.t || '') + ' ' + (item.d || '')));
       let ok = true;
       let score = 0;
       for (const term of terms) {
         const idx = hay.indexOf(term);
         if (idx === -1) { ok = false; break; }
         score += idx === 0 ? 8 : 2;
-        if (normalize(item.t).includes(term)) score += 6;
+        if (normalize(item.t || '').includes(term)) score += 6;
       }
       if (ok) scored.push({ item, score });
     }
-    scored.sort((a,b) => b.score - a.score || String(a.item.t).localeCompare(String(b.item.t)));
-    render(scored.map(s => s.item), nq);
+    scored.sort((a,b) => b.score - a.score || String(a.item.t || '').localeCompare(String(b.item.t || '')));
+    render(scored.map(s => s.item), nq, terms);
+  }
+
+  function visibleLinks() {
+    return Array.from(results.querySelectorAll('.search-link'));
+  }
+  function setActive(index) {
+    const links = visibleLinks();
+    activeIndex = index;
+    links.forEach((a, i) => {
+      const on = i === activeIndex;
+      a.classList.toggle('is-active', on);
+      a.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) a.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   async function openDialog() {
@@ -828,7 +935,7 @@ document.addEventListener('click', (e) => {
     }
     meta.textContent = t.idle;
     input.focus();
-    if (input.value.trim()) search(input.value);
+    if (input.value.trim()) runSearch(input.value); else render([], '', []);
   }
 
   function closeDialog() {
@@ -839,28 +946,22 @@ document.addEventListener('click', (e) => {
 
   toggle.addEventListener('click', () => { void openDialog(); });
   closeBtn?.addEventListener('click', closeDialog);
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) closeDialog();
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); });
+  input.addEventListener('input', () => { if (!data) return; runSearch(input.value); });
+
+  input.addEventListener('keydown', (e) => {
+    const links = visibleLinks();
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (links.length) setActive(Math.min(activeIndex + 1, links.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (links.length) setActive(Math.max(activeIndex - 1, 0)); }
+    else if (e.key === 'Enter') {
+      if (activeIndex >= 0 && links[activeIndex]) {
+        e.preventDefault();
+        const href = links[activeIndex].getAttribute('href');
+        if (href) { closeDialog(); window.location.href = href; }
+        else links[activeIndex].click();
+      }
+    } else if (e.key === 'Escape') { closeDialog(); }
   });
-  input.addEventListener('input', () => {
-    if (!data) return;
-    search(input.value);
-  });
-
-  const HISTORY_KEY = 'abwaegen-search-history';
-  function readHistory(){ try { const v = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(v) ? v.filter(x=>typeof x==='string').slice(0,5) : []; } catch { return []; } }
-  function saveHistory(q){ const v = String(q||'').trim(); if(!v) return; const next = [v, ...readHistory().filter(x=>x.toLowerCase()!==v.toLowerCase())].slice(0,5); try { localStorage.setItem(HISTORY_KEY, JSON.stringify(next)); } catch {} }
-  function renderHistory(){ const items = readHistory(); results.innerHTML=''; if(!items.length){ meta.textContent = t.idle; return; } meta.textContent = t.idle; const frag=document.createDocumentFragment(); for(const q of items){ const li=document.createElement('li'); li.className='search-item'; const b=document.createElement('button'); b.type='button'; b.className='search-link'; b.style.width='100%'; b.style.textAlign='left'; b.style.background='transparent'; b.style.border='0'; b.style.cursor='pointer'; b.textContent=q; b.addEventListener('click', ()=>{ input.value=q; if(data) search(q); }); li.appendChild(b); frag.appendChild(li);} results.appendChild(frag); }
-
-  const _openDialog = openDialog;
-  openDialog = async function(){
-    if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); } else { dialog.setAttribute('open',''); }
-    try { await ensureData(); } catch { meta.textContent = t.error; return; }
-    input.focus();
-    if (input.value.trim()) search(input.value); else renderHistory();
-  };
-
-  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') saveHistory(input.value); });
 
   document.addEventListener('keydown', (e) => {
     const key = String(e.key || '').toLowerCase();
@@ -870,76 +971,47 @@ document.addEventListener('click', (e) => {
       else void openDialog();
       return;
     }
+    if (key === 'escape' && dialog.open) { closeDialog(); return; }
     if (key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
-      const editable = document.activeElement && (document.activeElement.isContentEditable || tag === 'input' || tag === 'textarea' || tag === 'select');
-      if (!editable && !dialog.open) { e.preventDefault(); void openDialog(); }
+      const tag = ((e.target && e.target.tagName) || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+      e.preventDefault();
+      void openDialog();
     }
   });
 })();
 
-// Back to top button
-(() => {
-  const btn = document.getElementById('back-to-top-fab');
-  if (!btn) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const toggle = () => {
-    const show = window.scrollY > 400;
-    btn.classList.toggle('is-visible', show);
-    btn.setAttribute('aria-hidden', String(!show));
-    btn.tabIndex = show ? 0 : -1;
-  };
-  window.addEventListener('scroll', toggle, { passive: true });
-  window.addEventListener('resize', toggle);
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    const main = document.getElementById('main');
-    if (main) main.focus?.({ preventScroll: true });
-  });
-  toggle();
-})();
-
-// Prefetch main navigation targets on intent/idle (same-origin only, no tracking).
+// Prefetch internal pages on intent
 (() => {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (conn && (conn.saveData || /2g/.test(String(conn.effectiveType || '')))) return;
-
   const seen = new Set();
-  const selector = '.primary-nav a[href^="/"], .hero-quicklinks a[href^="/"]';
   const toUrl = (a) => {
     try {
-      const url = new URL(a.getAttribute('href') || '', location.origin);
+      const url = new URL(a.getAttribute('href') || '', location.href);
       if (url.origin !== location.origin) return null;
       if (url.pathname === location.pathname) return null;
-      url.hash = '';
-      url.search = '';
-      return url.toString();
-    } catch {
-      return null;
-    }
+      return url.pathname + url.search;
+    } catch { return null; }
   };
-
   const prefetch = (href) => {
     if (!href || seen.has(href)) return;
     seen.add(href);
     const link = document.createElement('link');
     link.rel = 'prefetch';
-    link.as = 'document';
     link.href = href;
+    link.as = 'document';
     document.head.appendChild(link);
   };
-
+  const idle = (fn) => ('requestIdleCallback' in window) ? window.requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 200);
   document.addEventListener('pointerover', (e) => {
-    const a = e.target.closest?.(selector);
+    const a = e.target?.closest?.('.primary-nav a[href^="/"], .hero-quicklinks a[href^="/"], .bento-card[href^="/"]');
     if (a) prefetch(toUrl(a));
   }, { passive: true });
-
   document.addEventListener('focusin', (e) => {
-    const a = e.target.closest?.(selector);
+    const a = e.target?.closest?.('.primary-nav a[href^="/"], .hero-quicklinks a[href^="/"], .bento-card[href^="/"]');
     if (a) prefetch(toUrl(a));
   });
-
-  const idle = window.requestIdleCallback || ((cb) => setTimeout(() => cb({ timeRemaining: () => 1 }), 1200));
   idle(() => {
     Array.from(document.querySelectorAll('.primary-nav a[href^="/"]'))
       .map(toUrl)
