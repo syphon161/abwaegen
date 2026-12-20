@@ -90,15 +90,30 @@ for (const p of readJson('src/data/parties.json')) {
   const short = norm(p.short || '');
   const overview = clip(p.overview || '');
   for (const lang of langs) {
+    const base = sectionPath.parties[lang] || '/parteien/';
     entries.push({
       t: short ? `${name} (${short})` : name,
       d: overview,
-      u: sectionPath.parties[lang],
+      u: base,
       k: 'party',
       kl: kindLabel.party[lang],
       l: lang,
       x: norm([name, short, overview].join(' ')).toLowerCase()
     });
+    // individual party page (DE has detail pages; others may resolve to DE route)
+    const slug = norm(p.id || p.slug || '').toLowerCase();
+    if (slug) {
+      const detailUrl = lang === 'de' ? `/parteien/${slug}/` : `${base}${slug}/`;
+      entries.push({
+        t: short ? `${short} – Profil` : `${name} – Profil`,
+        d: overview || (lang==='de' ? `Profil, Programm und Bilanz von ${name}.` : `Profile and program overview for ${name}.`),
+        u: detailUrl,
+        k: 'party',
+        kl: kindLabel.party[lang],
+        l: lang,
+        x: norm([name, short, overview, 'profil programm bilanz partei party'].join(' ')).toLowerCase()
+      });
+    }
   }
 }
 
