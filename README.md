@@ -4,7 +4,7 @@
 </picture>
 
 # Abwägen
-why did ts get nuked? will get fixed soon...
+
 ## Datenquellen (Taten / Abstimmungen)
 
 - **abgeordnetenwatch.de API v2** (offen, kostenlos, kein API-Key): https://www.abgeordnetenwatch.de/api/v2  
