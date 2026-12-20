@@ -40,7 +40,7 @@ const TRANSLATED_PAGE_FILES = [
   ["brief.astro", "brief.astro"],
   ["wahlen.astro", "elections.astro"],
   ["parteien.astro", "parties.astro"],
-  ["argumente.astro", "arguments.astro"],
+  ["argumente/index.astro", "arguments.astro"],
   ["wahlkompass/index.astro", "compass.astro"],
   ["barrierefreiheit.astro", "accessibility.astro"],
   ["datenschutz.astro", "privacy.astro"],
