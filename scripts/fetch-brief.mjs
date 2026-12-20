@@ -176,6 +176,7 @@ async function main() {
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
   // Rebuild day-based storage (data/brief/YYYY-MM-DD.json + index.json) and compat src/data/brief.json
+  process.env.BRIEF_UPDATED_NOW = '1';
   try {
     const { execSync } = await import('node:child_process');
     execSync('node scripts/build-brief-storage.mjs', { cwd: ROOT, stdio: 'inherit' });

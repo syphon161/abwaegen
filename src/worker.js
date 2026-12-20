@@ -13,7 +13,7 @@
 
 import { FEEDS, fetchFeed, summarizeItem } from './lib/brief-core.mjs';
 
-const DEFAULT_REPO = "syphon161/politix";
+const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";
 
 const SECURITY_HEADERS = {

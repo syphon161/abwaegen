@@ -32,6 +32,12 @@ for (const day of pageDays) {
   g.days.push(day);
 }
 const latest = days[0]?.date || null;
+const updatedAt = indexData?.meta?.updatedAt || null;
+const updatedAtDate = updatedAt ? new Date(updatedAt) : null;
+const updatedAtFmt = updatedAtDate && !Number.isNaN(updatedAtDate.getTime())
+  ? updatedAtDate.toLocaleString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Berlin' }) + ' Uhr'
+  : (indexData?.meta?.generatedAt ? fmt(indexData.meta.generatedAt) : (latest ? fmt(latest) : null));
+const stale = updatedAtDate && !Number.isNaN(updatedAtDate.getTime()) ? ((Date.now() - updatedAtDate.getTime()) > 36 * 60 * 60 * 1000) : false;
 ---
 <Base title="Der Brief - Abwägen" description="Täglich wichtig: Was passiert ist, warum es relevant ist, mit Quelle." active="brief">
   <section class="page-hero">
@@ -39,7 +45,8 @@ const latest = days[0]?.date || null;
     <h1>Der Brief.<br>Kurz. Belegt. Einordnen.</h1>
     <p class="dek">Pro Tag eine Übersicht: Was war die wichtigste Meldung, und was gab es sonst? Klick auf einen Tag öffnet alle Einträge.</p>
     <div class="page-meta">
-      {latest ? <span class="badge">Stand: {fmt(latest)}</span> : null}
+      {updatedAtFmt ? <span class:list={["badge", stale ? "warn" : ""]}>Stand: {updatedAtFmt}</span> : null}
+      {stale ? <span class="badge warn">Daten älter als 36 Stunden</span> : null}
       <span class="badge">{days.length} Tage</span>
       <a class="badge" href="/brief/feed.xml">RSS</a>
     </div>
