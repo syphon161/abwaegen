@@ -225,7 +225,9 @@ const factions = Object.keys(factionMeta);
           + '</div>';
       }).join('');
       factionsEl.innerHTML = rows || '<p class="small muted">Keine Fraktionsdaten.</p>';
-      $('sw-result').textContent = 'Abstimmungsergebnis (gesamt): ' + (c.result || '—') + '.';
+      const fsSrc = c.factionsSource || c.source;
+      const srcHtml = fsSrc?.url ? ' Quelle: <a class="inline" href="'+esc(fsSrc.url)+'" target="_blank" rel="noopener noreferrer">'+esc(fsSrc.label||'Quelle')+'</a>' + (fsSrc.date ? ' ('+esc(fmtDate(fsSrc.date))+')' : '') + '.' : '';
+      $('sw-result').innerHTML = 'Abstimmungsergebnis (gesamt): ' + esc(c.result || '—') + '.' + srcHtml;
     }
 
     function animateOut(direction) {
