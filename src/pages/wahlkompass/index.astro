@@ -105,6 +105,13 @@ const allParties = compass.parties;
     const modes = Array.isArray(compass.modes) ? compass.modes : [{id:'kurz',label:'Kurz',count:allQuestions.length,description:''}];
     const partyColors = {"cdu-csu":"#1f2937","spd":"#c0392b","gruene":"#2f855a","fdp":"#c9a227","linke":"#a23b72","afd":"#3b6ea5","bsw":"#7a4a2f","fw":"#d97706","volt":"#6d28d9","mlpd":"#b91c1c","oedp":"#e07a1f","tierschutzpartei":"#4b7f52","die-partei":"#7c3aed","die-heimat":"#6b7280","pdh":"#b45309"};
     function pColor(id){ return partyColors[id] || '#6b7280'; }
+    const partyLogos = {"spd":"/parteien/spd.svg","gruene":"/parteien/gruene.svg","fdp":"/parteien/fdp.svg","linke":"/parteien/linke.svg","afd":"/parteien/afd.svg","bsw":"/parteien/bsw.svg","freie-waehler":"/parteien/freie-waehler.svg","volt":"/parteien/volt.svg","tierschutzpartei":"/parteien/tierschutzpartei.svg","piraten":"/parteien/piraten.svg","dkp":"/parteien/dkp.svg"};
+    const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
+    function pMark(id,name){
+      const logo = partyLogos[id];
+      if (logo) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
+      return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(partyMonos[id] || (name||"").slice(0,4).toUpperCase()) + '</span></span>';
+    }
     let activeMode = modes[0]?.id || 'kurz';
     function modeDef(id){ return modes.find(m=>m.id===id) || modes[0]; }
     function activeQuestions(){ const m=modeDef(activeMode); const n=Math.max(1, Math.min(allQuestions.length, Number(m?.count || allQuestions.length))); return allQuestions.slice(0,n); }
@@ -186,7 +193,9 @@ const allParties = compass.parties;
         return `
         <div class="card compass-result-card">
           <div class="compass-result-head">
-            <div><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div>
+            <div style="display:flex;align-items:center;gap:10px;">${pMark(s.id, s.name)}<div><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
+            <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + '% Übereinstimmung' : 'Nicht vergleichbar'}</span>
+          </div>
             <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + '% Übereinstimmung' : 'Nicht vergleichbar'}</span>
           </div>
           <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>

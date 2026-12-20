@@ -3,9 +3,14 @@ import Base from "../layouts/Base.astro";
 import parties from "../data/parties.json";
 import programmeSummary from "../../data/programme-zusammenfassung.json";
 import btw from "../data/btw2025.json";
+import logos from "../data/logos.json";
 
 const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));
 const byId = Object.fromEntries((programmeSummary?.parties || []).map((p) => [p.id, p]));
+
+const MONO = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
+const logoFor = (id) => { const e = (logos||[]).find(l=>l.id===id); return e && e.status==='ok' && e.file ? e.file : null; };
+const monoFor = (p) => MONO[p.id] || (p.short||p.name||'').trim().slice(0,4).toUpperCase();
 
 function btwNational(id) {
   if (id === "cdu-csu") return typeof btw.national?.["CDU/CSU"] === "number" ? btw.national["CDU/CSU"] : null;
@@ -37,6 +42,8 @@ const payload = parties.map((p) => {
     id: p.id,
     name: p.name,
     short: p.short || p.name,
+    monogram: monoFor(p),
+    logo: logoFor(p.id),
     overview: p.overview || "",
     btw2025: btwNational(p.id),
     programTitle: prog.programTitle || p.program || null,
@@ -67,7 +74,9 @@ const payload = parties.map((p) => {
         <div class="compare-chips" id="compare-chips" aria-label="Parteien auswählen">
           {payload.map((p) => (
             <button type="button" class="compare-chip" data-party={p.id} aria-pressed="false">
-              <span class="compare-chip-mono" aria-hidden="true">{(p.short || p.name).slice(0,4).toUpperCase()}</span>
+              <span class="party-logo party-logo--sm" aria-hidden="true">
+                {p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" class="party-logo-img" /> : <span class="party-logo-text">{p.monogram}</span>}
+              </span>
               <span>{p.short || p.name}</span>
             </button>
           ))}
@@ -166,7 +175,12 @@ const payload = parties.map((p) => {
       }
       table.hidden = false; empty.hidden = true;
       const cols = selected.map(id => byId[id]).filter(Boolean);
-      thead.innerHTML = '<tr><th scope="col" class="compare-rowhead">Zeile</th>' + cols.map(p => `<th scope="col"><div class="compare-colhead"><span class="compare-chip-mono" aria-hidden="true">${esc((p.short||p.name).slice(0,4).toUpperCase())}</span><div><strong>${esc(p.name)}</strong><div class="small muted">BTW 2025: ${esc(fmtPct(p.btw2025))}</div></div></div></th>`).join('') + '</tr>';
+      thead.innerHTML = '<tr><th scope="col" class="compare-rowhead">Zeile</th>' + cols.map(p => {
+        const mark = p.logo
+          ? '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(p.logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>'
+          : '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(p.monogram || (p.short||p.name).slice(0,4).toUpperCase()) + '</span></span>';
+        return '<th scope="col"><div class="compare-colhead">' + mark + '<div><strong>' + esc(p.name) + '</strong><div class="small muted">BTW 2025: ' + esc(fmtPct(p.btw2025)) + '</div></div></div></th>';
+      }).join('') + '</tr>';
       const rows = [
         { key:'position', label:'Position (Auszug)' },
         { key:'finance', label:'Finanzierbarkeit', highlight:true },

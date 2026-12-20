@@ -4,6 +4,7 @@ import parties from "../data/parties.json";
 import btw from "../data/btw2025.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import regierungen from "../data/taten/regierungsbeteiligungen.json";
+import PartyLogo from "../components/PartyLogo.astro";
 
 const btwLabel = (id) => {
   const national = btw.national || {};
@@ -123,7 +124,7 @@ const others = enriched.filter(p => !p._bundestag).sort(byName);
         {inBundestag.map((p) => (
           <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
             <div class="party-card-top">
-              <span class="party-logo" aria-hidden="true"><span class="party-logo-text">{monogram(p)}</span></span>
+              <PartyLogo partyId={p.id} name={p.name} short={p.short} />
               <span class="party-card-arrow" aria-hidden="true">
                 <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
@@ -150,7 +151,7 @@ const others = enriched.filter(p => !p._bundestag).sort(byName);
         {others.map((p) => (
           <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
             <div class="party-card-top">
-              <span class="party-logo" aria-hidden="true"><span class="party-logo-text">{monogram(p)}</span></span>
+              <PartyLogo partyId={p.id} name={p.name} short={p.short} />
               <span class="party-card-arrow" aria-hidden="true">
                 <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
