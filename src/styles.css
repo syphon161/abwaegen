@@ -1019,3 +1019,7 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .theme-swatch-dot{width:16px;height:16px;border-radius:999px;border:1px solid rgba(0,0,0,.18)}
 .theme-swatch-name{line-height:1.2}
 
+.badge.danger{color:color-mix(in srgb,#b3261e 72%,var(--color-text));border-color:color-mix(in srgb,#b3261e 42%,var(--color-border));background:color-mix(in srgb,#b3261e 7%,transparent)}
+.compass-result-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.compass-result-bar.is-unreliable span{opacity:.45}
+
