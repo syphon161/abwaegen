@@ -44,14 +44,13 @@ const stale = updatedAtDate && !Number.isNaN(updatedAtDate.getTime()) ? ((Date.n
     <p class="kicker">Täglich</p>
     <h1>Der Brief.<br>Kurz. Belegt. Einordnen.</h1>
     <p class="dek">Pro Tag eine Übersicht: Was war die wichtigste Meldung, und was gab es sonst? Klick auf einen Tag öffnet alle Einträge.</p>
-    <div class="page-meta">
+    <div class="page-meta brief-meta">
       {stale ? (
-        <span class="badge warn large">⚠ Stand: {updatedAtFmt}</span>
-        <span class="badge warn">Daten älter als 36 Stunden</span>
-      ) : updatedAtFmt ? <span class="badge">Stand: {updatedAtFmt}</span> : null}
-      {stale && <p class="small muted">Die Brief-Daten wurden zuletzt vor mehr als 36 Stunden aktualisiert. Neue Eintragungen folgen im morgendlichen Cron-Lauf (04:17 UTC / 05:17 MEZ).</p>}
-      <span class="badge">{days.length} Tage</span>
-      <a class="badge" href="/brief/feed.xml">RSS</a>
+        <span class="badge warn brief-stand"><span aria-hidden="true">⚠</span> Datenstand: {updatedAtFmt}</span>
+      ) : updatedAtFmt ? <span class="badge brief-stand">Stand: {updatedAtFmt}</span> : null}
+      <span class="badge brief-count">{days.length} Tage</span>
+      <a class="badge brief-rss" href="/brief/feed.xml">RSS</a>
+      {stale && <p class="small muted brief-stale-note">Die Brief-Daten wurden zuletzt vor mehr als 36 Stunden aktualisiert. Neue Eintragungen folgen im morgendlichen Cron-Lauf (04:17 UTC / 05:17 MEZ).</p>}
     </div>
   </section>
 
@@ -102,3 +101,37 @@ const stale = updatedAtDate && !Number.isNaN(updatedAtDate.getTime()) ? ((Date.n
     )}
   </section>
 </Base>
+
+<style>
+  .brief-meta {
+    align-items: center;
+  }
+  /* Feine, rechteckige Tags statt vollständig runder Pillen. */
+  .brief-meta .badge {
+    border-radius: 4px !important;
+    padding: 2px 8px;
+    font-size: 0.71rem;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+  }
+  .brief-meta .badge.warn {
+    background: color-mix(in srgb, var(--color-warn) 7%, transparent);
+    border-color: color-mix(in srgb, var(--color-warn) 38%, var(--color-border));
+    font-weight: 500;
+  }
+  .brief-meta .brief-stand {
+    font-variant-numeric: tabular-nums;
+  }
+  .brief-meta .brief-count,
+  .brief-meta .brief-rss {
+    color: var(--color-text-muted);
+  }
+  .brief-meta .brief-rss:hover {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .brief-stale-note {
+    flex-basis: 100%;
+    margin: 0;
+  }
+</style>
