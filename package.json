@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "test": "node scripts/validate-data.mjs && node scripts/check-encoding.mjs && node scripts/test-compass-score.mjs && node scripts/test-argument-check.mjs && node scripts/check-contrast.mjs && node scripts/check-locale-parity.mjs && node scripts/validate-sync.mjs",
     "audit:security": "node scripts/audit-security.mjs",
+    "hooks:install": "node scripts/install-hooks.mjs",
     "lint:neutrality": "node scripts/lint-neutrality.mjs",
     "report:neutrality": "node scripts/report-neutrality.mjs",
     "fetch:brief": "node scripts/fetch-brief.mjs",
