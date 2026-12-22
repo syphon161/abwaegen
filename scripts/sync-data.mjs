@@ -9,6 +9,8 @@ const DATA_DIR = path.join(ROOT, 'data');
 // These are the files that exist in both directories and need to be kept in sync
 const SYNC_FILES = [
   'brief.json',
+  'dawum-surveys.json',
+  'landtagsseiten.json',
   'swiper.json',
   'sources.json',
   'landtagswahlen.json',
@@ -21,7 +23,6 @@ const SYNC_FILES = [
   'btw2025-wahlkreise.json',
   'compass.json',
   'germany-map.json',
-  'germany-states.geojson',
   'landesparteien.json',
   'parties.json',
   'parties-missing.json',
@@ -52,17 +53,17 @@ function copyFile(src, dest) {
   console.log(`  Synced: ${path.relative(ROOT, src)} -> ${path.relative(ROOT, dest)}`);
 }
 
-// Remove files in data/ that are not in the sync list (old/duplicate files)
-function cleanDataDir() {
+// Listet Dateien in data/ auf, die nicht vom Sync verwaltet werden.
+// Sie werden NICHT automatisch gelöscht: darunter sind generierte Artefakte
+// (z. B. programme-zusammenfassung.json, bias-woerter.json) und lokale Daten.
+function reportUnmanagedFiles() {
   const dataFiles = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.json') || f.endsWith('.csv') || f.endsWith('.geojson'));
   const syncSet = new Set(SYNC_FILES.map(f => path.basename(f)));
 
   for (const f of dataFiles) {
     const basename = path.basename(f);
-    if (!syncSet.has(basename) && f !== 'brief' && f !== 'programme' && f !== 'taten') {
-      const filePath = path.join(DATA_DIR, f);
-      fs.unlinkSync(filePath);
-      console.log(`  Removed old file: ${f}`);
+    if (!syncSet.has(basename) && !['brief', 'programme', 'taten', 'landtagsseiten.json'].includes(basename)) {
+      console.log(`  Info: nicht synchronisierte Datei in data/: ${f}`);
     }
   }
 }
@@ -70,8 +71,8 @@ function cleanDataDir() {
 export async function syncData() {
   console.log('Syncing src/data/ -> data/\n');
 
-  // First, clean up old/duplicate files in data/
-  cleanDataDir();
+  // Erst informieren, welche Dateien nicht verwaltet werden
+  reportUnmanagedFiles();
 
   // Sync each file
   for (const filename of SYNC_FILES) {
@@ -105,6 +106,10 @@ export function validateSync() {
         console.error(`  src/data/ exists with content, data/ differs`);
         hasErrors = true;
       }
+    } else if (!fileExists(srcPath) && fileExists(destPath)) {
+      console.error(`MISMATCH: ${filename}`);
+      console.error(`  Datei existiert nur in data/ - Quelle in src/data/ fehlt`);
+      hasErrors = true;
     }
   }
 
@@ -135,3 +140,9 @@ export function checkFileMatch(filename) {
 }
 
 export default { syncData, validateSync, checkFileMatch };
+
+// Direktaufruf: node scripts/sync-data.mjs
+import { fileURLToPath } from 'node:url';
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await syncData();
+}

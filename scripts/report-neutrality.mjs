@@ -118,5 +118,6 @@ const report = {
 
 const text = JSON.stringify(report, null, 2) + '\n';
 await writeFile('src/data/neutrality-report.json', text);
+await writeFile('data/neutrality-report.json', text);
 await writeFile('public/neutrality-report.json', text);
 console.log('Report generated from data files.');

@@ -5,6 +5,55 @@
 
 # Abwägen
 
+Unabhängiges Informationsprojekt zur Politik in Deutschland: Wahlen und Termine, Parteien und Programme, Pro-/Contra-Argumente, Wahlkompass, Swiper, Aussagen- und Versprechen-Tracker, Glossar und Daily Brief.
+
+Leitgedanken: jede inhaltliche Aussage mit Quelle und Datum, gleiche Regeln für alle Parteien, sichtbare Lücken statt geratener Angaben – ohne Werbung und ohne Tracking.
+
+## Schnellstart
+
+Voraussetzungen: Node.js ≥ 22 und npm.
+
+```bash
+npm install      # Abhängigkeiten
+npm run dev      # lokaler Dev-Server (Astro)
+npm run build    # vollständiger Build inkl. Checks und dist-Optimierung
+npm test         # Daten-, Encoding-, Kontrast-, Locale- und Sync-Checks
+```
+
+Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen.
+
+## Projektstruktur
+
+| Pfad | Inhalt |
+|---|---|
+| `src/pages/` | Seiten (Deutsch und Sprachvarianten unter `en/`, `fr/`, `tr/`, `es/`, `it/`, `pl/`, `pt/`) |
+| `src/components/` | Wiederverwendbare Astro-Komponenten |
+| `src/layouts/` | Layout (`Base.astro` mit Navigation, Footer, Metadaten) |
+| `src/lib/` | Gemeinsame Logik (u. a. Compass-Score, Brief-Core, Locale-Routen) |
+| `src/data/` | **Autoritative Datenquelle** für alle Seiten |
+| `data/` | Spiegel von `src/data/` plus generierte Artefakte (Brief-Tagesdateien, Programm-Zusammenfassungen) |
+| `scripts/` | Datenaufbereitung, Prüfungen, Generatoren |
+| `public/` | Statische Assets (Fonts, Icons, Marken-Logos, Service-Worker) |
+| `docs/` | Interne Dokumentation (u. a. `docs/DATA.md`) |
+
+## Wichtige Skripte
+
+| Befehl | Zweck |
+|---|---|
+| `npm run build` | Datenvalidierung, KI-Summary-Check, Neutralitätsreport, Wahltermin-Check, Astro-Build, OG/Sitemap/Search/RSS, externer Link-Check, Dist-Optimierung |
+| `npm test` | Datenvalidierung, Encoding, Compass- und Argument-Check-Tests, WCAG-Kontrast, Locale-Parität, Sync-Validierung |
+| `npm run lint` | Neutralitäts-Lint |
+| `npm run check:ki` | KI-Zusammenfassungen prüfen (Bias-Wörter, Quellen, Seitenangaben) |
+| `npm run check:links:internal` | Interne Links im Build prüfen |
+| `npm run check:locale` | Sprachstatus gegen `i18n-status.json` prüfen |
+| `npm run check:headings` | Heading-Hierarchie prüfen |
+| `npm run test:snapshot` | Startseiten-Snapshot |
+| `npm run update:wahlen` | Wahltermine aktualisieren |
+| `npm run fetch:brief` | Daily Brief holen und aufbereiten |
+| `npm run update:taten` | Namentliche Abstimmungen aktualisieren |
+| `npm run summarize:programme` | Programm-Zusammenfassungen erzeugen |
+| `npm run screenshots` | Screenshots erzeugen |
+
 ## Datenquellen (Taten / Abstimmungen)
 
 - **abgeordnetenwatch.de API v2** (offen, kostenlos, kein API-Key): https://www.abgeordnetenwatch.de/api/v2  
@@ -15,7 +64,7 @@
 
 ## Updates
 
-- `npm run update:taten` – lädt namentliche Abstimmungen (21. WP) über abgeordnetenwatch API und schreibt `data/taten/`.
+- `npm run update:taten` – lädt namentliche Abstimmungen (21. WP) über die abgeordnetenwatch-API und schreibt `data/taten/`.
 - Workflow: `.github/workflows/update-taten.yml` (wöchentlich).
 
 ## Brief-Update (automatisch)
@@ -38,63 +87,30 @@
 
 Wenn der Workflow fehlschlägt, wird automatisch ein GitHub-Issue angelegt/aktualisiert.
 
-## Daten-Sync-Struktur (src/data/ ↔ data/)
+## Daten-Sync-Struktur (`src/data/` ↔ `data/`)
 
 **Autoritative Quelle: `src/data/`**
 
 - Alle Astro-Seiten und Komponenten lesen ihre Daten aus `src/data/`.
-- Das Skript `scripts/fetch-brief.mjs` schreibt primär nach `src/data/brief.json` und synchronisiert dann nach `data/` (und vice versa via `scripts/sync-data.mjs` beim Build).
-- `scripts/build-brief-storage.mjs` schreibt sowohl nach `data/brief/` (per-day files) als auch nach `src/data/brief.json` (Kompatibilitäts-Liste).
+- `scripts/fetch-brief.mjs` schreibt primär nach `src/data/brief.json` und synchronisiert dann nach `data/`.
+- `scripts/build-brief-storage.mjs` schreibt sowohl nach `data/brief/` (Tagesdateien) als auch nach `src/data/brief.json` (Kompatibilitäts-Liste).
 
-**Synchronisation beim Build**
+**Synchronisation**
 
-- `scripts/sync-data.mjs` kopiert alle gemeinsamen Dateien von `src/data/` nach `data/`.
-- Der Sync-Schritt wird automatisch ausgeführt bei:
-  - `npm run build` (am Ende des Builds)
-  - `node scripts/fetch-brief.mjs` (nach dem Schreiben der Brief-Daten)
-  - GitHub Workflows (`update-brief.yml`, `update-taten.yml`)
-- Eine Validierung, ob die Dateien übereinstimmen, ist in `npm test` integriert (wird durch `scripts/validate-data.mjs` sichergestellt).
+- `node scripts/sync-data.mjs` kopiert alle gemeinsam verwalteten Dateien von `src/data/` nach `data/`. Nicht verwaltete Dateien in `data/` bleiben unangetastet (sie werden nur gemeldet).
+- `npm test` prüft mit `node scripts/validate-sync.mjs`, ob beide Verzeichnisse übereinstimmen.
+- Die GitHub-Workflows `update-brief.yml` und `update-taten.yml` validieren den Sync vor dem Commit.
 
-**Dateien im Sync**
-
-Die folgenden Dateien werden von `src/data/` nach `data/` synchronisiert:
-
-| Datei in src/data/ | Beschreibung |
-|-------------------|-------------|
-| brief.json | Aktuelle Brief-Einträge (flache Liste) |
-| swiper.json | 64 Wahlkarten (Swiper-Plugin) |
-| sources.json | 196 kuratierte Nachrichten-Quellen |
-| landtagswahlen.json | Landtags-Wahltermine |
-| programme.json | Partei-Programme |
-| arguments.json | 40 Argumente/Streitfragen |
-| elections.json | Wahltermine und Ergebnisse |
-| wahlen.json | Aktuelle Wahltermine |
-| btw2025.json | BTW 2025 Gesamtdaten |
-| btw2025-seats.json | BTW 2025 Sitzverteilung |
-| btw2025-wahlkreise.json | BTW 2025 Wahlkreisdaten |
-| compass.json | Wahlergebnis-Compass |
-| germany-map.json | Deutschland-Karte |
-| germany-states.geojson | Deutschland-Ländergeojson |
-| landesparteien.json | Landesparteien-Daten |
-| parties.json | Parteien-Übersicht |
-| parties-missing.json | Fehlende Parteien-Infos |
-| versprechen.json | Versprechen-Tracker |
-| neutrality-report.json | Neutralitätsbericht |
-| topics.json | Themen-Übersicht |
-| glossary.json | Glossar |
-| source-profiles.json | Quellenprofile |
-| schema.ts | Schemadefinition |
-| btw25_gewaehlte, btw25_kerg.csv, btw25_kerg2.csv | BTW 2025 Zusatzdaten |
+**Vom Sync verwaltete Dateien** (Auswahl): `brief.json`, `swiper.json`, `sources.json`, `landtagswahlen.json`, `landtagsseiten.json`, `programme.json`, `arguments.json`, `argument-themen.json`, `elections.json`, `wahlen.json`, `btw2025*.json`, `compass.json`, `germany-map.json`, `landesparteien.json`, `parties*.json`, `versprechen.json`, `neutrality-report.json`, `topics.json`, `glossary.json`, `source-profiles.json`, `schema.ts`.
 
 **Abweichungen erkennen**
 
-- `npm test` endet fehlgeschlagen, wenn Dateien mit gleichem Namen in `src/data/` und `data/` abweichen (durch `validate-data.mjs` geprüft).
-- GitHub Workflows validieren den Sync vor dem Commit (siehe `.github/workflows/update-brief.yml` und `.github/workflows/update-taten.yml`).
+- `npm test` endet fehlgeschlagen, wenn eine verwaltete Datei in `src/data/` und `data/` abweicht oder nur in `data/` existiert.
 
 ## KI-Argument-Check (vorbereitet, standardmäßig aus)
 
 - Seite: `/argument-check/` (statische Seite, Eingabe max. 500 Zeichen, keine Speicherung).
 - API: `POST /api/argument-check` im Cloudflare Worker (`src/worker.js`), nur aktiv wenn `ARGUMENT_CHECK_ENABLED=1` gesetzt ist.
-- Antwort nur aus eigenem Datenbestand (`src/data/argument-themen.json`, `src/data/sources.json`); ohne Treffer: "Dazu habe ich keine belegten Quellen."
+- Antwort nur aus eigenem Datenbestand (`src/data/argument-themen.json`, `src/data/sources.json`); ohne Treffer: „Dazu habe ich keine belegten Quellen.“
 - Benötigt Workers-AI-Binding (`[ai]` in `wrangler.toml`) und aktiviertes Feature-Flag. Ohne aktivierte KI/Flag zeigt die Seite einen Fallback-Hinweis.
 - Missbrauchsschutz: Prompt-Injection/Wahlempfehlung werden abgelehnt, Rate-Limit pro IP (best effort), Eingaben werden nicht gespeichert.

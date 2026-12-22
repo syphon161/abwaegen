@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, SYSTEM_PROMPT } from '../src/lib/brief-core.mjs';
@@ -109,8 +110,7 @@ function priorityRank(cat) {
 
 function loadLandtagswahlenData() {
   try {
-    const fs = require('fs');
-    const data = fs.readFileSync('../data/landtagswahlen.json', 'utf8');
+    const data = readFileSync('../data/landtagswahlen.json', 'utf8');
     return JSON.parse(data);
   } catch {
     return [];

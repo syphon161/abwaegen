@@ -1,13 +1,448 @@
 {
-  "timestamp": "2026-12-20T20:51:27.328Z",
-  "totalPairs": 15,
-  "passing": 0,
-  "failing": 0,
-  "minRatios": {
-    "normalText": 4.5,
-    "largeText": 3,
-    "uiElements": 3
+  "timestamp": "2026-12-22T12:41:18.816Z",
+  "themes": {
+    "Hell": {
+      "--color-bg": "#F7F6F2",
+      "--color-bg-muted": "#F1EFEB",
+      "--color-bg-subtle": "#ECEAE5",
+      "--color-surface": "#FCFBF8",
+      "--color-surface-alt": "#F3F1EC",
+      "--color-text": "#14171F",
+      "--color-text-muted": "#5C6068",
+      "--color-text-soft": "#2E333B",
+      "--color-border": "#D9D6CF",
+      "--color-border-strong": "#14171F",
+      "--color-primary": "#0F5C5C",
+      "--color-accent": "#C08A2E",
+      "--color-accent-soft": "#F3EBDD",
+      "--color-primary-soft": "#E7F1F1",
+      "--color-warn": "#8A5A12",
+      "--color-ok": "#2F6A57",
+      "--color-focus": "#0F5C5C"
+    },
+    "Dunkel": {
+      "--color-bg": "#14171F",
+      "--color-bg-muted": "#1B2029",
+      "--color-bg-subtle": "#222833",
+      "--color-surface": "#191D26",
+      "--color-surface-alt": "#1F2430",
+      "--color-text": "#F3F2EE",
+      "--color-text-muted": "#C3C7CF",
+      "--color-text-soft": "#E2E4E8",
+      "--color-border": "#3A4150",
+      "--color-border-strong": "#F3F2EE",
+      "--color-primary": "#7FC7C2",
+      "--color-accent": "#D8AE63",
+      "--color-accent-soft": "#3A3122",
+      "--color-primary-soft": "#1D3336",
+      "--color-warn": "#E7C27A",
+      "--color-ok": "#8FD0B2",
+      "--color-focus": "#D8AE63"
+    },
+    "Hochkontrast": {
+      "--color-bg": "#FFFFFF",
+      "--color-bg-muted": "#F2F2F2",
+      "--color-bg-subtle": "#F2F2F2",
+      "--color-surface": "#FFFFFF",
+      "--color-surface-alt": "#F2F2F2",
+      "--color-text": "#000000",
+      "--color-text-muted": "#111111",
+      "--color-text-soft": "#000000",
+      "--color-border": "#4A4A4A",
+      "--color-border-strong": "#000000",
+      "--color-primary": "#003A3A",
+      "--color-accent": "#7A4A00",
+      "--color-accent-soft": "#FFF4D6",
+      "--color-primary-soft": "#E6F2F2",
+      "--color-warn": "#7A3D00",
+      "--color-ok": "#0B5A2A",
+      "--color-focus": "#003A3A",
+      "--color-overlay": "#FFFFFF"
+    },
+    "Hochkontrast dunkel": {
+      "--color-bg": "#000000",
+      "--color-bg-muted": "#111111",
+      "--color-bg-subtle": "#111111",
+      "--color-surface": "#000000",
+      "--color-surface-alt": "#111111",
+      "--color-text": "#FFFFFF",
+      "--color-text-muted": "#F0F0F0",
+      "--color-text-soft": "#FFFFFF",
+      "--color-border": "#BDBDBD",
+      "--color-border-strong": "#FFFFFF",
+      "--color-primary": "#7FE3DF",
+      "--color-accent": "#FFD36A",
+      "--color-accent-soft": "#2A2200",
+      "--color-primary-soft": "#002A2A",
+      "--color-warn": "#FFD36A",
+      "--color-ok": "#9BE0B5",
+      "--color-focus": "#FFD36A",
+      "--color-overlay": "#000000"
+    }
   },
+  "passing": 40,
+  "failing": 0,
   "failures": [],
-  "passes": []
+  "passes": [
+    {
+      "theme": "Hell",
+      "pair": "--color-text auf --color-bg",
+      "ratio": "16.57",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#14171F",
+      "bgHex": "#F7F6F2"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-text-muted auf --color-bg",
+      "ratio": "5.83",
+      "min": 4.5,
+      "grade": "AA (Normaltext)",
+      "textHex": "#5C6068",
+      "bgHex": "#F7F6F2"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-text-soft auf --color-bg",
+      "ratio": "11.75",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#2E333B",
+      "bgHex": "#F7F6F2"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-text auf --color-bg-muted",
+      "ratio": "15.60",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#14171F",
+      "bgHex": "#F1EFEB"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-text-muted auf --color-bg-muted",
+      "ratio": "5.49",
+      "min": 4.5,
+      "grade": "AA (Normaltext)",
+      "textHex": "#5C6068",
+      "bgHex": "#F1EFEB"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-text auf --color-surface",
+      "ratio": "17.31",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#14171F",
+      "bgHex": "#FCFBF8"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-text-muted auf --color-surface",
+      "ratio": "6.10",
+      "min": 4.5,
+      "grade": "AA (Normaltext)",
+      "textHex": "#5C6068",
+      "bgHex": "#FCFBF8"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-primary auf --color-bg",
+      "ratio": "7.18",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#0F5C5C",
+      "bgHex": "#F7F6F2"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-primary auf --color-surface",
+      "ratio": "7.50",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#0F5C5C",
+      "bgHex": "#FCFBF8"
+    },
+    {
+      "theme": "Hell",
+      "pair": "--color-focus auf --color-bg",
+      "ratio": "7.18",
+      "min": 3,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#0F5C5C",
+      "bgHex": "#F7F6F2"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text auf --color-bg",
+      "ratio": "15.99",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#F3F2EE",
+      "bgHex": "#14171F"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text-muted auf --color-bg",
+      "ratio": "10.57",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#C3C7CF",
+      "bgHex": "#14171F"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text-soft auf --color-bg",
+      "ratio": "14.07",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#E2E4E8",
+      "bgHex": "#14171F"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text auf --color-bg-muted",
+      "ratio": "14.59",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#F3F2EE",
+      "bgHex": "#1B2029"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text-muted auf --color-bg-muted",
+      "ratio": "9.64",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#C3C7CF",
+      "bgHex": "#1B2029"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text auf --color-surface",
+      "ratio": "15.06",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#F3F2EE",
+      "bgHex": "#191D26"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-text-muted auf --color-surface",
+      "ratio": "9.95",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#C3C7CF",
+      "bgHex": "#191D26"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-primary auf --color-bg",
+      "ratio": "9.26",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#7FC7C2",
+      "bgHex": "#14171F"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-primary auf --color-surface",
+      "ratio": "8.72",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#7FC7C2",
+      "bgHex": "#191D26"
+    },
+    {
+      "theme": "Dunkel",
+      "pair": "--color-focus auf --color-bg",
+      "ratio": "8.66",
+      "min": 3,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#D8AE63",
+      "bgHex": "#14171F"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text auf --color-bg",
+      "ratio": "21.00",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#000000",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text-muted auf --color-bg",
+      "ratio": "18.88",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#111111",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text-soft auf --color-bg",
+      "ratio": "21.00",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#000000",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text auf --color-bg-muted",
+      "ratio": "18.76",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#000000",
+      "bgHex": "#F2F2F2"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text-muted auf --color-bg-muted",
+      "ratio": "16.87",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#111111",
+      "bgHex": "#F2F2F2"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text auf --color-surface",
+      "ratio": "21.00",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#000000",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-text-muted auf --color-surface",
+      "ratio": "18.88",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#111111",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-primary auf --color-bg",
+      "ratio": "12.60",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#003A3A",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-primary auf --color-surface",
+      "ratio": "12.60",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#003A3A",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast",
+      "pair": "--color-focus auf --color-bg",
+      "ratio": "12.60",
+      "min": 3,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#003A3A",
+      "bgHex": "#FFFFFF"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text auf --color-bg",
+      "ratio": "21.00",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#FFFFFF",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text-muted auf --color-bg",
+      "ratio": "18.43",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#F0F0F0",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text-soft auf --color-bg",
+      "ratio": "21.00",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#FFFFFF",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text auf --color-bg-muted",
+      "ratio": "18.88",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#FFFFFF",
+      "bgHex": "#111111"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text-muted auf --color-bg-muted",
+      "ratio": "16.57",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#F0F0F0",
+      "bgHex": "#111111"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text auf --color-surface",
+      "ratio": "21.00",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#FFFFFF",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-text-muted auf --color-surface",
+      "ratio": "18.43",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#F0F0F0",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-primary auf --color-bg",
+      "ratio": "13.96",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#7FE3DF",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-primary auf --color-surface",
+      "ratio": "13.96",
+      "min": 4.5,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#7FE3DF",
+      "bgHex": "#000000"
+    },
+    {
+      "theme": "Hochkontrast dunkel",
+      "pair": "--color-focus auf --color-bg",
+      "ratio": "14.78",
+      "min": 3,
+      "grade": "AAA (Normaltext)",
+      "textHex": "#FFD36A",
+      "bgHex": "#000000"
+    }
+  ]
 }

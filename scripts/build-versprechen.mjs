@@ -35,9 +35,6 @@ const TOPIC_FIELDS = [
   'Verkehr / Infrastruktur'
 ];
 
-// Minimum 40 promises required
-const MIN_ENTRIES = 40;
-
 // Status definitions with open criteria
 const STATUS_DEFINITIONS = {
   'Umgesetzt': 'Gesetz im Bundesgesetzblatt (BGBl) verkündet oder verbindlicher Beschluss mit Inkrafttreten vorliegen',
@@ -479,7 +476,7 @@ function buildVersprechen() {
     }
   }
   
-  // 5. Sort and ensure minimum 40
+  // 5. Sortieren
   // Sort by themenfeld, then title
   finalPromises.sort((a, b) => {
     const aIdx = TOPIC_FIELDS.indexOf(a.themenfeld);
@@ -487,35 +484,7 @@ function buildVersprechen() {
     if (aIdx !== bIdx) return aIdx - bIdx;
     return a.title.localeCompare(b.title);
   });
-  
-  // If we have less than 40, pad with summarized entries from the status definitions
-  while (finalPromises.length < MIN_ENTRIES) {
-    // Add a summary entry for status overview
-    const lastTheme = finalPromises[finalPromises.length - 1]?.themenfeld || 'Wirtschaft / Steuern';
-    const lastStatus = Object.keys(STATUS_DEFINITIONS)[0];
-    finalPromises.push({
-      id: `zusatz-${finalPromises.length + 1}`,
-      title: `Status-Quote ${lastStatus} für ${lastTheme}`,
-      parties: GOVERNMENT_PARTIES,
-      level: 'Bund',
-      government: 'Übersicht: Alle Regierungsparteien',
-      fundstelle: 'Interner Status-Report',
-      wortlaut: `Übersicht über den Umsetzungsstatus "${lastStatus}" für Versprechen im Themenfeld ${lastTheme} gemäß offenen Kriterien.`,
-      status: lastStatus,
-      stichtag: CURRENT_DATE,
-      belege: [
-        { label: 'Interner Datensatz', url: '', datum: CURRENT_DATE }
-      ],
-      themenfeld: lastTheme,
-      sourceCategory: 'Übersicht'
-    });
-  }
-  
-  // Trim to exactly MIN_ENTRIES if we have more (shouldn't happen, but safety)
-  if (finalPromises.length > MIN_ENTRIES) {
-    finalPromises.length = MIN_ENTRIES;
-  }
-  
+
   return finalPromises;
 }
 
