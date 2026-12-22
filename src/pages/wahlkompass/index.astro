@@ -199,6 +199,7 @@ const payload = {
         <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
         <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
         <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Gewichtete Thesen zählen 2× oder 4×.</li>
+        <li><strong>Datenabdeckung:</strong> Liegt für eine Partei zu weniger als 30 % der beantworteten Thesen eine belegte Position vor, steht statt eines Prozentwerts „zu wenig Daten“.</li>
         <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
       </ul>
     </details>
@@ -231,6 +232,7 @@ const payload = {
     const answerBtns = Array.from(document.querySelectorAll('[data-answer]'));
 
     const STORAGE_KEY = 'abwaegen_compass_v4';
+    const MIN_COVERAGE = 0.3; // unter 30 % belegten Thesen: "zu wenig Daten" statt Prozentwert
     const selectedByMode = payload.selectedByMode || {};
     const compass = { parties: payload.parties || [] };
     const topicLabels = payload.topicLabels || {};
@@ -455,7 +457,14 @@ const payload = {
         return { id:p.id, name:p.name, match, pct: Math.round(match * 100), compared, maxDistance, missingCount, weighted, details, topicProfile };
       });
       const answeredCount = qs.filter((q) => answers[q.id] && answers[q.id].value !== undefined).length;
-      return { answeredCount, scores: [...scores].sort((a,b) => b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name,'de')) };
+      const covered = (s) => (answeredCount > 0 ? s.compared / answeredCount : 0);
+      const sorted = [...scores].sort((a, b) => {
+        const lowA = covered(a) < MIN_COVERAGE;
+        const lowB = covered(b) < MIN_COVERAGE;
+        if (lowA !== lowB) return lowA ? 1 : -1;
+        return b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name, 'de');
+      });
+      return { answeredCount, scores: sorted };
     }
 
     function renderResult(out) {
@@ -468,6 +477,7 @@ const payload = {
         : '<div class="notice" style="margin-bottom:12px;"><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten und nur der belegten Parteipositionen.</div>';
 
       results.innerHTML = coverageNote + scores.map((s, idx) => {
+        const tooLittle = answeredCount > 0 ? (s.compared / answeredCount) < MIN_COVERAGE : true;
         const agree = s.details.filter((d) => d.kind === 'agree');
         const disagree = s.details.filter((d) => d.kind === 'disagree');
         const missing = s.details.filter((d) => d.kind === 'missing');
@@ -493,10 +503,10 @@ const payload = {
         <div class="card compass-result-card">
           <div class="compass-result-head">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">${pMark(s.id, s.name)}<div style="min-width:0;"><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
-            <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar'}</span>
+            <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${tooLittle ? 'zu wenig Daten' : (s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar')}</span>
           </div>
-          <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
-          <p class="small muted compass-result-note">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
+          <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${tooLittle ? 0 : (s.compared>0 ? s.pct : 0)}%;--bar-color:${pColor(s.id)}"></span></div>
+          <p class="small muted compass-result-note">${tooLittle && s.compared>0 ? 'Zu wenig belegte Positionen für einen Prozentwert. ' : ''}${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
 
           <details class="details compass-result-details">
             <summary>Themenprofil & Belege</summary>
@@ -527,7 +537,10 @@ const payload = {
         'Wahlkompass (Abwägen) – Ergebnis (keine Wahlempfehlung)',
         'Beantwortete Thesen: ' + answeredCount,
         '',
-        ...scores.map((s, i) => (i+1) + '. ' + s.name + ': ' + (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar') + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')'),
+        ...scores.map((s, i) => {
+          const tooLittle = answeredCount > 0 ? (s.compared / answeredCount) < MIN_COVERAGE : true;
+          return (i+1) + '. ' + s.name + ': ' + (tooLittle ? 'zu wenig Daten' : (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar')) + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
+        }),
         '',
         'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
       ];
