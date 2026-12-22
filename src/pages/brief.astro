@@ -50,7 +50,7 @@ const stale = updatedAtDate && !Number.isNaN(updatedAtDate.getTime()) ? ((Date.n
       ) : updatedAtFmt ? <span class="badge brief-stand">Stand: {updatedAtFmt}</span> : null}
       <span class="badge brief-count">{days.length} Tage</span>
       <a class="badge brief-rss" href="/brief/feed.xml">RSS</a>
-      {stale && <p class="small muted brief-stale-note">Die Brief-Daten wurden zuletzt vor mehr als 36 Stunden aktualisiert. Neue Eintragungen folgen im morgendlichen Cron-Lauf (04:17 UTC / 05:17 MEZ).</p>}
+      {stale && <p class="small muted brief-stale-note">Die Brief-Daten wurden zuletzt vor mehr als 36 Stunden aktualisiert. Neue Eintragungen folgen im morgendlichen Cron-Lauf (00:00 UTC).</p>}
     </div>
   </section>
 

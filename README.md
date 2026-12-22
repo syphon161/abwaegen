@@ -79,7 +79,7 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen.
 | Workflow | Zweck | Auslöser |
 |---|---|---|
 | `.github/workflows/ci.yml` | Checks, Build, Tests, Link-Check, Audits | Push / Pull Request |
-| `.github/workflows/update-brief.yml` | Daily Brief und Wahltermine aktualisieren | täglich 04:17 und 15:17 UTC |
+| `.github/workflows/update-brief.yml` | Daily Brief und Wahltermine aktualisieren | täglich 00:00 und 15:17 UTC |
 | `.github/workflows/update-brief-draft.yml` | Brief-Entwurf erzeugen | Mo–Fr 05:17 UTC |
 | `.github/workflows/update-taten.yml` | Namentliche Abstimmungen laden | montags 03:23 UTC |
 
