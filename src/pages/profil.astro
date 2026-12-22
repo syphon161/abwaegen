@@ -84,14 +84,33 @@ const description =
   </section>
 
   <script is:inline>
-    // Muss mit den Schlüsseln der Tools übereinstimmen:
-    // Wahlkompass: abwaegen_compass_v4, Aussagen: abwaegen_aussagen_v1,
-    // Swiper: abwaegen_swiper_v2 (ggf. mit Themen-/Karten-Suffix).
-    const KEYS = {
-      wahlkompass: 'abwaegen_compass_v4',
-      swiperPrefix: 'abwaegen_swiper_v2',
-      aussagen: 'abwaegen_aussagen_v1'
+    // Die Tools speichern unter abwaegen_<tool>_v<version> (Swiper zusätzlich
+    // mit Themen-/Karten-Suffix). Statt fester Schlüssel wird nach Präfix
+    // gesucht, damit neuere Tool-Versionen automatisch erkannt werden.
+    const PREFIXES = {
+      wahlkompass: 'abwaegen_compass_',
+      swiper: 'abwaegen_swiper_',
+      aussagen: 'abwaegen_aussagen_'
     };
+
+    function versionOf(key) {
+      const match = key.match(/_v(\d+)/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function keysFor(prefix) {
+      const keys = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith(prefix)) keys.push(key);
+        }
+      } catch (e) {
+        // ignore
+      }
+      // Neueste Version zuerst.
+      return keys.sort((a, b) => versionOf(b) - versionOf(a) || a.localeCompare(b));
+    }
 
     function load(key) {
       try {
@@ -121,16 +140,7 @@ const description =
     }
 
     function swiperKeys() {
-      const keys = [];
-      try {
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key && key.startsWith(KEYS.swiperPrefix)) keys.push(key);
-        }
-      } catch (e) {
-        // ignore
-      }
-      return keys;
+      return keysFor(PREFIXES.swiper);
     }
 
     function swiperSummary() {
@@ -144,13 +154,15 @@ const description =
     }
 
     function summarize() {
-      const wahlkompass = load(KEYS.wahlkompass);
-      const aussagen = load(KEYS.aussagen);
+      const wahlkompassKey = keysFor(PREFIXES.wahlkompass)[0] || null;
+      const aussagenKey = keysFor(PREFIXES.aussagen)[0] || null;
+      const wahlkompass = wahlkompassKey ? load(wahlkompassKey) : null;
+      const aussagen = aussagenKey ? load(aussagenKey) : null;
       const swiper = swiperSummary();
       return {
-        wahlkompass: { data: wahlkompass, count: countAnswers(wahlkompass) },
+        wahlkompass: { key: wahlkompassKey, data: wahlkompass, count: countAnswers(wahlkompass) },
         swiper: { data: swiper.entries, count: swiper.count },
-        aussagen: { data: aussagen, count: countAnswers(aussagen) }
+        aussagen: { key: aussagenKey, data: aussagen, count: countAnswers(aussagen) }
       };
     }
 
@@ -197,9 +209,9 @@ const description =
     document.getElementById('btn-loeschen')?.addEventListener('click', () => {
       if (confirm('Wollen Sie wirklich alle lokalen Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
         try {
-          localStorage.removeItem(KEYS.wahlkompass);
-          localStorage.removeItem(KEYS.aussagen);
-          swiperKeys().forEach((key) => localStorage.removeItem(key));
+          Object.values(PREFIXES).forEach((prefix) => {
+            keysFor(prefix).forEach((key) => localStorage.removeItem(key));
+          });
         } catch (e) {
           // ignore
         }
@@ -211,8 +223,10 @@ const description =
     document.getElementById('btn-export')?.addEventListener('click', () => {
       const s = summarize();
       const data = {
+        wahlkompassKey: s.wahlkompass.key,
         wahlkompassData: s.wahlkompass.data,
         swiperData: Object.fromEntries(s.swiper.data.map(({ key, data }) => [key, data])),
+        aussagenKey: s.aussagen.key,
         aussagenData: s.aussagen.data,
         exportedAt: new Date().toISOString()
       };
@@ -232,14 +246,18 @@ const description =
       reader.onload = (loadEvent) => {
         try {
           const data = JSON.parse(String(loadEvent.target.result));
-          if (data.wahlkompassData) save(KEYS.wahlkompass, data.wahlkompassData);
-          if (data.aussagenData) save(KEYS.aussagen, data.aussagenData);
+          if (data.wahlkompassData) {
+            save(data.wahlkompassKey || PREFIXES.wahlkompass + 'v4', data.wahlkompassData);
+          }
+          if (data.aussagenData) {
+            save(data.aussagenKey || PREFIXES.aussagen + 'v1', data.aussagenData);
+          }
           if (data.swiperData) {
-            if (typeof data.swiperData === 'object' && !Array.isArray(data.swiperData) && Object.keys(data.swiperData).some((k) => k.startsWith(KEYS.swiperPrefix))) {
+            if (typeof data.swiperData === 'object' && !Array.isArray(data.swiperData) && Object.keys(data.swiperData).some((k) => k.startsWith(PREFIXES.swiper))) {
               Object.entries(data.swiperData).forEach(([key, value]) => save(key, value));
             } else {
               // Ältere Exporte ohne Schlüssel-Suffix
-              save(KEYS.swiperPrefix + '_import', data.swiperData);
+              save(PREFIXES.swiper + 'v2_import', data.swiperData);
             }
           }
           render();
