@@ -2,7 +2,7 @@ name: Update data (Daily Brief + elections)
 
 on:
   schedule:
-    - cron: "17 4 * * *"  # daily morning (UTC)
+    - cron: "0 0 * * *"  # daily morning (UTC)
     - cron: "17 15 * * *" # daily afternoon (UTC), catches late publications
   workflow_dispatch:
 
