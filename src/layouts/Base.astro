@@ -232,6 +232,16 @@ const pageKey =
 // "teilweise" or "nur Deutsch": notice that parts are only in German
 const pageStatus = i18nStatus[pageKey]?.[lang] || 'vollständig';
 const showStaleNotice = lang !== "de" && (translationState.stale || pageStatus !== 'vollständig');
+const staleNoticeTranslations = {
+  en: 'Parts of this page are only available in German. German is authoritative.',
+  fr: "Certaines parties de cette page ne sont disponibles qu'en allemand. L'allemand fait foi.",
+  tr: 'Bu sayfanın bazı bölümleri yalnızca Almanca mevcuttur. Almanca belirleyicidir.',
+  es: 'Partes de esta página solo están disponibles en alemán. El alemán es determinante.',
+  it: 'Alcune parti di questa pagina sono disponibili solo in tedesco. Il tedesco è determinante.',
+  pl: 'Części tej strony są dostępne tylko w języku niemieckim. Wersja niemiecka jest rozstrzygająca.',
+  pt: 'Partes desta página só estão disponíveis em alemão. O alemão é determinante.'
+};
+const staleNoticeText = staleNoticeTranslations[lang] || staleNoticeTranslations.en;
 const languageChoices = ALL_LOCALES.map((code) => {
   const status = i18nStatus[pageKey]?.[code] || 'vollständig';
   const label = LOCALE_LABELS[code];
@@ -530,7 +540,10 @@ const structuredData = {
     )}
     {showStaleNotice && (
       <div class="stale-notice-wrap">
-        <div class="notice stale-notice" role="note" lang="de">Teile dieser Seite sind nur auf Deutsch verfügbar. Deutsch ist maßgeblich.</div>
+        <div class="notice stale-notice" role="note">
+          <span lang="de">Teile dieser Seite sind nur auf Deutsch verfügbar. Deutsch ist maßgeblich.</span>
+          <span lang={lang}> ({staleNoticeText})</span>
+        </div>
       </div>
     )}
     <slot />
