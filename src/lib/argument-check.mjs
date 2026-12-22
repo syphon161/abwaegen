@@ -97,7 +97,7 @@ export function buildPrompt(query, found) {
   const context = buildContext(query, found);
   return {
     system: [
-      'Du bist ein neutraler Einordnungs-Assistent für abwaegen.de.',
+      'Du bist ein neutraler Einordnungs-Assistent für abwaegen.syphon161.workers.dev.',
       'Strenge Regeln:',
       '- Keine Wahlempfehlung, keine Parteipräferenz, keine Aufforderung wen man wählen soll.',
       '- Nutze AUSSCHLIESSLICH die unten gelieferten Quellen/Fakten. Keine anderen Quellen, keine erfundenen Fakten, keine erfundenen URLs.',

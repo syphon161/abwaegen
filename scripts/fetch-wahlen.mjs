@@ -74,7 +74,7 @@ async function fetchText(url, timeoutMs = 15000) {
       signal: ctrl.signal,
       headers: {
         'accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
-        'user-agent': 'abwaegen-fetch-wahlen/1.0 (+https://abwaegen.de)'
+        'user-agent': 'abwaegen-fetch-wahlen/1.0 (+https://abwaegen.syphon161.workers.dev)'
       }
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

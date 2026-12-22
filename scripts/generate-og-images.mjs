@@ -70,7 +70,7 @@ function svgFor({ title, kicker, pathname }) {
   const lines = wrapTitle(title, 26, 3);
   const titleY = 290 - ((lines.length - 1) * 42);
   const titleTspans = lines.map((line, i) => `<tspan x="84" dy="${i===0?0:76}">${esc(line)}</tspan>`).join('');
-  const url = `abwaegen.de${pathname === '/' ? '' : pathname}`;
+  const url = `abwaegen.syphon161.workers.dev${pathname === '/' ? '' : pathname}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${esc(title)}">
   <defs>
