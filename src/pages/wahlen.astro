@@ -7,6 +7,7 @@ import wkMap from "../data/wahlkreise-map.json";
 import wkDetails from "../data/btw2025-wahlkreise-detail.json";
 import ConstituencyMap from "../components/ConstituencyMap.astro";
 import landtagswahlen from "../data/landtagswahlen.json";
+import { landtagSlug, nextLandtagEntries } from "../lib/landtag-pages.mjs";
 import wahlenData from "../data/wahlen.json";
 import deMap from "../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
@@ -25,6 +26,13 @@ const states = (btw.states||[]).map(s => ({...s, leader: leaderFor(s)}));
 const wahlenItems = (wahlenData.items || []).filter(x=>x.type==='landtag');
 const byStateName = Object.fromEntries(landtagswahlen.map(x=>[x.state,x]));
 const today = new Date().toISOString().slice(0,10);
+const nextLandtagSlugs = new Set(nextLandtagEntries(landtagswahlen, 5, today).map(landtagSlug));
+const stateSlugByName = Object.fromEntries(landtagswahlen.map(x => [x.state, landtagSlug(x)]));
+function detailSlugForLevel(level){
+  const m = /^Land \((.+)\)$/.exec(level || '');
+  const slug = m ? stateSlugByName[m[1]] : null;
+  return slug && nextLandtagSlugs.has(slug) ? slug : null;
+}
 function daysUntil(dateStr){ if(!dateStr) return null; const d=new Date(dateStr+'T00:00:00Z'); const t=new Date(today+'T00:00:00Z'); return Math.round((d-t)/(1000*60*60*24)); }
 function nextBucket(days){ if(days===null) return 'unknown'; if(days<0) return 'past'; if(days<=180) return 'soon'; if(days<=540) return 'mid'; return 'later'; }
 
@@ -67,6 +75,7 @@ const mapStates = deMap.states.map(s => {
   const gov = ltw.government || {};
   return {
     slug: s.slug, name: s.name, d: s.d, cx:s.cx, cy:s.cy,
+    detailUrl: nextLandtagSlugs.has(s.slug) ? '/wahlen/' + s.slug + '/' : null,
     nextDate, nextStatus, nextName: next?.name || ltw.name || 'Landtagswahl',
     nextDays: daysUntil(nextDate),
     lastDate, lastStatus, lastName: le?.name || ('Landtagswahl ' + s.name),
@@ -156,6 +165,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
                       const mon = months[dt.getUTCMonth()] || '';
                       const year = dt.getUTCFullYear();
                       const days = Math.round((new Date(e.date+'T00:00:00Z') - new Date(todayIso+'T00:00:00Z'))/(1000*60*60*24));
+                      const detailSlug = detailSlugForLevel(e.level);
                       return (
                         <article class="timeline-item">
                           <div class="timeline-cal" aria-label={'Datum ' + day + '. ' + mon + ' ' + year}>
@@ -173,6 +183,7 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
                             <p class="small muted" style="margin:4px 0 0 0;">{e.notes || ''}</p>
                             <p class="small" style="margin:6px 0 0 0;">
                               {e.source?.url ? <a class="inline" href={e.source.url} rel="noopener noreferrer" target="_blank">Quelle: {e.source.label}</a> : null}
+                              {detailSlug ? <> · <a class="inline" href={'/wahlen/' + detailSlug + '/'}>Landesübersicht</a></> : null}
                             </p>
                           </div>
                         </article>
