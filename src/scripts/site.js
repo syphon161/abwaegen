@@ -14,16 +14,23 @@ function removeStorage(key) {
   try { localStorage.removeItem(key); } catch {}
 }
 
+const NAMED_THEMES = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit'];
+const DARK_THEMES = new Set(['dark', 'mitternacht', 'graphit']);
+
 function normalizeTheme(value) {
-  return (value === 'light' || value === 'dark' || value === 'system') ? value : null;
+  return ['light', 'dark', 'system', ...NAMED_THEMES].includes(value) ? value : null;
 }
 function preferredTheme() {
   const saved = normalizeTheme(readStorage(THEME_KEY)) || normalizeTheme(readStorage(THEME_KEY_LEGACY));
   return saved || 'system';
 }
+function systemTheme() {
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
 function resolvedTheme(theme) {
   if (theme === 'light' || theme === 'dark') return theme;
-  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  if (NAMED_THEMES.includes(theme)) return DARK_THEMES.has(theme) ? 'dark' : 'light';
+  return systemTheme();
 }
 
 function normalizeTextPercent(value) {
@@ -100,6 +107,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.body.dataset.theme = resolvedTheme(normalized);
   document.documentElement.dataset.themeMode = normalized;
+  document.documentElement.dataset.themeName = NAMED_THEMES.includes(normalized) ? normalized : '';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#14171f' : '#f7f6f2');
