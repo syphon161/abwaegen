@@ -54,6 +54,14 @@ const fmtMonth = (ym) => {
           <option value="oldest">Più vecchi</option>
         </select>
       </label>
+      <label class="field">
+        <span>Stato di verifica</span>
+        <select id="brief-reviewed">
+          <option value="">Tutti</option>
+          <option value="reviewed">Solo verificati</option>
+          <option value="unreviewed">Solo non verificati</option>
+        </select>
+      </label>
       <div class="field archive-actions">
         <span>&nbsp;</span>
         <button type="button" class="btn" id="brief-reset">Reimposta filtri</button>

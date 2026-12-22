@@ -123,7 +123,7 @@ const broken = items.filter(x=>!x.ok);
 const out = {
   meta: {
     generatedAt: today,
-    method: 'Automatisch aus Projektdaten gesammelt + kuratierte hochwertige PrimÃ¤r-/Fachquellen. Jede URL wurde beim Generieren per HTTP geprÃ¼ft; nur URLs mit Status 200 werden als verlinkbar markiert.',
+    method: 'Automatisch aus Projektdaten gesammelt + kuratierte hochwertige Primär-/Fachquellen. Jede URL wurde beim Generieren per HTTP geprüft; nur URLs mit Status 200 werden als verlinkbar markiert.',
     total: items.length,
     okCount: okItems.length,
     brokenCount: broken.length
