@@ -1,0 +1,179 @@
+---
+import Base from "../../layouts/Base.astro";
+import landtagswahlen from "../../data/landtagswahlen.json";
+import { landtagSlug, nextLandtagEntries } from "../../lib/landtag-pages.mjs";
+
+export function getStaticPaths() {
+  return nextLandtagEntries(landtagswahlen).map((entry) => ({
+    params: { land: landtagSlug(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const state = entry.state || landtagSlug(entry);
+const isUrl = (value) => typeof value === "string" && /^https?:\/\//.test(value);
+
+function fmtDate(value) {
+  if (!value) return null;
+  const d = new Date(String(value).length === 10 ? value + "T00:00:00Z" : value);
+  if (Number.isNaN(d.getTime())) return null;
+  return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
+}
+function fmtNumber(value) {
+  return typeof value === "number" && !Number.isNaN(value)
+    ? new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 }).format(value)
+    : null;
+}
+function daysUntil(date) {
+  if (!date) return null;
+  const today = new Date().toISOString().slice(0, 10);
+  return Math.round((new Date(date + "T00:00:00Z") - new Date(today + "T00:00:00Z")) / 86400000);
+}
+
+const nextSource = isUrl(entry.nextSourceUrl)
+  ? { url: entry.nextSourceUrl, label: entry.nextSourceLabel || "Amtliche Quelle" }
+  : isUrl(entry.sourceUrl)
+    ? { url: entry.sourceUrl, label: entry.sourceLabel || "Amtliche Quelle" }
+    : isUrl(entry.officialUrl)
+      ? { url: entry.officialUrl, label: "Amtliche Quelle" }
+      : null;
+const nextDays = daysUntil(entry.nextDate);
+const showNext = !!(entry.nextDate && nextSource);
+
+const last = entry.lastElection || null;
+const lastSource = last && isUrl(last.sourceUrl) ? { url: last.sourceUrl, label: last.sourceLabel || "Amtliche Quelle" } : null;
+const lastParties = (last?.parties || []).filter(
+  (p) => typeof p.sharePct === "number" || typeof p.seats === "number",
+);
+const showLast = !!(last && lastSource && last.date);
+
+const government = entry.government || null;
+const governmentSource =
+  government && isUrl(government.sourceUrl)
+    ? { url: government.sourceUrl, label: government.sourceLabel || "Offizielle Quelle" }
+    : null;
+const showGovernment = !!(government && governmentSource && (government.coalition || government.head || (government.parties || []).length));
+
+const linkMap = new Map();
+for (const [url, label] of [
+  [entry.officialUrl, "Amtliche Informationen zur Wahl"],
+  [entry.nextSourceUrl, entry.nextSourceLabel],
+  [last?.sourceUrl, last?.sourceLabel],
+  [government?.sourceUrl, government?.sourceLabel],
+]) {
+  if (isUrl(url) && !linkMap.has(url)) linkMap.set(url, label || "Amtliche Quelle");
+}
+const officialLinks = [...linkMap].map(([url, label]) => ({ url, label }));
+
+const title = `Wahl in ${state} - Abwägen`;
+const description = `Amtliche Informationen zur Wahl in ${state}: Termin, letztes Ergebnis und Landesregierung – nur mit belegter Quelle.`;
+---
+
+<Base title={title} description={description} active="wahlen">
+  <section class="page-hero">
+    <p class="kicker">Wahlen · {state}</p>
+    <h1>Wahl in {state}.</h1>
+    <p class="dek">Termine, Ergebnisse und Regierung – ausschließlich aus amtlichen Quellen. Fehlt eine belegte Angabe, wird sie nicht angezeigt.</p>
+    <div class="page-meta">
+      <a class="badge" href="/wahlen/">Alle Wahlen</a>
+    </div>
+  </section>
+
+  <section class="content">
+    {showNext && (
+      <div class="card">
+        <div class="card-head">
+          <p class="small muted">Nächste Wahl</p>
+          <h2>{entry.nextName || "Landtagswahl"}</h2>
+        </div>
+        <div class="card-body">
+          <p><strong>{fmtDate(entry.nextDate)}</strong>{entry.nextStatus ? ` · ${entry.nextStatus}` : ""}</p>
+          {nextDays !== null && nextDays >= 0 && (
+            <p class="small muted">{nextDays === 0 ? "Heute" : `Noch ${nextDays} ${nextDays === 1 ? "Tag" : "Tage"}`}</p>
+          )}
+          <p class="small muted">
+            Quelle: <a class="inline" href={nextSource.url} target="_blank" rel="noopener noreferrer">{nextSource.label}</a>
+          </p>
+        </div>
+      </div>
+    )}
+
+    {showLast && (
+      <div class="card">
+        <div class="card-head">
+          <p class="small muted">Letzte Wahl</p>
+          <h2>{last.name || "Landtagswahl"} · {fmtDate(last.date)}</h2>
+        </div>
+        <div class="card-body">
+          <p class="small muted">
+            {last.status || "Amtliches Ergebnis"}
+            {typeof last.turnoutPct === "number" ? ` · Wahlbeteiligung ${fmtNumber(last.turnoutPct)} %` : ""}
+            {typeof last.seatsTotal === "number" ? ` · ${last.seatsTotal} Sitze` : ""}
+          </p>
+          {lastParties.length > 0 && (
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Partei</th>
+                    <th scope="col">Anteil</th>
+                    <th scope="col">Sitze</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lastParties.map((p) => (
+                    <tr>
+                      <th scope="row">{p.name}</th>
+                      <td>{typeof p.sharePct === "number" ? `${fmtNumber(p.sharePct)} %` : "keine Angabe"}</td>
+                      <td>{typeof p.seats === "number" ? p.seats : "–"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p class="small muted">
+            Quelle: <a class="inline" href={lastSource.url} target="_blank" rel="noopener noreferrer">{lastSource.label}</a>
+            {last.sourceDate ? ` (${fmtDate(last.sourceDate)})` : ""}
+          </p>
+        </div>
+      </div>
+    )}
+
+    {showGovernment && (
+      <div class="card">
+        <div class="card-head">
+          <p class="small muted">Landesregierung</p>
+          <h2>{government.coalition || "Regierung"}</h2>
+        </div>
+        <div class="card-body">
+          {government.head && <p>{government.head}</p>}
+          {(government.parties || []).length > 0 && <p class="small muted">Parteien: {government.parties.join(", ")}</p>}
+          {government.note && <p class="small muted">{government.note}</p>}
+          <p class="small muted">
+            Quelle: <a class="inline" href={governmentSource.url} target="_blank" rel="noopener noreferrer">{governmentSource.label}</a>
+            {government.sourceDate ? ` (${fmtDate(government.sourceDate)})` : ""}
+          </p>
+        </div>
+      </div>
+    )}
+
+    {officialLinks.length > 0 && (
+      <div class="card">
+        <div class="card-head">
+          <p class="small muted">Belege</p>
+          <h2>Amtliche Quellen</h2>
+        </div>
+        <div class="card-body">
+          <ul class="list-clean">
+            {officialLinks.map((link) => (
+              <li><a class="inline" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>
+            ))}
+          </ul>
+          <p class="small muted">Es werden nur Angaben angezeigt, für die im Datensatz eine amtliche Quelle hinterlegt ist. Programme von Parteien werden hier bewusst nicht verlinkt.</p>
+        </div>
+      </div>
+    )}
+  </section>
+</Base>
