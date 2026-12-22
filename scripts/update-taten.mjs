@@ -70,7 +70,10 @@ function aggregateVotes(votes) {
   return Object.entries(by).map(([fraction, counts]) => {
     const entries = Object.entries(counts);
     entries.sort((a,b)=>b[1]-a[1]);
-    const majority = entries[0]?.[0] || 'other';
+    const top = entries[0];
+    const second = entries[1];
+    // A tie is not a majority (e.g. one independent yes and one no).
+    const majority = !top || top[1] === 0 ? 'other' : (second && second[1] === top[1] ? 'other' : top[0]);
     return { fraction, majority, counts };
   }).sort((a,b)=>a.fraction.localeCompare(b.fraction,'de'));
 }
@@ -103,13 +106,17 @@ async function main() {
       const votes = await fetchVotesForPoll(p.id);
       const factions = aggregateVotes(votes);
       const totals = totalFromVotes(votes);
+      let result = p.field_accepted === true ? 'angenommen' : p.field_accepted === false ? 'abgelehnt' : 'nicht angegeben';
+      // Guard against wrong API flags: the vote counts are authoritative.
+      if (result === 'angenommen' && totals.yes < totals.no) result = 'abgelehnt';
+      if (result === 'abgelehnt' && totals.yes > totals.no) result = 'angenommen';
       items.push({
         id,
         legislature: '21. Deutscher Bundestag (2025-2029)',
         legislatureId: LEGISLATURE,
         title: p.label || 'Abstimmung',
         date: p.field_poll_date || null,
-        result: p.field_accepted === true ? 'angenommen' : p.field_accepted === false ? 'abgelehnt' : 'nicht angegeben',
+        result,
         totals,
         factions,
         source: {
