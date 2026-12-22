@@ -1,159 +1,1332 @@
 {
   "stand": "2026-12-22",
   "infos": {
+    "q01": {
+      "simple": "Soll der gesetzliche Mindestlohn – der niedrigste erlaubte Stundenlohn – angehoben werden?",
+      "example": "Beispiel: Eine Friseurin verdient genau den Mindestlohn. Eine Erhöhung hebt ihr Bruttogehalt direkt, verteuert aber auch die Dienstleistung.",
+      "terms": [
+        {
+          "term": "Mindestlohn",
+          "explanation": "Gesetzlich festgelegter niedrigster Stundenlohn für fast alle Beschäftigten."
+        },
+        {
+          "term": "Mindestlohnkommission",
+          "explanation": "Unabhängiges Gremium aus Arbeitgebern, Gewerkschaften und Wissenschaft, das die regelmäßige Erhöhung vorschlägt."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q02": {
+      "simple": "Sollen Firmen weniger Steuern zahlen?",
+      "example": "Beispiel: Senkt der Staat den Steuersatz, bleibt einem Unternehmen mehr Gewinn – für Investitionen, Löhne oder die Kasse.",
+      "terms": [
+        {
+          "term": "Unternehmenssteuern",
+          "explanation": "Steuern auf Gewinne von Firmen, vor allem Körperschaftsteuer und Gewerbesteuer."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
+      ]
+    },
     "q03": {
       "title": "Was ist die Schuldenbremse?",
       "text": "Die Schuldenbremse ist seit 2009 im Grundgesetz verankert. Sie begrenzt die strukturelle Neuverschuldung des Bundes auf 0,35 Prozent des Bruttoinlandsprodukts; die Länder müssen grundsätzlich ohne strukturelle Kredite wirtschaften. Bei Naturkatastrophen und in außergewöhnlichen Notlagen sind Ausnahmen möglich, die getilgt werden müssen. Befürworter betonen solide Finanzen, Kritiker den Spielraum für Investitionen und Krisen.",
       "sources": [
-        { "label": "Grundgesetz Art. 109", "url": "https://www.gesetze-im-internet.de/gg/art_109.html" },
-        { "label": "Grundgesetz Art. 115", "url": "https://www.gesetze-im-internet.de/gg/art_115.html" }
+        {
+          "label": "Grundgesetz Art. 109",
+          "url": "https://www.gesetze-im-internet.de/gg/art_109.html"
+        },
+        {
+          "label": "Grundgesetz Art. 115",
+          "url": "https://www.gesetze-im-internet.de/gg/art_115.html"
+        }
+      ]
+    },
+    "q04": {
+      "simple": "Soll der Staat selbst Geld in neue Technologien und die Industrie stecken?",
+      "example": "Beispiel: Zuschüsse für Batteriefabriken, Chipwerke oder Wasserstoffnetze.",
+      "terms": [
+        {
+          "term": "Industriepolitik",
+          "explanation": "Staatliche Maßnahmen, die bestimmte Branchen gezielt fördern oder schützen."
+        },
+        {
+          "term": "Subvention",
+          "explanation": "Staatliche Finanzhilfe oder Steuervergünstigung für einen Bereich."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
       ]
     },
     "q05": {
       "title": "Sozialabgaben und Lohnkosten",
       "text": "Sozialabgaben sind Beiträge zur Renten-, Kranken-, Pflege-, Arbeitslosen- und Unfallversicherung, die Beschäftigte und Arbeitgeber gemeinsam tragen. Sinkende Beiträge erhöhen das Nettoentgelt und senken die Lohnkosten, reduzieren aber die Einnahmen der Systeme – fehlendes Geld müsste über Steuern, Leistungskürzungen oder höhere Beiträge an anderer Stelle ausgeglichen werden.",
       "sources": [
-        { "label": "Bundesministerium für Arbeit und Soziales", "url": "https://www.bmas.de/" }
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q06": {
+      "simple": "Sollen sehr reiche Menschen eine zusätzliche Steuer auf ihr Vermögen zahlen?",
+      "example": "Beispiel: Eine Vermögensteuer erfasst Häuser, Firmenanteile oder Kontoguthaben oberhalb eines Freibetrags.",
+      "terms": [
+        {
+          "term": "Vermögensteuer",
+          "explanation": "Steuer auf den Wert des gesamten Vermögens, nicht nur auf Einkommen."
+        },
+        {
+          "term": "Vermögensabgabe",
+          "explanation": "Einmalige Abgabe auf sehr hohe Vermögen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q07": {
+      "simple": "Sollen Tarifverträge und Gewerkschaften politisch mehr Gewicht bekommen?",
+      "example": "Beispiel: In Betrieben mit Tarifvertrag gelten oft höhere Löhne und bessere Arbeitszeiten als in Betrieben ohne.",
+      "terms": [
+        {
+          "term": "Tarifbindung",
+          "explanation": "Anteil der Beschäftigten, deren Arbeitsbedingungen ein Tarifvertrag regelt."
+        },
+        {
+          "term": "Tarifautonomie",
+          "explanation": "Gewerkschaften und Arbeitgeber handeln Löhne ohne staatliche Vorgaben aus."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
       ]
     },
     "q08": {
       "title": "Schulden für Investitionen",
       "text": "Investitionen in Netze, Schienen oder Bildung können langfristig Wachstum und Erträge schaffen, während Zinsen und Tilgung über viele Jahre den Haushalt belasten. Ob sich neue Schulden dafür lohnen, hängt von Zinsniveau, Wachstumseffekten und der Höhe der bestehenden Verschuldung ab – Ökonominnen und Ökonomen bewerten das unterschiedlich.",
       "sources": [
-        { "label": "Grundgesetz Art. 115", "url": "https://www.gesetze-im-internet.de/gg/art_115.html" }
+        {
+          "label": "Grundgesetz Art. 115",
+          "url": "https://www.gesetze-im-internet.de/gg/art_115.html"
+        }
+      ]
+    },
+    "q09": {
+      "simple": "Soll Deutschland gezielt Menschen aus dem Ausland anwerben, die hier arbeiten können?",
+      "example": "Beispiel: Eine Pflegekraft aus Brasilien erhält ein Arbeitsvisum, weil deutsche Kliniken Personal suchen.",
+      "terms": [
+        {
+          "term": "Fachkräftemangel",
+          "explanation": "Es fehlen Menschen mit bestimmten Qualifikationen – etwa in Pflege, Handwerk, IT oder Technik."
+        },
+        {
+          "term": "Fachkräfteeinwanderung",
+          "explanation": "Gezielte Zuwanderung von Menschen, deren Qualifikation in Deutschland gebraucht wird."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
+      ]
+    },
+    "q10": {
+      "simple": "Sollen Asylanträge schneller entschieden werden?",
+      "example": "Beispiel: Ein Antrag wird statt nach zwei Jahren nach sechs Monaten entschieden – mit mehr Personal bei Behörden und Gerichten.",
+      "terms": [
+        {
+          "term": "Asylverfahren",
+          "explanation": "Das Verfahren, in dem geprüft wird, ob ein Mensch Schutz vor Verfolgung oder Krieg in Deutschland erhält."
+        },
+        {
+          "term": "Klage",
+          "explanation": "Gegen eine Entscheidung des Bundesamts kann vor dem Verwaltungsgericht geklagt werden – das verlängert Verfahren oft."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
+      ]
+    },
+    "q11": {
+      "simple": "Sollen abgelehnte Asylbewerber:innen konsequenter in ihre Herkunftsländer zurückgeführt werden?",
+      "example": "Beispiel: Wurde ein Asylantrag abgelehnt und liegt kein Aufenthaltstitel vor, soll die Ausreise schneller vollzogen werden.",
+      "terms": [
+        {
+          "term": "Abschiebung",
+          "explanation": "Staatlich erzwungene Rückführung in das Herkunfts- oder ein Drittland."
+        },
+        {
+          "term": "Duldung",
+          "explanation": "Vorübergehende Aussetzung der Abschiebung, z. B. bei fehlenden Papieren."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
       ]
     },
     "q12": {
       "title": "Was ist eine Duldung?",
       "text": "Eine Duldung ist kein Aufenthaltsrecht: Sie setzt die Abschiebung vorübergehend aus, etwa wenn die Identität fehlt, die Reise nicht möglich ist oder andere Ausreisehindernisse bestehen. Geduldete Menschen können unter bestimmten Voraussetzungen einen Aufenthaltstitel erhalten. Wie großzügig das sein soll, ist politisch umstritten.",
       "sources": [
-        { "label": "BAMF – Migration und Aufenthalt", "url": "https://www.bamf.de/" },
-        { "label": "Aufenthaltsgesetz § 60a", "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__60a.html" }
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        },
+        {
+          "label": "Aufenthaltsgesetz § 60a",
+          "url": "https://www.gesetze-im-internet.de/aufenthg_2004/__60a.html"
+        }
+      ]
+    },
+    "q13": {
+      "simple": "Soll es einfacher werden, die deutsche Staatsangehörigkeit zu bekommen?",
+      "example": "Beispiel: Eine kürzere Mindestaufenthaltsdauer oder der Verzicht auf zusätzliche Prüfungen.",
+      "terms": [
+        {
+          "term": "Einbürgerung",
+          "explanation": "Erwerb der deutschen Staatsangehörigkeit durch Menschen, die nicht durch Geburt Deutsche sind."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q14": {
+      "simple": "Soll Integration vor allem mit Sprachkursen und Hilfe zur Arbeit unterstützt werden?",
+      "example": "Beispiel: Kostenlose Deutschkurse und Vermittlung in Ausbildung oder Job.",
+      "terms": [
+        {
+          "term": "Integrationskurs",
+          "explanation": "Sprach- und Orientierungskurs für Zuwanderer, oft verpflichtend."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
+      ]
+    },
+    "q15": {
+      "simple": "Sollen Kontrollen an den Grenzen irreguläre Einreisen reduzieren?",
+      "example": "Beispiel: Vorübergehende Grenzkontrollen an der deutschen Grenze oder mehr Frontex-Operationen.",
+      "terms": [
+        {
+          "term": "Irreguläre Migration",
+          "explanation": "Einreise oder Aufenthalt ohne die erforderlichen Papiere oder Erlaubnisse."
+        },
+        {
+          "term": "Schengen",
+          "explanation": "Raum ohne reguläre Grenzkontrollen zwischen vielen EU-Staaten; Kontrollen sind nur vorübergehend möglich."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
+      ]
+    },
+    "q16": {
+      "simple": "Soll der Ausbau von Wind- und Solarenergie beschleunigt werden?",
+      "example": "Beispiel: Schnellere Genehmigungen für Windräder oder mehr Flächen für Solaranlagen.",
+      "terms": [
+        {
+          "term": "Erneuerbare Energien",
+          "explanation": "Energie aus Wind, Sonne, Wasser oder Biomasse – sie wächst nach, anders als Kohle oder Öl."
+        },
+        {
+          "term": "EEG",
+          "explanation": "Erneuerbare-Energien-Gesetz: regelt die Einspeisung und Vergütung erneuerbaren Stroms."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        }
       ]
     },
     "q17": {
       "title": "Wie wirkt der CO2-Preis?",
       "text": "Der CO2-Preis verteuert fossile Brenn- und Kraftstoffe – etwa Heizöl, Gas, Benzin und Diesel – entsprechend ihrem Kohlendioxidausstoß. In Deutschland gilt dafür seit 2021 der nationale Brennstoffemissionshandel; die Einnahmen fließen unter anderem in Förderprogramme. Höhere Preise setzen Anreize zum Sparen, belasten aber Haushalte mit geringem Einkommen stärker – Höhe und Ausgleich sind politisch umstritten.",
       "sources": [
-        { "label": "Deutsche Emissionshandelsstelle (DEHSt)", "url": "https://www.dehst.de/" },
-        { "label": "Umweltbundesamt", "url": "https://www.umweltbundesamt.de/" }
+        {
+          "label": "Deutsche Emissionshandelsstelle (DEHSt)",
+          "url": "https://www.dehst.de/"
+        },
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        }
       ]
     },
     "q18": {
       "title": "Was bedeutet das Verbrenner-Aus?",
       "text": "Die EU hat 2023 beschlossen, dass ab 2035 neue Pkw und leichte Nutzfahrzeuge nur noch zugelassen werden, die keine CO2-Emissionen ausstoßen. Das betrifft Neufahrzeuge, nicht den Bestand. Ob und wie synthetische Kraftstoffe (E-Fuels) berücksichtigt werden, ist politisch umstritten. Befürworter sehen Planungssicherheit für die Industrie, Kritiker höhere Kosten und zu wenig Technologieoffenheit.",
       "sources": [
-        { "label": "Umweltbundesamt", "url": "https://www.umweltbundesamt.de/" },
-        { "label": "Bundesministerium für Wirtschaft und Klimaschutz", "url": "https://www.bmwk.de/" }
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        },
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
+      ]
+    },
+    "q19": {
+      "simple": "Soll der Staat Strom für Haushalte und Firmen billiger machen?",
+      "example": "Beispiel: Senkung der Stromsteuer oder Zuschüsse zu Netzentgelten.",
+      "terms": [
+        {
+          "term": "Stromsteuer",
+          "explanation": "Abgabe auf jede verbrauchte Kilowattstunde Strom."
+        },
+        {
+          "term": "Netzentgelt",
+          "explanation": "Gebühr für den Transport des Stroms durch die Netze."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
+      ]
+    },
+    "q20": {
+      "simple": "Soll Klimaschutz auch dann Vorrang haben, wenn er kurzfristig teuer ist oder Arbeitsplätze gefährdet?",
+      "example": "Beispiel: Ein Kohlekraftwerk früher abschalten, obwohl Beschäftigte und Regionen davon abhängen.",
+      "terms": [
+        {
+          "term": "Klimaneutralität",
+          "explanation": "Ausstoß und Entnahme von Treibhausgasen gleichen sich aus."
+        },
+        {
+          "term": "Zielkonflikt",
+          "explanation": "Zwei Ziele – etwa Klimaschutz und bezahlbare Energie – stehen sich manchmal gegenüber."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        }
       ]
     },
     "q21": {
       "title": "Kernenergie in Deutschland",
       "text": "Die letzten drei deutschen Kernkraftwerke wurden im April 2023 abgeschaltet; der Atomausstieg ist gesetzlich verankert. Eine Rückkehr wäre technisch, genehmigungsrechtlich und finanziell aufwendig – von neuen Anlagen über die Brennstoffbeschaffung bis zur ungelösten Endlagerfrage. Befürworter nennen CO2-freie und verlässliche Stromerzeugung, Kritiker Kosten, Risiken und die Endlagerung.",
       "sources": [
-        { "label": "Bundesministerium für Wirtschaft und Klimaschutz", "url": "https://www.bmwk.de/" },
-        { "label": "Umweltbundesamt", "url": "https://www.umweltbundesamt.de/" }
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        },
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        }
       ]
     },
     "q22": {
       "title": "Gebäudeenergiegesetz (Heizungsgesetz)",
       "text": "Das Gebäudeenergiegesetz regelt energetische Anforderungen an Gebäude und Heizungen. Seit 2024 gilt für neu eingebaute Heizungen eine Vorgabe für erneuerbare Energien, mit Übergangsfristen, Förderung und Härtefallregelungen; die Details wurden mehrfach geändert. Klimaschutz im Gebäudesektor, Kosten für Eigentümer und Mieter sowie die soziale Abfederung sind politisch stark umstritten.",
       "sources": [
-        { "label": "Bundesregierung", "url": "https://www.bundesregierung.de/" },
-        { "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen", "url": "https://www.bmwsb.de/" }
+        {
+          "label": "Bundesregierung",
+          "url": "https://www.bundesregierung.de/"
+        },
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
+      ]
+    },
+    "q23": {
+      "simple": "Soll der Stromnetzausbau schneller gehen, auch wenn Anwohner:innen protestieren?",
+      "example": "Beispiel: Eine neue Stromtrasse durch eine Region, in der sie nicht gewünscht ist.",
+      "terms": [
+        {
+          "term": "Netzausbau",
+          "explanation": "Bau neuer Stromleitungen, um Wind- und Solarstrom dorthin zu bringen, wo er gebraucht wird."
+        },
+        {
+          "term": "Bürgerbeteiligung",
+          "explanation": "Verfahren, in denen Betroffene vor Planungen angehört werden."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
       ]
     },
     "q24": {
       "title": "Renteneintrittsalter und Lebenserwartung",
       "text": "Die Regelaltersgrenze steigt schrittweise bis 2031 auf 67 Jahre. Eine Kopplung an die Lebenserwartung würde sie weiter anheben, wenn die Lebenserwartung steigt. Befürworter verweisen auf die Finanzierbarkeit bei einer alternden Gesellschaft, Kritiker auf körperlich belastende Berufe und kürzere Rentenbezugszeiten.",
       "sources": [
-        { "label": "Deutsche Rentenversicherung", "url": "https://www.deutsche-rentenversicherung.de/" }
+        {
+          "label": "Deutsche Rentenversicherung",
+          "url": "https://www.deutsche-rentenversicherung.de/"
+        }
       ]
     },
     "q25": {
       "title": "Was ist das Rentenniveau?",
       "text": "Das Rentenniveau beschreibt das Verhältnis einer Standardrente zum Durchschnittsverdienst. Eine gesetzliche Haltelinie begrenzt den möglichen Rückgang; dafür müssen Beiträge oder Bundeszuschüsse steigen, wenn die Kosten wachsen. Befürworter sehen verlässliche Renten, Kritiker eine wachsende Belastung jüngerer Generationen.",
       "sources": [
-        { "label": "Deutsche Rentenversicherung", "url": "https://www.deutsche-rentenversicherung.de/" },
-        { "label": "Bundesministerium für Arbeit und Soziales", "url": "https://www.bmas.de/" }
+        {
+          "label": "Deutsche Rentenversicherung",
+          "url": "https://www.deutsche-rentenversicherung.de/"
+        },
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q26": {
+      "simple": "Sollen Menschen, die Bürgergeld beziehen, mehr Gegenleistungen erbringen müssen?",
+      "example": "Beispiel: Stärkere Sanktionen, wenn eine angebotene Arbeitsstelle oder Weiterbildung abgelehnt wird.",
+      "terms": [
+        {
+          "term": "Bürgergeld",
+          "explanation": "Grundsicherung für Menschen, die ihren Lebensunterhalt nicht selbst decken können (früher Hartz IV)."
+        },
+        {
+          "term": "Sanktion",
+          "explanation": "Kürzung oder Wegfall von Leistungen als Folge eines Pflichtverstoßes."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q27": {
+      "simple": "Soll der Staat Alleinerziehende finanziell besser unterstützen?",
+      "example": "Beispiel: Höhere Freibeträge, günstigere Betreuung oder mehr Unterhaltsvorschuss.",
+      "terms": [
+        {
+          "term": "Alleinerziehend",
+          "explanation": "Ein Elternteil lebt überwiegend mit minderjährigen Kindern ohne Partner im Haushalt."
+        },
+        {
+          "term": "Unterhaltsvorschuss",
+          "explanation": "Staatliche Zahlung, wenn der andere Elternteil keinen Unterhalt zahlt."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
       ]
     },
     "q28": {
       "title": "Umlage oder Kapitaldeckung?",
       "text": "In der gesetzlichen Rente finanzieren derzeit Erwerbstätige (Umlage) die laufenden Renten. Bei Kapitaldeckung werden Beiträge angelegt und die Rente hängt auch von den Erträgen am Kapitalmarkt ab. Befürworter erhoffen sich Entlastung im demografischen Wandel, Kritiker verweisen auf Übergangskosten, Marktrisiken und die Abhängigkeit von Renditen.",
       "sources": [
-        { "label": "Deutsche Rentenversicherung", "url": "https://www.deutsche-rentenversicherung.de/" },
-        { "label": "Bundesministerium für Arbeit und Soziales", "url": "https://www.bmas.de/" }
+        {
+          "label": "Deutsche Rentenversicherung",
+          "url": "https://www.deutsche-rentenversicherung.de/"
+        },
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q29": {
+      "simple": "Sollen Sozialleistungen einfacher als Pauschale und digital ausgezahlt werden?",
+      "example": "Beispiel: Ein fester monatlicher Betrag statt vieler einzelner Beihilfen, ausgezahlt per App.",
+      "terms": [
+        {
+          "term": "Pauschalierung",
+          "explanation": "Ein fester Betrag statt Einzelabrechnung jeder Ausgabe."
+        },
+        {
+          "term": "Bedarfsprüfung",
+          "explanation": "Prüfung, ob jemand tatsächlich Anspruch auf eine Leistung hat."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
       ]
     },
     "q30": {
       "title": "Beitragsbemessungsgrenze",
       "text": "Beiträge zur Sozialversicherung werden nur bis zur jeweiligen Beitragsbemessungsgrenze fällig; Einkommen darüber bleibt beitragsfrei. Höhere Grenzen oder Beiträge auch auf Kapitalerträge würden Mehreinnahmen erbringen, aber Gutverdienende stärker belasten. Das ist ein zentraler Streitpunkt der Finanzierung der Sozialsysteme.",
       "sources": [
-        { "label": "Bundesministerium für Arbeit und Soziales", "url": "https://www.bmas.de/" }
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q31": {
+      "simple": "Sollen Pflegekräfte mehr verdienen, auch wenn die Beiträge steigen?",
+      "example": "Beispiel: Höherer Tariflohn in Krankenhäusern und Pflegeheimen, finanziert über die Pflegeversicherung.",
+      "terms": [
+        {
+          "term": "Pflegeversicherung",
+          "explanation": "Versicherung, die einen Teil der Kosten bei Pflegebedürftigkeit übernimmt."
+        },
+        {
+          "term": "Tariflohn",
+          "explanation": "Lohn, der zwischen Gewerkschaft und Arbeitgebern vereinbart wurde."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Gesundheit",
+          "url": "https://www.bundesgesundheitsministerium.de/"
+        }
+      ]
+    },
+    "q32": {
+      "simple": "Sollen Polizei und Sicherheitsbehörden mehr Stellen und Rechte bekommen?",
+      "example": "Beispiel: Mehr Polizist:innen auf der Straße oder neue Befugnisse für digitale Ermittlungen.",
+      "terms": [
+        {
+          "term": "Befugnis",
+          "explanation": "Recht einer Behörde, in bestimmte Situationen einzugreifen."
+        },
+        {
+          "term": "Rechtsstaat",
+          "explanation": "Staatliches Handeln ist an Gesetze und Gerichte gebunden."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q33": {
+      "simple": "Sollen Kameras im öffentlichen Raum häufiger eingesetzt werden?",
+      "example": "Beispiel: Kameras an Bahnhöfen, in Fußgängerzonen oder vor Clubs.",
+      "terms": [
+        {
+          "term": "Videoüberwachung",
+          "explanation": "Aufzeichnung durch Kameras im öffentlichen Raum."
+        },
+        {
+          "term": "Datenschutz",
+          "explanation": "Schutz persönlicher Daten vor unbefugter Nutzung."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q34": {
+      "simple": "Soll der Staat stärker gegen Extremismus vorgehen – egal von welcher Seite?",
+      "example": "Beispiel: Mehr Mittel für Deradikalisierung, Beobachtung und Strafverfolgung bei rechts-, links- und islamistischem Extremismus.",
+      "terms": [
+        {
+          "term": "Extremismus",
+          "explanation": "Bestrebungen, die sich gegen die freiheitliche demokratische Grundordnung richten."
+        },
+        {
+          "term": "Deradikalisierung",
+          "explanation": "Programme, die Menschen helfen sollen, extremistische Einstellungen zu verlassen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesamt für Verfassungsschutz",
+          "url": "https://www.verfassungsschutz.de/"
+        }
+      ]
+    },
+    "q35": {
+      "simple": "Sollen für manche Straftaten höhere Strafen gelten?",
+      "example": "Beispiel: Höhere Mindeststrafen bei Gewaltkriminalität oder Einbruch.",
+      "terms": [
+        {
+          "term": "Ultima Ratio",
+          "explanation": "Das Strafrecht ist das letzte Mittel – staatliche Eingriffe brauchen einen besonders starken Grund."
+        },
+        {
+          "term": "Abschreckung",
+          "explanation": "Annahme, dass härtere Strafen Taten verhindern."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q36": {
+      "simple": "Soll der Staat mehr in Prävention und soziale Arbeit investieren statt in härtere Strafen?",
+      "example": "Beispiel: Jugendzentren, Beratungsstellen oder Anti-Gewalt-Projekte statt längerer Haft.",
+      "terms": [
+        {
+          "term": "Prävention",
+          "explanation": "Maßnahmen, die Straftaten verhindern sollen, bevor sie passieren."
+        },
+        {
+          "term": "Resozialisierung",
+          "explanation": "Hilfe, damit Straftäter nach der Haft nicht wieder straffällig werden."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q37": {
+      "simple": "Sollen Sicherheitsbehörden mehr digitale Überwachungsbefugnisse bekommen?",
+      "example": "Beispiel: Zugriff auf Messenger-Inhalte, Vorratsdatenspeicherung oder Gesichtserkennung.",
+      "terms": [
+        {
+          "term": "Überwachungsgesamtrechnung",
+          "explanation": "Prüfung, wie viele Überwachungsbefugnisse insgesamt schon bestehen."
+        },
+        {
+          "term": "Kryptografie",
+          "explanation": "Verschlüsselung, die Kommunikation schützt – Behörden können sie kaum brechen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q38": {
+      "simple": "Soll Cannabis für Erwachsene legal bleiben oder legal werden?",
+      "example": "Beispiel: Ein regulierter Verkauf in Fachgeschäften statt Verbot mit Schwarzmarkt.",
+      "terms": [
+        {
+          "term": "Legalisierung",
+          "explanation": "Verbotene Handlungen werden durch Regeln erlaubt."
+        },
+        {
+          "term": "Jugendschutz",
+          "explanation": "Regeln, die Kinder und Jugendliche vor Schäden schützen sollen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Gesundheit",
+          "url": "https://www.bundesgesundheitsministerium.de/"
+        }
+      ]
+    },
+    "q39": {
+      "simple": "Soll der Staat mehr geförderte Wohnungen für Menschen mit wenig Geld bauen?",
+      "example": "Beispiel: Neue Sozialwohnungen mit Mietpreisbindung, finanziert durch Bund und Länder.",
+      "terms": [
+        {
+          "term": "Sozialer Wohnungsbau",
+          "explanation": "Staatlich geförderte Wohnungen, die nur an Haushalte mit Wohnberechtigungsschein vermietet werden."
+        },
+        {
+          "term": "Mietpreisbindung",
+          "explanation": "Begrenzung der Miete in geförderten Wohnungen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
+      ]
+    },
+    "q40": {
+      "simple": "Soll der Staat Mieten in teuren Städten stärker begrenzen?",
+      "example": "Beispiel: Strengere Mietpreisbremse oder ein Mietendeckel.",
+      "terms": [
+        {
+          "term": "Mietpreisbremse",
+          "explanation": "Regel, dass bei Neuvermietung die Miete nicht viel höher als die ortsübliche Vergleichsmiete sein darf."
+        },
+        {
+          "term": "Mietendeckel",
+          "explanation": "Feste Obergrenzen für Bestandsmieten."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
+      ]
+    },
+    "q41": {
+      "simple": "Sollen Bauvorschriften reduziert werden, damit schneller und billiger gebaut wird?",
+      "example": "Beispiel: Weniger Stellplatzpflichten oder einfachere Genehmigungen.",
+      "terms": [
+        {
+          "term": "Bauordnungsrecht",
+          "explanation": "Regeln der Länder zu Bauen, Brandschutz, Abständen usw."
+        },
+        {
+          "term": "Baukosten",
+          "explanation": "Kosten für Grundstück, Material, Arbeit und Auflagen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
+      ]
+    },
+    "q42": {
+      "simple": "Sollen öffentliche Grundstücke vorrangig für bezahlbaren, gemeinnützigen Wohnungsbau genutzt werden?",
+      "example": "Beispiel: Eine Stadt verkauft Flächen nicht meistbietend, sondern an eine gemeinwohlorientierte Wohnungsgenossenschaft.",
+      "terms": [
+        {
+          "term": "Gemeinwohlorientiert",
+          "explanation": "Am Bedarf der Allgemeinheit ausgerichtet statt an Gewinnmaximierung."
+        },
+        {
+          "term": "Erbbaurecht",
+          "explanation": "Recht, auf einem Grundstück zu bauen, ohne es zu kaufen – regelmäßiger Erbbauzins statt Kaufpreis."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
+      ]
+    },
+    "q43": {
+      "simple": "Soll der Staat den Kauf der ersten eigenen Wohnung unterstützen?",
+      "example": "Beispiel: Zinsgünstige Kredite oder höhere Freibeträge bei der Grunderwerbsteuer.",
+      "terms": [
+        {
+          "term": "Grunderwerbsteuer",
+          "explanation": "Steuer beim Kauf eines Grundstücks oder einer Immobilie."
+        },
+        {
+          "term": "Eigenheimzulage",
+          "explanation": "Frühere staatliche Förderung für den Kauf oder Bau selbst genutzter Wohnungen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
       ]
     },
     "q44": {
       "title": "Enteignung und Vergesellschaftung",
       "text": "Nach Artikel 14 Grundgesetz ist eine Enteignung nur zum Wohl der Allgemeinheit, auf gesetzlicher Grundlage und gegen Entschädigung zulässig. Artikel 15 erlaubt zusätzlich die Vergesellschaftung von Grund und Boden, Naturschätzen und Produktionsmitteln. Eine Übertragung von Wohnungsunternehmen an die öffentliche Hand ist auch über Kauf oder Vorkaufsrechte möglich; rechtliche Wege und wirtschaftliche Folgen sind umstritten.",
       "sources": [
-        { "label": "Grundgesetz Art. 14", "url": "https://www.gesetze-im-internet.de/gg/art_14.html" },
-        { "label": "Grundgesetz Art. 15", "url": "https://www.gesetze-im-internet.de/gg/art_15.html" }
+        {
+          "label": "Grundgesetz Art. 14",
+          "url": "https://www.gesetze-im-internet.de/gg/art_14.html"
+        },
+        {
+          "label": "Grundgesetz Art. 15",
+          "url": "https://www.gesetze-im-internet.de/gg/art_15.html"
+        }
+      ]
+    },
+    "q45": {
+      "simple": "Sollen energetische Auflagen für Gebäude mit sozialem Ausgleich verbunden werden?",
+      "example": "Beispiel: Sanierungskosten werden nicht voll auf Mieter umgelegt; Förderung für Haushalte mit wenig Geld.",
+      "terms": [
+        {
+          "term": "CO2-Kostenverteilung",
+          "explanation": "Aufteilung der CO2-Kosten zwischen Mieter und Vermieter – hängt vom Gebäudezustand ab."
+        },
+        {
+          "term": "Umlagefähigkeit",
+          "explanation": "Ob und wie Kosten vom Vermieter auf die Miete umgelegt werden dürfen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
+      ]
+    },
+    "q46": {
+      "simple": "Soll Deutschland mehr für Bundeswehr und Verteidigung ausgeben?",
+      "example": "Beispiel: Mehr Geld für Ausrüstung, Personal oder Munition.",
+      "terms": [
+        {
+          "term": "NATO-Ziel",
+          "explanation": "Verabredung, einen bestimmten Anteil der Wirtschaftsleistung für Verteidigung auszugeben (zuletzt 2 %)."
+        },
+        {
+          "term": "Zeitenwende",
+          "explanation": "Begriff für die Neuausrichtung der deutschen Sicherheitspolitik nach Russlands Angriff auf die Ukraine."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium der Verteidigung",
+          "url": "https://www.bmvg.de/"
+        }
+      ]
+    },
+    "q47": {
+      "simple": "Soll Deutschland die Ukraine weiter mit Waffen und Geld unterstützen?",
+      "example": "Beispiel: Lieferung von Flugabwehrsystemen oder Finanzhilfen.",
+      "terms": [
+        {
+          "term": "Militärische Unterstützung",
+          "explanation": "Lieferung von Waffen, Munition oder Ausbildung."
+        },
+        {
+          "term": "Eskalation",
+          "explanation": "Sorge, dass Unterstützung einen Krieg ausweiten könnte."
+        },
+        {
+          "term": "Abschreckung",
+          "explanation": "Sorge, dass ein Nachlassen Russland ermutigen könnte."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium der Verteidigung",
+          "url": "https://www.bmvg.de/"
+        }
       ]
     },
     "q48": {
       "title": "Gemeinsame EU-Schulden",
       "text": "Bei gemeinsamen EU-Schulden nimmt die Europäische Union Kredite auf, die über den EU-Haushalt gemeinsam getragen werden – etwa beim Corona-Wiederaufbaufonds NextGenerationEU. Befürworter sehen Investitionskraft und Zusammenhalt, Kritiker Haftungsrisiken und falsche Anreize für nationales Sparen. Deutschland ist in dieser Frage traditionell zurückhaltend.",
       "sources": [
-        { "label": "EU-Portal (europa.eu)", "url": "https://european-union.europa.eu/index_de" },
-        { "label": "Deutscher Bundestag", "url": "https://www.bundestag.de/" }
+        {
+          "label": "EU-Portal (europa.eu)",
+          "url": "https://european-union.europa.eu/index_de"
+        },
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
       ]
     },
     "q49": {
       "title": "Einstimmigkeit oder Mehrheit?",
       "text": "In der EU entscheiden die Mitgliedstaaten in vielen Bereichen mit qualifizierter Mehrheit, in besonders sensiblen Feldern – etwa Steuern und Teilen der Außenpolitik – weiterhin einstimmig. Mehrheitsentscheidungen können Blockaden lösen, mindern aber den Einfluss kleinerer Staaten. Wo welches Verfahren gilt, ist ein Kernpunkt der EU-Reformdebatte.",
       "sources": [
-        { "label": "EU-Portal (europa.eu)", "url": "https://european-union.europa.eu/index_de" },
-        { "label": "Deutscher Bundestag", "url": "https://www.bundestag.de/" }
+        {
+          "label": "EU-Portal (europa.eu)",
+          "url": "https://european-union.europa.eu/index_de"
+        },
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q50": {
+      "simple": "Soll Deutschland in Konflikten stärker auf Verhandlungen als auf militärische Stärke setzen?",
+      "example": "Beispiel: Mehr Geld für Vermittlung und humanitäre Hilfe statt für Rüstung.",
+      "terms": [
+        {
+          "term": "Diplomatie",
+          "explanation": "Verhandlungen und Beziehungen zwischen Staaten."
+        },
+        {
+          "term": "Doppelstrategie",
+          "explanation": "Gleichzeitig auf Verhandlungen und militärische Abschreckung setzen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q51": {
+      "simple": "Soll die EU ihre Außengrenzen besser schützen?",
+      "example": "Beispiel: Mehr Personal und Ausrüstung für Frontex oder Grenzzäune.",
+      "terms": [
+        {
+          "term": "Frontex",
+          "explanation": "Europäische Grenz- und Küstenwache."
+        },
+        {
+          "term": "Schengen",
+          "explanation": "Raum ohne reguläre Grenzkontrollen zwischen vielen EU-Staaten."
+        }
+      ],
+      "sources": [
+        {
+          "label": "EU-Portal (europa.eu)",
+          "url": "https://european-union.europa.eu/index_de"
+        }
+      ]
+    },
+    "q52": {
+      "simple": "Soll Deutschland mehr Geld für Entwicklungshilfe ausgeben, auch wenn der Haushalt knapp ist?",
+      "example": "Beispiel: Mehr Mittel für Gesundheit, Bildung oder Klimaanpassung in Partnerländern.",
+      "terms": [
+        {
+          "term": "Entwicklungszusammenarbeit",
+          "explanation": "Staatliche Projekte, die Länder im Globalen Süden unterstützen."
+        },
+        {
+          "term": "ODA",
+          "explanation": "Official Development Assistance – international definierte Entwicklungsleistungen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q53": {
+      "simple": "Soll Europa wichtige Vorprodukte wieder stärker selbst produzieren?",
+      "example": "Beispiel: Chips, Medikamente oder Batterien in Europa statt in Asien herstellen.",
+      "terms": [
+        {
+          "term": "Lieferkette",
+          "explanation": "Alle Schritte vom Rohstoff bis zum fertigen Produkt."
+        },
+        {
+          "term": "Souveränität",
+          "explanation": "Fähigkeit, unabhängig handeln zu können, ohne von anderen Ländern erpressbar zu sein."
+        }
+      ],
+      "sources": [
+        {
+          "label": "EU-Portal (europa.eu)",
+          "url": "https://european-union.europa.eu/index_de"
+        }
       ]
     },
     "q54": {
       "title": "Wer ist für Bildung zuständig?",
       "text": "Schulen fallen in Deutschland vor allem in die Zuständigkeit der Länder (Kulturhoheit). Der Bund darf vor allem in Wissenschaft und Forschung bei Bund-Länder-Vorhaben mitwirken – Artikel 91b Grundgesetz regelt solche Kooperationen. Mehr Bundeskompetenzen könnten einheitliche Standards und mehr Geld bringen, würden aber die Länderautonomie beschneiden.",
       "sources": [
-        { "label": "Grundgesetz Art. 91b", "url": "https://www.gesetze-im-internet.de/gg/art_91b.html" },
-        { "label": "Grundgesetz Art. 70", "url": "https://www.gesetze-im-internet.de/gg/art_70.html" }
+        {
+          "label": "Grundgesetz Art. 91b",
+          "url": "https://www.gesetze-im-internet.de/gg/art_91b.html"
+        },
+        {
+          "label": "Grundgesetz Art. 70",
+          "url": "https://www.gesetze-im-internet.de/gg/art_70.html"
+        }
+      ]
+    },
+    "q55": {
+      "simple": "Sollen Kitas und Schulen mehr öffentliches Geld bekommen?",
+      "example": "Beispiel: Sanierung von Schulgebäuden, mehr Erzieher:innen und Lehrkräfte.",
+      "terms": [
+        {
+          "term": "Kommunale Investitionen",
+          "explanation": "Kitas und Schulen finanzieren oft Länder und Kommunen."
+        },
+        {
+          "term": "Bildungsinvestition",
+          "explanation": "Ausgaben für Personal, Gebäude und Ausstattung."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q56": {
+      "simple": "Sollen Behörden ihre Angebote schneller digital anbieten?",
+      "example": "Beispiel: Ein Bauantrag oder Elterngeld per Online-Portal statt per Papier.",
+      "terms": [
+        {
+          "term": "Onlinezugangsgesetz (OZG)",
+          "explanation": "Gesetz, das Bund und Länder verpflichtet, Verwaltungsleistungen digital anzubieten."
+        },
+        {
+          "term": "Once-only",
+          "explanation": "Bürger müssen Daten nur einmal angeben."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q57": {
+      "simple": "Sollen Schulen mehr digitale Lernmittel nutzen, aber Daten von Schüler:innen schützen?",
+      "example": "Beispiel: Ein Tablet im Unterricht, aber keine Plattform, die alle Lern- und Nutzungsdaten an Dritte sendet.",
+      "terms": [
+        {
+          "term": "Datenschutz",
+          "explanation": "Schutz persönlicher Daten vor unbefugter Nutzung."
+        },
+        {
+          "term": "Digitale Souveränität",
+          "explanation": "Kontrolle über eigene Daten und Technik."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q58": {
+      "simple": "Soll der Staat Weiterbildung und Umschulung stärker unterstützen?",
+      "example": "Beispiel: Gutscheine für Kurse oder bezahlte Freistellung.",
+      "terms": [
+        {
+          "term": "Weiterbildung",
+          "explanation": "Lernen nach Ausbildung oder Studium."
+        },
+        {
+          "term": "Fachkräftemangel",
+          "explanation": "Es fehlen Menschen mit bestimmten Qualifikationen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q59": {
+      "simple": "Soll der Staat soziale Medien für Kinder und Jugendliche stärker begrenzen?",
+      "example": "Beispiel: Altersgrenzen, mehr Jugendschutz oder Verbote von bestimmten Funktionen.",
+      "terms": [
+        {
+          "term": "Jugendschutz",
+          "explanation": "Regeln, die Kinder und Jugendliche vor Schäden schützen sollen."
+        },
+        {
+          "term": "Meinungsfreiheit",
+          "explanation": "Grundrecht, seine Meinung zu äußern."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q60": {
+      "simple": "Soll der Staat mehr Geld in die Erforschung von Künstlicher Intelligenz stecken?",
+      "example": "Beispiel: Forschungszentren, Rechenkapazität oder Förderung von Start-ups.",
+      "terms": [
+        {
+          "term": "Künstliche Intelligenz",
+          "explanation": "Computerprogramme, die Muster lernen und Aufgaben übernehmen, z. B. Text oder Bilder erzeugen."
+        },
+        {
+          "term": "Rechenleistung",
+          "explanation": "Leistungsfähige Computer, die KI-Training erst möglich machen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
+      ]
+    },
+    "q61": {
+      "simple": "Soll der Staat klimaschädliche Wirtschaftsbereiche weniger unterstützen?",
+      "example": "Beispiel: Steuervorteile für fossile Energien oder Zuschüsse für besonders emissionsintensive Produktion.",
+      "terms": [
+        {
+          "term": "Subvention",
+          "explanation": "Staatliche Finanzhilfe oder Steuervergünstigung für bestimmte Bereiche."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        }
+      ]
+    },
+    "q62": {
+      "simple": "Soll Deutschland mehr legale Möglichkeiten für Menschen schaffen, hier zu arbeiten?",
+      "example": "Beispiel: Einfachere Visa für Ausbildungsberufe oder die Blue-Card.",
+      "terms": [
+        {
+          "term": "Arbeitsmigration",
+          "explanation": "Zuwanderung zum Arbeiten – rechtlich geplant und erlaubt."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
+      ]
+    },
+    "q63": {
+      "simple": "Soll Deutschland früher aus der Kohleenergie aussteigen?",
+      "example": "Beispiel: Ein Ausstieg bis 2030 statt bis 2038.",
+      "terms": [
+        {
+          "term": "Kohleausstieg",
+          "explanation": "Beendigung der Stromerzeugung aus Braun- und Steinkohle."
+        },
+        {
+          "term": "Strukturwandel",
+          "explanation": "Wirtschaftlicher Umbau in Kohleregionen, die dadurch Arbeitsplätze verlieren."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Umweltbundesamt",
+          "url": "https://www.umweltbundesamt.de/"
+        }
+      ]
+    },
+    "q64": {
+      "simple": "Sollen geringfügige Jobs (Minijobs) stärker zu normalen, versicherten Jobs werden?",
+      "example": "Beispiel: Ein Minijob wird in einen Teilzeitjob mit Sozialversicherung umgewandelt.",
+      "terms": [
+        {
+          "term": "Minijob",
+          "explanation": "Beschäftigung bis zu einer monatlichen Verdienstgrenze, oft ohne eigene Beiträge zur Kranken- und Rentenversicherung."
+        },
+        {
+          "term": "Sozialversicherung",
+          "explanation": "Renten-, Kranken-, Pflege- und Arbeitslosenversicherung."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Arbeit und Soziales",
+          "url": "https://www.bmas.de/"
+        }
+      ]
+    },
+    "q65": {
+      "simple": "Sollen Hasskommentare und Bedrohungen im Internet härter verfolgt werden?",
+      "example": "Beispiel: Plattformen müssen strafbare Inhalte melden, Behörden schneller ermitteln.",
+      "terms": [
+        {
+          "term": "Hasskriminalität",
+          "explanation": "Straftaten, die sich gegen Menschen wegen ihrer Herkunft, Religion, Sexualität o. Ä. richten."
+        },
+        {
+          "term": "Meinungsfreiheit",
+          "explanation": "Grundrecht, seine Meinung zu äußern – es endet bei Beleidigung, Bedrohung oder Volksverhetzung."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q66": {
+      "simple": "Sollen Städte Grundstücke oder Häuser zuerst kaufen dürfen, bevor sie an Investoren gehen?",
+      "example": "Beispiel: Eine Gemeinde kauft ein Mietshaus, um Verdrängung zu verhindern.",
+      "terms": [
+        {
+          "term": "Vorkaufsrecht",
+          "explanation": "Recht, eine zum Verkauf stehende Sache vor anderen zu kaufen."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
       ]
     },
     "q67": {
       "title": "Eigene Einnahmen der EU",
       "text": "Die EU finanziert sich aus Zöllen, einem Teil der nationalen Mehrwertsteuer-Einnahmen, einer Abgabe auf Kunststoffverpackungen und Beiträgen der Mitgliedstaaten. Neue Eigenmittel könnten nationale Beiträge ersetzen; Entscheidungen darüber brauchen Einstimmigkeit im Rat und die Zustimmung der Mitgliedstaaten. Befürworter wollen mehr Eigenständigkeit, Gegner sehen die Haushaltshoheit der Nationalstaaten berührt.",
       "sources": [
-        { "label": "EU-Portal (europa.eu)", "url": "https://european-union.europa.eu/index_de" },
-        { "label": "Deutscher Bundestag", "url": "https://www.bundestag.de/" }
+        {
+          "label": "EU-Portal (europa.eu)",
+          "url": "https://european-union.europa.eu/index_de"
+        },
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q68": {
+      "simple": "Sollen Schüler:innen einen Anspruch auf ein digitales Gerät für die Schule haben?",
+      "example": "Beispiel: Ein Tablet oder Laptop wird von der Schule gestellt, wenn Eltern es nicht bezahlen können.",
+      "terms": [
+        {
+          "term": "Digitalpakt",
+          "explanation": "Bund-Länder-Programm zur digitalen Ausstattung von Schulen."
+        },
+        {
+          "term": "Teilhabe",
+          "explanation": "Gleicher Zugang zu Bildung, unabhängig vom Einkommen der Eltern."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
+      ]
+    },
+    "q69": {
+      "simple": "Soll der Staat in Krisen Höchstpreise für wichtige Güter festlegen dürfen?",
+      "example": "Beispiel: Eine Preisbremse für Strom oder Gas, wie sie in der Energiekrise diskutiert wurde.",
+      "terms": [
+        {
+          "term": "Preisdeckel",
+          "explanation": "Gesetzlicher Höchstpreis, den Anbieter nicht überschreiten dürfen."
+        },
+        {
+          "term": "Knappheit",
+          "explanation": "Bleibt der Preis künstlich niedrig, kann die Nachfrage größer sein als das Angebot – es entstehen Warteschlangen oder Schwarzmarkt."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wirtschaft und Klimaschutz",
+          "url": "https://www.bmwk.de/"
+        }
+      ]
+    },
+    "q70": {
+      "simple": "Sollen Städte und Gemeinden bei der Aufnahme von Geflüchteten mitentscheiden?",
+      "example": "Beispiel: Eine Kommune kann angeben, wie viele Menschen sie unterbringen kann, bevor Zuweisungen erfolgen.",
+      "terms": [
+        {
+          "term": "Königsteiner Schlüssel",
+          "explanation": "Verteilung von Geflüchteten und Finanzlasten zwischen Ländern nach Steuereinnahmen und Bevölkerungszahl."
+        }
+      ],
+      "sources": [
+        {
+          "label": "BAMF – Migration und Aufenthalt",
+          "url": "https://www.bamf.de/"
+        }
+      ]
+    },
+    "q71": {
+      "simple": "Sollen Fernverkehrstickets der Bahn deutlich billiger werden?",
+      "example": "Beispiel: Niedrigere Flexpreise oder ein bundesweites Ticket für alle Züge.",
+      "terms": [
+        {
+          "term": "Fernverkehr",
+          "explanation": "Züge über weite Strecken, z. B. ICE und IC – im Unterschied zum Nahverkehr."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundeszentrale für politische Bildung",
+          "url": "https://www.bpb.de/"
+        }
       ]
     },
     "q72": {
       "title": "Private und gesetzliche Krankenversicherung",
       "text": "Beschäftigte unterhalb einer Einkommensgrenze sind in der gesetzlichen Krankenversicherung pflichtversichert; darüber ist ein Wechsel in die private Krankenversicherung möglich. Eine Zusammenführung – etwa als Bürgerversicherung – würde die Systeme langfristig vereinheitlichen. Befürworter nennen eine fairere Lastenverteilung und mehr Einnahmen, Kritiker Qualitätseinbußen und Übergangskosten.",
       "sources": [
-        { "label": "Bundesministerium für Gesundheit", "url": "https://www.bundesgesundheitsministerium.de/" }
+        {
+          "label": "Bundesministerium für Gesundheit",
+          "url": "https://www.bundesgesundheitsministerium.de/"
+        }
       ]
     },
     "q73": {
       "title": "Was macht der Verfassungsschutz?",
       "text": "Der Verfassungsschutz ist ein Inlandsnachrichtendienst von Bund und Ländern, der extremistische Bestrebungen beobachten soll. Nach Kontroversen um Überwachung und Skandale wird mehr parlamentarische, gerichtliche und öffentliche Kontrolle diskutiert; zugleich werden mehr Befugnisse gegen Extremismus gefordert. Die Balance zwischen Schutz der Demokratie und Schutz vor staatlicher Überwachung ist umstritten.",
       "sources": [
-        { "label": "Bundesamt für Verfassungsschutz", "url": "https://www.verfassungsschutz.de/" },
-        { "label": "Deutscher Bundestag", "url": "https://www.bundestag.de/" }
+        {
+          "label": "Bundesamt für Verfassungsschutz",
+          "url": "https://www.verfassungsschutz.de/"
+        },
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
+      ]
+    },
+    "q74": {
+      "simple": "Soll der Bund mehr einheitliche Regeln für bezahlbares Bauen vorgeben?",
+      "example": "Beispiel: Bundesweit gleiche Genehmigungsstandards statt 16 Länderregeln.",
+      "terms": [
+        {
+          "term": "Föderalismus",
+          "explanation": "Aufteilung der Aufgaben zwischen Bund und Ländern."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Bundesministerium für Wohnen, Stadtentwicklung und Bauwesen",
+          "url": "https://www.bmwsb.de/"
+        }
       ]
     },
     "q75": {
       "title": "Rüstungsexporte",
       "text": "Deutsche Rüstungsexporte sind genehmigungspflichtig; die Bundesregierung entscheidet nach politischen Grundsätzen und EU-Vorgaben. Strengere Begrenzungen sollen Menschenrechts- und Konfliktrisiken mindern, Gegner nennen Arbeitsplätze, Bündnisfähigkeit und Abschreckung. Wie streng die Regeln sein sollen und wie viel Transparenz über Genehmigungen möglich ist, ist politisch umstritten.",
       "sources": [
-        { "label": "Bundesregierung", "url": "https://www.bundesregierung.de/" },
-        { "label": "Deutscher Bundestag", "url": "https://www.bundestag.de/" }
+        {
+          "label": "Bundesregierung",
+          "url": "https://www.bundesregierung.de/"
+        },
+        {
+          "label": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/"
+        }
       ]
     }
   }
