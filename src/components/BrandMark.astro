@@ -1,4 +1,6 @@
 ---
+import BalanceMark from "./BalanceMark.astro";
+
 interface Props {
   /** Accessible description. When omitted the symbol is treated as decorative. */
   label?: string;
@@ -6,7 +8,6 @@ interface Props {
   eager?: boolean;
 }
 const { label, class: className, eager = false } = Astro.props as Props;
-const loading = eager ? "eager" : "lazy";
 ---
 <span
   class:list={["brand-mark-pair", className]}
@@ -14,6 +15,5 @@ const loading = eager ? "eager" : "lazy";
   aria-label={label}
   aria-hidden={label ? undefined : "true"}
 >
-  <img class="brand-img-light" src="/brand/logo-mark-light.svg" alt="" width="256" height="224" loading={loading} decoding="async" />
-  <img class="brand-img-dark" src="/brand/logo-mark-dark.svg" alt="" width="256" height="224" loading={loading} decoding="async" />
+  <BalanceMark />
 </span>

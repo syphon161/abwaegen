@@ -226,6 +226,14 @@ html.dark .brand-img-dark{display:inline-block !important}
 .brand-mark-pair{display:inline-flex;align-items:center;justify-content:center}
 .brand-mark-pair img{display:block;width:min(100%,420px);height:auto}
 .hero-balance-wrap .brand-mark-pair img{width:min(100%,420px);max-width:420px}
+.brand-mark-pair .balance-mark{display:block;width:min(100%,420px);height:auto}
+.hero-balance-wrap .brand-mark-pair .balance-mark{width:min(100%,420px);max-width:420px}
+.brand-mark-mobile .balance-mark{display:block;height:30px;width:auto}
+.brand-mark-pair,.brand-mark-mobile{color:#0F5C5C}
+html.dark .brand-mark-pair,html.dark .brand-mark-mobile{color:#EDEAE2}
+/* Alizedezign: Waage und Waagen-Icons in Blau */
+html[data-theme-name="alizedezign"] .brand-mark-pair,html[data-theme-name="alizedezign"] .brand-mark-mobile{color:#2B4C8C;--balance-accent:#6FA8DC}
+html.dark[data-theme-name="alizedezign"] .brand-mark-pair,html.dark[data-theme-name="alizedezign"] .brand-mark-mobile{color:#9CC3F0;--balance-accent:#5B8FD6}
 
 /* === Unified layout container (single source of truth, mirrored from public/tokens.css) === */
 :root{
