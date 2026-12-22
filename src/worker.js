@@ -279,7 +279,7 @@ async function handleArgumentCheck(request, env) {
     return jsonResponse({ ok: true, mode: 'refusal', ki: true, answer: refusalForAbuse(abuse.kind), sources: [] });
   }
 
-  const found = findRelevantSources(sanitized.value, { argumentTopics: argumentTopicsData.topics || [], sources: sourcesData || [] });
+  const found = findRelevantSources(sanitized.value, { argumentTopics: argumentTopicsData.topics || [], sources: sourcesData.items || [] });
   if (!found.topics.length && !found.sources.length) {
     return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
   }
