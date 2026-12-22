@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
+import compassInfos from "../../data/compass-infos.json";
 
 const allParties = compass.parties || [];
 const questions = Array.isArray(compass.questions) ? compass.questions : [];
@@ -62,6 +63,8 @@ const payload = {
   modes,
   topicLabels,
   selectedByMode,
+  infos: compassInfos.infos || {},
+  infosStand: compassInfos.stand || '',
   disclaimer: compass.disclaimer || '',
   note: compass.note || ''
 };
@@ -88,7 +91,7 @@ const payload = {
     <div id="wk-start" class="card wk-start">
       <p class="kicker" style="margin-bottom:6px;">Start</p>
       <h2 id="wk-start-title" style="margin-top:0;">Umfang wählen</h2>
-      <p class="small muted" style="margin-top:0;">Gleichmäßig über alle Themen gemischt. Du kannst Thesen überspringen, zurückgehen oder doppelt gewichten. Antworten bleiben nur lokal im Browser.</p>
+      <p class="small muted" style="margin-top:0;">Gleichmäßig über alle Themen gemischt. Du kannst Thesen überspringen, zurückgehen oder 2×/4× gewichten. Antworten bleiben nur lokal im Browser.</p>
       <div class="wk-mode-grid" role="radiogroup" aria-label="Wahlkompass-Umfang">
         {modes.map((m) => {
           const count = m.count || (selectedByMode[m.id]?.length ?? 0);
@@ -122,6 +125,10 @@ const payload = {
       <div class="wk-question-wrap">
         <p class="wk-topic" id="wk-topic">Thema</p>
         <h2 class="wk-thesis" id="wk-thesis"></h2>
+        <details class="wk-info" id="wk-info" hidden>
+          <summary><span class="wk-info-icon" aria-hidden="true">i</span> Hintergrund &amp; Quellen</summary>
+          <div class="wk-info-body" id="wk-info-body"></div>
+        </details>
       </div>
 
       <div class="wk-answer-grid" aria-label="Antwort">
@@ -150,10 +157,12 @@ const payload = {
       <div class="wk-quiz-actions">
         <button type="button" class="btn" id="wk-back">Zurück</button>
         <button type="button" class="btn" id="wk-skip">Überspringen</button>
-        <label class="wk-weight-label">
-          <input type="checkbox" id="wk-weight" />
-          <span>These doppelt gewichten</span>
-        </label>
+        <div class="wk-weight" role="group" aria-label="Gewichtung dieser These">
+          <span class="wk-weight-title">Gewichtung</span>
+          <button type="button" class="wk-weight-btn is-active" data-weight="1" aria-pressed="true">1×</button>
+          <button type="button" class="wk-weight-btn" data-weight="2" aria-pressed="false">2×</button>
+          <button type="button" class="wk-weight-btn" data-weight="4" aria-pressed="false">4×</button>
+        </div>
       </div>
       <p class="small muted wk-hint">Tasten 1–5 wählen eine Antwort. Antworten bleiben nur lokal in diesem Browser.</p>
     </div>
@@ -162,6 +171,7 @@ const payload = {
       <p class="kicker" style="margin-bottom:6px;">Fertig</p>
       <h2 style="margin-top:0;">Auswertung</h2>
       <p class="small muted" id="wk-done-text" style="margin-top:0;"></p>
+      <div class="wk-overview" id="wk-overview" aria-label="Antwortübersicht"></div>
       <div class="actions">
         <button type="button" class="action-primary" id="wk-show-results">Ergebnis anzeigen</button>
         <button type="button" class="btn" id="wk-restart">Neu starten</button>
@@ -188,7 +198,7 @@ const payload = {
       <ul class="list-clean compass-method-list">
         <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
         <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
-        <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Doppelt gewichtete Thesen zählen doppelt.</li>
+        <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Gewichtete Thesen zählen 2× oder 4×.</li>
         <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
       </ul>
     </details>
@@ -214,7 +224,10 @@ const payload = {
     const thesisEl = document.getElementById('wk-thesis');
     const backBtn = document.getElementById('wk-back');
     const skipBtn = document.getElementById('wk-skip');
-    const weightEl = document.getElementById('wk-weight');
+    const weightBtns = Array.from(document.querySelectorAll('[data-weight]'));
+    const infoEl = document.getElementById('wk-info');
+    const infoBody = document.getElementById('wk-info-body');
+    const overviewEl = document.getElementById('wk-overview');
     const answerBtns = Array.from(document.querySelectorAll('[data-answer]'));
 
     const STORAGE_KEY = 'abwaegen_compass_v4';
@@ -224,6 +237,7 @@ const payload = {
     let activeMode = 'kurz';
     let index = 0;
     let answers = {}; // qid -> { value, weight }
+    let currentWeight = 1;
     let lastResult = null;
 
     const partyLogos = {"spd":"/parteien/spd.svg","gruene":"/parteien/gruene.svg","fdp":"/parteien/fdp.svg","linke":"/parteien/linke.svg","afd":"/parteien/afd.svg","bsw":"/parteien/bsw.svg","freie-waehler":"/parteien/freie-waehler.svg","volt":"/parteien/volt.svg","tierschutzpartei":"/parteien/tierschutzpartei.svg","piraten":"/parteien/piraten.svg","dkp":"/parteien/dkp.svg"};
@@ -238,6 +252,56 @@ const payload = {
     }
     function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
     function userLabel(v){ return ({'-2':'Stimme nicht zu','-1':'Eher nicht zu','0':'Neutral','1':'Eher zu','2':'Stimme zu'}[String(v)] || String(v)); }
+
+    function syncWeight(){
+      weightBtns.forEach((b) => {
+        const on = Number(b.getAttribute('data-weight')) === currentWeight;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function renderInfo(q){
+      if (!infoEl || !infoBody) return;
+      const info = payload.infos && payload.infos[q && q.id];
+      if (!info) {
+        infoEl.hidden = true;
+        infoEl.open = false;
+        infoBody.innerHTML = '';
+        return;
+      }
+      const sources = Array.isArray(info.sources) ? info.sources.filter((s) => s && s.url) : [];
+      infoBody.innerHTML =
+        '<p>' + esc(info.text || '') + '</p>' +
+        (sources.length ? '<ul class="wk-info-sources">' + sources.map((s) => '<li><a class="inline" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || s.url) + '</a></li>').join('') + '</ul>' : '') +
+        (payload.infosStand ? '<p class="wk-info-stand small muted">Stand: ' + esc(fmtDate(payload.infosStand)) + '</p>' : '');
+      infoEl.hidden = false;
+      infoEl.open = false;
+    }
+
+    function renderOverview(){
+      if (!overviewEl) return;
+      const qs = activeQuestions();
+      overviewEl.innerHTML = qs.map((q, i) => {
+        const a = answers[q.id];
+        const done = a && a.value !== undefined;
+        const label = done ? userLabel(a.value) : 'offen';
+        return '<button type="button" class="wk-overview-btn' + (done ? ' is-answered' : '') + '" data-jump="' + i + '" aria-label="These ' + (i + 1) + ': ' + esc(label) + '">' +
+          '<span class="wk-overview-num">' + (i + 1) + '</span>' +
+          '<span class="wk-overview-label">' + esc(label) + '</span>' +
+        '</button>';
+      }).join('');
+      overviewEl.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          index = Number(btn.getAttribute('data-jump'));
+          startEl.hidden = true;
+          doneEl.hidden = true;
+          quizEl.hidden = false;
+          renderQuestion();
+          quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
 
     function activeQuestions(){ return selectedByMode[activeMode] || []; }
 
@@ -297,7 +361,9 @@ const payload = {
         btn.classList.toggle('is-selected', !!on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      weightEl.checked = !!(current && current.weight === 2);
+      currentWeight = [1, 2, 4].includes(Number(current && current.weight)) ? Number(current.weight) : 1;
+      syncWeight();
+      renderInfo(q);
       backBtn.disabled = index === 0;
       startEl.hidden = true;
       doneEl.hidden = true;
@@ -312,7 +378,8 @@ const payload = {
       quizEl.hidden = true;
       startEl.hidden = true;
       doneEl.hidden = false;
-      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt die Auswertung ansehen oder deine Antworten ändern.';
+      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt die Auswertung ansehen, einzelne Thesen über die Übersicht ändern oder neu starten.';
+      renderOverview();
       updateProgress();
       saveState();
     }
@@ -321,7 +388,7 @@ const payload = {
       const qs = activeQuestions();
       const q = qs[index];
       if(!q) return;
-      answers[q.id] = { value: Number(value), weight: weightEl.checked ? 2 : 1 };
+      answers[q.id] = { value: Number(value), weight: currentWeight };
       index += 1;
       if(index >= qs.length) showDone(); else renderQuestion();
     }
@@ -354,7 +421,7 @@ const payload = {
           if (!a || a.value === undefined) continue;
           const userVal = Number(a.value);
           if (Number.isNaN(userVal)) continue;
-          const w = a.weight === 2 ? 2 : 1;
+          const w = [2, 4].includes(Number(a.weight)) ? Number(a.weight) : 1;
           if (w > 1) weighted++;
           const pos = (p.positions || {})[q.id] || null;
           const stance = pos?.stance || 'keine_aussage';
@@ -410,7 +477,7 @@ const payload = {
         const detailRow = (d) => `
           <li class="compass-detail-item">
             <div><strong>${esc(d.question)}</strong></div>
-            <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight>1 ? ' (doppelt gewichtet)' : ''}</div>
+            <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight>1 ? ' (' + d.weight + '× gewichtet)' : ''}</div>
             <div class="small muted">Partei: ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
             <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
           </li>`;
@@ -429,7 +496,7 @@ const payload = {
             <span class="badge ${idx===0 && s.compared>0 ? 'ok' : ''}">${s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar'}</span>
           </div>
           <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
-          <p class="small muted compass-result-note">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Doppelt gewichtete Thesen berücksichtigt.' : ''}</p>
+          <p class="small muted compass-result-note">${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
 
           <details class="details compass-result-details">
             <summary>Themenprofil & Belege</summary>
@@ -523,10 +590,13 @@ const payload = {
     answerBtns.forEach((btn) => btn.addEventListener('click', () => answer(btn.getAttribute('data-answer'))));
     skipBtn?.addEventListener('click', skip);
     backBtn?.addEventListener('click', back);
-    weightEl?.addEventListener('change', () => {
+    weightBtns.forEach((btn) => btn.addEventListener('click', () => {
+      const next = Number(btn.getAttribute('data-weight'));
+      currentWeight = [1, 2, 4].includes(next) ? next : 1;
+      syncWeight();
       const q = activeQuestions()[index];
-      if (q && answers[q.id]) { answers[q.id].weight = weightEl.checked ? 2 : 1; saveState(); }
-    });
+      if (q && answers[q.id]) { answers[q.id].weight = currentWeight; saveState(); }
+    }));
 
     document.addEventListener('keydown', (e) => {
       if (quizEl.hidden) return;
