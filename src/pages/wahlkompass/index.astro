@@ -275,8 +275,12 @@ const payload = {
         return;
       }
       const sources = Array.isArray(info.sources) ? info.sources.filter((s) => s && s.url) : [];
+      const terms = Array.isArray(info.terms) ? info.terms.filter((t) => t && t.term && t.explanation) : [];
       infoBody.innerHTML =
-        '<p>' + esc(info.text || '') + '</p>' +
+        (info.simple ? '<p><strong>Einfach gesagt:</strong> ' + esc(info.simple) + '</p>' : '') +
+        (info.text ? '<p>' + esc(info.text) + '</p>' : '') +
+        (info.example ? '<p><strong>Beispiel:</strong> ' + esc(info.example) + '</p>' : '') +
+        (terms.length ? '<dl class="wk-info-terms">' + terms.map((t) => '<dt>' + esc(t.term) + '</dt><dd>' + esc(t.explanation) + '</dd>').join('') + '</dl>' : '') +
         (sources.length ? '<ul class="wk-info-sources">' + sources.map((s) => '<li><a class="inline" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || s.url) + '</a></li>').join('') + '</ul>' : '') +
         (payload.infosStand ? '<p class="wk-info-stand small muted">Stand: ' + esc(fmtDate(payload.infosStand)) + '</p>' : '');
       infoEl.hidden = false;

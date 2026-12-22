@@ -779,6 +779,10 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .wk-info-body{padding:12px 0 14px}
 .wk-info-body > p{margin:0 0 10px;font-size:.9rem;line-height:1.7;color:var(--color-text-soft)}
 .wk-info-sources{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:.82rem}
+.wk-info-terms{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;font-size:.86rem}
+.wk-info-terms dt{font-weight:700;color:var(--color-text)}
+.wk-info-terms dd{margin:0;color:var(--color-text-soft);line-height:1.6}
+@media (max-width:600px){.wk-info-terms{grid-template-columns:1fr;gap:2px}.wk-info-terms dd{margin-bottom:8px}}
 .wk-info-stand{margin:10px 0 0}
 .wk-weight{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:4px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg-muted)}
 .wk-weight-title{font-size:.78rem;color:var(--color-text-muted);padding:0 8px 0 6px}
