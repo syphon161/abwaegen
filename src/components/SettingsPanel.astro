@@ -136,7 +136,7 @@ const textValueId = idPrefix + "-text-value";
         { id: 'graphit', name: 'Graphit', colors: ['#17181A', '#F0F0EC', '#D9B97A'] },
         { id: 'alizedezign', name: 'Alizedezign', colors: ['#FDF0F4', '#3B1F2A', '#A63D63'] }
       ].map((theme) => (
-        <button type="button" class="theme-swatch" data-theme-choice={theme.id} aria-pressed="false">
+        <button type="button" class="theme-swatch" data-theme-design={theme.id} aria-pressed="false">
           <span class="theme-swatch-preview" aria-hidden="true">
             {theme.colors.map((color) => <span class="theme-swatch-dot" style={`background:${color}`}></span>)}
           </span>
