@@ -1,5 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import korrekturen from "../data/korrekturen.json";
+
+const fmtDate = (value) => {
+  const p = String(value || "").split("-");
+  return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : value;
+};
+const entries = [...korrekturen].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 ---
 <Base title="Korrekturen & Feedback - Abwägen" description="Fehler melden, Feedback geben, Änderungsverlauf einsehen." active="">
   <section class="page-hero">
@@ -31,6 +38,21 @@ import Base from "../layouts/Base.astro";
           <li><strong>Kritik macht das Projekt besser.</strong> Sachliche Einwände sind willkommen.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="section-index"><span>Korrekturen</span><span>{entries.length} Einträge</span></div>
+    <h2 class="section-title">Dokumentierte Korrekturen</h2>
+    <div class="stack">
+      {entries.map((k) => (
+        <article class="card">
+          <p class="small muted" style="margin:0 0 4px 0;">{fmtDate(k.date)}</p>
+          <h3 style="margin:0 0 8px 0;">{k.title}</h3>
+          <p style="margin:0;">{k.text}</p>
+          {k.link && <p class="small" style="margin:8px 0 0 0;"><a class="inline" href={k.link}>Mehr zur KI-Transparenz</a></p>}
+        </article>
+      ))}
     </div>
   </section>
 
