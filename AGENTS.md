@@ -9,6 +9,9 @@
 5. **Keine externen Abhängigkeiten beim Laden:** Keine externen Requests beim Laden, kein Tracking. Schriften und Icons lokal.
 6. **Sprache/Encoding:** Alle Texte auf Deutsch mit echten Umlauten, UTF-8.
 7. **Arbeitsweise:** Arbeite jede Aufgabe selbstständig bis zum Ende, stelle keine Rückfragen, behebe gefundene Probleme sofort selbst, teste lokal und committe am Ende.
+8. **Commit-Gate:** Vor jedem Commit müssen `npm run build` und `npm test` mit Exit-Code 0 durchlaufen. Schlägt einer der beiden fehl, wird nicht committet, sondern zuerst repariert.
+9. **Löschregel:** Dateien nie löschen, ohne per Suche (z. B. `rg <name>`) zu belegen, dass nichts sie mehr verwendet. Den Beleg im Commit dokumentieren.
+10. **Ein Commit, eine Aufgabe:** Pro Commit genau eine abgeschlossene Aufgabe – keine Vermischung unabhängiger Änderungen.
 
 ## Projekt: Build, Start, Test
 
@@ -26,3 +29,4 @@
   - `npm run check:headings` (Heading-Hierarchie)
   - `npm run test:snapshot` (Startseiten-Snapshot)
 - **Hinweis:** Für lokale Builds ohne externen Link-Check kann `SKIP_LINK_CHECK=1` gesetzt werden.
+- **Pre-push-Hook:** `npm run hooks:install` installiert `scripts/hooks/pre-push`. Der Hook führt vor jedem Push `npm run build` und `npm test` aus und blockiert den Push bei Exit-Code ungleich 0.

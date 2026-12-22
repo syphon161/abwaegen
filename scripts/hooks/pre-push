@@ -1,0 +1,12 @@
+#!/bin/sh
+# abwaegen-managed hook
+# Hard gate: a push only happens if the full build and the test suite pass.
+set -e
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "[pre-push] Running npm run build ..."
+npm run build
+echo "[pre-push] Running npm test ..."
+npm test
+echo "[pre-push] Build and tests passed."
