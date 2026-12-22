@@ -219,12 +219,21 @@ const pageUrl = canonical || Astro.url.pathname;
 const current = normalize(pageUrl.split(/[?#]/)[0]);
 const localeTargets = getLocaleTargets(current).targets;
 const translationState = getPageTranslationState(current, lang);
+// Key für i18n-status.json: aktive Seite oder erster Pfadabschnitt
+const pageKey =
+  active ||
+  (current === "/"
+    ? "index"
+    : current
+        .replace(/^\/(en|fr|tr|es|it|pl|pt)(\/|$)/, "/")
+        .replace(/^\//, "")
+        .split("/")[0] || "index");
 // Show stale notice based on i18n status
 // "teilweise" or "nur Deutsch": notice that parts are only in German
-const pageStatus = i18nStatus[index]?.[lang] || 'vollständig';
+const pageStatus = i18nStatus[pageKey]?.[lang] || 'vollständig';
 const showStaleNotice = lang !== "de" && (translationState.stale || pageStatus !== 'vollständig');
 const languageChoices = ALL_LOCALES.map((code) => {
-  const status = i18nStatus[index]?.[code] || 'vollständig';
+  const status = i18nStatus[pageKey]?.[code] || 'vollständig';
   const label = LOCALE_LABELS[code];
   const href = localeTargets[code];
   return {
@@ -238,7 +247,7 @@ const languageChoices = ALL_LOCALES.map((code) => {
 });
 // Determine URLs based on i18n status
 const getLocaleUrl = (code: string, altUrl?: string) => {
-  const status = i18nStatus[index]?.[code] || 'vollständig';
+  const status = i18nStatus[pageKey]?.[code] || 'vollständig';
   if (status === 'nur Deutsch') {
     // Only link to German version; other languages fall back to German homepage
     return altDe || localeTargets.de;

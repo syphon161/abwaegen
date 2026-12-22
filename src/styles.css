@@ -10,6 +10,23 @@
   .nav a, .tab-item, .lang-menu a, .footer a { display: inline-flex; align-items: center; }
 }
 
+/* Lange Wörter und Komposita in Textbereichen sauber umbrechen */
+@media (hover: hover) {
+  .content *,
+  .prose *,
+  .brief *,
+  .card *,
+  .brief-day-card *,
+  .brief-month *,
+  .brief-month-title,
+  .brief-day-grid *,
+  .brief-cat-badge,
+  .brief-cat-icon {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
 .party-dot{display:inline-block;width:10px;height:10px;border-radius:999px;background:var(--party-color,#6b7280);margin-right:8px;vertical-align:middle;flex:none;border:1px solid rgba(0,0,0,.08)}
 .result-bar-label{display:inline-flex;align-items:center;gap:0}
 .result-bar-track>i,.result-bar>span{background:var(--bar-color,var(--accent)) !important}
@@ -951,3 +968,4 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .brief-day-link{margin-top:auto;padding-top:12px;color:var(--color-primary);font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .brief-pagination{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width: 980px){.brief-day-grid{grid-template-columns:1fr}}
+
