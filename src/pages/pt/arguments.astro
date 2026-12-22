@@ -95,7 +95,7 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
       const reset = document.getElementById('arg-reset');
       const count = document.getElementById('arg-count');
       const empty = document.getElementById('arg-empty');
-      const cards = Array.from(document.querySelectorTudo('.arg-item'));
+      const cards = Array.from(document.querySelectorAll('.arg-item'));
       function apply() {
         const q = (search?.value || '').trim().toLowerCase();
         const t = topic?.value || '';

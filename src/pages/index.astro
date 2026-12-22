@@ -16,23 +16,22 @@ const nextElection = electionsAll.filter(isUpcoming).sort((a,b)=>a.date.localeCo
 const lastResult = electionsAll.filter(isPast).sort((a,b)=>b.date.localeCompare(a.date))[0] || null;
 const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
-
-<Base title="Abwägen - Understand politics. Decide for yourself." description="Abwägen shows what parties promise, what they have done and what is proven. Without voting recommendation." active="">
+<Base title="Abwägen - Politik verstehen. Selbst entscheiden." description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Ohne Wahlempfehlung." active="">
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero-copy">
-      <p class="kicker">Understand politics. Decide for yourself.</p>
+      <p class="kicker">Politik verstehen. Selbst entscheiden.</p>
       <h1 class="hero-title" id="home-title">Abwägen.</h1>
-      <p class="dek">What parties promise, what they do and what is proven. Without voting recommendation.</p>
+      <p class="dek">Was Parteien versprechen, was sie tun und was belegt ist. Ohne Wahlempfehlung.</p>
       <div class="lead-actions">
-        <a class="action-main" href="/wahlkompass/">Start voting compass <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="action-secondary" href="/brief/">Today's brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-main" href="/wahlkompass/">Wahlkompass starten <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/brief/">Heute im Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a class="action-secondary" href="/swiper/">Swiper <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-      <div class="trust-bar hero-trust" aria-label="Principles">
-        <span>No ads</span>
-        <span>No tracking</span>
-        <span>With sources</span>
-        <span>Open source</span>
+      <div class="trust-bar hero-trust" aria-label="Grundsätze">
+        <span>Ohne Werbung</span>
+        <span>Ohne Tracking</span>
+        <span>Mit Quellen</span>
+        <span>Open Source</span>
       </div>
     </div>
     <div class="home-hero-visual" aria-hidden="true">
@@ -43,41 +42,41 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
   </section>
 
   <section class="modules-section" aria-labelledby="bereiche-title">
-    <div class="section-index"><span>Overview</span><span>All areas</span></div>
-    <h2 class="section-heading" id="bereiche-title">All at a glance</h2>
-    <p class="section-lead">Choose the entry that matches your question.</p>
+    <div class="section-index"><span>Überblick</span><span>Alle Bereiche</span></div>
+    <h2 class="section-heading" id="bereiche-title">Alle Bereiche auf einen Blick</h2>
+    <p class="section-lead">Wähle den Einstieg, der zu deiner Frage passt.</p>
     <div class="bento-grid">
       <a class="bento-card bento-feature card-brief" href="/brief/">
         <div class="bento-card-top">
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span>
-          <span class="bento-kicker">Daily</span>
+          <span class="bento-kicker">Täglich</span>
         </div>
-        <h3>The Brief</h3>
-        <p>What's politically important today, concisely categorized with sources.</p>
-        <p class="bento-preview">{latestBrief ? `Today: ${fmtDate(latestBrief.date)} · ${latestBrief.title}` : "Today: no brief available."}</p>
-        <span class="bento-cta">To the Brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Der Brief</h3>
+        <p>Was heute politisch wichtig ist, kurz eingeordnet und mit Quelle.</p>
+        <p class="bento-preview">{latestBrief ? `Aktuell: ${fmtDate(latestBrief.date)} · ${latestBrief.title}` : "Aktuell: noch kein Brief verfügbar."}</p>
+        <span class="bento-cta">Zum Brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-wahlen" href="/wahlen/">
         <div class="bento-card-top">
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span>
-          <span class="bento-kicker">Elections</span>
+          <span class="bento-kicker">Termine</span>
         </div>
-        <h3>Elections</h3>
-        <p>Elections, results and official sources at a glance.</p>
-        <p class="bento-preview">{nextElection ? `Next election: ${fmtDate(nextElection.date)} · ${nextElection.name || nextElection.state}` : "Next election: not specified in dataset."}</p>
-        <span class="bento-cta">To the Elections <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Wahlen</h3>
+        <p>Termine, Ergebnisse und amtliche Quellen auf einen Blick.</p>
+        <p class="bento-preview">{nextElection ? `Nächste Wahl: ${fmtDate(nextElection.date)} · ${nextElection.name || nextElection.state}` : "Nächste Wahl: nicht im Datensatz angegeben."}</p>
+        <span class="bento-cta">Zu den Wahlen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-parteien" href="/parteien/">
         <div class="bento-card-top">
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-          <span class="bento-kicker">Comparison</span>
+          <span class="bento-kicker">Vergleich</span>
         </div>
-        <h3>Parties</h3>
-        <p>Programmes and positions in the same grid, with sources.</p>
-        <p class="bento-preview">{report.partyCount || 0} parties overview.</p>
-        <span class="bento-cta">View parties <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Parteien</h3>
+        <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
+        <p class="bento-preview">{report.partyCount || 0} Parteien im Überblick.</p>
+        <span class="bento-cta">Parteien ansehen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-argumente" href="/argumente/">
@@ -85,10 +84,10 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
           <span class="bento-kicker">Pro & Contra</span>
         </div>
-        <h3>Arguments</h3>
-        <p>Pro and contra to important questions, each with evidence.</p>
-        <p class="bento-preview">{report.argumentCount || 0} Arguments in the same format.</p>
-        <span class="bento-cta">Read arguments <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Argumente</h3>
+        <p>Pro und Contra zu wichtigen Fragen, jeweils mit Belegen.</p>
+        <p class="bento-preview">{report.argumentCount || 0} Argumente im gleichen Format.</p>
+        <span class="bento-cta">Argumente lesen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-wahlkompass" href="/wahlkompass/">
@@ -96,10 +95,10 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span>
           <span class="bento-kicker">Lokal</span>
         </div>
-        <h3>Voting compass</h3>
-        <p>Compare your positions with party positions, without recommendation.</p>
-        <p class="bento-preview">Answers remain only in your browser.</p>
-        <span class="bento-cta">Start <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Wahlkompass</h3>
+        <p>Eigene Positionen mit Parteipositionen vergleichen, ohne Empfehlung.</p>
+        <p class="bento-preview">Antworten bleiben nur in deinem Browser.</p>
+        <span class="bento-cta">Starten <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-politik-check" href="/politik-check/">
@@ -107,89 +106,89 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
           <span class="bento-kicker">Reflexion</span>
         </div>
-        <h3>Politics check</h3>
-        <p>Prioritize your own focus and discover topics more targetedly.</p>
-        <p class="bento-preview">Local questions, no account needed.</p>
-        <span class="bento-cta">Open politics check <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Politik-Check</h3>
+        <p>Eigene Schwerpunkte einordnen und Themen gezielter entdecken.</p>
+        <p class="bento-preview">Fragen lokal, ohne Konto.</p>
+        <span class="bento-cta">Politik-Check öffnen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-swiper" href="/swiper/">
         <div class="bento-card-top">
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M8 3h9a2 2 0 0 1 2 2v9"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <span class="bento-kicker">Quick</span>
+          <span class="bento-kicker">Schnell</span>
         </div>
         <h3>Swiper</h3>
-        <p>Real votes as cards: agree, reject or skip.</p>
-        <p class="bento-preview">Then you see where you match party factions.</p>
-        <span class="bento-cta">Start swiper <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <p>Echte Abstimmungen als Karten: zustimmen, ablehnen oder überspringen.</p>
+        <p class="bento-preview">Danach siehst du, wo du mit Fraktionen übereinstimmst.</p>
+        <span class="bento-cta">Swiper starten <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-aussagen" href="/aussagen/">
         <div class="bento-card-top">
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M21 12c0 4.4-4 8-9 8a10.6 10.6 0 0 1-3.8-.7L3 20l1.2-3.8A7.4 7.4 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z"/></svg></span>
-          <span class="bento-kicker">Context</span>
+          <span class="bento-kicker">Einordnen</span>
         </div>
-        <h3>Statements</h3>
-        <p>Read claims in verbatim and categorize with sources.</p>
-        <p class="bento-preview">Brief, verifiable, in context.</p>
-        <span class="bento-cta">View statements <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Aussagen</h3>
+        <p>Behauptungen im Wortlaut lesen und mit Quellen einordnen.</p>
+        <p class="bento-preview">Kurz, belegbar, im Kontext.</p>
+        <span class="bento-cta">Aussagen ansehen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
 
       <a class="bento-card card-versprechen" href="/versprechen/">
         <div class="bento-card-top">
           <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span>
-          <span class="bento-kicker">Track record</span>
+          <span class="bento-kicker">Nachhalten</span>
         </div>
-        <h3>Promises</h3>
-        <p>Election promises and their status - with source and date.</p>
-        <p class="bento-preview">What was promised, what is proven?</p>
-        <span class="bento-cta">Check promises <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <h3>Versprechen</h3>
+        <p>Wahlversprechen und ihr Status - mit Fundstelle und Datum.</p>
+        <p class="bento-preview">Was wurde zugesagt, was ist belegt?</p>
+        <span class="bento-cta">Versprechen prüfen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
     </div>
   </section>
 
   <section class="how-it-works" aria-labelledby="how-it-works-title">
-    <div class="section-index"><span>Process</span><span>How it works</span></div>
-    <h2 class="section-heading" id="how-it-works-title">How it works</h2>
-    <p class="section-lead">In three steps from source to your own assessment.</p>
+    <div class="section-index"><span>Ablauf</span><span>So funktioniert es</span></div>
+    <h2 class="section-heading" id="how-it-works-title">So funktioniert es</h2>
+    <p class="section-lead">In drei Schritten von der Quelle zur eigenen Einordnung.</p>
     <ol class="process-timeline">
       <li class="process-step">
         <span class="process-dot" aria-hidden="true">1</span>
-        <h3>Check source</h3>
-        <p>Claims are captured with primary source, date and context.</p>
+        <h3>Quelle prüfen</h3>
+        <p>Aussagen werden mit Primärquelle, Datum und Kontext erfasst.</p>
       </li>
       <li class="process-step">
         <span class="process-dot" aria-hidden="true">2</span>
-        <h3>Contextualize</h3>
-        <p>Topics and parties appear in the same grid, without recommendation.</p>
+        <h3>Gleich einordnen</h3>
+        <p>Themen und Parteien erscheinen im selben Raster, ohne Empfehlung.</p>
       </li>
       <li class="process-step">
         <span class="process-dot" aria-hidden="true">3</span>
-        <h3>Decide for yourself</h3>
-        <p>You compare the evidence and draw your own conclusion.</p>
+        <h3>Selbst entscheiden</h3>
+        <p>Du vergleichst die Belege und ziehst dein eigenes Fazit.</p>
       </li>
     </ol>
   </section>
 
   <section class="proof home-neutrality" aria-labelledby="neutrality-title">
-    <div class="section-index"><span>Neutrality</span><span>Publicly verifiable</span></div>
+    <div class="section-index"><span>Neutralität</span><span>Öffentlich prüfbar</span></div>
     <div class="proof-layout">
       <div>
-        <h2 id="neutrality-title">Neutrality is no seal.</h2>
-        <p>Abwägen openly shows how sources are selected, where gaps are and what has been corrected. No ads, no tracking, no voting recommendation.</p>
-        <a class="under-link" href="/neutralitaet/">To the test stand <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <h2 id="neutrality-title">Neutralität ist kein Siegel.</h2>
+        <p>Abwägen zeigt offen, wie Quellen ausgewählt werden, wo Lücken sind und was korrigiert wurde. Keine Werbung, kein Tracking, keine Wahlempfehlung.</p>
+        <a class="under-link" href="/neutralitaet/">Zum Prüfstand <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
-      <div class="metric-cards metric-cards-compact" aria-label="Key figures">
+      <div class="metric-cards metric-cards-compact" aria-label="Kennzahlen">
         <div class="metric-card">
-          <span class="metric-label">Verified entries</span>
+          <span class="metric-label">Belegte Einträge</span>
           <b class="metric-value" data-count={hasContent ? Math.round(report.sourceCoverage * 100) : null} data-suffix=" %">{hasContent ? pct(report.sourceCoverage) : "-"}</b>
         </div>
         <div class="metric-card">
-          <span class="metric-label">External connections on load</span>
+          <span class="metric-label">Externe Verbindungen beim Laden</span>
           <b class="metric-value" data-count={report.externalConnections ?? 0}>{report.externalConnections}</b>
         </div>
         <div class="metric-card">
-          <span class="metric-label">Data status</span>
+          <span class="metric-label">Datenstand</span>
           <b class="metric-value metric-value-text">{report.generatedAt || "–"}</b>
         </div>
       </div>
@@ -197,24 +196,24 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
   </section>
 
   <section class="faq" aria-labelledby="faq-title">
-    <div class="section-index"><span>FAQ</span><span>Briefly explained</span></div>
-    <h2 class="section-heading" id="faq-title">Briefly explained</h2>
+    <div class="section-index"><span>FAQ</span><span>Kurz erklärt</span></div>
+    <h2 class="section-heading" id="faq-title">Kurz erklärt</h2>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary><span class="faq-q">Who's behind this?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Abwägen is an independent, public information project. The goal is verifiable political orientation with open sources. Details are available in the <a href="/impressum/">Impressum</a> and on <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div>
+        <summary><span class="faq-q">Wer steckt dahinter?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Abwägen ist ein unabhängiges, öffentliches Informationsprojekt. Ziel ist nachvollziehbare politische Orientierung mit offenen Quellen. Details stehen im <a href="/impressum/">Impressum</a> und auf <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div>
       </details>
       <details class="faq-item">
-        <summary><span class="faq-q">How is it financed?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>There is no advertising and no tracking. The project is designed as a lean information offering; current notes are transparent in the repository.</p></div>
+        <summary><span class="faq-q">Wie finanziert sich das?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Es gibt keine Werbung und kein Tracking. Das Projekt ist als offenes, schlankes Informationsangebot angelegt; aktuelle Hinweise stehen transparent im Repository.</p></div>
       </details>
       <details class="faq-item">
-        <summary><span class="faq-q">How is AI used?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>AI can help with drafts or structure, but content is not taken over unchecked. Labeling and limits are on the <a href="/ki-transparenz/">KI-Transparenz</a> page.</p></div>
+        <summary><span class="faq-q">Wie wird KI genutzt?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>KI kann bei Entwürfen oder Struktur helfen, aber Inhalte werden nicht ungeprüft übernommen. Kennzeichnung und Grenzen stehen auf der Seite <a href="/ki-transparenz/">KI-Transparenz</a>.</p></div>
       </details>
       <details class="faq-item">
-        <summary><span class="faq-q">How do I report errors?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Best via <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> with page link, short description and if possible a better source.</p></div>
+        <summary><span class="faq-q">Wie melde ich Fehler?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> mit Seitenlink, kurzer Beschreibung und wenn möglich einer besseren Quelle.</p></div>
       </details>
     </div>
   </section>

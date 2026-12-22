@@ -92,7 +92,7 @@ import compass from "../../data/compass.json";
     form.addEventListener('reset', () => setTimeout(() => render([], 0), 0));
     document.querySelector('[data-print="compass"]')?.addEventListener('click', () => window.print());
     document.querySelector('[data-export="compass-image"]')?.addEventListener('click', async () => {
-      const cards = Array.from(results.querySelectorTudo('.card'));
+      const cards = Array.from(results.querySelectorAll('.card'));
       if (!cards.length) { alert("Não result to export yet."); return; }
       const title = document.querySelector('h1')?.textContent?.replace(/\s+/g,' ').trim() || 'Wahlkompass';
       const subtitle = document.querySelector('.page-hero .dek')?.textContent?.replace(/\s+/g,' ').trim() || '';

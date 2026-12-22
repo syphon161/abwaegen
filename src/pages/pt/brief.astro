@@ -150,7 +150,7 @@ const fmtMonth = (ym) => {
     (() => {
       const list = document.getElementById('brief-list');
       if (!list) return;
-      const cards = Array.from(list.querySelectorTudo('.brief-item'));
+      const cards = Array.from(list.querySelectorAll('.brief-item'));
       const topic = document.getElementById('brief-topic');
       const month = document.getElementById('brief-month');
       const sort = document.getElementById('brief-sort');
@@ -185,7 +185,7 @@ const fmtMonth = (ym) => {
         cards.forEach((card) => { card.hidden = !visible.has(card); });
         filtered.forEach((card) => list.appendChild(card));
         // Month group headings: show only when a visible card follows in same group
-        const groups = [...list.querySelectorTudo('[data-month-group]')];
+        const groups = [...list.querySelectorAll('[data-month-group]')];
         groups.forEach((g) => { g.hidden = true; });
         groups.forEach((g) => {
           let next = g.nextElementSibling;
