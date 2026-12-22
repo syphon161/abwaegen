@@ -28,7 +28,7 @@ export function scoreCompass({ questions, parties, answers }) {
       if (!a || a.value === undefined || a.value === null || a.value === '') continue;
       const userVal = Number(a.value);
       if (Number.isNaN(userVal)) continue;
-      const w = a.weight === 2 ? 2 : 1;
+      const w = [2, 4].includes(Number(a.weight)) ? Number(a.weight) : 1;
       if (w > 1) weighted++;
 
       const pos = (p.positions || {})[q.id] || null;
