@@ -496,6 +496,10 @@ const versprechen = buildVersprechen();
 
 // Write to file
 const outputPath = path.join(SRC_DATA, 'versprechen.json');
+if (fs.existsSync(outputPath) && !process.argv.includes('--force')) {
+  console.error(`${outputPath} exists. This script generates placeholder data; pass --force to overwrite the curated dataset.`);
+  process.exit(1);
+}
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(versprechen, null, 2));
 
