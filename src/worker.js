@@ -234,18 +234,36 @@ async function triggerGithubWorkflow(env) {
 }
 
 const AC_RATE = new Map(); // best-effort per isolate
+const AC_RATE_MAX_KEYS = 5000;
 function acRateLimit(ip) {
   const now = Date.now();
   const windowMs = 10 * 60 * 1000;
   const max = 12;
   const key = String(ip || 'unknown');
   const arr = (AC_RATE.get(key) || []).filter(t => now - t < windowMs);
+  if (arr.length >= max) {
+    // Do not grow the array further while the client is over the limit.
+    AC_RATE.set(key, arr);
+    return { ok: false, remaining: 0 };
+  }
   arr.push(now);
   AC_RATE.set(key, arr);
-  if (AC_RATE.size > 5000) {
-    for (const [k, v] of AC_RATE) { if (!v.length || now - v[v.length - 1] > windowMs) AC_RATE.delete(k); }
+  if (AC_RATE.size > AC_RATE_MAX_KEYS) {
+    for (const [k, v] of AC_RATE) {
+      if (!v.length || now - v[v.length - 1] > windowMs) AC_RATE.delete(k);
+      if (AC_RATE.size <= AC_RATE_MAX_KEYS) break;
+    }
+    // Hard cap so a distributed burst cannot grow the map without bound.
+    while (AC_RATE.size > AC_RATE_MAX_KEYS) AC_RATE.delete(AC_RATE.keys().next().value);
   }
-  return { ok: arr.length <= max, remaining: Math.max(0, max - arr.length) };
+  return { ok: true, remaining: max - arr.length };
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }
 
 function jsonResponse(obj, status = 200, extraHeaders = {}) {
@@ -257,6 +275,14 @@ function jsonResponse(obj, status = 200, extraHeaders = {}) {
 
 async function handleArgumentCheck(request, env) {
   if (request.method !== 'POST') return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405);
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) {
+    return jsonResponse({ ok: false, error: 'forbidden_origin' }, 403);
+  }
+  const declaredLength = Number(request.headers.get('content-length') || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > 20000) {
+    return jsonResponse({ ok: false, error: 'payload_too_large' }, 413);
+  }
   const enabled = String(env?.ARGUMENT_CHECK_ENABLED || '').toLowerCase() === '1' || String(env?.ARGUMENT_CHECK_ENABLED || '').toLowerCase() === 'true';
   if (!enabled) {
     return jsonResponse({ ok: false, disabled: true, error: 'disabled', message: 'Der KI-Argument-Check ist derzeit nicht aktiviert.' }, 503);
@@ -336,7 +362,7 @@ export default {
     if (url.pathname === "/__scheduled-test") {
       const expected = env.CRON_TEST_TOKEN;
       const provided = request.headers.get("x-cron-test-token");
-      if (!expected || provided !== expected) {
+      if (!expected || !timingSafeEqual(provided || "", expected)) {
         return new Response("Not found", { status: 404 });
       }
       const result = await triggerGithubWorkflow(env);
