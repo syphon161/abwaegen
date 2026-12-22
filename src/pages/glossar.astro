@@ -69,9 +69,18 @@ const description =
 
     <p id="glossar-empty" class="glossar-empty" hidden>Keine Begriffe gefunden.</p>
 
-    <p class="small muted">
-      Die Definitionen sind redaktionelle Kurzerklärungen. Quellen und Korrekturhinweise: <a href="/quellen/">Quellen</a>.
-    </p>
+    <div class="glossar-sources">
+      <h2 class="section-title">Quellen</h2>
+      <p class="small muted">Die Definitionen sind redaktionelle Kurzerklärungen. Zum Nachprüfen und Vertiefen dienen diese öffentlichen Referenzen:</p>
+      <ul class="list-clean">
+        <li><a class="inline" href="https://www.bundestag.de/">Deutscher Bundestag</a> – Gesetzgebung, Plenum und Ausschüsse</li>
+        <li><a class="inline" href="https://www.bundeswahlleiterin.de/">Die Bundeswahlleiterin</a> – Wahlsystem, Wahltermine und amtliche Ergebnisse</li>
+        <li><a class="inline" href="https://www.bpb.de/">Bundeszentrale für politische Bildung</a> – politische Grundbegriffe und Einordnungen</li>
+        <li><a class="inline" href="https://www.gesetze-im-internet.de/gg/">Grundgesetz</a> – Verfassungsrecht, bereitgestellt vom Bundesministerium der Justiz</li>
+        <li><a class="inline" href="https://www.bundesregierung.de/">Bundesregierung</a> – Regierungshandeln, Ministerien und Beschlüsse</li>
+      </ul>
+      <p class="small muted">Korrekturhinweise: <a href="/korrekturen/">Korrekturen</a> · <a href="/quellen/">Quellenübersicht</a>.</p>
+    </div>
   </section>
 
   <script is:inline>
@@ -140,5 +149,10 @@ const description =
   }
   .glossar-term h3 {
     margin-bottom: 0.25rem;
+  }
+  .glossar-sources {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border, currentColor);
   }
 </style>
