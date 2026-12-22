@@ -12,8 +12,8 @@ const RETRIES = 2;
 
 const INTERNAL_HOSTS = new Set([
   'abwaegen.syphon161.workers.dev',
-  'abwagen.com',
-  'www.abwagen.com',
+  'abwaegen.com',
+  'www.abwaegen.com',
   'abwaegen.de',
   'www.abwaegen.de'
 ]);
