@@ -14,7 +14,7 @@ function removeStorage(key) {
   try { localStorage.removeItem(key); } catch {}
 }
 
-const NAMED_THEMES = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit'];
+const NAMED_THEMES = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
 const DARK_THEMES = new Set(['dark', 'mitternacht', 'graphit']);
 
 function normalizeTheme(value) {

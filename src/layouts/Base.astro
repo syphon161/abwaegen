@@ -344,7 +344,7 @@ const structuredData = {
     (() => {
       try {
         const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
-        const named = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit'];
+        const named = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
         const darkThemes = ['dark', 'mitternacht', 'graphit'];
         const dark = saved === 'light' ? false : darkThemes.includes(saved) ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
