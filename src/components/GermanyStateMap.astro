@@ -271,6 +271,7 @@ const legendLeader = leaderKeys.map(k=>({key:k,label:k,color:leaderPalette[k]}))
       }
       const links = root.querySelector('#mp-links');
       const items = [];
+      if (s.detailUrl) items.push('<li><a class="inline" href="' + esc(s.detailUrl) + '">Landesübersicht ' + esc(s.name) + ' auf Abwägen</a></li>');
       if (s.landeswahlleiter) items.push('<li><a class="inline" href="' + esc(s.landeswahlleiter) + '" target="_blank" rel="noopener noreferrer">' + esc(s.landeswahlleiterLabel || 'Landeswahlleitung') + '</a></li>');
       if (s.landesregierungSource) items.push('<li><a class="inline" href="' + esc(s.landesregierungSource) + '" target="_blank" rel="noopener noreferrer">Landesregierung (offizielles Portal)</a></li>');
       items.push('<li><a class="inline" href="/parteien/">Parteiprofile und Programme auf Abwägen</a></li>');
