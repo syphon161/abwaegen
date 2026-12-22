@@ -1,13 +1,21 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-wordmark-dark.svg">
-  <img src="public/brand/logo-wordmark-light.svg" alt="Abwägen" width="294" height="60">
-</picture>
-
 # Abwägen
 
-Unabhängiges Informationsprojekt zur Politik in Deutschland: Wahlen und Termine, Parteien und Programme, Pro-/Contra-Argumente, Wahlkompass, Swiper, Aussagen- und Versprechen-Tracker, Glossar und Daily Brief.
+Unabhängige, quellenbasierte Informationen zur Politik in Deutschland – ohne Werbung, ohne Tracking.
 
-Leitgedanken: jede inhaltliche Aussage mit Quelle und Datum, gleiche Regeln für alle Parteien, sichtbare Lücken statt geratener Angaben – ohne Werbung und ohne Tracking.
+Leitgedanken:
+
+- Jede inhaltliche Aussage mit Quelle und Datum.
+- Gleiche Regeln und gleicher Umfang für alle Parteien.
+- Sichtbare Lücken statt geratener Angaben.
+
+## Was die Website bietet
+
+- **Wahlen & Termine** – kommende und vergangene Wahlen, amtliche Ergebnisse.
+- **Parteien & Programme** – Profile, Positionen, Programme und Finanzierung.
+- **Argumente** – Pro und Contra zu Streitfragen, jeweils mit Belegen.
+- **Wahlkompass & Swiper** – interaktive Orientierung ohne Wahlempfehlung.
+- **Aussagen-Check & Versprechen-Tracker** – was Parteien gesagt und umgesetzt haben.
+- **Glossar & Daily Brief** – Begriffserklärungen und tägliche Nachrichtenübersicht.
 
 ## Schnellstart
 
@@ -26,15 +34,15 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen.
 
 | Pfad | Inhalt |
 |---|---|
-| `src/pages/` | Seiten (Deutsch und Sprachvarianten unter `en/`, `fr/`, `tr/`, `es/`, `it/`, `pl/`, `pt/`) |
+| `src/pages/` | Seiten (Deutsch im Root, Sprachvarianten unter `en/`, `fr/`, `tr/`, `es/`, `it/`, `pl/`, `pt/`) |
 | `src/components/` | Wiederverwendbare Astro-Komponenten |
-| `src/layouts/` | Layout (`Base.astro` mit Navigation, Footer, Metadaten) |
+| `src/layouts/` | Globales Layout (`Base.astro` mit Navigation, Footer, Metadaten) |
 | `src/lib/` | Gemeinsame Logik (u. a. Compass-Score, Brief-Core, Locale-Routen) |
 | `src/data/` | **Autoritative Datenquelle** für alle Seiten |
 | `data/` | Spiegel von `src/data/` plus generierte Artefakte (Brief-Tagesdateien, Programm-Zusammenfassungen) |
 | `scripts/` | Datenaufbereitung, Prüfungen, Generatoren |
 | `public/` | Statische Assets (Fonts, Icons, Marken-Logos, Service-Worker) |
-| `docs/` | Interne Dokumentation (u. a. `docs/DATA.md`) |
+| `docs/` | Interne Dokumentation (Architektur, Daten, Design, Release u. a.) |
 
 ## Wichtige Skripte
 
@@ -54,63 +62,58 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen.
 | `npm run summarize:programme` | Programm-Zusammenfassungen erzeugen |
 | `npm run screenshots` | Screenshots erzeugen |
 
-## Datenquellen (Taten / Abstimmungen)
+## Daten und Quellen
 
-- **abgeordnetenwatch.de API v2** (offen, kostenlos, kein API-Key): https://www.abgeordnetenwatch.de/api/v2  
-  Lizenz-Meta laut API: CC0 1.0. Nutzung für namentliche Abstimmungen (Polls/Votes), z. B. Bundestag 21. Wahlperiode.
-- **Bundestag DIP API** (kostenlos, API-Key erforderlich): https://search.dip.bundestag.de/api/v1  
-  Dokumentation: https://dip.bundestag.de/%C3%BCber-dip/hilfe/api
+- `src/data/` ist die maßgebliche Quelle; `data/` wird daraus gespiegelt. Details: [`docs/DATA.md`](docs/DATA.md).
+- Politische Fakten und Wahltermine stammen aus Repo-Daten oder offiziellen Quellen (Bundeswahlleiterin, Landeswahlleiter, Bundestag). Fehlt eine Quelle, wird die Lücke markiert statt geraten.
+- `node scripts/sync-data.mjs` synchronisiert `src/data/` nach `data/`; `node scripts/validate-sync.mjs` prüft die Übereinstimmung. Die Prüfung läuft auch in `npm test` mit.
+
+### Datenquellen für Abstimmungen
+
+- **abgeordnetenwatch.de API v2** (offen, kostenlos, kein API-Key): https://www.abgeordnetenwatch.de/api/v2 – Lizenz-Meta laut API: CC0 1.0. Genutzt für namentliche Abstimmungen (Polls/Votes), z. B. Bundestag 21. Wahlperiode.
+- **Bundestag DIP API** (kostenlos, API-Key erforderlich): https://search.dip.bundestag.de/api/v1 – Dokumentation: https://dip.bundestag.de/%C3%BCber-dip/hilfe/api
 - **Bundestag Open Data** (kostenlos, ohne API-Key): https://www.bundestag.de/services/opendata
 
-## Updates
+## Automatische Updates
 
-- `npm run update:taten` – lädt namentliche Abstimmungen (21. WP) über die abgeordnetenwatch-API und schreibt `data/taten/`.
-- Workflow: `.github/workflows/update-taten.yml` (wöchentlich).
+| Workflow | Zweck | Auslöser |
+|---|---|---|
+| `.github/workflows/ci.yml` | Checks, Build, Tests, Link-Check, Audits | Push / Pull Request |
+| `.github/workflows/update-brief.yml` | Daily Brief und Wahltermine aktualisieren | täglich 04:17 und 15:17 UTC |
+| `.github/workflows/update-brief-draft.yml` | Brief-Entwurf erzeugen | Mo–Fr 05:17 UTC |
+| `.github/workflows/update-taten.yml` | Namentliche Abstimmungen laden | montags 03:23 UTC |
 
-## Brief-Update (automatisch)
+Alle Workflows lassen sich zusätzlich manuell per „Run workflow“ starten. Schlägt das Brief-Update fehl, wird automatisch ein GitHub-Issue angelegt oder aktualisiert.
 
-- Workflow: `.github/workflows/update-brief.yml` (täglich per Cron + manuell per `workflow_dispatch`).
-- Skript: `node scripts/fetch-brief.mjs` (holt Bundestag-RSS/hib, schreibt `src/data/brief.json` und baut Tagesdaten unter `data/brief/`).
-- Ohne KI-Key läuft der Job rein extraktiv (Titel/Quelltext-Auszug aus den offiziellen RSS-Quellen). Nur wenn ein KI-Key gesetzt ist, wird Cloudflare Workers AI für die Zusammenfassung genutzt; nur dann erhalten Einträge `KI-Entwurf`.
+### Konfiguration (optional)
 
-### Secrets / Variablen
+- `CLOUDFLARE_ACCOUNT_ID` (GitHub Actions Secret): für KI-Zusammenfassungen via Workers AI REST.
+- `CLOUDFLARE_API_TOKEN` oder `CF_AI_TOKEN` (GitHub Actions Secret): für KI-Zusammenfassungen via Workers AI REST.
+- `CF_PAGES_DEPLOY_HOOK` (GitHub Actions Secret): löst nach einem Daten-Commit einen Cloudflare-Pages-Deploy aus.
+- Für den Cloudflare-Worker-Cron (`wrangler.toml`, `/__scheduled`): `GITHUB_TOKEN` als Worker-Secret (`wrangler secret put GITHUB_TOKEN`), optional `GITHUB_REPO`/`GITHUB_WORKFLOW` als Vars.
 
-- `CLOUDFLARE_ACCOUNT_ID` (optional, GitHub Actions Secret): für KI-Zusammenfassung via Workers AI REST.
-- `CLOUDFLARE_API_TOKEN` oder `CF_AI_TOKEN` (optional, GitHub Actions Secret): für KI-Zusammenfassung via Workers AI REST.
-- `CF_PAGES_DEPLOY_HOOK` (optional, GitHub Actions Secret): löst nach einem Daten-Commit einen Cloudflare-Pages-Deploy aus, falls kein Git-Deploy verbunden ist.
-- Für den Cloudflare-Worker-Cron (`wrangler.toml`, `/__scheduled`): `GITHUB_TOKEN` als Worker-Secret setzen (`wrangler secret put GITHUB_TOKEN`), optional `GITHUB_REPO`/`GITHUB_WORKFLOW` als Vars. Der Worker triggert nur den GitHub-Workflow.
-
-### Manuell starten
-
-1. GitHub → Actions → „Update data (Daily Brief + elections)“ → „Run workflow“.
-2. Oder lokal: `node scripts/fetch-brief.mjs` (optional mit `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`/`CF_AI_TOKEN` für KI-Zusammenfassung).
-
-Wenn der Workflow fehlschlägt, wird automatisch ein GitHub-Issue angelegt/aktualisiert.
-
-## Daten-Sync-Struktur (`src/data/` ↔ `data/`)
-
-**Autoritative Quelle: `src/data/`**
-
-- Alle Astro-Seiten und Komponenten lesen ihre Daten aus `src/data/`.
-- `scripts/fetch-brief.mjs` schreibt primär nach `src/data/brief.json` und synchronisiert dann nach `data/`.
-- `scripts/build-brief-storage.mjs` schreibt sowohl nach `data/brief/` (Tagesdateien) als auch nach `src/data/brief.json` (Kompatibilitäts-Liste).
-
-**Synchronisation**
-
-- `node scripts/sync-data.mjs` kopiert alle gemeinsam verwalteten Dateien von `src/data/` nach `data/`. Nicht verwaltete Dateien in `data/` bleiben unangetastet (sie werden nur gemeldet).
-- `npm test` prüft mit `node scripts/validate-sync.mjs`, ob beide Verzeichnisse übereinstimmen.
-- Die GitHub-Workflows `update-brief.yml` und `update-taten.yml` validieren den Sync vor dem Commit.
-
-**Vom Sync verwaltete Dateien** (Auswahl): `brief.json`, `swiper.json`, `sources.json`, `landtagswahlen.json`, `landtagsseiten.json`, `programme.json`, `arguments.json`, `argument-themen.json`, `elections.json`, `wahlen.json`, `btw2025*.json`, `compass.json`, `germany-map.json`, `landesparteien.json`, `parties*.json`, `versprechen.json`, `neutrality-report.json`, `topics.json`, `glossary.json`, `source-profiles.json`, `schema.ts`.
-
-**Abweichungen erkennen**
-
-- `npm test` endet fehlgeschlagen, wenn eine verwaltete Datei in `src/data/` und `data/` abweicht oder nur in `data/` existiert.
+Ohne KI-Key laufen die Brief-Jobs rein extraktiv (Titel und Quelltext-Auszug aus den offiziellen RSS-Quellen). Nur mit gesetztem Key wird Cloudflare Workers AI genutzt und Einträge erhalten `KI-Entwurf`.
 
 ## KI-Argument-Check (vorbereitet, standardmäßig aus)
 
-- Seite: `/argument-check/` (statische Seite, Eingabe max. 500 Zeichen, keine Speicherung).
-- API: `POST /api/argument-check` im Cloudflare Worker (`src/worker.js`), nur aktiv wenn `ARGUMENT_CHECK_ENABLED=1` gesetzt ist.
-- Antwort nur aus eigenem Datenbestand (`src/data/argument-themen.json`, `src/data/sources.json`); ohne Treffer: „Dazu habe ich keine belegten Quellen.“
-- Benötigt Workers-AI-Binding (`[ai]` in `wrangler.toml`) und aktiviertes Feature-Flag. Ohne aktivierte KI/Flag zeigt die Seite einen Fallback-Hinweis.
-- Missbrauchsschutz: Prompt-Injection/Wahlempfehlung werden abgelehnt, Rate-Limit pro IP (best effort), Eingaben werden nicht gespeichert.
+- Seite: `/argument-check/` (Eingabe max. 500 Zeichen, keine Speicherung).
+- API: `POST /api/argument-check` im Cloudflare Worker (`src/worker.js`), nur aktiv bei `ARGUMENT_CHECK_ENABLED=1`.
+- Antworten ausschließlich aus eigenem Datenbestand (`src/data/argument-themen.json`, `src/data/sources.json`); ohne Treffer: „Dazu habe ich keine belegten Quellen.“
+- Missbrauchsschutz: Prompt-Injection und Wahlempfehlungen werden abgelehnt, Rate-Limit pro IP (best effort), Eingaben werden nicht gespeichert.
+
+## Dokumentation
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) – Aufbau und Datenfluss
+- [`docs/DATA.md`](docs/DATA.md) – Datenformate und Validierung
+- [`docs/DESIGN.md`](docs/DESIGN.md) – Design-System
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) – Entscheidungen
+- [`docs/TRANSLATION.md`](docs/TRANSLATION.md) – Sprachen und Übersetzungsstatus
+- [`docs/RELEASE.md`](docs/RELEASE.md) – Release-Ablauf
+
+## Korrekturen und Mitarbeit
+
+Fehler gefunden? Die Seite `/korrekturen/` erklärt den Korrekturprozess; alternativ ein Issue im Repository öffnen: https://github.com/syphon161/abwaegen/issues
+
+## Zitation
+
+Wenn du das Projekt als Quelle nutzt, zitiere es bitte über [`CITATION.cff`](CITATION.cff).
