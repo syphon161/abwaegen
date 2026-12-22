@@ -67,9 +67,13 @@ function slugFor(pathname) {
 }
 
 function svgFor({ title, kicker, pathname }) {
-  const lines = wrapTitle(title, 26, 3);
-  const titleY = 290 - ((lines.length - 1) * 42);
-  const titleTspans = lines.map((line, i) => `<tspan x="84" dy="${i===0?0:76}">${esc(line)}</tspan>`).join('');
+  // The wordmark already says "Abwägen"; do not repeat it in the headline.
+  const cleanTitle = String(title).replace(/^Abwägen\s*[-–]\s*/, '');
+  const lines = wrapTitle(cleanTitle, 26, 3);
+  const lineHeight = 60;
+  const titleSize = 52;
+  const firstBaseline = 300;
+  const titleTspans = lines.map((line, i) => `<tspan x="84" dy="${i===0?0:lineHeight}">${esc(line)}</tspan>`).join('');
   const url = `abwaegen.syphon161.workers.dev${pathname === '/' ? '' : pathname}`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${esc(title)}">
@@ -88,20 +92,22 @@ function svgFor({ title, kicker, pathname }) {
   <text x="84" y="136" class="sans" font-size="14" letter-spacing="2" fill="#5A5E63">ERST ABWÄGEN, DANN WÄHLEN.</text>
 
   <!-- section label -->
-  <text x="84" y="196" class="sans" font-size="16" font-weight="700" letter-spacing="4" fill="#1F4E6A">${esc(kicker.toUpperCase())}</text>
+  <rect x="84" y="186" width="13" height="13" fill="#1F4E6A"/>
+  <text x="107" y="198" class="sans" font-size="15" font-weight="700" letter-spacing="3" fill="#1F4E6A">${esc(kicker.toUpperCase())}</text>
 
   <!-- title -->
-  <text x="84" y="${titleY}" class="serif" font-size="68" font-weight="700" fill="#16181B">${titleTspans}</text>
+  <text x="84" y="${firstBaseline}" class="serif" font-size="${titleSize}" font-weight="700" fill="#16181B">${titleTspans}</text>
 
   <!-- divider -->
-  <line x1="84" y1="470" x2="700" y2="470" stroke="#D0CDC6" stroke-width="1.5"/>
+  <line x1="84" y1="480" x2="760" y2="480" stroke="#D0CDC6" stroke-width="1.5"/>
 
   <!-- trust line -->
-  <text x="84" y="510" class="sans" font-size="18" fill="#3F4448">Ohne Werbung  ·  Ohne Tracking  ·  Mit Quellen  ·  Open Source</text>
-  <text x="84" y="548" class="sans" font-size="16" fill="#5A5E63">${esc(url)}</text>
+  <text x="84" y="516" class="sans" font-size="18" fill="#3F4448">Ohne Werbung  ·  Ohne Tracking  ·  Mit Quellen  ·  Open Source</text>
+  <text x="84" y="552" class="sans" font-size="16" fill="#5A5E63">${esc(url)}</text>
 
   <!-- scale motif -->
-  <g transform="translate(930 250)" fill="none" stroke="#1F4E6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="1000" cy="330" r="168" fill="none" stroke="#E4E2DB" stroke-width="1.5"/>
+  <g transform="translate(930 235) scale(0.95)" fill="none" stroke="#1F4E6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <line x1="90" y1="0" x2="90" y2="190" stroke="#7A7E83" stroke-width="2.5"/>
     <line x1="30" y1="190" x2="150" y2="190" stroke="#7A7E83" stroke-width="2.5"/>
     <line x1="10" y1="48" x2="170" y2="48" stroke="#1F4E6A" stroke-width="3"/>
@@ -113,6 +119,7 @@ function svgFor({ title, kicker, pathname }) {
     <path d="M132 110 Q170 138 198 110" />
     <circle cx="90" cy="48" r="5" fill="#F6F5F1"/>
   </g>
+  <rect x="36" y="586" width="1128" height="8" fill="#1F4E6A"/>
 </svg>`;
 }
 
