@@ -1060,3 +1060,22 @@ document.addEventListener('click', (e) => {
       .forEach(prefetch);
   });
 })();
+
+// Floating back-to-top button
+(() => {
+  const fab = document.getElementById('back-to-top-fab');
+  if (!fab) return;
+  const threshold = 320;
+  const update = () => {
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    fab.classList.toggle('is-visible', y > threshold);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  fab.addEventListener('click', () => {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const main = document.getElementById('main');
+    if (main && typeof main.focus === 'function') main.focus({ preventScroll: true });
+  });
+})();
