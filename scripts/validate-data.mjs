@@ -287,6 +287,34 @@ function checkSync() {
   }
 }
 
+function checkDawum() {
+  const file = 'src/data/dawum-surveys.json';
+  const abs = path.join(root, file);
+  if (!fs.existsSync(abs)) { w(`${file}: not found, source check skipped`); return; }
+  const size = fs.statSync(abs).size;
+  if (size > 500 * 1024) err(`${file}: ${size} bytes > 500 KB limit`);
+  const data = read(file);
+  if (String(data.meta?.parliament?.id) !== '0') err(`${file}: parliament id must be "0" (Bundestag)`);
+  const entries = [];
+  for (const inst of data.institutes || []) {
+    if (inst.newest) entries.push([`${inst.name} neueste ${inst.newest.date}`, inst.newest]);
+    if (inst.average) entries.push([`${inst.name} Durchschnitt`, { results: inst.average.results, sum: inst.average.sum }]);
+    for (const s of inst.series || []) entries.push([`${inst.name} ${s.date}`, s]);
+  }
+  if (!entries.length) err(`${file}: no surveys`);
+  for (const [loc, s] of entries) {
+    for (const [party, v] of Object.entries(s.results || {})) {
+      if (typeof v !== 'number' || Number.isNaN(v)) err(`dawum ${loc}: invalid value for ${party}`);
+      else if (v > 60) err(`dawum ${loc}: ${party}=${v} % > 60 %`);
+    }
+    const total = typeof s.sum === 'number' ? s.sum : Object.values(s.results || {}).reduce((a, b) => a + b, 0);
+    if (total < 95 || total > 105) err(`dawum ${loc}: sum ${total} % outside 95-105 %`);
+  }
+  console.log(`[validate-data] dawum: ${entries.length} entries checked (${Math.round(size / 1024)} KB)`);
+}
+
+checkDawum();
+
 checkSync();
 
 if (process.env.SKIP_SOURCE_CHECK === '1') {
