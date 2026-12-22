@@ -82,6 +82,24 @@ run('double weight counts twice', () => {
   assert.equal(out.scores[0].weighted, 1);
 });
 
+run('4x weight counts four times', () => {
+  const questions = [
+    { id: 'q1', topic: 'wirtschaft', text: 'These 1' },
+    { id: 'q2', topic: 'klima', text: 'These 2' }
+  ];
+  const parties = [
+    { id: 'a', name: 'A', positions: {
+      q1: { stance: 'zustimmung', sourceUrl: 'https://example.org/a' },
+      q2: { stance: 'ablehnung', sourceUrl: 'https://example.org/a' }
+    }}
+  ];
+  // q1 matches (weight 1), q2 is opposite (weight 4): distance 4*4=16, max 4*1 + 4*4 = 20 => 20 %.
+  // If weight 4 were treated as 1, the result would be 50 %.
+  const out = scoreCompass({ questions, parties, answers: { q1: { value: 2, weight: 1 }, q2: { value: 2, weight: 4 } } });
+  assert.equal(out.scores[0].pct, 20);
+  assert.equal(out.scores[0].weighted, 1);
+});
+
 run('missing source is not counted as comparable', () => {
   const questions = [{ id: 'q1', topic: 'wirtschaft', text: 'These 1' }];
   const parties = [

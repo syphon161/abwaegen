@@ -85,7 +85,7 @@ const description =
     </div>
   </section>
 
-  <script type="application/json" id="profil-compass-data" set:html={JSON.stringify({ parties: compass.parties || [], questions: compass.questions || [] })}></script>
+  <script type="application/json" id="profil-compass-data" set:html={JSON.stringify({ parties: compass.parties || [], questions: compass.questions || [] }).replaceAll('<', '\\u003c')}></script>
   <script>
     import { COMPASS_PREFIXES } from "../lib/compass-storage.mjs";
     import { scoreCompass, topParties } from "../lib/compass-score.mjs";

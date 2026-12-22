@@ -156,13 +156,25 @@ async function main() {
     institutes
   };
 
-  const json = JSON.stringify(output, null, 2) + '\n';
-  const bytes = Buffer.byteLength(json);
-  if (bytes > MAX_BYTES) throw new Error(`Output is ${bytes} bytes, over the ${MAX_BYTES} byte limit`);
+  // Keep the file stable when no survey changed: the daily update job must not
+  // create a commit just because of a new retrieval timestamp.
+  const target = path.join('src', 'data', 'dawum-surveys.json');
+  if (fs.existsSync(target)) {
+    try {
+      const existing = JSON.parse(fs.readFileSync(target, 'utf8'));
+      if (JSON.stringify(existing.institutes) === JSON.stringify(output.institutes)) {
+        output.meta.retrieved = existing.meta?.retrieved || output.meta.retrieved;
+        console.log('[fetch-dawum] Keine neuen Umfragen – Zeitstempel bleibt unverändert.');
+      }
+    } catch { /* rewrite below */ }
+  }
+  const finalJson = JSON.stringify(output, null, 2) + '\n';
+  const finalBytes = Buffer.byteLength(finalJson);
+  if (finalBytes > MAX_BYTES) throw new Error(`Output is ${finalBytes} bytes, over the ${MAX_BYTES} byte limit`);
 
-  fs.writeFileSync(path.join('src', 'data', 'dawum-surveys.json'), json);
-  fs.writeFileSync(path.join('data', 'dawum-surveys.json'), json);
-  console.log(`[fetch-dawum] ${institutes.length} Institute, ${output.meta.surveyCount} Umfragen, ${bytes} Bytes`);
+  fs.writeFileSync(target, finalJson);
+  fs.writeFileSync(path.join('data', 'dawum-surveys.json'), finalJson);
+  console.log(`[fetch-dawum] ${institutes.length} Institute, ${output.meta.surveyCount} Umfragen, ${finalBytes} Bytes`);
   console.log(`[fetch-dawum] Bundestag only (Parliament_ID ${BUNDESTAG_PARLIAMENT_ID}), Stand ${newestDate}`);
 }
 

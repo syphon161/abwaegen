@@ -206,7 +206,7 @@ const payload = {
     <p class="small muted compass-credit">Konzeptuell inspiriert vom <a class="inline" href="https://www.wahl-o-mat.de/" target="_blank" rel="noopener noreferrer">Wahl-O-Mat</a> der Bundeszentrale für politische Bildung (bpb). Umsetzung, Thesenauswahl und Auswertung auf Abwägen sind eigenständig.</p>
   </section>
 
-  <script type="application/json" id="wk-payload" set:html={JSON.stringify(payload)}></script>
+  <script type="application/json" id="wk-payload" set:html={JSON.stringify(payload).replaceAll('<', '\\u003c')}></script>
   <script>
     import { scoreCompass, hasEnoughCoverage, rankScores } from "../../lib/compass-score.mjs";
     const payload = JSON.parse(document.getElementById('wk-payload').textContent);
