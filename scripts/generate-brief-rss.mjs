@@ -1,9 +1,9 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
-const site = 'https://abwaegen.de';
+const site = 'https://abwaegen.syphon161.workers.dev';
 
 function readJson(rel){ return JSON.parse(fs.readFileSync(path.join(root,rel),'utf8')); }
 function esc(s=''){
