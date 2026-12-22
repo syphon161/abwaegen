@@ -200,6 +200,18 @@ html[data-theme-name="graphit"]{
   --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
   --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:dark;
 }
+html[data-theme-name="alizedezign"]{
+  --color-bg:#FDF0F4; --color-bg-muted:#F9E3EA; --color-bg-subtle:#F4D6E0;
+  --color-surface:#FFF7FA; --color-surface-alt:#FBE9EF;
+  --color-text:#3B1F2A; --color-text-muted:#7A5262; --color-text-soft:#5A3543;
+  --color-border:#EBC6D3; --color-border-strong:#3B1F2A;
+  --color-primary:#A63D63; --color-accent:#C2607F; --color-accent-soft:#F7DCE5; --color-primary-soft:#F6DCE5;
+  --color-warn:#8A4B14; --color-ok:#2F6A57; --color-focus:#A63D63;
+  --color-overlay:rgba(253,240,244,0.92);
+  --paper:var(--color-bg); --paper-2:var(--color-bg-muted); --ink:var(--color-text); --muted:var(--color-text-muted);
+  --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:light;
+}
 
 /* Hoch-Kontrast-Variante (kombinierbar mit hell/dunkel) */html.contrast{
   --color-bg:#FFFFFF;
