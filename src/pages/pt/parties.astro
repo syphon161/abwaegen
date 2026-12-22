@@ -133,7 +133,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
       const grid = document.getElementById('compare-grid');
       const hint = document.getElementById('compare-hint');
       if (!picker || !grid || !hint) return;
-      const boxes = Array.from(picker.querySelectorTudo('input[name="compare-party"]'));
+      const boxes = Array.from(picker.querySelectorAll('input[name="compare-party"]'));
       const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       function selected() {
         const ids = boxes.filter(b => b.checked).map(b => b.value);
@@ -251,7 +251,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
   <script is:inline define:vars={{ landesData }}>
     (() => {
       const sel = document.getElementById('state-select');
-      const cards = Array.from(document.querySelectorTudo('.state-party-card'));
+      const cards = Array.from(document.querySelectorAll('.state-party-card'));
       if (!sel) return;
       function render() {
         const state = sel.value;

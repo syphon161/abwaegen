@@ -135,7 +135,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
       const table = document.getElementById('wk-table');
       const count = document.getElementById('wk-count');
       if (!input || !table) return;
-      const rows = Array.from(table.querySelectorTudo('tbody tr'));
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
       function apply() {
         const q = (input.value || '').toLowerCase().trim();
         const p = (party?.value || '').toLowerCase().trim();
