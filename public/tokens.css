@@ -139,8 +139,69 @@ html.dark{
   color-scheme:dark;
 }
 
-/* Hoch-Kontrast-Variante (kombinierbar mit hell/dunkel) */
-html.contrast{
+/* Weitere Designs (Auswahl über data-theme-name) */
+html[data-theme-name="sepia"]{
+  --color-bg:#F4ECD8; --color-bg-muted:#EDE3CB; --color-bg-subtle:#E6DABF;
+  --color-surface:#FAF4E4; --color-surface-alt:#EFE7D4;
+  --color-text:#2B2117; --color-text-muted:#6B5B45; --color-text-soft:#443728;
+  --color-border:#D6C7AA; --color-border-strong:#2B2117;
+  --color-primary:#6B4A1E; --color-accent:#8C5A1E; --color-accent-soft:#EFE0C6; --color-primary-soft:#E9DFC9;
+  --color-warn:#7A4A00; --color-ok:#3E5F34; --color-focus:#6B4A1E;
+  --color-overlay:rgba(244,236,216,0.92);
+  --paper:var(--color-bg); --paper-2:var(--color-bg-muted); --ink:var(--color-text); --muted:var(--color-text-muted);
+  --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:light;
+}
+html[data-theme-name="mitternacht"]{
+  --color-bg:#0D1220; --color-bg-muted:#131A2B; --color-bg-subtle:#1A2337;
+  --color-surface:#111827; --color-surface-alt:#172034;
+  --color-text:#E6EBF5; --color-text-muted:#A6B2C8; --color-text-soft:#D2D9E6;
+  --color-border:#2B3650; --color-border-strong:#E6EBF5;
+  --color-primary:#7FA8D9; --color-accent:#C9A86A; --color-accent-soft:#2A3147; --color-primary-soft:#1B2A44;
+  --color-warn:#E7C27A; --color-ok:#8FD0B2; --color-focus:#7FA8D9;
+  --color-overlay:rgba(13,18,32,0.92);
+  --paper:var(--color-bg); --paper-2:var(--color-bg-muted); --ink:var(--color-text); --muted:var(--color-text-muted);
+  --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:dark;
+}
+html[data-theme-name="salbei"]{
+  --color-bg:#EEF2E9; --color-bg-muted:#E5EBDD; --color-bg-subtle:#DDE5D3;
+  --color-surface:#F7FAF2; --color-surface-alt:#EAF0E2;
+  --color-text:#1E2A1E; --color-text-muted:#56644F; --color-text-soft:#38452F;
+  --color-border:#C9D3BE; --color-border-strong:#1E2A1E;
+  --color-primary:#3F6B4A; --color-accent:#8A6A2E; --color-accent-soft:#EFE8D2; --color-primary-soft:#DCE8DA;
+  --color-warn:#7A4A00; --color-ok:#2F6A4F; --color-focus:#3F6B4A;
+  --color-overlay:rgba(238,242,233,0.92);
+  --paper:var(--color-bg); --paper-2:var(--color-bg-muted); --ink:var(--color-text); --muted:var(--color-text-muted);
+  --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:light;
+}
+html[data-theme-name="terrakotta"]{
+  --color-bg:#F7ECE5; --color-bg-muted:#F0E0D6; --color-bg-subtle:#E8D5C8;
+  --color-surface:#FCF5F0; --color-surface-alt:#F3E6DD;
+  --color-text:#2C1D17; --color-text-muted:#6E554A; --color-text-soft:#4A342B;
+  --color-border:#DCC4B6; --color-border-strong:#2C1D17;
+  --color-primary:#8A3F24; --color-accent:#B06A2C; --color-accent-soft:#F1DFC8; --color-primary-soft:#F0DCD2;
+  --color-warn:#7A3D00; --color-ok:#3F6B4A; --color-focus:#8A3F24;
+  --color-overlay:rgba(247,236,229,0.92);
+  --paper:var(--color-bg); --paper-2:var(--color-bg-muted); --ink:var(--color-text); --muted:var(--color-text-muted);
+  --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:light;
+}
+html[data-theme-name="graphit"]{
+  --color-bg:#17181A; --color-bg-muted:#1E2023; --color-bg-subtle:#26292D;
+  --color-surface:#1B1D20; --color-surface-alt:#212428;
+  --color-text:#F0F0EC; --color-text-muted:#B9BCBF; --color-text-soft:#DCDDDA;
+  --color-border:#3A3D42; --color-border-strong:#F0F0EC;
+  --color-primary:#C9CBC8; --color-accent:#D9B97A; --color-accent-soft:#33302A; --color-primary-soft:#2A2C2F;
+  --color-warn:#E0B871; --color-ok:#9CC9AE; --color-focus:#D9B97A;
+  --color-overlay:rgba(23,24,26,0.92);
+  --paper:var(--color-bg); --paper-2:var(--color-bg-muted); --ink:var(--color-text); --muted:var(--color-text-muted);
+  --rule:var(--color-border); --rule-strong:var(--color-border-strong); --accent:var(--color-primary); --accent-soft:var(--color-primary-soft);
+  --warn:var(--color-warn); --ok:var(--color-ok); color-scheme:dark;
+}
+
+/* Hoch-Kontrast-Variante (kombinierbar mit hell/dunkel) */html.contrast{
   --color-bg:#FFFFFF;
   --color-bg-muted:#F2F2F2;
   --color-bg-subtle:#F2F2F2;
