@@ -199,7 +199,7 @@ const payload = {
         <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
         <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
         <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Gewichtete Thesen zählen 0,5×, 1× oder 2×.</li>
-        <li><strong>Datenabdeckung:</strong> Liegt für eine Partei zu weniger als 30 % der beantworteten Thesen eine belegte Position vor, steht statt eines Prozentwerts „zu wenig Daten“.</li>
+        <li><strong>Datenabdeckung:</strong> Liegt für eine Partei zu weniger als 30 % der beantworteten Thesen eine belegte Position vor, wird der Prozentwert mit dem Hinweis „Zu wenige Daten für eine richtige Auswertung“ angezeigt und die Partei nicht gerankt.</li>
         <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
       </ul>
     </details>
@@ -454,10 +454,13 @@ const payload = {
         <div class="card compass-result-card">
           <div class="compass-result-head">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">${pMark(s.id, s.name)}<div style="min-width:0;"><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
-            <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${tooLittle ? 'zu wenig Daten' : (s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar')}</span>
+            <div class="compass-result-badges">
+              <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar'}</span>
+              ${tooLittle && s.compared>0 ? '<span class="badge danger">Zu wenige Daten für eine richtige Auswertung</span>' : ''}
+            </div>
           </div>
-          <div class="result-bar compass-result-bar" aria-hidden="true"><span style="width:${tooLittle ? 0 : (s.compared>0 ? s.pct : 0)}%;--bar-color:${pColor(s.id)}"></span></div>
-          <p class="small muted compass-result-note">${tooLittle && s.compared>0 ? 'Zu wenig belegte Positionen für einen Prozentwert. ' : ''}${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
+          <div class="result-bar compass-result-bar${tooLittle ? ' is-unreliable' : ''}" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
+          <p class="small muted compass-result-note">${tooLittle && s.compared>0 ? 'Zu wenige belegte Positionen für eine belastbare Auswertung. ' : ''}${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
 
           <details class="details compass-result-details">
             <summary>Themenprofil & Belege</summary>
@@ -490,7 +493,7 @@ const payload = {
         '',
         ...scores.map((s, i) => {
           const tooLittle = !hasEnoughCoverage(s, answeredCount);
-          return (i+1) + '. ' + s.name + ': ' + (tooLittle ? 'zu wenig Daten' : (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar')) + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
+          return (i+1) + '. ' + s.name + ': ' + (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar') + (tooLittle ? ' – zu wenige Daten für eine richtige Auswertung' : '') + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
         }),
         '',
         'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
