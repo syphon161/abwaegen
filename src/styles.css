@@ -992,3 +992,18 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .brief-pagination{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width: 980px){.brief-day-grid{grid-template-columns:1fr}}
 
+/* Primary call to action (buttons and links) */
+.action-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;padding:12px 20px;
+  border:1px solid var(--color-text);background:var(--color-text);color:var(--color-bg);
+  font:inherit;font-size:.84rem;font-weight:700;letter-spacing:.01em;line-height:1.2;
+  cursor:pointer;text-decoration:none;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.action-primary:hover{background:var(--color-text-soft);border-color:var(--color-text-soft);color:var(--color-bg);text-decoration:none;transform:translateY(-1px)}
+.action-primary:active{transform:none}
+.action-primary:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.action-primary:disabled{opacity:.5;cursor:default;transform:none}
+.action-primary svg{flex:none}
+
