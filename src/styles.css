@@ -816,7 +816,7 @@ html.dark .state-map .map-state{stroke:#EEF3F2}
 .wk-topic-profile{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .wk-topic-row{display:grid;grid-template-columns:minmax(120px,180px) 1fr minmax(90px,140px);gap:10px;align-items:center}
 .wk-topic-name{color:var(--color-ink)}
-.wk-topic-val{text-align:right;white-space:nowrap}
+.wk-topic-val{text-align:right;white-space:normal;overflow-wrap:break-word;line-height:1.3}
 .compass-result-card{transition:box-shadow .2s ease, border-color .2s ease}
 .compass-result-card:hover{box-shadow:var(--shadow-soft)}
 @media (max-width: 700px){
