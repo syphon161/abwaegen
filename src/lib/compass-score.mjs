@@ -2,7 +2,7 @@
  * Pure scoring for Wahlkompass.
  * - Only positions with a known stance AND a sourceUrl are counted.
  * - Skipped answers are ignored.
- * - weight 2 counts double.
+ * - weight 2 counts double, weight 0.5 counts half (legacy weights >= 3 are capped at 2).
  * - match = 1 - (distance / maxDistance), distance per question = |user - party|, max = 4.
  */
 export const MIN_COVERAGE = 0.3;
@@ -28,7 +28,7 @@ export function scoreCompass({ questions, parties, answers }) {
       if (!a || a.value === undefined || a.value === null || a.value === '') continue;
       const userVal = Number(a.value);
       if (Number.isNaN(userVal)) continue;
-      const w = [2, 4].includes(Number(a.weight)) ? Number(a.weight) : 1;
+      const w = Number(a.weight) === 0.5 ? 0.5 : Number(a.weight) >= 2 ? 2 : 1;
       if (w > 1) weighted++;
 
       const pos = (p.positions || {})[q.id] || null;
