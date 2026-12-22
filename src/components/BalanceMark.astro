@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props as Props;
+---
+<svg
+  class:list={["balance-mark", className]}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 6 64 56"
+  width="256"
+  height="224"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 16H55" stroke-width="4.6" />
+    <path d="M32 16 16 56M32 16 48 56" stroke-width="5.2" />
+    <path d="M22.4 40H41.6" stroke-width="5.2" />
+    <path d="M9 16 3 32M9 16 15 32M55 16 49 32M55 16 61 32" stroke-width="2.2" />
+  </g>
+  <path d="M2 32H16A7 7 0 0 1 2 32ZM48 32H62A7 7 0 0 1 48 32Z" fill="currentColor" />
+  <circle cx="32" cy="16" r="5" fill="var(--balance-accent, #C08A2E)" />
+</svg>
