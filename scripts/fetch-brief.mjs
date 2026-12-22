@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, SYSTEM_PROMPT } from '../src/lib/brief-core.mjs';
 import syncData from './sync-data.mjs';
@@ -224,6 +225,22 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   const merged = [...withOutlook, ...manual]
     .map(normalizeExistingEntry)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)) || priorityRank(a.category) - priorityRank(b.category));
+
+  // Truncated slugs can collide (e.g. two articles below the same URL path).
+  // Disambiguate with a stable hash of the source URL instead of dropping an entry.
+  const usedIds = new Set();
+  for (const entry of merged) {
+    if (usedIds.has(entry.id)) {
+      const key = entry.sources?.[0]?.url || entry.title || '';
+      const suffix = crypto.createHash('sha1').update(String(key)).digest('hex').slice(0, 8);
+      let candidate = `${entry.id}-${suffix}`;
+      let n = 2;
+      while (usedIds.has(candidate)) candidate = `${entry.id}-${suffix}-${n++}`;
+      console.log(`[fetch-brief] doppelte ID aufgelöst: ${entry.id} -> ${candidate}`);
+      entry.id = candidate;
+    }
+    usedIds.add(entry.id);
+  }
   return { merged, autoCount: selected.length, manualCount: manual.length, rejected };
 }
 

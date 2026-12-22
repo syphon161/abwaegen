@@ -53,6 +53,11 @@ jobs:
       - name: Validate src/data/ vs data/ sync
         run: node scripts/validate-sync.mjs
 
+      - name: Validate data before commit (structural)
+        env:
+          SKIP_SOURCE_CHECK: "1"
+        run: node scripts/validate-data.mjs
+
       - name: Commit and push if changed
         id: commit
         run: |
