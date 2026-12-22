@@ -382,8 +382,85 @@ export {
   filterAndCategorizeItems,
   bundleTermineItems,
   generateTermineSummary,
-  relevanceFor,
+  extractiveFallbackSummary,
 };
 
-// Keep old exports for backward compatibility
-export { detectCategory, detectFaction, relevanceFor, extractiveFallbackSummary };
+// Summarization via Workers AI binding (env.AI) or extractive fallback
+export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
+  const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
+  const result = await aiBinding.run(AI_MODEL, {
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: input }
+    ],
+    temperature: 0.1,
+    max_tokens: 220,
+  });
+  const text = typeof result?.response === 'string'
+    ? result.response
+    : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || JSON.stringify(result)));
+  return clampToSentences(stripBiasPhrases(String(text || '')), 3);
+}
+
+export async function summarizeItem(item, feed, env = {}) {
+  const sourceText = normalizeForMatch(`${item.title || ''}. ${item.description || ''}`);
+  if (!sourceText || sourceText.length < 20) return { ok: false, reason: 'Quelltext zu kurz' };
+
+  let summary = null;
+  let mode = 'extractive-fallback';
+
+  if (env?.AI && typeof env.AI.run === 'function') {
+    try {
+      summary = await summarizeWithWorkersAi(env.AI, sourceText, item.title || '');
+      mode = 'workers-ai-binding';
+    } catch (e) {
+      console.warn('[brief] Workers AI binding fehlgeschlagen:', e?.message || e);
+    }
+  }
+
+  if (!summary) {
+    summary = extractiveFallbackSummary(sourceText, 3);
+    mode = 'extractive-fallback';
+  }
+
+  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 3);
+  if (!summary) return { ok: false, reason: 'Leere Zusammenfassung' };
+
+  const grounded = summaryIsGrounded(summary, sourceText);
+  if (!grounded.ok) {
+    if (mode !== 'extractive-fallback') {
+      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 3), 3);
+      const gf = summaryIsGrounded(fallback, sourceText);
+      if (fallback && gf.ok) { summary = fallback; mode = 'extractive-fallback-after-ai-reject'; }
+      else return { ok: false, reason: grounded.reason };
+    } else {
+      return { ok: false, reason: grounded.reason };
+    }
+  }
+
+  const date = item.date || new Date().toISOString().slice(0, 10);
+  return {
+    ok: true,
+    entry: {
+      id: `auto-${slug(item.link || item.title).slice(0, 60)}`,
+      date,
+      title: item.title || 'Meldung',
+      summary,
+      why: 'Offizielle Parlamentsquelle. Zusammenfassung ist ein KI-Entwurf und muss mit der Originalmeldung geprüft werden.',
+      status: 'KI-Entwurf (quellenbasiert)',
+      lastChecked: date,
+      sources: [{ label: feed.sourceLabel, url: item.link, date }],
+      tags: [feed.tag, 'Automatisch', 'KI-Entwurf'],
+      auto: true,
+      aiDraft: true,
+      aiMode: mode,
+    }
+  };
+}
+
+export async function fetchFeed(feed) {
+  const res = await fetch(feed.url, { headers: { 'accept': 'application/rss+xml, application/xml, text/xml, */*' } });
+  if (!res.ok) throw new Error(`Feed ${feed.url} failed: ${res.status}`);
+  const xml = await res.text();
+  return { feed, items: parseRss(xml) };
+}

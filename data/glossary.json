@@ -13,32 +13,221 @@
     "def": {
       "de": "Das vom Volk gewählte Parlament der Bundesrepublik Deutschland. Es beschließt Gesetze, wählt den Bundeskanzler oder die Bundeskanzlerin und kontrolliert die Regierung.",
       "en": "The parliament of the Federal Republic of Germany, elected by the people. It passes laws, elects the Federal Chancellor, and oversees the government.",
-      "fr": "Le parlement de la République fédérale d'Allemagne, élu par les citoyens. Il adopte les lois, élit le chancelier fédéral et contrôle le gouvernement.",
-      "tr": "Almanya Federal Cumhuriyeti'nin halk tarafından seçilen parlamentosu. Yasaları kabul eder, Federal Şansölye'yi seçer ve hükümeti denetler.",
-      "es": "El parlamento de la República Federal de Alemania, elegido por la ciudadanía. Aprueba leyes, elige al canciller federal y controla al gobierno.",
-      "it": "Il parlamento della Repubblica Federale di Germania, eletto dai cittadini. Approva le leggi, elegge il cancelliere federale e controlla il governo.",
+      "fr": "Le parlement de la République fédérale d'Allemagne, élu par le peuple. Il élabore les lois, élit le chancelier fédéral ou la chancelière fédérale et contrôle le gouvernement.",
+      "tr": "Almanya Federal Cumhuriyeti'nin halk tarafından seçilen parlamentosu. Yasa çıkarır, Federal Şansölye'yi seçer ve hükümeti denetler.",
+      "es": "El parlamento elegido por el pueblo de la República Federativa de Alemania. Aprueba leyes, elige al Canciller Federal o a la Canciller Federal y controla al gobierno.",
+      "it": "Il parlamento eletto dal popolo della Repubblica federale di Germania. Approva leggi, elegge il Cancelliere o la Cancelliera e controlla il governo.",
       "pl": "Parlament Republiki Federalnej Niemiec wybierany przez obywateli. Uchwala ustawy, wybiera kanclerza federalnego i kontroluje rząd."
     }
   },
   {
-    "id": "bundesrat",
+    "id": "bundeswahlleiterin",
     "term": {
-      "de": "Bundesrat",
-      "en": "Bundesrat",
-      "fr": "Bundesrat",
-      "tr": "Bundesrat",
-      "es": "Bundesrat",
-      "it": "Bundesrat",
-      "pl": "Bundesrat"
+      "de": "Bundeswahlleiterin",
+      "en": "Federal Returning Officer",
+      "fr": "Oberwahlamt",
+      "tr": "Federal Wahlleiter",
+      "es": "Funcionario Electoral Federal",
+      "it": "Ufficiale elettorale federale",
+      "pl": "Federalny Naczelny Rzecznik Wyborczy"
     },
     "def": {
-      "de": "Die Vertretung der 16 Bundesländer auf Bundesebene. Der Bundesrat wirkt bei Gesetzen mit, besonders wenn Länderinteressen betroffen sind.",
-      "en": "The representation of the 16 federal states at the national level. The Bundesrat takes part in lawmaking, especially when state interests are affected.",
-      "fr": "La représentation des 16 Länder au niveau fédéral. Le Bundesrat participe à l'élaboration des lois, surtout lorsque les intérêts des Länder sont concernés.",
-      "tr": "16 federal eyaletin ulusal düzeydeki temsilidir. Bundesrat, özellikle eyalet çıkarları etkilendiğinde yasa yapımına katılır.",
-      "es": "La representación de los 16 estados federados a nivel nacional. El Bundesrat participa en la legislación, especialmente cuando afectan intereses de los estados.",
-      "it": "La rappresentanza dei 16 Länder a livello federale. Il Bundesrat partecipa alla legislazione, soprattutto quando sono coinvolti interessi dei Länder.",
-      "pl": "Reprezentacja 16 krajów związkowych na szczeblu federalnym. Bundesrat współuczestniczy w tworzeniu prawa, szczególnie gdy dotyczy to interesów landów."
+      "de": "Unabhängige Behörde für die Organisation und Durchführung von Bundestags- und Europawahlen in Deutschland. Sie gewährleistet die Wahlrechtstreue und publiziert amtliche Ergebnisse.",
+      "en": "Independent authority responsible for organizing and conducting federal and European elections in Germany. Ensures election integrity and publishes official results.",
+      "fr": "Autorité indépendante chargée d'organiser et de réaliser les élections fédérales et européennes en Allemagne. Elle garantit la intégrité des élections et publie les résultats officiels.",
+      "tr": "Almanya'da Bundestag ve Avrupa.selectionlerini organize etme ve yapma yetkilisi. Seçim doğruluğunu sağlar ve resmi sonuçları yayınlar.",
+      "es": "Autoridad independiente responsable de la organización y realización de elecciones federales y europeas en Alemania. Garantiza la integridad electoral y publica los resultados oficiales.",
+      "it": "Autorità indipendente responsabile dell'organizzazione e conduzione delle elezioni federali ed europee in Germania. Assicura l'integrità elettorale e pubblica i risultati ufficiali.",
+      "pl": "Niezależna instytucja odpowiedzialna za organizeowanie i przeprowadzanie wyborów do Bundestagu i Parlamentu Europejskiego w Niemczech. Gwarantuje uczciwość wyborów i publikuje oficjalne wyniki."
+    }
+  },
+  {
+    "id": "sperrklausel",
+    "term": {
+      "de": "Sperrklausel",
+      "en": "Electoral threshold",
+      "fr": "Seuil électoral",
+      "tr": "Seçim eşiği",
+      "es": "Umbral electoral",
+      "it": "Soglia elettorale",
+      "pl": "Prog electoralny"
+    },
+    "def": {
+      "de": "Hürde, die eine Partei überwinden muss, um in den Landtag oder Bundestag einzuziehen. Aktuell: 5 % bei Parteien, 3 % bei Bündnissen.",
+      "en": "Hurdle a party must overcome to gain entry into state parliament or Bundestag. Current: 5 % for parties, 3 % for alliances.",
+      "fr": "Seuil que les partis doivent franchir pour pénétrer le Landtag ou le Bundestag. Actuel : 5 % pour les partis, 3 % pour les alliances.",
+      "tr": "Parti seçim sınırını aşarak parlamentoya veya Bundestag' e girebilmesi için aşmalıdır. Şu an: Partilerde %5, Bloklarda %3.",
+      "es": "Umbral que un partido debe superar para ingresar en la legislatura o el Bundestag. Actual: 5 % para partidos, 3 % para alianzas.",
+      "it": "Ostacolo che un partito deve superare per entrare in parlamento regionale o Bundestag. Attuale: 5 % per i partiti, 3 % per alleanze.",
+      "pl": "Próg wyborczy, jaki musi przekroczyć strona, aby wziąć udział w sejmie lub sejmie Bundestagu. Aktualnie: 5 % dla partii, 3 % dla koalicji."
+    }
+  },
+  {
+    "id": "überhangmandat",
+    "term": {
+      "de": "Überhangmandat",
+      "en": "Overhang mandate",
+      "fr": "Mandat supplémentaire",
+      "tr": "Fazla mandate",
+      "es": "Mandato adicional",
+      "it": "Mandato sovrannumerario",
+      "pl": "Mandat nadmiarowy"
+    },
+    "def": {
+      "de": "Wenn eine Partei mehr Direktmandate gewinnt, als ihr nach der Zweitstimme zustehen würden. Die überschüssigen Sitze werden ausgeglichen (bisher in Deutschland).",
+      "en": "When a party wins more direct mandates than it is entitled to based on the second vote. The excess seats are compensated (until now in Germany).",
+      "fr": "Lorsque un parti obtient plus de mandats directs qu'il ne lui en revient selon le vote secondaire. Les sièges excédentaires sont compensés (jusqu'en Allemagne).",
+      "tr": "Parti direkt mektup mandate kazanırsa, ikinci oyuna göre hak edecekleri kadar farklıysa. Fazla seatler tamamlanır (güncelde Almanya).",
+      "es": "Cuando un partido gana más mandatos directos de los que le correspondieren según el voto segundo. Los asientos excedentes se compensan (hasta ahora en Alemania).",
+      "it": "Quando un partito vince più mandati diretti di quelli a cui avrebbe diritto in base al voto di secondo. I seggi in eccesso sono compensati (finora in Germania).",
+      "pl": "Gdy partia wygrywa więcej mandatów bezpośrednich, niż na nią przypada zgodnie z głosem wtórnym. Nadmiarowe mandaty są wyrównywane (dotychczas w Niemczech)."
+    }
+  },
+  {
+    "id": "grundmandat",
+    "term": {
+      "de": "Grundmandat",
+      "en": "Basic mandate",
+      "fr": "Mandat de base",
+      "tr": "Temel mandate",
+      "es": "Mandato básico",
+      "it": "Mandamento base",
+      "pl": "Podstawowy mandat"
+    },
+    "def": {
+      "de": "Ein Direktmandat, das einer Partei zusteht, auch wenn sie die Fünf-Prozent-Hürde nicht überschreitet (in einigen Bundesländern noch erlaubt).",
+      "en": "A direct mandate due to a party even if it does not surpass the five-percent hurdle (still permitted in some federal states).",
+      "fr": "Un mandat direct attribué à un parti même s'il ne franchit pas la barre des cinq pour cent (encore permis dans certains Länder).",
+      "tr": "Beş yüz eşiği geçmeyide bile partiye aidirect mandate verilmiş (bazi eyletlerde izin verilir).",
+      "es": "Un mandato directo que le corresponde a un partido aunque no supere el umbral del cinco por ciento (aún permitido en algunas federaciones).",
+      "it": "Un mandato diretto che spetta a un partito anche se non supera la soglia del cinque percento (ancora permesso in alcuni Stati federali).",
+      "pl": "Bezpośrednie mandat przysługujące partii, nawet jeśli nie przekroczy progu pięciokrotnego (wciąż dozwolone w niektórych voivodztwach)."
+    }
+  },
+  {
+    "id": "fraktion",
+    "term": {
+      "de": "Fraktion",
+      "en": "Parliamentary group",
+      "fr": "Groupe parlementaire",
+      "tr": "Frakasyon",
+      "es": "Grupo parlamentario",
+      "it": "Gruppo parlamentare",
+      "pl": "Frakcja"
+    },
+    "def": {
+      "de": "Eine Gruppe von Abgeordneten eines Parlaments, die derselben Partei angehören oder eine gemeinsame politische Ausrichtung haben.",
+      "en": "A group of Members of Parliament belonging to the same party or sharing a common political orientation.",
+      "fr": "Un groupe de députés d'un parlement appartenant au même parti ou ayant une orientation politique commune.",
+      "tr": "Mil parlamen başına ait ortak siyasi yönüne sahip veya aynı partiye ait miller.",
+      "es": "Un grupo de diputados de un parlamento que pertenecen al mismo partido o tienen una orientación política común.",
+      "it": "Un gruppo di parlamentari appartenenti allo stesso partito o con un orientamento politico comune.",
+      "pl": "Zgrupowanie posłów parlamentarnych należących do tej samej partii lub wspólnej orientacji politycznej."
+    }
+  },
+  {
+    "id": "namentliche-abstimmung",
+    "term": {
+      "de": "Namentliche Abstimmung",
+      "en": "Roll-call vote",
+      "fr": "Vote par appel nominal",
+      "tr": "İsmiyle çıkarılarak oy",
+      "es": "Votación nominal",
+      "it": "Votazione nominale",
+      "pl": "Głosowanie od imienia i nazwiska"
+    },
+    "def": {
+      "de": "Eine Abstimmung, bei der jeder Abgeordnete namentlich dafür oder dagegen stimmt. Das Ergebnis ist öffentlich und jedem bekannt.",
+      "en": "A vote in which each Member of Parliament votes publicly either yea or nay. The result is open and known to all.",
+      "fr": "Un vote au cours duquel chaque député vote publiquement pour ou contre. Le résultat est public et connu de tous.",
+      "tr": "Her iki taraf için de her milin ismiyle ayrılarak oyu verildiği bir oy. Sonuç açık ve herkese bilinir.",
+      "es": "Una votación en la que cada diputado vota públicamente a favor o en contra. El resultado es público y conocido por todos.",
+      "it": "Una votazione nella quale ogni deputato vota pubblicamente a favore o contro. Il risultato è pubblico e noto a tutti.",
+      "pl": "Głosowanie wznoszone imionami i nazwiskami, przy którym każdy poseł głosuje publicznie za lub przeciw. Wynik jest otwarty i znany wszystkim."
+    }
+  },
+  {
+    "id": "schuldenbremse",
+    "term": {
+      "de": "Schuldenbremse",
+      "en": "Debt brake",
+      "fr": "Frein à la dette",
+      "tr": "Borç tamiri",
+      "es": "Freno a la deuda",
+      "it": "Freno al debito",
+      "pl": "Hamulcowy długu"
+    },
+    "def": {
+      "de": "Verfassungsregelung, die die Aufnahme neuer Bundes- oder Landesschulden beschränkt. Sie soll die Finanzpolitik langfristig stabil halten.",
+      "en": "Constitutional rule restricting the taking on of new federal or state debt. It is supposed to keep fiscal policy sustainable in the long term.",
+      "fr": "Disposition constitutionnelle restreignant l'endettement nouveau fédéral ou étatique. Elle doit maintenir la politique budgétaire à long terme stable.",
+      "tr": "Anayasayı değiştirmeden veya borçları uzun vadede kararlı tutmak için tasarlanmış yapı.",
+      "es": "Disposición constitucional que restringe la toma de nuevas deudas federales o estatales. Se supone que mantiene la política fiscal a largo plazo estable.",
+      "it": "Disposizione costituzionale che limita l'assunzione di nuovi debiti federali o statali. Dovrebbe mantenere la politica fiscale stabile a lungo termine.",
+      "pl": "Konstytucyjne ograniczenie zaciągania nowych długów federalnych oder szkolden kantonalen. Ma służyć utrzymaniu stabilności politiquekisarikalności fiskalnej na dłuższą dystans."
+    }
+  },
+  {
+    "id": "sondervermoegen",
+    "term": {
+      "de": "Sondervermögen",
+      "en": "Special fund",
+      "fr": "Fonds spécial",
+      "tr": "Öz special fon",
+      "es": "Fondo especial",
+      "it": "Fondo speciale",
+      "pl": "Specjalny fundusz"
+    },
+    "def": {
+      "de": "Ein spezielles Finanzvolumen, das vom Staat für bestimmte Projekte (z. B. Infrastruktur, Energie) außerhalb des normalen Haushalts bereitgestellt wird.",
+      "en": "A specific financial volume provided by the state for certain projects (e.g. infrastructure, energy) outside the normal budget.",
+      "fr": "Un volume financier spécifique fourni par l'État pour des projets spécifiques (infrastructure, énergie) hors du budget normal.",
+      "tr": "Devlet tarafından_normal bütçenin dışı belli projeler (örneğin altyapı, enerji) için ayrılan özel finansal hacim.",
+      "es": "Un fondo financiero específico proporcionado por el Estado para proyectos específicos (infraestructura, energía) fuera del presupuesto normal.",
+      "it": "Un fondo finanziario specifico fornito dallo Stato per progetti specifici (infrastrutture, energia) al di fuori del budget normale.",
+      "pl": "Specjalny fonds finansowy udostępniony przez państwo na określone projekty (np. infrastruktura, energia) poza zwykłym budżetem."
+    }
+  },
+  {
+    "id": "wahlkreismandat",
+    "term": {
+      "de": "Wahlkreismandat",
+      "en": "Constituency mandate",
+      "fr": "Mandat de circonscription",
+      "tr": "Seçim çevresi mandate",
+      "es": "Mandato de Circunscripción",
+      "it": "Mandato di circoscrizione",
+      "pl": "Mandat okręgowy"
+    },
+    "def": {
+      "de": "Mandat, das ein Kandidat in einem konkreten Wahlkreis direkt erringt (erststimme).",
+      "en": "Mandates achieved by a candidate directly in a specific constituency (first vote).",
+      "fr": "Mandat obtenu directement par un candidat dans un circonscription précis (vote première).",
+      "tr": "Bir seçim çevresinde adayın doğrudan elde ettiği mandate (ilk oy).",
+      "es": "Mandato directo que un candidato obtiene en una circunscripción concreta (primer voto).",
+      "it": "Mandato diretto che un candidato ottiene in una circoscrizione specifica (voto di prima).",
+      "pl": "Bezpośredni mandat uzyskany przez kandydata w konkretnym okręgu wyborczym (głos pierwszy)."
+    }
+  },
+  {
+    "id": "parteiliste",
+    "term": {
+      "de": "Parteiliste",
+      "en": "Party list",
+      "fr": "Liste de parti",
+      "tr": "Parti listesi",
+      "es": "Lista de partido",
+      "it": "Lista di partito",
+      "pl": "Lista partyjna"
+    },
+    "def": {
+      "de": "Liste der Kandidaten einer Partei für die Wahl zum Parlament nach der Zweitstimme. Über diese Liste gelangen Kandidaten in den Landtag, wenn die Partei die Sperrklausel überschreitet.",
+      "en": "List of candidates of a party for election to parliament based on the second vote. Candidates enter parliament via this list if the party exceeds the electoral threshold.",
+      "fr": "Liste de candidats d'un parti pour l'élection au parlement en fonction du vote secondaire. Les candidats entrent au parlement via diese liste si le parti franchit le seuil électoral.",
+      "tr": "Partinin seçime başvurusu için hazırladığı listesi. Eşik değerini aşan partinin milletvekilleri listedan girer.",
+      "es": "Lista de candidatos de un partido para la elección al parlamento basándose en el voto segundo. Los candidatos acceden al parlamento mediante esta lista si el partido supera el umbral electoral.",
+      "it": "Elenco di candidati di un partito per l'elezione al parlamento in base al voto di secondo. I candidati accedono al parlamento tramite questa lista se il partito supera la soglia elettorale.",
+      "pl": "Lista kandydatów partii na wybór do sejmu na podstawie głosu wtórnego. Kandydaci wchodzą do sejmu dzięki temu, że partia przekroczy prog wyborczy."
     }
   },
   {
@@ -46,62 +235,167 @@
     "term": {
       "de": "Zweitstimme",
       "en": "Second vote",
-      "fr": "Deuxième voix",
+      "fr": "Second vote",
       "tr": "İkinci oy",
-      "es": "Segundo voto",
-      "it": "Secondo voto",
-      "pl": "Drugi głos"
+      "es": "Voto segundo",
+      "it": "Voto di secondo",
+      "pl": "Głos drugi"
     },
     "def": {
-      "de": "Bei der Bundestagswahl bestimmt die Zweitstimme vor allem, wie viele Sitze eine Partei im Bundestag erhält. Sie ist zentral für die Zusammensetzung des Parlaments.",
-      "en": "In federal elections, the second vote mainly determines how many seats a party receives in the Bundestag. It is central to the composition of parliament.",
-      "fr": "Lors des élections fédérales, la deuxième voix détermine principalement le nombre de sièges qu'un parti obtient au Bundestag. Elle est centrale pour la composition du parlement.",
-      "tr": "Federal seçimlerde ikinci oy, bir partinin Bundestag'da kaç sandalye alacağını belirler. Parlamentonun bileşimi için belirleyicidir.",
-      "es": "En las elecciones federales, el segundo voto determina principalmente cuántos escaños obtiene un partido en el Bundestag. Es clave para la composición del parlamento.",
-      "it": "Nelle elezioni federali, il secondo voto determina soprattutto quanti seggi ottiene un partito nel Bundestag. È centrale per la composizione del parlamento.",
-      "pl": "W wyborach federalnych drugi głos decyduje głównie o tym, ile mandatów partia uzyska w Bundestagu. Ma kluczowe znaczenie dla składu parlamentu."
+      "de": "Die Zweitstimme wird für die Parteienliste verwendet und bestimmt die Gesamtzahl der Sitze, die eine Partei im Parlament erhält (proportional). Im Gegensatz zur Erststimme, mit der direkt ein Kandidat im Wahlkreis gewählt wird.",
+      "en": "The second vote is used for the party list and determines the total number of seats a party receives in parliament (proportional). In contrast to the first vote, with which a candidate is directly elected in the constituency.",
+      "fr": "Le vote secondaire est utilisé pour la liste du parti et détermine le nombre total de sièges qu'un parti obtient au parlement (proportionnel). Contrairement au premier vote, avec lequel un candidat ist directement élu dans la circonscription.",
+      "tr": "İkinci oy, parti listedeki milletvekillerin sayısını belirlemek için kullanılır (orantılı). Birinci oy ile farklı olarak, seçim çevresinde doğrudan bir aday seçilir.",
+      "es": "El voto segundo se utiliza para la lista del partido y determina el número total de escaños que un partido obtiene en el parlamento (proporcional). A diferencia del primer voto, con el que un candidato es elegido directamente en el circumscripto.",
+      "it": "Il voto di secondo serve per la lista del partito e determina il numero totale di seggi che un partito riceve in parlamento (proporzionale). A differenza del primo voto, con cui un candidato viene eletto direttamente nel collegio elettorale.",
+      "pl": "Głos drugi służy do listy partyjnej i określa całkowitą liczbę mandatów, jakiePartia erhält w parlamencie (proporcjalnie). W przeciwieństwie zu głosu pierwszego, z którym kandydat jest wybierany direkt in wählkreis."
     }
   },
   {
-    "id": "erststimme",
+    "id": "kleinmandat",
     "term": {
-      "de": "Erststimme",
-      "en": "First vote",
-      "fr": "Première voix",
-      "tr": "Birinci oy",
-      "es": "Primer voto",
-      "it": "Primo voto",
-      "pl": "Pierwszy głos"
+      "de": "Kleinmandat",
+      "en": "Small mandate",
+      "fr": "Petit mandat",
+      "tr": "Küçük mandate",
+      "es": "Mandato pequeño",
+      "it": "Mandato piccolo",
+      "pl": "Mandat małe"
     },
     "def": {
-      "de": "Mit der Erststimme wählt man eine Kandidatin oder einen Kandidaten im eigenen Wahlkreis. Sie entscheidet, wer den Wahlkreis direkt vertritt.",
-      "en": "With the first vote, voters choose a candidate in their constituency. It decides who directly represents that constituency.",
-      "fr": "Avec la première voix, on choisit un candidat ou une candidate dans sa circonscription. Elle détermine qui représente directement la circonscription.",
-      "tr": "Birinci oyla seçmenler kendi seçim bölgelerindeki bir adayı seçer. Bölgeyi doğrudan kimin temsil edeceğini belirler.",
-      "es": "Con el primer voto se elige a una candidatura en la propia circunscripción. Decide quién representa directamente a esa circunscripción.",
-      "it": "Con il primo voto si sceglie una candidata o un candidato nel proprio collegio. Decide chi rappresenta direttamente il collegio.",
-      "pl": "Pierwszym głosem wybiera się kandydatkę lub kandydata w swoim okręgu. Decyduje on o tym, kto bezpośrednio reprezentuje okręg."
+      "de": "Ein Direktmandat, das einem Kandidaten mit einer sehr knappen Stimme verliehen wird (meist unter 0,5 % Vorsprung).",
+      "en": "A direct mandate awarded to a candidate with a very narrow margin of victory (usually under 0.5 % lead).",
+      "fr": "Un mandat direct attribué à un candidat par une très courte marge de victoire (généralement moins de 0,5 % d'avance).",
+      "tr": "Çok küçük bir farkla kazanılan doğrudan mandate (genel olarak %0,5' n altı).",
+      "es": "Un mandato directo otorgado a un candidato con una ventaja muy estrecha (generalmente weniger als 0,5 % de diferencia).",
+      "it": "Un mandato diretto assegnato a un candidato con un margine di vittoria molto stretto (generalmente meno dello 0,5 %).",
+      "pl": "Bezpośrednie mandat przyznany kandydatowi z bardzo małą przewagą (zazwyczaj mniej niż 0,5 %różnicy)."
     }
   },
   {
-    "id": "fuenf-prozent-huerde",
+    "id": "gesamtmandat",
     "term": {
-      "de": "Fünf-Prozent-Hürde",
-      "en": "Five-percent threshold",
-      "fr": "Seuil de 5 %",
-      "tr": "Yüzde beş barajı",
-      "es": "Umbral del cinco por ciento",
-      "it": "Soglia del cinque per cento",
-      "pl": "Próg pięcioprocentowy"
+      "de": "Gesamtmandat",
+      "en": "Total mandate",
+      "fr": "Mandat total",
+      "tr": "Toplam mandate",
+      "es": "Mandato total",
+      "it": "Mandato totale",
+      "pl": "Mandat całkowity"
     },
     "def": {
-      "de": "Parteien brauchen in der Regel mindestens fünf Prozent der Zweitstimmen, um in den Bundestag einzuziehen. Es gibt Ausnahmen, zum Beispiel über Direktmandate nach den geltenden Regeln.",
-      "en": "Parties usually need at least five percent of second votes to enter the Bundestag. There are exceptions, for example through direct mandates under the applicable rules.",
-      "fr": "Les partis ont généralement besoin d'au moins cinq pour cent des deuxièmes voix pour entrer au Bundestag. Il existe des exceptions, par exemple via des mandats directs selon les règles en vigueur.",
-      "tr": "Partilerin Bundestag'a girmesi için genelde ikinci oyların en az yüzde beşini alması gerekir. Yürürlükteki kurallara göre doğrudan mandatalar gibi istisnalar vardır.",
-      "es": "Los partidos suelen necesitar al menos el cinco por ciento de los segundos votos para entrar en el Bundestag. Hay excepciones, por ejemplo por mandatos directos según las reglas vigentes.",
-      "it": "Di norma i partiti hanno bisogno di almeno il cinque per cento dei secondi voti per entrare nel Bundestag. Esistono eccezioni, ad esempio tramite mandati diretti secondo le regole vigenti.",
-      "pl": "Partie zwykle potrzebują co najmniej pięciu procent drugich głosów, aby wejść do Bundestagu. Istnieją wyjątki, na przykład przez mandaty bezpośrednie zgodnie z obowiązującymi zasadami."
+      "de": "Die Gesamtzahl der Sitze, die einer Partei nach der Verteilung der Zweitstimmen zusteht (ohne Überhang- und Ausgleichsmandate).",
+      "en": "The total number of seats to which a party is entitled based on the distribution of second votes (without overhang and compensation mandates).",
+      "fr": "Le nombre total de sièges auxquels un parti a droit selon la répartition des votes secondaires (sans mandants en surplus ni de compensation).",
+      "tr": "İkinci oy dağılımına göre partiye aidöylesiz toplam mandate sayısı (aşırı mandate ve compensation mandate'ler hariç).",
+      "es": "El número total de escaños que le corresponden a un partido según la distribución de los votos segundo (sin escaños de superávit ni de compensación).",
+      "it": "Il numero totale di seggi che spetta a un partito in base alla distribuzione dei voti di secondo (senza seggi di sovrapposizione né di compensazione).",
+      "pl": "Całkowita liczba mandatów, jaką partia erhält w wyniku rozdzielenia głosów wtórnych (bez mandatów nadmiarowych i wyrównawczych)."
+    }
+  },
+  {
+    "id": "ausgleichsmandat",
+    "term": {
+      "de": "Ausgleichsmandat",
+      "en": "Compensation mandate",
+      "fr": "Mandat de compensation",
+      "tr": "Compensation mandate",
+      "es": "Mandato de compensación",
+      "it": "Mandato di compensazione",
+      "pl": "Mandat wyrównawczy"
+    },
+    "def": {
+      "de": "Sitze, die ausgeglichen werden, wenn durch Überhangmandate die Gesamtzahl der Sitze eines Landes überschritten wird. Die Anzahl wird auf alle Parteien proportional verteilt.",
+      "en": "Mandates that are balanced when overhang mandates exceed the total number of seats a state is entitled to. The number is distributed proportionally among all parties.",
+      "fr": "Mandats de compensation lorsqu le nombre de mandants en surplus dépasse le nombre total de sièges dont un État a droit. Le nombre est réparti proportionnellement parmi tous les partis.",
+      "tr": "Aşırı mandate'ler (overhang mandate'ler) nedeniyle bir eyletlerin toplam mandate sayısı aştığında, tüm partilere orantılı olarak dağıtılan mandatlar.",
+      "es": "Mandatos que se compensan cuando los mandatos directos superan el número total de escaños a los que un estado tiene derecho. El número se distribuye proporcionalmente entre todos los partidos.",
+      "it": "I seggi di compensazione quando i mandati in eccesso superano il numero totale di seggi a cui uno Stato ha diritto. Il numero viene distribuito proporzionalmente tra tutti i partiti.",
+      "pl": "Mandaty wyrównawcze, które są dokonywane, gdy liczba mandatów nadmiarowych przekracza całkowitą liczbę mandatów, jakim jest państwo uprawnione. Liczba ta jest rozdzielona między wszystkie party proportionally."
+    }
+  },
+  {
+    "id": "listenmandat",
+    "term": {
+      "de": "Listenmandat",
+      "en": "List mandate",
+      "fr": "Mandat de liste",
+      "tr": "Liste mandate",
+      "es": "Mandato de lista",
+      "it": "Mandato di lista",
+      "pl": "Mandat listowy"
+    },
+    "def": {
+      "de": "Mandat, das einer Partei nach der Zweitstimme zusteht und über die Parteiliste vergeben wird.",
+      "en": "Mandates due to a party based on the second vote, allocated via the party list.",
+      "fr": "Mandats attribués à un parti en fonction du vote secondaire, attribués via la liste du parti.",
+      "tr": "İkinci oy baz alınarak parti listesinden dağıtılan mandate.",
+      "es": "Mandato que le corresponde a un partido basándose en el voto segundo, asignado a través de la lista del partido.",
+      "it": "Mandato spettante a un partito in base al voto di secondo, assegnato tramite la lista del partito.",
+      "pl": "Mandat listowy przysługujący partii na podstawie głosu wtórnego, przypisany przez listę partyjną."
+    }
+  },
+  {
+    "id": "kandidat",
+    "term": {
+      "de": "Kandidat",
+      "en": "Candidate",
+      "fr": "Candidat",
+      "tr": "Aday",
+      "es": "Candidato",
+      "it": "Candidato",
+      "pl": "Kandydat"
+    },
+    "def": {
+      "de": "Person, die bei einer Wahl um ein Amt oder einen Sitz kandidiert.",
+      "en": "Person running for an office or seat in an election.",
+      "fr": "Personne candidate à un poste ou à un siège lors d'une élection.",
+      "tr": "Seçime aday olan kişi.",
+      "es": "Persona que se postula para un cargo o un asiento en una elección.",
+      "it": "Persona che si candida a un ufficio o a un seggio in un'elezione.",
+      "pl": "Osoba ubiegająca się o mandat lub stanowisko w wyborach."
+    }
+  },
+  {
+    "id": "partei",
+    "term": {
+      "de": "Partei",
+      "en": "Party",
+      "fr": "Parti",
+      "tr": "Parti",
+      "es": "Partido",
+      "it": "Partito",
+      "pl": "Partia"
+    },
+    "def": {
+      "de": "Gemeinschaft von Bürgern, die gemeinsame politische Ziele verfolgen und für Wahlen antreten.",
+      "en": "Association of citizens sharing political goals who run for elections.",
+      "fr": "Association de citoyens partageant des objectifs politiques qui se présentent aux élections.",
+      "tr": "Ortak politik hedefler için bir araya gelen vatandaşların together elections.",
+      "es": "Grupo de ciudadanos que comparten objetivos políticos y se presentan a elecciones.",
+      "it": "Gruppo di cittadini che condividono obiettivi politici e si candidano a un'elezione.",
+      "pl": "Zgromadzenie członków wspólnoty politycznej, które startują w wyborach."
+    }
+  },
+  {
+    "id": "kleinpartei",
+    "term": {
+      "de": "Kleinpartei",
+      "en": "Small party",
+      "fr": "Petit parti",
+      "tr": "Küçük parti",
+      "es": "Partido pequeño",
+      "it": "Piccolo partito",
+      "pl": "Mała partia"
+    },
+    "def": {
+      "de": "Partei, die die Sperrklausel nicht überschreitet und daher nicht in den Landtag oder Bundestag einzieht.",
+      "en": "Party that does not surpass the electoral threshold and therefore does not enter state parliament or Bundestag.",
+      "fr": "Partie qui ne franchit pas le seuil électoral et n'accède pas au Landtag oder au Bundestag.",
+      "tr": "Sperrklausel' i aşanamaz ve bu yüzle parliamentarye giremeyen parti.",
+      "es": "Partido que no supera el umbral electoral y, por lo tanto, no accede a la legislatura o al Bundestag.",
+      "it": "Partito che non supera la soglia elettorale e, di conseguenza, non enters in parlamento regionale o Bundestag.",
+      "pl": "Partia, która nie przekracza progu wyborczego, więc nie wzią udziału w sejmie lub sejmie Bundestagu."
     }
   },
   {
@@ -116,55 +410,34 @@
       "pl": "Koalicja"
     },
     "def": {
-      "de": "Eine Koalition ist ein Bündnis von Parteien, die gemeinsam regieren wollen. Dafür verhandeln sie Ziele und Kompromisse, oft in einem Koalitionsvertrag.",
-      "en": "A coalition is an alliance of parties that want to govern together. They negotiate goals and compromises, often in a coalition agreement.",
-      "fr": "Une coalition est une alliance de partis qui veulent gouverner ensemble. Ils négocient des objectifs et des compromis, souvent dans un accord de coalition.",
-      "tr": "Koalisyon, birlikte hükümet kurmak isteyen partilerin ittifakıdır. Bunun için hedefler ve uzlaşılar, genellikle bir koalisyon sözleşmesinde müzakere edilir.",
-      "es": "Una coalición es una alianza de partidos que quieren gobernar juntos. Para ello negocian objetivos y compromisos, a menudo en un acuerdo de coalición.",
-      "it": "Una coalizione è un'alleanza di partiti che vogliono governare insieme. Per farlo negoziano obiettivi e compromessi, spesso in un contratto di coalizione.",
-      "pl": "Koalicja to sojusz partii, które chcą wspólnie rządzić. W tym celu negocjują cele i kompromisy, często w umowie koalicyjnej."
+      "de": "Zwei oder mehr Parteien, die zusammen eine Mehrheit im Parlament erreichen und gemeinsam regieren.",
+      "en": "Two or more parties joining together to achieve a majority in parliament and govern jointly.",
+      "fr": "Deux ou plusieurs partis s'associant pour obtenir une majorité au parlement et gouverner ensemble.",
+      "tr": "İki veya daha fazla partilerin together bir parlamento çoğunluğunu sağlayıp birlikte hükümete girdiği durum.",
+      "es": "Dos o más partidos uniéndose para lograr una mayoría en el parlamento y gobernar en conjunto.",
+      "it": "Due o più partiti che insieme ottengono la maggioranza in parlamento e governano insieme.",
+      "pl": "Dwa lub więcej party, które razem uzyskały większość w parlamencie i rządzą wspólnie."
     }
   },
   {
-    "id": "opposition",
+    "id": "oppositionsparteien",
     "term": {
-      "de": "Opposition",
-      "en": "Opposition",
-      "fr": "Opposition",
-      "tr": "Muhalefet",
-      "es": "Oposición",
-      "it": "Opposizione",
-      "pl": "Opozycja"
+      "de": "Oppositionsparteien",
+      "en": "Opposition parties",
+      "fr": "Partis d'opposition",
+      "tr": "Karşı partiler",
+      "es": "Partidos de oposición",
+      "it": "Parti di opposizione",
+      "pl": "Party opozycyjne"
     },
     "def": {
-      "de": "Die Opposition sind die Parteien im Parlament, die nicht zur Regierung gehören. Sie kritisieren, kontrollieren und machen eigene Vorschläge.",
-      "en": "The opposition consists of the parties in parliament that are not part of the government. They criticize, scrutinize, and propose alternatives.",
-      "fr": "L'opposition regroupe les partis au parlement qui ne font pas partie du gouvernement. Elle critique, contrôle et propose des alternatives.",
-      "tr": "Muhalefet, parlamentoda hükümete dahil olmayan partilerdir. Eleştirir, denetler ve kendi önerilerini sunar.",
-      "es": "La oposición son los partidos del parlamento que no forman parte del gobierno. Critican, controlan y presentan propuestas propias.",
-      "it": "L'opposizione è formata dai partiti in parlamento che non fanno parte del governo. Critica, controlla e presenta proposte proprie.",
-      "pl": "Opozycja to partie w parlamencie, które nie należą do rządu. Krytykują, kontrolują i przedstawiają własne propozycje."
-    }
-  },
-  {
-    "id": "fraktion",
-    "term": {
-      "de": "Fraktion",
-      "en": "Parliamentary group",
-      "fr": "Groupe parlementaire",
-      "tr": "Parlamento grubu",
-      "es": "Grupo parlamentario",
-      "it": "Gruppo parlamentare",
-      "pl": "Frakcja parlamentarna"
-    },
-    "def": {
-      "de": "Eine Fraktion ist ein Zusammenschluss von Abgeordneten, meist derselben Partei, im Parlament. Fraktionen organisieren Arbeit, Reden und Anträge.",
-      "en": "A parliamentary group is an alliance of members of parliament, usually from the same party. Groups organize work, speeches, and motions.",
-      "fr": "Un groupe parlementaire est un regroupement de députés, généralement du même parti. Les groupes organisent le travail, les prises de parole et les propositions.",
-      "tr": "Parlamento grubu, genellikle aynı partiden milletvekillerinin oluşturduğu birliktir. Gruplar çalışmayı, konuşmaları ve önerileri organize eder.",
-      "es": "Un grupo parlamentario es una agrupación de diputados, normalmente del mismo partido. Los grupos organizan el trabajo, los turnos de palabra y las iniciativas.",
-      "it": "Un gruppo parlamentare è un insieme di deputati, di solito dello stesso partito. I gruppi organizzano lavoro, interventi e proposte.",
-      "pl": "Frakcja parlamentarna to zespół posłów, zwykle z tej samej partii. Frakcje organizują pracę, wystąpienia i wnioski."
+      "de": "Parteien, die nicht an der Regierung beteiligt sind und die Politik der Regierungspartei kritisieren.",
+      "en": "Parties not involved in government that criticize the policy of the ruling party.",
+      "fr": "Partis qui ne participent pas au gouvernement und critiquent la politique du parti au pouvoir.",
+      "tr": "Hükümetin içinde bulunmayan partilerin, hükümetin politikalarini eleştirmeyi.",
+      "es": "Partidos que no participan en el gobierno und critican la política del partido en el poder.",
+      "it": "Partiti che non sono parte del governo und critican la politica del partito di governo.",
+      "pl": "Party, które nie są zaangażowane w rząd und kritkują politykę partii rządzącej."
     }
   },
   {
@@ -175,164 +448,899 @@
       "fr": "Budget",
       "tr": "Bütçe",
       "es": "Presupuesto",
-      "it": "Bilancio",
+      "it": "Budget",
       "pl": "Budżet"
     },
     "def": {
-      "de": "Der Haushalt ist der Plan, wofür der Staat Geld ausgibt und woher es kommt. Er zeigt politische Prioritäten und finanzielle Grenzen.",
-      "en": "The budget is the plan for what the state spends money on and where it comes from. It shows political priorities and financial limits.",
-      "fr": "Le budget est le plan qui indique les dépenses de l'État et leurs sources de financement. Il reflète les priorités politiques et les limites financières.",
-      "tr": "Bütçe, devletin parayı neye harcayacağını ve gelirin nereden geleceğini gösteren plandır. Siyasi öncelikleri ve mali sınırları yansıtır.",
-      "es": "El presupuesto es el plan sobre en qué gasta el Estado y de dónde obtiene el dinero. Muestra prioridades políticas y límites financieros.",
-      "it": "Il bilancio è il piano che indica come lo Stato spende e da dove ottiene le risorse. Mostra priorità politiche e limiti finanziari.",
-      "pl": "Budżet to plan tego, na co państwo wydaje pieniądze i skąd je pozyskuje. Pokazuje priorytety polityczne i granice finansowe."
+      "de": "Der finanzielle Plan der Bundes- oder Landesregierung für ein bestimmtes Jahr. Er legt Einnahmen und Ausgaben fest.",
+      "en": "The financial plan of the federal or state government for a specific year. It specifies revenues and expenditures.",
+      "fr": "Le plan financier du gouvernement fédéral ou étatique pour une année spécifique. Il définit les recettes et les dépenses.",
+      "tr": "Federal veya Devlet hükümeti belirli bir yıl için finansal plan. Gelir ve giderleri belirler.",
+      "es": "El presupuesto financiero del gobierno federal o estatal para un año específico. Define ingresos und egresos.",
+      "it": "Il piano finanziario del governo federale o statale per un anno specifico. Specifica entrate und uscite.",
+      "pl": "Plan finansowy rządu federalnego lub stanowego na określony rok. Określa przychody und wydatki."
     }
   },
   {
-    "id": "schuldenbremse",
+    "id": "gesetzesinitiative",
     "term": {
-      "de": "Schuldenbremse",
-      "en": "Debt brake",
-      "fr": "Frein à l'endettement",
-      "tr": "Borç freni",
-      "es": "Freno de deuda",
-      "it": "Freno al debito",
-      "pl": "Hamulec zadłużenia"
+      "de": "Gesetzesinitiative",
+      "en": "Law initiative",
+      "fr": "Initiative législative",
+      "tr": "Kanun girişimi",
+      "es": "Iniciativa legislativa",
+      "it": "Iniziativa di legge",
+      "pl": "Inicjatywa prawna"
     },
     "def": {
-      "de": "Die Schuldenbremse ist eine Regel im Grundgesetz, die die Neuverschuldung des Bundes stark begrenzt. Über Ausnahmen und Reformen wird politisch gestritten.",
-      "en": "The debt brake is a rule in the Basic Law that strongly limits new federal borrowing. Exceptions and reforms are politically contested.",
-      "fr": "Le frein à l'endettement est une règle de la Loi fondamentale qui limite fortement les nouveaux emprunts fédéraux. Les exceptions et réformes font l'objet de débats politiques.",
-      "tr": "Borç freni, Temel Yasa'da federal hükümetin yeni borçlanmasını güçlü biçimde sınırlayan bir kuraldır. İstisnalar ve reformlar siyasi tartışma konusudur.",
-      "es": "El freno de deuda es una regla de la Ley Fundamental que limita mucho el nuevo endeudamiento federal. Las excepciones y reformas son objeto de debate político.",
-      "it": "Il freno al debito è una regola della Legge fondamentale che limita fortemente il nuovo indebitamento federale. Eccezioni e riforme sono oggetto di dibattito politico.",
-      "pl": "Hamulec zadłużenia to zasada w Ustawie Zasadniczej, która mocno ogranicza nowe zadłużenie federalne. Wyjątki i reformy są przedmiotem sporu politycznego."
+      "de": "Der formelle Prozess, durch den eine Abgeordneten oder eine Gruppe von Abgeordneten einen Gesetzesentwurf einbringen kann.",
+      "en": "The formal process by which a Member or a group of Members can submit a draft law.",
+      "fr": "Le processus formel au cours duquel un député ou un groupe de députés peut déposer une proposition de loi.",
+      "tr": "Bir yasaya girişim yapma formal süreci, bir milletvekili veya milletvekillerinin yasai taslak sunabilmesi.",
+      "es": "El proceso formal mediante el cual un diputado o un grupo de diputados pueden presentar una propuesta de ley.",
+      "it": "Il processo formale mediante il quale un deputato o un gruppo di deputati possono presentare uno schema di legge.",
+      "pl": "Formalny proces, poprzez który poseł lub grupa poseł może zgłosić projekt ustawy."
     }
   },
   {
-    "id": "mindestlohn",
+    "id": "haushaltsplan",
     "term": {
-      "de": "Mindestlohn",
-      "en": "Minimum wage",
-      "fr": "Salaire minimum",
-      "tr": "Asgari ücret",
-      "es": "Salario mínimo",
-      "it": "Salario minimo",
-      "pl": "Płaca minimalna"
+      "de": "Haushaltsplan",
+      "en": "Budget plan",
+      "fr": "Plan budgétaire",
+      "tr": "Bütçe planı",
+      "es": "Plan presupuestario",
+      "it": "Piano di bilancio",
+      "pl": "Plan budżetowy"
     },
     "def": {
-      "de": "Der Mindestlohn ist der gesetzlich festgelegte niedrigste Stundenlohn. Er soll Arbeit entlohnen und zugleich Auswirkungen auf Jobs und Preise berücksichtigen.",
-      "en": "The minimum wage is the legally set lowest hourly pay. It is meant to protect pay while also considering effects on jobs and prices.",
-      "fr": "Le salaire minimum est le salaire horaire le plus bas fixé par la loi. Il vise à protéger la rémunération tout en tenant compte des effets sur l'emploi et les prix.",
-      "tr": "Asgari ücret, yasal olarak belirlenen en düşük saatlik ücrettir. Ücreti korumayı amaçlarken iş ve fiyatlar üzerindeki etkileri de dikkate alır.",
-      "es": "El salario mínimo es la paga por hora más baja fijada por ley. Busca proteger la remuneración teniendo en cuenta efectos sobre empleo y precios.",
-      "it": "Il salario minimo è la paga oraria più bassa stabilita per legge. Mira a tutelare la retribuzione considerando anche effetti su lavoro e prezzi.",
-      "pl": "Płaca minimalna to prawnie określone najniższe wynagrodzenie godzinowe. Ma chronić wynagrodzenie, uwzględniając też wpływ na miejsca pracy i ceny."
+      "de": "Der detaillierte Finanzplan der Regierung für Einnahmen und Ausgaben eines Jahres. Er bildet die Grundlage für den Haushalt.",
+      "en": "The detailed financial plan of the government for revenues and expenditures of a year. It forms the basis for the budget.",
+      "fr": "Le plan financier détaillé du gouvernement pour les recettes et les dépenses d'une année. Il forme la base du budget.",
+      "tr": "Gelir ve giderleri bir yıl için ayrıntılı finansal plan. Kaynak olarak bütçenin temel oluşturur.",
+      "es": "El plan financiero detallado del gobierno para ingresos und egresos de un año. Forma la base del presupuesto.",
+      "it": "Il piano finanziario dettagliato del governo per entrate und uscite di un anno. Forma la base des budgets.",
+      "pl": "Szczegółowy plan finansowy rządu na przychody und wydatki roku. Stanowi podstawę dla budżetu."
     }
   },
   {
-    "id": "inflation",
+    "id": "wahlrecht",
     "term": {
-      "de": "Inflation",
-      "en": "Inflation",
-      "fr": "Inflation",
-      "tr": "Enflasyon",
-      "es": "Inflación",
-      "it": "Inflazione",
-      "pl": "Inflacja"
+      "de": "Wahlrecht",
+      "en": "Electoral law",
+      "fr": "Droit électoral",
+      "tr": "Seçim hukuku",
+      "es": "Derecho electoral",
+      "it": "Diritto elettorale",
+      "pl": "Prawo wyborcze"
     },
     "def": {
-      "de": "Inflation bedeutet, dass Preise im Durchschnitt über Zeit steigen. Dadurch verliert Geld an Kaufkraft, wenn Einkommen nicht im gleichen Maß steigen.",
-      "en": "Inflation means that prices rise on average over time. This reduces purchasing power if incomes do not rise at the same pace.",
-      "fr": "L'inflation signifie que les prix augmentent en moyenne avec le temps. Le pouvoir d'achat baisse si les revenus n'augmentent pas au même rythme.",
-      "tr": "Enflasyon, fiyatların zaman içinde ortalama olarak artmasıdır. Gelirler aynı oranda artmazsa alım gücü düşer.",
-      "es": "La inflación significa que los precios suben de media con el tiempo. Esto reduce el poder adquisitivo si los ingresos no suben al mismo ritmo.",
-      "it": "L'inflazione significa che i prezzi aumentano in media nel tempo. Questo riduce il potere d'acquisto se i redditi non crescono allo stesso ritmo.",
-      "pl": "Inflacja oznacza, że ceny średnio rosną z czasem. Spada wtedy siła nabywcza, jeśli dochody nie rosną w tym samym tempie."
+      "de": "Das Gesamtsystem der Wahlen in Deutschland, einschließlich des Wahlverfahrens, der Wahlkreise und der Berechnung der Sitze.",
+      "en": "The entire system of elections in Germany, including the electoral procedure, constituencies, and seat calculation.",
+      "fr": "Le système électoral complet en Allemagne, y compris la procédure électorale, les circonscriptions und das calcul der sièges.",
+      "tr": "Almanya'daki seçimler tamamı, seçim yeri prosedürü und mandat hesaplama dahil.",
+      "es": "El sistema electoral completo en Alemania, que incluye el procedimiento electoral, los circumscriptos und el cálculo de escaños.",
+      "it": "L'intero sistema elettorale in Germania, che include la procedura elettorale, i collegi elettorali und das calcolo dei seggi.",
+      "pl": "Całkowity system wyborczy w Niemczen, obejmujący procedurę wyborczą, okręwy wyborcze und obliczenie mandatów."
     }
   },
   {
-    "id": "buergergeld",
+    "id": "erstestimme",
     "term": {
-      "de": "Bürgergeld",
-      "en": "Citizen's benefit",
-      "fr": "Allocation citoyenne",
-      "tr": "Vatandaşlık parası",
-      "es": "Prestación ciudadana",
-      "it": "Sussidio di cittadinanza tedesco",
-      "pl": "Świadczenie obywatelskie"
+      "de": "Erststimme",
+      "en": "First vote",
+      "fr": "Premier vote",
+      "tr": "Birinci oy",
+      "es": "Voto primero",
+      "it": "Voto di primo",
+      "pl": "Głos pierwszy"
     },
     "def": {
-      "de": "Das Bürgergeld ist eine staatliche Grundsicherung für erwerbsfähige Menschen, die ihren Lebensunterhalt nicht selbst decken können. Höhe und Bedingungen werden politisch festgelegt und geändert.",
-      "en": "Citizen's benefit is a state basic support for people able to work who cannot cover their living costs. Its amount and conditions are set and changed through politics.",
-      "fr": "L'allocation citoyenne est une aide de base de l'État pour les personnes aptes au travail qui ne peuvent pas couvrir leurs frais de vie. Son montant et ses conditions sont fixés politiquement.",
-      "tr": "Vatandaşlık parası, yaşam masraflarını karşılayamayan çalışabilir kişiler için devletin temel desteğidir. Miktarı ve koşulları siyasi olarak belirlenir ve değiştirilebilir.",
-      "es": "La prestación ciudadana es una ayuda básica estatal para personas en edad de trabajar que no pueden cubrir su sustento. Su cuantía y condiciones se fijan políticamente.",
-      "it": "Il Bürgergeld è un sostegno statale di base per persone abili al lavoro che non riescono a coprire il proprio sostentamento. Importo e condizioni sono definiti politicamente.",
-      "pl": "Świadczenie obywatelskie to podstawowe wsparcie państwa dla osób zdolnych do pracy, które nie mogą pokryć kosztów utrzymania. Jego wysokość i warunki są ustalane politycznie."
+      "de": "Die Erststimme wird für die Direktkandidaten in den Wahlkreisen verwendet. Wer hier die meisten Stimmen erhält, gewinnt das Direktmandat.",
+      "en": "The first vote is used for direct candidates in constituencies. The candidate with the most votes wins the direct mandate.",
+      "fr": "Le vote premier ist användt pour les candidats directs dans les circonscriptions. Celui qui obtient le plus de voix remporte le mandat direct.",
+      "tr": "Birinci oy, seçim çevresindeki doğrudan adaylar için kullanılır. En çok oy alan kandidat directly mandate kazanır.",
+      "es": "El voto primero se usa para los candidatos directos en los circumscriptos. El candidato con más votos gana el mandato directo.",
+      "it": "Il voto di primo serve per i candidati diretti nei collegi elettorali. Il candidato con più voti vince il mandato diretto.",
+      "pl": "Głos pierwszy służy do bezpośrednich kandydatów w okręwach wyborczych. Kandidat otrzymający najwięcej głosów zdobywa mandat bezpośredni."
     }
   },
   {
-    "id": "europaeische-union",
+    "id": "zwanzig-prozent-hürde",
     "term": {
-      "de": "Europäische Union",
-      "en": "European Union",
-      "fr": "Union européenne",
-      "tr": "Avrupa Birliği",
-      "es": "Unión Europea",
-      "it": "Unione europea",
-      "pl": "Unia Europejska"
+      "de": "20-Prozent-Hürde (alt)",
+      "en": "20 percent hurdle (old)",
+      "fr": "Seuil de 20 pour cent (ancien)",
+      "tr": "Eski %20 eşiği",
+      "es": "Umbral del 20 por ciento (viejo)",
+      "it": "Soglia del 20% (vecchia)",
+      "pl": "Prog 20% (stary)"
     },
     "def": {
-      "de": "Die Europäische Union ist ein Zusammenschluss europäischer Staaten mit gemeinsamen Regeln und Institutionen. Mitgliedstaaten geben bestimmte Entscheidungen gemeinsam ab, bleiben aber eigenständige Staaten.",
-      "en": "The European Union is an association of European states with shared rules and institutions. Member states make certain decisions together while remaining independent states.",
-      "fr": "L'Union européenne est une association d'États européens avec des règles et des institutions communes. Les États membres prennent certaines décisions ensemble tout en restant des États indépendants.",
-      "tr": "Avrupa Birliği, ortak kurallar ve kurumlara sahip Avrupa devletleri birliğidir. Üye devletler bazı kararları birlikte alır, ancak bağımsız devlet olarak kalır.",
-      "es": "La Unión Europea es una asociación de Estados europeos con normas e instituciones comunes. Los Estados miembros toman ciertas decisiones juntos, pero siguen siendo Estados independientes.",
-      "it": "L'Unione europea è un'associazione di Stati europei con regole e istituzioni comuni. Gli Stati membri prendono alcune decisioni insieme pur restando Stati indipendenti.",
-      "pl": "Unia Europejska to związek państw europejskich ze wspólnymi zasadami i instytucjami. Państwa członkowskie podejmują część decyzji wspólnie, pozostając niezależnymi państwami."
+      "de": "Ehemals geltende Hürde, die Parteien über 20 % der Zweitstimme zur Teilnahme am Parlament zuließ (vor 2002 geändert).",
+      "en": "Former hurdle that allowed parties with over 20 % of the second vote to participate in parliament (changed in 2002).",
+      "fr": "Ancien seuil permettant aux partis obttenant plus de 20 % du vote secondaire de participer au parlement (modifié en 2002).",
+      "tr": "Eski %20 eşiği, 2002'de değiştirilene kadar partilerin %20'un üzerini geçmesiyle parlamentoya girebilmesini sağladı.",
+      "es": "Umbral antiguo que permitía a los partidos con más del 20 % del voto segundo participar en el parlamento (modificado en 2002).",
+      "it": "Soglia vecchia che permetteva ai partiti con più del 20 % del voto di secondo di partecipare al parlamento (modificata nel 2002).",
+      "pl": "Bylgowy próg wyborczy, który pozwalałpartii na uzyskanie udziału w parlamencie, mając ponad 20 % głosów wtórnych (zmieniono w 2002 r.)."
     }
   },
   {
-    "id": "nato",
+    "id": "fünf-prozent-hürde",
     "term": {
-      "de": "NATO",
-      "en": "NATO",
-      "fr": "OTAN",
-      "tr": "NATO",
-      "es": "OTAN",
-      "it": "NATO",
-      "pl": "NATO"
+      "de": "Fünf-Prozent-Hürde",
+      "en": "Five percent hurdle",
+      "fr": "Seuil des cinq pour cent",
+      "tr": "Beş yüz eşiği",
+      "es": "Umbral del cinco por ciento",
+      "it": "Soglia del cinque percento",
+      "pl": "Prog pięciokrotny"
     },
     "def": {
-      "de": "Die NATO ist ein militärisches Verteidigungsbündnis mehrerer Staaten. Mitglieder verpflichten sich zur Zusammenarbeit und gegenseitigen Unterstützung im Bündnisfall nach den Vertragsregeln.",
-      "en": "NATO is a military defense alliance of several countries. Members commit to cooperation and mutual support in an alliance case under treaty rules.",
-      "fr": "L'OTAN est une alliance militaire de défense entre plusieurs pays. Les membres s'engagent à coopérer et à se soutenir mutuellement en cas d'alerte selon les règles du traité.",
-      "tr": "NATO, birden çok ülkenin oluşturduğu askeri savunma ittifakıdır. Üyeler, anlaşma kurallarına göre iş birliğine ve ittifak durumunda karşılıklı desteğe taahhüt eder.",
-      "es": "La OTAN es una alianza militar de defensa de varios países. Los miembros se comprometen a cooperar y apoyarse mutuamente en caso de alianza según las reglas del tratado.",
-      "it": "La NATO è un'alleanza militare di difesa tra più Paesi. I membri si impegnano a cooperare e a sostenersi a vicenda in caso di attivazione dell'alleanza secondo il trattato.",
-      "pl": "NATO to wojskowy sojusz obronny kilku państw. Członkowie zobowiązują się do współpracy i wzajemnego wsparcia w przypadku sojuszniczym zgodnie z traktatem."
+      "de": "Hürde, die besagt, dass Parteien mindestens 5 % der Zweitstimmen erhalten müssen, um in den Bundestag einzuziehen. kleinere Parteien bilden oft Bündnisse, um diese Hürde zu umgehen.",
+      "en": "Hurdle stating that parties must obtain at least 5 % of the second vote to enter the Bundestag. Smaller parties often form alliances to bypass this hurdle.",
+      "fr": "Seuil indiquant que les partis doivent obtenir au moins 5 % du vote secondaire pour pénétrer le Bundestag. Les petits partis forment souvent des alliances pour contourner ce seuil.",
+      "tr": "Partilerin Bundestag' e girmek için en az %5'inci ikinci oyı alması gerektiği eşik. Küçük partiler bu eşiği aşmak için bloklar oluşturur.",
+      "es": "Ehombre que los partidos deben obtener al menos un 5 % del voto segundo para ingresar al Bundestag. Los partidos más pequeños suelen formar alianzas para eludir este umbral.",
+      "it": "Ostacolo che stabilisce che i partiti devono ottenere almeno il 5 % del voto di secondo per进入 in Bundestag. I partiti più piccoli formano spesso alleanze für eludere questa soglia.",
+      "pl": "Ech, že party musi uzyskać conajmniej 5 % głosów wtórnych, aby wziąć udział w sejmie Bundestagu. Mniejsze party często tworzą koalicje, aby ominä ten próg."
     }
   },
   {
-    "id": "abschiebung",
+    "id": "zweitstimmendeckung",
     "term": {
-      "de": "Abschiebung",
-      "en": "Deportation",
-      "fr": "Expulsion",
-      "tr": "Sınır dışı etme",
-      "es": "Deportación",
-      "it": "Espulsione",
-      "pl": "Deportacja"
+      "de": "Zweitstimmendeckung",
+      "en": "Second vote coverage",
+      "fr": "Couverture du vote secondaire",
+      "tr": "İkinci oy kapsamı",
+      "es": "Cobertura del voto segundo",
+      "it": "Copertura del voto di secondo",
+      "pl": "Pokrycie głosu wtórnego"
     },
     "def": {
-      "de": "Abschiebung bedeutet, dass eine Person staatlich verpflichtet wird, das Land zu verlassen. Ob und wie das passiert, hängt von rechtlichen Voraussetzungen, Verfahren und tatsächlichen Hindernissen ab.",
-      "en": "Deportation means the state requires a person to leave the country. Whether and how this happens depends on legal requirements, procedures, and practical obstacles.",
-      "fr": "L'expulsion signifie que l'État oblige une personne à quitter le pays. Sa possibilité et sa mise en œuvre dépendent des conditions juridiques, des procédures et des obstacles concrets.",
-      "tr": "Sınır dışı etme, devletin bir kişiyi ülkeyi terk etmeye zorlamasıdır. Bunun olup olmayacağı ve nasıl olacağı yasal şartlara, prosedürlere ve pratik engellere bağlıdır.",
-      "es": "La deportación significa que el Estado obliga a una persona a salir del país. Si ocurre y cómo depende de requisitos legales, procedimientos y obstáculos prácticos.",
-      "it": "L'espulsione significa che lo Stato obbliga una persona a lasciare il Paese. Se e come avviene dipende da requisiti legali, procedure e ostacoli concreti.",
-      "pl": "Deportacja oznacza, że państwo zobowiązuje osobę do opuszczenia kraju. To, czy i jak do tego dojdzie, zależy od przesłanek prawnych, procedur i praktycznych przeszkód."
+      "de": "Idealfalle, in der jede Partei exakt die ihr nach der Zweitstimme zustehenden Sitze erhält, ohne dass Überhang- oder Ausgleichsmandate entstehen.",
+      "en": "Ideal scenario in which every party receives exactly the seats it is entitled to based on the second vote, without any overhang or compensation mandates arising.",
+      "fr": "Idéal où chaque parti obtient exactement le nombre de sièges qui lui correspondent selon le vote secondaire, sans que de mandants en surplus ni de mandants de compensation ne surgissent.",
+      "tr": "Her partinin ikinci oyuna göre hak edecekleri sitiğin oluşmadan, fazla mandate veya compensation mandate oluşmayan ideal durum.",
+      "es": "Ideal en el que cada partido obtiene exactamente el número de escaños a los que tiene derecho según el voto segundo, sin que surjan escaños de superávit ni de compensación.",
+      "it": "Scenario ideale in cui ogni partito riceve esamineramente il numero di seggi a cui ha diritto in base al voto di secondo, senza seggi di sovrapposizione né di compensazione.",
+      "pl": "Idealowy scenariusz, w którym każda partia otrzymuje dokładnie tyle mandatów, ile jej się gemäß z głosem wtórnym przysługuje, bez mandatów nadmiarowych i wyrównawczych."
+    }
+  },
+  {
+    "id": "wahlen-system",
+    "term": {
+      "de": "Wahlsystem",
+      "en": "Electoral system",
+      "fr": "Système électoral",
+      "tr": "Seçim sistemi",
+      "es": "Sistema electoral",
+      "it": "Sistema elettorale",
+      "pl": "System wyborczy"
+    },
+    "def": {
+      "de": "Das gesamte System zur Durchführung von Wahlen, einschließlich des Wahlverfahrens, der Sitzverteilung und der geltenden Regeln.",
+      "en": "The entire system for conducting elections, including the electoral procedure, seat allocation and applicable rules.",
+      "fr": "Le système complet d'organisation d'élections, y compris la procédure électorale, la répartition des sièges et les règles applicables.",
+      "tr": "Seçimler yapılması için tamamlan sistem, seated dağıtım ve geçerli kurallar.",
+      "es": "El sistema completo para la celebración de elecciones, que incluye el procedimiento electoral, la distribución de escaños und die Regeln anwendbar.",
+      "it": "L'intero sistema per la conduzione di elezioni, che include la procedura elettorale, la distribuzione dei seggi und die regole applicate.",
+      "pl": "Cały system wyborczy do przeprowadzania wyborów, obejmując procedurę wyborczą, rozdzielanie mandatów und obowiązki reguły."
+    }
+  },
+  {
+    "id": "stimmzettel",
+    "term": {
+      "de": "Stimmzettel",
+      "en": "Ballot",
+      "fr": "Bulletin de vote",
+      "tr": "Seçim kağıdı",
+      "es": "Boleta de voto",
+      "it": "Scheda elettorale",
+      "pl": "Karta do głosowania"
+    },
+    "def": {
+      "de": "Das Papier, auf dem Wähler ihre Stimmen abgeben (Erst- und Zweitstimme).",
+      "en": "The paper on which voters cast their votes (first and second vote).",
+      "fr": "Le papier sur lequel les électeurs déposent leur vote (premier et vote secondaire).",
+      "tr": "Oy verenlerin oyları verileceği kağıt (birinci und ikinci oy).",
+      "es": "El papel en el que los votantes emiten su voto (voto primero und voto segundo).",
+      "it": "Il foglio su cui gli elettori esprimono il loro voto (voto di primo und voto di secondo).",
+      "pl": "Papier, na którym wyborcy oddają głos (głos pierwszy und głos drugi)."
+    }
+  },
+  {
+    "id": "wahlbenachrichtigung",
+    "term": {
+      "de": "Wahlbenachrichtigung",
+      "en": "Voting notification",
+      "fr": "Convocation de vote",
+      "tr": "Seçim bildirimi",
+      "es": "Notificación de voto",
+      "it": "Comunicazione di voto",
+      "pl": "Powiadomienie wyborcze"
+    },
+    "def": {
+      "de": "Schriftliche Mitteilung an wahlberechtigte Personen über die Teilnahme an der Wahl, den Wahlort und die Wahltage.",
+      "en": "Written notification to eligible voters about participation in the election, polling station and election days.",
+      "fr": "Notification écrite aux électeurs inscrits concernant la participation à l'élection, le bureau de vote und die jours de vote.",
+      "tr": "Ehliyetli seçmenlere seçime katılma, seçim yerini und.selection günleri hakkında yazılı bildirilecek.",
+      "es": "Comunicación escrita a los electores inscritos sobre la participación en la elección, el lugar de votación und los días de votación.",
+      "it": "Comunicazione scritta agli elettori iscritti sulla partecipazione all'elezione, il seggio elettorale und i giorni di voto.",
+      "pl": "Pismo do uprawnionych do głosowania o udziale w wyborach, lokalze głosowania und dniach głosowania."
+    }
+  },
+  {
+    "id": "briefing",
+    "term": {
+      "de": "Briefing",
+      "en": "Briefing",
+      "fr": "Briefing",
+      "tr": "Bilgilendirme",
+      "es": "Informativo",
+      "it": "Informativa",
+      "pl": "Kiełbasz"
+    },
+    "def": {
+      "de": "Eine kurze Information oder Zusammenfassung zu einem bestimmten Thema, oft vor einer Entscheidung oder Anhörung.",
+      "en": "A short information or summary on a specific topic, often before a decision or hearing.",
+      "fr": "Une information courte oder un résumé sur un sujet spécifique, souvent avant une décision oder auditon.",
+      "tr": "Belirli bir konuya dair kısa bilgi oder özet, généralement ein Entscheidung oder dinleme öncesinde.",
+      "es": "Una información corta oder un resumen über ein Thema específico, a menudo bevor eine Entscheidung oder audiencia.",
+      "it": "Una breve information oder synthese su un argomento specifico, spesso bevor eine Entscheidung oder auditon.",
+      "pl": "Krótka information oder streszczenie na określony temat, często bevor podjęciem decyzji oder wysłuchaniem."
+    }
+  },
+  {
+    "id": "wahlkampf",
+    "term": {
+      "de": "Wahlkampf",
+      "en": "Election campaign",
+      "fr": "Campagne électorale",
+      "tr": "Seçim kampanyası",
+      "es": "Campaña electoral",
+      "it": "Campagna elettorale",
+      "pl": "Kampania wyborcza"
+    },
+    "def": {
+      "de": "Die Zeit vor einer Wahl, in der Parteien und Kandidaten um Stimmen werben.",
+      "en": "The period before an election in which parties and candidates campaign for votes.",
+      "fr": "La période avant une élection au cours de laquelle les partis et les candidats font campagne pour obtenir des votes.",
+      "tr": "Seçim öncesi dönem, partiler und adayların oy toplamak için campaign yapması.",
+      "es": "El periodo antes de una elección en el que los partidos und die Kandidaten machen campaña für conseguir votos.",
+      "it": "Il periodo prima di un'elezione in cui i partiti und i candidati machen campaña für erhalten voti.",
+      "pl": "Okres przed wyborem, w których partie und kandydaci kampani po głosy."
+    }
+  },
+  {
+    "id": "wahlwerbung",
+    "term": {
+      "de": "Wahlwerbung",
+      "en": "Election advertising",
+      "fr": "Propagande électorale",
+      "tr": "Seçim reklamı",
+      "es": "Publicidad electoral",
+      "it": "Pubblicità elettorale",
+      "pl": "Reklama wyborcza"
+    },
+    "def": {
+      "de": "Maßnahmen von Parteien und Kandidaten, um Wähler zu gewinnen (Flyer, Plakate, Social Media).",
+      "en": "Measures by parties and candidates to win voters (flyers, posters, social media).",
+      "fr": "Mesures prises par les partis und die Kandidaten für gewinnen Wähler (flyers, affiches, réseaux sociaux).",
+      "tr": "Partiler und adayların seçimde oy toplamak amacıyla alınan ölçüler (leaflet, plakat, sosyal médya).",
+      "es": "Medidas de partidos und Kandidaten für gewinnen Votantes (folletos, carteles, redes sociales).",
+      "it": "Misure di partiti und Kandidaten für erhalten voti (depliant, manifesti, social media).",
+      "pl": "Działania podjęte przez party und Kandidaten po zwycięstwo wyborców (ulgierki, plakaty, media społecznościowe)."
+    }
+  },
+  {
+    "id": "wahldatum",
+    "term": {
+      "de": "Wahldatum",
+      "en": "Election date",
+      "fr": "Date d'élection",
+      "tr": "Seçim tarihi",
+      "es": "Fecha electoral",
+      "it": "Data elettorale",
+      "pl": "Data wyborów"
+    },
+    "def": {
+      "de": "Das festgelegte Datum, an dem eine Wahl stattfindet.",
+      "en": "The fixed date on which an election takes place.",
+      "fr": "La date fixée à laquelle une élection a lieu.",
+      "tr": "Yerel seçimin yapıldığı tarih.",
+      "es": "La fecha fija en la que tiene lugar una elección.",
+      "it": "La data fissata in cui si svolge un'elezione.",
+      "pl": "Ustalony dzień, w które mają miejsce wybory."
+    }
+  },
+  {
+    "id": "wahltermin",
+    "term": {
+      "de": "Wahltermin",
+      "en": "Election date",
+      "fr": "Date d'élection",
+      "tr": "Seçim tarihi",
+      "es": "Fecha electoral",
+      "it": "Data elettorale",
+      "pl": "Termin wyborczy"
+    },
+    "def": {
+      "de": "Der konkrete Termin, an dem die Wahl stattfindet (Tag, Monat, Jahr).",
+      "en": "The specific date on which the election takes place (day, month, year).",
+      "fr": "La date précise à laquelle l'élection a lieu (jour, mois, année).",
+      "tr": "Yerel seçimin yapıldığı tarih (gün, ay, yıl).",
+      "es": "La fecha concreta en la que tiene lugar una elección (día, mes, año).",
+      "it": "La data fissata in cui si svolge un'elezione (giorno, mese, anno).",
+      "pl": "Termin określony, w które wybory mają miejsce (dzień, miesiąc, rok)."
+    }
+  },
+  {
+    "id": "wahltag",
+    "term": {
+      "de": "Wahltag",
+      "en": "Election day",
+      "fr": "Jour de vote",
+      "tr": "Seçim günü",
+      "es": "Día electoral",
+      "it": "Giorno elettorale",
+      "pl": "Dzień wyborów"
+    },
+    "def": {
+      "de": "Der Tag, an dem tatsächlich gewählt wird.",
+      "en": "The day on which voting actually takes place.",
+      "fr": "Le jour où le vote a effectivement lieu.",
+      "tr": "Oy gerçekleştiği gün.",
+      "es": "El día en que se celebra la votación.",
+      "it": "Il giorno in cui si svolge effettivamente la votazione.",
+      "pl": "Dzień, w którym faktycznie oddawano głosy."
+    }
+  },
+  {
+    "id": "wahlberechtigt",
+    "term": {
+      "de": "Wahlberechtigt",
+      "en": "Eligible to vote",
+      "fr": "Éligible à voter",
+      "tr": "Seçim hakkına sahip",
+      "es": "Habilitado para votar",
+      "it": "Elettorale attivo",
+      "pl": "Uprawniony do głosowania"
+    },
+    "def": {
+      "de": "Person, die das aktive Wahlrecht besitzt (in der Regel deutsche Staatsbürger ab 18 Jahren).",
+      "en": "Person who has active voting rights (usually German citizens aged 18 and older).",
+      "fr": "Personne éligible à voter (généralement citoyens allemands âgés de 18 ans et plus).",
+      "tr": "Oy hakkına sahip kişi (genellikle 18 yaş und überi Almanya vatandaşları).",
+      "es": "Persona habilitada para votar (generalmente ciudadanos alemanes mayores de 18 Jahren).",
+      "it": "Elettore attivo (solitamente cittadini tedeschi di età superiore a 18 anni).",
+      "pl": "Osoba uprawniona do głosowania (zazwyczaj deutsche Staatsbürger ab 18 Jahren)."
+    }
+  },
+  {
+    "id": "stimmrecht",
+    "term": {
+      "de": "Stimmrecht",
+      "en": "Voting right",
+      "fr": "Droit de vote",
+      "tr": "Oy hakkı",
+      "es": "Derecho al voto",
+      "it": "Diritto di voto",
+      "pl": "Prawo do głosowania"
+    },
+    "def": {
+      "de": "Recht der wahlberechtigten Person, bei einer Wahl Stimme abzugeben.",
+      "en": "The right of an eligible person to cast a vote in an election.",
+      "fr": "Le droit de la personne éligible de voter lors d'une élection.",
+      "tr": "Ehliyetli kişinin seçimde oy verme hakkı.",
+      "es": "Derecho de la persona habilitada para votar emitir su voto en una elección.",
+      "it": "Il diritto dell'elettore di esprimere il voto in un'elezione.",
+      "pl": "Prawo do głosowania uprawnionej osoby doParticipation in elections."
+    }
+  },
+  {
+    "id": "wahlpflicht",
+    "term": {
+      "de": "Wahlpflicht",
+      "en": "Compulsory voting",
+      "fr": "Vote obligatoire",
+      "tr": "Zorunlu oy",
+      "es": "Voto obligatorio",
+      "it": "Voto obbligatorio",
+      "pl": "Obowiązkowe głosowanie"
+    },
+    "def": {
+      "de": "In einigen Ländern vorgeschriebenes Stimmenabgeben bei Wahlen (in Deutschland nicht der Fall).",
+      "en": "Voting made mandatory in some countries (not the case in Germany).",
+      "fr": "Vote rendu obligatoire dans certains pays (en Allemagne pas le cas).",
+      "tr": "Birkaç ülkede seçimlerde oy vermek zorunda bırakılan durum (Almanya'da bulunmuyor).",
+      "es": "Voto obligatorio que seSome countries (not Germany).",
+      "it": "Voto obbligatorio non previsto in Germania.",
+      "pl": "Głosowanie wymuszane przepisami w niektórych krajach (w Niemcchen nicht der Fall)."
+    }
+  },
+  {
+    "id": "stimmabgabe",
+    "term": {
+      "de": "Stimmabgabe",
+      "en": "Voting",
+      "fr": "Expression du vote",
+      "tr": "Oy vermek",
+      "es": "Votación",
+      "it": "Espressione di voto",
+      "pl": "Głosowanie"
+    },
+    "def": {
+      "de": "Der Akt, bei einer Wahl seine Stimme abzugeben.",
+      "en": "The act of casting a vote in an election.",
+      "fr": "L'acte de voter lors d'une élection.",
+      "tr": "Seçimde oy vermek.",
+      "es": "La acción de votar en una elección.",
+      "it": "L'azione di esprimere il voto in un'elezione.",
+      "pl": "Akcja oddawania głosu przy wyborach."
+    }
+  },
+  {
+    "id": "stimmberechtigt",
+    "term": {
+      "de": "Stimmberechtigt",
+      "en": "Eligible to vote",
+      "fr": "Éligible à voter",
+      "tr": "Seçim hakkına sahip",
+      "es": "Habilitado para votar",
+      "it": "Elettorale attivo",
+      "pl": "Uprawniony do głosowania"
+    },
+    "def": {
+      "de": "Person, die aktiv am Wahlprozess teilnimmt und berechtigt ist, eine Stimme abzugeben.",
+      "en": "Person who actively participates in the election process and is entitled to cast a vote.",
+      "fr": "Personne qui participe activement au processus électoral und die autorisée à voter.",
+      "tr": "Seçim prosesine aktif olarak katılıp oy verme hakkına sahip olan kişi.",
+      "es": "Persona que participa activamente en el proceso electoral und está habilitada para votar.",
+      "it": "Persona che partecipa attivamente al processo elettorale und ha diritto di esprimere il voto.",
+      "pl": "Osoba aktywnie uczestnicząca w procesie wyborczym und uprawniona do głosowania."
+    }
+  },
+  {
+    "id": "zusammensetzung",
+    "term": {
+      "de": "Zusammensetzung",
+      "en": "Composition",
+      "fr": "Composition",
+      "tr": "Kompozisyon",
+      "es": "Composición",
+      "it": "Composizione",
+      "pl": "Skład"
+    },
+    "def": {
+      "de": "Die Aufteilung der Sitze im Parlament auf die verschiedenen Parteien nach der Wahl.",
+      "en": "The distribution of seats in parliament among the various parties after the election.",
+      "fr": "La répartition des sièges au parlement parmi les différentes parties après l'élection.",
+      "tr": "Seçildikten sonra parlamentte farklı partilerin mandatin dağılımı.",
+      "es": "La distribución de escaños en el parlamento entre las diferentes parties después de la elección.",
+      "it": "La composizione dei seggi in parlamento tra le diverse party dopo l'elezione.",
+      "pl": "Podział mandatów w parlamencie między różne party po wyborach."
+    }
+  },
+  {
+    "id": "mandat-verteilung",
+    "term": {
+      "de": "Mandatsverteilung",
+      "en": "Mandate distribution",
+      "fr": "Répartition des mandats",
+      "tr": "Mandat dağıtımı",
+      "es": "Distribución de mandatos",
+      "it": "Distribuzione dei mandati",
+      "pl": "Rozdzielanie mandatów"
+    },
+    "def": {
+      "de": "Wie viele Sitze jede Partei nach der Wahl erhält (proportional oderMajoritätsverfahren).",
+      "en": "How many seats each party receives after the election (proportional or majoritarian system).",
+      "fr": "Combien de sièges chaque parti obtient après l'élection (système proportionnel oder majorité).",
+      "tr": "Seçildikten sonra her partinin alacağı mandat sayısı (orantılı oder çoğunluk sistemi).",
+      "es": "Cuántos escaños obtiene cada partido después de la elección (sistema proporcional oder mayoritario).",
+      "it": "Quanti seggi cada partido riceve después de l'elezione (sistema proporzionale oder maggioritario).",
+      "pl": "Ile mandatów każda partia erhält po wyborach (system orantowy lub większościowy)."
+    }
+  },
+  {
+    "id": "parteienfinanzierung",
+    "term": {
+      "de": "Parteienfinanzierung",
+      "en": "Party financing",
+      "fr": "Financement des partis",
+      "tr": "Parti finansmanı",
+      "es": "Financiamiento de partidos",
+      "it": "Finanziamento dei partiti",
+      "pl": "Finansowanie partii"
+    },
+    "def": {
+      "de": "Die Art und Weise, wie Parteien finanziert werden (Mitgliederbeiträge, Spenden, staatliche Zuwendungen).",
+      "en": "How parties are financed (membership fees, donations, public funds).",
+      "fr": "Comment les partis sont financés (cotisations membres, dons, fonds publics).",
+      "tr": "Partilerin nasıl finanslandığı (Üyelik ücretleri, bağışlar, devlet yardımı).",
+      "es": "Cómo se financian los partidos (cuotas de miembros, donaciones, fondos públicos).",
+      "it": "Come i partiti sono finanziati (quote associative, donazioni, fondi pubblici).",
+      "pl": "Jak party są finansowane (składki członkowskie, datki, fundus publiczny)."
+    }
+  },
+  {
+    "id": "wahlrecht-reform",
+    "term": {
+      "de": "Wahlrecht-Reform",
+      "en": "Electoral law reform",
+      "fr": "Réforme du droit électoral",
+      "tr": "Seçim Hukuku Düzeltmesi",
+      "es": "Reforma del derecho electoral",
+      "it": "Riforma del diritto elettorale",
+      "pl": "Reforma prawa wyborczego"
+    },
+    "def": {
+      "de": "Änderungen des Wahlrechts, die in der Vergangenheit erfolgten (z. B. Senkung der Fünf-Prozent-Hürde, Änderungen bei der Überhangmandat-Regelung).",
+      "en": "Changes to electoral law that have occurred in the past (e.g. reduction of the five percent hurdle, changes to the overhang mandate regulation).",
+      "fr": "Modifications du droit électoral ayant eu lieu par le passé (ex. réduction du seuil des cinq pour cent, modifications de la règle des mandants en surplus).",
+      "tr": "Geçmişte yapılmış seçim hukuku değişiklikleri (ör. Beş yüz eşiğinin düşürülmesi, değişiklikler aşırı mandate düzenlemesinde).",
+      "es": "Cambios al derecho electoral que han ocurrido en el pasado (ej. reducción del umbral del cinco por ciento, cambios en la regla de los mandatos en surplus).",
+      "it": "Modifiche al diritto elettorale apportate in passato (ad es. riduzione della soglia del cinque percento, modifiche alla regola dei mandati in sovrapposizione).",
+      "pl": "Modyfikacje prawa wyborczego, które mają miejsce w przeszłości (np. obniżenie progu pięciokrotnego, zmiany w regulaci mandatów nadmiarowych)."
+    }
+  },
+  {
+    "id": "oberlandesgericht",
+    "term": {
+      "de": "Oberlandesgericht",
+      "en": "Higher regional court",
+      "fr": "Cour d'appel régionale",
+      "tr": "Bölge mahkemesi",
+      "es": "Tribunal de apelación regional",
+      "it": "Tribunale di appello regionale",
+      "pl": "Sąd rejonowy"
+    },
+    "def": {
+      "de": "Gericht der Oberinstanz in Zivil- und Strafsachen in einem Bundesland.",
+      "en": "Court of the instance superior in civil and criminal matters in a federal state.",
+      "fr": "Cour d'appel de instance supérieure en matière civile et pénale dans un Land.",
+      "tr": "Bir Bundesland'in sivil und suz davalarında üstünlükli mahkemesi.",
+      "es": "Tribunal de apelación regional en materia civil und penal de un estado federal.",
+      "it": "Tribunale di appello di istanza superiore in einer regione federale.",
+      "pl": "Sąd wyższej instancji w sprawach cywilnych und karnych w ramach landu."
+    }
+  },
+  {
+    "id": "verfassungsgericht",
+    "term": {
+      "de": "Verfassungsgericht",
+      "en": "Constitutional court",
+      "fr": "Cour constitutionnelle",
+      "tr": "Anayasa mahkemesi",
+      "es": "Tribunal constitucional",
+      "it": "Corte costituzionale",
+      "pl": "Sąd konstytucyjny"
+    },
+    "def": {
+      "de": "Gericht zur Prüfung der Verfassungsmäßigkeit von Gesetzen und staatlichen Maßnahmen.",
+      "en": "Court responsible for reviewing the constitutionality of laws and state measures.",
+      "fr": "Court chargé d'examiner la constitutionnalité des lois und der staatlichen Maßnahmen.",
+      "tr": "Kanunun und der staatlichen önlemlerin Anayasaya uygunluğünü inceleyen mahkemedir.",
+      "es": "Tribunal encargado de revisar la constitucionalidad de leyes y medidas estatales.",
+      "it": "Corte preposta a verificare la costituzionalità di leggi und misure statali.",
+      "pl": "Sąd badania zgodności aktów z Konstytucją."
+    }
+  },
+  {
+    "id": "bundesverfassungsgericht",
+    "term": {
+      "de": "Bundesverfassungsgericht",
+      "en": "Federal Constitutional Court",
+      "fr": "Cour constitutionnelle fédérale",
+      "tr": "Federal Anayasa mahkemesi",
+      "es": "Tribunal Constitucional Federal",
+      "it": "Corte Costituzionale Federale",
+      "pl": "Sąd Konstytucyjny Federacji Niemieckiej"
+    },
+    "def": {
+      "de": "Das höchste Gericht der Bundesrepublik Deutschland für Verfassungsrecht. Es gewährleistet die Grundrechte und die Verfassungstreue.",
+      "en": "The Federal Supreme Court of Germany for constitutional law. It guarantees fundamental rights and constitutional fidelity.",
+      "fr": "La Cour constitutionnelle fédérale d'Allemagne garantit les droits fondamentaux und la fidélité constitutionnelle.",
+      "tr": "Almanya'in Federal Anayasa Mahkemesi. Temel hakları garanti altına alır und Anayasaya uyarın.",
+      "es": "El Tribunal Constitucional Federal de Alemania garantiert die derechos fundamentales und la fidelidad constitucional.",
+      "it": "La Corte Costituzionale Federale tedesca garantiert i diritti fondamentali und la fedeltà costituzionale.",
+      "pl": "Federalny Sąd Konstytucyjny Niemiec gwarantuje prawa fundamentalne und zgodność z konstytucją."
+    }
+  },
+  {
+    "id": "wahlrecht-informationen",
+    "term": {
+      "de": "Wahlrechtinformationen",
+      "en": "Electoral information",
+      "fr": "Informations électorales",
+      "tr": "Seçim bilgileri",
+      "es": "Información electoral",
+      "it": "Informazioni elettorali",
+      "pl": "Informacja wyborcza"
+    },
+    "def": {
+      "de": "Amtliche Informationen zum Wahlverfahren, zu Wahlkreisen, zu Kandidaten und zu Parteien vom Bundeswahlleiter oder den Landeswahlleitern.",
+      "en": "Official information on the electoral procedure, constituencies, candidates and parties from the Federal Returning Officer or state returning officers.",
+      "fr": "Informations officielles sur la procédure électorale, les circonscriptions, les candidats und les partis provenant du Secrétaire général und der secrétaire généraux des États.",
+      "tr": "Federal Wahlleiter oder Devlet Wahlleitersince official information about electoral procedure, constituencies, candidates and parties.",
+      "es": "Información oficial sobre el procedimiento electoral, los circumscriptos, los candidatos und los partidos del Funcionario Electoral Federal oder los funcionarios electorales de los estados.",
+      "it": "Informazioni ufficiali sul procedimento elettorale, i collegi elettorali, i candidati und i partiti dal Ufficiale elettorale federale und gli ufficiali elettorali degli stati.",
+      "pl": "Oficjalne informacje o procedurze wyborczej, okręgach wyborczych, kandydatach und partyjnych od Federalnego Nacelnego Rzecznika Wyborczego oder naczelnych Rzeczników Wyborczych wojewodztw."
+    }
+  },
+  {
+    "id": "landeswahlleiter",
+    "term": {
+      "de": "Landeswahlleiter",
+      "en": "State returning officer",
+      "fr": "Secrétaire général des élections",
+      "tr": "State Wahlenleiter",
+      "es": "Funcionario electoral estatal",
+      "it": "Ufficiale elettorale regionale",
+      "pl": "Naczelny Rzecznik Wyborczy województwa"
+    },
+    "def": {
+      "de": "Behörde oder Person in einem Bundesland, die für die Organisation von Landtagswahlen zuständig ist.",
+      "en": "Authority or person in a federal state responsible for organizing state elections.",
+      "fr": "Autorité oder personne dans un Land chargée d'organiser les élections régionales.",
+      "tr": "Bir Bundesland'inde Landtagswahllrı organize eden otorite oder kişi.",
+      "es": "Autoridad oder persona in einem estado federal responsable de la organización de elecciones regionales.",
+      "it": "Autorità oder persona in einer regione federale responsabile dell'organizzazione delle elections regionali.",
+      "pl": "Autorytet lub osoba w ramach landu odpowiedzialna za organizeowanie wyborów regionalnych."
+    }
+  },
+  {
+    "id": "bundeswahlleiter",
+    "term": {
+      "de": "Bundeswahlleiter",
+      "en": "Federal returning officer",
+      "fr": "Secrétaire général des élections fédérales",
+      "tr": "Federal Wahlleiter",
+      "es": "Funcionario Electoral Federal",
+      "it": "Ufficiale elettorale federale",
+      "pl": "Federalny Naczelny Rzecznik Wyborczy"
+    },
+    "def": {
+      "de": "Unabhängige Behörde für die Organisation von Bundestagswahlen in Deutschland.",
+      "en": "Independent authority responsible for organizing federal elections in Germany.",
+      "fr": "Autorité indépendante chargée d'organiser les élections fédérales en Allemagne.",
+      "tr": "Almanya'da Bundestag.selectionleri organize eden bağımsız otorite.",
+      "es": "Autoridad unabhängige responsable de la organización de elecciones federales in Alemania.",
+      "it": "Autorità unabhängige responsible dell'organizzazione delle elections federali in Germania.",
+      "pl": "Niezależna instytucja odpowiedzialna za organizeowanie wyborów do Bundestagu in Niemczen."
+    }
+  },
+  {
+    "id": "wahlergebnis",
+    "term": {
+      "de": "Wahlergebnis",
+      "en": "Election result",
+      "fr": "Résultat d'élection",
+      "tr": "Seçim sonucu",
+      "es": "Resultado electoral",
+      "it": "Risultato elettorale",
+      "pl": "Wynik wyborów"
+    },
+    "def": {
+      "de": "Das amtliche Ergebnis einer Wahl, einschließlich der Sitzeverteilung und der Wahlbeteiligung.",
+      "en": "The official result of an election, including the distribution of seats and voter turnout.",
+      "fr": "Le résultat officiel d'une élection, incluant la répartition des sièges und la participation électorale.",
+      "tr": "Seçimin resmi sonucu, milletvekili dağılımı und seçim katilımı.",
+      "es": "El resultado oficial de una elección, einschließlich der Verteilung von escaños und die participación electoral.",
+      "it": "Il risultato ufficiale di un'elezione, einschließlich der Verteilung von seggi und votoante.",
+      "pl": "Oficjalny wynik wyborów, einschließlich Podziału mandatów und frekwencja."
+    }
+  },
+  {
+    "id": "wahlergebnis-komplett",
+    "term": {
+      "de": "Wahlergebnis (komplett)",
+      "en": "Full election result",
+      "fr": "Résultat électoral complet",
+      "tr": "Tamamı seçim sonucu",
+      "es": "Resultado electoral completo",
+      "it": "Risultato elettorale completo",
+      "pl": "Pełny wynik wyborów"
+    },
+    "def": {
+      "de": "Das komplette Ergebnis einer Wahl mit allen Details: Sitzeverteilung, Wahlbeteiligung, Erst- und Zweitstimmen je Partei.",
+      "en": "The complete result of an election with all details: distribution of seats, voter turnout, first and second votes per party.",
+      "fr": "Le résultat complet d'une élection avec tous les détails : répartition des sièges und participation électorale, premier und deuxième voix par parti.",
+      "tr": "Seçimin tam sonucu: milletvekili dağılımı, seçim katilımı, her partiye ait ilk und ikinci oyler.",
+      "es": "El resultado completo de una elección con todos los detalles: distribución de escaños, participación electoral, primeros und segundos votos por partido.",
+      "it": "Il risultato elettorale completo con tutti i dettagli: distribuzione dei seggi und affluenza, primi und secondi voti per partito.",
+      "pl": "Pełny wynik wyborów z wszystkimi szczegółami: Podział mandatów und frekwencja, głosy pierwsze und drugie na partię."
+    }
+  },
+  {
+    "id": "wähler",
+    "term": {
+      "de": "Wähler",
+      "en": "Voter",
+      "fr": "Électeur",
+      "tr": "Seçmen",
+      "es": "Votante",
+      "it": "Elettore",
+      "pl": "Wyborca"
+    },
+    "def": {
+      "de": "Person, die wahlberechtigt ist und an einer Wahl teilnimmt.",
+      "en": "Person who is eligible to vote and participates in an election.",
+      "fr": "Personne éligible qui participe à une élection.",
+      "tr": "Seçime hak sahibini und.selection katılan kişi.",
+      "es": "Persona que está habilitada para votar und participates in a elección.",
+      "it": "Persona che partecipa a un'elezione und è elettore.",
+      "pl": "Osoba uprawniona do głosowania und participates in wyborach."
+    }
+  },
+  {
+    "id": "wahlbeteiligung",
+    "term": {
+      "de": "Wahlbeteiligung",
+      "en": "Voter turnout",
+      "fr": "Participation électorale",
+      "tr": "Seçim katilımı",
+      "es": "Participación electoral",
+      "it": "Affluenza elettorale",
+      "pl": "Frekwencja wyborcza"
+    },
+    "def": {
+      "de": "Verhältnis der wahlberechtigten Personen, die ihre Stimme tatsächlich abgegeben haben, zu allen wahlberechtigten Personen.",
+      "en": "Ratio of eligible voters who actually cast a ballot to all eligible voters.",
+      "fr": "Ratio des électeurs inscrits qui ont réellement voté par rapport à tous les électeurs inscrits.",
+      "tr": "Ehliyetli seçmenlerinoy verenlerin, tüm ehliyetli seçmenlerin oranı.",
+      "es": "Relación de los electores inscritos, die han emitido su voto respecto zu allen electores inscritos.",
+      "it": "Il rapporto tra gli elettori, die hanno effettivamente espresso il voto und alle elettori iscritti.",
+      "pl": "Stosunek osób uprawnionych do głosowania, die oddały swój głos, do wszystkich uprawnionych do głosowania."
+    }
+  },
+  {
+    "id": "wähler-anteil",
+    "term": {
+      "de": "Wähleranteil",
+      "en": "Share of voters",
+      "fr": "Part des électeurs",
+      "tr": "Seçmen oranı",
+      "es": "Participación electoral",
+      "it": "Quota di elettori",
+      "pl": "Udział wyborców"
+    },
+    "def": {
+      "de": "Prozentanteil der an der Wahl Teilnehmenden an allen wahlberechtigten Personen.",
+      "en": "Percentage of participating voters among all eligible voters.",
+      "fr": "Pourcentage des électeurs ayant voté par rapport zu allen'électeurs inscrits.",
+      "tr": "Ehliyetli seçmenlerinoy verenlerin, tüm ehliyetli seçmenlerin yüzdesi.",
+      "es": "Porcentaje de los electores, die hanno participerà alla elección respect zu tutti gli elettori inscriti.",
+      "it": "Percentuale di elettori, die hanno partecipato su tutti gli elettori iscritti.",
+      "pl": "Procentowy udział wyborców we wszystkich uprawnionych do głosowania."
+    }
+  },
+  {
+    "id": "stimmverteilung",
+    "term": {
+      "de": "Stimmverteilung",
+      "en": "Vote distribution",
+      "fr": "Distribution des votes",
+      "tr": "Oy dağılımı",
+      "es": "Distribución de votos",
+      "it": "Distribuzione dei voti",
+      "pl": "Rozkład głosów"
+    },
+    "def": {
+      "de": "Aufschlüsselung der abgegebenen Stimmen nach Parteien und KandidatInnen.",
+      "en": "Breakdown of votes cast per parties and candidates.",
+      "fr": "Répartition des votes exprimés und Funktion der partis und candidats.",
+      "tr": "Oyleri partiler und adayların dağılımı.",
+      "es": "Desglose de los votos emitidos und Funktion der partis und candidatos.",
+      "it": "Suddivisione dei voti espressi und Funktion der partis und Kandidaten.",
+      "pl": "Rozkład głosów oddanych w funtach partii und Kandydatów."
+    }
+  },
+  {
+    "id": "wahlergebnis-prozent",
+    "term": {
+      "de": "Wahlergebnis in Prozent",
+      "en": "Election result in percent",
+      "fr": "Résultat électoral en pourcentage",
+      "tr": "Seçim sonucu yüzdesi",
+      "es": "Resultado electoral en porcentaje",
+      "it": "Risultato elettorale in percentuale",
+      "pl": "Wynik wyborów w procentach"
+    },
+    "def": {
+      "de": "Die Prozentzahlen der Sitze, die jede Partei nach der Wahl erhält (proportional).",
+      "en": "The percentage of seats each party receives after the election (proportional).",
+      "fr": "Pourcentage des sièges qu'un parti obtient nach der election (proportionnel).",
+      "tr": "Seçildikten sonra her partiye aid mandate yüzdesi.",
+      "es": "El porcentaje de escaños que cada partido obtiene después de la elección (proporcional).",
+      "it": "La percentuale di seggi che cada partito riceve dopo l'elezione (proporzionale).",
+      "pl": "Procentowy udział mandatów, jakie partia erhält po wyborach (proporcjalnie)."
+    }
+  },
+  {
+    "id": "wahkreiseinteilung",
+    "term": {
+      "de": "Wahkreiseinteilung",
+      "en": "Constituency division",
+      "fr": "Découpage électoral",
+      "tr": "Seçim çevreleri ayrımı",
+      "es": "Distribución de circumscriptos",
+      "it": "Divisione dei collegi elettorali",
+      "pl": "Dzielnice wyborcze"
+    },
+    "def": {
+      "de": "Die Einteilung des Landes in Wahlkreise für die Direktkandidaten.",
+      "en": "The division of a country into constituencies for direct candidates.",
+      "fr": "La division d'un pays und circumscriptos für les candidats directs.",
+      "tr": "Doğrudan adaylar için ülke bölümlendirme.",
+      "es": "La división d'un país und circumscriptos für los candidatos directos.",
+      "it": "La divisione di un paese und collegi elettorali für i candidati diretti.",
+      "pl": "Dzielnic wyborczyh kraju do wyborów bezpośrednich."
+    }
+  },
+  {
+    "id": "stimmzähler",
+    "term": {
+      "de": "Stimmzähler",
+      "en": "Vote counter",
+      "fr": "Compteur de votes",
+      "tr": "Oy sayacı",
+      "es": "Contador de votos",
+      "it": "Contatore di voti",
+      "pl": "Zliczanie głosów"
+    },
+    "def": {
+      "de": "Gerät oder System, das die abgegebenen Stimmen zählt und auswertet.",
+      "en": "Device or system that counts and evaluates cast votes.",
+      "fr": "Dispositif oder système qui compte und évalue les votes exprimés.",
+      "tr": "Verilen oyleri sayan und değerlendiren cihaz veya sistem.",
+      "es": "Dispositivo o sistema que cuenta und evalúa los votos emitidos.",
+      "it": "Dispositivo oder system che conta und valuta i voti espressi.",
+      "pl": "Urządzenie oder system liczących głosów und ocenianych."
+    }
+  },
+  {
+    "id": "stimmabfrage-online",
+    "term": {
+      "de": "Stimmabfrage Online",
+      "en": "Online vote",
+      "fr": "Vote en ligne",
+      "tr": "Çevrim içi oy",
+      "es": "Voto en línea",
+      "it": "Voto online",
+      "pl": "Głosowanie online"
+    },
+    "def": {
+      "de": "Wahl, bei dem die Stimmen elektronisch über das Internet abgegeben werden (in Deutschland nicht für Bundestagswahlen vorgesehen).",
+      "en": "Election in which votes are cast electronically via the Internet (not provided for federal elections in Germany).",
+      "fr": "Élection au cours de laquelle les votes sont déposés électroniquement via Internet (pour les élections fédérales en Allemagne nicht vorgesehen).",
+      "tr": "Oy internet üzerinden elektronik olarak verilir (Almanda Bundestag seçimleri için planlanmıyor).",
+      "es": "Elección en la que los votos se emiten de forma electrónica a través de Internet (no previsto für elecciones federales en Alemania).",
+      "it": "Elezione in cui i voti sono espressi elettronicamente via Internet (non previsto für le elezioni federali in Germania).",
+      "pl": "Wybór, w którym głosy są oddawane elektronicznie przez Internet (nieplanowane wybory federacyjne w Alemanha)."
+    }
+  },
+  {
+    "id": "wählerberechtigte-bevölkerung",
+    "term": {
+      "de": "Wählerberechtigte Bevölkerung",
+      "en": "Eligible voting population",
+      "fr": "Population électorale",
+      "tr": "Seçme haklı nüfus",
+      "es": "Población habilitada para votar",
+      "it": "Popolazione elettorale",
+      "pl": "Populacja uprawniona do głosowania"
+    },
+    "def": {
+      "de": "Alle Personen, die wahlberechtigt sind (in der Regel deutsche Staatsbürger ab 18 Jahren).",
+      "en": "All persons who are eligible to vote (usually German citizens aged 18 and older).",
+      "fr": "Toutes les personnes éligibles à voter (généralement citoyens allemands âgés de 18 ans und plus).",
+      "tr": "Genellikle 18 yaş und überi Almanya vatandaşları seçme haklı nüfus.",
+      "es": "Personas habilitadas para votar (generalmente ciudadanos alemanes mayores de 18 Jahren).",
+      "it": "La popolazione elettorale (solitamente cittadini tedeschi di età superiore a 18 anni).",
+      "pl": "Populacja uprawniona do głosowania (zazwyczaj deutsche Staatsbürger ab 18 Jahren)."
     }
   }
 ]

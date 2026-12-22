@@ -48,7 +48,7 @@ jobs:
         run: node scripts/fetch-brief.mjs
 
       - name: Validate src/data/ vs data/ sync
-        run: node -e \"const sync = require('./scripts/sync-data.mjs'); if (sync.validateSync) { sync.validateSync(); } else { console.log('Sync validation skipped'); }\"
+        run: node scripts/validate-sync.mjs
 
       - name: Commit and push if changed
         id: commit

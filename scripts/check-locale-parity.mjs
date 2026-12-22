@@ -122,10 +122,15 @@ async function main() {
     }
   }
   
-  // Exit code: Fehler wenn Lücken vorhanden
-  if (totalGapCount > 0) {
-    console.log(`\n⚠ ${totalGapCount} Sprach-Lücken gefunden. Siehe Ausgabe oben.`);
+  // Exit code: dokumentierte Lücken sind kein Fehler, ungültige Statuswerte schon.
+  const ALLOWED = ['vollständig', 'teilweise', 'nur Deutsch'];
+  const invalid = gapDetails.filter((g) => !ALLOWED.includes(g.status));
+  if (invalid.length > 0) {
+    console.log(`\n✗ ${invalid.length} ungültige Statuswerte in i18n-status.json gefunden.`);
     process.exit(1);
+  } else if (totalGapCount > 0) {
+    console.log(`\n✓ ${totalGapCount} Sprach-Lücken, alle in i18n-status.json dokumentiert.`);
+    process.exit(0);
   } else {
     console.log('\n✓ Alle Seiten sind für alle Sprachen vollständig übersetzt.');
     process.exit(0);

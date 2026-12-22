@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import swiper from "../data/swiper.json";
-import logos from "../../data/logos.json";
+import logos from "../data/logos.json";
 const cards = swiper.cards || [];
 const logoMap = Object.fromEntries((logos || []).map((l) => [l.id, l.file]));
 const factionMeta = {
@@ -44,15 +44,12 @@ const totalCards = cards.length;
           <h3>Themenfelder</h3>
           <p>Du kannst einzelne Themen auswählen oder alle acht wählen.</p>
           <div class="setup-checkboxes">
-            {topicFields.map((field, i) => {
-              const isChecked = i === 0; // Standard: erstes Feld angehakt für "alle logisch"
-              return `
+            {topicFields.map((field) => (
               <label class="setup-check-label">
-                <input type="checkbox" name="topic-${field}" ${isChecked ? 'checked' : ''} class="setup-checkbox" ${i > 0 ? 'disabled' : ''} />
-                <span>${field}</span>
+                <input type="checkbox" name={`topic-${field}`} checked class="setup-checkbox" />
+                <span>{field}</span>
               </label>
-              `;
-            }).join('')}
+            ))}
           </div>
           <p class="small muted" style="margin-top:8px;">✓ Alle acht Themenfelder ausgewählt</p>
         </div>
@@ -149,7 +146,7 @@ const totalCards = cards.length;
             <div id="sw-reveal" class="sw-reveal" hidden>
               <div class="section-index" style="margin-top:4px;"><span>Auflösung</span><span>Fraktionsverhalten</span></div>
               <p class="small muted" id="sw-your-answer" style="margin:0 0 10px 0;"></p>
-              <div id="sw-factions" class="sw-factions"></p>
+              <div id="sw-factions" class="sw-factions"></div>
               <p class="small muted" id="sw-result" style="margin-top:12px;"></p>
             </div>
           </div>
@@ -194,8 +191,8 @@ const totalCards = cards.length;
     const resetBtn = $('sw-reset');
     const resetOtherBtn = $('sw-reset-other');
     const setupForm = $('sw-setup-form');
-    const startScreen = $('#sw-start-screen');
-    const gameScreen = $('#sw-game-screen');
+    const startScreen = $('sw-start-screen');
+    const gameScreen = $('sw-game-screen');
 
     let idx = 0;
     let answers = {}; // card id -> {answer, topicFilter}
@@ -205,10 +202,10 @@ const totalCards = cards.length;
     let allCards = []; // the filtered set we're playing with
     let answeredCardIds = new Set(); // cards already answered (for "other cards" feature)
 
-    // Storage key includes topic filter and count for proper reset
+    // Ein gemeinsamer Schlüssel: Antworten werden pro Karte gespeichert und
+    // bleiben unabhängig von Themenauswahl und Kartenanzahl erhalten.
     function getStorageKey() {
-      const topicsStr = Array.from(selectedTopics).sort().join(',');
-      return `${STORAGE}_${topicsStr}_${cardCount}`;
+      return STORAGE;
     }
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
@@ -232,7 +229,7 @@ const totalCards = cards.length;
       }
 
       // Get card count
-      const countVal = $('input[name="card-count"]:checked').value;
+      const countVal = document.querySelector('input[name="card-count"]:checked')?.value || 'alle';
       cardCount = (countVal === 'alle') ? totalCards : Number(countVal);
 
       // Filter cards based on selected topics
@@ -265,10 +262,8 @@ const totalCards = cards.length;
         cardCount = allCards.length;
       }
 
-      // Reset game state for new selection
+      // Spielstand für neue Auswahl zurücksetzen; gespeicherte Antworten bleiben erhalten
       idx = 0;
-      answers = {};
-      answeredCardIds = new Set();
       revealed = false;
 
       // Update UI
@@ -393,8 +388,8 @@ const totalCards = cards.length;
 
     function showSummary() {
       const answeredCount = cards.filter(c => answers[c.id]?.answer).length;
-      if (!answeredCount) { summaryEl.hidden = true; return; }
-      summaryEl.hidden = false;
+      if (!answeredCount) { summaryEl.style.display = 'none'; return; }
+      summaryEl.style.display = 'block';
 
       // Calculate stats per faction
       const stats = Object.fromEntries(factions.map(f => [f,{agree:0,disagree:0,neutral:0,total:0}]));
@@ -439,8 +434,7 @@ const totalCards = cards.length;
       const srcHtml = c?.factionsSource?.url ? ' Quelle: <a class="inline" href="'+esc(c.factionsSource.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.factionsSource.label||'Quelle')+'</a>' + (c.factionsSource.date ? ' ('+esc(fmtDate(c.factionsSource.date))+')' : '') + '.' : '';
       summaryBody.innerHTML += '<p class="small muted" style="margin-top:12px;">Abstimmungsergebnis basiert auf: ' + esc(c?.result || '—') + '.' + srcHtml + '</p>';
 
-      summaryEl.hidden = false;
-      summaryEl.scrollIntoView({behavior:'smooth', block:'start'});
+      summaryEl.style.display = 'block';
     }
 
     function majorityToVote(m){ if(m==='yes') return 'yes'; if(m==='no') return 'no'; return 'neutral'; }
@@ -465,7 +459,7 @@ const totalCards = cards.length;
           answers = obj.answers || {};
           idx = Math.min(Number(obj.idx||0), Math.max(0,allCards.length-1));
           // Restore answered card IDs
-          answeredCardIds = new Set(obj answeredCardIds || []);
+          answeredCardIds = new Set(obj.answeredCardIds || []);
         }
       } catch {}
     }

@@ -1,122 +1,303 @@
 ---
 import Base from "../layouts/Base.astro";
 import dawumData from "../data/dawum-surveys.json";
-import { bidirectionalRasterizer } from "astro/language-server";
 
-const surveys = dawumData.surveys;
-const meta = dawumData.meta;
-const fourWeekAvg = dawumData.fourWeekAverage;
-const twelveMonthTrend = dawumData.twelveMonthTrend;
-const barChartSVG = dawumData.barChart.svg;
-const summary = dawumData.summary;
-
-// Get unique parliaments and their surveys
-const parliaments = [...new Set(surveys.map(s => s.parliament))].sort();
-const institutions = [...new Set(surveys.map(s => s.institute))].sort();
-
-// Get latest survey per institution
-const latestPerInstitution = {};
-for (const survey of surveys) {
-  const instKey = survey.institute;
-  if (!latestPerInstitution[instKey] || new Date(survey.date) > new Date(latestPerInstitution[survey.institute].date)) {
-    latestPerInstitution[instKey] = survey;
-  }
-}
-
-// Calculate overall average per party (across all surveys)
-const overallAvg = {};
 const PARTY_ORDER = [
-  'CDU/CSU', 'SPD', 'BÜNDNIS90/DIE GRÜNEN', 'AfD', 'FDP', 'DIE LINKE', 'Sonstige', 'BSW'
+  "CDU/CSU",
+  "SPD",
+  "BÜNDNIS90/DIE GRÜNEN",
+  "AfD",
+  "FDP",
+  "DIE LINKE",
+  "Sonstige",
+  "BSW",
 ];
-PARTY_ORDER.forEach(p => overallAvg[p] = 0);
-let totalCount = 0;
 
-for (const survey of surveys) {
-  for (const [party, pct] of Object.entries(survey.partyValues)) {
-    if (overallAvg[party] !== undefined) {
-      overallAvg[party] += pct;
-    }
-  }
-  totalCount++;
+const PARTY_LABELS: Record<string, string> = {
+  "CDU/CSU": "CDU/CSU",
+  "SPD": "SPD",
+  "BÜNDNIS90/DIE GRÜNEN": "Grüne",
+  "AfD": "AfD",
+  "FDP": "FDP",
+  "DIE LINKE": "Linke",
+  "Sonstige": "Sonstige",
+  "BSW": "BSW",
+};
+
+const meta = dawumData.meta || {};
+const summary = dawumData.summary || {};
+const surveys = [...(dawumData.surveys || [])].sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+);
+const bundestag = surveys.filter((s) => s.parliament === "Bundestag: Bundestag");
+const stateSurveys = surveys.filter(
+  (s) => s.parliament !== "Bundestag: Bundestag" && s.parliament !== "Europäisches Parlament: Europäisches Parlament",
+);
+
+function fmtDate(value?: string | null): string {
+  if (!value) return "keine Angabe";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
 }
 
-PARTY_ORDER.forEach(p => { if (totalCount > 0) overallAvg[p] = (overallAvg[p] / totalCount).toFixed(1); });
+function fmtNumber(value?: number | null): string {
+  return value != null && !Number.isNaN(value) ? new Intl.NumberFormat("de-DE").format(value) : "keine Angabe";
+}
 
-// Generate trend SVG on server side (simplified - inline the SVG)
-const trendSvg = twelveMonthTrend.svg || generateTrendSVGSimple(surveys);
+const retrieved = meta.retrieved ? fmtDate(meta.retrieved) : "keine Angabe";
 
-// Helper function for simple trend SVG
-function generateTrendSVGSimple(surveysData) {
-  if (!surveysData || surveysData.length < 2) return '';
-  
-  const width = 400;
-  const height = 200;
-  const margin = { top: 20, right: 20, bottom: 30, left: 40 };
-  const chartWidth = width - margin.left - margin.right;
-  const chartHeight = height - margin.top - margin.bottom;
-  
-  const allDates = surveysData.map(s => new Date(s.date)).filter(d => !isNaN(d.getTime()));
-  if (allDates.length === 0) return '';
-  
-  const minDate = new Date(Math.min(...allDates.map(d => d.getTime())));
-  const maxDate = new Date(Math.max(...allDates.map(d => d.getTime())));
-  
-  const allPcts = surveysData.flatMap(s => Object.values(s.partyValues).filter(p => typeof p === 'number'));
-  const minPct = Math.min(0, ...allPcts) - 5;
-  const maxPct = Math.max(100, ...allPcts) + 5;
-  
-  const x = (d) => margin.left + (d.getTime() - minDate.getTime()) / (maxDate.getTime() - minDate.getTime()) * chartWidth;
-  const y = (p) => margin.top + chartHeight - ((p - minPct) / (maxPct - minPct)) * chartHeight;
-  
-  let svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-label="Wahlumfragen-Trend">`;
-  svg += `<rect width="100%" height="100%" fill="#ffffff" />`;
-  
-  // Party lines
-  const partyColors = {
-    'CDU/CSU': '#1f2937', 'SPD': '#c0392b', 'BÜNDNIS90/DIE GRÜNEN': '#2f855a',
-    'AfD': '#3b6ea5', 'FDP': '#c9a227', 'DIE LINKE': '#a23b72', 'BSW': '#7a4a2f'
+// Letzte Umfrage je Institut (Bundestag)
+const latestByInstitute: Record<string, any> = {};
+for (const survey of bundestag) {
+  if (!latestByInstitute[survey.institute]) latestByInstitute[survey.institute] = survey;
+}
+const instituteRows = Object.values(latestByInstitute) as any[];
+
+// 4-Wochen-Durchschnitt: die vier jüngsten Bundestags-Umfragen
+const recentFour = bundestag.slice(0, 4);
+const fourWeekAverage: Record<string, string> = {};
+for (const party of PARTY_ORDER) {
+  const values = recentFour
+    .map((s) => s.partyValues?.[party])
+    .filter((v): v is number => typeof v === "number");
+  fourWeekAverage[party] =
+    values.length > 0 ? (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1) : "–";
+}
+
+// 12-Monats-Trend (Bundestag): erste Hälfte gegen zweite Hälfte des Zeitraums
+const referenceDate = bundestag[0]?.date ? new Date(bundestag[0].date) : new Date();
+const cutoff = new Date(referenceDate);
+cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+const trendSurveys = [...bundestag]
+  .filter((s) => new Date(s.date) >= cutoff)
+  .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+const trend: Record<string, { direction: string; change: string }> = {};
+for (const party of PARTY_ORDER) {
+  const values = trendSurveys
+    .map((s) => s.partyValues?.[party])
+    .filter((v): v is number => typeof v === "number");
+  if (values.length < 2) {
+    trend[party] = { direction: "keine Angabe", change: "–" };
+    continue;
+  }
+  const mid = Math.floor(values.length / 2);
+  const first = values.slice(0, mid);
+  const second = values.slice(mid);
+  const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+  const change = avg(second) - avg(first);
+  trend[party] = {
+    direction: change > 2 ? "steigend" : change < -2 ? "fallend" : "stabil",
+    change: `${change > 0 ? "+" : ""}${change.toFixed(1).replace(".", ",")}`,
   };
-  
-  PARTY_ORDER.forEach(party => {
-    const points = surveysData
-      .filter(s => surveyHasParty(s, party))
-      .map(s => `${x(new Date(s.date))},${y(s.partyValues[party] || 0)}`);
-    if (points.length > 1) {
-      svg += `<path d="M ${points.join(' L ')}" fill="none" stroke="${partyColors[party]}" stroke-width="2" />`;
-      svg += `<text x="${margin.left + 5}" y="${PARTY_ORDER.indexOf(party) * 20 + 20}" font-size="10" fill="${partyColors[party]}">${party}</text>`;
-    }
-  });
-  
-  // Axes
-  svg += `<g stroke="#333" stroke-width="1">`;
-  // X axis
-  svg += `<g>`;
-  for (let i = 0; i <= 4; i++) {
-    const date = new Date(minDate.getTime() + (i / 4) * (maxDate.getTime() - minDate.getTime()));
-    const xPos = x(date);
-    svg += `<line x1="${xPos}" y1="${margin.top}" x2="${xPos}" y2="${margin.top + chartHeight + 5}" />`;
-    svg += `<text x="${xPos}" y="${margin.top + chartHeight + 20}" text-anchor="middle" font-size="10" fill="#666">${String(date.getDate()).padStart(2,'0')}.${String(date.getMonth()+1).padStart(2,'0')}</text>`;
-  }
-  svg += `</g>`;
-  // Y axis
-  svg += `<g>`;
-  for (let i = 0; i <= 5; i++) {
-    const pct = minPct + (i / 5) * (maxPct - minPct);
-    const yPos = margin.top + (i / 5) * chartHeight;
-    svg += `<line x1="${margin.left - 5}" y1="${yPos}" x2="${margin.left}" y2="${yPos}" />`;
-    svg += `<text x="${margin.left - 8}" y="${yPos + 3}" text-anchor="end" font-size="10" fill="#666">${pct.toFixed(0).replace('.', ',')} %</text>`;
-  }
-  svg += `</g>`;
-  
-  svg += `</g>`;
-  svg += `<text x="10" y="${height - 10}" font-size="9" fill="#666">Umfragen sind keine Prognosen. Alle Institute gleichgewichtig.</text>`;
-  svg += `</svg>`;
-  
-  return svg;
 }
 
-// Sort surveys by date ( newest first)
-surveys.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+// Jüngste Umfrage je Landtag
+const latestByParliament: Record<string, any> = {};
+for (const survey of stateSurveys) {
+  if (!latestByParliament[survey.parliament]) latestByParliament[survey.parliament] = survey;
+}
+const parliamentRows = (Object.values(latestByParliament) as any[]).sort((a, b) =>
+  a.parliament.localeCompare(b.parliament, "de"),
+);
 
-// Calculate 4-week average values for the bar chart
-const fourWeekAverages = fourWeekAvg.averages || {};
+function strongestParty(survey: any): { name: string; value: number } | null {
+  const entries = Object.entries(survey.partyValues || {}).filter(
+    ([name, value]) => name !== "Sonstige" && typeof value === "number",
+  ) as [string, number][];
+  if (entries.length === 0) return null;
+  entries.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de"));
+  return { name: entries[0][0], value: entries[0][1] };
+}
+
+const title = "Umfragen – Sonntagsfrage und Trends";
+const description =
+  "Sonntagsfragen und Trends aus den bei DAWUM erfassten Umfragen, getrennt nach Bundestag und Landtagen. Umfragen sind keine Prognosen.";
+---
+
+<Base title={title} description={description} active="umfragen">
+  <section class="page-hero">
+    <p class="kicker">Umfragen</p>
+    <h1>Sonntagsfrage und Trends</h1>
+    <p class="dek">Erfasste Umfragen im Überblick – getrennt nach Bundestag und Landtagen. Umfragen sind keine Prognosen.</p>
+  </section>
+
+  <section class="content">
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Quelle und Umfang</p>
+        <h2>Datengrundlage</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Quelle:{" "}
+          <a href="https://dawum.de" target="_blank" rel="noopener noreferrer">DAWUM</a>{" "}
+          – abgerufen am {retrieved}
+        </p>
+        <p>Lizenz: {meta.license || "keine Angabe"}</p>
+        <p>Erfasste Umfragen: {fmtNumber(summary.totalSurveys ?? meta.totalSurveys)}</p>
+        <p>Institute: {fmtNumber(summary.institutesCovered ?? meta.institutions)}</p>
+        <p>Parlamente: {fmtNumber(summary.parliamentsCovered ?? meta.parliaments)}</p>
+        <p>
+          Zeitraum: {fmtDate(summary.dateRange?.earliest)} bis {fmtDate(summary.dateRange?.latest)}
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Bundestag</p>
+        <h2>Letzte Umfrage je Institut</h2>
+      </div>
+      <div class="card-body table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Institut</th>
+              <th scope="col">Auftraggeber</th>
+              <th scope="col">Datum</th>
+              {PARTY_ORDER.map((party) => <th scope="col">{PARTY_LABELS[party]}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {instituteRows.map((survey) => (
+              <tr>
+                <th scope="row">{survey.institute}</th>
+                <td>{survey.auftraggeber}</td>
+                <td>{fmtDate(survey.date)}</td>
+                {PARTY_ORDER.map((party) => (
+                  <td>{typeof survey.partyValues?.[party] === "number" ? `${survey.partyValues[party]} %` : "–"}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {instituteRows.length === 0 && <p class="small muted">Keine Bundestags-Umfragen im Datensatz.</p>}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Bundestag</p>
+        <h2>4-Wochen-Durchschnitt</h2>
+      </div>
+      <div class="card-body">
+        <p class="small muted">Mittel der vier jüngsten Bundestags-Umfragen, alle Institute gleichgewichtig.</p>
+        {PARTY_ORDER.map((party) => (
+          <div class="poll-row">
+            <span class="poll-label">{PARTY_LABELS[party]}</span>
+            <span class="poll-bar"><span style={`width: ${Math.min(100, Number(fourWeekAverage[party]) || 0)}%`} /></span>
+            <span class="poll-value">{fourWeekAverage[party] === "–" ? "–" : `${fourWeekAverage[party]} %`}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Bundestag</p>
+        <h2>12-Monats-Trend</h2>
+      </div>
+      <div class="card-body">
+        <p class="small muted">Vergleich der ersten und zweiten Hälfte der Bundestags-Umfragen der letzten zwölf Monate.</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Partei</th>
+              <th scope="col">Richtung</th>
+              <th scope="col">Veränderung</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PARTY_ORDER.map((party) => (
+              <tr>
+                <th scope="row">{PARTY_LABELS[party]}</th>
+                <td>{trend[party].direction}</td>
+                <td>{trend[party].change === "–" ? "–" : `${trend[party].change} Punkte`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Landtage</p>
+        <h2>Letzte Umfrage je Parlament</h2>
+      </div>
+      <div class="card-body table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Parlament</th>
+              <th scope="col">Datum</th>
+              <th scope="col">Institut</th>
+              <th scope="col">Stärkste Partei</th>
+            </tr>
+          </thead>
+          <tbody>
+            {parliamentRows.map((survey) => {
+              const strongest = strongestParty(survey);
+              return (
+                <tr>
+                  <th scope="row">{survey.parliament}</th>
+                  <td>{fmtDate(survey.date)}</td>
+                  <td>{survey.institute}</td>
+                  <td>{strongest ? `${strongest.name}: ${strongest.value} %` : "keine Angabe"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {parliamentRows.length === 0 && <p class="small muted">Keine Landtags-Umfragen im Datensatz.</p>}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Hinweise</p>
+        <h2>Zur Einordnung</h2>
+      </div>
+      <div class="card-body">
+        <p>Umfragen sind keine Prognosen und ersetzen kein amtliches Wahlergebnis.</p>
+        <p>Institute erheben mit unterschiedlichen Methoden und Fallzahlen; der Vergleich einzelner Umfragen ist daher mit Vorsicht zu lesen.</p>
+        <p>Amtliche Ergebnisse: <a href="/wahlen/">Wahlen</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .poll-row {
+    display: grid;
+    grid-template-columns: 7rem 1fr 4rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.35rem 0;
+  }
+  .poll-label {
+    font-size: 0.9rem;
+  }
+  .poll-bar {
+    display: block;
+    height: 0.5rem;
+    background: rgba(127, 127, 127, 0.2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .poll-bar > span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+    border-radius: inherit;
+  }
+  .poll-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+</style>

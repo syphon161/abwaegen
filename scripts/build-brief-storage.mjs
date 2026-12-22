@@ -56,7 +56,7 @@ function loadFlat(){
   return items.filter(x => x && isIsoDate(x.date));
 }
 
-function main(){
+async function main(){
   const items = loadFlat();
   const byDate = new Map();
   for(const it of items){
