@@ -5,6 +5,8 @@
  * - weight 2 counts double.
  * - match = 1 - (distance / maxDistance), distance per question = |user - party|, max = 4.
  */
+export const MIN_COVERAGE = 0.3;
+
 export function stanceToNum(stance) {
   const map = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
   return Object.prototype.hasOwnProperty.call(map, stance) ? map[stance] : null;
@@ -77,4 +79,27 @@ export function scoreCompass({ questions, parties, answers }) {
 
   const ranked = [...scores].sort((a, b) => b.pct - a.pct || b.compared - a.compared || String(a.name).localeCompare(String(b.name), 'de'));
   return { answeredCount, scores: ranked };
+}
+
+/** True when a party has a documented position for at least MIN_COVERAGE of the answered questions. */
+export function hasEnoughCoverage(score, answeredCount) {
+  return answeredCount > 0 && score.compared / answeredCount >= MIN_COVERAGE;
+}
+
+/** Sorts parties with enough data first (by match), then the rest alphabetically. */
+export function rankScores(scores, answeredCount) {
+  return [...(scores || [])].sort((a, b) => {
+    const lowA = !hasEnoughCoverage(a, answeredCount);
+    const lowB = !hasEnoughCoverage(b, answeredCount);
+    if (lowA !== lowB) return lowA ? 1 : -1;
+    return b.pct - a.pct || b.compared - a.compared || String(a.name).localeCompare(String(b.name), 'de');
+  });
+}
+
+/** Top parties by match; parties without enough documented theses are never ranked. */
+export function topParties(result, limit = 3) {
+  const answeredCount = result?.answeredCount || 0;
+  return rankScores(result?.scores, answeredCount)
+    .filter((s) => hasEnoughCoverage(s, answeredCount))
+    .slice(0, limit);
 }
