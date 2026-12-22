@@ -10,6 +10,14 @@ const TIMEOUT_MS = 15000;
 const CONCURRENCY = 6;
 const RETRIES = 2;
 
+const INTERNAL_HOSTS = new Set([
+  'abwaegen.syphon161.workers.dev',
+  'abwagen.com',
+  'www.abwagen.com',
+  'abwaegen.de',
+  'www.abwaegen.de'
+]);
+
 function walk(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,7 +39,7 @@ function collectLinks() {
       if (!url) continue;
       try {
         const u = new URL(url);
-        if (u.hostname === 'abwaegen.de' || u.hostname === 'www.abwaegen.de') continue;
+        if (INTERNAL_HOSTS.has(u.hostname)) continue;
       } catch { continue; }
       if (!map.has(url)) map.set(url, new Set());
       map.get(url).add(rel);
@@ -51,7 +59,7 @@ function requestOnce(url, method) {
       method,
       timeout: TIMEOUT_MS,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; AbwaegenLinkCheck/1.0; +https://abwaegen.de)',
+        'User-Agent': 'Mozilla/5.0 (compatible; AbwaegenLinkCheck/1.0; +https://abwaegen.syphon161.workers.dev)',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
       }
     }, (res) => {

@@ -44,7 +44,7 @@ const {
 
 
 // Absolute URLs for canonical, hreflang and social previews.
-const site = Astro.site ?? new URL("https://abwaegen.de");
+const site = Astro.site ?? new URL("https://abwaegen.syphon161.workers.dev");
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
 const ogSlug = (Astro.url.pathname.replace(/\/$/, '') || '/home').replace(/^\//,'').replace(/[^a-zA-Z0-9-]/g,'-') || 'home';
 const ogImage = image !== "/og.png" ? new URL(image, site) : new URL(`/og/${ogSlug}.png`, site);

@@ -26,14 +26,14 @@ for (const file of files) {
   if (/<meta name="robots" content="noindex/i.test(html)) continue;
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
   if (!canonical) continue;
-  const pathname = new URL(canonical, 'https://abwaegen.de').pathname;
+  const pathname = new URL(canonical, 'https://abwaegen.syphon161.workers.dev').pathname;
   if (['/404','/404/','/404.html','/offline','/offline.html','/placeholder','/placeholder.html'].includes(pathname)) continue;
   found.push(canonical);
 }
 
 // Redirect pages may carry a relative canonical – resolve everything against
 // the first absolute URL we saw (or the configured production origin).
-const base = found.find((u) => /^https?:\/\//.test(u)) ?? 'https://abwaegen.de';
+const base = found.find((u) => /^https?:\/\//.test(u)) ?? 'https://abwaegen.syphon161.workers.dev';
 const urls = new Set(found.map((u) => new URL(u, base).href));
 
 const sorted = [...urls].sort();
