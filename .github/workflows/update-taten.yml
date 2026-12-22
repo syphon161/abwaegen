@@ -2,7 +2,7 @@
 
 on:
   schedule:
-    - cron: "23 3 * * 1" # weekly Monday (UTC)
+    - cron: "0 0 * * 1" # weekly Monday (UTC)
   workflow_dispatch:
 
 permissions:

@@ -2,7 +2,7 @@ name: Update Brief Draft
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 5 * * 1-5'
+    - cron: '0 0 * * 1-5'
 permissions:
   contents: read
 jobs:
