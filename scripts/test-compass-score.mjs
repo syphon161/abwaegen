@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { scoreCompass, stanceToNum } from '../src/lib/compass-score.mjs';
+import { scoreCompass, stanceToNum, topParties, hasEnoughCoverage } from '../src/lib/compass-score.mjs';
 
 function run(name, fn) {
   try { fn(); console.log('ok - ' + name); }
@@ -108,6 +108,26 @@ run('skipped answers are ignored', () => {
   assert.equal(out.answeredCount, 1);
   assert.equal(out.scores[0].pct, 100);
   assert.equal(out.scores[0].compared, 1);
+});
+
+run('topParties excludes parties with too little coverage', () => {
+  const questions = ['q1', 'q2', 'q3', 'q4'].map((id, i) => ({ id, topic: 'wirtschaft', text: 'These ' + (i + 1) }));
+  const pos = (stance, count) => Object.fromEntries(
+    questions.slice(0, count).map((q) => [q.id, { stance, sourceUrl: 'https://example.org/x' }])
+  );
+  const parties = [
+    { id: 'a', name: 'Partei A', positions: pos('zustimmung', 4) }, // 100 %, 4/4
+    { id: 'b', name: 'Partei B', positions: pos('zustimmung', 2) }, // 100 %, 2/4
+    { id: 'c', name: 'Partei C', positions: pos('zustimmung', 1) }, // 100 %, 1/4 -> nicht ranken
+    { id: 'd', name: 'Partei D', positions: pos('ablehnung', 2) }   // 0 %, 2/4 -> ranken
+  ];
+  const answers = Object.fromEntries(questions.map((q) => [q.id, { value: 2, weight: 1 }]));
+  const out = scoreCompass({ questions, parties, answers });
+  const top = topParties(out, 3);
+  assert.deepEqual(top.map((s) => s.id), ['a', 'b', 'd']);
+  assert.equal(top.some((s) => s.id === 'c'), false);
+  assert.equal(hasEnoughCoverage(out.scores.find((s) => s.id === 'c'), 4), false);
+  assert.equal(hasEnoughCoverage(out.scores.find((s) => s.id === 'b'), 4), true);
 });
 
 if (process.exitCode) process.exit(process.exitCode);

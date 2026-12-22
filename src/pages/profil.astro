@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import compass from "../data/compass.json";
 
 const title = "Profil – Ihre politischen Ausrichtungen";
 const description =
@@ -32,6 +33,7 @@ const description =
       <div class="card-body" id="profil-wahlkompass">
         <p class="small muted">Wird geladen …</p>
       </div>
+      <div class="card-body" id="profil-wahlkompass-top3"></div>
     </div>
 
     <div class="card">
@@ -83,15 +85,16 @@ const description =
     </div>
   </section>
 
-  <script is:inline>
+  <script type="application/json" id="profil-compass-data" set:html={JSON.stringify({ parties: compass.parties || [], questions: compass.questions || [] })}></script>
+  <script>
+    import { COMPASS_PREFIXES } from "../lib/compass-storage.mjs";
+    import { scoreCompass, topParties } from "../lib/compass-score.mjs";
+
     // Die Tools speichern unter abwaegen_<tool>_v<version> (Swiper zusätzlich
     // mit Themen-/Karten-Suffix). Statt fester Schlüssel wird nach Präfix
     // gesucht, damit neuere Tool-Versionen automatisch erkannt werden.
-    const PREFIXES = {
-      wahlkompass: 'abwaegen_compass_',
-      swiper: 'abwaegen_swiper_',
-      aussagen: 'abwaegen_aussagen_'
-    };
+    const PREFIXES = COMPASS_PREFIXES;
+    const compassData = JSON.parse(document.getElementById('profil-compass-data').textContent);
 
     function versionOf(key) {
       const match = key.match(/_v(\d+)/);
@@ -182,12 +185,34 @@ const description =
       }
     }
 
+    function esc(s) {
+      return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+
+    function renderTop3() {
+      const el = document.getElementById('profil-wahlkompass-top3');
+      if (!el) return;
+      const key = keysFor(PREFIXES.wahlkompass)[0];
+      const data = key ? load(key) : null;
+      const answers = data && typeof data.answers === 'object' ? data.answers : null;
+      if (!answers || !Object.keys(answers).length) { el.innerHTML = ''; return; }
+      const out = scoreCompass({ questions: compassData.questions || [], parties: compassData.parties || [], answers });
+      const top = topParties(out, 3);
+      if (!top.length) {
+        el.innerHTML = '<p class="small muted" style="margin:10px 0 0;">Noch keine Partei mit ausreichend belegten Thesen (mindestens 30 % der beantworteten).</p>';
+        return;
+      }
+      el.innerHTML = '<p class="small muted" style="margin:10px 0 4px;">Höchste Übereinstimmung (mindestens 30 % belegte Thesen):</p>' +
+        '<ol class="list-clean">' + top.map((s, i) => '<li><strong>#' + (i + 1) + ' ' + esc(s.name) + '</strong>: ' + s.pct + ' % <span class="small muted">(' + s.compared + ' belegte Thesen)</span></li>').join('') + '</ol>';
+    }
+
     function render() {
       const s = summarize();
 
       renderTool('profil-wahlkompass', s.wahlkompass.count, 'Karten', 'Keine Daten vorhanden. Bitte den Wahlkompass besuchen und absolvieren.');
       renderTool('profil-swiper', s.swiper.count, 'Karten', 'Keine Daten vorhanden. Bitte den Swiper besuchen und absolvieren.');
       renderTool('profil-aussagen', s.aussagen.count, 'Aussagen', 'Keine Daten vorhanden. Bitte den Aussagen-Check absolvieren.');
+      renderTop3();
 
       const themen = document.getElementById('profil-themen');
       if (themen) {

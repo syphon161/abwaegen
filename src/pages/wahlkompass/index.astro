@@ -206,7 +206,10 @@ const payload = {
     <p class="small muted compass-credit">Konzeptuell inspiriert vom <a class="inline" href="https://www.wahl-o-mat.de/" target="_blank" rel="noopener noreferrer">Wahl-O-Mat</a> der Bundeszentrale für politische Bildung (bpb). Umsetzung, Thesenauswahl und Auswertung auf Abwägen sind eigenständig.</p>
   </section>
 
-  <script define:vars={{ payload }}>
+  <script type="application/json" id="wk-payload" set:html={JSON.stringify(payload)}></script>
+  <script>
+    import { scoreCompass, hasEnoughCoverage, rankScores } from "../../lib/compass-score.mjs";
+    const payload = JSON.parse(document.getElementById('wk-payload').textContent);
     const results = document.getElementById('results');
     const startEl = document.getElementById('wk-start');
     const quizEl = document.getElementById('wk-quiz');
@@ -232,7 +235,6 @@ const payload = {
     const answerBtns = Array.from(document.querySelectorAll('[data-answer]'));
 
     const STORAGE_KEY = 'abwaegen_compass_v4';
-    const MIN_COVERAGE = 0.3; // unter 30 % belegten Thesen: "zu wenig Daten" statt Prozentwert
     const selectedByMode = payload.selectedByMode || {};
     const compass = { parties: payload.parties || [] };
     const topicLabels = payload.topicLabels || {};
@@ -411,60 +413,8 @@ const payload = {
     }
 
     function computeScore(){
-      const qs = activeQuestions();
-      const maxDistPerQ = 4;
-      const stanceToNum = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
-      const scores = (compass.parties || []).map((p) => {
-        let distance = 0, maxDistance = 0, compared = 0, missingCount = 0, weighted = 0;
-        const details = [];
-        const byTopic = {};
-        for (const q of qs) {
-          const a = answers[q.id];
-          if (!a || a.value === undefined) continue;
-          const userVal = Number(a.value);
-          if (Number.isNaN(userVal)) continue;
-          const w = [2, 4].includes(Number(a.weight)) ? Number(a.weight) : 1;
-          if (w > 1) weighted++;
-          const pos = (p.positions || {})[q.id] || null;
-          const stance = pos?.stance || 'keine_aussage';
-          const partyVal = Object.prototype.hasOwnProperty.call(stanceToNum, stance) ? stanceToNum[stance] : null;
-          const hasSource = !!(pos && pos.sourceUrl);
-          const topic = q.topic || 'sonstiges';
-          if (!byTopic[topic]) byTopic[topic] = { compared: 0, distance: 0, maxDistance: 0, missing: 0 };
-          if (partyVal === null || !hasSource) {
-            missingCount += 1;
-            byTopic[topic].missing += 1;
-            details.push({ qid:q.id, topic, question:q.text, kind:'missing', user:userVal, weight:w, partyLabel: stanceLabel(stance), rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
-            continue;
-          }
-          const d = Math.abs(userVal - partyVal);
-          distance += d * w;
-          maxDistance += maxDistPerQ * w;
-          compared += 1;
-          byTopic[topic].compared += 1;
-          byTopic[topic].distance += d * w;
-          byTopic[topic].maxDistance += maxDistPerQ * w;
-          let kind = 'neutral';
-          if (d <= 1) kind = 'agree';
-          else if (d >= 3) kind = 'disagree';
-          details.push({ qid:q.id, topic, question:q.text, kind, user:userVal, party:partyVal, partyLabel: stanceLabel(stance), weight:w, rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
-        }
-        const match = maxDistance > 0 ? (1 - (distance / maxDistance)) : 0;
-        const topicProfile = Object.fromEntries(Object.entries(byTopic).map(([topic, t]) => [topic, {
-          compared: t.compared, missing: t.missing,
-          pct: t.maxDistance > 0 ? Math.round((1 - (t.distance / t.maxDistance)) * 100) : null
-        }]));
-        return { id:p.id, name:p.name, match, pct: Math.round(match * 100), compared, maxDistance, missingCount, weighted, details, topicProfile };
-      });
-      const answeredCount = qs.filter((q) => answers[q.id] && answers[q.id].value !== undefined).length;
-      const covered = (s) => (answeredCount > 0 ? s.compared / answeredCount : 0);
-      const sorted = [...scores].sort((a, b) => {
-        const lowA = covered(a) < MIN_COVERAGE;
-        const lowB = covered(b) < MIN_COVERAGE;
-        if (lowA !== lowB) return lowA ? 1 : -1;
-        return b.pct - a.pct || b.compared - a.compared || a.name.localeCompare(b.name, 'de');
-      });
-      return { answeredCount, scores: sorted };
+      const out = scoreCompass({ questions: activeQuestions(), parties: compass.parties, answers });
+      return { answeredCount: out.answeredCount, scores: rankScores(out.scores, out.answeredCount) };
     }
 
     function renderResult(out) {
@@ -477,7 +427,7 @@ const payload = {
         : '<div class="notice" style="margin-bottom:12px;"><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten und nur der belegten Parteipositionen.</div>';
 
       results.innerHTML = coverageNote + scores.map((s, idx) => {
-        const tooLittle = answeredCount > 0 ? (s.compared / answeredCount) < MIN_COVERAGE : true;
+        const tooLittle = !hasEnoughCoverage(s, answeredCount);
         const agree = s.details.filter((d) => d.kind === 'agree');
         const disagree = s.details.filter((d) => d.kind === 'disagree');
         const missing = s.details.filter((d) => d.kind === 'missing');
@@ -538,7 +488,7 @@ const payload = {
         'Beantwortete Thesen: ' + answeredCount,
         '',
         ...scores.map((s, i) => {
-          const tooLittle = answeredCount > 0 ? (s.compared / answeredCount) < MIN_COVERAGE : true;
+          const tooLittle = !hasEnoughCoverage(s, answeredCount);
           return (i+1) + '. ' + s.name + ': ' + (tooLittle ? 'zu wenig Daten' : (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar')) + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
         }),
         '',
