@@ -289,6 +289,16 @@ function checkSync() {
 
 checkSync();
 
+if (process.env.SKIP_SOURCE_CHECK === '1') {
+  console.log('[validate-data] Quellenprüfung übersprungen (SKIP_SOURCE_CHECK=1)');
+} else {
+  console.log('[validate-data] Quellenprüfung gegen Quell-URLs (Cache 24h) ...');
+  const { runDataVerification } = await import('./lib/data-verification.mjs');
+  const sourceResult = await runDataVerification({ root });
+  for (const p of sourceResult.warns) w(`source ${p.file} ${p.id}: ${p.reason}`);
+  for (const p of sourceResult.fails) err(`source ${p.file} ${p.id}: ${p.reason}`);
+}
+
 console.log(`[validate-data] errors: ${errors.length}, warnings: ${warn.length}`);
 for (const m of warn) console.log('  WARN:', m);
 for (const m of errors) console.error('  ERROR:', m);
