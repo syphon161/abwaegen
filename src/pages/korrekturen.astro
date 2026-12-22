@@ -35,36 +35,6 @@ import Base from "../layouts/Base.astro";
   </section>
 
   <section class="content">
-    <div class="card">
-      <h2>Kontakt</h2>
-      <p class="small muted">Für nachvollziehbares, öffentliches Feedback nutze am besten GitHub Issues. Alternativ öffnet dieses Formular einen E-Mail-Entwurf in deinem Mail-Programm (Empfängeradresse im Impressum eintragen/prüfen).</p>
-      <form id="contact-form" class="stack" style="margin-top:14px;">
-        <div class="field">
-          <label for="name">Name (optional)</label>
-          <input id="name" name="name" type="text" autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="email">E-Mail (optional)</label>
-          <input id="email" name="email" type="email" autocomplete="email" />
-        </div>
-        <div class="field">
-          <label for="page">Betroffene Seite / Link (optional)</label>
-          <input id="page" name="page" type="text" placeholder="z. B. /parteien/" />
-        </div>
-        <div class="field">
-          <label for="message">Nachricht</label>
-          <textarea id="message" name="message" rows="5" required placeholder="Was ist dir aufgefallen? Wenn möglich mit Quelle."></textarea>
-        </div>
-        <div class="actions">
-          <button type="submit" class="btn primary">Nachricht senden</button>
-          <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Stattdessen GitHub Issue</a>
-        </div>
-        <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="content">
     <h2 class="section-title">Änderungsverlauf</h2>
     <div class="card">
       <p style="margin-top:0;">Öffentliche Änderungen sind im Git-Verlauf nachvollziehbar.</p>
@@ -72,16 +42,4 @@ import Base from "../layouts/Base.astro";
     </div>
   </section>
 
-  <script>
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('contact-status');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const subject = encodeURIComponent('Abwägen Feedback: ' + (data.get('page') || 'Allgemein'));
-      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nE-Mail: ' + (data.get('email')||'-') + '\nSeite/Quelle: ' + (data.get('page')||'-') + '\n\nNachricht:\n' + (data.get('message')||''));
-      window.location.href = 'mailto:kontakt@abwaegen.example?subject=' + subject + '&body=' + body;
-      if (status) status.textContent = 'Dein Mail-Programm sollte jetzt einen Entwurf öffnen. Wenn keine Adresse hinterlegt ist, ergänze sie aus dem Impressum oder nutze GitHub Issues.';
-    });
-  </script>
 </Base>

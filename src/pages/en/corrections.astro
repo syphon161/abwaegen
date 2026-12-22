@@ -31,24 +31,6 @@ import Base from "../../layouts/Base.astro";
   </section>
 
   <section class="content">
-    <div class="card">
-      <h2>Contact</h2>
-      <p class="small muted">For traceable public feedback, GitHub is preferred. Alternatively, this form opens an email draft in your mail app (to the address listed in the imprint once set).</p>
-      <form id="contact-form" class="stack" style="margin-top:14px;">
-        <div class="field"><label for="name">Name (optional)</label><input id="name" name="name" type="text" autocomplete="name" /></div>
-        <div class="field"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
-        <div class="field"><label for="page">Affected page / link (optional)</label><input id="page" name="page" type="text" placeholder="e.g. /en/parties/" /></div>
-        <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="What did you notice? If possible, include a source."></textarea></div>
-        <div class="actions">
-          <button type="submit" class="btn primary">Send message</button>
-          <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Use GitHub issue instead</a>
-        </div>
-        <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="content">
     <h2 class="section-title">Changelog</h2>
     <div class="card">
       <p style="margin-top:0;">Public changes are tracked in the Git history.</p>
@@ -56,16 +38,4 @@ import Base from "../../layouts/Base.astro";
     </div>
   </section>
 
-  <script>
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('contact-status');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const subject = encodeURIComponent('Abwägen feedback: ' + (data.get('page') || 'General'));
-      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nEmail: ' + (data.get('email')||'-') + '\nPage/source: ' + (data.get('page')||'-') + '\n\nMessage:\n' + (data.get('message')||''));
-      window.location.href = 'mailto:kontakt@abwaegen.de?subject=' + subject + '&body=' + body;
-      if (status) status.textContent = 'Your mail app should open a draft now. If no recipient is configured yet, add the address from the imprint or use GitHub Issues.';
-    });
-  </script>
 </Base>
