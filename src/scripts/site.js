@@ -1,5 +1,6 @@
 const THEME_KEY = 'abwaegen-theme';
 const THEME_KEY_LEGACY = 'theme';
+const DESIGN_KEY = 'abwaegen-theme-design';
 const TEXT_KEY = 'abwaegen-text-size';
 const CONTRAST_KEY = 'abwaegen-contrast';
 const MOTION_KEY = 'abwaegen-reduce-motion';
@@ -15,21 +16,35 @@ function removeStorage(key) {
 }
 
 const NAMED_THEMES = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
-const DARK_THEMES = new Set(['dark', 'mitternacht', 'graphit']);
 
 function normalizeTheme(value) {
-  return ['light', 'dark', 'system', ...NAMED_THEMES].includes(value) ? value : null;
+  return ['light', 'dark', 'system'].includes(value) ? value : null;
+}
+function normalizeDesign(value) {
+  return NAMED_THEMES.includes(value) ? value : null;
 }
 function preferredTheme() {
   const saved = normalizeTheme(readStorage(THEME_KEY)) || normalizeTheme(readStorage(THEME_KEY_LEGACY));
   return saved || 'system';
+}
+function preferredDesign() {
+  const saved = normalizeDesign(readStorage(DESIGN_KEY));
+  if (saved) return saved;
+  // Migration: older versions stored the design inside the theme key.
+  return normalizeDesign(readStorage(THEME_KEY)) || normalizeDesign(readStorage(THEME_KEY_LEGACY)) || '';
+}
+function migrateLegacyDesign() {
+  const legacy = normalizeDesign(readStorage(THEME_KEY)) || normalizeDesign(readStorage(THEME_KEY_LEGACY));
+  if (!legacy) return;
+  if (!normalizeDesign(readStorage(DESIGN_KEY))) writeStorage(DESIGN_KEY, legacy);
+  writeStorage(THEME_KEY, 'system');
+  removeStorage(THEME_KEY_LEGACY);
 }
 function systemTheme() {
   return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
 }
 function resolvedTheme(theme) {
   if (theme === 'light' || theme === 'dark') return theme;
-  if (NAMED_THEMES.includes(theme)) return DARK_THEMES.has(theme) ? 'dark' : 'light';
   return systemTheme();
 }
 
@@ -66,6 +81,12 @@ function syncSettingsControls(state) {
     el.classList.toggle('is-active', active);
     el.setAttribute('aria-pressed', String(active));
   });
+  document.querySelectorAll('[data-theme-design]').forEach((el) => {
+    const value = el.getAttribute('data-theme-design');
+    const active = value === state.design;
+    el.classList.toggle('is-active', active);
+    el.setAttribute('aria-pressed', String(active));
+  });
 
   document.querySelectorAll('[data-text-size-slider]').forEach((el) => {
     if (!(el instanceof HTMLInputElement)) return;
@@ -94,20 +115,22 @@ function syncSettingsControls(state) {
 function getState() {
   return {
     theme: preferredTheme(),
+    design: preferredDesign(),
     textPercent: preferredTextPercent(),
     contrast: preferredContrast(),
     reduceMotion: preferredMotionReduced(),
   };
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, design) {
   const normalized = normalizeTheme(theme) || 'system';
+  const designName = normalizeDesign(design) || '';
   const dark = resolvedTheme(normalized) === 'dark';
   document.documentElement.classList.toggle('dark', dark);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.body.dataset.theme = resolvedTheme(normalized);
+  document.body.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.themeMode = normalized;
-  document.documentElement.dataset.themeName = NAMED_THEMES.includes(normalized) ? normalized : '';
+  document.documentElement.dataset.themeName = designName;
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#14171f' : '#f7f6f2');
@@ -140,17 +163,19 @@ function applyReduceMotion(on) {
 function resetSettings() {
   removeStorage(THEME_KEY);
   removeStorage(THEME_KEY_LEGACY);
+  removeStorage(DESIGN_KEY);
   removeStorage(TEXT_KEY);
   removeStorage(CONTRAST_KEY);
   removeStorage(MOTION_KEY);
-  applyTheme('system');
+  applyTheme('system', '');
   applyTextSize(100);
   applyContrast(false);
   // default motion follows system preference after reset
   applyReduceMotion(!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
 }
 
-applyTheme(preferredTheme());
+migrateLegacyDesign();
+applyTheme(preferredTheme(), preferredDesign());
 applyTextSize(preferredTextPercent());
 applyContrast(preferredContrast());
 applyReduceMotion(preferredMotionReduced());
@@ -160,7 +185,7 @@ applyReduceMotion(preferredMotionReduced());
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   if (!mq) return;
   const handler = () => {
-    if (preferredTheme() === 'system') applyTheme('system');
+    if (preferredTheme() === 'system') applyTheme('system', preferredDesign());
   };
   if (mq.addEventListener) mq.addEventListener('change', handler);
   else if (mq.addListener) mq.addListener(handler);
@@ -195,7 +220,16 @@ document.addEventListener('click', (e) => {
     const next = normalizeTheme(themeBtn.getAttribute('data-theme-choice')) || 'system';
     writeStorage(THEME_KEY, next);
     writeStorage(THEME_KEY_LEGACY, next);
-    applyTheme(next);
+    applyTheme(next, preferredDesign());
+    return;
+  }
+
+  const designBtn = target.closest('[data-theme-design]');
+  if (designBtn) {
+    const next = normalizeDesign(designBtn.getAttribute('data-theme-design')) || '';
+    if (next) writeStorage(DESIGN_KEY, next);
+    else removeStorage(DESIGN_KEY);
+    applyTheme(preferredTheme(), next);
     return;
   }
 

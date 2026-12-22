@@ -343,13 +343,15 @@ const structuredData = {
   <script is:inline>
     (() => {
       try {
-        const saved = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
+        const mode = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
+        const design = localStorage.getItem('abwaegen-theme-design') || '';
         const named = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
-        const darkThemes = ['dark', 'mitternacht', 'graphit'];
-        const dark = saved === 'light' ? false : darkThemes.includes(saved) ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const legacy = named.includes(mode) ? mode : '';
+        const activeDesign = named.includes(design) ? design : legacy;
+        const dark = mode === 'light' ? false : mode === 'dark' ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        if (named.includes(saved)) document.documentElement.dataset.themeName = saved;
+        if (activeDesign) document.documentElement.dataset.themeName = activeDesign;
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
         const m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', dark ? '#14181d' : '#f7f6f2');
