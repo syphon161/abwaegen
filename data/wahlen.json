@@ -1,130 +1,130 @@
 {
-  "fetchedAt": "2026-12-20T15:41:46.555Z",
+  "fetchedAt": "2026-12-22T20:51:52.536Z",
   "timezone": "Europe/Berlin",
   "sources": [
     {
       "label": "Bundeswahlleiterin - Wahltermine",
       "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html",
-      "fetchedAt": "2026-12-20T15:41:25.547Z",
+      "fetchedAt": "2026-12-22T20:51:31.544Z",
       "ok": true,
       "error": null
     },
     {
       "label": "abgeordnetenwatch.de API (parliament-periods, type=election)",
       "url": "https://www.abgeordnetenwatch.de/api/v2/parliament-periods?type=election&sort_by=election_date&sort_direction=desc&range_end=100",
-      "fetchedAt": "2026-12-20T15:41:25.523Z",
+      "fetchedAt": "2026-12-22T20:51:31.520Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiterin Baden-Württemberg",
       "url": "https://im.baden-wuerttemberg.de/de/land-kommunen/lebendige-demokratie/wahlen/landtagswahl-2026",
-      "fetchedAt": "2026-12-20T15:41:25.548Z",
+      "fetchedAt": "2026-12-22T20:51:31.545Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiter Bayern",
       "url": "https://www.statistik.bayern.de/wahlen/landtagswahlen/index.html",
-      "fetchedAt": "2026-12-20T15:41:25.549Z",
+      "fetchedAt": "2026-12-22T20:51:31.546Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiterin Berlin",
       "url": "https://www.wahlen-berlin.de/",
-      "fetchedAt": "2026-12-20T15:41:25.550Z",
+      "fetchedAt": "2026-12-22T20:51:31.546Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     },
     {
       "label": "Landeswahlleiter Brandenburg",
       "url": "https://wahlen.brandenburg.de/wahlen/de/",
-      "fetchedAt": "2026-12-20T15:41:25.550Z",
+      "fetchedAt": "2026-12-22T20:51:31.547Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     },
     {
       "label": "Landeswahlleiter Bremen",
       "url": "https://www.wahlen-bremen.de/",
-      "fetchedAt": "2026-12-20T15:41:25.551Z",
+      "fetchedAt": "2026-12-22T20:51:31.548Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     },
     {
       "label": "Landeswahlleiterin Hamburg",
       "url": "https://www.wahlen-hamburg.de/",
-      "fetchedAt": "2026-12-20T15:41:25.551Z",
+      "fetchedAt": "2026-12-22T20:51:31.548Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     },
     {
       "label": "Landeswahlleiter Hessen",
       "url": "https://wahlen.hessen.de/",
-      "fetchedAt": "2026-12-20T15:41:25.552Z",
+      "fetchedAt": "2026-12-22T20:51:31.549Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiterin Mecklenburg-Vorpommern",
       "url": "https://www.laiv-mv.de/Wahlen/",
-      "fetchedAt": "2026-12-20T15:41:25.553Z",
+      "fetchedAt": "2026-12-22T20:51:31.550Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiterin Niedersachsen",
       "url": "https://landeswahlleiterin.niedersachsen.de/startseite/",
-      "fetchedAt": "2026-12-20T15:41:25.554Z",
+      "fetchedAt": "2026-12-22T20:51:31.550Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiterin NRW",
       "url": "https://www.wahlergebnisse.nrw/",
-      "fetchedAt": "2026-12-20T15:41:25.554Z",
+      "fetchedAt": "2026-12-22T20:51:31.551Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     },
     {
       "label": "Landeswahlleiter Rheinland-Pfalz",
       "url": "https://www.wahlen.rlp.de/",
-      "fetchedAt": "2026-12-20T15:41:25.555Z",
+      "fetchedAt": "2026-12-22T20:51:31.551Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     },
     {
       "label": "Landeswahlleiterin Saarland",
       "url": "https://www.saarland.de/landeswahlleiterin",
-      "fetchedAt": "2026-12-20T15:41:25.555Z",
+      "fetchedAt": "2026-12-22T20:51:31.552Z",
       "ok": false,
       "error": "HTTP 403"
     },
     {
       "label": "Landeswahlleiter Sachsen",
       "url": "https://wahlen.sachsen.de/",
-      "fetchedAt": "2026-12-20T15:41:25.555Z",
+      "fetchedAt": "2026-12-22T20:51:31.552Z",
       "ok": true,
       "error": null
     },
     {
       "label": "Landeswahlleiterin Sachsen-Anhalt",
-      "url": "https://wahlen.sachsen-anhalt.de/zu-den-wahlen/landtagswahl/",
-      "fetchedAt": "2026-12-20T15:41:25.556Z",
+      "url": "https://wahlergebnisse.sachsen-anhalt.de/",
+      "fetchedAt": "2026-12-22T20:51:31.552Z",
       "ok": true,
-      "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
+      "error": null
     },
     {
       "label": "Landeswahlleiter Schleswig-Holstein",
       "url": "https://www.schleswig-holstein.de/DE/landesregierung/themen/demokratie-gesellschaft/wahlen/wahlen_node.html",
-      "fetchedAt": "2026-12-20T15:41:25.556Z",
+      "fetchedAt": "2026-12-22T20:51:31.553Z",
       "ok": false,
       "error": "fetch failed"
     },
     {
       "label": "Landeswahlleiter Thüringen",
       "url": "https://wahlen.thueringen.de/landtagswahlen/lw_informationen.asp",
-      "fetchedAt": "2026-12-20T15:41:25.556Z",
+      "fetchedAt": "2026-12-22T20:51:31.553Z",
       "ok": true,
       "error": "Seite erreichbar, aber kein Landtagswahltermin maschinell erkannt."
     }
@@ -142,7 +142,7 @@
         "label": "Bundeswahlleiterin – Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.525Z",
       "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -157,7 +157,7 @@
         "label": "Bundeswahlleiterin – Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.537Z",
+      "fetchedAt": "2026-12-22T20:51:52.525Z",
       "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -172,7 +172,7 @@
         "label": "Bundeswahlleiterin – Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.524Z",
       "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -187,7 +187,7 @@
         "label": "Bundeswahlleiterin – Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -202,7 +202,7 @@
         "label": "Bundeswahlleiterin – Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.524Z",
       "notes": ""
     },
     {
@@ -217,7 +217,7 @@
         "label": "Bundeswahlleiterin - Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.522Z",
       "notes": "Kein bestätigter Termin gefunden. Quelle prüfen."
     },
     {
@@ -226,13 +226,13 @@
       "name": "Landtagswahl Mecklenburg-Vorpommern",
       "level": "Land",
       "state": "Mecklenburg-Vorpommern",
-      "date": "2026-09-20",
+      "date": "2026-12-02",
       "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
       "source": {
         "label": "Landeswahlleiterin Mecklenburg-Vorpommern",
         "url": "https://www.laiv-mv.de/Wahlen/"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.524Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -241,13 +241,13 @@
       "name": "Landtagswahl Bayern",
       "level": "Land",
       "state": "Bayern",
-      "date": "2023-10-08",
+      "date": "2026-11-10",
       "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
       "source": {
         "label": "Landeswahlleiter Bayern",
         "url": "https://www.statistik.bayern.de/wahlen/landtagswahlen/index.html"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -262,7 +262,7 @@
         "label": "Landeswahlleiterin Berlin",
         "url": "https://www.berlin.de/wahlen/pressemitteilungen/2026/pressemitteilung.1723954.php"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -274,10 +274,10 @@
       "date": "2026-09-06",
       "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
       "source": {
-        "label": "Landeswahlleiterin Sachsen-Anhalt / Bundeswahlleiterin",
-        "url": "https://wahlen.sachsen-anhalt.de/zu-den-wahlen/landtagswahl/ergebnisse-der-landtagswahl-am-6-september-2026"
+        "label": "Landeswahlleiterin Sachsen-Anhalt",
+        "url": "https://wahlergebnisse.sachsen-anhalt.de/"
       },
-      "fetchedAt": "2026-12-20T15:41:46.537Z",
+      "fetchedAt": "2026-12-22T20:51:52.525Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -292,7 +292,7 @@
         "label": "Landeswahlleiter Rheinland-Pfalz / Bundeswahlleiterin",
         "url": "https://www.wahlen.rlp.de/landtagswahl/bekanntmachungen/bekanntmachung-endergebnis-lw-2026"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.524Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -301,13 +301,13 @@
       "name": "Landtagswahl Baden-Württemberg",
       "level": "Land",
       "state": "Baden-Württemberg",
-      "date": "2026-03-08",
+      "date": "2026-03-09",
       "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
       "source": {
         "label": "Landeswahlleiterin Baden-Württemberg",
         "url": "https://im.baden-wuerttemberg.de/de/land-kommunen/lebendige-demokratie/wahlen/landtagswahl-2026"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -322,7 +322,7 @@
         "label": "abgeordnetenwatch.de API (Wahltermin) / bitte offiziell prüfen",
         "url": "https://www.abgeordnetenwatch.de/api/v2/parliament-periods?type=election&sort_by=election_date&sort_direction=desc&range_end=100"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -337,7 +337,7 @@
         "label": "abgeordnetenwatch.de API (Wahltermin) / bitte offiziell prüfen",
         "url": "https://www.abgeordnetenwatch.de/api/v2/parliament-periods?type=election&sort_by=election_date&sort_direction=desc&range_end=100"
       },
-      "fetchedAt": "2026-12-20T15:41:46.535Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -352,7 +352,7 @@
         "label": "Landeswahlleiter Sachsen",
         "url": "https://wahlen.sachsen.de/"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.525Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -367,7 +367,7 @@
         "label": "abgeordnetenwatch.de API (Wahltermin) / bitte offiziell prüfen",
         "url": "https://www.abgeordnetenwatch.de/api/v2/parliament-periods?type=election&sort_by=election_date&sort_direction=desc&range_end=100"
       },
-      "fetchedAt": "2026-12-20T15:41:46.537Z",
+      "fetchedAt": "2026-12-22T20:51:52.525Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     },
     {
@@ -382,7 +382,7 @@
         "label": "Landeswahlleiter Hessen",
         "url": "https://wahlen.hessen.de/"
       },
-      "fetchedAt": "2026-12-20T15:41:46.536Z",
+      "fetchedAt": "2026-12-22T20:51:52.523Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
     }
   ]
