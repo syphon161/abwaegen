@@ -57,7 +57,7 @@ function normalizeTextPercent(value) {
   if (raw === 'xlarge') return 125;
   const n = Number(raw.replace('%', ''));
   if (!Number.isFinite(n)) return null;
-  const clamped = Math.min(150, Math.max(100, Math.round(n / 5) * 5));
+  const clamped = Math.min(150, Math.max(85, Math.round(n / 5) * 5));
   return clamped;
 }
 function preferredTextPercent() {
