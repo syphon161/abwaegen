@@ -31,24 +31,6 @@ import Base from "../../layouts/Base.astro";
   </section>
 
   <section class="content">
-    <div class="card">
-      <h2>Contatto</h2>
-      <p class="small muted">Per un feedback pubblico e tracciabile è preferibile GitHub. In alternativa, questo modulo apre una bozza nella tua app e-mail.</p>
-      <form id="contact-form" class="stack" style="margin-top:14px;">
-        <div class="field"><label for="name">Nome (opzionale)</label><input id="name" name="name" type="text" autocomplete="name" /></div>
-        <div class="field"><label for="email">E-mail (opzionale)</label><input id="email" name="email" type="email" autocomplete="email" /></div>
-        <div class="field"><label for="page">Pagina / link interessato (opzionale)</label><input id="page" name="page" type="text" placeholder="e.g. /it/parties/" /></div>
-        <div class="field"><label for="message">Messaggio</label><textarea id="message" name="message" rows="5" required placeholder="Cosa hai notato? Se possibile, includi una fonte."></textarea></div>
-        <div class="actions">
-          <button type="submit" class="btn primary">Invia messaggio</button>
-          <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Usa invece GitHub</a>
-        </div>
-        <p id="contact-status" class="small muted" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="content">
     <h2 class="section-title">Changelog</h2>
     <div class="card">
       <p style="margin-top:0;">Public changes are tracked in the Git history.</p>
@@ -56,16 +38,4 @@ import Base from "../../layouts/Base.astro";
     </div>
   </section>
 
-  <script>
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('contact-status');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const subject = encodeURIComponent('Abwägen feedback: ' + (data.get('page') || 'General'));
-      const body = encodeURIComponent('Name: ' + (data.get('name')||'-') + '\nEmail: ' + (data.get('email')||'-') + '\nPage/source: ' + (data.get('page')||'-') + '\n\nMessage:\n' + (data.get('message')||''));
-      window.location.href = 'mailto:kontakt@abwaegen.de?subject=' + subject + '&body=' + body;
-      if (status) status.textContent = "La tua app e-mail dovrebbe aprire una bozza. Se il destinatario non è ancora configurato, usa l’indirizzo delle note legali o GitHub Issues.";
-    });
-  </script>
 </Base>

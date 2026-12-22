@@ -12,18 +12,10 @@ import Base from "../../layouts/Base.astro";
     <div class="grid-2">
       <div class="card">
         <h2>Signaler une erreur ou un déséquilibre</h2>
-        <p class="small muted">Le moyen le plus rapide : ouvrir une issue GitHub. Le formulaire prépare un brouillon d'e-mail ; rien n'est envoyé automatiquement.</p>
-        <form id="correction-form" class="stack" style="margin-top:14px;">
-          <div class="field"><label for="c-page">Page concernée (URL)</label><input id="c-page" name="page" type="text" placeholder="/fr/parties/..." /></div>
-          <div class="field"><label for="c-type">Type</label><select id="c-type" name="type"><option>Correction / Erreur</option><option>Conseil / Remarque</option><option>Autre</option></select></div>
-          <div class="field"><label for="c-msg">Description courte</label><textarea id="c-msg" name="message" rows="4" required placeholder="Qu'est-ce qui est faux ou déséquilibré ? Si possible avec une source primaire."></textarea></div>
-          <div class="field"><label for="c-source">Source primaire / lien (facultatif)</label><input id="c-source" name="source" type="url" placeholder="https://..." /></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <button class="btn" type="submit">Créer un brouillon d'e-mail</button>
-            <a class="btn secondary" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Ouvrir une issue GitHub</a>
-          </div>
-          <p class="help">Ce formulaire crée un brouillon d'e-mail dans votre application de messagerie. Rien n'est enregistré ni envoyé automatiquement sur ce site.</p>
-        </form>
+        <p class="small muted">Le moyen le plus rapide : ouvrir une issue GitHub.</p>
+        <div class="actions" style="margin-top:14px;">
+          <a class="btn" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Ouvrir une issue GitHub</a>
+        </div>
       </div>
       <div class="card">
         <h2>Règles de traitement</h2>
@@ -45,20 +37,4 @@ import Base from "../../layouts/Base.astro";
     </div></div>
     </div>
   </section>
-  <script is:inline>
-    (() => {
-      const form = document.getElementById('correction-form');
-      if (!form) return;
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const page = document.getElementById('c-page')?.value?.trim() || '';
-        const type = document.getElementById('c-type')?.value?.trim() || 'Correction';
-        const msg = document.getElementById('c-msg')?.value?.trim() || '';
-        const src = document.getElementById('c-source')?.value?.trim() || '';
-        const subject = encodeURIComponent('[Abwägen] ' + type + (page ? ' - ' + page : ''));
-        const body = encodeURIComponent('Page: ' + page + '\nType: ' + type + '\n\nDescription:\n' + msg + (src ? '\n\nSource primaire:\n' + src : '') + '\n');
-        window.location.href = 'mailto:mettfabrik@proton.me?subject=' + subject + '&body=' + body;
-      });
-    })();
-  </script>
 </Base>
