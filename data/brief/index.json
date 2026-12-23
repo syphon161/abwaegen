@@ -1,87 +1,91 @@
 {
   "meta": {
     "generatedAt": "2026-12-23",
-    "updatedAt": "2026-12-23T13:11:39.571Z",
+    "updatedAt": "2026-12-23T12:38:06.358Z",
     "latest": "2026-12-23",
-    "days": 3,
+    "days": 5,
     "rule": "Top-Meldung: Abstimmung/Gesetz vor Regierung vor Debatte vor Anfrage; bei Gleichstand neueste. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
       "date": "2026-12-23",
-      "count": 34,
+      "count": 33,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
-        "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-        "category": "gesetz",
-        "what": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
+        "id": "auto-www-tagesschau-de-inland-gesellschaft-friseure-kostenlose-ha",
+        "title": "\"Barber Angels\" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen",
+        "category": "meldung",
+        "what": "\"Barber Angels\" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen. Die \"Barber Angels\" schneiden Bedürftigen kostenlos die Haare und schenken damit Würde und Selbstwert. Ihr Markenzeichen ist der Rocker-Look.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
+          "label": "Tagesschau - Aktuelle Meldungen",
+          "url": "https://www.tagesschau.de/inland/gesellschaft/friseure-kostenlose-haarschnitte-barber-angels-100.html",
           "date": "2026-12-23"
         }
-      },
-      "summary": {
-        "date": "2026-12-23",
-        "kind": "top-titles",
-        "ai": false,
-        "label": "Ohne KI – Top-Meldungen",
-        "sentences": [],
-        "dropped": [],
-        "top": [
-          {
-            "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
-            "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-            "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398"
-          },
-          {
-            "id": "auto-www-bundesregierung-de-breg-de-aktuelles-abschaffung-bonpfli",
-            "title": "Digitale Belege statt Papierbons",
-            "url": "https://www.bundesregierung.de/breg-de/aktuelles/abschaffung-bonpflicht-2453568"
-          },
-          {
-            "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247122",
-            "title": "Einsatz von KI und Automatisierung in deutschen Unternehmen",
-            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247122"
-          }
-        ],
-        "text": "Zoll kann stärker gegen Finanzkriminalität vorgehen · Digitale Belege statt Papierbons · Einsatz von KI und Automatisierung in deutschen Unternehmen"
       }
     },
     {
       "date": "2026-12-22",
-      "count": 38,
+      "count": 7,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
-        "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
-        "category": "gesetz",
-        "what": "Kosten für Pflege: Kommunen müssen weiter einspringen",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m",
+        "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
+        "category": "meldung",
+        "what": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?. Kanzler Merz und Innenminister Dobrindt stellen sich gegen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD. Wie es jetzt weitergehen könnte, welche Rolle die Länder spielen und wie belastbar die bisherigen Erkenntnisse sind.",
         "source": {
-          "label": "Tagesschau – Aktuelle Meldungen",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
+          "label": "Tagesschau - Aktuelle Meldungen",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
           "date": "2026-12-22"
         }
-      },
-      "summary": null
+      }
     },
     {
-      "date": "2026-12-21",
-      "count": 3,
-      "condensed": false,
+      "date": "2026-01-01",
+      "count": 1,
+      "condensed": true,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bezugsdauer-kurzarb",
-        "title": "Bezugsdauer wieder zwölf Monate",
+        "id": "mindestlohn-2026",
+        "title": "Gesetzlicher Mindestlohn: 13,90 Euro seit 1. Januar 2026",
         "category": "gesetz",
-        "what": "Bezugsdauer wieder zwölf Monate",
+        "what": "Der gesetzliche Mindestlohn wurde zum 1. Januar 2026 auf 13,90 Euro brutto je Stunde angehoben. Die Anpassung folgt dem Beschluss der Mindestlohnkommission und der entsprechenden Verordnung.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/bezugsdauer-kurzarbeitergeld-2326616",
-          "date": "2026-12-21"
+          "label": "Bundesministerium für Arbeit und Soziales - Mindestlohn",
+          "url": "https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html",
+          "date": "2026-01-01"
         }
-      },
-      "summary": null
+      }
+    },
+    {
+      "date": "2025-04-09",
+      "count": 1,
+      "condensed": true,
+      "top": {
+        "id": "koalitionsvertrag-2025",
+        "title": "Koalitionsvertrag 2025 veröffentlicht",
+        "category": "regierung",
+        "what": "CDU, CSU und SPD haben den Koalitionsvertrag „Verantwortung für Deutschland“ veröffentlicht. Das Dokument beschreibt die vereinbarten Vorhaben der Bundesregierung für die 21. Wahlperiode.",
+        "source": {
+          "label": "Bundesregierung - Koalitionsvertrag 2025",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
+          "date": "2025-04-09"
+        }
+      }
+    },
+    {
+      "date": "2025-02-24",
+      "count": 1,
+      "condensed": true,
+      "top": {
+        "id": "btw-2025-ergebnis",
+        "title": "Bundestagswahl 2025: Amtliches Endergebnis liegt vor",
+        "category": "meldung",
+        "what": "Die Bundeswahlleiterin hat das amtliche Endergebnis der Wahl zum 21. Deutschen Bundestag festgestellt. Die Wahlbeteiligung lag bei 82,5 %. Das Ergebnis bildet die Grundlage für die Sitzverteilung im Bundestag.",
+        "source": {
+          "label": "Bundeswahlleiterin - Bundestagswahl 2025",
+          "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025.html",
+          "date": "2025-02-24"
+        }
+      }
     }
   ]
 }
