@@ -1,0 +1,46 @@
+---
+/**
+ * Schematische Wahlkreis-/Mandatskarte als Inline-SVG.
+ *
+ * Das Quell-Asset (public/images/btw2025-wahlkreise-map.svg) enthält historische,
+ * gedämpfte Farben. Sie werden hier ausschließlich über src/lib/party-colors.mjs
+ * auf die offiziellen Parteifarben abgebildet. Inline statt <img>, damit
+ * currentColor und Theme-Variablen dem Designwechsel ohne Neuladen folgen.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { PARTY_COLORS, PARTY_OUTLINES, FALLBACK_PARTY_COLOR } from '../lib/party-colors.mjs';
+
+interface Props { label?: string }
+const { label = 'Schematische Deutschlandkarte: Wahlkreisgewinner Bundestagswahl 2025 (Erststimme/Mandat)' } = Astro.props as Props;
+
+const LEGACY_PARTY = {
+  '#2f5f93': 'CDU',
+  '#4a78ad': 'CSU',
+  '#d54a4a': 'SPD',
+  '#4ea45f': 'Grüne',
+  '#6ea0d8': 'AfD',
+  '#b85a95': 'Die Linke',
+};
+
+const sourceFile = path.join(process.cwd(), 'public/images/btw2025-wahlkreise-map.svg');
+const source = fs.readFileSync(sourceFile, 'utf8');
+
+const svg = source
+  // Das eingebettete <style> würde global auf alle <text>-Elemente der Seite wirken.
+  .replace(/<style>text\{font-family:Inter,system-ui,sans-serif\}<\/style>/, '')
+  .replace(/<svg\b/, '<svg role="img" focusable="false"')
+  .replace(/aria-label="[^"]*"/, `aria-label="${label.replaceAll('"', '&quot;')}"`)
+  .replace(/style="max-width:760px;display:block;height:auto"/, 'style="max-width:760px;display:block;height:auto;font-family:Inter,system-ui,sans-serif"')
+  .replace(/fill="(#[0-9a-fA-F]{6})" fill-opacity="\.85"/g, (match, hex) => {
+    const party = LEGACY_PARTY[hex.toLowerCase()];
+    if (!party) return match;
+    const color = PARTY_COLORS[party] || FALLBACK_PARTY_COLOR;
+    const outline = PARTY_OUTLINES[party];
+    return `fill="${color}" fill-opacity=".85"${outline ? ` stroke="${outline}" stroke-width=".6"` : ''}`;
+  })
+  // Neutraler Sitz ohne Wahlkreismandat: Theme-Farbe statt festem Grau.
+  .replace(/fill="#999" fill-opacity="\.85"/g, 'fill="currentColor" fill-opacity=".45"');
+---
+
+<Fragment set:html={svg} />

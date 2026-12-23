@@ -209,6 +209,7 @@ const payload = {
   <script type="application/json" id="wk-payload" set:html={JSON.stringify(payload).replaceAll('<', '\\u003c')}></script>
   <script>
     import { scoreCompass, hasEnoughCoverage, rankScores } from "../../lib/compass-score.mjs";
+    import { PARTY_COLORS, PARTY_OUTLINES, FALLBACK_PARTY_COLOR } from "../../lib/party-colors.mjs";
     const payload = JSON.parse(document.getElementById('wk-payload').textContent);
     const results = document.getElementById('results');
     const startEl = document.getElementById('wk-start');
@@ -248,7 +249,9 @@ const payload = {
     const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
-    function pColor(id){ return ({ "cdu-csu":"#1f2937","spd":"#c0392b","gruene":"#2f855a","fdp":"#c9a227","linke":"#a23b72","afd":"#3b6ea5","bsw":"#7a4a2f","freie-waehler":"#d97706","volt":"#6d28d9","mlpd":"#b91c1c","oedp":"#e07a1f","tierschutzpartei":"#4b7f52","die-partei":"#7c3aed","die-heimat":"#6b7280","pdh":"#b45309" })[id] || '#6b7280'; }
+    function pColor(id){ return PARTY_COLORS[id] || FALLBACK_PARTY_COLOR; }
+    function pOutline(id){ return PARTY_OUTLINES[id] || ''; }
+    function pStyle(id){ return '--bar-color:' + pColor(id) + (pOutline(id) ? ';--party-outline:' + pOutline(id) : ''); }
     function pMark(id,name){
       const logo = partyLogos[id];
       if (logo) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
@@ -451,7 +454,7 @@ const payload = {
           const label = topicLabels[topic] || topic;
           const pct = t.pct === null ? 0 : t.pct;
           const note = t.pct === null ? 'keine vergleichbare Aussage' : (pct + ' %');
-          return `<div class="wk-topic-row"><span class="small wk-topic-name">${esc(label)}</span><div class="result-bar-track" aria-hidden="true"><i style="--bar:${pct}%;--bar-color:${pColor(s.id)}"></i></div><span class="small muted wk-topic-val">${esc(note)}</span></div>`;
+          return `<div class="wk-topic-row"><span class="small wk-topic-name">${esc(label)}</span><div class="result-bar-track" aria-hidden="true"><i style="--bar:${pct}%;${pStyle(s.id)}"></i></div><span class="small muted wk-topic-val">${esc(note)}</span></div>`;
         }).join('');
 
         return `
@@ -463,7 +466,7 @@ const payload = {
               ${tooLittle && s.compared>0 ? '<span class="badge danger">Zu wenige Daten für eine richtige Auswertung</span>' : ''}
             </div>
           </div>
-          <div class="result-bar compass-result-bar${tooLittle ? ' is-unreliable' : ''}" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;--bar-color:${pColor(s.id)}"></span></div>
+          <div class="result-bar compass-result-bar${tooLittle ? ' is-unreliable' : ''}" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;${pStyle(s.id)}"></span></div>
           <p class="small muted compass-result-note">${tooLittle && s.compared>0 ? 'Zu wenige belegte Positionen für eine belastbare Auswertung. ' : ''}${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
 
           <details class="details compass-result-details">

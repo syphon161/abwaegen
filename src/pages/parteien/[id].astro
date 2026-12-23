@@ -10,6 +10,7 @@ import tatenVotes from "../../data/taten/bundestag-21-abstimmungen.json";
 import regierungen from "../../data/taten/regierungsbeteiligungen.json";
 import versprechenData from "../../data/versprechen.json";
 import PartyLogo from "../../components/PartyLogo.astro";
+import { partyColor, partyOutline, partyStyle } from "../../lib/party-colors.mjs";
 
 export function getStaticPaths() {
   return parties.map((p) => ({ params: { id: p.id }, props: { party: p } }));
@@ -182,7 +183,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
     <div class="party-profile-head">
       <PartyLogo partyId={p.id} name={p.name} short={p.short} size="lg" />
       <div>
-        <h1><span class="party-dot" style={`--party-color:${p.color || "#6b7280"};width:14px;height:14px;margin-right:10px;vertical-align:0.1em;`} aria-hidden="true"></span>{p.name}</h1>
+        <h1><span class="party-dot" style={`${partyStyle(p.id)};width:14px;height:14px;margin-right:10px;vertical-align:0.1em;`} aria-hidden="true"></span>{p.name}</h1>
         <p class="dek">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>
       </div>
     </div>
@@ -451,7 +452,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       <td>{s.state}</td>
                       <td><strong>{fmt(s.value)}</strong></td>
                       <td>
-                        <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%;--bar-color:var(--color-primary)`}></i></div>
+                        <div class="result-bar-track" aria-hidden="true"><i style={`--bar:${typeof s.value === "number" ? Math.max(0, Math.min(100, (s.value / maxState) * 100)) : 0}%;--bar-color:${partyColor(p.id)}${partyOutline(p.id) ? `;--party-outline:${partyOutline(p.id)}` : ''}`}></i></div>
                       </td>
                     </tr>
                   ))}
