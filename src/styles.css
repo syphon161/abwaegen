@@ -1423,3 +1423,21 @@ h1,h2,.hero-title{text-wrap:balance}
   .mobile-tabbar a:active .tab-icon,.mobile-tabbar button:active .tab-icon{opacity:1}
 }
 
+/* === Mobile Feinschliff Runde 3: Scroll-Performance und App-Gesten === */
+@media (max-width:900px){
+  /* Backdrop-Blur kostet beim Scrollen auf Mittelklasse-Geräten spürbar FPS.
+     Fast deckende Fläche sieht praktisch identisch aus – ohne Blur. */
+  .site-top{background:color-mix(in srgb,var(--color-bg) 94%, transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mobile-tabbar{background:color-mix(in srgb,var(--color-bg) 96%, transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
+  /* Ziehbereich des Mehr-Sheets: vertikale Geste gehört uns */
+  .more-menu-head{touch-action:none}
+}
+@media (prefers-reduced-transparency: reduce){
+  .site-top,.mobile-tabbar{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:var(--color-bg) !important}
+  .search-dialog::backdrop,.map-tooltip{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+}
+@media (hover:none) and (prefers-reduced-motion: no-preference){
+  .mobile-tab .tab-icon{transition:transform .12s ease}
+  .mobile-tab:active .tab-icon{transform:scale(.9)}
+}
+
