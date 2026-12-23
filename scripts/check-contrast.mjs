@@ -1,8 +1,8 @@
 /**
  * WCAG-Kontrast- und Seitencheck für politix
  *
- * - Liest die Farb-Tokens aus tokens.css, getrennt nach Theme-Blöcken
- *   (hell, dunkel, Hochkontrast, Hochkontrast + dunkel).
+ * - Liest die Farb-Tokens aus public/tokens.css (dem ausgelieferten Token-File),
+ *   getrennt nach Theme-Blöcken (hell, dunkel, Hochkontrast, Hochkontrast + dunkel).
  * - Berechnet die Kontrastverhältnisse für Text/Hintergrund-Paare.
  * - Prüft das gebaute HTML in dist/ auf grundlegende Barrierefreiheit.
  * - Schreibt Ergebnisse nach reports/.
@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const PROJECT_DIR = path.resolve(process.cwd());
-const TOKENS_CSS = path.join(PROJECT_DIR, 'tokens.css');
+const TOKENS_CSS = path.join(PROJECT_DIR, 'public', 'tokens.css');
 const REPORT_DIR = path.join(PROJECT_DIR, 'reports');
 const RESULTS_FILE = path.join(REPORT_DIR, 'contrast-results.json');
 const PAGE_RESULTS_FILE = path.join(REPORT_DIR, 'page-accessibility-summary.json');
