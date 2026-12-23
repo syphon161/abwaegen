@@ -1,5 +1,5 @@
 ---
-import logos from "../data/logos.json";
+import { logoFilesFor } from "../lib/party-logos.mjs";
 
 interface Props {
   partyId: string;
@@ -28,12 +28,12 @@ const MONO = {
   "dkp": "DKP",
 };
 const monogram = MONO[partyId] || (short || name || "").trim().slice(0, 4).toUpperCase();
-const entry = (logos || []).find((l) => l.id === partyId);
-const logoFile = entry?.status === "ok" && entry?.file ? entry.file : null;
+const logoFiles = logoFilesFor(partyId);
+const isPair = logoFiles.length > 1;
 const sizeClass = size === "lg" ? " party-logo--lg" : size === "sm" ? " party-logo--sm" : "";
 ---
-<span class={"party-logo" + sizeClass + (cls ? " " + cls : "")} aria-hidden="true">
-  {logoFile
-    ? <img src={logoFile} alt="" loading="lazy" decoding="async" class="party-logo-img" />
+<span class={"party-logo" + sizeClass + (isPair ? " party-logo--pair" : "") + (cls ? " " + cls : "")} aria-hidden="true">
+  {logoFiles.length
+    ? logoFiles.map((file) => <img src={file} alt="" loading="lazy" decoding="async" class="party-logo-img" />)
     : <span class="party-logo-text">{monogram}</span>}
 </span>

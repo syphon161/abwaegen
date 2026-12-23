@@ -2,9 +2,9 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import swiper from "../data/swiper.json";
-import logos from "../data/logos.json";
+import { logoFileMap } from "../lib/party-logos.mjs";
 const cards = swiper.cards || [];
-const logoMap = Object.fromEntries((logos || []).map((l) => [l.id, l.file]));
+const logoMap = logoFileMap();
 const factionMeta = {
   "CDU/CSU": { id: "cdu-csu", short: "CDU/CSU", mono: "CDU" },
   "SPD": { id: "spd", short: "SPD", mono: "SPD" },
@@ -523,8 +523,8 @@ const totalCards = cards.length;
 
     function logoHtml(frac){
       const meta = factionMeta[frac] || { id: '', short: frac, mono: frac.slice(0,3).toUpperCase() };
-      const src = logoMap[meta.id];
-      if (src) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
+      const files = logoMap[meta.id] || [];
+      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map(f => '<img src="' + esc(f) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
       return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(meta.mono || frac.slice(0,3)) + '</span></span>';
     }
 

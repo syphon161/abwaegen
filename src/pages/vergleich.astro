@@ -3,13 +3,14 @@ import Base from "../layouts/Base.astro";
 import parties from "../data/parties.json";
 import programmeSummary from "../../data/programme-zusammenfassung.json";
 import btw from "../data/btw2025.json";
-import logos from "../data/logos.json";
+import { logoFileMap } from "../lib/party-logos.mjs";
 
 const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));
 const byId = Object.fromEntries((programmeSummary?.parties || []).map((p) => [p.id, p]));
 
 const MONO = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
-const logoFor = (id) => { const e = (logos||[]).find(l=>l.id===id); return e && e.status==='ok' && e.file ? e.file : null; };
+const logoMap = logoFileMap();
+const logosFor = (id) => logoMap[id] || [];
 const monoFor = (p) => MONO[p.id] || (p.short||p.name||'').trim().slice(0,4).toUpperCase();
 
 function btwNational(id) {
@@ -101,7 +102,7 @@ const payload = parties.map((p) => {
     name: p.name,
     short: p.short || p.name,
     monogram: monoFor(p),
-    logo: logoFor(p.id),
+    logo: logosFor(p.id),
     overview: p.overview || "",
     btw2025: btwNational(p.id),
     programTitle: prog.programTitle || p.program || null,
@@ -137,8 +138,10 @@ const payload = parties.map((p) => {
         <div class="compare-chips" id="compare-chips" role="group" aria-label="Parteien auswählen">
           {payload.map((p) => (
             <button type="button" class="compare-chip" data-party={p.id} aria-pressed="false">
-              <span class="party-logo party-logo--sm" aria-hidden="true">
-                {p.logo ? <img src={p.logo} alt="" loading="lazy" decoding="async" class="party-logo-img" /> : <span class="party-logo-text">{p.monogram}</span>}
+              <span class={"party-logo party-logo--sm" + (p.logo.length > 1 ? " party-logo--pair" : "")} aria-hidden="true">
+                {p.logo.length
+                  ? p.logo.map((file) => <img src={file} alt="" loading="lazy" decoding="async" class="party-logo-img" />)
+                  : <span class="party-logo-text">{p.monogram}</span>}
               </span>
               <span>{p.short || p.name}</span>
             </button>
@@ -225,8 +228,9 @@ const payload = parties.map((p) => {
     }
 
     function partyLogo(p, small) {
-      const cls = small ? 'party-logo party-logo--sm' : 'party-logo';
-      if (p.logo) return `<span class="${cls}" aria-hidden="true"><img src="${esc(p.logo)}" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>`;
+      const files = Array.isArray(p.logo) ? p.logo : [];
+      const cls = (small ? 'party-logo party-logo--sm' : 'party-logo') + (files.length > 1 ? ' party-logo--pair' : '');
+      if (files.length) return `<span class="${cls}" aria-hidden="true">${files.map((f) => `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" class="party-logo-img" />`).join('')}</span>`;
       return `<span class="${cls}" aria-hidden="true"><span class="party-logo-text">${esc(p.monogram)}</span></span>`;
     }
     function partyHead(p) {

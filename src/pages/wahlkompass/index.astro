@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
 import compassInfos from "../../data/compass-infos.json";
-import logos from "../../data/logos.json";
+import { logoFileMap } from "../../lib/party-logos.mjs";
 
 const allParties = compass.parties || [];
 const questions = Array.isArray(compass.questions) ? compass.questions : [];
@@ -59,9 +59,7 @@ const selectedByMode = {
   ausfuehrlich: balancedPick(questions, Math.min(75, questions.length))
 };
 
-const partyLogos = Object.fromEntries(
-  (logos || []).filter((l) => l.status === "ok" && l.file).map((l) => [l.id, l.file])
-);
+const partyLogos = logoFileMap();
 
 const payload = {
   parties: allParties,
@@ -101,13 +99,11 @@ const payload = {
       <div class="wk-mode-grid" role="radiogroup" aria-label="Wahlkompass-Umfang">
         {modes.map((m) => {
           const count = m.count || (selectedByMode[m.id]?.length ?? 0);
-          const minutes = m.id === 'kurz' ? 'ca. 5–8' : m.id === 'mittel' ? 'ca. 12–18' : 'ca. 18–25 Minuten';
+          const minutes = m.id === 'kurz' ? 'ca. 5 Minuten' : m.id === 'mittel' ? 'ca. 12 Minuten' : 'ca. 18 Minuten';
           return (
             <label class={"wk-mode-card" + (m.id === 'kurz' ? ' is-selected' : '')}>
               <input class="wk-mode-input" type="radio" name="wk_mode" value={m.id} checked={m.id === 'kurz'} />
-              <span class="wk-mode-check" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
+              <span class="wk-mode-radio" aria-hidden="true"></span>
               <span class="wk-mode-name">{m.label}</span>
               <span class="wk-mode-count">{count} Thesen</span>
               <span class="wk-mode-time">{minutes}</span>
@@ -261,8 +257,8 @@ const payload = {
     function pOutline(id){ return PARTY_OUTLINES[id] || ''; }
     function pStyle(id){ return '--bar-color:' + pColor(id) + (pOutline(id) ? ';--party-outline:' + pOutline(id) : ''); }
     function pMark(id,name){
-      const logo = partyLogos[id];
-      if (logo) return '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>';
+      const files = partyLogos[id] || [];
+      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map(f => '<img src="' + esc(f) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
       return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(partyMonos[id] || (name||"").slice(0,4).toUpperCase()) + '</span></span>';
     }
     function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
