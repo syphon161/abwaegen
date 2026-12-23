@@ -1,16 +1,18 @@
+// Offizielle RSS-Quellen. URLs am 2026-12-23 abgerufen und auf gültiges RSS geprüft.
+// Es werden nur Titel, Link und eine eigene Kurzfassung übernommen – keine Quelltexte.
 export const FEEDS = [
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', sourceLabel: 'Deutscher Bundestag - heute im Bundestag (hib)' },
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/aktuellethemen.rss', tag: 'Bundestag', sourceLabel: 'Deutscher Bundestag - Aktuelle Themen' },
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/pressemitteilungen.rss', tag: 'Bundestag', sourceLabel: 'Deutscher Bundestag - Pressemitteilungen' },
-  { url: 'https://www.tagesschau.de/xml/rss2', tag: 'tagesschau', sourceLabel: 'Tagesschau - Aktuelle Meldungen' },
-  { url: 'https://www.zdf.de/nachrichten/rss', tag: 'zdf', sourceLabel: 'ZDF - Nachrichten' },
-  { url: 'https://www.spiegel.de/rss/schwer-punkt', tag: 'spiegel', sourceLabel: 'Spiegel - Aktuelle Berichterstattung' },
-  // Offizielle Quell-Feeds (optional, ausgewogen)
-  { url: 'https://www.bundesregierung.de', tag: 'bundesregierung', sourceLabel: 'Bundesregierung', type: 'official' },
-  { url: 'https://www.bundesrat.de', tag: 'bundesrat', sourceLabel: 'Bundesrat', type: 'official' },
-  { url: 'https://www.bundesverfassungsgericht.de', tag: 'verfassungsgericht', sourceLabel: 'Bundesverfassungsgericht', type: 'official' },
-  { url: 'https://www.destatis.de', tag: 'destatis', sourceLabel: 'Statistisches Bundesamt', type: 'official' },
-  { url: 'https://www.bundesrechnungshof.de', tag: 'bundesrechnungshof', sourceLabel: 'Bundesrechnungshof', type: 'official' },
+  // Bundestag inkl. Tagesordnungen
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – heute im Bundestag (hib)' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/aktuellethemen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – Aktuelle Themen' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/pressemitteilungen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – Pressemitteilungen' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/tagesordnungen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – Tagesordnungen' },
+  // Bundesregierung
+  { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151242/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung – kompakt' },
+  { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung – Pressemitteilungen' },
+  // Bundesrat
+  { url: 'https://www.bundesrat.de/SiteGlobals/Functions/RSSFeed/RSSGenerator_top_plenumkompakt.xml', tag: 'Bundesrat', institution: 'bundesrat', sourceLabel: 'Bundesrat – Plenum kompakt' },
+  // tagesschau
+  { url: 'https://www.tagesschau.de/xml/rss2', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Aktuelle Meldungen' },
 ];
 
 export const AI_MODEL = '@cf/meta/llama-3.1-8b-instruct';
@@ -25,6 +27,18 @@ export const SYSTEM_PROMPT = [
   '- Maximal 3 kurze Sätze.',
   '- Deutsch.',
   '- Wenn der Quelltext zu wenig enthält: gib nur die sicher belegten Fakten aus dem Quelltext wieder.',
+].join('\n');
+
+export const DAILY_SUMMARY_SENTENCES = 5;
+export const DAILY_SUMMARY_PROMPT = [
+  'Du fasst die politischen Meldungen eines Tages neutral zusammen.',
+  'Strenge Regeln:',
+  `- Genau ${DAILY_SUMMARY_SENTENCES} kurze Sätze.`,
+  '- Nur Fakten aus den übergebenen Meldungen des Tages.',
+  '- Keine Zahlen erfinden; nenne Zahlen nur, wenn sie in den Meldungen stehen.',
+  '- Keine Namen oder Orte erfinden.',
+  '- Keine Wertung, keine Adjektive mit Bias.',
+  '- Deutsch.',
 ].join('\n');
 
 function decodeEntities(s = '') {
@@ -45,12 +59,15 @@ function pick(tag, xml) {
 
 export function parseRss(xml) {
   const items = [];
-  const parts = String(xml).split(/<item>/i).slice(1);
-  for (const part of parts) {
-    const block = part.split(/<\/item>/i)[0];
+  const blocks = String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi);
+  for (const match of blocks) {
+    const block = match[1];
     const title = pick('title', block);
-    const link = pick('link', block);
+    const link = pick('link', block) || pick('guid', block);
     const description = pick('description', block);
+    const categories = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)]
+      .map((c) => decodeEntities(c[1]))
+      .filter(Boolean);
     const pubDateRaw = pick('pubDate', block) || pick('dc:date', block);
     let date = '';
     if (pubDateRaw) {
@@ -58,16 +75,97 @@ export function parseRss(xml) {
       if (!Number.isNaN(d.getTime())) date = d.toISOString().slice(0, 10);
     }
     if (!date) {
-      const m = pubDateRaw.match(/(\d{4}-\d{2}-\d{2})/);
+      // Manche Feeds (z. B. Bundesrat) tragen das Datum nur im Titel: "18.12.2026 | …".
+      const m = String(pubDateRaw || title).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+      if (m) date = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    }
+    if (!date) {
+      const m = String(pubDateRaw || title).match(/(\d{4}-\d{2}-\d{2})/);
       if (m) date = m[1];
     }
-    items.push({ title, link, description, date });
+    items.push({ title, link, description, categories, date });
   }
   return items;
 }
 
 export function slug(s) {
   return String(s).toLowerCase().replace(/https?:\/\//, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+}
+
+const TRACKING_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'mc_cid', 'mc_eid'];
+
+// Vergleichbare URL: ohne Fragment, Tracking-Parameter und abschließenden Slash.
+export function canonicalUrl(url) {
+  try {
+    const u = new URL(String(url));
+    u.hash = '';
+    for (const p of TRACKING_PARAMS) u.searchParams.delete(p);
+    return u.toString().replace(/\/$/, '');
+  } catch {
+    return String(url || '').trim().replace(/\/$/, '');
+  }
+}
+
+// Vergleichbarer Titel: Datumspräfixe (z. B. "18.12.2026 | ") und Satzzeichen entfernt.
+export function normalizeTitle(title) {
+  return String(title || '')
+    .replace(/^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]\s*/, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Roh-Meldungen (vor der Zusammenfassung) deduplizieren: gleiche URL oder gleicher Titel.
+export function dedupeFeedItems(items) {
+  const byUrl = new Map();
+  const byTitle = new Map();
+  const out = [];
+  for (const item of items || []) {
+    const urlKey = canonicalUrl(item.link || '');
+    const titleKey = normalizeTitle(item.title);
+    const existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    if (existing) {
+      existing.categories = [...new Set([...(existing.categories || []), ...(item.categories || [])])];
+      if (String(item.date || '') > String(existing.date || '')) existing.date = item.date;
+      if (urlKey) byUrl.set(urlKey, existing);
+      if (titleKey) byTitle.set(titleKey, existing);
+      continue;
+    }
+    out.push(item);
+    if (urlKey) byUrl.set(urlKey, item);
+    if (titleKey) byTitle.set(titleKey, item);
+  }
+  return out;
+}
+
+// Fertige Brief-Einträge deduplizieren: gleiche URL oder gleicher Titel; Quellen werden zusammengeführt.
+export function dedupeEntries(entries) {
+  const byUrl = new Map();
+  const byTitle = new Map();
+  const out = [];
+  for (const entry of entries || []) {
+    const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
+    const titleKey = normalizeTitle(entry.title);
+    const existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    if (existing) {
+      existing.sources = existing.sources || [];
+      const seen = new Set(existing.sources.map((s) => canonicalUrl(s.url)));
+      for (const s of entry.sources || []) {
+        const key = canonicalUrl(s.url);
+        if (key && !seen.has(key)) { existing.sources.push(s); seen.add(key); }
+      }
+      existing.tags = [...new Set([...(existing.tags || []), ...(entry.tags || [])])];
+      if (String(entry.date || '') > String(existing.date || '')) existing.date = entry.date;
+      if (urlKey) byUrl.set(urlKey, existing);
+      if (titleKey) byTitle.set(titleKey, existing);
+      continue;
+    }
+    out.push(entry);
+    if (urlKey) byUrl.set(urlKey, entry);
+    if (titleKey) byTitle.set(titleKey, entry);
+  }
+  return out;
 }
 
 function splitSentences(text) {
@@ -143,6 +241,180 @@ export function summaryIsGrounded(summary, sourceText) {
   return { ok: true };
 }
 
+// Zahlwörter gelten wie Ziffern als Zahlen. "ein/eine" bleibt Artikel und wird nicht gezählt.
+const NUMBER_WORDS = ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'zwanzig', 'dreißig', 'hundert', 'tausend', 'million', 'millionen', 'milliarde', 'milliarden'];
+
+function normalizeNumberToken(raw) {
+  return String(raw).replace(/[.\s]/g, '').replace(',', '.');
+}
+
+// Zahlen-Token mit normalisiertem Wert, damit "1.000" und "1000" gleich zählen.
+export function extractNumberTokens(text) {
+  const tokens = [];
+  const s = String(text || '');
+  const digitRe = /\d{1,3}(?:[.\s]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+  let m;
+  while ((m = digitRe.exec(s)) !== null) {
+    tokens.push({ raw: m[0], kind: 'digit', value: normalizeNumberToken(m[0]) });
+  }
+  const wordRe = new RegExp(`\\b(${NUMBER_WORDS.join('|')})\\b`, 'gi');
+  while ((m = wordRe.exec(s)) !== null) {
+    tokens.push({ raw: m[0], kind: 'word', value: m[0].toLowerCase() });
+  }
+  return tokens;
+}
+
+// Jede Zahl im Text muss als exakt gleicher Zahlen-Token in der Quelle vorkommen.
+export function numbersAreGrounded(text, sourceText) {
+  const source = extractNumberTokens(sourceText);
+  const digits = new Set(source.filter((t) => t.kind === 'digit').map((t) => t.value));
+  const words = new Set(source.filter((t) => t.kind === 'word').map((t) => t.value));
+  for (const token of extractNumberTokens(text)) {
+    if (token.kind === 'digit' && !digits.has(token.value)) return { ok: false, number: token.raw };
+    if (token.kind === 'word' && !words.has(token.value)) return { ok: false, number: token.raw };
+  }
+  return { ok: true };
+}
+
+// Prüft, ob die Zusammenfassung längere Passagen wörtlich aus dem Quelltext übernimmt.
+export function hasCopiedSpan(summary, sourceText, minWords = 12) {
+  const s = normalizeForMatch(summary).toLowerCase();
+  const src = normalizeForMatch(sourceText).toLowerCase();
+  if (!s || !src) return false;
+  const words = s.split(/\s+/);
+  if (words.length < minWords) return s.length >= 60 && src.includes(s);
+  for (let i = 0; i + minWords <= words.length; i++) {
+    if (src.includes(words.slice(i, i + minWords).join(' '))) return true;
+  }
+  return false;
+}
+
+// Entfernt Listen-Nummerierung, Aufzählungszeichen und Markdown aus der KI-Antwort.
+function cleanSummaryText(text) {
+  return String(text || '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*(?:[-–•*]|\d{1,2}[.)])\s+/, ''))
+    .join(' ')
+    .replace(/^\s*(?:hier (?:ist|sind)[^:]*:|zusammenfassung[^:]*:)\s*/i, '')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const META_SENTENCE = /^(hier (?:ist|sind|folgt)|zusammenfassung\b|im folgenden\b|die (?:folgende|wichtigsten) )/i;
+
+// 5-Satz-Zusammenfassung: Sätze mit Zahlen, die nicht in den Tagesmeldungen stehen, werden verworfen.
+export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES) {
+  const list = items || [];
+  // Das Datum gehört zum Tageskontext (z. B. "23. Dezember"), nicht zu den erfundenen Zahlen.
+  const corpus = [list[0]?.date || '', ...list.map((it) => `${it.title || ''} ${it.summary || ''}`)].join(' ');
+  const kept = [];
+  const dropped = [];
+  const seen = new Set();
+  for (const sentence of splitSentences(text)) {
+    if (kept.length >= max) break;
+    if (META_SENTENCE.test(sentence)) { dropped.push({ sentence, reason: 'Meta-Satz' }); continue; }
+    const key = sentence.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    if (seen.has(key)) { dropped.push({ sentence, reason: 'Dopplung' }); continue; }
+    const check = numbersAreGrounded(sentence, corpus);
+    if (check.ok) { kept.push(sentence); seen.add(key); }
+    else dropped.push({ sentence, reason: `Zahl nicht in den Quellen: ${check.number}` });
+  }
+  return { kept, dropped };
+}
+
+export function rankEntries(entries) {
+  return (entries || []).slice().sort((a, b) =>
+    relevanceScore(b) - relevanceScore(a) ||
+    String(b.date || '').localeCompare(String(a.date || '')) ||
+    String(a.title || '').localeCompare(String(b.title || ''), 'de')
+  );
+}
+
+export function topEntries(entries, n = 3) {
+  return rankEntries(entries).slice(0, n);
+}
+
+// Pro Tag höchstens maxPerDay Einträge (nach Relevanz), damit ein Tag die Auswahl nicht dominiert.
+export function limitEntriesPerDay(entries, maxPerDay = 8) {
+  const counts = new Map();
+  const out = [];
+  for (const entry of rankEntries(entries)) {
+    const day = entry.date || '';
+    const n = counts.get(day) || 0;
+    if (n >= maxPerDay) continue;
+    counts.set(day, n + 1);
+    out.push(entry);
+  }
+  return out;
+}
+
+export function buildDailySummaryPrompt(items) {
+  const date = items?.[0]?.date || 'ohne Datum';
+  const lines = (items || []).map((it, i) => {
+    const source = it.sources?.[0]?.label || it.sourceLabel || '';
+    const summary = it.summary && it.summary !== it.title ? ` – ${it.summary}` : '';
+    return `${i + 1}. ${it.title || ''}${summary}${source ? ` (${source})` : ''}`;
+  });
+  return {
+    system: DAILY_SUMMARY_PROMPT,
+    user: `Meldungen des Tages (${date}):\n${lines.join('\n')}\n\nFasse ausschließlich diese Meldungen in ${DAILY_SUMMARY_SENTENCES} Sätzen zusammen.`,
+  };
+}
+
+// Ergebnis der Tageszusammenfassung: KI-Text (geprüft) oder drei Top-Titel als Ersatz.
+export function finalizeDailySummary(text, items) {
+  const list = items || [];
+  const date = list[0]?.date || new Date().toISOString().slice(0, 10);
+  const top = topEntries(list, 3).map((e) => ({ id: e.id, title: e.title, url: e.sources?.[0]?.url || '' }));
+  const fallback = {
+    date,
+    kind: 'top-titles',
+    ai: false,
+    label: 'Ohne KI – Top-Meldungen',
+    sentences: [],
+    dropped: [],
+    top,
+    text: top.map((t) => t.title).join(' · '),
+  };
+  if (!list.length) return { ...fallback, top: [], text: '' };
+
+  const { kept, dropped } = validateDailySummary(cleanSummaryText(text), list);
+  if (!kept.length) return { ...fallback, dropped };
+  return {
+    date,
+    kind: 'ai',
+    ai: true,
+    label: 'KI-Zusammenfassung',
+    model: AI_MODEL,
+    generatedAt: new Date().toISOString(),
+    sentences: kept,
+    dropped,
+    text: kept.join(' '),
+  };
+}
+
+// Workers-AI-Binding (Cloudflare Worker). GitHub Actions nutzt stattdessen die REST-Variante.
+export async function generateDailySummary(items, env = {}) {
+  if (!items?.length) return finalizeDailySummary('', items || []);
+  if (!env?.AI || typeof env.AI.run !== 'function') return finalizeDailySummary('', items);
+  const { system, user } = buildDailySummaryPrompt(items);
+  try {
+    const result = await env.AI.run(AI_MODEL, {
+      messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+      temperature: 0.2,
+      max_tokens: 480,
+    });
+    const text = typeof result?.response === 'string'
+      ? result.response
+      : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || ''));
+    return finalizeDailySummary(text, items);
+  } catch (e) {
+    console.warn('[brief] Tageszusammenfassung (Workers AI) fehlgeschlagen:', e?.message || e);
+    return finalizeDailySummary('', items);
+  }
+}
+
 function stripBiasPhrases(text) {
   let s = String(text || '');
   const patterns = [
@@ -167,15 +439,15 @@ function extractiveFallbackSummary(sourceText, maxSentences = 2) {
   return out.trim();
 }
 
-// Category priority: Beschlüsse > Abstimmungen > Gesetze > Regierungsentscheidungen > Gerichtsentscheidungen > Debatten
+// Relevanz: kleinere Zahl = wichtiger. Abstimmung/Beschluss vor Gesetz vor Regierung …
 const CATEGORY_PRIORITY = {
-  'abstimmung': 1,
-  'gesetz': 2,
-  'regierung': 3,
-  'gerichtsentscheidung': 4,
-  'debatte': 5,
-  'kleine-anfrage': 6,
-  'meldung': 7,
+  'abstimmung': 0,
+  'gesetz': 1,
+  'regierung': 2,
+  'debatte': 3,
+  'kleine-anfrage': 4,
+  'meldung': 5,
+  'termine': 6,
 };
 
 // New category for termine (appointments) - these go to "Termine der Woche"
@@ -195,9 +467,9 @@ function categoryDescription(category) {
   return descriptions[category] || '';
 }
 
-// Priority order for sorting: higher number = higher priority
+// Priority order for sorting: lower number = higher priority (0 ist gültig!)
 function categoryPriority(category) {
-  return CATEGORY_PRIORITY[category] || 999;
+  return CATEGORY_PRIORITY[category] ?? 999;
 }
 
 // Relevance filter: determines if an item should appear "Heute" or be bundled under "Termine der Woche"
@@ -229,30 +501,48 @@ function shouldAppearToday(category, title, description) {
 // Classification function: determines the category of a feed item
 function classifyCategory(title, description) {
   const t = `${title} ${description}`.toLowerCase();
-  
+
   // Check for termine first
   if (/termin|terminanhalt|bildtermine?/i.test(t)) {
     return CATEGORY_TERMINE;
   }
-  
+
   // Check for Kleine Anfrage
   if (/kleine anfrage/i.test(t)) return 'kleine-anfrage';
-  
-  // Check for abstimmung
-  if (/abstimm|namentlich|angenommen|abgelehnt|beschlossen/.test(t)) return 'abstimmung';
-  
+
+  // Abstimmung und Beschluss zuerst (vor Gesetz)
+  if (/abstimm|namentlich|angenommen|abgelehnt|beschlossen|beschluss/.test(t)) return 'abstimmung';
+
   // Check for gesetz
-  if (/gesetz|gesetzentwurf|verabschied|beschluss/.test(t)) return 'gesetz';
-  
-  // Check for regering
+  if (/gesetz|gesetzentwurf|verabschied/.test(t)) return 'gesetz';
+
+  // Check for regierung
   if (/regierung|bundeskabinett|minister|bundesregierung/.test(t)) return 'regierung';
-  
-  // Check for debatte
-  if (/debatte|plenum|beratung|erste lesung|zweite lesung|dritte lesung/.test(t)) return 'debatte';
-  
+
+  // Check for debatte (inkl. Tagesordnung/Plenarsitzung)
+  if (/debatte|plenum|plenar|beratung|erste lesung|zweite lesung|dritte lesung|tagesordnung|sitzung/.test(t)) return 'debatte';
+
   // Default to meldung
   return 'meldung';
 }
+
+// Relevanz-Score: ausdrückliche Signale (Abstimmung > Beschluss > Gesetz) vor Kategorie.
+const RELEVANCE_LADDER = [
+  { re: /\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i, score: 100 },
+  { re: /\bbeschluss|\bbeschlossen\b/i, score: 90 },
+  { re: /\bgesetz|\bgesetzentwurf|\bverabschiedet/i, score: 80 },
+];
+const RELEVANCE_BY_CATEGORY = { abstimmung: 95, gesetz: 75, regierung: 60, debatte: 50, 'kleine-anfrage': 30, meldung: 20, termine: 10 };
+
+export function relevanceScore(entry = {}) {
+  const text = `${entry.title || ''} ${entry.summary || ''}`;
+  let score = RELEVANCE_BY_CATEGORY[entry.category] ?? 20;
+  for (const step of RELEVANCE_LADDER) {
+    if (step.re.test(text)) score = Math.max(score, step.score);
+  }
+  return score;
+}
+
 
 // Priority order for sorting: higher number = higher priority
 // Priority order: Beschlüsse, Abstimmungen, Gesetze, Regierungsentscheidungen, Gerichtsentscheidungen, Debatten
@@ -292,9 +582,9 @@ function filterAndCategorizeItems(itemsBySource) {
   // Filter other items: only those that should appear today
   const todayItems = otherItems.filter(i => i.appearanceToday);
   
-  // Sort by category priority, then by date desc, then by title
+  // Sort by category priority (lower = more important), then by date desc, then by title
   todayItems.sort((a, b) => {
-    const catPriority = categoryPriority(b.category) - categoryPriority(a.category);
+    const catPriority = categoryPriority(a.category) - categoryPriority(b.category);
     if (catPriority !== 0) return catPriority;
     return String(b.date).localeCompare(String(a.date)) || String(a.title).localeCompare(String(b.title));
   });
@@ -372,7 +662,6 @@ function generateTermineSummary(item) {
 
 // Export all needed functions
 export {
-  CATEGORY_PRIORITY,
   categoryDescription,
   categoryPriority,
   MAX_ENTRIES_PER_DAY,
@@ -385,7 +674,7 @@ export {
   extractiveFallbackSummary,
 };
 
-// Summarization via Workers AI binding (env.AI) or extractive fallback
+// Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
 export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
   const result = await aiBinding.run(AI_MODEL, {
@@ -403,64 +692,71 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
 }
 
 export async function summarizeItem(item, feed, env = {}) {
-  const sourceText = normalizeForMatch(`${item.title || ''}. ${item.description || ''}`);
-  if (!sourceText || sourceText.length < 20) return { ok: false, reason: 'Quelltext zu kurz' };
+  const title = normalizeForMatch(item.title || '');
+  const sourceText = normalizeForMatch(`${title}. ${item.description || ''}`);
+  if (!title) return { ok: false, reason: 'Titel fehlt' };
 
-  let summary = null;
-  let mode = 'extractive-fallback';
+  let summary = '';
+  let mode = 'title-only';
+  let aiDraft = false;
+  let aiRejectReason = '';
 
   if (env?.AI && typeof env.AI.run === 'function') {
     try {
-      summary = await summarizeWithWorkersAi(env.AI, sourceText, item.title || '');
-      mode = 'workers-ai-binding';
+      const aiText = clampToSentences(stripBiasPhrases(await summarizeWithWorkersAi(env.AI, sourceText, title)), 3, 420);
+      const grounded = summaryIsGrounded(aiText, sourceText);
+      if (!aiText) aiRejectReason = 'Leere KI-Zusammenfassung';
+      else if (!grounded.ok) aiRejectReason = grounded.reason;
+      else if (hasCopiedSpan(aiText, sourceText)) aiRejectReason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
+      else {
+        summary = aiText;
+        mode = env.AI_MODE || 'workers-ai-binding';
+        aiDraft = true;
+      }
     } catch (e) {
-      console.warn('[brief] Workers AI binding fehlgeschlagen:', e?.message || e);
+      aiRejectReason = `Workers AI fehlgeschlagen: ${e?.message || e}`;
+      console.warn('[brief] Workers AI fehlgeschlagen:', e?.message || e);
     }
   }
 
   if (!summary) {
-    summary = extractiveFallbackSummary(sourceText, 3);
-    mode = 'extractive-fallback';
-  }
-
-  summary = clampToSentences(stripBiasPhrases(normalizeForMatch(summary)), 3);
-  if (!summary) return { ok: false, reason: 'Leere Zusammenfassung' };
-
-  const grounded = summaryIsGrounded(summary, sourceText);
-  if (!grounded.ok) {
-    if (mode !== 'extractive-fallback') {
-      const fallback = clampToSentences(extractiveFallbackSummary(sourceText, 3), 3);
-      const gf = summaryIsGrounded(fallback, sourceText);
-      if (fallback && gf.ok) { summary = fallback; mode = 'extractive-fallback-after-ai-reject'; }
-      else return { ok: false, reason: grounded.reason };
-    } else {
-      return { ok: false, reason: grounded.reason };
-    }
+    // Ohne (gültige) KI: nur den Titel übernehmen – keinen Quelltext kopieren.
+    summary = title;
+    mode = 'title-only';
+    aiDraft = false;
   }
 
   const date = item.date || new Date().toISOString().slice(0, 10);
   return {
     ok: true,
+    aiRejectReason: aiRejectReason || undefined,
     entry: {
-      id: `auto-${slug(item.link || item.title).slice(0, 60)}`,
+      id: `auto-${slug(item.link || title).slice(0, 60)}`,
       date,
-      title: item.title || 'Meldung',
+      title,
       summary,
-      why: 'Offizielle Parlamentsquelle. Zusammenfassung ist ein KI-Entwurf und muss mit der Originalmeldung geprüft werden.',
-      status: 'KI-Entwurf (quellenbasiert)',
+      status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : 'Ohne KI – nur Titel',
       lastChecked: date,
       sources: [{ label: feed.sourceLabel, url: item.link, date }],
-      tags: [feed.tag, 'Automatisch', 'KI-Entwurf'],
+      tags: [feed.tag, 'Automatisch', ...(aiDraft ? ['KI-Entwurf'] : [])],
       auto: true,
-      aiDraft: true,
+      aiDraft,
       aiMode: mode,
-    }
+      category: classifyCategory(title, item.description || ''),
+    },
   };
 }
 
 export async function fetchFeed(feed) {
-  const res = await fetch(feed.url, { headers: { 'accept': 'application/rss+xml, application/xml, text/xml, */*' } });
-  if (!res.ok) throw new Error(`Feed ${feed.url} failed: ${res.status}`);
+  const res = await fetch(feed.url, {
+    headers: {
+      'accept': 'application/rss+xml, application/xml, text/xml, */*',
+      'user-agent': 'abwaegen-brief/1.0 (+https://abwaegen.syphon161.workers.dev)',
+    },
+  });
+  if (!res.ok) throw new Error(`Feed ${feed.url} failed: HTTP ${res.status}`);
   const xml = await res.text();
-  return { feed, items: parseRss(xml) };
+  const items = parseRss(xml);
+  if (!items.length) throw new Error(`Feed ${feed.url} enthält keine RSS-Einträge`);
+  return { feed, items };
 }

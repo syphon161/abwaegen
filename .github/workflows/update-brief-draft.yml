@@ -1,8 +1,7 @@
 name: Update Brief Draft
 on:
+  # Nur manuell: kein GitHub-Zeitplan, um Doppelläufe mit dem Worker-Cron (0 0 * * *) zu vermeiden.
   workflow_dispatch:
-  schedule:
-    - cron: '0 0 * * 1-5'
 permissions:
   contents: read
 jobs:
