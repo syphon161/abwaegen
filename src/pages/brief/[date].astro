@@ -42,6 +42,31 @@ const catIcon = (c) => {
     </div>
   </section>
 
+  {day?.summary && (
+    <section class="content" aria-labelledby="tagesueberblick">
+      <div class="section-index"><span>Tagesüberblick</span><span>{day.summary.ai ? 'KI' : 'ohne KI'}</span></div>
+      <h2 class="section-heading" id="tagesueberblick">{day.summary.ai ? 'KI-Zusammenfassung des Tages' : 'Top-Meldungen des Tages'}</h2>
+      {day.summary.ai ? (
+        <>
+          <p>{day.summary.text}</p>
+          <p class="small muted">Automatisch erzeugt von Workers AI – ausschließlich aus den Meldungen dieses Tages. Jede Zahl wurde gegen die Quellen geprüft; Sätze mit nicht belegten Zahlen entfallen.</p>
+          {day.summary.dropped?.length ? (
+            <p class="small muted">{day.summary.dropped.length} {day.summary.dropped.length === 1 ? 'Satz wurde' : 'Sätze wurden'} wegen nicht belegter Zahlen verworfen.</p>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <p class="small muted">Kein Workers-AI-Schlüssel verfügbar – hier stehen die drei Top-Titel:</p>
+          <ol>
+            {(day.summary.top || []).map((t) => (
+              <li>{t.url ? <a class="inline" href={t.url}>{t.title}</a> : t.title}</li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
+  )}
+
   <section class="content">
     <div class="stack">
       {items.map((item) => (

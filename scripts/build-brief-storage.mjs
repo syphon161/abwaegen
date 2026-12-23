@@ -18,6 +18,7 @@ const DATA_FLAT = path.join(ROOT, 'data/brief.json');
 const DAY_DIR = path.join(ROOT, 'data/brief');
 const INDEX_PATH = path.join(DAY_DIR, 'index.json');
 const COMPAT_SRC = path.join(ROOT, 'src/data/brief.json');
+const SUMMARY_PATH = path.join(DAY_DIR, 'daily-summaries.json');
 
 const priority = { abstimmung: 0, gesetz: 1, regierung: 2, debatte: 3, 'kleine-anfrage': 4, meldung: 5 };
 
@@ -56,8 +57,21 @@ function loadFlat(){
   return items.filter(x => x && isIsoDate(x.date));
 }
 
+// KI-Tageszusammenfassungen (erzeugt von fetch-brief.mjs); ältere Tage bleiben erhalten.
+function loadDailySummaries(){
+  if(!fs.existsSync(SUMMARY_PATH)) return {};
+  try {
+    const raw = readJson(SUMMARY_PATH);
+    return raw && typeof raw.days === 'object' ? raw.days : {};
+  } catch (e) {
+    console.warn('[brief-storage] daily-summaries.json nicht lesbar:', e?.message || e);
+    return {};
+  }
+}
+
 async function main(){
   const items = loadFlat();
+  const summaries = loadDailySummaries();
   const byDate = new Map();
   for(const it of items){
     if(!byDate.has(it.date)) byDate.set(it.date, []);
@@ -94,13 +108,15 @@ async function main(){
     const dayTime = new Date(date+'T00:00:00Z').getTime();
     const full = dayTime >= cutoff;
     const storedItems = full ? dayItems : (top ? [condensedEntry(top)] : []);
+    const summary = summaries[date] || null;
     const dayObj = {
       meta: { date, count: dayItems.length, condensed: !full },
+      summary,
       top: top ? { id: top.id, title: top.title, category: top.category || 'meldung', what: top.what || top.summary || '', source: top.sources?.[0] ? {label: top.sources[0].label, url: top.sources[0].url, date: top.sources[0].date} : null } : null,
       items: storedItems
     };
     writeJson(path.join(DAY_DIR, `${date}.json`), dayObj);
-    index.days.push({ date, count: dayItems.length, condensed: !full, top: dayObj.top });
+    index.days.push({ date, count: dayItems.length, condensed: !full, top: dayObj.top, summary });
     compat.push(...storedItems);
   }
 
@@ -112,7 +128,7 @@ async function main(){
 
   // Sync src/data/ -> data/ for all shared data files
   try {
-    const syncDataImport = await import('./scripts/sync-data.mjs');
+    const syncDataImport = await import('./sync-data.mjs');
     if (syncDataImport.syncData) {
       await syncDataImport.syncData();
       console.log('[brief-storage] Synced src/data/ -> data/');

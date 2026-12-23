@@ -19,6 +19,8 @@ import sourcesData from './data/sources.json';
 
 const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";
+// Muss mit wrangler.toml [triggers] crons übereinstimmen (siehe scripts/check-worker-cron.mjs).
+const EXPECTED_CRON = "0 0 * * *";
 
 const SECURITY_HEADERS = {
   "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
@@ -376,10 +378,26 @@ export default {
     return withCacheAndSecurity(request, env);
   },
 
-  async scheduled(_event, env, ctx) {
+  async scheduled(event, env, ctx) {
+    const cron = event?.cron || "";
+    if (cron && cron !== EXPECTED_CRON) {
+      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet "${EXPECTED_CRON}") – GitHub-Workflow wird nicht ausgelöst.`);
+      return;
+    }
     ctx.waitUntil((async () => {
-      const result = await triggerGithubWorkflow(env);
-      console.log("scheduled data update trigger:", JSON.stringify(result));
+      try {
+        const result = await triggerGithubWorkflow(env);
+        if (result.ok) {
+          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Cron ${cron || EXPECTED_CRON})`);
+        } else if (result.skipped) {
+          console.error(`[cron] GitHub-Workflow NICHT ausgelöst: ${result.reason}`);
+        } else {
+          console.error(`[cron] GitHub-Workflow-Auslösung fehlgeschlagen: HTTP ${result.status || "?"} ${result.error || ""}`);
+        }
+      } catch (e) {
+        console.error("[cron] Unerwarteter Fehler beim Auslösen des GitHub-Workflows:", e?.stack || e?.message || e);
+        throw e;
+      }
     })());
   }
 };
