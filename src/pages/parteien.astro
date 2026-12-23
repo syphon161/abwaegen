@@ -82,38 +82,56 @@ const enriched = (parties||[]).map((p) => {
 const byName = (a,b) => a.name.localeCompare(b.name, 'de');
 const inBundestag = enriched.filter(p => p._bundestag).sort(byName);
 const others = enriched.filter(p => !p._bundestag).sort(byName);
+const filterCounts = {
+  all: enriched.length,
+  bundestag: inBundestag.length,
+  landtag: enriched.filter(p => p._landtag).length,
+  regierung: enriched.filter(p => p._regierung).length,
+};
 ---
 <Base title="Parteien - Abwägen" description="Parteien im gleichen Raster: Überblick, Programm nach Themen, Wahlergebnisse und Bilanz. Neutral und quellenbasiert." active="parteien">
-  <section class="page-hero">
-    <p class="kicker">Parteien</p>
-    <h1>Alle Parteien im gleichen Raster.</h1>
-    <p class="dek">Gleiche Felder, gleiche Reihenfolge, gleiche Darstellung. Keine Empfehlung, keine Rangfolge. Quellen und Lücken sind sichtbar.</p>
-    <div class="page-meta">
-      <span class="badge">{enriched.length} Parteien</span>
-      <span class="badge">Alphabetisch innerhalb der Gruppen</span>
-      <a class="action-primary" href="/vergleich/" style="margin-left:auto;">
-        Parteien vergleichen
-        <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
+  <section class="page-hero party-hero">
+    <div class="party-hero-head">
+      <h1 class="party-hero-title">Parteien</h1>
+      <div class="party-hero-meta">
+        <dl class="party-hero-stats">
+          <div class="party-hero-stat">
+            <dt>Parteien</dt>
+            <dd>{enriched.length}</dd>
+          </div>
+          <div class="party-hero-stat">
+            <dt>Im Bundestag</dt>
+            <dd>{filterCounts.bundestag}</dd>
+          </div>
+        </dl>
+        <a class="action-secondary" href="/vergleich/">
+          Vergleichen
+          <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="content" aria-labelledby="parteien-ueberblick">
     <div class="section-index"><span>Überblick</span><span>Suche und Filter</span></div>
     <h2 class="section-heading" id="parteien-ueberblick">Parteien finden</h2>
-    <div class="party-toolbar">
-      <label class="party-search">
-        <span>Suche</span>
-        <input id="party-search" class="map-select" type="search" placeholder="Name oder Kurzname …" autocomplete="off" />
+    <div class="party-controls">
+      <label class="party-search" for="party-search">
+        <span class="sr-only">Parteien durchsuchen</span>
+        <svg class="party-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="party-search" class="party-search-input" type="search" placeholder="Partei suchen …" autocomplete="off" />
       </label>
-      <div class="party-filters" aria-label="Filter">
-        <button type="button" class="chip-link party-filter is-active" data-party-filter="all" aria-pressed="true">Alle</button>
-        <button type="button" class="chip-link party-filter" data-party-filter="bundestag" aria-pressed="false">Im Bundestag</button>
-        <button type="button" class="chip-link party-filter" data-party-filter="landtag" aria-pressed="false">In Landtagen</button>
-        <button type="button" class="chip-link party-filter" data-party-filter="regierung" aria-pressed="false">In Regierung</button>
+      <div class="party-segmented" role="group" aria-label="Filter">
+        <button type="button" class="party-filter is-active" data-party-filter="all" aria-pressed="true">Alle <span class="party-filter-count"><span aria-hidden="true">·</span> {filterCounts.all}</span></button>
+        <button type="button" class="party-filter" data-party-filter="bundestag" aria-pressed="false">Im Bundestag <span class="party-filter-count"><span aria-hidden="true">·</span> {filterCounts.bundestag}</span></button>
+        <button type="button" class="party-filter" data-party-filter="landtag" aria-pressed="false">In Landtagen <span class="party-filter-count"><span aria-hidden="true">·</span> {filterCounts.landtag}</span></button>
+        <button type="button" class="party-filter" data-party-filter="regierung" aria-pressed="false">In Regierung <span class="party-filter-count"><span aria-hidden="true">·</span> {filterCounts.regierung}</span></button>
       </div>
-      <p class="small muted" id="party-count" aria-live="polite">{enriched.length} Parteien</p>
     </div>
+    <p class="party-count-line">
+      <span class="party-count-label">Angezeigt:</span>
+      <span class="party-count-value" id="party-count" aria-live="polite">{enriched.length}</span>
+    </p>
 
     <div class="party-group" data-party-group="bundestag">
       <div class="party-group-head">
@@ -206,7 +224,7 @@ const others = enriched.filter(p => !p._bundestag).sort(byName);
           var any = g.querySelectorAll('[data-party-card]:not([hidden])').length;
           g.hidden = any === 0;
         });
-        if(count) count.textContent = visible + ' Parteien';
+        if(count) count.textContent = String(visible);
         if(empty) empty.hidden = visible !== 0;
       }
       buttons.forEach(function(btn){
