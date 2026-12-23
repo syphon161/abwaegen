@@ -2,11 +2,11 @@
   "meta": {
     "kind": "programme-zusammenfassung",
     "status": "Statischer Auszug (ohne KI)",
-    "generatedAt": "2026-12-19",
+    "generatedAt": "2026-12-23",
     "sourceDir": "data/programme",
     "topicCount": 8,
     "partyCount": 15,
-    "note": "Automatisch extrahiert (kein KI-Lauf zur Laufzeit). Aussagen sind Auszüge aus offiziellen Programmtexten mit Seitenangabe; Finanzierung wird als Betrag genannt oder als \"nicht beziffert\" markiert. Fehlende Themen: \"Nicht behandelt\"."
+    "note": "Aus offiziellen Programm-PDFs extrahiert/verdichtet (kein KI-Lauf zur Laufzeit). Pro Partei/Thema 3-5 eigene Sätze mit konkreten Vorschlägen; jede Aussage mit Quellen-URL und Seitenangabe. Quellenart ist im sourceLabel gekennzeichnet. Themen ohne belastbaren Programmbeleg: \"Keine Position gefunden\"."
   },
   "topics": [
     {
@@ -51,26 +51,34 @@
       "programUrl": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
       "programFile": "data/programme/cdu-csu.pdf",
       "sourcePage": "https://www.grundsatzprogramm-cdu.de/",
-      "retrievedAt": "2026-12-19",
+      "retrievedAt": "2026-12-23",
       "topics": {
         "wirtschaft": {
           "label": "Wirtschaft & Arbeit",
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Der Standort Deutschland braucht eine attraktive Unternehmensteuer.",
-              "page": 57,
+              "text": "Die CDU/CSU will den \"Mittelstandsbauch\" im Einkommensteuertarif abbauen, den Tarif spürbar abflachen und die Einkommensgrenze für den Spitzensteuersatz deutlich anheben.",
+              "page": 56,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wettbewerbsfähige Steuern für Unternehmen ermöglichen höhere Löhne, mehr Beschäftigung und stärkeres Wachstum.",
+              "text": "Für Unternehmen fordert die CDU/CSU eine attraktive, rechtsformneutrale Unternehmensbesteuerung im internationalen Wettbewerb und lehnt eine Vermögensteuer ab.",
               "page": 57,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Überstunden bei Vollzeit sollen steuerfrei werden; eine Aktivrente soll Arbeit nach dem Rentenalter bis zu einem Betrag steuerfrei ermöglichen.",
+              "page": 57,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -80,7 +88,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -95,19 +103,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Unser Ziel ist es, die gemeinsamen europäischen Außengrenzen auch gemeinsam europäisch zu schützen.",
+              "text": "Die CDU/CSU will die gemeinsamen EU-Außengrenzen mit elektronischer Überwachung, baulichem und technischem Grenzschutz und einer ausgebauten Frontex-Grenzpolizei schützen.",
               "page": 25,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Durch einen funktionierenden Außengrenzschutz wollen wir Grenzkontrollen an den Binnengrenzen überflüssig machen.",
+              "text": "Asylanträge sollen nach dem Konzept der sicheren Drittstaaten nach Möglichkeit außerhalb Europas geprüft werden; bei positivem Ausgang soll Schutz im sicheren Drittstaat gewährt werden.",
               "page": 25,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Bis zu einem wirksamen EU-Außengrenzschutz sollen Binnengrenzkontrollen möglich bleiben und grundsätzlich mit Zurückweisungen von Personen verbunden werden, die schon in einem anderen Staat Aufnahme finden konnten.",
+              "page": 25,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -117,7 +133,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -132,19 +148,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Zusagen zur globalen Klimafinanzierung und zur Verantwortung in der internationalen Zusammenarbeit.",
-              "page": 65,
+              "text": "Die CDU/CSU setzt Klimaschutz über den EU-Emissionshandel mit wirksamem CO2-Preis sowie auf Investitionen, Forschung und technologieoffene Rahmenbedingungen.",
+              "page": 49,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Klimaanpassung sichert Lebensgrundlagen.",
-              "page": 65,
+              "text": "Für bezahlbare Energie will die CDU/CSU den Ausbau von Erneuerbaren, Netzen und Speichern beschleunigen, Planungs- und Genehmigungsverfahren verkürzen und die Stromsteuer auf das europäische Minimum senken.",
+              "page": 53,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die CDU/CSU will einen CO2-Grenzausgleich an den EU-Außengrenzen, um Carbon Leakage zu verhindern, und setzt auf Kreislaufwirtschaft, um Primärrohstoffverbrauch und Abhängigkeiten zu senken.",
+              "page": 50,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -154,7 +178,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -169,19 +193,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Ehe und Familie sind Keimzelle unserer Gesellschaft.",
-              "page": 36,
+              "text": "Die CDU/CSU will die gesetzliche Rente stabilisieren, die betriebliche und private Altersvorsorge stärken und die Generationengerechtigkeit bei der Finanzierung der Sozialversicherung wahren.",
+              "page": 59,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wir stehen zum Leitbild von Ehe und Familie.",
-              "page": 36,
+              "text": "Im Sozialstaat sollen Leistungen gebündelt, Rechtsvorschriften verständlicher und Datenabgleiche weitgehend automatisiert werden; beitragsbezogene und steuerfinanzierte Leistungen sollen klarer getrennt werden.",
+              "page": 59,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die CDU/CSU hält am Grundsatz \"Fördern und Fordern\" fest: Wer zumutbare Arbeit oder Qualifizierung ablehnt, soll geringere Leistungen erhalten.",
+              "page": 58,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -191,7 +223,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -206,19 +238,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Auch die zivile Verteidigung für den Spannungs- oder Verteidigungsfall muss wieder gestärkt werden.",
-              "page": 23,
+              "text": "Die CDU/CSU will Polizei, Justiz und Nachrichtendienste personell aufstocken, die digitale Einsatzfähigkeit der Polizei erhöhen und ein gemeinsames Lagebild von Bund und Ländern schaffen.",
+              "page": 20,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wir antworten mit schlagkräftigen, vernetzten Sicherheitsbehörden, einer funktionsfähigen Justiz und wirksamen Nachrichtendiensten.",
+              "text": "Zur Bekämpfung von Extremismus fordert die CDU/CSU einen 360-Grad-Blick auf Rechts- und Linksextremismus, Islamismus und auslandsbezogenen Extremismus sowie ein früheres Erkennen von Radikalisierung und Gefährdern.",
               "page": 23,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die CDU/CSU will einen Nationalen Sicherheitsrat im Bundeskanzleramt einrichten, um innere und äußere Sicherheit, Krisenprävention und strategische Vorausschau zu bündeln.",
+              "page": 23,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -228,7 +268,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -243,19 +283,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Unser Leitbild ist, eine funktionierende Stadt mit einem ausgeglichenen Miteinander von Leben, Wohnen, Arbeit, Bildung, Gesundheit, Kultur, Gastronomie und Begegnung.",
+              "text": "Die CDU/CSU will mehr bezahlbaren Wohnraum vor allem durch mehr Neubau und bessere Nutzung des Bestands schaffen und dafür Bauen sowie Sanieren erleichtern und günstiger machen.",
               "page": 71,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Es braucht mehr und bezahlbaren Wohnraum.",
+              "text": "Dafür sollen mehr Bauland bereitgestellt, Auflagen im Bauordnungsrecht reduziert und Genehmigungen schneller sowie vollständig digital abgewickelt werden.",
               "page": 71,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Enteignungen und Markteingriffe wie Mietendeckel lehnt die CDU/CSU ab; stattdessen sollen sozialer Wohnungsbau solide gefördert und das Wohngeld indexiert werden.",
+              "page": 71,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -265,7 +313,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -280,19 +328,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Wir verstehen die EU als starke supranationale Gemeinschaft souveräner Nationalstaaten.",
+              "text": "Die CDU/CSU will die EU als handlungsfähigen geopolitischen Akteur stärken, Entscheidungsverfahren vereinfachen und in der Außen- und Sicherheitspolitik stärker zu qualifizierten Mehrheitsentscheidungen übergehen.",
               "page": 32,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wir stehen für eine klare Ordnung der Kompetenzen zwischen der EU und ihren Mitgliedstaaten nach den Prinzipien der Solidarität und Subsidiarität sowie der Verhältnismäßigkeit.",
-              "page": 32,
+              "text": "Die EU soll sich auf Felder mit klarem Mehrwert konzentrieren und nationale Kompetenzen nach Subsidiarität achten; EU-Recht soll eins zu eins umgesetzt werden.",
+              "page": 31,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die CDU/CSU will eine europäische Sicherheitsarchitektur ausbauen, den europäischen Pfeiler in der NATO stärken und langfristig auf eine europäische Armee hinarbeiten.",
+              "page": 31,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -302,7 +358,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -317,19 +373,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Für Lehrer und Schüler muss die Schule ein sicherer Ort sein.",
-              "page": 48,
+              "text": "Die CDU/CSU will bundesweit verbindliche Qualitätsstandards und bessere Vergleichbarkeit im föderalen Bildungssystem, unter anderem durch stärkere Zusammenarbeit der Länder und eine Reform der Kultusministerkonferenz.",
+              "page": 46,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wir wollen die duale Ausbildung stärken.",
-              "page": 48,
+              "text": "Frühe Bildung soll gestärkt werden: Ein verpflichtender Sprachtest mit vier Jahren und verbindliche Förderung bei Bedarf sollen den Sprachstand vor dem Schulstart sichern.",
+              "page": 46,
               "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-              "sourceLabel": "Grundsatzprogramm der CDU Deutschlands",
-              "sourceDate": "2026-12-19",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die CDU/CSU will digitale Bildung ausbauen, digitale Lerninstrumente nutzen und zugleich Präsenzunterricht priorisieren; Schulen sollen als lernende Zukunftswerkstätten MINT- und Medienkompetenzen vermitteln.",
+              "page": 47,
+              "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
+              "sourceLabel": "CDU Grundsatzprogramm 2024 (Grundsatzprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -339,7 +403,7 @@
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
             "source": "https://www.cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
-            "sourceDate": "2026-12-19",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -359,31 +423,39 @@
     {
       "id": "spd",
       "name": "SPD",
-      "programTitle": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
+      "programTitle": "SPD Regierungsprogramm für die Bundestagswahl 2025 (Mehr für Dich. Besser für Deutschland.)",
       "programYear": 2025,
-      "programUrl": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-      "programFile": "data/programme/spd.pdf",
+      "programUrl": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+      "programFile": "data/programme/spd-2025.pdf",
       "sourcePage": "https://www.spd.de/bundestagswahl/programm",
-      "retrievedAt": "2026-12-19",
+      "retrievedAt": "2026-12-23",
       "topics": {
         "wirtschaft": {
           "label": "Wirtschaft & Arbeit",
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Viele Menschen machen sich Sorgen um die Wirtschaft.",
-              "page": 8,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Die SPD will den gesetzlichen Mindestlohn nach der europäischen Richtlinie auf mindestens 60 Prozent des mittleren Einkommens ausrichten und ihn spätestens ab 2026 auf 15 Euro anheben.",
+              "page": 23,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Manche Menschen fragen sich: Verliere ich meine Arbeit?",
+              "text": "Unternehmen sollen über einen \"Made in Germany\"-Investitionsbonus eine unbürokratische Steuerprämie von 10 Prozent auf Ausrüstungsinvestitionen in Maschinen und Geräte erhalten.",
               "page": 8,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Ein Deutschlandfonds mit 100 Milliarden Euro soll öffentliches und privates Kapital für Netze, Ladeinfrastruktur und Wohnungsbau mobilisieren, auch über finanzielle Transaktionen.",
+              "page": 8,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -392,8 +464,8 @@
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -405,16 +477,41 @@
         },
         "migration": {
           "label": "Migration & Integration",
-          "status": "Nicht behandelt",
-          "statements": [],
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Die SPD will das Fachkräfteeinwanderungsgesetz unbürokratisch weiterentwickeln, Qualifikationen schneller anerkennen und faire Anwerbeabkommen schließen, um Arbeitskräfte einfacher nach Deutschland zu holen.",
+              "page": 55,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Asylverfahren sollen durch Zentralisierung, Digitalisierung und bessere Ausstattung von Ausländerbehörden und BAMF innerhalb von sechs Monaten entschieden werden können.",
+              "page": 55,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die SPD will das Gemeinsame Europäische Asylsystem ab 2026 umsetzen, Grenzverfahren mit rechtsstaatlichen Standards sichern und eine solidarische EU-Verteilung erreichen; pauschale Zurückweisungen lehnt sie ab.",
+              "page": 55,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
           "note": "Im extrahierten Programmtext keine eindeutige Passage zum Thema gefunden.",
           "finance": {
             "status": "nicht beziffert",
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": null,
-            "sourceDate": null,
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine belegt bezifferte Finanzierungsangabe im extrahierten Programmauszug."
           },
           "machbarkeit": {
@@ -429,19 +526,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Unser Klima ändert sich.",
-              "page": 6,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Die SPD bekennt sich zu den deutschen und europäischen Klimazielen auf dem 1,5-Grad-Pfad und will den europäischen Green Deal umsetzen, ohne beschlossene Klimagesetze abzuschwächen.",
+              "page": 33,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Deshalb müssen wir viel für das Klima tun.",
-              "page": 6,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Der nationale CO2-Preis soll 2025 bei 55 Euro und 2026 bei höchstens 65 Euro je Tonne liegen; ab 2027 sollen europäische und nationale Maßnahmen wie ein Klimageld Überforderung verhindern.",
+              "page": 33,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Kommunen sollen bei der klimaneutralen Wärmeplanung durch Fördermittel und technische Unterstützung gestärkt werden, damit der Ausbau klimaneutraler Wärmenetze als gemeinschaftliche Lösung vorankommt.",
+              "page": 33,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -450,8 +555,8 @@
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -466,11 +571,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "SPD heißt: Sozialdemokratische Partei Deutschlands.",
-              "page": 2,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Die SPD will das Rentenniveau dauerhaft bei mindestens 48 Prozent sichern und hält am abschlagsfreien Renteneintritt nach 45 Beitragsjahren fest; eine Anhebung der Regelaltersgrenze lehnt sie ab.",
+              "page": 25,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Das Bürgergeld soll über stärkere aktive Arbeitsmarktpolitik, einen ausgeweiteten Passiv-Aktiv-Transfer und ausreichend ausgestattete Jobcenter mehr auf Qualifizierung und Vermittlung ausgerichtet werden.",
+              "page": 14,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Zur Entlastung bei Lebenshaltungskosten will die SPD den ermäßigten Mehrwertsteuersatz für Lebensmittel von 7 auf 5 Prozent senken und die Preistransparenz im Lebensmittelmarkt stärken.",
+              "page": 24,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -479,8 +600,8 @@
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -495,11 +616,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Wir helfen der Ukraine. Wir kämpfen gegen Gewalt.",
-              "page": 13,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Die SPD will den Personalaufbau bei Polizei- und Sicherheitsbehörden fortsetzen, das Pensionsalter im Polizeivollzugsdienst des Bundes bei 62 Jahren halten und die Ausstattung der Bundespolizei modernisieren.",
+              "page": 42,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Ein modernes Bundespolizeigesetz soll klare Befugnisse für heutige Bedrohungslagen schaffen; zudem sollen Polizei und Justiz gemeinsam mit den Ländern personell und materiell gestärkt werden.",
+              "page": 43,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Für den Kampf gegen organisierte Kriminalität und Cybercrime will die SPD Sicherheitsbehörden zu automatisierten, rechtsstaatlich geregelten KI-Datenanalysen befähigen.",
+              "page": 43,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -508,8 +645,8 @@
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -521,15 +658,40 @@
         },
         "wohnen": {
           "label": "Wohnen & Bauen",
-          "status": "Nicht behandelt",
-          "statements": [],
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Die SPD will die Mietpreisbremse unbefristet verlängern, auch auf Wohnungen anwenden, die bis 2019 bezogen wurden, und Umgehungen etwa durch möblierte oder befristete Angebote schließen.",
+              "page": 20,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "In angespannten Märkten sollen Mieten höchstens um 6 Prozent in drei Jahren bis zur ortsüblichen Vergleichsmiete steigen; Mietwucher und Umwandlung in Eigentumswohnungen sollen begrenzt werden.",
+              "page": 21,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Investitionen in den sozialen Wohnungsbau sollen verstetigt, Genossenschaften über den Deutschlandfonds mit Eigenkapital gestärkt und die Wohngemeinnützigkeit ausgebaut werden.",
+              "page": 21,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
           "finance": {
             "status": "nicht beziffert",
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -545,19 +707,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Wir helfen der Ukraine. Wir kämpfen gegen Gewalt.",
-              "page": 13,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Die SPD will die Verteidigungsausgaben nachhaltig bei mindestens zwei Prozent des Bruttoinlandsprodukts halten und die Bundeswehr für Bündnis- und Landesverteidigung modernisieren.",
+              "page": 57,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wir brauchen ein starkes Europa. Wir müssen das Klima gemeinsam schützen.",
-              "page": 13,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Für die Personalstärkung der Bundeswehr plant die SPD einen neuen, flexibel auf Freiwilligkeit basierenden Wehrdienst und will die Grundlagen für eine Wehrerfassung schaffen.",
+              "page": 58,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die SPD unterstützt die Ukraine diplomatisch, finanziell, humanitär und militärisch so lange wie nötig, lehnt aber einen Diktatfrieden sowie deutsche Taurus-Lieferungen ab und setzt auf Verhandlungen auf Augenhöhe.",
+              "page": 58,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -566,8 +736,8 @@
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
@@ -582,19 +752,27 @@
           "status": "Aus Programm extrahiert",
           "statements": [
             {
-              "text": "Wir machen viel für Schulen und Kitas.",
-              "page": 5,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Die SPD will mit einer verbindlichen Fachkräfteoffensive für Kitas und Schulen mehr Ausbildungskapazitäten, bessere Arbeitsbedingungen und multiprofessionelle Teams schaffen.",
+              "page": 15,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             },
             {
-              "text": "Wir von der SPD sagen: Wir brauchen viel Leichte Sprache. Es muss jeden Antrag im Internet geben. Viele Menschen wollen Anträge über das Internet senden.",
-              "page": 7,
-              "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-              "sourceLabel": "Regierungsprogramm der SPD: Mehr für dich. Besser für Deutschland. (Bundestagswahl 2025)",
-              "sourceDate": "2026-12-19",
+              "text": "Der Rechtsanspruch auf Ganztagsbetreuung im Grundschulalter soll verlässlich umgesetzt, das Startchancenprogramm ausgebaut und der Digitalpakt Schule fortgesetzt und weiterentwickelt werden.",
+              "page": 15,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Die SPD will das BAföG reformieren, die Förderung regelmäßiger an steigende Lebenshaltungskosten anpassen, mehr Studierende einbeziehen und Bearbeitungszeiten digital verkürzen.",
+              "page": 16,
+              "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+              "sourceLabel": "SPD Regierungsprogramm BTW 2025 (Wahlprogramm, PDF)",
+              "sourceDate": "2026-12-23",
               "financing": "nicht beziffert"
             }
           ],
@@ -603,8 +781,8 @@
             "amount": null,
             "timeframe": null,
             "counterfinancing": "Nicht im Programm ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt)",
-            "source": "https://www.spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
-            "sourceDate": "2026-12-19",
+            "source": "https://www.spd.de/fileadmin/Dokumente/Beschluesse/Programm/SPD_Programm_bf.pdf",
+            "sourceDate": "2026-12-23",
             "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
           },
           "machbarkeit": {
