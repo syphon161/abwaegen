@@ -1215,3 +1215,170 @@ img,svg{border-radius:0}
 .compass-result-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
 .compass-result-bar.is-unreliable span{opacity:.45}
 
+/* === Footer === */
+.site-footer{
+  margin-top:var(--space-8);
+  padding-top:var(--space-7) !important;
+  padding-bottom:var(--space-5) !important;
+  border-top:1px solid var(--color-border) !important;
+}
+.footer-top{
+  display:grid;
+  grid-template-columns:minmax(230px, 280px) minmax(0, 1fr);
+  gap:clamp(28px, 5vw, 64px);
+  align-items:start;
+}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:none}
+.footer-brand .brand-lockup{margin-bottom:2px}
+.footer-brand .brand-wordmark img{height:36px}
+.footer-mission{
+  margin:0;
+  max-width:30ch;
+  color:var(--color-text);
+  font-family:var(--font-serif);
+  font-size:1.08rem;
+  line-height:1.5;
+}
+.footer-tagline{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  color:var(--color-text-muted);
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.6;
+  text-transform:uppercase;
+}
+.footer-tagline::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--color-primary)}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px, 3vw, 36px)}
+.footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+.footer-head{margin:0 0 8px;color:var(--color-text);font-size:.68rem;font-weight:700;letter-spacing:.14em;line-height:1.4;text-transform:uppercase}
+.footer-col a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:2px 0;
+  color:var(--color-text-muted);
+  font-size:.86rem;
+  line-height:1.4;
+  text-decoration:none;
+  transition:color .15s ease;
+}
+.footer-col a::before{content:none}
+.footer-col a:hover,
+.footer-col a:focus-visible{color:var(--color-text);text-decoration:none}
+.footer-col a[target="_blank"]::after{content:"↗";margin-left:5px;font-size:.82em;opacity:.6}
+.footer-bottom{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 24px;
+  margin-top:var(--space-6);
+  padding-top:var(--space-4);
+  border-top:1px solid var(--color-border);
+}
+.footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;color:var(--color-text-muted);font-size:.72rem;line-height:1.6}
+.footer-copyright{white-space:nowrap;font-weight:600;color:var(--color-text-soft)}
+.footer-status{display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
+.footer-status-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--color-ok);box-shadow:0 0 0 3px color-mix(in srgb, var(--color-ok) 16%, transparent)}
+@media (max-width:900px){
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+  .footer-brand .brand-wordmark img{height:32px}
+  .site-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important}
+}
+@media (max-width:560px){
+  .footer-mission{font-size:1rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:360px){
+  .footer-cols{grid-template-columns:1fr}
+}
+
+/* === Mobile Feinschliff: Touch, Safe Areas, Lesbarkeit ===
+   Ergänzt die bestehenden Breakpoints, ohne das Desktop-Layout zu verändern. */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+/* Dynamische Viewport-Höhe: Browserleisten ein-/ausblenden nicht mit 100vh kollidieren */
+.term-hint-pop{max-height:calc(100dvh - 24px)}
+.map-panel{max-height:calc(100dvh - 100px)}
+/* Präzise Taps ohne 300ms-Verzögerung und ohne Doppeltipp-Zoom (Pinch bleibt) */
+a,button,summary,label,[role="button"]{touch-action:manipulation}
+/* Offene Menüs/Dialoge scrollen nicht die Seite dahinter mit */
+.primary-nav,.more-menu,.lang-menu,.search-results{overscroll-behavior:contain}
+
+@media (max-width:900px){
+  /* Anker-Sprünge landen nicht unter dem klebenden Header */
+  html{scroll-padding-top:84px}
+
+  /* Safe Areas: Notch im Querformat, Home-Indikator unten */
+  .site-top{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .mobile-tabbar{
+    padding-left:calc(6px + env(safe-area-inset-left));
+    padding-right:calc(6px + env(safe-area-inset-right));
+    padding-bottom:calc(6px + env(safe-area-inset-bottom));
+  }
+  .primary-nav.open{
+    padding-left:calc(20px + env(safe-area-inset-left)) !important;
+    padding-right:calc(20px + env(safe-area-inset-right)) !important;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  .more-menu{
+    padding-left:calc(16px + env(safe-area-inset-left));
+    padding-right:calc(16px + env(safe-area-inset-right));
+    max-height:min(84dvh,680px);
+  }
+  .settings-popover{max-height:min(82dvh,780px)}
+
+  /* Tab-Leiste: Labels passen auch bei 320px ohne Abschneiden */
+  .mobile-tab{font-size:clamp(.5rem,2.45vw,.64rem);letter-spacing:0;padding-left:1px;padding-right:1px}
+
+  /* iOS zoomt bei Eingabefeldern unter 16px automatisch hinein */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="file"]),
+  select,
+  textarea{font-size:16px}
+
+  /* Tabellen: dichter auf kleinen Screens, seitliches Scrollen bleibt im Kasten */
+  .table-wrap,.compare-wrap{overscroll-behavior-x:contain;scrollbar-width:thin}
+  .table-wrap th,.table-wrap td{padding:10px 12px}
+
+  /* Suchtreffer: kompakte Zeile statt gestapelter Spalte; Titel läuft nicht aus dem Dialog */
+  .search-link{flex-direction:row;align-items:center;width:100%}
+  .search-item-main{min-width:0}
+  .search-item-title,.search-item-desc{max-width:100%}
+}
+
+@media (max-width:560px){
+  /* Suche bildschirmfüllend statt schwebender Kasten */
+  .search-dialog{
+    width:100%;max-width:none;
+    height:100dvh;max-height:100dvh;
+    margin:0;border:0;border-radius:0;
+  }
+  .search-dialog-inner{padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+  .search-input-wrap{min-height:52px}
+  .search-close{width:44px;min-width:44px;height:44px}
+}
+
+/* Querformat auf dem Telefon: kompakte Kopf- und Tab-Leiste */
+@media (max-width:900px) and (orientation:landscape) and (max-height:480px){
+  .masthead{padding-top:8px !important;padding-bottom:8px !important}
+  .mobile-tabbar{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+  .mobile-tab{min-height:44px;padding-top:4px;padding-bottom:3px;gap:2px}
+  .mobile-tab .tab-icon{width:18px;height:18px}
+  body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+}
+
+/* Touch-Geräte: 44px-Trefferflächen, ohne das Layout aufzublähen */
+@media (pointer:coarse){
+  .mast-tools .icon-btn{width:44px;min-width:44px;height:44px}
+  .term-hint-btn::after{inset:-13px}
+  .breadcrumbs a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px}
+  .footer-cite{display:inline-flex;align-items:center;min-height:44px}
+}
+
