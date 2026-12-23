@@ -1,171 +1,112 @@
-# Abwägen
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-wordmark-dark.svg">
+    <img src="public/brand/logo-wordmark.svg" alt="Abwägen" width="320">
+  </picture>
+</p>
 
-**Unabhängige, quellenbasierte Informationen zur Politik in Deutschland – ohne Werbung, ohne Tracking.**
+<p align="center">
+  <strong>Politik verstehen. Selbst entscheiden.</strong><br>
+  Unabhängige, quellenbasierte Informationen zur Politik in Deutschland – ohne Werbung, ohne Tracking.
+</p>
 
-> Jede Aussage mit Quelle und Datum. Alle Parteien nach denselben Regeln. Lücken werden gezeigt, nicht gefüllt.
+<p align="center">
+  <a href="https://abwaegen.syphon161.workers.dev"><b>Website</b></a> ·
+  <a href="docs/ARCHITECTURE.md">Dokumentation</a> ·
+  <a href="https://github.com/syphon161/abwaegen/issues">Ideen &amp; Fehler</a> ·
+  <a href="CITATION.cff">Zitieren</a>
+</p>
 
-Abwägen ist eine öffentlich verfügbare Politik-Website und ein offenes Datenprojekt: Wahlen und Termine, Parteien und Programme, Pro-und-Contra-Argumente, ein Wahlkompass und ein täglicher Nachrichtenüberblick – durchgehend belegt oder sichtbar als Lücke markiert.
+---
 
-- **Website:** <https://abwaegen.syphon161.workers.dev>
-- **Repository:** <https://github.com/syphon161/abwaegen>
-- **Korrekturen:** Seite `/korrekturen/` auf der Website oder ein Issue im Repository
+**Abwägen** ist eine öffentliche Politik-Website und ein offenes Datenprojekt: Wahlen und Termine, Parteien und Programme, Pro-und-Contra-Argumente, ein Wahlkompass und ein täglicher Nachrichtenüberblick – durchgehend belegt oder sichtbar als Lücke markiert.
 
-## Leitgedanken
+> **Die drei Regeln**
+> 1. Jede Aussage mit Quelle und Datum – sonst steht dort „keine Angabe“.
+> 2. Alle Parteien nach denselben Regeln und im selben Umfang.
+> 3. Lücken werden gezeigt, nicht weggeraten.
 
-1. **Belegen statt behaupten.** Jede inhaltliche Aussage trägt eine Quell-URL und ein Datum. Fehlt eine belastbare Quelle, steht dort „keine Angabe“ – geraten wird nie.
-2. **Gleichbehandlung.** Alle Parteien, Programme und Argumente werden im selben Schema, mit gleichem Umfang und gleicher Darstellungslogik behandelt. Die Reihenfolge ist neutral (in der Regel alphabetisch); Parteifarben erscheinen ausschließlich in Datenvisualisierungen.
-3. **Ruhe statt Manipulation.** Kein Tracking, keine Werbung, keine Wahlempfehlung und keine externen Requests beim Laden der Seiten.
-4. **Prüfbar statt vertrauenswürdig.** Daten, Regeln und Entscheidungen liegen offen im Repository und werden automatisiert geprüft.
+## Was die Seite bietet
 
-## Was die Website bietet
-
-- **Wahlen & Termine** – kommende und vergangene Wahlen, amtliche Ergebnisse, Termine der Landtagswahlen.
-- **Parteien & Programme** – Profile, Positionen, Programme und Finanzierung.
-- **Argumente** – Pro und Contra zu Streitfragen, jeweils mit Belegen.
-- **Wahlkompass & Swiper** – interaktive Orientierung ohne Wahlempfehlung.
-- **Aussagen-Check & Versprechen-Tracker** – was Parteien gesagt und umgesetzt haben.
-- **Glossar & Daily Brief** – Begriffserklärungen und die tägliche Nachrichtenübersicht.
+- 🗳️ **Wahlen & Termine** – kommende und vergangene Wahlen, amtliche Ergebnisse, Landtagswahl-Termine
+- 🏛️ **Parteien & Programme** – Profile, Positionen, Programme und Finanzierung
+- ⚖️ **Argumente** – Pro und Contra zu Streitfragen, jeweils mit Belegen
+- 🧭 **Wahlkompass & Swiper** – interaktive Orientierung ohne Wahlempfehlung
+- ✅ **Aussagen-Check & Versprechen-Tracker** – was Parteien gesagt und umgesetzt haben
+- 📰 **Glossar & Daily Brief** – Begriffe einfach erklärt, täglich das Wichtigste
 
 ## Schnellstart
 
-Voraussetzungen: **Node.js ≥ 22** und **npm**.
+Voraussetzung: Node.js ≥ 22 und npm.
 
 ```bash
-npm install      # Abhängigkeiten
-npm run dev      # lokaler Dev-Server (Astro)
-npm run build    # vollständiger Build inkl. Checks und dist-Optimierung
-npm test         # Daten-, Encoding-, Kontrast-, Locale- und Sync-Checks
+npm install
+npm run dev     # lokal entwickeln
+npm run build   # vollständiger Build inkl. aller Checks
+npm test        # Daten- und Qualitätsprüfungen
 ```
 
-- Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1 npm run build`.
-- Vor dem ersten Push: `npm run hooks:install`. Der Pre-Push-Hook führt `npm run build` und `npm test` aus und blockiert den Push bei Exit-Code ungleich 0.
+Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen. Vor dem ersten Push `npm run hooks:install` – der Pre-Push-Hook prüft Build und Tests.
 
 ## Technik
 
-- **Astro 7** mit statischem Output (`output: 'static'`), **Tailwind CSS 4**, TypeScript und Zod für die Datenvalidierung.
-- **Keine Drittverbindungen beim Laden:** Schriften und Icons liegen lokal, es gibt weder Tracking noch Werbung.
-- **Deployment:** Der Cloudflare Worker (`src/worker.js`) liefert `dist/` aus und setzt Cache-/Security-Header; die Konfiguration (inklusive täglichem Cron-Trigger) steht in `wrangler.toml`.
-- **Sprachen:** Deutsch ist maßgeblich. Übersetzungen liegen unter `src/pages/<lang>/` für `en`, `fr`, `tr`, `es`, `it`, `pl` und `pt`.
+- **Astro 7** mit statischem HTML, **Tailwind CSS 4**, TypeScript und Zod
+- **Cloudflare Worker** liefert `dist/` aus (`wrangler.toml`), inklusive täglichem Cron
+- **Keine Drittverbindungen beim Laden** – Schriften und Icons lokal, kein Tracking
+- **Sprachen:** Deutsch ist maßgeblich, Übersetzungen für `en`, `fr`, `tr`, `es`, `it`, `pl`, `pt`
 
-## Projektstruktur
+## Mitmachen
 
-| Pfad | Inhalt |
-|---|---|
-| `src/pages/` | Seiten (Deutsch im Root, Sprachvarianten unter `en/`, `fr/`, `tr/`, `es/`, `it/`, `pl/`, `pt/`) |
-| `src/components/` | Wiederverwendbare Astro-Komponenten |
-| `src/layouts/` | Globales Layout (`Base.astro` mit Navigation, Footer, Metadaten) |
-| `src/lib/` | Gemeinsame Logik (u. a. Compass-Score, Brief-Core, Locale-Routen) |
-| `src/scripts/` | Clientseitige Skripte (Theme, Suche, Teilen, Glossar-Autolink) |
-| `src/styles.css` | Design-Tokens und globales Styling |
-| `src/data/` | **Autoritative Datenquelle** für alle Seiten |
-| `data/` | Spiegel von `src/data/` plus generierte Artefakte (Brief-Tagesdateien, Programm-Zusammenfassungen) |
-| `scripts/` | Datenaufbereitung, Prüfungen, Generatoren |
-| `public/` | Statische Assets (Fonts, Icons, Marken-Logos, Manifest, Service-Worker) |
-| `src/worker.js` | Cloudflare Worker: liefert `dist/` aus, optional `/api/argument-check` |
-| `docs/` | Interne Dokumentation (Architektur, Daten, Design, Release u. a.) |
+- Fehler gefunden? Die Seite `/korrekturen/` erklärt den Ablauf, oder direkt ein [Issue](https://github.com/syphon161/abwaegen/issues) öffnen.
+- Wie Inhalte entstehen: `/regeln/` · `/methodik/` · `/neutralitaet/` · `/charta/`
+- Neue Partei aufnehmen: [`docs/NEW_PARTY.md`](docs/NEW_PARTY.md)
+- Arbeitsregeln für Beiträge (auch für KI-Agenten): [`AGENTS.md`](AGENTS.md)
 
-## Wichtige Skripte
+## Zitieren
 
-### Entwickeln und prüfen
+Wenn du das Projekt als Quelle nutzt, zitiere es bitte über [`CITATION.cff`](CITATION.cff). Dort ist das Projekt als MIT-lizenziert angegeben – eine separate `LICENSE`-Datei liegt derzeit nicht im Repository.
 
-| Befehl | Zweck |
-|---|---|
-| `npm run dev` | Lokaler Dev-Server (Astro) |
-| `npm run preview` | Gebaute Seite lokal ansehen |
-| `npm run build` | Datenvalidierung, KI-Summary-Check, Neutralitätsreport, Wahltermin-Check, Astro-Build, OG/Sitemap/Search/RSS, externer Link-Check, Dist-Optimierung |
-| `npm test` | Datenvalidierung, Encoding, Compass- und Argument-Check-Tests, WCAG-Kontrast, Locale-Parität, Sync-Validierung |
-| `npm run lint` | Neutralitäts-Lint |
-| `npm run check:ki` | KI-Zusammenfassungen prüfen (Bias-Wörter, Quellen, Seitenangaben) |
-| `npm run check:links:internal` | Interne Links im Build prüfen |
-| `npm run check:locale` | Sprachstatus gegen `i18n-status.json` prüfen |
-| `npm run check:headings` | Heading-Hierarchie prüfen |
-| `npm run check:contrast` | WCAG-Kontrast prüfen |
-| `npm run check:cron` | Worker-Cron-Konfiguration prüfen |
-| `npm run test:snapshot` | Startseiten-Snapshot |
-| `npm run hooks:install` | Git-Hooks installieren (Pre-Push: Build + Tests) |
-| `npm run audit:security` | Sicherheits-Audit |
+<details>
+<summary><b>Für Entwickler:innen: alle Skripte, Updates, Konfiguration und Datenquellen</b></summary>
 
-### Daten aktualisieren und pflegen
+### Projektstruktur
 
-| Befehl | Zweck |
-|---|---|
-| `npm run update:wahlen` | Wahltermine aktualisieren |
-| `npm run fetch:brief` | Daily Brief holen und aufbereiten |
-| `npm run update:taten` | Namentliche Abstimmungen aktualisieren |
-| `npm run summarize:programme` | Programm-Zusammenfassungen erzeugen |
-| `npm run clean:programme` | Programm-Zusammenfassungen bereinigen |
-| `npm run check:sources` | Quellen aufbereiten und prüfen |
-| `npm run check:elections` | Wahltermine prüfen |
-| `npm run report:neutrality` | Neutralitätsreport erzeugen |
-| `npm run screenshots` | Screenshots erzeugen |
+`src/pages/` Seiten · `src/components/` Komponenten · `src/layouts/` Layout · `src/lib/` Logik · `src/data/` **autoritative Daten** · `data/` Spiegel + generierte Artefakte · `scripts/` Prüfungen & Generatoren · `public/` Assets · `docs/` interne Dokumentation
 
-## Daten und Quellen
+### Alle Skripte
 
-- `src/data/` ist die maßgebliche Quelle; `data/` wird daraus gespiegelt. Details: [`docs/DATA.md`](docs/DATA.md).
-- Politische Fakten und Wahltermine stammen aus Repo-Daten oder offiziellen Quellen (Bundeswahlleiterin, Landeswahlleiter, Bundestag). Fehlt eine Quelle, wird die Lücke markiert statt geraten.
-- `node scripts/sync-data.mjs` synchronisiert `src/data/` nach `data/`; `node scripts/validate-sync.mjs` prüft die Übereinstimmung. Die Prüfung läuft auch in `npm test` mit.
+- **Entwickeln:** `dev` · `preview` · `build` · `test`
+- **Prüfen:** `lint` · `check:ki` · `check:links:internal` · `check:locale` · `check:headings` · `check:contrast` · `check:cron` · `test:snapshot` · `audit:security`
+- **Daten pflegen:** `update:wahlen` · `fetch:brief` · `update:taten` · `summarize:programme` · `clean:programme` · `check:sources` · `check:elections` · `report:neutrality` · `screenshots`
+- **Setup:** `hooks:install`
 
-### Datenquellen für Abstimmungen
+### Automatische Updates
 
-- **abgeordnetenwatch.de API v2** (offen, kostenlos, kein API-Key): <https://www.abgeordnetenwatch.de/api/v2> – Lizenz-Meta laut API: CC0 1.0. Genutzt für namentliche Abstimmungen (Polls/Votes), z. B. Bundestag 21. Wahlperiode.
-- **Bundestag DIP API** (kostenlos, API-Key erforderlich): <https://search.dip.bundestag.de/api/v1> – Dokumentation: <https://dip.bundestag.de/%C3%BCber-dip/hilfe/api>
-- **Bundestag Open Data** (kostenlos, ohne API-Key): <https://www.bundestag.de/services/opendata>
+- `ci.yml` – Checks, Build, Tests, Link-Check und Audits bei Push/Pull Request
+- `update-brief.yml` – täglich 00:00 UTC: Daily Brief und Wahltermine
+- `update-brief-draft.yml` – Mo–Fr: Brief-Entwurf
+- `update-taten.yml` – montags: namentliche Abstimmungen
 
-## Automatische Updates
-
-| Workflow | Zweck | Auslöser |
-|---|---|---|
-| `.github/workflows/ci.yml` | Checks, Build, Tests, Link-Check, Audits | Push / Pull Request |
-| `.github/workflows/update-brief.yml` | Daily Brief und Wahltermine aktualisieren | täglich 00:00 UTC |
-| `.github/workflows/update-brief-draft.yml` | Brief-Entwurf erzeugen | Mo–Fr 00:00 UTC |
-| `.github/workflows/update-taten.yml` | Namentliche Abstimmungen laden | montags 00:00 UTC |
-
-Alle Workflows lassen sich zusätzlich manuell per „Run workflow“ starten. Schlägt das Brief-Update fehl, wird automatisch ein GitHub-Issue angelegt oder aktualisiert.
+Alle Workflows lassen sich auch manuell starten. Schlägt das Brief-Update fehl, wird automatisch ein Issue angelegt oder aktualisiert.
 
 ### Konfiguration (optional)
 
-- `CLOUDFLARE_ACCOUNT_ID` (GitHub Actions Secret): für KI-Zusammenfassungen via Workers AI REST.
-- `CLOUDFLARE_API_TOKEN` oder `CF_AI_TOKEN` (GitHub Actions Secret): für KI-Zusammenfassungen via Workers AI REST.
-- `CF_PAGES_DEPLOY_HOOK` (GitHub Actions Secret): löst nach einem Daten-Commit einen Cloudflare-Pages-Deploy aus.
-- Für den Cloudflare-Worker-Cron (`wrangler.toml`, `/__scheduled`): `GITHUB_TOKEN` als Worker-Secret (`wrangler secret put GITHUB_TOKEN`), optional `GITHUB_REPO`/`GITHUB_WORKFLOW` als Vars.
+- `CLOUDFLARE_ACCOUNT_ID` und `CLOUDFLARE_API_TOKEN` bzw. `CF_AI_TOKEN` – KI-Zusammenfassungen via Workers AI REST
+- `CF_PAGES_DEPLOY_HOOK` – Cloudflare-Pages-Deploy nach einem Daten-Commit
+- Worker-Cron: `GITHUB_TOKEN` als Secret (`wrangler secret put GITHUB_TOKEN`), optional `GITHUB_REPO` / `GITHUB_WORKFLOW`
 
-Ohne KI-Key laufen die Brief-Jobs rein extraktiv (Titel und Quelltext-Auszug aus den offiziellen RSS-Quellen). Nur mit gesetztem Key wird Cloudflare Workers AI genutzt und Einträge erhalten `KI-Entwurf`.
+Ohne KI-Key laufen die Brief-Jobs rein extraktiv (Titel und Quelltext-Auszug aus den offiziellen RSS-Quellen).
 
-## KI-Argument-Check (vorbereitet, standardmäßig aus)
+### Datenquellen für Abstimmungen
 
-- Seite: `/argument-check/` (Eingabe max. 500 Zeichen, keine Speicherung).
-- API: `POST /api/argument-check` im Cloudflare Worker (`src/worker.js`), nur aktiv bei `ARGUMENT_CHECK_ENABLED=1`.
-- Antworten ausschließlich aus eigenem Datenbestand (`src/data/argument-themen.json`, `src/data/sources.json`); ohne Treffer: „Dazu habe ich keine belegten Quellen.“
-- Missbrauchsschutz: Prompt-Injection und Wahlempfehlungen werden abgelehnt, Rate-Limit pro IP (best effort), Eingaben werden nicht gespeichert.
+- **abgeordnetenwatch.de API v2** (offen, kein API-Key, laut API CC0 1.0): <https://www.abgeordnetenwatch.de/api/v2>
+- **Bundestag DIP API** (kostenlos, API-Key nötig): <https://search.dip.bundestag.de/api/v1>
+- **Bundestag Open Data** (kostenlos, ohne Key): <https://www.bundestag.de/services/opendata>
 
-## Barrierefreiheit und Datenschutz
+`src/data/` ist die maßgebliche Quelle, `data/` wird daraus gespiegelt (`node scripts/sync-data.mjs`, Prüfung: `node scripts/validate-sync.mjs`). Details: [`docs/DATA.md`](docs/DATA.md).
 
-- Sichtbarer Fokus, Skip-Link zu `#main`, `prefers-reduced-motion` wird respektiert, Touch-Ziele mindestens 44px.
-- WCAG-Kontraste werden automatisiert in `npm test` geprüft; Hell/Dunkel folgt dem System und lässt sich manuell umschalten.
-- Kein Tracking, keine Werbung, keine Drittverbindungen beim Laden. Einstellungen (Theme, Textgröße, Kontrast) werden ausschließlich lokal im Browser gespeichert, es gibt keine Nutzerkonten.
+### KI-Argument-Check (vorbereitet, standardmäßig aus)
 
-## Dokumentation
+Seite `/argument-check/` und API `POST /api/argument-check` im Worker – aktiv nur mit `ARGUMENT_CHECK_ENABLED=1`. Antworten kommen ausschließlich aus dem eigenen Datenbestand, ohne Treffer: „Dazu habe ich keine belegten Quellen.“ Eingaben werden nicht gespeichert; Prompt-Injection und Wahlempfehlungen werden abgelehnt.
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) – Aufbau und Datenfluss
-- [`docs/DATA.md`](docs/DATA.md) – Datenformate und Validierung
-- [`docs/DESIGN.md`](docs/DESIGN.md) – Design-System
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) – Entscheidungen
-- [`docs/TRANSLATION.md`](docs/TRANSLATION.md) – Sprachen und Übersetzungsstatus
-- [`docs/NEW_PARTY.md`](docs/NEW_PARTY.md) – eine neue Partei aufnehmen
-- [`docs/RELEASE.md`](docs/RELEASE.md) – Release-Ablauf
-- [`docs/POST_LAUNCH.md`](docs/POST_LAUNCH.md) – Aufgaben nach dem Launch
-- [`AGENTS.md`](AGENTS.md) – verbindliche Arbeitsregeln (auch für KI-Agenten)
-
-## Korrekturen und Mitarbeit
-
-Fehler gefunden? Die Seite `/korrekturen/` erklärt den Korrekturprozess; alternativ ein Issue im Repository öffnen: <https://github.com/syphon161/abwaegen/issues>.
-
-Wie Inhalte zustande kommen, steht auf der Website unter `/regeln/`, `/methodik/`, `/neutralitaet/` und `/charta/`.
-
-## Zitation
-
-Wenn du das Projekt als Quelle nutzt, zitiere es bitte über [`CITATION.cff`](CITATION.cff).
-
-## Lizenz
-
-[`CITATION.cff`](CITATION.cff) führt das Projekt als MIT-lizenziert. Eine separate `LICENSE`-Datei liegt derzeit nicht im Repository – diese Lücke ist bewusst sichtbar statt stillschweigend gefüllt.
+</details>
