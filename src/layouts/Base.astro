@@ -577,8 +577,7 @@ const structuredData = {
       <div class="footer-brand">
         <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
         <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : lang==="pt" ? "Entender a política. Decidir por si. Com fontes, regras iguais e correções públicas." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
-        <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
-        <p class="small muted footer-trustline">{lang==="de" ? "Ohne Werbung · Ohne Tracking · Open Source" : lang==="en" ? "No ads · No tracking · Open source" : lang==="fr" ? "Sans pub · Sans pistage · Open source" : lang==="tr" ? "Reklamsız · Takipsiz · Açık kaynak" : lang==="es" ? "Sin publicidad · Sin rastreo · Código abierto" : lang==="it" ? "Senza pubblicità · Senza tracciamento · Open source" : lang==="pt" ? "Sem publicidade · Sem rastreamento · Open source" : "Bez reklam · Bez śledzenia · Open source"}</p>
+
         <CiteButton lang={lang} title={title} />
       </div>
       <nav class="footer-cols" aria-label={t.info}>

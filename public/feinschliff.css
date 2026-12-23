@@ -1,0 +1,62 @@
+/* Abwägen Feinschliff
+   Ergänzende, token-basierte Abstands-, Radius- und Menü-Regeln.
+   Wird nach tokens.css geladen; Selektoren sind bewusst etwas
+   spezifischer, damit sie das ältere Komponenten-CSS zuverlässig
+   ergänzen, ohne dessen Gestaltung grundsätzlich zu ersetzen. */
+
+:root{
+  --radius-card:var(--radius-md);
+}
+
+/* Gestapelte Inhaltsblöcke bekommen denselben vertikalen Rhythmus */
+.content:not(.prose):not(.brief-today) > * + *{margin-top:var(--space-5)}
+.content > *:first-child{margin-top:0}
+html .poll-about{margin-bottom:0}
+html .settings-block{padding:var(--space-5) 0}
+html .settings-page .settings-block{padding:var(--space-5) 0}
+html .text-size-control + .settings-preview{margin-top:var(--space-3)}
+html .more-menu-item{min-height:46px;padding:10px 12px;gap:12px}
+html .kv-list > div{padding:10px 0}
+html .faq-item summary{padding:var(--space-3) 0}
+html .hero-brief-list{gap:10px}
+html .area-preview-arg{gap:8px}
+html .next-elections > * + *{margin-top:var(--space-4)}
+html .field{gap:var(--space-2)}
+html .party-search,html .party-tool{gap:var(--space-2)}
+html .party-card-chips{gap:var(--space-2)}
+
+/* Keine eckigen Kästen: interaktive Elemente und Container runden */
+.action-primary{border-radius:var(--radius-pill)}
+.chip-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 14px;border:1px solid var(--color-border);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.86rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.chip-link:hover{background:var(--color-bg-muted);border-color:var(--color-border-strong);text-decoration:none}
+.chip-link.is-active,.chip-link[aria-pressed="true"]{background:var(--color-primary-soft);border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));color:var(--color-primary);font-weight:600}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid var(--color-border-strong);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.btn-primary{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.btn-primary:hover{background:var(--color-text-soft);border-color:var(--color-text-soft)}
+.btn-secondary{background:var(--color-surface);color:var(--color-text)}
+.btn-secondary:hover{background:var(--color-bg-muted)}
+.compare-wrap{border-radius:var(--radius-md)}
+#compare-empty{margin:var(--space-4);border:0;box-shadow:none}
+
+/* Menü-Elemente im Footer erhalten ein Icon */
+html .footer-cols a{display:inline-flex;align-items:center;gap:8px}
+.footer-cols a::before{content:"";width:14px;height:14px;flex:0 0 14px;background-color:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.footer-cols a:hover::before,.footer-cols a:focus-visible::before{opacity:1}
+.breadcrumbs-item a{display:inline-flex;align-items:center;gap:6px}
+
+/* Menü-Icons, die als SVG im Markup sitzen, einheitlich ausrichten */
+.trust-popover-link svg,.back-to-top svg,.breadcrumb-icon{flex:0 0 auto}
+.back-to-top{gap:6px}
+
+/* Fragen-Blöcke im Wahlkompass: gerahmt, aber gerundet */
+html .compass-q{margin:0;padding:var(--space-5);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);box-shadow:var(--shadow-sm)}
+html .compass-q legend{padding:0 6px}
+
+/* Datei-Auswahl als runder Button */
+input[type=file]{font:inherit;color:var(--color-text-muted);max-width:100%}
+input[type=file]::file-selector-button{margin-right:10px;padding:8px 14px;border:1px solid var(--color-border-strong);border-radius:var(--radius-pill);background:var(--color-surface);color:var(--color-text);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--color-bg-muted)}
+
+/* Seitennavigation: Zurück/Weiter mit Pfeilen */
+.pagination .page-btn:first-child::before{content:"←";margin-right:6px}
+.pagination .page-btn:last-child::after{content:"→";margin-left:6px}
