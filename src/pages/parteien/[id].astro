@@ -135,7 +135,8 @@ const landtageMitSitzen = (landtagswahlen || []).filter((row) => {
   return { state: row.state, seats: entry.seats, date: le.date, sourceUrl: le.sourceUrl, sourceLabel: le.sourceLabel, sourceDate: le.sourceDate };
 });
 if (landtageMitSitzen.length > 0) {
-  steckbrief.push({ label: 'Landtage mit Sitzen', value: landtageMitSitzen.map(x => x.state + ' (' + x.seats + ')').join(', '), href: '/wahlen/', sourceLabel: 'Landtagswahlergebnisse (amtlich), siehe Wahlen', sourceUrl: '/wahlen/', sourceDate: null, list: landtageMitSitzen });
+  const landtagSeatsTotal = landtageMitSitzen.reduce((sum, x) => sum + x.seats, 0);
+  steckbrief.push({ label: 'Landtage mit Sitzen', value: landtageMitSitzen.length + ' Länder · ' + landtagSeatsTotal + ' Sitze', href: '/wahlen/', sourceLabel: 'Landtagswahlergebnisse (amtlich), siehe Wahlen', sourceUrl: '/wahlen/', sourceDate: null, list: landtageMitSitzen });
 }
 
 // Regierungsbeteiligung
@@ -201,7 +202,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
 
   <section class="content">
     <div class="tabs" data-tabs>
-      <div class="tab-list" role="tablist" aria-label="Parteiprofil">
+      <div class="tab-list profile-tabs" role="tablist" aria-label="Parteiprofil">
         <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-ueberblick" id="tabbtn-ueberblick" data-tab="ueberblick">Überblick</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-programm" id="tabbtn-programm" data-tab="programm" tabindex="-1">Programm nach Themen</button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-wahlen" id="tabbtn-wahlen" data-tab="wahlen" tabindex="-1">Wahlergebnisse</button>
@@ -615,6 +616,14 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
     const hash = (location.hash || '').replace('#','');
     if (hash && buttons.some(b => b.getAttribute('data-tab') === hash)) activate(hash);
   });
+
+  // Sticky-Tab-Leiste: Abstand zur Sticky-Kopfzeile messen
+  const siteTop = document.querySelector('.site-top');
+  if (siteTop) {
+    const setTop = () => document.documentElement.style.setProperty('--site-top-h', siteTop.getBoundingClientRect().height + 'px');
+    setTop();
+    window.addEventListener('resize', setTop);
+  }
 
   // Topic filter (Programm tab)
   const filterBtns = Array.from(document.querySelectorAll('[data-topic-filter]'));

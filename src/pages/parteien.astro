@@ -136,7 +136,7 @@ const others = enriched.filter(p => !p._bundestag).sort(byName);
               {p._landtag && <span class="badge">In Landtagen</span>}
               {p._regierung && <span class="badge">In Regierung</span>}
             </div>
-            <p class="party-card-result"><span class="muted">BTW 2025 (Zweitstimme):</span> <strong>{p._btw}</strong></p>
+            <p class="party-card-result"><span class="muted">BTW 2025 · Zweitstimme</span> <strong>{p._btw}</strong></p>
           </a>
         ))}
       </div>
@@ -164,7 +164,7 @@ const others = enriched.filter(p => !p._bundestag).sort(byName);
               {p._regierung && <span class="badge">In Regierung</span>}
               {!p._bundestag && !p._landtag && !p._regierung && <span class="badge" style="opacity:.75;">Keine Mandatsdaten im Datensatz</span>}
             </div>
-            <p class="party-card-result"><span class="muted">BTW 2025 (Zweitstimme):</span> <strong>{p._btw}</strong></p>
+            <p class="party-card-result"><span class="muted">BTW 2025 · Zweitstimme</span> <strong>{p._btw}</strong></p>
           </a>
         ))}
       </div>

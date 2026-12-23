@@ -801,6 +801,28 @@ img,svg{border-radius:0}
 @media (max-width: 1100px){.party-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width: 640px){.party-grid{grid-template-columns:1fr;}.party-search{max-width:none}}
 
+/* Parteien-Karten: mehr Info, ruhigerer Fuss */
+.party-card-top{align-items:center;min-height:54px}
+.party-card-summary{-webkit-line-clamp:2;min-height:2.9em}
+.party-card-result{display:flex;flex-direction:column;gap:2px;font-size:.82rem}
+.party-card-result strong{font-size:1.04rem;font-variant-numeric:tabular-nums;line-height:1.2}
+
+/* Profil: Tab-Leiste bleibt beim Scrollen unter der Kopfzeile */
+@media (min-width: 700px){
+  .profile-tabs{position:sticky;top:calc(var(--site-top-h, 140px) + 8px);z-index:40;background:color-mix(in srgb, var(--color-bg) 92%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px;margin:-6px 0 0;border-radius:999px;box-shadow:0 1px 0 color-mix(in srgb, var(--color-border) 70%, transparent)}
+}
+
+/* Programm-Themen: klickbare Zeile erkennbar machen */
+.topic-summary{position:relative;padding-right:44px}
+details.topic-details > summary.topic-summary::after{content:"";display:block;position:absolute;top:24px;right:20px;width:8px;height:8px;border-right:1.5px solid var(--color-text-muted);border-bottom:1.5px solid var(--color-text-muted);transform:rotate(45deg);transition:transform .18s ease}
+details.topic-details[open] > summary.topic-summary::after{transform:rotate(-135deg)}
+.topic-summary:hover .topic-title{text-decoration:underline;text-underline-offset:3px}
+
+/* overflow-x:hidden auf html/body macht die Seite in Chromium zum Scroll-Container
+   und deaktiviert position:sticky (Kopfzeile, Tab-Leiste). clip kappt genauso,
+   erzeugt aber keinen Scroll-Container. */
+html,body{overflow-x:clip}
+
 
 /* Steckbrief */
 .steckbrief-list{display:flex;flex-direction:column;gap:0;margin:10px 0 0 0}
@@ -1380,5 +1402,24 @@ a,button,summary,label,[role="button"]{touch-action:manipulation}
   .term-hint-btn::after{inset:-13px}
   .breadcrumbs a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px}
   .footer-cite{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* === Mobile Feinschliff Runde 2: Gefühl wie eine App === */
+/* Sanftes Scrollen zu Ankern und weicher Seitenwechsel – nur ohne reduzierte Bewegung */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+/* Überschriften gleichmäßiger umbrechen */
+h1,h2,.hero-title{text-wrap:balance}
+/* Touch: sofortige Press-Rückmeldung statt „hängender" Hover-Effekte */
+@media (hover:none){
+  a,button,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
+  a:active,button:active,summary:active,[role="button"]:active{opacity:.62}
+  .mobile-tab:active{opacity:1;background:color-mix(in srgb,var(--color-text) 9%,transparent)}
+  .mobile-tabbar a:active .tab-icon,.mobile-tabbar button:active .tab-icon{opacity:1}
 }
 
