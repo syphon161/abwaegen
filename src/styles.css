@@ -32,7 +32,7 @@
 .result-bar-track>i,.result-bar>span{background:var(--bar-color,var(--accent)) !important;box-shadow:inset 0 0 0 1px var(--party-outline,transparent)}
 
 /* Wahlen map */
-.map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:16px;align-items:start}
 .map-card,.map-panel,.map-controls{padding:16px}
 .map-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px 0}
 .de-map{width:100%;height:auto;display:block}
@@ -585,7 +585,7 @@ img,svg{border-radius:0}
 .map-select-block{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:0 0 260px}
 .map-select-block .map-select{max-width:none;width:100%}
 
-.state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:16px;align-items:start}
 .state-map .map-card{padding:16px;position:relative}
 .state-map .map-frame{position:relative;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:16px;padding:10px;overflow:hidden}
 .state-map .de-map{width:100%;height:auto;display:block}
@@ -624,7 +624,7 @@ img,svg{border-radius:0}
   .state-map .map-layout{grid-template-columns:1fr}
   .const-map .map-layout{grid-template-columns:1fr}
   .map-select-block{flex:1 1 220px}
-  .state-map .map-panel.is-open,.const-map .map-panel.is-open{position:fixed;left:12px;right:12px;bottom:12px;max-height:min(62vh,560px);overflow:auto;z-index:60;box-shadow:0 16px 40px rgba(20,23,31,.22)}
+  .state-map .map-panel.is-open,.const-map .map-panel.is-open{position:fixed;left:12px;right:12px;bottom:calc(81px + env(safe-area-inset-bottom, 0px));max-height:min(58vh,520px);overflow:auto;z-index:130;box-shadow:0 16px 40px rgba(20,23,31,.22)}
   .state-map .map-panel.is-open .map-panel-head,.const-map .map-panel.is-open .map-panel-head{position:sticky;top:0;background:var(--color-surface);padding-bottom:8px;z-index:1}
 }
 @media (max-width: 700px){
@@ -654,9 +654,13 @@ img,svg{border-radius:0}
 }
 
 /* === Karten-Polish: gemeinsame Optik fuer Bundeslaender- und Wahlkreiskarte === */
-.map-field{display:flex;flex-direction:column;gap:6px;min-width:190px}
+.map-field{display:flex;flex-direction:column;gap:6px;min-width:190px;max-width:320px;flex:0 1 260px}
 .map-field .map-toolbar-label{margin:0}
-.map-field .map-select{width:100%;max-width:320px;min-width:190px}
+.map-field .map-select{width:100%;max-width:none;min-width:0;flex:0 0 auto}
+@media (max-width:700px){
+  .map-field{width:100%;max-width:none;flex:0 0 auto}
+  .map-field .map-select{height:auto;min-height:44px;flex:0 0 auto}
+}
 
 /* Keine leere dritte Spalte mehr, wenn nur zwei Ansichten existieren */
 .map-segmented{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -687,6 +691,43 @@ img,svg{border-radius:0}
 /* Details bleiben beim Scrollen neben der Karte sichtbar */
 @media (min-width: 981px){
   .state-map .map-panel,.const-map .map-panel{position:sticky;top:151px}
+}
+
+/* === Karten-Polish Runde 2 === */
+
+/* Aktive Ansicht mit Haekchen markieren */
+.map-seg{position:relative}
+.map-seg[aria-checked="true"]::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--color-primary);font-size:.8rem;font-weight:700;line-height:1}
+
+/* Kartenflaeche: sanfter Lichtkegel hinter der Karte */
+.state-map .map-frame,.const-map .map-frame{background-image:radial-gradient(120% 90% at 50% 42%, color-mix(in srgb, var(--color-surface) 80%, transparent) 0%, transparent 70%)}
+
+/* Detail-Panel: klarere Hierarchie */
+.map-panel-title{font-size:1.3rem;line-height:1.2}
+.map-panel-head{padding-bottom:12px}
+.map-layout .map-panel-section h4{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);font-weight:700;margin:0 0 10px}
+.map-panel-election{font-family:var(--font-serif);font-size:1.02rem;line-height:1.35;margin:0 0 4px}
+.map-layout .map-panel-winner{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:1.05rem}
+.map-layout .map-panel-winner .party-dot{width:12px;height:12px;margin-right:0}
+.map-layout .map-panel [id$="-turnout"] strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.map-layout .map-panel .mini-bar-row{grid-template-columns:minmax(92px,1.1fr) minmax(0,2fr) 52px;gap:8px;font-size:.78rem}
+.map-layout .map-panel .mini-bar-track{height:10px;border:0;background:color-mix(in srgb, var(--color-border) 45%, transparent)}
+.map-layout .map-panel .mini-bar-label{font-size:.78rem}
+.map-layout .map-panel .mini-bar-val{font-size:.76rem}
+
+/* Naechste Termine: Datum als eigene Spalte statt loser Zeile */
+.next-elections{display:flex;flex-direction:column;gap:12px}
+.next-election{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;padding:16px 18px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface)}
+.next-election-date{display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:100%;padding-right:18px;border-right:1px solid var(--color-border)}
+.next-election-day{font-family:var(--font-serif);font-size:2rem;line-height:1;letter-spacing:-.02em}
+.next-election-mon{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600;line-height:1.4}
+.next-election-topline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.next-election-level{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted)}
+.next-election-title{margin:8px 0 0;font-size:1.2rem;line-height:1.3}
+@media (max-width:560px){
+  .next-election{grid-template-columns:1fr;gap:10px}
+  .next-election-date{flex-direction:row;align-items:baseline;gap:8px;border-right:0;border-bottom:1px solid var(--color-border);padding:0 0 8px}
+  .next-election-day{font-size:1.4rem}
 }
 
 
