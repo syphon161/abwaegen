@@ -82,7 +82,9 @@ async function checkProgramme(errors, warnings, biasWords) {
 
         // page number belongs to the "page" field only
         const pageNum = Number(st?.page);
-        if (!Number.isInteger(pageNum) || pageNum <= 0) {
+        const hasPage = Number.isInteger(pageNum) && pageNum > 0;
+        const hasWebSource = /^https?:\/\//i.test(normalize(st?.source || ''));
+        if (!hasPage && !hasWebSource) {
           pushErr(errors, `${loc}: Seitenangabe im Feld "page" fehlt oder ist ungültig.`);
         }
         if (/\b(?:S\.|Seite)\s*\d{1,4}\b/i.test(text)) {
