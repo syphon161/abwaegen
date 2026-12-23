@@ -285,13 +285,19 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Header popover menus (settings / trust / more)
+// Header popover menus (settings / trust / mobile more / nav dropdowns)
 (() => {
   const defs = [
-    { btnIds: ['settings-toggle'], menuId: 'settings-menu' },
-    { btnIds: ['trust-toggle'], menuId: 'trust-menu' },
-    { btnIds: ['more-toggle', 'more-toggle-mobile'], menuId: 'more-menu', backdropId: 'more-backdrop', closeId: 'more-menu-close' },
+    { btnIds: ['settings-toggle'], menuId: 'settings-menu', focusOnOpen: true },
+    { btnIds: ['trust-toggle'], menuId: 'trust-menu', focusOnOpen: true },
+    { btnIds: ['more-toggle-mobile'], menuId: 'more-menu', backdropId: 'more-backdrop', closeId: 'more-menu-close', focusOnOpen: true },
   ];
+  // Die zwei Aufklappmenüs der Hauptnavigation: Panel sitzt direkt unter dem Knopf.
+  document.querySelectorAll('[data-nav-dropdown]').forEach((wrap) => {
+    const btn = wrap.querySelector('button[aria-controls]');
+    const panel = btn && document.getElementById(btn.getAttribute('aria-controls'));
+    if (btn && panel) defs.push({ btnIds: [btn.id], menuId: panel.id, wrap, focusOnOpen: false });
+  });
   const menus = [];
   const focusables = (menu) => Array.from(menu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
     .filter((el) => el instanceof HTMLElement && el.offsetParent !== null);
@@ -312,7 +318,7 @@ if ('serviceWorker' in navigator) {
       document.body.classList.remove('more-open');
       if (restoreFocus && lastTrigger instanceof HTMLElement) lastTrigger.focus({ preventScroll: true });
     };
-    const open = (trigger) => {
+    const open = (trigger, focusTarget = null) => {
       menus.forEach((m) => { if (m.menu !== menu) m.close(); });
       lastTrigger = trigger || btns[0];
       menu.hidden = false;
@@ -336,8 +342,9 @@ if ('serviceWorker' in navigator) {
           }
         }
       }
-      const first = focusables(menu)[0];
-      if (first) first.focus({ preventScroll: true });
+      const items = focusables(menu);
+      const target = focusTarget === 'last' ? items[items.length - 1] : focusTarget === 'first' ? items[0] : def.focusOnOpen ? items[0] : null;
+      if (target) target.focus({ preventScroll: true });
     };
 
     menus.push({ menu, close });
@@ -345,7 +352,13 @@ if ('serviceWorker' in navigator) {
     btns.forEach((btn) => {
       btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open(btn) : close(); });
       btn.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown' && menu.hidden) { e.preventDefault(); open(btn); }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (menu.hidden) open(btn, 'first'); else focusables(menu)[0]?.focus();
+        } else if (e.key === 'ArrowUp' && menu.hidden) {
+          e.preventDefault();
+          open(btn, 'last');
+        }
       });
     });
 
@@ -359,6 +372,16 @@ if ('serviceWorker' in navigator) {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(true); }
     });
+
+    // Aufklappmenüs schließen, sobald der Fokus sie per Tab verlässt.
+    if (def.wrap) {
+      def.wrap.addEventListener('focusout', (e) => {
+        if (menu.hidden) return;
+        const next = e.relatedTarget;
+        if (!(next instanceof Node) || def.wrap.contains(next)) return;
+        close();
+      });
+    }
 
     menu.addEventListener('keydown', (e) => {
       // Fokus im mobilen Mehr-Sheet halten (es liegt modal über der Seite)
