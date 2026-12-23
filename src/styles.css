@@ -1234,6 +1234,7 @@ html,body{overflow-x:clip}
 .sw-faction-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .sw-faction-name{display:flex;align-items:center;gap:10px;min-width:0}
 .sw-faction-name>span{display:flex;flex-direction:column;min-width:0}
+.sw-faction-name>.party-logo{flex-direction:row}
 .sw-faction-sub{display:block;margin-top:2px}
 .sw-match-agree{border-color:color-mix(in srgb,var(--color-ok) 42%,var(--color-border));background:color-mix(in srgb,var(--color-ok) 10%,transparent);color:var(--color-ok)}
 .sw-match-disagree{border-color:color-mix(in srgb,#c86b5a 42%,var(--color-border));background:color-mix(in srgb,#c86b5a 10%,transparent);color:color-mix(in srgb,#c86b5a 70%,var(--color-text))}

@@ -2,13 +2,27 @@
   {
     "id": "cdu-csu",
     "file": null,
-    "status": "monogram",
-    "reason": "Kein sauberes gemeinsames Logo für die gemeinsame Listenverbindung CDU/CSU gefunden; kein Logo nachgezeichnet.",
-    "sourceUrl": null,
-    "sourceLabel": null,
-    "license": null,
-    "note": "Monogramm bleibt als neutrale Kennzeichnung.",
-    "retrievedAt": "2026-12-20"
+    "files": ["/parteien/cdu.svg", "/parteien/csu.svg"],
+    "status": "ok",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CDU_Logo_2023.svg",
+    "sourceLabel": "Wikimedia Commons (Dateien: CDU Logo 2023.svg, CSU Logo 2021.svg)",
+    "license": "Public domain als Textlogos (laut Wikimedia-Commons-Dateiseiten); Markenzeichenrechte können davon unberührt bleiben.",
+    "retrievedAt": "2026-12-23",
+    "sources": [
+      {
+        "file": "/parteien/cdu.svg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CDU_Logo_2023.svg",
+        "sourceLabel": "Wikimedia Commons (Datei: CDU Logo 2023.svg)",
+        "license": "Public domain als Textlogo (laut Wikimedia-Commons-Dateiseite)"
+      },
+      {
+        "file": "/parteien/csu.svg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CSU_Logo_2021.svg",
+        "sourceLabel": "Wikimedia Commons (Datei: CSU Logo 2021.svg)",
+        "license": "Public domain als Textlogo (laut Wikimedia-Commons-Dateiseite)"
+      }
+    ],
+    "note": "CDU und CSU treten gemeinsam als Listenverbindung CDU/CSU an; beide Logos dienen nur der Identifikation der Parteien."
   },
   {
     "id": "spd",

@@ -100,6 +100,14 @@ const MONO = {
   "piraten": "PIRAT",
   "die-heimat": "HEIMAT",
   "dkp": "DKP",
+  "ssw": "SSW",
+  "familien-partei": "FAMILIE",
+  "partei-des-fortschritts": "PdF",
+  "die-basis": "dieBasis",
+  "freie-sachsen": "FREIE SACHSEN",
+  "bvb-freie-waehler": "BVB/FW",
+  "tierschutz-hier": "TIERSCHUTZ hier!",
+  "buendnis-deutschland": "BÜNDNIS DEUTSCHLAND",
 };
 const monogram = MONO[p.id] || (p.short || p.name || "").trim().toUpperCase();
 
@@ -113,13 +121,13 @@ if (p.website) {
   steckbrief.push({ label: 'Website', value: p.website.replace(/^https?:\/\//,'').replace(/\/$/,''), href: p.website, sourceLabel: 'Offizielle Partei-Website', sourceUrl: p.website, sourceDate: p.sourceDate || null });
 }
 // Bundestag seats (official)
-const seatMap = {"cdu-csu": (btwSeats.seats?.CDU||0) + (btwSeats.seats?.CSU||0), "spd": btwSeats.seats?.SPD, "gruene": btwSeats.seats?.["GRÜNE"], "afd": btwSeats.seats?.AfD, "linke": btwSeats.seats?.["Die Linke"]};
+const seatMap = {"cdu-csu": (btwSeats.seats?.CDU||0) + (btwSeats.seats?.CSU||0), "spd": btwSeats.seats?.SPD, "gruene": btwSeats.seats?.["GRÜNE"], "afd": btwSeats.seats?.AfD, "linke": btwSeats.seats?.["Die Linke"], "ssw": btwSeats.seats?.SSW};
 if (Object.prototype.hasOwnProperty.call(seatMap, p.id) && typeof seatMap[p.id] === 'number') {
   const note = p.id === 'cdu-csu' ? ' (CDU 164 + CSU 44)' : '';
   steckbrief.push({ label: 'Sitze im Bundestag', value: String(seatMap[p.id]) + note, href: null, sourceLabel: btwSeats.meta.sourceLabel, sourceUrl: btwSeats.meta.sourceUrl, sourceDate: btwSeats.meta.sourceDate });
 } else {
   // not represented per official seat distribution
-  const inBundestag = ["cdu-csu","spd","gruene","afd","linke"].includes(p.id);
+  const inBundestag = ["cdu-csu","spd","gruene","afd","linke","ssw"].includes(p.id);
   if (!inBundestag) {
     steckbrief.push({ label: 'Sitze im Bundestag', value: 'Nicht im 21. Deutschen Bundestag vertreten', href: null, sourceLabel: btwSeats.meta.sourceLabel, sourceUrl: btwSeats.meta.sourceUrl, sourceDate: btwSeats.meta.sourceDate });
   }
