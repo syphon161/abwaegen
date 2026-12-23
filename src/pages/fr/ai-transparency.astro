@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import programmeSummary from "../../../data/programme-zusammenfassung.json";
-const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const model = programmeSummary?.meta?.model || "@cf/zai-org/glm-4.7-flash";
 const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
 <Base lang="fr" title="Transparence IA - Abwägen" description="Comment Abwägen utilise l'IA : modèles, usages, règles de contrôle et signalement des erreurs." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
@@ -17,7 +17,7 @@ const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 
     <h2>Modèles utilisés</h2>
     <ul>
-      <li><strong>Daily Brief (résumés) :</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) dans le cron worker, si configuré. Repli REST optionnel via Cloudflare Workers AI (même modèle) uniquement avec secrets d'environnement. Sans IA, un repli extractif basé sur des règles est utilisé (texte source uniquement).</li><li><strong>Résumés de programmes :</strong> script <code>scripts/summarize-programme.mjs</code> (modèle par défaut : <code>@cf/meta/llama-3.1-8b-instruct</code>). Sans texte de programme/référence de page, aucune affirmation n'est inventée ; les thèmes sont marqués « Non traité ».</li>
+      <li><strong>Daily Brief (résumés) :</strong> Cloudflare Workers AI Binding (<code>@cf/zai-org/glm-4.7-flash</code>) dans le cron worker, si configuré. Repli REST optionnel via Cloudflare Workers AI (même modèle) uniquement avec secrets d'environnement. Sans IA, un repli extractif basé sur des règles est utilisé (texte source uniquement).</li><li><strong>Résumés de programmes :</strong> script <code>scripts/summarize-programme.mjs</code> (modèle par défaut : <code>@cf/zai-org/glm-4.7-flash</code>). Sans texte de programme/référence de page, aucune affirmation n'est inventée ; les thèmes sont marqués « Non traité ».</li>
     </ul>
 
     <h2>À quoi sert l'IA</h2>

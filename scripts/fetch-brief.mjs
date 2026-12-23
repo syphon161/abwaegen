@@ -11,10 +11,15 @@ import {
   rankEntries,
   dedupeFeedItems,
   dedupeEntries,
+  canonicalUrl,
+  normalizeTitle,
   limitEntriesPerDay,
   buildDailySummaryPrompt,
   finalizeDailySummary,
+  summaryDatesFor,
+  extractAiText,
   AI_MODEL,
+  AI_REQUEST_OPTIONS,
   SYSTEM_PROMPT,
 } from '../src/lib/brief-core.mjs';
 import syncData from './sync-data.mjs';
@@ -29,8 +34,58 @@ const MAX_PER_FEED = Number(process.env.BRIEF_MAX_PER_FEED || 25);
 const MAX_AGE_DAYS = Number(process.env.BRIEF_MAX_AGE_DAYS || 7);
 const MAX_PER_DAY = Number(process.env.BRIEF_MAX_PER_DAY || 8);
 
+const aiStats = { calls: 0, ok: 0, failed: 0, firstError: '' };
+
+function aiKeyState(env = process.env) {
+  return {
+    account: !!env.CLOUDFLARE_ACCOUNT_ID,
+    token: !!(env.CLOUDFLARE_API_TOKEN || env.CF_AI_TOKEN),
+    tokenSource: env.CLOUDFLARE_API_TOKEN ? 'CLOUDFLARE_API_TOKEN' : (env.CF_AI_TOKEN ? 'CF_AI_TOKEN' : ''),
+  };
+}
+
 function hasWorkersAiRest(env = process.env) {
-  return !!(env.CLOUDFLARE_ACCOUNT_ID && (env.CLOUDFLARE_API_TOKEN || env.CF_AI_TOKEN));
+  const keys = aiKeyState(env);
+  return keys.account && keys.token;
+}
+
+// Meldet nur, ob die Secrets gesetzt sind – niemals ihre Werte.
+function logAiConfig(env = process.env) {
+  const keys = aiKeyState(env);
+  console.log(
+    `[fetch-brief] Workers AI: Modell ${AI_MODEL}; CLOUDFLARE_ACCOUNT_ID vorhanden: ${keys.account ? 'ja' : 'nein'}; ` +
+    `API-Token vorhanden: ${keys.token ? `ja (${keys.tokenSource})` : 'nein'}`
+  );
+  return keys;
+}
+
+function warnAiFailure(message) {
+  console.warn(`[fetch-brief] WARNUNG: ${message}`);
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    const oneLine = String(message).replace(/\r?\n/g, ' ').slice(0, 900);
+    console.warn(`::warning title=Workers AI fehlgeschlagen::${oneLine}`);
+  }
+}
+
+function describeWorkersAiError(status, bodyText) {
+  let detail = String(bodyText || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  try {
+    const json = JSON.parse(bodyText);
+    const errors = Array.isArray(json?.errors) ? json.errors : [];
+    const parts = errors.map((e) => [e?.code, e?.message].filter(Boolean).join(' ')).filter(Boolean);
+    if (parts.length) detail = parts.join('; ');
+  } catch {
+    // Rohantwort behalten
+  }
+  const hints = [];
+  if (status === 410 || /deprecated|5028|no such model|model[^.]*not found/i.test(detail)) {
+    hints.push('Das Modell existiert nicht mehr oder wurde abgeschaltet – AI_MODEL prüfen (https://developers.cloudflare.com/workers-ai/models/).');
+  } else if (status === 401 || status === 403) {
+    hints.push('Account-ID/API-Token prüfen (Workers-AI-Berechtigung).');
+  } else if (status === 429) {
+    hints.push('Rate-Limit – später erneut versuchen.');
+  }
+  return `HTTP ${status} (Modell ${AI_MODEL}): ${detail || 'ohne Fehlermeldung'}${hints.length ? ` – ${hints.join(' ')}` : ''}`;
 }
 
 // Workers AI über die Cloudflare-REST-API (GitHub Actions hat kein AI-Binding).
@@ -39,25 +94,34 @@ async function runWorkersAiRest(system, user, { maxTokens = 220, temperature = 0
   const token = env.CLOUDFLARE_API_TOKEN || env.CF_AI_TOKEN;
   if (!accountId || !token) return null;
   const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${AI_MODEL}`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      messages: [
-        { role: 'system', content: system },
-        { role: 'user', content: user }
-      ],
-      temperature,
-      max_tokens: maxTokens,
-    }),
-  });
-  const bodyText = await res.text();
-  if (!res.ok) throw new Error(`Workers AI REST HTTP ${res.status}: ${bodyText.slice(0, 200)}`);
-  let json;
-  try { json = JSON.parse(bodyText); } catch { throw new Error('Workers AI REST: ungültige JSON-Antwort'); }
-  const text = json?.result?.response;
-  if (typeof text !== 'string' || !text.trim()) throw new Error('Workers AI REST: leere Antwort');
-  return text.trim();
+  aiStats.calls++;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: user }
+        ],
+        temperature,
+        max_tokens: maxTokens,
+        ...AI_REQUEST_OPTIONS,
+      }),
+    });
+    const bodyText = await res.text();
+    if (!res.ok) throw new Error(describeWorkersAiError(res.status, bodyText));
+    let json;
+    try { json = JSON.parse(bodyText); } catch { throw new Error(`Workers AI REST: ungültige JSON-Antwort (HTTP ${res.status}, Modell ${AI_MODEL})`); }
+    const text = extractAiText(json?.result ?? json);
+    if (!text) throw new Error(`Workers AI REST: leere Antwort (HTTP ${res.status}, Modell ${AI_MODEL})`);
+    aiStats.ok++;
+    return text;
+  } catch (e) {
+    aiStats.failed++;
+    if (!aiStats.firstError) aiStats.firstError = e?.message || String(e);
+    throw e;
+  }
 }
 
 async function summarizeWithRestFallback(item, feed, env = process.env) {
@@ -81,15 +145,60 @@ async function summarizeWithRestFallback(item, feed, env = process.env) {
 // 5-Satz-Zusammenfassung ausschließlich aus den Meldungen des Tages.
 async function generateDailySummaryRest(items, env = process.env) {
   if (!items.length) return null;
-  if (!hasWorkersAiRest(env)) return finalizeDailySummary('', items);
+  const date = items[0]?.date || '';
+  if (!hasWorkersAiRest(env)) {
+    console.log(`[fetch-brief] Tageszusammenfassung ${date}: kein Workers-AI-Key – Top-Titel statt KI.`);
+    return finalizeDailySummary('', items);
+  }
   const { system, user } = buildDailySummaryPrompt(items);
   try {
     const text = await runWorkersAiRest(system, user, { maxTokens: 480, temperature: 0.2 }, env);
-    return finalizeDailySummary(text, items);
+    const summary = finalizeDailySummary(text, items);
+    for (const d of summary.dropped || []) {
+      console.warn(`[fetch-brief] Tageszusammenfassung ${date}: Satz verworfen (${d.reason}): ${d.sentence}`);
+    }
+    if (!summary.ai) {
+      warnAiFailure(`Tageszusammenfassung ${date}: KI-Antwort enthielt keinen gültigen Satz (Modell ${AI_MODEL}).`);
+    }
+    return summary;
   } catch (e) {
-    console.warn('[fetch-brief] Tageszusammenfassung fehlgeschlagen:', e?.message || e);
+    warnAiFailure(`Tageszusammenfassung ${date} fehlgeschlagen: ${e?.message || e}`);
     return finalizeDailySummary('', items);
   }
+}
+
+// Ohne Workers-AI-Zugang vorhandene Kurzfassungen derselben Meldung behalten,
+// statt sie bei einer Neuerzeugung durch bloße Titel zu ersetzen.
+function reusePreviousSummary(entry, previousByKey) {
+  if (!entry || entry.aiDraft) return entry;
+  const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
+  const titleKey = normalizeTitle(entry.title);
+  const prev = (urlKey && previousByKey.get(urlKey)) || (titleKey && previousByKey.get(titleKey));
+  if (!prev) return entry;
+  const summary = String(prev.summary || '').trim();
+  if (!summary || normalizeTitle(summary) === normalizeTitle(entry.title)) return entry;
+  const tags = new Set(entry.tags || []);
+  for (const tag of prev.tags || []) if (tag === 'KI-Entwurf') tags.add(tag);
+  return {
+    ...entry,
+    summary,
+    status: prev.status || entry.status,
+    aiMode: prev.aiMode || entry.aiMode,
+    aiDraft: /^workers-ai/.test(String(prev.aiMode || '')),
+    tags: [...tags],
+  };
+}
+
+function previousSummaryMap(entries) {
+  const map = new Map();
+  for (const entry of entries || []) {
+    if (!entry || !entry.summary) continue;
+    const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
+    const titleKey = normalizeTitle(entry.title);
+    if (urlKey && !map.has(urlKey)) map.set(urlKey, entry);
+    if (titleKey && !map.has(titleKey)) map.set(titleKey, entry);
+  }
+  return map;
 }
 
 function normalizeExistingEntry(e) {
@@ -143,18 +252,6 @@ function latestDateOf(items) {
   return dates[dates.length - 1] || new Date().toISOString().slice(0, 10);
 }
 
-// Tag für die 5-Satz-Zusammenfassung: neuester Tag mit genug Meldungen, sonst der Tag mit den meisten.
-function pickSummaryDate(items, minItems = 3) {
-  const counts = new Map();
-  for (const it of items) counts.set(it.date, (counts.get(it.date) || 0) + 1);
-  const dates = [...counts.keys()].sort((a, b) => String(b).localeCompare(String(a)));
-  for (const date of dates) if (counts.get(date) >= minItems) return date;
-  if (dates.length) {
-    return dates.slice().sort((a, b) => counts.get(b) - counts.get(a) || String(b).localeCompare(String(a)))[0];
-  }
-  return latestDateOf(items);
-}
-
 function filterFreshItems(items, maxAgeDays = MAX_AGE_DAYS) {
   if (!items.length) return items;
   const latest = latestDateOf(items);
@@ -174,6 +271,7 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   }
   const previousList = Array.isArray(previous) ? previous : (Array.isArray(previous?.items) ? previous.items : []);
   const manual = previousList.filter((e) => !e.auto).map(normalizeExistingEntry);
+  const previousByKey = previousSummaryMap(previousList);
 
   const rawItems = [];
   const feedErrors = [];
@@ -210,7 +308,7 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     const result = await summarizeWithRestFallback(item, item.feed, env);
     if (result.ok) {
       if (result.aiRejectReason) console.warn(`[fetch-brief] KI-Kurzfassung verworfen (${item.title}): ${result.aiRejectReason}`);
-      summarized.push(result.entry);
+      summarized.push(reusePreviousSummary(result.entry, previousByKey));
     } else {
       rejected++;
       console.warn(`[fetch-brief] Verworfen: ${item.title || item.link} (${result.reason})`);
@@ -222,9 +320,18 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   const selected = dedupeEntries(limitEntriesPerDay([...nonKA, ...ka], MAX_PER_DAY)).slice(0, MAX_ITEMS);
 
   // Tageszusammenfassung ausschließlich aus den Meldungen eines Tages.
-  const summaryDate = pickSummaryDate(selected);
-  const dayItems = selected.filter((e) => e.date === summaryDate);
-  const dailySummary = dayItems.length ? await generateDailySummaryRest(dayItems, env) : null;
+  // Neben dem automatisch gewählten Tag kann ein Tag erzwungen werden
+  // (BRIEF_SUMMARY_DATE="today" oder YYYY-MM-DD, z. B. bei manuellem Lauf).
+  const dailySummaries = [];
+  for (const date of summaryDatesFor(selected, env.BRIEF_SUMMARY_DATE)) {
+    const dayItems = selected.filter((e) => e.date === date);
+    if (!dayItems.length) {
+      console.log(`[fetch-brief] Tageszusammenfassung ${date}: keine Meldungen – vorhandene Zusammenfassung bleibt unverändert.`);
+      continue;
+    }
+    const summary = await generateDailySummaryRest(dayItems, env);
+    if (summary) dailySummaries.push({ date, summary });
+  }
 
   const merged = [...selected, ...manual]
     .map(normalizeExistingEntry)
@@ -251,8 +358,7 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     autoCount: selected.length,
     manualCount: manual.length,
     rejected,
-    dailySummary,
-    dailySummaryDate: summaryDate,
+    dailySummaries,
     feedErrors,
   };
 }
@@ -283,7 +389,8 @@ async function writeDailySummary(date, summary) {
 }
 
 async function main() {
-  const hasAi = hasWorkersAiRest(process.env);
+  const aiKeys = logAiConfig(process.env);
+  const hasAi = aiKeys.account && aiKeys.token;
   const force = process.env.BRIEF_FORCE === '1';
   if (!hasAi && !force) {
     try {
@@ -302,7 +409,7 @@ async function main() {
     console.warn('[fetch-brief] WARNUNG: BRIEF_FORCE=1 ohne Workers-AI-Zugang – KI-Kurzfassungen werden durch Titel ersetzt.');
   }
 
-  const { merged, autoCount, manualCount, rejected, dailySummary, dailySummaryDate, feedErrors } = await buildBrief({ env: process.env });
+  const { merged, autoCount, manualCount, rejected, dailySummaries, feedErrors } = await buildBrief({ env: process.env });
 
   await fs.mkdir(path.dirname(OUT_SRC), { recursive: true });
   await fs.mkdir(path.dirname(OUT_DATA), { recursive: true });
@@ -310,8 +417,22 @@ async function main() {
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
 
-  if (dailySummary && dailySummaryDate) await writeDailySummary(dailySummaryDate, dailySummary);
-  else console.warn('[fetch-brief] Keine Tageszusammenfassung erzeugt (keine Meldungen des Tages).');
+  if (dailySummaries.length) {
+    for (const { date, summary } of dailySummaries) await writeDailySummary(date, summary);
+  } else {
+    console.warn('[fetch-brief] Keine Tageszusammenfassung erzeugt (keine Meldungen des Tages).');
+  }
+
+  // Deutliche Warnung, wenn trotz vorhandenem Key keine KI-Zusammenfassung entstand.
+  if (hasAi) {
+    if (aiStats.failed > 0) {
+      warnAiFailure(`Workers AI: ${aiStats.failed} von ${aiStats.calls} Aufrufen fehlgeschlagen (Modell ${AI_MODEL}). Erste Meldung: ${aiStats.firstError}`);
+    } else if (!dailySummaries.some((d) => d.summary.ai)) {
+      warnAiFailure(`Workers AI erreichbar, aber keine KI-Tageszusammenfassung erzeugt (Modell ${AI_MODEL}).`);
+    } else {
+      console.log(`[fetch-brief] Workers AI: ${aiStats.calls} Aufrufe, ${aiStats.ok} erfolgreich (Modell ${AI_MODEL}).`);
+    }
+  }
 
   // Tagesbasierte Ablage (data/brief/YYYY-MM-DD.json + index.json) und Kompatibilitätsdatei neu bauen.
   process.env.BRIEF_UPDATED_NOW = '1';

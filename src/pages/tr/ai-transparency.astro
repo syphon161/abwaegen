@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import programmeSummary from "../../../data/programme-zusammenfassung.json";
-const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const model = programmeSummary?.meta?.model || "@cf/zai-org/glm-4.7-flash";
 const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
 <Base lang="tr" title="Yapay Zeka Şeffaflığı - Abwägen" description="Abwägen yapay zekayı nasıl kullanır: modeller, amaçlar, kontrol kuralları ve hata bildirimi." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
@@ -17,7 +17,7 @@ const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 
     <h2>Kullanılan modeller</h2>
     <ul>
-      <li><strong>Daily Brief (özetler):</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) cron worker içinde (yapılandırıldıysa). İsteğe bağlı REST yedek yolu yalnızca env secret ile aynı model. AI yoksa yalnızca kaynak metne dayalı kural tabanlı çıkarımsal yedek kullanılır.</li><li><strong>Program özetleri:</strong> <code>scripts/summarize-programme.mjs</code> betiği (varsayılan model: <code>@cf/meta/llama-3.1-8b-instruct</code>). Program metni/sayfa referansı yoksa iddia uydurulmaz; konu "Ele alınmadı" olarak işaretlenir.</li>
+      <li><strong>Daily Brief (özetler):</strong> Cloudflare Workers AI Binding (<code>@cf/zai-org/glm-4.7-flash</code>) cron worker içinde (yapılandırıldıysa). İsteğe bağlı REST yedek yolu yalnızca env secret ile aynı model. AI yoksa yalnızca kaynak metne dayalı kural tabanlı çıkarımsal yedek kullanılır.</li><li><strong>Program özetleri:</strong> <code>scripts/summarize-programme.mjs</code> betiği (varsayılan model: <code>@cf/zai-org/glm-4.7-flash</code>). Program metni/sayfa referansı yoksa iddia uydurulmaz; konu "Ele alınmadı" olarak işaretlenir.</li>
     </ul>
 
     <h2>Yapay zeka ne için kullanılır</h2>

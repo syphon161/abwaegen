@@ -11,11 +11,17 @@ export const FEEDS = [
   { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung – Pressemitteilungen' },
   // Bundesrat
   { url: 'https://www.bundesrat.de/SiteGlobals/Functions/RSSFeed/RSSGenerator_top_plenumkompakt.xml', tag: 'Bundesrat', institution: 'bundesrat', sourceLabel: 'Bundesrat – Plenum kompakt' },
-  // tagesschau
-  { url: 'https://www.tagesschau.de/xml/rss2', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Aktuelle Meldungen' },
+  // tagesschau: nur Inland und Ausland (keine Kultur-, Sport- oder Boulevard-Feeds)
+  { url: 'https://www.tagesschau.de/inland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Inland' },
+  { url: 'https://www.tagesschau.de/ausland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Ausland' },
 ];
 
-export const AI_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+// Aktives Workers-AI-Modell (Katalog: https://developers.cloudflare.com/workers-ai/models/).
+// Das frühere @cf/meta/llama-3.1-8b-instruct wurde am 2026-05-30 abgeschaltet.
+export const AI_MODEL = '@cf/zai-org/glm-4.7-flash';
+// GLM-4.7-Flash aktiviert Reasoning standardmäßig; für kurze, quellgebundene
+// Zusammenfassungen soll das Token-Budget nicht für Denk-Tokens draufgehen.
+export const AI_REQUEST_OPTIONS = { chat_template_kwargs: { enable_thinking: false } };
 export const SYSTEM_PROMPT = [
   'Du fasst politische Meldungen neutral zusammen.',
   'Strenge Regeln:',
@@ -41,6 +47,26 @@ export const DAILY_SUMMARY_PROMPT = [
   '- Deutsch.',
 ].join('\n');
 
+// Text aus einer Workers-AI-Antwort ziehen. Je nach Modell kommt entweder
+// { response: "..." } (ältere Text-Generation-Modelle) oder ein OpenAI-kompatibles
+// { choices: [{ message: { content: "..." } }] } zurück (z. B. GLM-4.7-Flash).
+export function extractAiText(result) {
+  if (!result) return '';
+  if (typeof result === 'string') return result.trim();
+  if (typeof result.response === 'string') return result.response.trim();
+  if (Array.isArray(result.choices) && result.choices.length) {
+    const content = result.choices[0]?.message?.content;
+    if (typeof content === 'string') return content.trim();
+    if (Array.isArray(content)) {
+      return content.map((part) => (typeof part === 'string' ? part : part?.text || '')).join(' ').trim();
+    }
+  }
+  if (typeof result.result === 'string') return result.result.trim();
+  if (Array.isArray(result.result)) return result.result.join(' ').trim();
+  if (result.result && typeof result.result === 'object') return extractAiText(result.result);
+  return '';
+}
+
 function decodeEntities(s = '') {
   return s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -57,6 +83,31 @@ function pick(tag, xml) {
   return m ? decodeEntities(m[1]) : '';
 }
 
+// hib stellt der Beschreibung Ressort und Dokumenttyp voran, z. B.
+// "Recht und Verbraucherschutz/KleineAnfrage". Beides steht bereits in den
+// RSS-Kategorien und gehört nicht in den Meldungstext.
+const HIB_DOCUMENT_TYPES = [
+  'KleineAnfrage', 'Antwort', 'Gesetzentwurf', 'Beschlussempfehlung', 'Unterrichtung',
+  'Bericht', 'Antrag', 'Vorlage', 'Mitteilung', 'Entschließungsantrag',
+  'Änderungsantrag', 'Empfehlung', 'Stellungnahme', 'Verordnung', 'Anhörung',
+];
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function stripHibResourcePrefix(text, categories = []) {
+  let out = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!out) return out;
+  const cats = (categories || []).map((c) => String(c || '').trim()).filter(Boolean);
+  const ressort = cats[0] ? escapeRegExp(cats[0]) : '[^/]{2,120}?';
+  const types = [...new Set([cats[1], ...HIB_DOCUMENT_TYPES].filter(Boolean))].map(escapeRegExp);
+  if (!types.length) return out;
+  const prefix = new RegExp(`^${ressort}\\s*\\/\\s*(?:${types.join('|')})(?=\\s|$)\\s*`, 'i');
+  out = out.replace(prefix, '').trim();
+  return out;
+}
+
 export function parseRss(xml) {
   const items = [];
   const blocks = String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi);
@@ -64,10 +115,10 @@ export function parseRss(xml) {
     const block = match[1];
     const title = pick('title', block);
     const link = pick('link', block) || pick('guid', block);
-    const description = pick('description', block);
     const categories = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)]
       .map((c) => decodeEntities(c[1]))
       .filter(Boolean);
+    const description = stripHibResourcePrefix(pick('description', block), categories);
     const pubDateRaw = pick('pubDate', block) || pick('dc:date', block);
     let date = '';
     if (pubDateRaw) {
@@ -331,8 +382,19 @@ export function rankEntries(entries) {
   );
 }
 
+// Top-Auswahl: höchstens eine Kleine Anfrage unter den ersten drei Plätzen.
 export function topEntries(entries, n = 3) {
-  return rankEntries(entries).slice(0, n);
+  const out = [];
+  let anfragenInTop3 = 0;
+  for (const entry of rankEntries(entries)) {
+    if (out.length >= n) break;
+    if (entry.category === 'kleine-anfrage' && out.length < 3) {
+      if (anfragenInTop3 >= 1) continue;
+      anfragenInTop3++;
+    }
+    out.push(entry);
+  }
+  return out;
 }
 
 // Pro Tag höchstens maxPerDay Einträge (nach Relevanz), damit ein Tag die Auswahl nicht dominiert.
@@ -347,6 +409,37 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
     out.push(entry);
   }
   return out;
+}
+
+// Tag für die 5-Satz-Zusammenfassung: neuester Tag mit genug Meldungen, sonst der Tag mit den meisten.
+export function pickSummaryDate(items, minItems = 3) {
+  const counts = new Map();
+  for (const it of items || []) {
+    if (!it?.date) continue;
+    counts.set(it.date, (counts.get(it.date) || 0) + 1);
+  }
+  const dates = [...counts.keys()].sort((a, b) => String(b).localeCompare(String(a)));
+  for (const date of dates) if (counts.get(date) >= minItems) return date;
+  if (dates.length) {
+    return dates.slice().sort((a, b) => counts.get(b) - counts.get(a) || String(b).localeCompare(String(a)))[0];
+  }
+  return '';
+}
+
+// Zu erzeugende Tageszusammenfassungen: immer der automatisch gewählte Tag und
+// zusätzlich ein angeforderter Tag ("today" oder YYYY-MM-DD, z. B. bei manuellem
+// Lauf). So wird die heutige Zusammenfassung neu erzeugt, ohne dass ein nächtlicher
+// Lauf den noch vollen Vortag verliert.
+export function summaryDatesFor(items, requested = '', { today = new Date().toISOString().slice(0, 10), minItems = 3 } = {}) {
+  const dates = [];
+  const auto = pickSummaryDate(items, minItems);
+  if (auto) dates.push(auto);
+  const req = String(requested || '').trim();
+  let forced = '';
+  if (req === 'today') forced = today;
+  else if (/^\d{4}-\d{2}-\d{2}$/.test(req)) forced = req;
+  if (forced && !dates.includes(forced)) dates.push(forced);
+  return dates;
 }
 
 export function buildDailySummaryPrompt(items) {
@@ -404,11 +497,9 @@ export async function generateDailySummary(items, env = {}) {
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
       temperature: 0.2,
       max_tokens: 480,
+      ...AI_REQUEST_OPTIONS,
     });
-    const text = typeof result?.response === 'string'
-      ? result.response
-      : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || ''));
-    return finalizeDailySummary(text, items);
+    return finalizeDailySummary(extractAiText(result), items);
   } catch (e) {
     console.warn('[brief] Tageszusammenfassung (Workers AI) fehlgeschlagen:', e?.message || e);
     return finalizeDailySummary('', items);
@@ -507,8 +598,8 @@ function classifyCategory(title, description) {
     return CATEGORY_TERMINE;
   }
 
-  // Check for Kleine Anfrage
-  if (/kleine anfrage/i.test(t)) return 'kleine-anfrage';
+  // Check for Kleine Anfrage (auch hib-Titel wie "AfD fragt nach ...")
+  if (/kleine anfrage|\bfragt (nach|zu)\b|\banfrage (der|zur|von)\b/i.test(t)) return 'kleine-anfrage';
 
   // Abstimmung und Beschluss zuerst (vor Gesetz)
   if (/abstimm|namentlich|angenommen|abgelehnt|beschlossen|beschluss/.test(t)) return 'abstimmung';
@@ -526,20 +617,106 @@ function classifyCategory(title, description) {
   return 'meldung';
 }
 
-// Relevanz-Score: ausdrückliche Signale (Abstimmung > Beschluss > Gesetz) vor Kategorie.
-const RELEVANCE_LADDER = [
-  { re: /\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i, score: 100 },
-  { re: /\bbeschluss|\bbeschlossen\b/i, score: 90 },
-  { re: /\bgesetz|\bgesetzentwurf|\bverabschiedet/i, score: 80 },
+// Politische Themenfelder: Gesetz, Regierung, Parlament, Parteien, Wirtschaft,
+// Soziales, Sicherheit, EU und internationale Politik.
+// Jedes Signal zählt Punkte; ohne klares politisches Signal fällt eine Meldung raus.
+const POLITICAL_SIGNALS = [
+  { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
+  { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekretär)/i },
+  { topic: 'gesetz', points: 3, re: /\b(gesetz|verordnung|beschluss|beschlossen|abstimmung|abgestimmt|verabschiedet|reform|novelle)/i },
+  { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
+  { topic: 'parteien', points: 2, re: /\bGrüne[n]?\b/ },
+  { topic: 'wirtschaft', points: 2, re: /\b(wirtschaft|konjunktur|inflation|haushalt|steuer|zoll|arbeitsmarkt|unternehmen|industrie|gewerkschaft|tarif|preise|energiepolitik)/i },
+  { topic: 'soziales', points: 2, re: /\b(rente|pflege|gesundheit|kranken|krankschreibung|kassenärzt|grippe|corona|infektion|rki|robert koch|bürgergeld|sozial|bildung|schule|miete|wohn|armut)/i },
+  { topic: 'sicherheit', points: 2, re: /\b(sicherheit|polizei|bundeswehr|verteidigung|krieg|angriff|raketen|einschläge|terror|spionage|kriminalität|justiz|gericht|verfassungsschutz|asyl|abschieb|migration|grenz|fahndung)/i },
+  { topic: 'eu', points: 2, re: /\b(eu\b|europäische union|europäisches parlament|europäische kommission|kommission|brüssel|europäer|nato)/i },
+  { topic: 'international', points: 2, re: /\b(usa|trump|russland|ukraine|israel|iran|china|serbien|türkei|syrien|außenpolitik|diplomatie|vereinte nationen|uno|kongress)/i },
 ];
-const RELEVANCE_BY_CATEGORY = { abstimmung: 95, gesetz: 75, regierung: 60, debatte: 50, 'kleine-anfrage': 30, meldung: 20, termine: 10 };
+
+// Themen ohne klaren Politikbezug: Kultur, Sport, Lifestyle, Buntes, Jubiläen.
+const NON_POLITICAL_SIGNALS = [
+  { topic: 'kultur', points: 4, re: /\b(film|kino|western|italowestern|schauspieler|regisseur|musik|album|konzert|festival|theater|museum|kunst|literatur|roman|serie|podcast|comedy|satire|promi)/i },
+  { topic: 'sport', points: 4, re: /\b(sport|fußball|bundesliga|olympia|olympisch|tennis|handball|basketball|formel 1|dfb)/i },
+  { topic: 'lifestyle', points: 3, re: /\b(haarschnitt|friseur|barber|mode|beauty|kosmetik|rezept|küche|restaurant|reise|tourismus|wellness|horoskop|wetter|advent|weihnacht|geschenk|drohne|roboterhund|hund|katze)/i },
+  { topic: 'buntes', points: 3, re: /\b(jubiläum|jahrestag|geburtstag|jährig|jahre alt|gestorben|verstorben|lotterie|el gordo)/i },
+  { topic: 'medien', points: 2, re: /\b(tagesschau24|fernsehprogramm|programmhinweis|marktbericht|dax|börse|aktie)/i },
+  { topic: 'ziviles engagement', points: 2, re: /\b(spende|spenden|hilfsorganisation|ehrenamt|guten zweck|bedürftige)/i },
+];
+
+// Prüft, ob eine Meldung klaren Politikbezug hat. Kultur, Sport, Lifestyle,
+// Buntes und Jubiläen werden von politischen Themen überstimmt.
+export function politicalRelevance(title, description = '') {
+  const text = `${title || ''} ${description || ''}`;
+  const topics = new Set();
+  let political = 0;
+  let nonPolitical = 0;
+  for (const signal of POLITICAL_SIGNALS) {
+    if (!signal.re.test(text)) continue;
+    political += signal.points;
+    topics.add(signal.topic);
+  }
+  for (const signal of NON_POLITICAL_SIGNALS) {
+    if (!signal.re.test(text)) continue;
+    nonPolitical += signal.points;
+    topics.add(signal.topic);
+  }
+  return {
+    relevant: political >= 2 && political > nonPolitical,
+    political,
+    nonPolitical,
+    topics: [...topics],
+  };
+}
+
+// Roh-Meldung: institutionelle Feeds (Bundestag, Regierung, Bundesrat) sind
+// per Definition politisch; tagesschau-Meldungen müssen den Filter bestehen.
+export function isPoliticalItem(item = {}, feed = {}) {
+  if (feed.institution && feed.institution !== 'tagesschau') return true;
+  return politicalRelevance(item.title, item.description || '').relevant;
+}
+
+// Fertiger Brief-Eintrag: gleiche Prüfung, Quelle über die Tags erkennbar.
+export function isPoliticalEntry(entry = {}) {
+  const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
+  if (tags.includes('bundestag') || tags.includes('bundesregierung') || tags.includes('bundesrat')) return true;
+  return politicalRelevance(entry.title, entry.summary || entry.what || entry.description || '').relevant;
+}
+
+// Wie viele Menschen betreffen die Themen? Breite Politikfelder zählen mehr
+// als Einzelfälle, Kleine Anfragen bleiben bewusst niedrig.
+const IMPACT_SIGNALS = [
+  { points: 12, re: /\b(gesetz(?:entwurf)?|verordnung|reform|beschluss|beschlossen|abstimmung|verabschiedet)\b/i },
+  { points: 10, re: /\b(bundestag|bundesrat|bundesregierung|regierung|kabinett|kanzler(?:in)?|minister(?:in)?|ministerium)\b/i },
+  { points: 8, re: /\b(rente|pflege|gesundheit|kranken(?:kasse|versicherung)?|steuer|haushalt|miete|wohn(?:ung|en|immobilien)?|energie|bildung|schule|arbeitsmarkt|sozial|asyl|migration|verteidigung|bundeswehr|inflation|preise|zoll)\b/i },
+  { points: 8, re: /\b(krieg|angriff|raketen|terror|katastrophe|krise|notstand)\b/i },
+  { points: 6, re: /\b(eu|europa|nato|vereinte nationen|international)\b/i },
+  { points: 5, re: /\b(partei|koalition|opposition|fraktion|wahl)\b/i },
+  { points: 5, re: /\b(urteil|gericht|verfassungsgericht)\b/i },
+];
+const BROAD_SCOPE = /\b(millionen?|milliarden?|bundesweit|deutschlandweit|flächendeckend|alle (?:bürger|verbraucher|rentner|patienten|schüler|mieter|familien|unternehmen|beschäftigten))\b/i;
+
+export function impactScore(entry = {}) {
+  const text = `${entry.title || ''} ${entry.summary || ''}`;
+  let score = 0;
+  for (const signal of IMPACT_SIGNALS) if (signal.re.test(text)) score += signal.points;
+  if (BROAD_SCOPE.test(text)) score += 8;
+  if (/\b\d{1,3}(?:\.\d{3})+(?:,\d+)?\b/.test(text)) score += 4; // große Zahlen wie 800.000
+  if (entry.category === 'kleine-anfrage') score = Math.min(score, 10);
+  if (entry.category === 'termine') score = 0;
+  return Math.min(score, 40);
+}
+
+// Relevanz: Kategorie-Basis + Reichweite. Entscheidungen stehen damit vor
+// Kleinen Anfragen, breite Themen vor Einzelfällen.
+const CATEGORY_BASE = { abstimmung: 100, gesetz: 90, regierung: 80, debatte: 60, meldung: 40, 'kleine-anfrage': 10, termine: 5 };
 
 export function relevanceScore(entry = {}) {
   const text = `${entry.title || ''} ${entry.summary || ''}`;
-  let score = RELEVANCE_BY_CATEGORY[entry.category] ?? 20;
-  for (const step of RELEVANCE_LADDER) {
-    if (step.re.test(text)) score = Math.max(score, step.score);
-  }
+  let score = (CATEGORY_BASE[entry.category] ?? 40) + impactScore(entry);
+  // Ausdrückliche Signale für Entscheidungen vor bloßen Meldungen.
+  if (/\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i.test(text)) score = Math.max(score, 120);
+  else if (/\bbeschluss|\bbeschlossen\b|\bverabschiedet\b/i.test(text)) score = Math.max(score, 110);
+  else if (/\bgesetz|\bgesetzentwurf/i.test(text)) score = Math.max(score, 100);
   return score;
 }
 
@@ -684,11 +861,9 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
     ],
     temperature: 0.1,
     max_tokens: 220,
+    ...AI_REQUEST_OPTIONS,
   });
-  const text = typeof result?.response === 'string'
-    ? result.response
-    : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || JSON.stringify(result)));
-  return clampToSentences(stripBiasPhrases(String(text || '')), 3);
+  return clampToSentences(stripBiasPhrases(extractAiText(result)), 3);
 }
 
 export async function summarizeItem(item, feed, env = {}) {
@@ -756,7 +931,10 @@ export async function fetchFeed(feed) {
   });
   if (!res.ok) throw new Error(`Feed ${feed.url} failed: HTTP ${res.status}`);
   const xml = await res.text();
-  const items = parseRss(xml);
-  if (!items.length) throw new Error(`Feed ${feed.url} enthält keine RSS-Einträge`);
+  const parsed = parseRss(xml);
+  if (!parsed.length) throw new Error(`Feed ${feed.url} enthält keine RSS-Einträge`);
+  // Nur Meldungen mit klarem Politikbezug weiterreichen (Kultur, Sport,
+  // Lifestyle, Buntes und Jubiläen fallen bei tagesschau heraus).
+  const items = parsed.filter((item) => isPoliticalItem(item, feed));
   return { feed, items };
 }
