@@ -101,11 +101,13 @@ const payload = {
       <div class="wk-mode-grid" role="radiogroup" aria-label="Wahlkompass-Umfang">
         {modes.map((m) => {
           const count = m.count || (selectedByMode[m.id]?.length ?? 0);
-          const minutes = m.id === 'kurz' ? 'ca. 5 Minuten' : m.id === 'mittel' ? 'ca. 12 Minuten' : 'ca. 18 Minuten';
+          const minutes = m.id === 'kurz' ? 'ca. 5–8' : m.id === 'mittel' ? 'ca. 12–18' : 'ca. 18–25 Minuten';
           return (
             <label class={"wk-mode-card" + (m.id === 'kurz' ? ' is-selected' : '')}>
               <input class="wk-mode-input" type="radio" name="wk_mode" value={m.id} checked={m.id === 'kurz'} />
-              <span class="wk-mode-radio" aria-hidden="true"></span>
+              <span class="wk-mode-check" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
               <span class="wk-mode-name">{m.label}</span>
               <span class="wk-mode-count">{count} Thesen</span>
               <span class="wk-mode-time">{minutes}</span>
