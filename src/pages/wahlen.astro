@@ -150,9 +150,9 @@ const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sor
   </section>
 
   <section class="content section-divider-top" aria-labelledby="wk-map-title">
-    <div class="section-index"><span>02 / Wahlkreiskarte</span><span>Bundestag 2025 · Erststimme</span></div>
+    <div class="section-index"><span>02 / Wahlkreiskarte</span><span>Bundestag 2025 · amtliches Endergebnis</span></div>
     <h2 class="section-heading" id="wk-map-title">Wahlkreisergebnisse auf der Karte</h2>
-    <p class="section-lead">Wähle ein Bundesland oder filtere nach Partei. Klick auf einen Wahlkreis zeigt die Details (amtliches Endergebnis).</p>
+    <p class="section-lead">Wähle Erst- oder Zweitstimme, ein Bundesland oder filtere nach Partei. Klick auf einen Wahlkreis zeigt die Details (amtliches Endergebnis).</p>
     <ConstituencyMap
       id="wk"
       features={wkFeatures}

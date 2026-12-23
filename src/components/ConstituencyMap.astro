@@ -247,7 +247,10 @@ const hintSourceDate = "abgerufen 2026-12-19";
         const extra = d && d.erstLeader ? (' · Erststimme: ' + d.erstLeader.party + ' ' + fmtPct(d.erstLeader.pct)) : '';
         line = esc(p.dataset.land) + ' · ' + esc(p.dataset.winner) + esc(extra);
       }
-      tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + line + '</span>';
+      const party = mode === 'zweit' ? (p.dataset.zweitParty || '') : (p.dataset.winner || '');
+      const c = color(party);
+      const o = outline(party);
+      tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span class="map-tooltip-meta"><i class="party-dot" style="--party-color:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + '"></i>' + line + '</span>';
       tooltip.classList.add('is-visible');
       moveTooltip(evt, p);
     }

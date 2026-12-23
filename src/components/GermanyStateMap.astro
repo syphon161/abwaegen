@@ -187,7 +187,9 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       const r = resultFor(s);
       const when = r && r.date ? fmtDate(r.date) : 'Datum: keine Angabe';
       const leaderText = r && r.leader && r.leader.name !== 'offen' ? r.leader.name + ' ' + fmtPct(r.leader.value) : 'keine Angabe';
-      tooltip.innerHTML = '<strong>' + esc(s.name) + '</strong><span>' + esc((mode === 'landtag' ? 'Letzte Landtagswahl' : 'Bundestag 2025') + ': ' + when + ' · ' + leaderText) + '</span>';
+      const c = (r && r.leader && r.leader.color) || neutralColors.offen;
+      const o = (r && r.leader && partyOutlines[r.leader.name]) || '';
+      tooltip.innerHTML = '<strong>' + esc(s.name) + '</strong><span class="map-tooltip-meta"><i class="party-dot" style="--party-color:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + '"></i>' + esc((mode === 'landtag' ? 'Letzte Landtagswahl' : 'Bundestag 2025') + ': ' + when + ' · ' + leaderText) + '</span>';
       tooltip.classList.add('is-visible');
       positionTooltip(evt);
     }
