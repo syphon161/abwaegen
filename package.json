@@ -7,6 +7,7 @@
     "domutils": "^4.1.2"
   },
   "scripts": {
+    "predev": "node scripts/generate-search-index.mjs --out public",
     "dev": "astro dev",
     "build": "node scripts/validate-data.mjs && node scripts/check-ki-summaries.mjs && node scripts/report-neutrality.mjs && node scripts/check-election-dates.mjs && astro build && node scripts/generate-og-images.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-search-index.mjs && node scripts/generate-brief-rss.mjs && node scripts/check-external-links.mjs && node scripts/optimize-dist.mjs",
     "preview": "astro preview",

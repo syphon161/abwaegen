@@ -933,7 +933,7 @@ document.addEventListener('click', (e) => {
       li.querySelector('.search-empty-title').textContent = t.empty;
       li.querySelector('.search-empty-sub').textContent = t.suggestions + ':';
       results.appendChild(li);
-      const sugg = (data || []).filter((it) => (it.lang || 'de') === lang).slice(0, 5);
+      const sugg = (data || []).filter((it) => (it.l || 'de') === lang).slice(0, 5);
       for (const item of sugg) {
         results.appendChild(renderItem(item, []));
       }
