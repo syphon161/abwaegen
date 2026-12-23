@@ -12,7 +12,7 @@ export function stanceToNum(stance) {
   return Object.prototype.hasOwnProperty.call(map, stance) ? map[stance] : null;
 }
 
-export function scoreCompass({ questions, parties, answers }) {
+export function scoreCompass({ questions, parties, answers, topicWeights }) {
   const maxDistPerQ = 4;
   const scores = (parties || []).map((p) => {
     let distance = 0;
@@ -28,7 +28,10 @@ export function scoreCompass({ questions, parties, answers }) {
       if (!a || a.value === undefined || a.value === null || a.value === '') continue;
       const userVal = Number(a.value);
       if (Number.isNaN(userVal)) continue;
-      const w = Number(a.weight) === 0.5 ? 0.5 : Number(a.weight) >= 2 ? 2 : 1;
+      const baseW = Number(a.weight) === 0.5 ? 0.5 : Number(a.weight) >= 2 ? 2 : 1;
+      const twRaw = Number((topicWeights || {})[q.topic || 'sonstiges']);
+      const topicW = twRaw > 1 ? 2 : 1;
+      const w = baseW * topicW;
       if (w > 1) weighted++;
 
       const pos = (p.positions || {})[q.id] || null;
