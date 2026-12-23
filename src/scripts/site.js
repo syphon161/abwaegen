@@ -1201,6 +1201,7 @@ document.addEventListener('click', (e) => {
 (() => {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (conn && (conn.saveData || /2g/.test(String(conn.effectiveType || '')))) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-data: reduce)').matches) return;
   const seen = new Set();
   const toUrl = (a) => {
     try {
@@ -1263,3 +1264,61 @@ document.addEventListener('click', (e) => {
 if ('ontouchstart' in window) {
   document.addEventListener('touchstart', () => {}, { passive: true });
 }
+
+// Mehr-Sheet: am Kopf nach unten ziehen schließt es (Geste wie in nativen Apps).
+// Ein einfacher Tipp bleibt unberührt; die Schaltfläche „Schließen" bleibt die
+// barrierefreie Alternative ohne Geste.
+(() => {
+  const menu = document.getElementById('more-menu');
+  const head = menu?.querySelector('.more-menu-head');
+  if (!menu || !head) return;
+  const mq = window.matchMedia('(max-width: 900px)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const CLOSE_AT = 90;
+  let startY = 0;
+  let dy = 0;
+  let dragId = null;
+  const reset = () => {
+    menu.style.transition = '';
+    menu.style.transform = '';
+    menu.style.animation = '';
+  };
+  const onMove = (e) => {
+    if (dragId === null || e.pointerId !== dragId) return;
+    dy = Math.max(0, e.clientY - startY);
+    if (dy > 4) {
+      e.preventDefault();
+      menu.style.transform = `translateY(calc(-100% + ${dy}px))`;
+    }
+  };
+  const end = (e) => {
+    if (dragId === null || e.pointerId !== dragId) return;
+    dragId = null;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', end);
+    window.removeEventListener('pointercancel', end);
+    if (dy > CLOSE_AT) {
+      menu.style.transition = reduce.matches ? 'none' : 'transform .16s ease';
+      menu.style.transform = 'translateY(0)';
+      window.setTimeout(() => {
+        document.getElementById('more-menu-close')?.click();
+        reset();
+      }, reduce.matches ? 0 : 150);
+    } else {
+      menu.style.transition = reduce.matches ? 'none' : 'transform .18s ease';
+      menu.style.transform = '';
+      window.setTimeout(reset, reduce.matches ? 0 : 200);
+    }
+  };
+  head.addEventListener('pointerdown', (e) => {
+    if (!mq.matches || menu.hidden || e.button > 0) return;
+    startY = e.clientY;
+    dy = 0;
+    dragId = e.pointerId;
+    menu.style.animation = 'none';
+    menu.style.transition = 'none';
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  });
+})();

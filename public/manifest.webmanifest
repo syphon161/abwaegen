@@ -1,12 +1,37 @@
 {
+  "id": "/",
   "name": "Abwägen",
   "short_name": "Abwägen",
   "description": "Erst abwägen, dann wählen. Unabhängige politische Informationen mit Quellen.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f7f6f2",
   "theme_color": "#f7f6f2",
   "lang": "de",
+  "dir": "ltr",
+  "categories": ["news", "politics", "education"],
+  "shortcuts": [
+    {
+      "name": "Daily Brief",
+      "short_name": "Brief",
+      "url": "/brief/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Wahlen",
+      "short_name": "Wahlen",
+      "url": "/wahlen/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Wahlkompass",
+      "short_name": "Kompass",
+      "url": "/wahlkompass/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
