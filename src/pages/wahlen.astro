@@ -10,7 +10,7 @@ import landtagswahlen from "../data/landtagswahlen.json";
 import { landtagSlug, nextLandtagEntries } from "../lib/landtag-pages.mjs";
 import deMap from "../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
-import { PARTY_COLORS, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
+import { PARTY_COLORS, PARTY_OUTLINES, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
 
 const today = new Date().toISOString().slice(0, 10);
 const fmtDate = (d) => { if (!d) return 'keine Angabe'; const p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d; };
@@ -132,6 +132,29 @@ const wkFeatures = (wkMap.features || []).map((f) => {
   };
 });
 const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+// Bundesweite Zweitstimmen als Waffle: 100 Kästchen = 100 Prozent.
+// Zuteilung nach größtem Rest (Hare-Niemeyer), damit auch kleine Parteien
+// fair behandelt werden und die Summe exakt 100 ergibt.
+const waffleRows = (() => {
+  const entries = Object.entries(btw.national || {})
+    .filter(([, v]) => typeof v === 'number' && v > 0)
+    .sort((a, b) => b[1] - a[1]);
+  const counts = entries.map(([, v]) => Math.floor(v));
+  let rest = 100 - counts.reduce((a, b) => a + b, 0);
+  const remainders = entries
+    .map(([name, v], i) => ({ i, rem: v - Math.floor(v), exact: v }))
+    .sort((a, b) => b.rem - a.rem || b.exact - a.exact || a.i - b.i);
+  for (let k = 0; k < rest; k++) counts[remainders[k % remainders.length].i]++;
+  return entries
+    .map(([name, v], i) => ({
+      name,
+      pct: v,
+      count: counts[i],
+      color: PARTY_COLORS[name] || partyColors[normParty(name)] || FALLBACK_PARTY_COLOR,
+      outline: PARTY_OUTLINES[name] || '',
+    }))
+    .filter((x) => x.count > 0);
+})();
 ---
 <Base title="Wahlen - Abwägen" description="Wahltermine und amtliche Ergebnisse mit Primärquellen. Interaktive Deutschlandkarte nach Bundesland." active="wahlen">
   <section class="page-hero">
@@ -159,6 +182,7 @@ const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sor
       id="wk"
       features={wkFeatures}
       details={wkDetails}
+      waffle={waffleRows}
       states={wkStates}
       viewBox={wkMap.viewBox}
       mapSource={wkMap.source}
