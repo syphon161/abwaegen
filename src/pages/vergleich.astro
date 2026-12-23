@@ -8,14 +8,14 @@ import { logoFileMap } from "../lib/party-logos.mjs";
 const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));
 const byId = Object.fromEntries((programmeSummary?.parties || []).map((p) => [p.id, p]));
 
-const MONO = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
+const MONO = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP","ssw":"SSW","familien-partei":"FAMILIE","partei-des-fortschritts":"PdF","die-basis":"dieBasis","freie-sachsen":"FREIE SACHSEN","bvb-freie-waehler":"BVB/FW","tierschutz-hier":"TIERSCHUTZ hier!","buendnis-deutschland":"BÜNDNIS DEUTSCHLAND"};
 const logoMap = logoFileMap();
 const logosFor = (id) => logoMap[id] || [];
 const monoFor = (p) => MONO[p.id] || (p.short||p.name||'').trim().slice(0,4).toUpperCase();
 
 function btwNational(id) {
   if (id === "cdu-csu") return typeof btw.national?.["CDU/CSU"] === "number" ? btw.national["CDU/CSU"] : null;
-  const map = {"spd":"SPD","gruene":"Grüne","fdp":"FDP","linke":"Die Linke","afd":"AfD","bsw":"BSW","freie-waehler":"Freie Wähler","volt":"Volt","tierschutzpartei":"Tierschutzpartei","die-partei":"Die PARTEI","oedp":"ÖDP","piraten":"Piraten","die-heimat":"Die Heimat","dkp":"DKP"};
+  const map = {"spd":"SPD","gruene":"Grüne","fdp":"FDP","linke":"Die Linke","afd":"AfD","bsw":"BSW","freie-waehler":"Freie Wähler","volt":"Volt","tierschutzpartei":"Tierschutzpartei","die-partei":"Die PARTEI","oedp":"ÖDP","piraten":"Piraten","die-heimat":"Die Heimat","dkp":"DKP","ssw":"SSW"};
   const key = map[id]; const v = key ? btw.national?.[key] : null;
   return typeof v === "number" ? v : null;
 }
