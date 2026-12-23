@@ -378,6 +378,7 @@ const structuredData = {
   <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/feinschliff.css" />
   {!noindex && (
     <>
       <link rel="alternate" hreflang="de" href={absolute(deUrl)} />
@@ -440,7 +441,12 @@ const structuredData = {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
         <div class="lang-menu settings-menu settings-popover" id="settings-menu" aria-label={t.settings} hidden>
-          <SettingsPanel lang={lang} idPrefix="header" compact={true} path={current} />
+          <div class="settings-popover-head">
+            <p class="menu-label settings-popover-title">{t.settings}</p>
+          </div>
+          <div class="settings-popover-body">
+            <SettingsPanel lang={lang} idPrefix="header" compact={true} path={current} />
+          </div>
         </div>
       </div>
     </div>
