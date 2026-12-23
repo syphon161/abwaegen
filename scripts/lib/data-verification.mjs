@@ -162,7 +162,8 @@ const PARTY_ALIASES = {
   'ödp': 'oedp',
   'piraten': 'piraten', 'piratenpartei': 'piraten',
   'die heimat': 'die-heimat', 'npd': 'die-heimat',
-  'dkp': 'dkp'
+  'dkp': 'dkp',
+  'pdh': 'pdh'
 };
 const NON_PARTY_LABELS = new Set(['fraktionslos', 'sonstige']);
 const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'freie sachsen', 'bunt.saar', 'diebasis', 'tierschutz hier!']);
