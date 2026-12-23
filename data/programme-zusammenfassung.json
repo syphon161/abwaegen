@@ -2,10 +2,10 @@
   "meta": {
     "kind": "programme-zusammenfassung",
     "status": "Statischer Auszug (ohne KI)",
-    "generatedAt": "2026-12-19",
+    "generatedAt": "2026-12-23",
     "sourceDir": "data/programme",
     "topicCount": 8,
-    "partyCount": 15,
+    "partyCount": 16,
     "note": "Automatisch extrahiert (kein KI-Lauf zur Laufzeit). Aussagen sind Auszüge aus offiziellen Programmtexten mit Seitenangabe; Finanzierung wird als Betrag genannt oder als \"nicht beziffert\" markiert. Fehlende Themen: \"Nicht behandelt\"."
   },
   "topics": [
@@ -1767,6 +1767,313 @@
         "method": "Deterministische Textextraktion pro Seite (ohne KI); thematische Zuordnung per Schlüsselwörter; Auszug als Originalsatz/Satzausschnitt mit Seitenangabe.",
         "pageCount": 96,
         "format": "pdf"
+      }
+    },
+    {
+      "id": "ssw",
+      "name": "SSW (Südschleswigscher Wählerverband)",
+      "programTitle": "Wahlprogramm zur Bundestagswahl 2025 – Deine Stimme für den Norden",
+      "programYear": 2025,
+      "programUrl": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+      "sourcePage": "https://www.ssw.de/bundestagswahl",
+      "retrievedAt": "2026-12-23",
+      "topics": {
+        "wirtschaft": {
+          "label": "Wirtschaft & Arbeit",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen, dass die Wirtschaftspolitik wieder zuverlässig wird.",
+              "page": 43,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen eine bundesweite Vereinheitlichung der Bauvorschriften, soweit der Föderalismus dies zulässt.",
+              "page": 44,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Viele Forderungen sind national oder landespolitisch umsetzbar; Steuer-, Förder- und Arbeitsmarktreformen hängen von Bundestag, EU-Rahmen und Haushalt ab.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "migration": {
+          "label": "Migration & Integration",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen eine gemeinsame Lösung für Geflüchtete auf der Ebene der Europäischen Union finden, die von allen Mitgliedstaaten getragen wird.",
+              "page": 75,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen keine Aushöhlung des Asylrechts.",
+              "page": 75,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Teils national (Finanzierung, Verwaltung), teils EU-abhängig (Gemeinsames Europäisches Asylsystem, Verteilung, Außengrenzen).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "klima": {
+          "label": "Klima & Energie",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen, dass der Bund sich zum Pariser Klimaabkommen von 2015 bekennt und die notwendigen Maßnahmen umsetzt, um die Ziele des Abkommens einzuhalten.",
+              "page": 22,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen ein Pro-Kopf-Klimageld, das private Haushalte entlastet, umweltbewusstes Verhalten belohnt und die steigende CO2-Steuer so sozialverträglich ausgestalten.",
+              "page": 23,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Technisch möglich, aber abhängig von Netzausbau, Genehmigungen, Fachkräften und europäischen Regelungen; das 2035-Ziel ist als Ideal unter dem Vorbehalt technischer und sozialer Machbarkeit formuliert.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "soziales": {
+          "label": "Soziales & Rente",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen keine Erhöhung des Renteneintrittsalters.",
+              "page": 8,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen einen armutsfesten Mindestlohn in Höhe von mindestens 15 Euro pro Stunde.",
+              "page": 9,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Reform ist rechtlich und politisch komplex; der Übergang zu einer steuerbasierten Finanzierung braucht Mehrheiten und lange Übergangsregeln.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "sicherheit": {
+          "label": "Innere Sicherheit",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen sicherstellen, dass die rechtsstaatlichen Standards bei Änderungen von Sicherheitsgesetzen gewahrt bleiben.",
+              "page": 67,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen keine traditionellen Grenzkontrollen direkt an unseren Grenzübergängen.",
+              "page": 67,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Parlamentarisch möglich, aber durch Grundrechte, Schengen- und EU-Recht begrenzt.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "wohnen": {
+          "label": "Wohnen & Bauen",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen die Förderung von Genossenschaftsmodellen und sozialen Wohnprojekten z. B. durch Steuerbegünstigungen erleichtern.",
+              "page": 11,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen eine nationale Strategie zur Beendigung von Obdachlosigkeit, angelehnt an die Zielsetzung des EU-Parlaments, Wohnungslosigkeit bis 2030 abzuschaffen.",
+              "page": 11,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Teils Bundesförderung, teils kommunale Umsetzung; Baukapazität, Flächen und Finanzierung begrenzen das Tempo.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "europa": {
+          "label": "Europa & Außenpolitik",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen die wirtschaftliche Kooperation mit Dänemark und anderen nordischen Ländern und eine gemeinsame industriepolitische Ausrichtung vorantreiben.",
+              "page": 44,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen, dass bei neuen Bundesgesetzen im Steuer- und Sozialversicherungsbereich grundsätzlich auch die Folgen für Grenzpendler:innen untersucht und berücksichtigt werden.",
+              "page": 44,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Grenzüberschreitende Zusammenarbeit ist teils national, teils EU- und vertragsabhängig; Abstimmung mit Dänemark nötig.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        },
+        "bildung_digitalisierung": {
+          "label": "Bildung & Digitalisierung",
+          "status": "Aus Programm extrahiert",
+          "statements": [
+            {
+              "text": "Wir wollen, dass Bildung von der Krippe bis zur Hochschule bundesweit kostenfrei ist.",
+              "page": 84,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            },
+            {
+              "text": "Wir wollen verbindliche Mindeststandards für Lehrpläne, digitale Infrastruktur und Lehrkräfteausbildung, um Bildungsungleichheiten zwischen den Bundesländern zu reduzieren.",
+              "page": 84,
+              "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+              "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+              "sourceDate": "2026-12-23",
+              "financing": "nicht beziffert"
+            }
+          ],
+          "finance": {
+            "status": "nicht beziffert",
+            "amount": null,
+            "timeframe": null,
+            "counterfinancing": "Nicht im Programmauszug ausgewiesen (im geprüften Auszug kein eigener Gegenfinanzierungsposten genannt).",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceDate": "2026-12-23",
+            "note": "Keine bezifferte Finanzierungsangabe im extrahierten Programmauszug gefunden."
+          },
+          "machbarkeit": {
+            "text": "Bildung ist primär Ländersache; Bundesfinanzierung und Mindeststandards brauchen Abstimmung mit Ländern und Kommunen.",
+            "source": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+            "sourceLabel": "SSW-Wahlprogramm zur Bundestagswahl 2025",
+            "sourceDate": "2026-12-23"
+          }
+        }
       }
     },
     {

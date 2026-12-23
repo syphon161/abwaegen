@@ -2,24 +2,24 @@
   "generatedAt": "2026-12-23",
   "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 223,
-    "sourcedItems": 223,
+    "totalItems": 278,
+    "sourcedItems": 278,
     "brief": {
-      "total": 43,
-      "sourced": 43
+      "total": 56,
+      "sourced": 56
     },
     "arguments": {
       "total": 84,
       "sourced": 84
     },
     "partyTopics": {
-      "total": 96,
-      "sourced": 96
+      "total": 138,
+      "sourced": 138
     }
   },
-  "partyCount": 16,
-  "programCount": 16,
-  "briefCount": 43,
+  "partyCount": 23,
+  "programCount": 23,
+  "briefCount": 56,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -29,63 +29,63 @@
   "topicCoverage": [
     {
       "topic": "wirtschaft",
-      "covered": 16,
-      "total": 16,
+      "covered": 23,
+      "total": 23,
       "missing": 0
     },
     {
       "topic": "migration",
-      "covered": 16,
-      "total": 16,
+      "covered": 23,
+      "total": 23,
       "missing": 0
     },
     {
       "topic": "klima",
-      "covered": 16,
-      "total": 16,
+      "covered": 23,
+      "total": 23,
       "missing": 0
     },
     {
       "topic": "soziales",
-      "covered": 16,
-      "total": 16,
+      "covered": 23,
+      "total": 23,
       "missing": 0
     },
     {
       "topic": "sicherheit",
-      "covered": 16,
-      "total": 16,
+      "covered": 23,
+      "total": 23,
       "missing": 0
     },
     {
       "topic": "wohnen",
-      "covered": 16,
-      "total": 16,
+      "covered": 23,
+      "total": 23,
       "missing": 0
     }
   ],
   "briefSourceMix": {
-    "amtlich": 18,
+    "amtlich": 39,
     "partei": 0,
-    "sonstige": 25
+    "sonstige": 17
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 43,
-    "noFactionRefCount": 25,
-    "noFactionRefShare": 0.5814,
+    "totalBriefs": 56,
+    "noFactionRefCount": 51,
+    "noFactionRefShare": 0.9107,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
         "count": 2,
-        "share": 0.0465
+        "share": 0.0357
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
-        "count": 2,
-        "share": 0.0465
+        "count": 1,
+        "share": 0.0179
       },
       {
         "id": "gruene",
@@ -102,14 +102,14 @@
       {
         "id": "afd",
         "label": "AfD",
-        "count": 15,
-        "share": 0.3488
+        "count": 4,
+        "share": 0.0714
       },
       {
         "id": "linke",
         "label": "Die Linke",
-        "count": 2,
-        "share": 0.0465
+        "count": 0,
+        "share": 0
       },
       {
         "id": "bsw",
