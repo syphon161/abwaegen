@@ -277,6 +277,15 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(slug); } });
     });
 
+    // Radiogroup-Semantik: Pfeiltasten wechseln die Ansicht.
+    modeBtns.forEach((btn, i) => btn.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      const next = modeBtns[(i + dir + modeBtns.length) % modeBtns.length];
+      next.focus();
+      next.click();
+    }));
     modeBtns.forEach((btn) => btn.addEventListener('click', () => {
       mode = btn.getAttribute('data-map-mode') || 'landtag';
       modeBtns.forEach((b) => { const on = b.getAttribute('data-map-mode') === mode; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); });
