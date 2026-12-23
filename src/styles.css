@@ -638,6 +638,7 @@ img,svg{border-radius:0}
 .const-controls-row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:flex-end}
 .const-controls-row .map-select{min-width:180px;max-width:320px}
 .zoom-controls{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+.zoom-level{font-size:.78rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
 .wk-map-frame{padding:8px;position:relative}
 .wk-map-svg{width:100%;height:min(72vh,760px);display:block;touch-action:none;cursor:grab}
 .wk-map-svg.is-dragging{cursor:grabbing}
@@ -690,6 +691,10 @@ img,svg{border-radius:0}
 .map-panel-hints li{display:flex;gap:8px;align-items:baseline}
 .map-panel-hints li::before{content:"";width:5px;height:5px;border-radius:999px;background:var(--color-text-muted);flex:none;transform:translateY(-2px)}
 .map-panel-close.is-hidden{display:none}
+
+@media (prefers-reduced-motion: reduce){
+  .map-state,.map-tooltip,.map-seg,.party-card,.topic-summary::after{transition:none !important}
+}
 
 /* Details bleiben beim Scrollen neben der Karte sichtbar */
 @media (min-width: 981px){

@@ -237,6 +237,8 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
     }
 
     function closePanel() {
+      const prev = active ? paths.find((p) => p.getAttribute('data-state') === active) : null;
+      const hadFocus = panel.contains(document.activeElement);
       active = null;
       applyColors();
       if (panelBody) panelBody.hidden = true;
@@ -244,6 +246,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       if (panelClose) panelClose.classList.add('is-hidden');
       if (panelTitle) panelTitle.textContent = 'Bundesland wählen';
       if (panelSub) panelSub.textContent = 'Klicke auf ein Bundesland in der Karte.';
+      if (hadFocus && prev) prev.focus();
     }
 
     function openPanel(slug) {
