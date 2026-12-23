@@ -32,7 +32,7 @@ html .party-card-chips{gap:var(--space-2)}
 .chip-link.is-active,.chip-link[aria-pressed="true"]{background:var(--color-primary-soft);border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));color:var(--color-primary);font-weight:600}
 .btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:var(--radius-pill);border:1px solid var(--color-border-strong);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .btn-primary{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
-.btn-primary:hover{background:var(--color-bg-muted);border-color:var(--color-border-strong);color:var(--color-text)}
+.btn-primary:hover{background:var(--color-text-soft);border-color:var(--color-text-soft)}
 .btn-secondary{background:var(--color-surface);color:var(--color-text)}
 .btn-secondary:hover{background:var(--color-bg-muted)}
 .compare-wrap{border-radius:var(--radius-md)}

@@ -155,7 +155,7 @@ const PARTY_ALIASES = {
   'die linke': 'linke', 'die linke.': 'linke', 'linke': 'linke',
   'afd': 'afd',
   'bsw': 'bsw', 'bündnis sahra wagenknecht': 'bsw',
-  'freie wähler': 'freie-waehler', 'bvb/freie wähler': 'freie-waehler',
+  'freie wähler': 'freie-waehler',
   'volt': 'volt', 'volt deutschland': 'volt',
   'tierschutzpartei': 'tierschutzpartei', 'partei mensch umwelt tierschutz': 'tierschutzpartei',
   'die partei': 'die-partei',
@@ -163,7 +163,15 @@ const PARTY_ALIASES = {
   'piraten': 'piraten', 'piratenpartei': 'piraten',
   'die heimat': 'die-heimat', 'npd': 'die-heimat',
   'dkp': 'dkp',
-  'pdh': 'pdh'
+  'pdh': 'pdh',
+  'ssw': 'ssw', 'südschleswigscher wählerverband': 'ssw',
+  'familie': 'familien-partei', 'familien-partei': 'familien-partei', 'familien-partei deutschlands': 'familien-partei',
+  'pdf': 'partei-des-fortschritts', 'partei des fortschritts': 'partei-des-fortschritts',
+  'diebasis': 'die-basis', 'die basis': 'die-basis', 'basisdemokratische partei deutschland': 'die-basis',
+  'freie sachsen': 'freie-sachsen',
+  'bvb/freie wähler': 'bvb-freie-waehler',
+  'tierschutz hier!': 'tierschutz-hier',
+  'bündnis deutschland': 'buendnis-deutschland', 'buendnis deutschland': 'buendnis-deutschland'
 };
 const NON_PARTY_LABELS = new Set(['fraktionslos', 'sonstige']);
 const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'freie sachsen', 'bunt.saar', 'diebasis', 'tierschutz hier!']);
