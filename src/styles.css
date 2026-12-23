@@ -813,6 +813,9 @@ img,svg{border-radius:0}
   .profile-tabs{position:sticky;top:calc(var(--site-top-h, 140px) + 8px);z-index:40;background:color-mix(in srgb, var(--color-bg) 92%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px;margin:-6px 0 0;border-radius:999px;box-shadow:0 1px 0 color-mix(in srgb, var(--color-border) 70%, transparent)}
 }
 
+/* Tabellen in Parteiprofilen: Zeilen-Hover als Lesehilfe */
+.tab-panel .table-wrap tbody tr:hover{background:var(--color-bg-muted)}
+
 /* Programm-Themen: klickbare Zeile erkennbar machen */
 .topic-summary{position:relative;padding-right:44px}
 details.topic-details > summary.topic-summary::after{content:"";display:block;position:absolute;top:24px;right:20px;width:8px;height:8px;border-right:1.5px solid var(--color-text-muted);border-bottom:1.5px solid var(--color-text-muted);transform:rotate(45deg);transition:transform .18s ease}

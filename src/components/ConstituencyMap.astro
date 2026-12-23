@@ -113,14 +113,14 @@ const hintSourceDate = "abgerufen 2026-12-19";
         <button type="button" class="btn" id={`${id}-zoom-reset`}>Zurücksetzen</button>
       </div>
     </div>
-    <p class="small muted" style="margin:8px 0 0 0;"><span id={`${id}-mode-note`}>Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).</span> Zoom: +/−, Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
+    <p class="small muted" style="margin:8px 0 0 0;"><span id={`${id}-mode-note`}>Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).</span> Zoom: +/−, Strg+Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
   </div>
 
   <div class="map-layout">
     <div class="map-card card">
       <div class="map-frame wk-map-frame" id={`${id}-frame`}>
         <div class="map-tooltip" id={`${id}-tooltip`} role="status" aria-live="polite"></div>
-        <svg id={`${id}-svg`} class="de-map wk-map-svg" viewBox={viewBox} role="img" aria-label="Wahlkreiskarte Bundestagswahl 2025" tabindex="0">
+        <svg id={`${id}-svg`} class="de-map wk-map-svg" viewBox={viewBox} role="img" aria-label="Wahlkreiskarte Bundestagswahl 2025">
           <title>Wahlkreiskarte: 299 Wahlkreise</title>
           <desc>Interaktive Karte der Wahlkreise. Farbe zeigt den Gewinner der Erststimme. Klick öffnet Details.</desc>
           <g id={`${id}-viewport`}>
@@ -330,8 +330,9 @@ const hintSourceDate = "abgerufen 2026-12-19";
     svg.addEventListener('pointercancel', endDrag);
     svg.addEventListener('pointerleave', (e)=>{ if(e.pointerType !== 'mouse') endDrag(e); });
 
-    // wheel zoom
+    // wheel zoom: nur mit Strg/Cmd, sonst scrollt die Seite normal weiter
     frame && frame.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const factor = e.deltaY < 0 ? 0.86 : 1.16;
       zoomAt(e.clientX, e.clientY, factor);
@@ -339,6 +340,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
 
     // double click zoom
     svg.addEventListener('dblclick', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.wk-path')) return; // Klick auf Wahlkreis nicht als Zoom werten
       e.preventDefault();
       const factor = e.shiftKey ? 1.4 : 0.7;
       zoomAt(e.clientX, e.clientY, factor);
@@ -516,6 +518,15 @@ const hintSourceDate = "abgerufen 2026-12-19";
       partySelect.innerHTML = '<option value="">Alle</option>' + list.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
     }
 
+    // Radiogroup-Semantik: Pfeiltasten wechseln die Ansicht.
+    modeBtns.forEach((btn, i) => btn.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      const next = modeBtns[(i + dir + modeBtns.length) % modeBtns.length];
+      next.focus();
+      next.click();
+    }));
     modeBtns.forEach(btn => btn.addEventListener('click', () => {
       const next = btn.getAttribute('data-wk-mode') || 'erst';
       if(next === mode) return;
