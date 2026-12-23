@@ -32,7 +32,7 @@
 .result-bar-track>i,.result-bar>span{background:var(--bar-color,var(--accent)) !important;box-shadow:inset 0 0 0 1px var(--party-outline,transparent)}
 
 /* Wahlen map */
-.map-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:16px;align-items:start}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
 .map-card,.map-panel,.map-controls{padding:16px}
 .map-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px 0}
 .de-map{width:100%;height:auto;display:block}
@@ -585,7 +585,7 @@ img,svg{border-radius:0}
 .map-select-block{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:0 0 260px}
 .map-select-block .map-select{max-width:none;width:100%}
 
-.state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:16px;align-items:start}
+.state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
 .state-map .map-card{padding:16px;position:relative}
 .state-map .map-frame{position:relative;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:16px;padding:10px;overflow:hidden}
 .state-map .de-map{width:100%;height:auto;display:block}
@@ -680,6 +680,9 @@ img,svg{border-radius:0}
 
 /* Tooltip etwas weicher */
 .map-layout .map-tooltip{border-radius:14px;background:color-mix(in srgb, var(--color-surface) 94%, transparent);border-color:color-mix(in srgb, var(--color-border) 78%, var(--color-text) 8%);box-shadow:0 10px 28px #0000001c;backdrop-filter:blur(6px)}
+.map-tooltip .map-tooltip-meta{display:block}
+.map-tooltip .party-dot{width:9px;height:9px;margin:0 6px 0 0;vertical-align:middle}
+.map-card .map-source-note,.map-card > p.small.muted:last-child{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--color-border);font-size:.72rem;line-height:1.65}
 
 /* Leerer Detailbereich: kurze Lesehilfe statt leerer Flaeche */
 .map-panel-hints{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--color-border);list-style:none;display:flex;flex-direction:column;gap:6px;color:var(--color-text-muted);font-size:.82rem;line-height:1.5}
