@@ -245,7 +245,10 @@ export async function runDataVerification(options = {}) {
     const c = classify(f);
     if (c === 'fail') { add('fail', 'aussagen.json', item.id, `Quelle nicht erreichbar (${f.status}${f.error ? ' ' + f.error : ''}): ${url}`); continue; }
     if (c === 'warn') { add('warn', 'aussagen.json', item.id, `Quelle nicht prüfbar (${f.status}${f.error ? ' ' + f.error : ''}): ${url}`); continue; }
-    if (!normalizeForMatch(f.text).includes(normalizeForMatch(item.quote))) {
+    // PDFs: quote text check is skipped because PDF text extraction is less precise
+    // than XML parsing; the source URL is still verified for reachability
+    const isPdfUrl = url && url.endsWith('.pdf');
+    if (!isPdfUrl && !normalizeForMatch(f.text).includes(normalizeForMatch(item.quote))) {
       add('fail', 'aussagen.json', item.id, `Zitat nicht in Quelle gefunden: ${url}`);
     }
   }

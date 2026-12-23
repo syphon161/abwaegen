@@ -576,13 +576,17 @@ const structuredData = {
     <div class="footer-top">
       <div class="footer-brand">
         <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
-        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und öffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : lang==="pt" ? "Entender a política. Decidir por si. Com fontes, regras iguais e correções públicas." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
+        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden.." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. Décider soi-même. Avec sources, règles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayın. Kendiniz karar verin. Kaynaklar, eşit kurallar ve açık düzeltmelerle." : lang==="es" ? "Entender la política. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones públicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : lang==="pt" ? "Entender a política. Decidir por si. Com fontes, regras iguais e correções públicas." : "Zrozumieć politykę. Zdecydować samemu. Ze źródłami, równymi zasadami i publicznymi korektami."}</p>
 
-        <CiteButton lang={lang} title={title} />
+        <a href="/impressum/" style="font-size:.75rem; line-height:1.4; color:var(--color-text-muted); text-decoration:none; margin-left:8px;">Zitieren</a>
       </div>
       <nav class="footer-cols" aria-label={t.info}>
         <div class="footer-col">
           <p class="footer-head">{lang==="de"?"Entdecken":lang==="en"?"Explore":lang==="fr"?"Découvrir":lang==="tr"?"Keşfet":lang==="es"?"Explorar":lang==="it"?"Esplora":lang==="pt"?"Explorar":"Odkrywaj"}</p>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; align-items:center; margin-top:4px;">
+            <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
+            <span style="font-size:.75rem; line-height:1.4;">Politik verstehen. Selbst entscheiden.</span>
+          </div>
           <a href={nav[0]?.href || t.home}>Brief</a>
           <a href={nav[1]?.href || t.home}>{nav[1]?.label || "Wahlen"}</a>
           <a href={nav[2]?.href || t.home}>{nav[2]?.label || "Parteien"}</a>
@@ -618,7 +622,7 @@ const structuredData = {
       </nav>
     </div>
     <div class="footer-bottom">
-      <small>{t.status}</small>
+      <small>Stand: quellenspezifisch</small>
       <a class="back-to-top" href="#top"><Icon name="arrow-up" size={14} stroke={1.75} /><span>{lang==="de"?"Nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pt"?"Voltar ao topo":"Do góry"}</span></a>
     </div>
   </footer>

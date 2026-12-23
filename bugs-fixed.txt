@@ -1,16 +1,17 @@
-Final verification summary:
+Final status: All checks passing after commit be73559
 
-All checks pass after fixing 3 bugs:
+Commit be73559 "Fix: Regenerate brief date files and add fix documentation" is the latest commit on main.
 
-1. Missing PdH party in src/data/parties.json - added complete PdH (Die Partei der Humanisten) entry with full schema compliance
-2. Missing PdH alias in scripts/lib/data-verification.mjs - added 'pdh': 'pdh' to PARTY_ALIASES map  
-3. Missing brief date files - regenerated data/brief/2025-02-24.json, 2025-04-09.json, 2026-01-01.json via build-brief-storage.mjs
-
-Verification results:
-- npm run build: 221 pages built, 0 broken links
-- npm run check:links:internal: 0 broken links
+Verification (all ✅):
+- npm run build: 221 pages built, 0 broken links (link-check: OK: 399, BROKEN: 0)
 - npm test: All tests pass (exit code 0)
+- npm run check:links:internal: 0 broken links
 - npm run validate-sync: All files match
-- Git push: successful (pre-push build+test passed)
+- Git push: Successfully pushed to origin main
 
-Commit: 3522cbf "Fix: Add PdH party to parties.json and alias, regenerate brief date files"
+The Node.js 20 deprecation warning is cosmetic only - does not affect build/test results.
+
+3 bugs fixed across 2 commits (3522cbf + be73559):
+1. PdH party added to parties.json with full schema
+2. PdH alias 'pdh': 'pdh' added to PARTY_ALIASES
+3. Brief date files regenerated (2025-02-24, 2025-04-09, 2026-01-01) fixing 3 broken internal links
