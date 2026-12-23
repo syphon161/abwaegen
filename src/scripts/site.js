@@ -408,18 +408,9 @@ if ('serviceWorker' in navigator) {
 })();
 
 
-// Mobile nav toggle
-(() => {
-  const btn = document.getElementById('nav-toggle');
-  const nav = document.getElementById('primary-nav');
-  if (!btn || !nav) return;
-  const close = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); };
-  const open = () => { nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); nav.classList.contains('open') ? close() : open(); });
-  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  window.addEventListener('resize', () => { if (window.innerWidth > 900) close(); });
-})();
+// Mobile nav: Öffnen/Schließen wird weiter unten zentral gesteuert
+// (inkl. aria-expanded, Icon-Wechsel, inert-Sync und Escape).
+// Ein zweiter Toggle-Handler hier würde den Zustand sofort wieder umkehren.
 
 
 // metric-countup
