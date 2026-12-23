@@ -8,109 +8,109 @@ import wkDetails from "../data/btw2025-wahlkreise-detail.json";
 import ConstituencyMap from "../components/ConstituencyMap.astro";
 import landtagswahlen from "../data/landtagswahlen.json";
 import { landtagSlug, nextLandtagEntries } from "../lib/landtag-pages.mjs";
-import wahlenData from "../data/wahlen.json";
 import deMap from "../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
+import { PARTY_COLORS, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
 
-function leaderFor(state){
-  const combined = {...(state.results||{})};
-  const cdu = combined['CDU']||0; const csu = combined['CSU']||0;
-  if (cdu || csu) { combined['CDU/CSU'] = +(cdu+csu).toFixed(1); delete combined['CDU']; delete combined['CSU']; }
-  let best = {name:'-', value:0};
-  for(const [name,value] of Object.entries(combined)){
-    if((value||0) > best.value) best = {name, value:value||0};
-  }
-  return best;
+const today = new Date().toISOString().slice(0, 10);
+const fmtDate = (d) => { if (!d) return 'keine Angabe'; const p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d; };
+
+// Alle Parteifarben kommen aus src/lib/party-colors.mjs.
+const partyColors = { ...PARTY_COLORS, ...NEUTRAL_COLORS };
+function normParty(name) {
+  const n = String(name || '').toLowerCase();
+  if (n.includes('cdu') || n.includes('csu')) return 'CDU/CSU';
+  if (n.startsWith('spd')) return 'SPD';
+  if (n.includes('grün') || n.includes('gruen')) return 'Grüne';
+  if (n.startsWith('afd')) return 'AfD';
+  if (n.includes('linke')) return 'Die Linke';
+  if (n.startsWith('fdp')) return 'FDP';
+  if (n.startsWith('bsw')) return 'BSW';
+  if (n.includes('freie wähler') || n.includes('freie waehler') || n === 'fw') return 'Freie Wähler';
+  return 'Sonstige';
 }
-const states = (btw.states||[]).map(s => ({...s, leader: leaderFor(s)}));
-const wahlenItems = (wahlenData.items || []).filter(x=>x.type==='landtag');
-const byStateName = Object.fromEntries(landtagswahlen.map(x=>[x.state,x]));
-const today = new Date().toISOString().slice(0,10);
+function leaderOf(parties) {
+  const merged = {};
+  for (const p of parties || []) {
+    if (typeof p?.sharePct !== 'number') continue;
+    const key = normParty(p.name);
+    merged[key] = (merged[key] || 0) + p.sharePct;
+  }
+  let best = { name: 'offen', value: 0 };
+  for (const [name, value] of Object.entries(merged)) {
+    const v = +value.toFixed(1);
+    if (v > best.value) best = { name, value: v };
+  }
+  return { ...best, color: partyColors[best.name] || FALLBACK_PARTY_COLOR };
+}
+
+const byStateName = Object.fromEntries(landtagswahlen.map((x) => [x.state, x]));
+const btwByState = Object.fromEntries((btw.states || []).map((x) => [x.name, x]));
+const resultStates = deMap.states.map((s) => {
+  const ltw = byStateName[s.name] || {};
+  const le = ltw.lastElection || null;
+  const b = btwByState[s.name] || null;
+  const landtag = le ? {
+    name: le.name,
+    date: le.date || null,
+    status: le.status || 'Amtliches Endergebnis',
+    turnoutPct: le.turnoutPct ?? null,
+    turnoutLabel: '',
+    parties: (le.parties || []).filter((p) => typeof p.sharePct === 'number').map((p) => ({ name: p.name, sharePct: p.sharePct, color: PARTY_COLORS[p.name] || partyColors[normParty(p.name)] || FALLBACK_PARTY_COLOR })),
+    sourceUrl: le.sourceUrl || ltw.sourceUrl || null,
+    sourceLabel: le.sourceLabel || ltw.sourceLabel || 'Amtliche Quelle',
+    sourceDate: le.sourceDate || null,
+    leader: leaderOf(le.parties)
+  } : null;
+  const btwParties = b ? Object.entries(b.results || {}).filter(([, v]) => typeof v === 'number' && v > 0).map(([name, sharePct]) => ({ name, sharePct, color: PARTY_COLORS[name] || partyColors[normParty(name)] || FALLBACK_PARTY_COLOR })) : [];
+  const bundestag = b ? {
+    name: 'Bundestagswahl 2025 (Zweitstimme)',
+    date: btw.meta?.date || null,
+    status: 'Amtliches Endergebnis',
+    turnoutPct: b.turnoutPct ?? btw.meta?.turnoutPct ?? null,
+    turnoutLabel: b.turnoutPct ? '' : '(bundesweit)',
+    parties: btwParties,
+    sourceUrl: btw.meta?.sourceUrl || null,
+    sourceLabel: btw.meta?.sourceLabel || 'Bundeswahlleiterin',
+    sourceDate: btw.meta?.date || null,
+    leader: leaderOf(btwParties)
+  } : null;
+  return { slug: s.slug, name: s.name, d: s.d, landtag, btw: bundestag };
+});
+
 const nextLandtagSlugs = new Set(nextLandtagEntries(landtagswahlen, 5, today).map(landtagSlug));
-const stateSlugByName = Object.fromEntries(landtagswahlen.map(x => [x.state, landtagSlug(x)]));
-function detailSlugForLevel(level){
+const stateSlugByName = Object.fromEntries(landtagswahlen.map((x) => [x.state, landtagSlug(x)]));
+function detailSlugForLevel(level) {
   const m = /^Land \((.+)\)$/.exec(level || '');
   const slug = m ? stateSlugByName[m[1]] : null;
   return slug && nextLandtagSlugs.has(slug) ? slug : null;
 }
-function daysUntil(dateStr){ if(!dateStr) return null; const d=new Date(dateStr+'T00:00:00Z'); const t=new Date(today+'T00:00:00Z'); return Math.round((d-t)/(1000*60*60*24)); }
-function nextBucket(days){ if(days===null) return 'unknown'; if(days<0) return 'past'; if(days<=180) return 'soon'; if(days<=540) return 'mid'; return 'later'; }
+const months = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const upcoming = (elections || [])
+  .filter((e) => e.date && e.date >= today)
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .map((e) => {
+    const dt = new Date(e.date + 'T00:00:00Z');
+    const days = Math.round((dt - new Date(today + 'T00:00:00Z')) / 86400000);
+    return {
+      ...e,
+      day: String(dt.getUTCDate()).padStart(2, '0'),
+      mon: months[dt.getUTCMonth()] || '',
+      year: dt.getUTCFullYear(),
+      days,
+      countdown: days === 0 ? 'heute' : days === 1 ? 'in 1 Tag' : 'in ' + days + ' Tagen',
+      detailSlug: detailSlugForLevel(e.level)
+    };
+  });
 
-const statePortals = {
-  'Baden-Württemberg': 'https://www.baden-wuerttemberg.de/de/regierung/',
-  'Bayern': 'https://www.bayern.de/staatsregierung/',
-  'Berlin': 'https://www.berlin.de/rbmskzl/regierende-buergermeisterin/senat/',
-  'Brandenburg': 'https://www.brandenburg.de/de/landesregierung/',
-  'Bremen': 'https://landesportal.bremen.de/senat',
-  'Hamburg': 'https://www.hamburg.de/politik-und-verwaltung/senat',
-  'Hessen': 'https://hessen.de/regierung',
-  'Mecklenburg-Vorpommern': 'https://www.regierung-mv.de/Landesregierung/',
-  'Niedersachsen': 'https://www.niedersachsen.de/politik_staat/landesregierung_ministerien/die-niedersaechsische-landesregierung-20076.html',
-  'Nordrhein-Westfalen': 'https://www.land.nrw/landesregierung',
-  'Rheinland-Pfalz': 'https://www.rlp.de/regierung',
-  'Saarland': 'https://www.saarland.de/DE/politik-verwaltung/regierung/regierung_node.html',
-  'Sachsen': 'https://www.staatsregierung.sachsen.de/',
-  'Sachsen-Anhalt': 'https://www.sachsen-anhalt.de/lj/politik-und-verwaltung/die-landesregierung',
-  'Schleswig-Holstein': 'https://www.schleswig-holstein.de/DE/landesregierung/landesregierung_node.html',
-  'Thüringen': 'https://www.thueringen.de/th3/landesregierung/'
-};
-
-const mapStates = deMap.states.map(s => {
-  const ltw = byStateName[s.name] || {};
-  const w = wahlenItems.find(x => x.state === s.name) || null;
-  const btwState = states.find(x => x.name === s.name) || null;
-  const next = (w && w.date && w.date >= today) ? w : (ltw.date && ltw.date >= today ? { ...ltw, source:{label:ltw.sourceLabel,url:ltw.sourceUrl} } : null);
-  const nextDate = next?.date || (ltw.date && ltw.date >= today ? ltw.date : null);
-  const nextStatus = next?.status || ((ltw.date && ltw.date >= today) ? ltw.status : null) || (ltw.status && /voraussichtlich|offen/i.test(ltw.status) ? ltw.status : null) || 'Termin offen / nicht im Datensatz';
-  const le = ltw.lastElection || null;
-  const lastDate = le?.date || null;
-  const lastStatus = le?.status || (le ? 'Amtliches Endergebnis' : null);
-  const leader = btwState?.leader || {name:'offen', value:0};
-  const resultParties = le?.parties ? Object.fromEntries(le.parties.filter(p=>p.sharePct!=null).map(p=>[p.name, p.sharePct])) : null;
-  const turnout = le?.turnoutPct ?? null;
-  const landtagLeaderEntry = resultParties ? Object.entries(resultParties).sort((a,b)=>(b[1]??-1)-(a[1]??-1))[0] : null;
-  const landtagLeader = landtagLeaderEntry ? { name: landtagLeaderEntry[0], value: landtagLeaderEntry[1] } : {name:'offen', value:0};
-  const resultSource = le?.sourceUrl ? {url: le.sourceUrl, label: le.sourceLabel || 'Amtliche Quelle', date: le.sourceDate || null} : null;
-  const nextSource = (next?.source) || (ltw.sourceUrl ? {url:ltw.sourceUrl,label:ltw.sourceLabel} : null);
-  const gov = ltw.government || {};
-  return {
-    slug: s.slug, name: s.name, d: s.d, cx:s.cx, cy:s.cy,
-    detailUrl: nextLandtagSlugs.has(s.slug) ? '/wahlen/' + s.slug + '/' : null,
-    nextDate, nextStatus, nextName: next?.name || ltw.name || 'Landtagswahl',
-    nextDays: daysUntil(nextDate),
-    lastDate, lastStatus, lastName: le?.name || ('Landtagswahl ' + s.name),
-    resultParties, turnout, resultSource,
-    btwLeader: leader.name, btwLeaderValue: leader.value,
-    landtagLeader: landtagLeader.name, landtagLeaderValue: landtagLeader.value,
-    landesregierung: gov.coalition || 'nicht im Datensatz hinterlegt',
-    landesregierungHead: gov.head || 'nicht im Datensatz hinterlegt',
-    landesregierungSource: gov.sourceUrl || statePortals[s.name] || null,
-    landesregierungSourceLabel: gov.sourceLabel || 'Offizielle Landesregierungsseite',
-    landesregierungSourceDate: gov.sourceDate || null,
-    landesregierungNote: gov.note || '',
-    landeswahlleiter: ltw.sourceUrl || nextSource?.url || null,
-    landeswahlleiterLabel: ltw.sourceLabel || nextSource?.label || 'Landeswahlleitung',
-  };
-});
-const fmtDateShort = (d) => { if(!d) return 'Termin offen'; const p=d.split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; };
-const mapPayload = mapStates.map(s => ({...s, nextBucket: nextBucket(s.nextDays), nextDateFmt: fmtDateShort(s.nextDate), lastDateFmt: fmtDateShort(s.lastDate)}));
-
-const wkByNr = Object.fromEntries((wahlkreise||[]).map(w => [String(w.nr).replace(/^0+/,''), w]));
-const wkFeatures = (wkMap.features||[]).map(f => {
+const wkByNr = Object.fromEntries((wahlkreise || []).map((w) => [String(w.nr).replace(/^0+/, ''), w]));
+const wkFeatures = (wkMap.features || []).map((f) => {
   const nr = String(f.nr);
   const info = wkByNr[nr] || wkByNr[String(Number(nr))] || null;
   const winner = info?.winner || 'offen';
   return { nr, name: info?.name || f.name || ('Wahlkreis ' + nr), land: info?.state || f.land || '', winner, d: f.d };
 });
-const wkStates = [...new Set(wkFeatures.map(f=>f.land).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
-const legendNext = [
-  {key:'soon', label:'nächste 6 Monate', color:'#0F5C5C'},
-  {key:'mid', label:'6–18 Monate', color:'#5F8F8B'},
-  {key:'later', label:'später / über 18 Monate', color:'#C9D7D5'},
-  {key:'unknown', label:'Termin offen / voraussichtlich ohne Datum', color:'#D8D5CE'},
-];
-const leaderPalette = {'CDU/CSU':'#1f2937','SPD':'#c0392b','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Sonstige':'#CFCBC4','-':'#D8D5CE','Termin offen':'#D8D5CE','offen':'#D8D5CE'};
-const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k,label:k,color:leaderPalette[k]}));
+const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
 ---
 <Base title="Wahlen - Abwägen" description="Wahltermine und amtliche Ergebnisse mit Primärquellen. Interaktive Deutschlandkarte nach Bundesland." active="wahlen">
   <section class="page-hero">
@@ -119,233 +119,19 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     <p class="dek">Wahlen werden hier über offizielle Wahlleitungen eingeordnet. Keine Prognosen, keine Empfehlungen.</p>
     <div class="page-meta">
       <span class="badge warn">Quellenbasiert</span>
-      <span class="badge">{elections.length} Einträge</span>
+      <span class="badge">{landtagswahlen.length} Bundesländer</span>
     </div>
   </section>
 
-  <section class="content" aria-labelledby="map-title">
-    <div class="section-index"><span>Deutschlandkarte</span><span>Interaktiv</span></div>
-    <h2 class="section-heading" id="map-title">Bundesländer auf einen Blick</h2>
-    <p class="section-lead">Wähle ein Bundesland per Klick, Tastatur oder Liste. Hover oder Fokus zeigt Name und nächsten Wahltermin.</p>
-    <GermanyStateMap states={mapPayload} />
+  <section class="content" aria-labelledby="ergebnisse-title">
+    <div class="section-index"><span>01 / Ergebnisse</span><span>Amtliche Endergebnisse</span></div>
+    <h2 class="section-heading" id="ergebnisse-title">Ergebnisse</h2>
+    <p class="section-lead">Eine Karte, zwei Ansichten: letzte Landtagswahl je Bundesland oder Bundestagswahl 2025. Klick auf ein Bundesland zeigt Datum, Wahlbeteiligung, Ergebnis und Quelle.</p>
+    <GermanyStateMap states={resultStates} />
   </section>
-
-    <section class="content">
-    {(() => {
-      const todayIso = new Date().toISOString().slice(0,10);
-      const upcoming = (elections || []).filter((e)=>e.date && e.date >= todayIso).sort((a,b)=>a.date.localeCompare(b.date));
-      const months = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-      const groups = [];
-      for (const e of upcoming) {
-        const y = e.date.slice(0,4);
-        if (!groups.length || groups[groups.length-1].year !== y) groups.push({year:y, items:[]});
-        groups[groups.length-1].items.push(e);
-      }
-      const fmtCountdown = (dateStr) => {
-        if(!dateStr) return 'Termin offen';
-        const d = Math.round((new Date(dateStr+'T00:00:00Z') - new Date(todayIso+'T00:00:00Z'))/(1000*60*60*24));
-        if (d < 0) return 'vergangen';
-        if (d === 0) return 'heute';
-        if (d === 1) return 'in 1 Tag';
-        return 'in ' + d + ' Tagen';
-      };
-      return (
-        <>
-          <div class="section-index"><span>01 / Kommende Wahlen</span><span>Termine</span></div>
-          <h2 class="section-heading">Nächste Termine</h2>
-          {upcoming.length > 0 ? (
-            <div class="timeline">
-              {groups.map((g) => (
-                <div class="timeline-year-group">
-                  <div class="timeline-year" aria-hidden="true">{g.year}</div>
-                  <div class="timeline-items">
-                    {g.items.map((e) => {
-                      const dt = new Date(e.date + 'T00:00:00Z');
-                      const day = String(dt.getUTCDate()).padStart(2,'0');
-                      const mon = months[dt.getUTCMonth()] || '';
-                      const year = dt.getUTCFullYear();
-                      const days = Math.round((new Date(e.date+'T00:00:00Z') - new Date(todayIso+'T00:00:00Z'))/(1000*60*60*24));
-                      const detailSlug = detailSlugForLevel(e.level);
-                      return (
-                        <article class="timeline-item">
-                          <div class="timeline-cal" aria-label={'Datum ' + day + '. ' + mon + ' ' + year}>
-                            <span class="timeline-cal-day">{day}</span>
-                            <span class="timeline-cal-mon">{mon}</span>
-                            <span class="timeline-cal-year">{year}</span>
-                          </div>
-                          <div class="timeline-body">
-                            <div class="timeline-topline">
-                              <span class="timeline-level">{e.level}</span>
-                              <span class={days <= 180 ? 'badge warn' : 'badge'}>{fmtCountdown(e.date)}</span>
-                              <span class="badge" style="opacity:.85;">{e.status}</span>
-                            </div>
-                            <h3 class="timeline-title">{e.name}</h3>
-                            <p class="small muted" style="margin:4px 0 0 0;">{e.notes || ''}</p>
-                            <p class="small" style="margin:6px 0 0 0;">
-                              {e.source?.url ? <a class="inline" href={e.source.url} rel="noopener noreferrer" target="_blank">Quelle: {e.source.label}</a> : null}
-                              {detailSlug ? <> · <a class="inline" href={'/wahlen/' + detailSlug + '/'}>Landesübersicht</a></> : null}
-                            </p>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div class="notice"><p style="margin:0;">Aktuell kein kommender Wahltermin in dieser Übersicht. Verbindlich sind die Angaben der zuständigen Wahlleitungen.</p></div>
-          )}
-        </>
-      );
-    })()}
-  </section>
-
-  <section class="content section-divider-top" aria-labelledby="ergebnisse-title">
-    {(() => {
-      const landResults = (landtagswahlen || [])
-        .filter((l) => l.lastElection && l.lastElection.date)
-        .map((l) => ({ ...l.lastElection, state: l.state, government: l.government || null }))
-        .sort((a,b) => String(b.date).localeCompare(String(a.date)));
-
-      const p = btw?.national?.results || {};
-      const out = { ...p };
-      const cdu = out.CDU || 0; const csu = out.CSU || 0;
-      if (cdu || csu) { out['CDU/CSU'] = +(cdu+csu).toFixed(1); delete out.CDU; delete out.CSU; }
-      const btwParties = Object.entries(out).map(([name, sharePct]) => ({ name, sharePct, seats: null }));
-      const btwCard = {
-        state: 'Bund',
-        name: 'Bundestagswahl 2025 (Zweitstimme)',
-        date: btw?.meta?.electionDate || '2025-02-23',
-        status: 'Amtliches Endergebnis',
-        turnoutPct: btw?.national?.turnoutPct ?? null,
-        seatsTotal: null,
-        parties: btwParties,
-        sourceUrl: btw?.meta?.sourceUrl || 'https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html',
-        sourceLabel: btw?.meta?.sourceLabel || 'Bundeswahlleiterin',
-        sourceDate: btw?.meta?.sourceDate || '2025-02-23',
-        note: 'Zweitstimmen, amtliches Endergebnis. CDU/CSU zusammengefasst (bundesweit).',
-        government: null,
-        isBund: true
-      };
-
-      const allCards = [btwCard, ...landResults];
-      const states = ['Alle', ...landResults.map(x => x.state).sort((a,b)=>a.localeCompare(b,'de'))];
-      return (
-        <>
-          <div class="section-index"><span>02 / Ergebnisse</span><span>Amtliche Endergebnisse</span></div>
-          <h2 class="section-heading" id="ergebnisse-title">Ergebnisse</h2>
-          <p class="section-lead">Letzte Landtagswahl je Bundesland (alle 16) und die Bundestagswahl 2025. Nur amtlich belegte Werte, mit Quelle und Abrufdatum.</p>
-
-          <div class="results-toolbar">
-            <label class="results-filter">
-              <span>Land filtern</span>
-              <select id="results-filter" class="map-select">
-                {states.map((st) => <option value={st === 'Alle' ? '' : st}>{st}</option>)}
-              </select>
-            </label>
-            <label class="results-filter">
-              <span>Sortierung</span>
-              <select id="results-sort" class="map-select">
-                <option value="date-desc">Wahldatum (neueste zuerst)</option>
-                <option value="date-asc">Wahldatum (älteste zuerst)</option>
-                <option value="state">Bundesland (A–Z)</option>
-              </select>
-            </label>
-            <p class="small muted results-count" id="results-count" aria-live="polite">{allCards.length} Einträge</p>
-          </div>
-
-          <div class="results-grid" id="results-grid">
-            {allCards.map((r) => {
-              const maxShare = Math.max(1, ...(r.parties||[]).map(p=>p.sharePct||0));
-              const partyBars = (r.parties || []).filter((p) => (p.sharePct ?? 0) >= 1 || p.name === 'Sonstige' || (p.seats ?? 0) > 0);
-              const seats = (r.parties || []).filter((p) => (p.seats ?? 0) > 0);
-              return (
-                <article class="card result-card" data-state={r.state} data-date={r.date} data-kind={r.isBund ? 'bund' : 'land'}>
-                  <div class="result-card-head">
-                    <div>
-                      <p class="small muted" style="margin:0 0 4px 0;">{r.isBund ? 'Bund' : 'Landtagswahl'}</p>
-                      <h3 style="margin:0;">{r.isBund ? 'Bundestagswahl 2025' : r.state}</h3>
-                      <p class="small muted" style="margin:4px 0 0 0;">{r.name}{r.date ? ' · ' + new Date(r.date + 'T00:00:00Z').toLocaleDateString('de-DE', {day:'2-digit',month:'2-digit',year:'numeric', timeZone:'UTC'}) : ''}</p>
-                    </div>
-                    <div class="result-card-badges">
-                      <span class="badge">{r.status || 'Amtliches Endergebnis'}</span>
-                      {typeof r.turnoutPct === 'number' ? <span class="badge">Wahlbeteiligung {r.turnoutPct.toFixed(1).replace('.', ',')} %</span> : null}
-                    </div>
-                  </div>
-
-                  <div class="result-bars" aria-label={'Ergebnis ' + r.state}>
-                    {partyBars.map((p) => (
-                      <div class="result-bar-row">
-                        <span class="result-bar-label">{p.name}</span>
-                        <div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + Math.max(0, Math.min(100, ((p.sharePct||0) / maxShare) * 100)) + '%;--bar-color:var(--color-primary)'}></i></div>
-                        <span class="result-bar-value">{typeof p.sharePct === 'number' ? p.sharePct.toFixed(1).replace('.', ',') + ' %' : '–'}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {seats.length > 0 ? (
-                    <details class="details" style="margin-top:10px;">
-                      <summary>Sitzverteilung{r.seatsTotal ? ' (' + r.seatsTotal + ' Sitze)' : ''}</summary>
-                      <div class="seat-chips" style="margin-top:10px;">
-                        {seats.sort((a,b)=>(b.seats||0)-(a.seats||0)).map((p) => (
-                          <span class="chip-link" style="pointer-events:none;">{p.name}: <strong style="margin-left:6px;">{p.seats}</strong></span>
-                        ))}
-                      </div>
-                    </details>
-                  ) : r.seatsTotal ? <p class="small muted" style="margin-top:10px;">Sitze gesamt: {r.seatsTotal}. Sitzverteilung nach Partei: nicht im Datensatz.</p> : <p class="small muted" style="margin-top:10px;">Sitzverteilung: für dieses Ergebnis nicht im Datensatz.</p>}
-
-                  {!r.isBund ? (
-                    <div class="result-gov" style="margin-top:10px;">
-                      <p class="small" style="margin:0;"><strong>Landesregierung:</strong> {r.government?.coalition || 'nicht im Datensatz hinterlegt'}</p>
-                      <p class="small muted" style="margin:4px 0 0 0;">Regierungschef/in: {r.government?.head || 'nicht im Datensatz hinterlegt'}</p>
-                      {r.government?.sourceUrl ? <p class="small" style="margin:4px 0 0 0;"><a class="inline" href={r.government.sourceUrl} target="_blank" rel="noopener noreferrer">Quelle Regierung: {r.government.sourceLabel || 'Offizielle Quelle'}</a>{r.government.sourceDate ? <span class="muted"> (Stand {r.government.sourceDate})</span> : ''}</p> : null}
-                    </div>
-                  ) : null}
-
-                  <p class="small muted" style="margin-top:10px;">
-                    Quelle: {r.sourceUrl ? <a class="inline" href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{r.sourceLabel || 'Amtliche Quelle'}</a> : <span class="muted">–</span>}
-                    {r.sourceDate ? <span> (abgerufen/Stand {r.sourceDate})</span> : ''}
-                  </p>
-                  {r.note ? <p class="small muted" style="margin-top:4px;">Hinweis: {r.note}</p> : null}
-                </article>
-              );
-            })}
-          </div>
-          <p class="small muted" id="results-empty" hidden>Keine Ergebnisse für diesen Filter.</p>
-        </>
-      );
-    })()}
-  </section>
-  <script is:inline>
-    (function(){
-      var filter=document.getElementById('results-filter');
-      var sort=document.getElementById('results-sort');
-      var grid=document.getElementById('results-grid');
-      var count=document.getElementById('results-count');
-      var empty=document.getElementById('results-empty');
-      if(!filter||!sort||!grid) return;
-      function apply(){
-        var f=filter.value; var s=sort.value;
-        var cards=Array.prototype.slice.call(grid.querySelectorAll('.result-card'));
-        var visible=[];
-        cards.forEach(function(c){ var ok=!f || c.getAttribute('data-state')===f || (f==='Bund' && c.getAttribute('data-kind')==='bund'); c.hidden=!ok; if(ok) visible.push(c); });
-        visible.sort(function(a,b){
-          if(s==='date-asc') return (a.getAttribute('data-date')||'').localeCompare(b.getAttribute('data-date')||'');
-          if(s==='state') return (a.getAttribute('data-state')||'').localeCompare(b.getAttribute('data-state')||'', 'de');
-          return (b.getAttribute('data-date')||'').localeCompare(a.getAttribute('data-date')||'');
-        });
-        visible.forEach(function(c){ grid.appendChild(c); });
-        if(count) count.textContent = visible.length + ' Einträge';
-        if(empty) empty.hidden = visible.length !== 0;
-      }
-      filter.addEventListener('change', apply);
-      sort.addEventListener('change', apply);
-    })();
-  </script>
 
   <section class="content section-divider-top" aria-labelledby="wk-map-title">
-    <div class="section-index"><span>Wahlkreiskarte</span><span>Bundestag 2025 · Erststimme</span></div>
+    <div class="section-index"><span>02 / Wahlkreiskarte</span><span>Bundestag 2025 · Erststimme</span></div>
     <h2 class="section-heading" id="wk-map-title">Wahlkreisergebnisse auf der Karte</h2>
     <p class="section-lead">Wähle ein Bundesland oder filtere nach Partei. Klick auf einen Wahlkreis zeigt die Details (amtliches Endergebnis).</p>
     <ConstituencyMap
@@ -362,13 +148,45 @@ const legendLeader = ['CDU/CSU','AfD','SPD','Grüne','Die Linke'].map(k=>({key:k
     />
   </section>
 
+  <section class="content section-divider-top" aria-labelledby="termine-title">
+    <div class="section-index"><span>03 / Nächste Termine</span><span>Termine</span></div>
+    <h2 class="section-heading" id="termine-title">Nächste Termine</h2>
+    <p class="section-lead">Kommende Wahl- und Verfassungstermine, aufsteigend nach Datum. Verbindlich sind die Angaben der zuständigen Wahlleitungen.</p>
+    {upcoming.length > 0 ? (
+      <div class="next-elections">
+        {upcoming.map((e) => (
+          <article class="card next-election">
+            <div class="next-election-date" aria-hidden="true">
+              <span class="next-election-day">{e.day}</span>
+              <span class="next-election-mon">{e.mon} {e.year}</span>
+            </div>
+            <div class="next-election-body">
+              <div class="next-election-topline">
+                <span class="next-election-level">{e.level}</span>
+                <span class={e.days <= 180 ? 'badge warn' : 'badge'}>{e.countdown}</span>
+                <span class="badge" style="opacity:.85;">{e.status}</span>
+              </div>
+              <h3 class="next-election-title">{e.name}</h3>
+              {e.notes ? <p class="small muted" style="margin:4px 0 0 0;">{e.notes}</p> : null}
+              <p class="small" style="margin:6px 0 0 0;">
+                {e.source?.url ? <a class="inline" href={e.source.url} rel="noopener noreferrer" target="_blank">Quelle: {e.source.label}</a> : null}
+                {e.detailSlug ? <> · <a class="inline" href={'/wahlen/' + e.detailSlug + '/'}>Landesübersicht</a></> : null}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="notice"><p style="margin:0;">Aktuell kein kommender Wahltermin in dieser Übersicht. Verbindlich sind die Angaben der zuständigen Wahlleitungen.</p></div>
+    )}
+  </section>
 
-<section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">
+  <section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">
     <div class="section-index"><span>Quellen</span><span>Amtlich</span></div>
     <h2 class="section-heading" id="wahlen-quellen-title">Quellen zu dieser Seite</h2>
     <div class="card">
       <ul class="list-clean">
-        <li><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}, {btw.meta.election} (amtliches Endergebnis)</a>{btw.meta.sourceDate ? <span class="small muted"> ({btw.meta.sourceDate})</span> : null}</li>
+        <li><a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}, {btw.meta.election} (amtliches Endergebnis)</a>{btw.meta.date ? <span class="small muted"> ({fmtDate(btw.meta.date)})</span> : null}</li>
         <li><a class="inline" href={wkMap.sourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Wahlkreiskarte BTW 2025</a> <span class="small muted">(Kartengrundlage)</span></li>
         <li><a class="inline" href="https://www.bundeswahlleiterin.de/service/wahltermine.html" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin, Künftige Wahltermine</a></li>
       </ul>
