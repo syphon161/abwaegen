@@ -11,13 +11,15 @@ import regierungen from "../../data/taten/regierungsbeteiligungen.json";
 import versprechenData from "../../data/versprechen.json";
 import PartyLogo from "../../components/PartyLogo.astro";
 import { partyColor, partyOutline, partyStyle } from "../../lib/party-colors.mjs";
+import { mergeTopicData } from "../../lib/party-topic-data.mjs";
+import { CRITERION_TEXT, CRITERION_SOURCE, meetsCriterion } from "../../lib/party-criterion.mjs";
 
 export function getStaticPaths() {
   return parties.map((p) => ({ params: { id: p.id }, props: { party: p } }));
 }
 
 const { party: p } = Astro.props;
-const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"]};
+const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"],"ssw":["SSW"]};
 const noData = "–";
 function btwFor(id) {
   if (id === "cdu-csu") {
@@ -45,7 +47,7 @@ function btwFor(id) {
 const r = btwFor(p.id);
 const maxState = Math.max(1, ...r.byState.map(x => typeof x.value === "number" ? x.value : 0));
 const prog = (programmeSummary?.parties || []).find((x) => x.id === p.id);
-const topics = (programmeSummary?.topics || []).map(t => ({ id: t.id, label: t.label, t: (prog?.topics||{})[t.id] }));
+const topics = (programmeSummary?.topics || []).map(t => ({ id: t.id, label: t.label, t: mergeTopicData(p, prog, t) }));
 function partyMatch(partyName, partyId) {
   const n = String(partyName || '').trim().toLowerCase()
     .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/'/g,'');
@@ -58,12 +60,20 @@ function partyMatch(partyName, partyId) {
     'afd': ['afd'],
     'bsw': ['bsw'],
     'freie-waehler': ['freie waehler','freie wahler','fw','freie wahler','freie wähler'],
-    'tierschutzpartei': ['tierschutzpartei','tierschutz hier!','tierschutz'],
+    'tierschutzpartei': ['tierschutzpartei','tierschutz'],
     'volt': ['volt','volt deutschland'],
     'oedp': ['oedp','odp','ödp'],
     'piraten': ['piraten','piratenpartei'],
     'die-partei': ['die partei'],
-    'bp': ['bp','bayernpartei']
+    'bp': ['bp','bayernpartei'],
+    'ssw': ['ssw','südschleswigscher wählerverband','suedschleswigscher waehlerverband'],
+    'familien-partei': ['familie','familien-partei','familien-partei deutschlands'],
+    'partei-des-fortschritts': ['pdf','partei des fortschritts'],
+    'die-basis': ['diebasis','die basis','basisdemokratische partei deutschland'],
+    'freie-sachsen': ['freie sachsen'],
+    'bvb-freie-waehler': ['bvb/freie wähler','bvb/freie waehler','bvb/fw'],
+    'tierschutz-hier': ['tierschutz hier!','tierschutz hier','aktion partei für tierschutz'],
+    'buendnis-deutschland': ['bündnis deutschland','buendnis deutschland']
   };
   const keys = map[partyId] || [partyId];
   return keys.some(k => n === k || n.replace(/[^a-z0-9\/ ]/g,'') === k);
@@ -100,6 +110,14 @@ const MONO = {
   "piraten": "PIRAT",
   "die-heimat": "HEIMAT",
   "dkp": "DKP",
+  "ssw": "SSW",
+  "familien-partei": "FAMILIE",
+  "partei-des-fortschritts": "PdF",
+  "die-basis": "dieBasis",
+  "freie-sachsen": "FREIE SACHSEN",
+  "bvb-freie-waehler": "BVB/FW",
+  "tierschutz-hier": "TIERSCHUTZ hier!",
+  "buendnis-deutschland": "BÜNDNIS DEUTSCHLAND",
 };
 const monogram = MONO[p.id] || (p.short || p.name || "").trim().toUpperCase();
 
@@ -112,14 +130,23 @@ if (p.nameSource?.url) {
 if (p.website) {
   steckbrief.push({ label: 'Website', value: p.website.replace(/^https?:\/\//,'').replace(/\/$/,''), href: p.website, sourceLabel: 'Offizielle Partei-Website', sourceUrl: p.website, sourceDate: p.sourceDate || null });
 }
+// Aufnahmekriterium der Parteien-Übersicht
+steckbrief.push({
+  label: 'Aufnahmekriterium',
+  value: meetsCriterion(p.id) ? 'Erfüllt (Parteienfinanzierung oder Mandat)' : 'Derzeit nicht erfüllt (Bestandseintrag)',
+  href: null,
+  sourceLabel: 'Kriterium: ' + CRITERION_TEXT,
+  sourceUrl: CRITERION_SOURCE.url,
+  sourceDate: CRITERION_SOURCE.date,
+});
 // Bundestag seats (official)
-const seatMap = {"cdu-csu": (btwSeats.seats?.CDU||0) + (btwSeats.seats?.CSU||0), "spd": btwSeats.seats?.SPD, "gruene": btwSeats.seats?.["GRÜNE"], "afd": btwSeats.seats?.AfD, "linke": btwSeats.seats?.["Die Linke"]};
+const seatMap = {"cdu-csu": (btwSeats.seats?.CDU||0) + (btwSeats.seats?.CSU||0), "spd": btwSeats.seats?.SPD, "gruene": btwSeats.seats?.["GRÜNE"], "afd": btwSeats.seats?.AfD, "linke": btwSeats.seats?.["Die Linke"], "ssw": btwSeats.seats?.SSW};
 if (Object.prototype.hasOwnProperty.call(seatMap, p.id) && typeof seatMap[p.id] === 'number') {
   const note = p.id === 'cdu-csu' ? ' (CDU 164 + CSU 44)' : '';
   steckbrief.push({ label: 'Sitze im Bundestag', value: String(seatMap[p.id]) + note, href: null, sourceLabel: btwSeats.meta.sourceLabel, sourceUrl: btwSeats.meta.sourceUrl, sourceDate: btwSeats.meta.sourceDate });
 } else {
   // not represented per official seat distribution
-  const inBundestag = ["cdu-csu","spd","gruene","afd","linke"].includes(p.id);
+  const inBundestag = ["cdu-csu","spd","gruene","afd","linke","ssw"].includes(p.id);
   if (!inBundestag) {
     steckbrief.push({ label: 'Sitze im Bundestag', value: 'Nicht im 21. Deutschen Bundestag vertreten', href: null, sourceLabel: btwSeats.meta.sourceLabel, sourceUrl: btwSeats.meta.sourceUrl, sourceDate: btwSeats.meta.sourceDate });
   }
