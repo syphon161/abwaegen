@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
 import compassInfos from "../../data/compass-infos.json";
+import logos from "../../data/logos.json";
 
 const allParties = compass.parties || [];
 const questions = Array.isArray(compass.questions) ? compass.questions : [];
@@ -58,10 +59,15 @@ const selectedByMode = {
   ausfuehrlich: balancedPick(questions, Math.min(75, questions.length))
 };
 
+const partyLogos = Object.fromEntries(
+  (logos || []).filter((l) => l.status === "ok" && l.file).map((l) => [l.id, l.file])
+);
+
 const payload = {
   parties: allParties,
   modes,
   topicLabels,
+  partyLogos,
   selectedByMode,
   infos: compassInfos.infos || {},
   infosStand: compassInfos.stand || '',
@@ -245,7 +251,7 @@ const payload = {
     let currentWeight = 1;
     let lastResult = null;
 
-    const partyLogos = {"spd":"/parteien/spd.svg","gruene":"/parteien/gruene.svg","fdp":"/parteien/fdp.svg","linke":"/parteien/linke.svg","afd":"/parteien/afd.svg","bsw":"/parteien/bsw.svg","freie-waehler":"/parteien/freie-waehler.svg","volt":"/parteien/volt.svg","tierschutzpartei":"/parteien/tierschutzpartei.svg","piraten":"/parteien/piraten.svg","dkp":"/parteien/dkp.svg"};
+    const partyLogos = payload.partyLogos || {};
     const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
