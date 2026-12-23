@@ -107,17 +107,14 @@ function svgFor({ title, kicker, pathname }) {
 
   <!-- scale motif -->
   <circle cx="1000" cy="330" r="168" fill="none" stroke="#E4E2DB" stroke-width="1.5"/>
-  <g transform="translate(930 235) scale(0.95)" fill="none" stroke="#1F4E6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="90" y1="0" x2="90" y2="190" stroke="#7A7E83" stroke-width="2.5"/>
-    <line x1="30" y1="190" x2="150" y2="190" stroke="#7A7E83" stroke-width="2.5"/>
-    <line x1="10" y1="48" x2="170" y2="48" stroke="#1F4E6A" stroke-width="3"/>
-    <line x1="10" y1="48" x2="0" y2="110"/>
-    <line x1="10" y1="48" x2="38" y2="110"/>
-    <path d="M-10 110 Q10 138 38 110" />
-    <line x1="170" y1="48" x2="142" y2="110"/>
-    <line x1="170" y1="48" x2="198" y2="110"/>
-    <path d="M132 110 Q170 138 198 110" />
-    <circle cx="90" cy="48" r="5" fill="#F6F5F1"/>
+  <g transform="translate(900.8 227.7) scale(3.1)">
+    <path fill="#1F4E6A" fill-rule="evenodd" d="M30 14H34L46.6 53H49.5V56H36.5V53H40.3L36 39.4H26.4L22.6 53H25.8V56H16V53H18.6ZM31.3 23.5L27.5 36.6H35.3Z"/>
+    <rect x="7" y="14.2" width="50" height="2.8" rx="1.4" fill="#1F4E6A"/>
+    <path d="M9 16L2.8 34M9 16L15.2 34M55 16L48.8 34M55 16L61.2 34" fill="none" stroke="#1F4E6A" stroke-width="1.3" stroke-linecap="round"/>
+    <path fill="#1F4E6A" d="M1.5 33.6H16.5C15.6 39 12.6 41.4 9 41.4S2.4 39 1.5 33.6ZM47.5 33.6H62.5C61.6 39 58.6 41.4 55 41.4S48.4 39 47.5 33.6Z"/>
+    <circle cx="9" cy="15.6" r="2.3" fill="#1F4E6A"/>
+    <circle cx="55" cy="15.6" r="2.3" fill="#1F4E6A"/>
+    <circle cx="32" cy="14.2" r="4.6" fill="#C08A2E"/>
   </g>
   <rect x="36" y="586" width="1128" height="8" fill="#1F4E6A"/>
 </svg>`;
