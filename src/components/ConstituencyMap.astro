@@ -1,5 +1,6 @@
 ---
 import TermHint from "./TermHint.astro";
+import { PARTY_COLORS, PARTY_OUTLINES, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
 
 interface Feature { nr: string; name: string; land: string; winner: string; d: string; }
 interface Zweit { party: string; pct: number; }
@@ -40,7 +41,19 @@ const {
 
 const detailByNr: Record<string, Detail> = Object.fromEntries(details.map(d => [String(d.nr).replace(/^0+/, ''), d]));
 // attach turnout to features for quick access? no, keep in details
-const palette: Record<string,string> = {'CDU':'#1f2937','CSU':'#4b5563','SPD':'#c0392b','Bündnis 90/Die Grünen':'#2f855a','Grüne':'#2f855a','AfD':'#3b6ea5','Die Linke':'#a23b72','FDP':'#c9a227','BSW':'#7a4a2f','Freie Wähler':'#d97706','SSW':'#003c8f','Tierschutzpartei':'#2f6b4f','Volt':'#7b61ff','dieBasis':'#7a7a7a','Die PARTEI':'#7a1f1f','Kein Wahlkreismandat (Zweitstimmendeckung)':'#9ca3af','offen':'#D8D5CE'};
+// Legende in fester, neutraler Reihenfolge; Farben und Konturen kommen aus
+// src/lib/party-colors.mjs.
+// Alphabetisch (neutrale Reihenfolge, AGENTS.md Regel 4); die Sonderkategorie
+// ohne Wahlkreismandat steht am Ende.
+const legendNames = [
+  'CDU', 'CSU', 'SPD', 'Grüne', 'AfD', 'Die Linke', 'FDP', 'BSW',
+  'Freie Wähler', 'SSW', 'Tierschutzpartei', 'Volt', 'dieBasis', 'Die PARTEI',
+].sort((a, b) => a.localeCompare(b, 'de')).concat('Kein Wahlkreismandat (Zweitstimmendeckung)');
+const legendItems = legendNames.map((name) => ({
+  name,
+  color: PARTY_COLORS[name] || NEUTRAL_COLORS[name] || FALLBACK_PARTY_COLOR,
+  outline: PARTY_OUTLINES[name] || '',
+}));
 
 const winners = [...new Set(features.map(f=>f.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
 const spd = winners.indexOf('SPD'); if(spd>0){ winners.splice(spd,1); winners.splice(Math.max(0,spd-1),0,'SPD'); }
@@ -96,8 +109,8 @@ const hintSourceDate = "abgerufen 2026-12-19";
         </svg>
       </div>
       <div class="map-legend" aria-label="Legende Wahlkreiskarte">
-        {Object.entries(palette).filter(([k])=>!['offen'].includes(k)).map(([name,color]) => (
-          <span class="legend-item"><i class="dot" style={`background:${color}`}></i>{name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={name} label="Begriff erklären: Zweitstimmendeckung" text={hintText} sourceUrl={hintSourceUrl} sourceLabel={hintSourceLabel} sourceDate={hintSourceDate} /> : name}</span>
+        {legendItems.map((item) => (
+          <span class="legend-item"><i class="dot" style={`background:${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}`}></i>{item.name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={item.name} label="Begriff erklären: Zweitstimmendeckung" text={hintText} sourceUrl={hintSourceUrl} sourceLabel={hintSourceLabel} sourceDate={hintSourceDate} /> : item.name}</span>
         ))}
       </div>
       <p class="small muted" style="margin-top:10px;">Kartenquelle: {mapSource}. <a class="inline" href={mapSourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: <a class="inline" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}</a>{sourceDate ? ` (${sourceDate})` : ''}.</p>
@@ -138,7 +151,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
   </div>
 </div>
 
-<script define:vars={{ id, detailByNr, palette, sourceLabel, sourceUrl, sourceDate, hintText, hintSourceUrl, hintSourceLabel, hintSourceDate }}>
+<script define:vars={{ id, detailByNr, partyColors: PARTY_COLORS, partyOutlines: PARTY_OUTLINES, neutralColors: NEUTRAL_COLORS, fallbackColor: FALLBACK_PARTY_COLOR, sourceLabel, sourceUrl, sourceDate, hintText, hintSourceUrl, hintSourceLabel, hintSourceDate }}>
   (() => {
     const root = document.getElementById(id + '-root');
     if (!root) return;
@@ -162,7 +175,8 @@ const hintSourceDate = "abgerufen 2026-12-19";
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : '–'; }
-    function color(w){ return palette[w] || '#9ca3af'; }
+    function color(w){ return partyColors[w] || neutralColors[w] || fallbackColor; }
+    function outline(w){ return partyOutlines[w] || ''; }
 
     function applyColors(){
       const land = select && select.value;
@@ -170,6 +184,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
       paths.forEach(p => {
         const w = p.dataset.winner || '';
         p.style.fill = color(w);
+        p.classList.toggle('is-outlined', Boolean(outline(w)));
         p.classList.toggle('is-active', active === p.dataset.wknr);
         const landOk = !land || p.dataset.land === land;
         const partyOk = !party || w === party;
@@ -304,7 +319,8 @@ const hintSourceDate = "abgerufen 2026-12-19";
     function winnerHtml(winner, d){
       const w = winner || 'offen';
       const c = color(w);
-      const base = '<span class="party-dot" style="--party-color:' + esc(c) + '" aria-hidden="true"></span><strong>' + esc(w) + '</strong>';
+      const o = outline(w);
+      const base = '<span class="party-dot" style="--party-color:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + '" aria-hidden="true"></span><strong>' + esc(w) + '</strong>';
       if (w === 'Kein Wahlkreismandat (Zweitstimmendeckung)') {
         const tipId = id + '-tip-panel';
         return base + ' <span class="term-hint-wrap"><button type="button" class="term-hint-btn" aria-expanded="false" aria-controls="' + tipId + '" aria-label="Begriff erklären: Zweitstimmendeckung" title="Begriff erklären"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button><span class="term-hint-pop" id="' + tipId + '" role="note" hidden><span class="term-hint-text">' + esc(hintText) + '</span><span class="term-hint-source">Quelle: <a class="inline" href="' + esc(hintSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(hintSourceLabel) + '</a> (' + esc(hintSourceDate) + ')</span></span></span>';
@@ -321,7 +337,8 @@ const hintSourceDate = "abgerufen 2026-12-19";
       el.innerHTML = rows.map(r => {
         const pct = Math.max(2, ((r.pct||0)/max)*100);
         const c = color(r.party);
-        return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + esc(c) + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(r.party) + '</span><div class="mini-bar-track"><i style="width:' + pct.toFixed(1) + '%;background:' + esc(c) + '"></i></div><span class="mini-bar-val">' + fmtPct(r.pct) + '</span></div>';
+        const o = outline(r.party);
+        return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(r.party) + '</span><div class="mini-bar-track"><i style="width:' + pct.toFixed(1) + '%;background:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + '"></i></div><span class="mini-bar-val">' + fmtPct(r.pct) + '</span></div>';
       }).join('');
     }
 

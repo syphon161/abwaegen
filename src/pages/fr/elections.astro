@@ -5,7 +5,12 @@ import btw from "../../data/btw2025.json";
 import wahlkreise from "../../data/btw2025-wahlkreise.json";
 import landtagswahlen from "../../data/landtagswahlen.json";
 
-const partyColor = {"SPD":"#e35151","CDU/CSU":"#5a8fcb","Grüne":"#4fa463","Bündnis 90/Die Grünen":"#4fa463","FDP":"#d7b243","AfD":"#7aa7d6","Die Linke":"#c86aa0","BSW":"#d07a4a","Freie Wähler":"#7fb0a6"};
+import PartySeatMap from "../../components/PartySeatMap.astro";
+import { PARTY_COLORS, PARTY_OUTLINES, FALLBACK_PARTY_COLOR } from "../../lib/party-colors.mjs";
+
+const partyColor = PARTY_COLORS;
+const partyOutline = (key) => PARTY_OUTLINES[key] || '';
+const dotStyle = (key) => `background:${partyColor[key] || FALLBACK_PARTY_COLOR}${partyOutline(key) ? `;--party-outline:${partyOutline(key)}` : ''}`;
 function leaderFor(state){
   const combined = {...state.results};
   const cdu = combined['CDU']||0; const csu = combined['CSU']||0;
@@ -72,11 +77,11 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
           const pos = grid[s.name]; if(!pos) return null;
           const x = offX + (pos.c-1)*(cellW+gap);
           const y = offY + (pos.r-1)*(cellH+gap);
-          const color = partyColor[s.leader.name] || '#888';
-          return (<g><rect x={x} y={y} width={cellW} height={cellH} rx="6" fill={color} fill-opacity="0.22" stroke={color} stroke-width="1.5" /><text x={x+8} y={y+18} font-size="10" fill="currentColor" font-weight="700">{s.name === 'Mecklenburg-Vorpommern' ? 'Meckl.-Vorp.' : s.name === 'Baden-Württemberg' ? 'BaWü' : s.name === 'Nordrhein-Westfalen' ? 'NRW' : s.name === 'Rheinland-Pfalz' ? 'Rheinl.-Pfalz' : s.name === 'Sachsen-Anhalt' ? 'Saxony-Anh.' : s.name === 'Schleswig-Holstein' ? 'Schl.-Holstein' : s.name}</text><text x={x+8} y={y+35} font-size="10" fill="currentColor">{s.leader.name}</text><text x={x+8} y={y+47} font-size="9" fill="currentColor" opacity="0.8">{s.leader.value.toFixed(1)} %</text></g>);
+          const color = partyColor[s.leader.name] || FALLBACK_PARTY_COLOR; const outline = partyOutline(s.leader.name) || color;
+          return (<g><rect x={x} y={y} width={cellW} height={cellH} rx="6" fill={color} fill-opacity="0.22" stroke={outline} stroke-width="1.5" /><text x={x+8} y={y+18} font-size="10" fill="currentColor" font-weight="700">{s.name === 'Mecklenburg-Vorpommern' ? 'Meckl.-Vorp.' : s.name === 'Baden-Württemberg' ? 'BaWü' : s.name === 'Nordrhein-Westfalen' ? 'NRW' : s.name === 'Rheinland-Pfalz' ? 'Rheinl.-Pfalz' : s.name === 'Sachsen-Anhalt' ? 'Saxony-Anh.' : s.name === 'Schleswig-Holstein' ? 'Schl.-Holstein' : s.name}</text><text x={x+8} y={y+35} font-size="10" fill="currentColor">{s.leader.name}</text><text x={x+8} y={y+47} font-size="9" fill="currentColor" opacity="0.8">{s.leader.value.toFixed(1)} %</text></g>);
         })}
       </svg>
-      <div class="map-legend" aria-label="Legend"><span><i class="dot" style="background:#5a8fcb"></i>CDU/CSU</span><span><i class="dot" style="background:#7aa7d6"></i>AfD</span><span><i class="dot" style="background:#e35151"></i>SPD</span><span><i class="dot" style="background:#4fa463"></i>Greens</span><span><i class="dot" style="background:#c86aa0"></i>Left</span></div>
+      <div class="map-legend" aria-label="Legend"><span><i class="dot" style={dotStyle('AfD')}></i>AfD</span><span><i class="dot" style={dotStyle('CDU/CSU')}></i>CDU/CSU</span><span><i class="dot" style={dotStyle('Die Linke')}></i>Left</span><span><i class="dot" style={dotStyle('Grüne')}></i>Greens</span><span><i class="dot" style={dotStyle('SPD')}></i>SPD</span></div>
     </div>
   </section>
 
@@ -86,15 +91,15 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     
     <div class="card card-pad overflow-auto" style="margin:14px 0;">
       <p class="small" style="margin:0 0 10px 0;"><strong>Carte schématique des circonscriptions (299 circonscriptions)</strong> <span class="muted">- couleur = gagnant/mandat (premier vote, couverture des seconds votes). Pas une géographie exacte ; données officielles réelles.</span></p>
-      <img src="/images/btw2025-wahlkreise-map.svg" alt="Schematic map of Germany: winners of the 299 constituencies in the 2025 federal election by first vote/seat assignment" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;" />
+      <PartySeatMap label="Schematic map of Germany: winners of the 299 constituencies in the 2025 federal election by first vote/seat assignment" />
       <div class="map-legend" aria-label="Circonscription map legend" style="margin-top:10px;">
-        <span><i class="dot" style="background:#2f5f93"></i>CDU</span>
-        <span><i class="dot" style="background:#4a78ad"></i>CSU</span>
-        <span><i class="dot" style="background:#d54a4a"></i>SPD</span>
-        <span><i class="dot" style="background:#4ea45f"></i>Greens</span>
-        <span><i class="dot" style="background:#6ea0d8"></i>AfD</span>
-        <span><i class="dot" style="background:#b85a95"></i>Left</span>
-        <span><i class="dot" style="background:#999"></i>No constituency seat</span>
+        <span><i class="dot" style={dotStyle('CDU')}></i>CDU</span>
+        <span><i class="dot" style={dotStyle('CSU')}></i>CSU</span>
+        <span><i class="dot" style={dotStyle('SPD')}></i>SPD</span>
+        <span><i class="dot" style={dotStyle('Grüne')}></i>Greens</span>
+        <span><i class="dot" style={dotStyle('AfD')}></i>AfD</span>
+        <span><i class="dot" style={dotStyle('Die Linke')}></i>Left</span>
+        <span><i class="dot" style="background:var(--color-text-muted)"></i>No constituency seat</span>
       </div>
       <p class="small muted" style="margin-top:8px;">Carte géographique officielle : <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer - constituency map/atlas</a>.</p>
     </div>
