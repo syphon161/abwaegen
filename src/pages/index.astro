@@ -1,43 +1,144 @@
 ---
 import Base from "../layouts/Base.astro";
-import BrandMark from "../components/BrandMark.astro";
+import Icon from "../components/Icon.astro";
+import PartyLogo from "../components/PartyLogo.astro";
 import report from "../data/neutrality-report.json";
-import briefData from "../data/brief.json";
-import wahlenData from "../data/wahlen.json";
-const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
-const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
-const briefItems = (briefData.items || briefData || []).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-const latestBrief = briefItems[0];
-const electionsAll = (Array.isArray(wahlenData?.items) ? wahlenData.items : (Array.isArray(wahlenData) ? wahlenData : [])).filter((x)=>x?.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
-const today = new Date().toISOString().slice(0,10);
-const isPast = (x) => x?.date && x.date < today;
-const isUpcoming = (x) => x?.date && x.date >= today && !String(x.status||'').toLowerCase().includes('ergebnis');
-const nextElection = electionsAll.filter(isUpcoming).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
-const lastResult = electionsAll.filter(isPast).sort((a,b)=>b.date.localeCompare(a.date))[0] || null;
-const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
+import briefIndex from "../../data/brief/index.json";
+import deMap from "../data/germany-map.json";
+import landtagswahlen from "../data/landtagswahlen.json";
+import parties from "../data/parties.json";
+import argumentsData from "../data/arguments.json";
+import { topEntries } from "../lib/brief-core.mjs";
+import fs from "node:fs";
+import path from "node:path";
+
+const fmtDate = (d) => { if (!d) return "keine Angabe"; try { return new Date(d + "T00:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }); } catch { return d; } };
+const catLabel = (c) => ({ gesetz: "Gesetz", abstimmung: "Abstimmung", regierung: "Regierung", debatte: "Debatte", "kleine-anfrage": "Anfragen", termine: "Termin" }[c] || "Meldung");
+const hostOf = (url) => { try { return new URL(String(url)).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+// --- Daily Brief: die drei wichtigsten Meldungen des letzten Tages ---
+const briefDays = (briefIndex.days || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const latestDay = briefDays[0] || null;
+const readDay = (date) => {
+  try { return JSON.parse(fs.readFileSync(path.resolve(`data/brief/${date}.json`), "utf8")); } catch { return null; }
+};
+const latestDayData = latestDay ? readDay(latestDay.date) : null;
+const topItems = (latestDayData?.items?.length
+  ? topEntries(latestDayData.items, 3)
+  : (latestDay?.summary?.top || []).slice(0, 3)
+).map((it) => ({
+  id: it.id,
+  title: it.title,
+  category: catLabel(it.category || latestDayData?.items?.find((x) => x.id === it.id)?.category),
+  source: it.sources?.[0]?.label || hostOf(it.url),
+})).slice(0, 3);
+
+// --- Mini-Vorschau Wahlen: nächste Landtagswahl je Bundesland ---
+const todayIso = new Date().toISOString().slice(0, 10);
+const daysUntil = (dateStr) => {
+  if (!dateStr) return null;
+  const t = new Date(dateStr + "T00:00:00Z").getTime();
+  const n = new Date(todayIso + "T00:00:00Z").getTime();
+  return Number.isNaN(t) ? null : Math.round((t - n) / 86400000);
+};
+const ltByState = Object.fromEntries(landtagswahlen.map((x) => [x.state, x]));
+// Neutrale Zeitkategorien als Theme-Variablen: folgen dem Designwechsel ohne Neuladen.
+const mapTone = {
+  soon: "var(--color-primary)",
+  mid: "color-mix(in srgb, var(--color-primary) 62%, var(--color-bg))",
+  later: "color-mix(in srgb, var(--color-primary) 32%, var(--color-bg))",
+  unknown: "var(--color-bg-subtle)",
+};
+const mapStates = deMap.states.map((s) => {
+  const l = ltByState[s.name] || {};
+  const nextDate = (l.nextDate && l.nextDate >= todayIso) ? l.nextDate : (l.date && l.date >= todayIso ? l.date : null);
+  const d = daysUntil(nextDate);
+  const bucket = d === null ? "unknown" : d <= 180 ? "soon" : d <= 540 ? "mid" : "later";
+  return { slug: s.slug, name: s.name, d: s.d, bucket, color: mapTone[bucket] };
+});
+const mapLegend = [
+  { key: "soon", label: "bald", color: mapTone.soon },
+  { key: "mid", label: "6–18 Monate", color: mapTone.mid },
+  { key: "later", label: "später", color: mapTone.later },
+  { key: "unknown", label: "Termin offen", color: mapTone.unknown },
+];
+
+// --- Mini-Vorschau Parteien: echte Logos, neutrale alphabetische Auswahl ---
+const previewParties = parties.slice().sort((a, b) => String(a.short || a.name).localeCompare(String(b.short || b.name), "de")).slice(0, 6);
+const restPartyCount = Math.max(0, parties.length - previewParties.length);
+
+// --- Mini-Vorschau Argumente: eine echte Frage aus dem Datensatz ---
+const sampleArgument = argumentsData.find((a) => !/^[^:]{2,30}:/.test(a.title)) || argumentsData[0];
+const samplePro = sampleArgument?.pro?.length || 0;
+const sampleContra = sampleArgument?.contra?.length || 0;
+const sampleTotal = Math.max(1, samplePro + sampleContra);
+const proShare = Math.round((samplePro / sampleTotal) * 100);
+
+// --- Kompakte Liste der übrigen Bereiche ---
+const moreAreas = [
+  { href: "/brief/", name: "Brief", desc: "Täglich das Wichtigste, kurz eingeordnet.", icon: "newspaper" },
+  { href: "/wahlkompass/", name: "Wahlkompass", desc: "Eigene Positionen mit Parteien vergleichen.", icon: "compass" },
+  { href: "/swiper/", name: "Swiper", desc: "Abstimmungen als Karten durchgehen.", icon: "layers" },
+  { href: "/politik-check/", name: "Politik-Check", desc: "Schwerpunkte einordnen, Themen entdecken.", icon: "clipboard-check" },
+  { href: "/aussagen/", name: "Aussagen", desc: "Behauptungen im Wortlaut, mit Kontext.", icon: "quote" },
+  { href: "/versprechen/", name: "Versprechen", desc: "Zusagen und ihr Status, mit Fundstelle.", icon: "check" },
+];
+
+const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
 ---
-<Base title="Abwägen - Politik verstehen. Selbst entscheiden." description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Ohne Wahlempfehlung." active="">
-  <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-hero-copy">
-      <p class="kicker">Politik verstehen. Selbst entscheiden.</p>
-      <h1 class="hero-title" id="home-title">Abwägen.</h1>
-      <p class="dek">Was Parteien versprechen, was sie tun und was belegt ist. Ohne Wahlempfehlung.</p>
-      <div class="lead-actions">
-        <a class="action-main" href="/wahlkompass/">Wahlkompass starten <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="action-secondary" href="/brief/">Heute im Brief <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="action-secondary" href="/swiper/">Swiper <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<Base title="Abwägen – Der Brief, Wahlen, Parteien und Argumente" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Ohne Wahlempfehlung." active="">
+  <section class="home-hero home-hero-brief" aria-labelledby="home-title">
+    <div class="hero-brief">
+      <div class="hero-brief-head">
+        <p class="kicker">Daily Brief</p>
+        <h1 class="hero-title" id="home-title">Der Brief.</h1>
+        <p class="dek">Was heute politisch wichtig ist – kurz eingeordnet und mit Quelle.</p>
+        <p class="hero-brief-date">
+          <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
+          {latestDay ? <span>· {latestDay.count} {latestDay.count === 1 ? "Meldung" : "Meldungen"}</span> : null}
+        </p>
       </div>
-      <div class="trust-bar hero-trust" aria-label="Grundsätze">
-        <span>Ohne Werbung</span>
-        <span>Ohne Tracking</span>
-        <span>Mit Quellen</span>
-        <span>Open Source</span>
+
+      {topItems.length ? (
+        <ol class="hero-brief-list" aria-label="Die drei wichtigsten Meldungen">
+          {topItems.map((it, i) => (
+            <li>
+              <span class="hero-brief-num" aria-hidden="true">{i + 1}</span>
+              <a class="hero-brief-link" href={`/brief/${latestDay.date}/#${it.id}`}>
+                <span class="hero-brief-title">{it.title}</span>
+                <span class="hero-brief-source">{it.category}{it.source ? ` · ${it.source}` : ""}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="hero-brief-empty">Keine Angabe: für heute liegt noch kein Brief vor.</p>
+      )}
+
+      <div class="hero-brief-actions">
+        <a class="action-main" href="/brief/">Heute im Brief <Icon name="arrow-right" size={18} /></a>
       </div>
     </div>
-    <div class="home-hero-visual" aria-hidden="true">
-      <div class="hero-balance-wrap hero-balance-wrap-calm">
-        <BrandMark class="hero-mark" eager />
-      </div>
+
+    <div class="hero-side">
+      <a class="hero-side-card" href="/wahlkompass/">
+        <span class="hero-side-icon"><Icon name="compass" size={22} /></span>
+        <span class="hero-side-body">
+          <span class="hero-side-kicker">Wahlkompass</span>
+          <span class="hero-side-title">Eigene Positionen vergleichen</span>
+          <span class="hero-side-desc">Ohne Empfehlung. Antworten bleiben im Browser.</span>
+        </span>
+        <Icon name="arrow-right" size={18} class="hero-side-arrow" />
+      </a>
+      <a class="hero-side-card" href="/swiper/">
+        <span class="hero-side-icon"><Icon name="layers" size={22} /></span>
+        <span class="hero-side-body">
+          <span class="hero-side-kicker">Swiper</span>
+          <span class="hero-side-title">Abstimmungen als Karten</span>
+          <span class="hero-side-desc">Zustimmen, ablehnen oder überspringen – dann auswerten.</span>
+        </span>
+        <Icon name="arrow-right" size={18} class="hero-side-arrow" />
+      </a>
     </div>
   </section>
 
@@ -45,129 +146,81 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     <div class="section-index"><span>Überblick</span><span>Alle Bereiche</span></div>
     <h2 class="section-heading" id="bereiche-title">Alle Bereiche auf einen Blick</h2>
     <p class="section-lead">Wähle den Einstieg, der zu deiner Frage passt.</p>
-    <div class="bento-grid">
-      <a class="bento-card bento-feature card-brief" href="/brief/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span>
-          <span class="bento-kicker">Täglich</span>
-        </div>
-        <h3>Der Brief</h3>
-        <p>Was heute politisch wichtig ist, kurz eingeordnet und mit Quelle.</p>
-        <p class="bento-preview">{latestBrief ? `Aktuell: ${fmtDate(latestBrief.date)} · ${latestBrief.title}` : "Aktuell: noch kein Brief verfügbar."}</p>
-        <span class="bento-cta">Zum Brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
 
-      <a class="bento-card card-wahlen" href="/wahlen/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span>
-          <span class="bento-kicker">Termine</span>
+    <div class="area-grid">
+      <a class="area-card" href="/wahlen/">
+        <div class="area-card-head">
+          <span class="area-icon"><Icon name="bar-chart-3" size={20} /></span>
+          <span class="area-kicker">Termine</span>
         </div>
         <h3>Wahlen</h3>
         <p>Termine, Ergebnisse und amtliche Quellen auf einen Blick.</p>
-        <p class="bento-preview">{nextElection ? `Nächste Wahl: ${fmtDate(nextElection.date)} · ${nextElection.name || nextElection.state}` : "Nächste Wahl: nicht im Datensatz angegeben."}</p>
-        <span class="bento-cta">Zu den Wahlen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <div class="area-preview area-preview-map">
+          <svg viewBox={deMap.viewBox} role="img" aria-label="Vorschau: Deutschlandkarte, Farbe zeigt die Zeit bis zur nächsten Landtagswahl" preserveAspectRatio="xMidYMid meet">
+            {mapStates.map((s) => <path d={s.d} fill={s.color}><title>{s.name}</title></path>)}
+          </svg>
+          <span class="area-map-legend" aria-hidden="true">
+            {mapLegend.map((l) => <span><i style={`background:${l.color}`}></i>{l.label}</span>)}
+          </span>
+        </div>
+        <span class="area-cta">Zu den Wahlen <Icon name="arrow-right" size={16} /></span>
       </a>
 
-      <a class="bento-card card-parteien" href="/parteien/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-          <span class="bento-kicker">Vergleich</span>
+      <a class="area-card" href="/parteien/">
+        <div class="area-card-head">
+          <span class="area-icon"><Icon name="users" size={20} /></span>
+          <span class="area-kicker">Vergleich</span>
         </div>
         <h3>Parteien</h3>
         <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
-        <p class="bento-preview">{report.partyCount || 0} Parteien im Überblick.</p>
-        <span class="bento-cta">Parteien ansehen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        <div class="area-preview area-preview-logos">
+          <span class="area-logos" role="img" aria-label={`Vorschau: Logos von ${previewParties.length} Parteien, ${restPartyCount} weitere`}>
+            {previewParties.map((p) => <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" />)}
+            {restPartyCount > 0 ? <span class="area-logo-more">+{restPartyCount}</span> : null}
+          </span>
+          <span class="area-preview-note">{parties.length} Parteien im Überblick</span>
+        </div>
+        <span class="area-cta">Parteien ansehen <Icon name="arrow-right" size={16} /></span>
       </a>
 
-      <a class="bento-card card-argumente" href="/argumente/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
-          <span class="bento-kicker">Pro & Contra</span>
+      <a class="area-card" href="/argumente/">
+        <div class="area-card-head">
+          <span class="area-icon"><Icon name="message-square" size={20} /></span>
+          <span class="area-kicker">Pro &amp; Contra</span>
         </div>
         <h3>Argumente</h3>
         <p>Pro und Contra zu wichtigen Fragen, jeweils mit Belegen.</p>
-        <p class="bento-preview">{report.argumentCount || 0} Argumente im gleichen Format.</p>
-        <span class="bento-cta">Argumente lesen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-
-      <a class="bento-card card-wahlkompass" href="/wahlkompass/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span>
-          <span class="bento-kicker">Lokal</span>
-        </div>
-        <h3>Wahlkompass</h3>
-        <p>Eigene Positionen mit Parteipositionen vergleichen, ohne Empfehlung.</p>
-        <p class="bento-preview">Antworten bleiben nur in deinem Browser.</p>
-        <span class="bento-cta">Starten <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-
-      <a class="bento-card card-politik-check" href="/politik-check/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
-          <span class="bento-kicker">Reflexion</span>
-        </div>
-        <h3>Politik-Check</h3>
-        <p>Eigene Schwerpunkte einordnen und Themen gezielter entdecken.</p>
-        <p class="bento-preview">Fragen lokal, ohne Konto.</p>
-        <span class="bento-cta">Politik-Check öffnen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-
-      <a class="bento-card card-swiper" href="/swiper/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M8 3h9a2 2 0 0 1 2 2v9"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <span class="bento-kicker">Schnell</span>
-        </div>
-        <h3>Swiper</h3>
-        <p>Echte Abstimmungen als Karten: zustimmen, ablehnen oder überspringen.</p>
-        <p class="bento-preview">Danach siehst du, wo du mit Fraktionen übereinstimmst.</p>
-        <span class="bento-cta">Swiper starten <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-
-      <a class="bento-card card-aussagen" href="/aussagen/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h.01M12 10h.01M16 10h.01"/><path d="M21 12c0 4.4-4 8-9 8a10.6 10.6 0 0 1-3.8-.7L3 20l1.2-3.8A7.4 7.4 0 0 1 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z"/></svg></span>
-          <span class="bento-kicker">Einordnen</span>
-        </div>
-        <h3>Aussagen</h3>
-        <p>Behauptungen im Wortlaut lesen und mit Quellen einordnen.</p>
-        <p class="bento-preview">Kurz, belegbar, im Kontext.</p>
-        <span class="bento-cta">Aussagen ansehen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-
-      <a class="bento-card card-versprechen" href="/versprechen/">
-        <div class="bento-card-top">
-          <span class="card-icon-wrap"><svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span>
-          <span class="bento-kicker">Nachhalten</span>
-        </div>
-        <h3>Versprechen</h3>
-        <p>Wahlversprechen und ihr Status - mit Fundstelle und Datum.</p>
-        <p class="bento-preview">Was wurde zugesagt, was ist belegt?</p>
-        <span class="bento-cta">Versprechen prüfen <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        {sampleArgument ? (
+          <div class="area-preview area-preview-arg">
+            <span class="area-preview-note">Beispielfrage</span>
+            <p class="area-arg-q">{sampleArgument.title}</p>
+            <span class="area-arg-track" aria-hidden="true">
+              <i class="area-arg-pro" style={`width:${proShare}%`}></i>
+              <i class="area-arg-contra" style={`width:${100 - proShare}%`}></i>
+            </span>
+            <span class="area-arg-counts"><span>Pro {samplePro}</span><span>Contra {sampleContra}</span></span>
+          </div>
+        ) : (
+          <div class="area-preview"><span class="area-preview-note">Keine Angabe</span></div>
+        )}
+        <span class="area-cta">Argumente lesen <Icon name="arrow-right" size={16} /></span>
       </a>
     </div>
-  </section>
 
-  <section class="how-it-works" aria-labelledby="how-it-works-title">
-    <div class="section-index"><span>Ablauf</span><span>So funktioniert es</span></div>
-    <h2 class="section-heading" id="how-it-works-title">So funktioniert es</h2>
-    <p class="section-lead">In drei Schritten von der Quelle zur eigenen Einordnung.</p>
-    <ol class="process-timeline">
-      <li class="process-step">
-        <span class="process-dot" aria-hidden="true">1</span>
-        <h3>Quelle prüfen</h3>
-        <p>Aussagen werden mit Primärquelle, Datum und Kontext erfasst.</p>
-      </li>
-      <li class="process-step">
-        <span class="process-dot" aria-hidden="true">2</span>
-        <h3>Gleich einordnen</h3>
-        <p>Themen und Parteien erscheinen im selben Raster, ohne Empfehlung.</p>
-      </li>
-      <li class="process-step">
-        <span class="process-dot" aria-hidden="true">3</span>
-        <h3>Selbst entscheiden</h3>
-        <p>Du vergleichst die Belege und ziehst dein eigenes Fazit.</p>
-      </li>
-    </ol>
+    <ul class="area-list">
+      {moreAreas.map((a) => (
+        <li>
+          <a class="area-item" href={a.href}>
+            <span class="area-item-icon"><Icon name={a.icon} size={18} /></span>
+            <span class="area-item-text">
+              <span class="area-item-name">{a.name}</span>
+              <span class="area-item-desc">{a.desc}</span>
+            </span>
+            <Icon name="chevron-right" size={16} class="area-item-arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="proof home-neutrality" aria-labelledby="neutrality-title">
@@ -176,23 +229,32 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
       <div>
         <h2 id="neutrality-title">Neutralität ist kein Siegel.</h2>
         <p>Abwägen zeigt offen, wie Quellen ausgewählt werden, wo Lücken sind und was korrigiert wurde. Keine Werbung, kein Tracking, keine Wahlempfehlung.</p>
-        <a class="under-link" href="/neutralitaet/">Zum Prüfstand <svg class="icon icon-arrow-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="under-link" href="/neutralitaet/">Zum Prüfstand <Icon name="arrow-right" size={18} /></a>
       </div>
-      <div class="metric-cards metric-cards-compact" aria-label="Kennzahlen">
+      <div class="metric-cards" aria-label="Kennzahlen">
         <div class="metric-card">
-          <span class="metric-label">Belegte Einträge</span>
-          <b class="metric-value" data-count={hasContent ? Math.round(report.sourceCoverage * 100) : null} data-suffix=" %">{hasContent ? pct(report.sourceCoverage) : "-"}</b>
+          <span class="metric-label">Verlinkte Quellen</span>
+          <b class="metric-value" data-count={metric(report.linkedSources, null)}>{metric(report.linkedSources)}</b>
+          <span class="metric-sub">{typeof report.linkedSourcesTotal === "number" ? `von ${report.linkedSourcesTotal} geprüften URLs` : "keine Angabe"}</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Verlinkte Parteiprogramme</span>
+          <b class="metric-value" data-count={metric(report.linkedProgrammes, null)}>{metric(report.linkedProgrammes)}</b>
+          <span class="metric-sub">{typeof report.linkedProgrammesTotal === "number" ? `von ${report.linkedProgrammesTotal} Parteien` : "keine Angabe"}</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Bundesländer mit Wahlergebnis</span>
+          <b class="metric-value" data-count={typeof report.statesWithResult === "number" && typeof report.statesTotal === "number" ? report.statesWithResult : null} data-count2={typeof report.statesTotal === "number" ? report.statesTotal : null} data-sep=" von ">{metric(report.statesWithResult)} von {metric(report.statesTotal)}</b>
+          <span class="metric-sub">letzte Landtagswahl im Datensatz</span>
         </div>
         <div class="metric-card">
           <span class="metric-label">Externe Verbindungen beim Laden</span>
-          <b class="metric-value" data-count={report.externalConnections ?? 0}>{report.externalConnections}</b>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">Datenstand</span>
-          <b class="metric-value metric-value-text">{report.generatedAt || "–"}</b>
+          <b class="metric-value" data-count={metric(report.externalConnections, null)}>{metric(report.externalConnections)}</b>
+          <span class="metric-sub">kein Tracking, keine Fremd-Requests</span>
         </div>
       </div>
     </div>
+    <p class="small muted home-data-note">Datenstand: <time datetime={report.generatedAt}>{fmtDate(report.generatedAt)}</time> · Zahlen werden beim Build aus den Projektdaten berechnet.</p>
   </section>
 
   <section class="faq" aria-labelledby="faq-title">
@@ -201,32 +263,133 @@ const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     <div class="faq-list">
       <details class="faq-item" open>
         <summary><span class="faq-q">Wer steckt dahinter?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Hinter Abwägen steckt ein unabhängiges Informationsprojekt für quellenbasierte Politik-Information. Der Quellcode ist öffentlich auf <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a> einsehbar. Betreiberangaben und Kontakt stehen im <a href="/impressum/">Impressum</a>.</p></div>
+        <div class="faq-a"><p>Abwägen ist ein unabhängiges, öffentliches Informationsprojekt. Ziel ist nachvollziehbare politische Orientierung mit offenen Quellen. Details stehen im <a href="/impressum/">Impressum</a> und auf <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div>
       </details>
       <details class="faq-item">
         <summary><span class="faq-q">Wie finanziert sich das?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Abwägen ist werbefrei und setzt kein Tracking ein. [HIER EINTRAGEN, z. B.: Abwägen ist ein privates Projekt, das ich selbst bezahle. Es gibt keine Werbung, keine Spenden und keine Parteigelder.]</p></div>
+        <div class="faq-a"><p>Es gibt keine Werbung und kein Tracking. Das Projekt ist als offenes, schlankes Informationsangebot angelegt; aktuelle Hinweise stehen transparent im Repository.</p></div>
       </details>
       <details class="faq-item">
-        <summary><span class="faq-q">Woher kommen die Daten?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Die Daten stammen aus offiziellen Quellen und offenen Schnittstellen, etwa von Bundestag, Bundeswahlleiterin und abgeordnetenwatch.de. Jede inhaltliche Aussage wird mit Quelle und Datum erfasst. Die verwendeten Quellen stehen in der <a href="/quellen/">Quellenbibliothek</a>.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Wie oft wird aktualisiert?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Die Inhalte werden laufend aktualisiert: Daily Brief und Wahltermine täglich, namentliche Abstimmungen wöchentlich. Den aktuellen Datenstand zeigt die Startseite an.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Wird KI benutzt und wo?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Ja, KI wird nur für Textentwürfe eingesetzt: für den Daily Brief und für Programm-Zusammenfassungen. Diese Texte werden als „KI-Entwurf“ gekennzeichnet. Wahlkompass, Swiper, Aussagen und Versprechen-Tracker arbeiten regelbasiert ohne KI-Bewertung; Details stehen unter <a href="/ki-transparenz/">KI-Transparenz</a>.</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Gibt es eine Wahlempfehlung?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Nein, Abwägen gibt keine Wahlempfehlung. Der Wahlkompass vergleicht deine Antworten nur mit belegten Parteipositionen, und die Auswertung passiert lokal im Browser.</p></div>
+        <summary><span class="faq-q">Wie wird KI genutzt?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>KI kann bei Entwürfen oder Struktur helfen, aber Inhalte werden nicht ungeprüft übernommen. Kennzeichnung und Grenzen stehen auf der Seite <a href="/ki-transparenz/">KI-Transparenz</a>.</p></div>
       </details>
       <details class="faq-item">
         <summary><span class="faq-q">Wie melde ich Fehler?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>Fehler meldest du am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Hilfreich sind der Link zur Seite, eine kurze Beschreibung und wenn möglich eine bessere Primärquelle. Dokumentierte Korrekturen werden auf der Seite <a href="/korrekturen/">Korrekturen</a> festgehalten.</p></div>
+        <div class="faq-a"><p>Am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> mit Seitenlink, kurzer Beschreibung und wenn möglich einer besseren Quelle.</p></div>
       </details>
     </div>
   </section>
 </Base>
+
+<style is:global>
+  /* === Startseite: Brief zuerst === */
+  .home-hero.home-hero-brief{
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+    align-items:stretch;
+    gap:18px;
+    padding-top:34px !important;
+    padding-bottom:12px !important;
+    border-bottom:0;
+  }
+  .hero-brief{
+    display:flex;flex-direction:column;gap:18px;min-width:0;
+    padding:26px 26px 24px;
+    border:1px solid var(--color-border);border-radius:26px;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 5%, var(--color-surface)) 0%, var(--color-surface) 100%);
+  }
+  .hero-brief-head .kicker{margin-bottom:10px}
+  .hero-brief .hero-title{margin:0 0 10px;font-size:clamp(2.2rem,4vw,3.3rem);line-height:1}
+  .hero-brief .dek{max-width:52ch;font-size:1rem;line-height:1.7}
+  .hero-brief-date{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;color:var(--color-text-muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+  .hero-brief-date time{color:var(--color-text);font-weight:700;letter-spacing:.01em}
+  .hero-brief-list{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+  .hero-brief-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid color-mix(in srgb, var(--color-border) 85%, transparent);border-radius:14px;background:var(--color-surface)}
+  .hero-brief-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg-muted);color:var(--color-text-muted);font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .hero-brief-link{display:flex;flex-direction:column;gap:2px;min-width:0;color:inherit;text-decoration:none}
+  .hero-brief-link:hover{text-decoration:none}
+  .hero-brief-title{color:var(--color-text);font-weight:600;line-height:1.4;transition:color .16s ease}
+  .hero-brief-link:hover .hero-brief-title,.hero-brief-link:focus-visible .hero-brief-title{color:var(--color-primary)}
+  .hero-brief-source{color:var(--color-text-muted);font-size:.76rem;line-height:1.4}
+  .hero-brief-empty{margin:0;padding:14px;border:1px dashed var(--color-border);border-radius:14px;color:var(--color-text-muted)}
+  .hero-brief-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:auto}
+
+  .hero-side{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
+  .hero-side-card{
+    display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;min-width:0;
+    padding:20px;border:1px solid var(--color-border);border-radius:22px;background:var(--color-surface);
+    color:inherit;text-decoration:none;
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease;
+  }
+  .hero-side-card:hover,.hero-side-card:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb, var(--color-primary) 28%, var(--color-border));box-shadow:0 10px 24px rgba(0,0,0,.06);text-decoration:none;outline:none}
+  .hero-side-card:focus-visible{box-shadow:0 0 0 3px var(--color-focus-soft, rgba(15,92,92,.16)),0 10px 24px rgba(0,0,0,.06)}
+  .hero-side-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-bg-muted);color:var(--color-primary)}
+  .hero-side-body{min-width:0}
+  .hero-side-kicker{display:block;color:var(--color-text-muted);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .hero-side-title{display:block;margin-top:2px;color:var(--color-text);font-weight:700;font-size:1.05rem;line-height:1.3}
+  .hero-side-desc{display:block;margin-top:3px;color:var(--color-text-soft);font-size:.86rem;line-height:1.5}
+  .hero-side-arrow{color:var(--color-text-muted);transition:transform .16s ease,color .16s ease}
+  .hero-side-card:hover .hero-side-arrow,.hero-side-card:focus-visible .hero-side-arrow{transform:translateX(3px);color:var(--color-primary)}
+
+  /* Alle Bereiche: 3 große Karten + kompakte Liste */
+  .area-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+  .area-card{
+    display:flex;flex-direction:column;gap:10px;min-width:0;padding:22px;
+    border:1px solid var(--color-border);border-radius:24px;background:var(--color-surface);
+    color:inherit;text-decoration:none;
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .area-card:hover,.area-card:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb, var(--color-primary) 28%, var(--color-border));box-shadow:0 10px 24px rgba(0,0,0,.06);text-decoration:none;outline:none}
+  .area-card:focus-visible{box-shadow:0 0 0 3px var(--color-focus-soft, rgba(15,92,92,.16)),0 10px 24px rgba(0,0,0,.06)}
+  .area-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .area-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-bg-muted);color:var(--color-primary)}
+  .area-kicker{display:inline-flex;align-items:center;min-height:30px;padding:5px 12px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-bg-muted);color:var(--color-text-muted);font-size:.74rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+  .area-card h3{margin:0;font-size:1.45rem;line-height:1.2}
+  .area-card p{margin:0;color:var(--color-text-soft);line-height:1.65;max-width:38ch}
+  .area-preview{margin-top:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:140px;padding:12px;border:1px solid color-mix(in srgb, var(--color-border) 80%, transparent);border-radius:16px;background:var(--color-bg-muted)}
+  .area-preview-map svg{display:block;width:auto;height:150px;max-width:100%}
+  .area-map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;color:var(--color-text-muted);font-size:.7rem;line-height:1.4}
+  .area-map-legend span{display:inline-flex;align-items:center;gap:5px}
+  .area-map-legend i{display:inline-block;width:8px;height:8px;border-radius:999px}
+  .area-preview-logos{align-items:flex-start;justify-content:center;gap:12px}
+  .area-preview .party-logo-text{color:#1a1a1a}
+  .area-logos{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .area-logo-more{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border:1px dashed var(--color-border);border-radius:999px;color:var(--color-text-muted);font-size:.78rem;font-weight:600}
+  .area-preview-note{color:var(--color-text-muted);font-size:.76rem;line-height:1.4}
+  .area-preview-arg{align-items:stretch;justify-content:flex-start;gap:6px;text-align:left}
+  .area-arg-q{margin:2px 0 0;color:var(--color-text);font-weight:600;line-height:1.45}
+  .area-arg-track{display:flex;height:8px;margin-top:6px;border-radius:999px;overflow:hidden;background:var(--color-border)}
+  .area-arg-pro{display:block;height:100%;background:var(--color-primary)}
+  .area-arg-contra{display:block;height:100%;background:color-mix(in srgb, var(--color-primary) 22%, var(--color-bg-muted))}
+  .area-arg-counts{display:flex;justify-content:space-between;color:var(--color-text-muted);font-size:.76rem;font-variant-numeric:tabular-nums}
+  .area-cta{display:inline-flex;align-items:center;gap:8px;margin-top:2px;color:var(--color-primary);font-weight:600;font-size:.92rem}
+  .area-card:hover .area-cta .icon,.area-card:focus-visible .area-cta .icon{transform:translateX(4px)}
+  .area-cta .icon{transition:transform .16s ease}
+
+  .area-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0}
+  .area-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);color:inherit;text-decoration:none;transition:background-color .16s ease,border-color .16s ease}
+  .area-item:hover,.area-item:focus-visible{background:var(--color-bg-muted);border-color:color-mix(in srgb, var(--color-primary) 22%, var(--color-border));text-decoration:none;outline:none}
+  .area-item-icon{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-bg-muted);color:var(--color-primary)}
+  .area-item-text{min-width:0}
+  .area-item-name{display:block;color:var(--color-text);font-weight:600;line-height:1.3}
+  .area-item-desc{display:block;color:var(--color-text-muted);font-size:.8rem;line-height:1.4}
+  .area-item-arrow{color:var(--color-text-muted)}
+  .area-item:hover .area-item-arrow{color:var(--color-primary)}
+
+  /* Neutralitäts-Kennzahlen */
+  .home-neutrality .metric-value{font-size:clamp(1.7rem,2.8vw,2.4rem)}
+  .metric-sub{display:block;margin-top:-6px;color:var(--color-text-muted);font-size:.76rem;line-height:1.4}
+  .home-data-note{max-width:var(--container-max,1200px);margin:18px auto 0}
+
+  @media (max-width:1100px){
+    .home-hero.home-hero-brief{grid-template-columns:1fr}
+    .hero-side{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .area-grid{grid-template-columns:1fr}
+    .area-preview-map svg{height:190px}
+  }
+  @media (max-width:760px){
+    .hero-side{grid-template-columns:1fr}
+    .hero-brief{padding:20px}
+    .area-list{grid-template-columns:1fr}
+    .area-preview-map svg{height:170px}
+  }
+</style>

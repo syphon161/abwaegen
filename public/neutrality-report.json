@@ -2,11 +2,11 @@
   "generatedAt": "2026-12-23",
   "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 217,
-    "sourcedItems": 217,
+    "totalItems": 249,
+    "sourcedItems": 249,
     "brief": {
-      "total": 43,
-      "sourced": 43
+      "total": 75,
+      "sourced": 75
     },
     "arguments": {
       "total": 84,
@@ -19,7 +19,7 @@
   },
   "partyCount": 15,
   "programCount": 15,
-  "briefCount": 43,
+  "briefCount": 75,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -65,27 +65,27 @@
     }
   ],
   "briefSourceMix": {
-    "amtlich": 14,
+    "amtlich": 33,
     "partei": 0,
-    "sonstige": 29
+    "sonstige": 42
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 43,
-    "noFactionRefCount": 36,
-    "noFactionRefShare": 0.8372,
+    "totalBriefs": 75,
+    "noFactionRefCount": 66,
+    "noFactionRefShare": 0.88,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
-        "count": 1,
-        "share": 0.0233
+        "count": 0,
+        "share": 0
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
-        "count": 1,
-        "share": 0.0233
+        "count": 0,
+        "share": 0
       },
       {
         "id": "gruene",
@@ -102,14 +102,14 @@
       {
         "id": "afd",
         "label": "AfD",
-        "count": 5,
-        "share": 0.1163
+        "count": 8,
+        "share": 0.1067
       },
       {
         "id": "linke",
         "label": "Die Linke",
         "count": 1,
-        "share": 0.0233
+        "share": 0.0133
       },
       {
         "id": "bsw",
@@ -128,6 +128,12 @@
   "gaps": [],
   "gapCount": 0,
   "correctionsCount": 0,
+  "linkedSources": 178,
+  "linkedSourcesTotal": 194,
+  "linkedProgrammes": 15,
+  "linkedProgrammesTotal": 15,
+  "statesWithResult": 16,
+  "statesTotal": 16,
   "externalConnections": 0,
   "status": "Quellenbasiert geprüft: keine fehlenden Pflichtfelder gefunden"
 }
