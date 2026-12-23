@@ -297,6 +297,23 @@ if ('serviceWorker' in navigator) {
       menus.forEach(m => { if (m.menu !== menu) m.close(); });
       menu.hidden = false;
       btn.setAttribute('aria-expanded','true');
+      // Wide popovers (settings) stay inside the viewport: flip to the right
+      // of the trigger when there is not enough room to its left.
+      if (menu.classList.contains('settings-popover')) {
+        const margin = 12;
+        menu.style.left = '';
+        menu.style.right = '';
+        const wrap = btn.parentElement?.getBoundingClientRect();
+        if (wrap) {
+          const width = menu.offsetWidth;
+          const spaceLeft = wrap.right - margin;
+          const spaceRight = window.innerWidth - margin - wrap.left;
+          if (width > spaceLeft && width <= spaceRight) {
+            menu.style.left = '0';
+            menu.style.right = 'auto';
+          }
+        }
+      }
       const first = menu.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
       if (first instanceof HTMLElement) first.focus({ preventScroll: true });
     };
