@@ -10,7 +10,7 @@
   .nav a, .tab-item, .lang-menu a, .footer a { display: inline-flex; align-items: center; }
 }
 
-/* Lange Wörter und Komposita in Textbereichen sauber umbrechen */
+/* Lange W├Ârter und Komposita in Textbereichen sauber umbrechen */
 @media (hover: hover) {
   .content *,
   .prose *,
@@ -283,7 +283,7 @@ h1 em{
 .nav-caret{margin-left:2px;opacity:.7;transition:transform .16s ease}
 .nav-menu-btn[aria-expanded="true"] .nav-caret{transform:rotate(180deg)}
 
-/* Zwei kompakte Aufklappfelder direkt unter ihren Knöpfen */
+/* Zwei kompakte Aufklappfelder direkt unter ihren Kn├Âpfen */
 .nav-dropdown{position:relative;display:inline-flex;min-width:0}
 .nav-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:1300;width:min(360px, calc(100vw - 32px));max-height:min(70vh, 560px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);box-shadow:var(--shadow-md, 0 8px 24px rgba(20,23,31,.14))}
 .nav-panel[hidden]{display:none !important}
@@ -373,7 +373,7 @@ h1 em{
   .nav-pill{padding:8px 9px;gap:6px;font-size:.84rem}
   .nav-pill .nav-icon{display:none}
 }
-/* Kopf auf Mobil: Logo und Werkzeuge in einer Zeile; Menü öffnet vollflächig */
+/* Kopf auf Mobil: Logo und Werkzeuge in einer Zeile; Men├╝ ├Âffnet vollfl├ñchig */
 @media (max-width: 900px){
   .masthead{grid-template-columns:minmax(0,1fr) auto !important}
   .mobile-tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -458,7 +458,7 @@ h1 em{
 .switch{position:relative;display:inline-flex;flex:0 0 auto;width:48px;height:28px;box-sizing:border-box;margin-top:0}
 .switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;cursor:pointer;z-index:3;pointer-events:auto !important;appearance:none;-webkit-appearance:none}
 .switch-ui{position:absolute;inset:0;box-sizing:border-box;border-radius:999px;background:color-mix(in srgb, var(--color-text-muted) 22%, var(--color-bg-subtle));border:1px solid var(--color-border);transition:background-color .18s ease,border-color .18s ease;pointer-events:none}
-/* left:2px ab Padding-Box + 1px Border = exakt 3px Abstand zur Track-Außenkante */
+/* left:2px ab Padding-Box + 1px Border = exakt 3px Abstand zur Track-Au├ƒenkante */
 .switch-ui::after{content:"";position:absolute;top:50%;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transform:translateY(-50%);transition:transform .18s ease,background-color .18s ease}
 .switch input:checked + .switch-ui{background:var(--color-primary);border-color:var(--color-primary)}
 .switch input:checked + .switch-ui::after{transform:translate(20px,-50%);background:#fff}
@@ -664,7 +664,7 @@ img,svg{border-radius:0}
 .const-map .map-state{stroke:var(--color-bg);stroke-width:.45;cursor:pointer;transition:opacity .12s ease,stroke-width .12s ease}
 .const-map .map-state:hover,.const-map .map-state:focus-visible{opacity:.88;stroke:var(--color-ink,#14171F);stroke-width:1.2;outline:none}
 .const-map .map-state.is-active{opacity:1;stroke:var(--color-ink,#14171F);stroke-width:1.8;filter:drop-shadow(0 1px 2px rgba(20,23,31,.35));paint-order:stroke fill}
-/* Feine Kontur für sehr dunkle/sehr helle Parteifarben (Schwarz und Gelb eingeschlossen) */
+/* Feine Kontur f├╝r sehr dunkle/sehr helle Parteifarben (Schwarz und Gelb eingeschlossen) */
 .map-state.is-outlined:not(:hover):not(:focus-visible):not(.is-active){stroke:var(--color-border-strong);stroke-width:1}
 @media (max-width: 700px){
   .zoom-controls{margin-left:0;width:100%}
@@ -723,7 +723,7 @@ img,svg{border-radius:0}
 
 /* Aktive Ansicht mit Haekchen markieren */
 .map-seg{position:relative}
-.map-seg[aria-checked="true"]::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--color-primary);font-size:.8rem;font-weight:700;line-height:1}
+.map-seg[aria-checked="true"]::after{content:"Ô£ô";position:absolute;top:10px;right:12px;color:var(--color-primary);font-size:.8rem;font-weight:700;line-height:1}
 
 /* Kartenflaeche: sanfter Lichtkegel hinter der Karte */
 .state-map .map-frame,.const-map .map-frame{background-image:radial-gradient(120% 90% at 50% 42%, color-mix(in srgb, var(--color-surface) 80%, transparent) 0%, transparent 70%)}
@@ -793,7 +793,7 @@ img,svg{border-radius:0}
 @media (max-width: 720px){.results-filter{min-width:0;flex:1 1 160px}.results-count{width:100%;margin-left:0}}
 
 
-/* --- Parteien-Übersicht --- */
+/* --- Parteien-├£bersicht --- */
 .party-hero{padding-top:44px !important;padding-bottom:26px !important}
 .party-hero-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
 .party-hero-title{margin:0;font-size:clamp(2rem,3.8vw,3rem);line-height:1.1}
@@ -827,7 +827,7 @@ img,svg{border-radius:0}
 .party-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .party-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 /* Logo-Kachel: bewusst immer hell, damit auch Logos mit dunkler Schrift
-   in allen Themes lesbar bleiben. Höhe fest, Breite folgt dem Logo-Seitenverhältnis. */
+   in allen Themes lesbar bleiben. H├Âhe fest, Breite folgt dem Logo-Seitenverh├ñltnis. */
 .party-logo{--logo-height:56px;--logo-pad:8px;--logo-max:160px;height:var(--logo-height);min-width:var(--logo-height);max-width:var(--logo-max);border-radius:14px;border:1px solid rgba(20,23,31,.18);background:#FCFCFA;box-shadow:0 1px 2px rgba(20,23,31,.10);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;padding:var(--logo-pad);box-sizing:border-box}
 .party-logo--sm{--logo-height:40px;--logo-pad:6px;--logo-max:96px;border-radius:10px}
 .party-logo--lg{--logo-height:72px;--logo-pad:10px;--logo-max:216px;border-radius:16px}
@@ -979,7 +979,7 @@ html,body{overflow-x:clip}
 .wk-info summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 0;font-size:.86rem;font-weight:600;color:var(--color-text);list-style:none}
 .wk-info summary::-webkit-details-marker{display:none}
 .wk-info summary::after{content:'+';margin-left:auto;font-weight:700;color:var(--color-text-muted)}
-.wk-info[open] summary::after{content:'–'}
+.wk-info[open] summary::after{content:'ÔÇô'}
 .wk-info[open] summary{border-bottom:1px solid var(--color-border)}
 .wk-info-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;font-size:.68rem;font-weight:700;flex:none;line-height:1}
 .wk-info-body{padding:12px 0 14px}
@@ -1108,7 +1108,7 @@ html,body{overflow-x:clip}
 .arg-source-link.is-missing{color:var(--color-muted);text-decoration:none;font-weight:500}
 .arg-source-prefix{color:var(--color-muted);font-weight:600}
 .arg-source-meta{color:var(--color-muted)}
-.arg-source-meta::before{content:"· ";color:var(--color-border-strong)}
+.arg-source-meta::before{content:"┬À ";color:var(--color-border-strong)}
 
 .arg-contested{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-start;margin-top:10px}
 .arg-badge-contested{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fff6df;border:1px solid #e6c97a;color:#6a4a00;font-size:.8rem;font-weight:800;letter-spacing:.01em;white-space:nowrap}
@@ -1223,7 +1223,7 @@ html,body{overflow-x:clip}
 .sw-inline-src{display:block;margin-top:8px}
 .sw-inline-src[hidden]{display:none !important}
 
-/* Auflösung */
+/* Aufl├Âsung */
 .sw-reveal{margin-top:18px;padding-top:16px;border-top:1px solid var(--color-border)}
 .sw-reveal[hidden]{display:none !important}
 .sw-reveal-show{animation:swReveal .28s ease-out}
@@ -1234,6 +1234,7 @@ html,body{overflow-x:clip}
 .sw-faction-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .sw-faction-name{display:flex;align-items:center;gap:10px;min-width:0}
 .sw-faction-name>span{display:flex;flex-direction:column;min-width:0}
+.sw-faction-name>.party-logo{flex-direction:row}
 .sw-faction-sub{display:block;margin-top:2px}
 .sw-match-agree{border-color:color-mix(in srgb,var(--color-ok) 42%,var(--color-border));background:color-mix(in srgb,var(--color-ok) 10%,transparent);color:var(--color-ok)}
 .sw-match-disagree{border-color:color-mix(in srgb,#c86b5a 42%,var(--color-border));background:color-mix(in srgb,#c86b5a 10%,transparent);color:color-mix(in srgb,#c86b5a 70%,var(--color-text))}
@@ -1324,7 +1325,7 @@ html,body{overflow-x:clip}
 .brief-details summary{cursor:pointer;font-weight:600;color:var(--color-primary);list-style:none}
 .brief-details summary::-webkit-details-marker{display:none}
 .brief-details summary::before{content:'+ ';color:var(--color-muted)}
-.brief-details[open] summary::before{content:'− '}
+.brief-details[open] summary::before{content:'ÔêÆ '}
 .brief-details-body{margin-top:10px}
 .brief-details-body p{margin:0 0 10px 0}
 .brief-toolbar{padding:16px}
@@ -1476,7 +1477,7 @@ html.dark .footer-mark{opacity:.055}
 .footer-col a::before{content:none}
 .footer-col a:hover,
 .footer-col a:focus-visible{color:var(--color-text);text-decoration:none;transform:translateX(3px)}
-.footer-col a[target="_blank"]::after{content:"↗";margin-left:5px;font-size:.82em;opacity:.6}
+.footer-col a[target="_blank"]::after{content:"Ôåù";margin-left:5px;font-size:.82em;opacity:.6}
 .footer-bottom{
   position:relative;
   display:flex;
@@ -1513,21 +1514,21 @@ html.dark .footer-mark{opacity:.055}
 }
 
 /* === Mobile Feinschliff: Touch, Safe Areas, Lesbarkeit ===
-   Ergänzt die bestehenden Breakpoints, ohne das Desktop-Layout zu verändern. */
+   Erg├ñnzt die bestehenden Breakpoints, ohne das Desktop-Layout zu ver├ñndern. */
 html{
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
 }
-/* Dynamische Viewport-Höhe: Browserleisten ein-/ausblenden nicht mit 100vh kollidieren */
+/* Dynamische Viewport-H├Âhe: Browserleisten ein-/ausblenden nicht mit 100vh kollidieren */
 .term-hint-pop{max-height:calc(100dvh - 24px)}
 .map-panel{max-height:calc(100dvh - 100px)}
-/* Präzise Taps ohne 300ms-Verzögerung und ohne Doppeltipp-Zoom (Pinch bleibt) */
+/* Pr├ñzise Taps ohne 300ms-Verz├Âgerung und ohne Doppeltipp-Zoom (Pinch bleibt) */
 a,button,summary,label,[role="button"]{touch-action:manipulation}
-/* Offene Menüs/Dialoge scrollen nicht die Seite dahinter mit */
+/* Offene Men├╝s/Dialoge scrollen nicht die Seite dahinter mit */
 .primary-nav,.more-menu,.lang-menu,.search-results{overscroll-behavior:contain}
 
 @media (max-width:900px){
-  /* Anker-Sprünge landen nicht unter dem klebenden Header */
+  /* Anker-Spr├╝nge landen nicht unter dem klebenden Header */
   html{scroll-padding-top:84px}
 
   /* Safe Areas: Notch im Querformat, Home-Indikator unten */
@@ -1561,14 +1562,14 @@ a,button,summary,label,[role="button"]{touch-action:manipulation}
   .table-wrap,.compare-wrap{overscroll-behavior-x:contain;scrollbar-width:thin}
   .table-wrap th,.table-wrap td{padding:10px 12px}
 
-  /* Suchtreffer: kompakte Zeile statt gestapelter Spalte; Titel läuft nicht aus dem Dialog */
+  /* Suchtreffer: kompakte Zeile statt gestapelter Spalte; Titel l├ñuft nicht aus dem Dialog */
   .search-link{flex-direction:row;align-items:center;width:100%}
   .search-item-main{min-width:0}
   .search-item-title,.search-item-desc{max-width:100%}
 }
 
 @media (max-width:560px){
-  /* Suche bildschirmfüllend statt schwebender Kasten */
+  /* Suche bildschirmf├╝llend statt schwebender Kasten */
   .search-dialog{
     width:100%;max-width:none;
     height:100dvh;max-height:100dvh;
@@ -1588,7 +1589,7 @@ a,button,summary,label,[role="button"]{touch-action:manipulation}
   body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
 }
 
-/* Touch-Geräte: 44px-Trefferflächen, ohne das Layout aufzublähen */
+/* Touch-Ger├ñte: 44px-Trefferfl├ñchen, ohne das Layout aufzubl├ñhen */
 @media (pointer:coarse){
   .mast-tools .icon-btn{width:44px;min-width:44px;height:44px}
   .term-hint-btn::after{inset:-13px}
@@ -1596,8 +1597,8 @@ a,button,summary,label,[role="button"]{touch-action:manipulation}
   .footer-cite{display:inline-flex;align-items:center;min-height:44px}
 }
 
-/* === Mobile Feinschliff Runde 2: Gefühl wie eine App === */
-/* Sanftes Scrollen zu Ankern und weicher Seitenwechsel – nur ohne reduzierte Bewegung */
+/* === Mobile Feinschliff Runde 2: Gef├╝hl wie eine App === */
+/* Sanftes Scrollen zu Ankern und weicher Seitenwechsel ÔÇô nur ohne reduzierte Bewegung */
 @media (prefers-reduced-motion: no-preference){
   html{scroll-behavior:smooth}
   @view-transition{navigation:auto}
@@ -1605,9 +1606,9 @@ a,button,summary,label,[role="button"]{touch-action:manipulation}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
 }
-/* Überschriften gleichmäßiger umbrechen */
+/* ├£berschriften gleichm├ñ├ƒiger umbrechen */
 h1,h2,.hero-title{text-wrap:balance}
-/* Touch: sofortige Press-Rückmeldung statt „hängender" Hover-Effekte */
+/* Touch: sofortige Press-R├╝ckmeldung statt ÔÇ×h├ñngender" Hover-Effekte */
 @media (hover:none){
   a,button,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
   a:active,button:active,summary:active,[role="button"]:active{opacity:.62}
@@ -1617,11 +1618,11 @@ h1,h2,.hero-title{text-wrap:balance}
 
 /* === Mobile Feinschliff Runde 3: Scroll-Performance und App-Gesten === */
 @media (max-width:900px){
-  /* Backdrop-Blur kostet beim Scrollen auf Mittelklasse-Geräten spürbar FPS.
-     Fast deckende Fläche sieht praktisch identisch aus – ohne Blur. */
+  /* Backdrop-Blur kostet beim Scrollen auf Mittelklasse-Ger├ñten sp├╝rbar FPS.
+     Fast deckende Fl├ñche sieht praktisch identisch aus ÔÇô ohne Blur. */
   .site-top{background:color-mix(in srgb,var(--color-bg) 94%, transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
   .mobile-tabbar{background:color-mix(in srgb,var(--color-bg) 96%, transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
-  /* Ziehbereich des Mehr-Sheets: vertikale Geste gehört uns */
+  /* Ziehbereich des Mehr-Sheets: vertikale Geste geh├Ârt uns */
   .more-menu-head{touch-action:none}
 }
 @media (prefers-reduced-transparency: reduce){
