@@ -1,5 +1,10 @@
 // Anzeige-Logik für die Brief-Seite: Gruppierung, Relevanzauswahl und Tagesüberblick.
 // Reine Lese-Helfer für vorhandene Brief-Einträge – sie erfassen nichts und ändern keine Daten.
+import { relevanceScore, rankEntries, isPoliticalEntry } from './brief-core.mjs';
+
+// Relevanz und Rangfolge kommen aus brief-core.mjs, damit Startseite und Brief
+// dieselbe Funktion nutzen.
+export { relevanceScore, rankEntries };
 
 export const BRIEF_GROUPS = [
   { id: 'bundestag', label: 'Bundestag' },
@@ -10,25 +15,6 @@ export const BRIEF_GROUPS = [
 export const BRIEF_MIN_ENTRIES = 8;
 export const BRIEF_MAX_ENTRIES = 15;
 const BRIEF_GROUP_CAPS = { bundestag: 6, regierung: 5, weitere: 6 };
-
-const CATEGORY_SCORE = { abstimmung: 95, gesetz: 75, regierung: 60, debatte: 50, 'kleine-anfrage': 30, meldung: 20, termine: 10 };
-
-export function relevanceScore(entry = {}) {
-  const text = `${entry.title || ''} ${entry.summary || ''}`;
-  let score = CATEGORY_SCORE[entry.category] ?? 20;
-  if (/\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i.test(text)) score = Math.max(score, 100);
-  else if (/\bbeschluss|\bbeschlossen\b/i.test(text)) score = Math.max(score, 90);
-  else if (/\bgesetz|\bgesetzentwurf|\bverabschiedet/i.test(text)) score = Math.max(score, 80);
-  return score;
-}
-
-export function rankEntries(entries) {
-  return (entries || []).slice().sort((a, b) =>
-    relevanceScore(b) - relevanceScore(a) ||
-    String(b.date || '').localeCompare(String(a.date || '')) ||
-    String(a.title || '').localeCompare(String(b.title || ''), 'de')
-  );
-}
 
 function normalizeTitle(title) {
   return String(title || '')
@@ -104,16 +90,10 @@ export function isRoutineEntry(entry = {}) {
   return ROUTINE_TITLE_PATTERNS.some((re) => re.test(text));
 }
 
-// Politische Stichwörter: für Quellen außerhalb von Bundestag/Regierung nötig.
-const POLITICAL_TERMS = /(bundestag|bundesrat|bundesregierung|regierung|kanzler|minister|gesetz|abstimm|beschluss|beschlossen|verabschiedet|fraktion|partei|afd|cdu|csu|spd|grün|linke|fdp|bsw|wahl|koalition|opposition|haushalt|asyl|migration|abschieb|verteidigung|bundeswehr|krieg|ukraine|kiew|russland|raket|angriff|iran|israel|trump|kongress|\beu\b|europa|nato|serbien|türkei|justiz|gericht|polizei|zoll|steuer|rente|pflege|gesundheit|kranken|grippe|corona|bildung|schule|energie|klima|wirtschaft|sozial|miete|wohn|immobil|verkehr|digital|datenschutz|medien|extremismus|verfassung)/i;
-const NON_POLITICAL_TERMS = /(film|kino|western|schauspieler|regisseur|musik|album|konzert|festival|lotterie|el gordo|marktbericht|\bdax\b|aktie|börse|wetter|sport|bundesliga|fußball|tennis|weihnacht|haarschnitt|barber|drohne|reise|tourismus|küche|rezept|mode|promi)/i;
-
+// Politikfilter aus brief-core.mjs: für Quellen außerhalb von Bundestag/Regierung nötig.
 export function isRelevantEntry(entry = {}) {
   if (institutionGroup(entry) !== 'weitere') return true;
-  const text = `${entry.title || ''} ${entry.summary || ''}`;
-  const political = POLITICAL_TERMS.test(text);
-  if (!political && NON_POLITICAL_TERMS.test(text)) return false;
-  return political;
+  return isPoliticalEntry(entry);
 }
 
 // 8–15 Meldungen: Routine/Termine raus, nach Relevanz, je Gruppe gedeckelt.
