@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro";
 import compass from "../../data/compass.json";
 import compassInfos from "../../data/compass-infos.json";
 import { logoFileMap } from "../../lib/party-logos.mjs";
+import tatenBundestag from "../../data/taten/bundestag-21-abstimmungen.json";
+import compassVotes from "../../data/compass-votes.json";
 
 const allParties = compass.parties || [];
 const questions = Array.isArray(compass.questions) ? compass.questions : [];
