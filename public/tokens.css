@@ -46,6 +46,19 @@
   --warn:var(--color-warn);
   --ok:var(--color-ok);
 
+  /* Aliase für ältere Komponenten (waren nie definiert und fielen auf
+     Vererbung/currentColor zurück – dadurch z. B. harte Rahmen und
+     ungemutete Fließtexte). */
+  --color-ink:var(--color-text);
+  --color-ink-soft:var(--color-text-soft);
+  --color-muted:var(--color-text-muted);
+  --color-line:var(--color-border);
+  --color-bg-soft:var(--color-bg-muted);
+  --color-primary-hover:color-mix(in srgb, var(--color-primary) 82%, #000);
+  --font-body:var(--font-sans);
+  --shadow:var(--shadow-md);
+  --shadow-soft:var(--shadow-sm);
+
   /* Typografie */
   --font-serif:"Source Serif 4","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
   --font-sans:"Inter","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
