@@ -24,7 +24,26 @@ const topicLabels = {
 };
 const topicOrder = ['wirtschaft', 'migration', 'klima', 'soziales', 'sicherheit', 'wohnen', 'europa', 'bildung_digitalisierung'];
 
-function balancedPick(all, count) {
+function divisivenessScore(q, parties) {
+  const vals = [];
+  for (const p of (parties || [])) {
+    const pos = (p.positions || {})[q.id];
+    if (!pos || !pos.sourceUrl) continue;
+    const map = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
+    if (Object.prototype.hasOwnProperty.call(map, pos.stance)) vals.push(map[pos.stance]);
+  }
+  if (vals.length < 2) return 0;
+  let min = vals[0], max = vals[0], sum = 0;
+  for (const v of vals) { if (v < min) min = v; if (v > max) max = v; sum += v; }
+  const range = max - min;
+  const mean = sum / vals.length;
+  let variance = 0;
+  for (const v of vals) variance += (v - mean) * (v - mean);
+  variance /= vals.length;
+  return range * 10 + variance + Math.min(vals.length, 20) * 0.01;
+}
+
+function balancedPick(all, count, parties) {
   const byTopic = new Map();
   for (const t of topicOrder) byTopic.set(t, []);
   for (const q of all) {
@@ -32,10 +51,20 @@ function balancedPick(all, count) {
     if (!byTopic.has(t)) byTopic.set(t, []);
     byTopic.get(t).push(q);
   }
+  // Pro Thema zuerst Thesen, bei denen sich die Parteien stärker unterscheiden (stabil bei Gleichstand).
+  for (const t of topicOrder) {
+    const arr = byTopic.get(t) || [];
+    arr.sort((a, b) => {
+      const da = divisivenessScore(a, parties);
+      const db = divisivenessScore(b, parties);
+      if (db !== da) return db - da;
+      return String(a.id).localeCompare(String(b.id), "de");
+    });
+  }
   const topics = topicOrder.filter((t) => (byTopic.get(t) || []).length > 0);
   const picked = [];
   const idx = new Map(topics.map((t) => [t, 0]));
-  // Round-robin über alle Themen: gleichmäßig verteilt und gemischt (nicht die ersten N).
+  // Round-robin über alle Themen: thematisch ausgewogen, aber pro Thema zuerst die unterscheidenden Thesen.
   while (picked.length < count) {
     let added = false;
     for (const t of topics) {
@@ -54,12 +83,26 @@ function balancedPick(all, count) {
 }
 
 const selectedByMode = {
-  kurz: balancedPick(questions, Math.min(20, questions.length)),
-  mittel: balancedPick(questions, Math.min(50, questions.length)),
-  ausfuehrlich: balancedPick(questions, Math.min(75, questions.length))
+  kurz: balancedPick(questions, Math.min(20, questions.length), allParties),
+  mittel: balancedPick(questions, Math.min(50, questions.length), allParties),
+  ausfuehrlich: balancedPick(questions, Math.min(75, questions.length), allParties)
 };
 
 const partyLogos = logoFileMap();
+
+const factionToPartyId = { "CDU/CSU": "cdu-csu", "SPD": "spd", "Bündnis 90/Die Grünen": "gruene", "AfD": "afd", "Die Linke": "linke", "BSW": "bsw", "FDP": "fdp" };
+const voteById = new Map(((tatenBundestag && tatenBundestag.items) || []).map((v) => [v.id, v]));
+const voteMap = {};
+for (const m of ((compassVotes && compassVotes.mappings) || [])) {
+  if (!m || !m.questionId || !m.voteId) continue;
+  const vote = voteById.get(m.voteId);
+  if (!vote) continue;
+  const byParty = {};
+  for (const fac of (vote.factions || [])) { const pid = factionToPartyId[fac.fraction]; if (!pid) continue; byParty[pid] = { majority: fac.majority || null, counts: fac.counts || null }; }
+  const entry = { voteId: vote.id, title: vote.title, date: vote.date || (vote.source && vote.source.date) || null, result: vote.result || null, sourceUrl: (vote.source && vote.source.url) || null, sourceLabel: (vote.source && vote.source.label) || "abgeordnetenwatch.de (Abstimmung)", direction: m.direction || null, note: m.note || "", byParty };
+  if (!voteMap[m.questionId]) voteMap[m.questionId] = [];
+  voteMap[m.questionId].push(entry);
+}
 
 const payload = {
   parties: allParties,
@@ -70,7 +113,9 @@ const payload = {
   infos: compassInfos.infos || {},
   infosStand: compassInfos.stand || '',
   disclaimer: compass.disclaimer || '',
-  note: compass.note || ''
+  note: compass.note || '',
+  voteMap,
+  voteSource: (compassVotes && compassVotes.meta && compassVotes.meta.sources && compassVotes.meta.sources[0]) || null
 };
 ---
 <Base title="Wahlkompass - Abwägen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
@@ -176,6 +221,11 @@ const payload = {
       <h2 style="margin-top:0;">Auswertung</h2>
       <p class="small muted" id="wk-done-text" style="margin-top:0;"></p>
       <div class="wk-overview" id="wk-overview" aria-label="Antwortübersicht"></div>
+      <div class="wk-topic-priority" id="wk-topic-priority">
+        <p class="wk-topic-priority-title"><strong>Was ist Ihnen besonders wichtig?</strong> <span class="small muted">(optional)</span></p>
+        <p class="small muted" style="margin:0 0 10px 0;">Markieren Sie Themen, die für Sie stärker zählen sollen. Die Gewichtung wird in der Auswertung transparent berücksichtigt.</p>
+        <div class="wk-topic-priority-grid" id="wk-topic-priority-grid"></div>
+      </div>
       <div class="actions">
         <button type="button" class="action-primary" id="wk-show-results">Ergebnis anzeigen</button>
         <button type="button" class="btn" id="wk-restart">Neu starten</button>
@@ -202,8 +252,11 @@ const payload = {
       <ul class="list-clean compass-method-list">
         <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
         <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
-        <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Gewichtete Thesen zählen 0,5×, 1× oder 2×.</li>
+        <li><strong>Thesenauswahl:</strong> Die Modi wählen pro Thema bevorzugt Thesen, bei denen sich die belegten Parteipositionen unterscheiden, und bleiben dabei thematisch ausgewogen.</li>
+        <li><strong>Wichtige Themen:</strong> Vor der Auswertung können Themen optional als besonders wichtig markiert werden. Markierte Themen zählen doppelt (transparent im Ergebnis ausgewiesen).</li>
+        <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Gewichtete Thesen zählen 0,5×, 1× oder 2× (plus ggf. Themen-Gewichtung).</li>
         <li><strong>Datenabdeckung:</strong> Liegt für eine Partei zu weniger als 30 % der beantworteten Thesen eine belegte Position vor, wird der Prozentwert mit dem Hinweis „Zu wenige Daten für eine richtige Auswertung“ angezeigt und die Partei nicht gerankt.</li>
+        <li><strong>Abstimmungen:</strong> Wo passende, belegte Abstimmungsdaten vorliegen, wird „So hat die Fraktion abgestimmt“ mit Quelle und Datum angezeigt. Weicht das dokumentierte Abstimmungsverhalten von der Programmposition ab, wird das ausdrücklich markiert. Ohne passende Zuordnung wird nichts angezeigt.</li>
         <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
       </ul>
     </details>
@@ -248,6 +301,7 @@ const payload = {
     let answers = {}; // qid -> { value, weight }
     let currentWeight = 1;
     let lastResult = null;
+    let topicWeights = {}; // topic -> 2 when marked important
 
     const partyLogos = payload.partyLogos || {};
     const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
@@ -263,6 +317,22 @@ const payload = {
     }
     function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
     function userLabel(v){ return ({'-2':'Stimme nicht zu','-1':'Eher nicht zu','0':'Neutral','1':'Eher zu','2':'Stimme zu'}[String(v)] || String(v)); }
+
+    const voteMap = payload.voteMap || {};
+    function voteMajorityLabel(m){ return ({yes:'Ja (Mehrheit)', no:'Nein (Mehrheit)', abstain:'Enthaltung (Mehrheit)', mixed:'gemischtes Abstimmungsverhalten'}[m] || 'keine Angabe'); }
+    function voteLeanForThesis(direction, majority){
+      if (!direction || !majority) return null;
+      if (majority === 'abstain' || majority === 'mixed') return 'neutral';
+      if (direction === 'yes_supports_thesis') { if (majority === 'yes') return 'support'; if (majority === 'no') return 'oppose'; }
+      if (direction === 'yes_opposes_thesis') { if (majority === 'yes') return 'oppose'; if (majority === 'no') return 'support'; }
+      return null;
+    }
+    function programLean(stance){ if (stance === 'zustimmung' || stance === 'eher_zustimmung') return 'support'; if (stance === 'ablehnung' || stance === 'eher_ablehnung') return 'oppose'; if (stance === 'differenziert' || stance === 'neutral') return 'neutral'; return null; }
+    function voteDeviationNote(direction, majority, programStance){
+      const v = voteLeanForThesis(direction, majority); const p = programLean(programStance); if (!v || !p) return null;
+      if ((v === 'support' && p === 'oppose') || (v === 'oppose' && p === 'support')) return 'Hinweis: Das dokumentierte Abstimmungsverhalten weicht von der Programmposition zu dieser These ab.';
+      return null;
+    }
 
     function syncWeight(){
       weightBtns.forEach((b) => {
@@ -318,10 +388,32 @@ const payload = {
       });
     }
 
+    function renderTopicPriority(){
+      const grid = document.getElementById('wk-topic-priority-grid');
+      if (!grid) return;
+      const qs = activeQuestions();
+      const seen = new Set(); const topics = [];
+      for (const q of qs) { if (!q.topic || seen.has(q.topic)) continue; seen.add(q.topic); topics.push(q.topic); }
+      grid.innerHTML = topics.map((t) => {
+        const on = Number(topicWeights[t]) > 1;
+        const label = topicLabels[t] || t;
+        return '<button type="button" class="wk-topic-priority-btn' + (on ? ' is-active' : '') + '" data-topic-weight="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="wk-topic-priority-check" aria-hidden="true">' + (on ? '✓' : '+') + '</span>' +
+          '<span>' + esc(label) + '</span></button>';
+      }).join('');
+      grid.querySelectorAll('[data-topic-weight]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-topic-weight'); if (!t) return;
+          if (Number(topicWeights[t]) > 1) delete topicWeights[t]; else topicWeights[t] = 2;
+          saveState(); renderTopicPriority();
+        });
+      });
+    }
+
     function activeQuestions(){ return selectedByMode[activeMode] || []; }
 
     function saveState(){
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeMode, index, answers })); } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeMode, index, answers, topicWeights })); } catch {}
     }
     function loadState(){
       try {
@@ -332,6 +424,7 @@ const payload = {
           if(obj.activeMode && selectedByMode[obj.activeMode]) activeMode = obj.activeMode;
           if(Number.isInteger(obj.index)) index = obj.index;
           if(obj.answers && typeof obj.answers === 'object') answers = obj.answers;
+          if(obj.topicWeights && typeof obj.topicWeights === 'object') topicWeights = obj.topicWeights;
         }
       } catch {}
     }
@@ -394,8 +487,9 @@ const payload = {
       quizEl.hidden = true;
       startEl.hidden = true;
       doneEl.hidden = false;
-      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt die Auswertung ansehen, einzelne Thesen über die Übersicht ändern oder neu starten.';
+      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt Themen als wichtig markieren, die Auswertung ansehen oder einzelne Thesen über die Übersicht ändern.';
       renderOverview();
+      renderTopicPriority();
       updateProgress();
       saveState();
     }
@@ -425,7 +519,7 @@ const payload = {
     }
 
     function computeScore(){
-      const out = scoreCompass({ questions: activeQuestions(), parties: compass.parties, answers });
+      const out = scoreCompass({ questions: activeQuestions(), parties: compass.parties, answers, topicWeights });
       return { answeredCount: out.answeredCount, scores: rankScores(out.scores, out.answeredCount) };
     }
 
@@ -434,11 +528,13 @@ const payload = {
       if (!answeredCount) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>'; return; }
       if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbaren Parteipositionen für die beantworteten Thesen.</p>'; return; }
       const anyCompared = scores.some((s) => s.compared > 0);
+      const importantTopics = Object.keys(topicWeights || {}).filter((t) => Number(topicWeights[t]) > 1).map((t) => topicLabels[t] || t);
+      const importantNote = importantTopics.length ? '<div class="notice" style="margin-bottom:12px;"><strong>Wichtige Themen (doppelt gewichtet):</strong> ' + esc(importantTopics.join(', ')) + '.</div>' : '';
       const coverageNote = !anyCompared
         ? '<div class="notice" style="margin-bottom:12px;"><strong>Transparenter Stand:</strong> Für die gewählten Thesen sind im Datensatz derzeit keine themenspezifisch zugeordneten Partei-Positionen hinterlegt (alle als „keine Aussage im Programm“ markiert). Die Berechnung funktioniert, aber ohne zugeordnete Stances gibt es keine inhaltliche Übereinstimmung zu berechnen. Quellen/Thesen bleiben sichtbar.</div>'
         : '<div class="notice" style="margin-bottom:12px;"><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten und nur der belegten Parteipositionen.</div>';
 
-      results.innerHTML = coverageNote + scores.map((s, idx) => {
+      results.innerHTML = coverageNote + importantNote + scores.map((s, idx) => {
         const tooLittle = !hasEnoughCoverage(s, answeredCount);
         const agree = s.details.filter((d) => d.kind === 'agree');
         const disagree = s.details.filter((d) => d.kind === 'disagree');
@@ -446,13 +542,26 @@ const payload = {
         const neutral = s.details.filter((d) => d.kind === 'neutral');
         const comparable = s.compared + s.missingCount;
         const missingShare = comparable > 0 ? Math.round((s.missingCount / comparable) * 100) : 0;
-        const detailRow = (d) => `
+        const detailRow = (d) => {
+          const qVotes = (voteMap && voteMap[d.qid]) || [];
+          const voteHtml = qVotes.map((v) => {
+            const pv = (v.byParty || {})[s.id] || null;
+            if (!pv) return '';
+            const maj = pv.majority || null;
+            const deviation = voteDeviationNote(v.direction, maj, d.partyLabel);
+            const counts = pv.counts || null;
+            const countText = counts ? ` (Ja ${counts.yes}, Nein ${counts.no}, Enthaltung ${counts.abstain}, nicht beteiligt ${counts.no_show})` : '';
+            return `<div class="wk-vote"><div class="small"><strong>So hat die Fraktion abgestimmt:</strong> ${esc(voteMajorityLabel(maj))}${esc(countText)}</div><div class="small muted">Abstimmung: ${v.sourceUrl ? `<a class="inline" href="${esc(v.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.title || 'Abstimmung')}</a>` : esc(v.title || 'Abstimmung')}${v.date ? ` · ${esc(fmtDate(v.date))}` : ''}${v.result ? ` · Ergebnis: ${esc(v.result)}` : ''}</div>${v.note ? `<div class="small muted">Einordnung: ${esc(v.note)}</div>` : ''}${deviation ? `<div class="small wk-vote-deviation"><strong>${esc(deviation)}</strong></div>` : ''}</div>`;
+          }).join('');
+          return `
           <li class="compass-detail-item">
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight !== 1 ? ' (' + String(d.weight).replace('.', ',') + '× gewichtet)' : ''}</div>
-            <div class="small muted">Partei: ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
+            <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
             <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+            ${voteHtml}
           </li>`;
+        };
         const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
         const topicRows = Object.entries(s.topicProfile || {}).map(([topic, t]) => {
           const label = topicLabels[topic] || topic;
@@ -498,9 +607,11 @@ const payload = {
     function copyResult(){
       if (!lastResult) lastResult = computeScore();
       const { answeredCount, scores } = lastResult;
+      const importantTopics = Object.keys(topicWeights || {}).filter((t) => Number(topicWeights[t]) > 1).map((t) => topicLabels[t] || t);
       const lines = [
         'Wahlkompass (Abwägen) – Ergebnis (keine Wahlempfehlung)',
         'Beantwortete Thesen: ' + answeredCount,
+        ...(importantTopics.length ? ['Wichtige Themen (doppelt gewichtet): ' + importantTopics.join(', ')] : []),
         '',
         ...scores.map((s, i) => {
           const tooLittle = !hasEnoughCoverage(s, answeredCount);
@@ -521,6 +632,7 @@ const payload = {
       answers = {};
       index = 0;
       lastResult = null;
+      topicWeights = {};
       saveState();
       startEl.hidden = false;
       quizEl.hidden = true;
@@ -552,6 +664,7 @@ const payload = {
       setMode(activeMode);
       index = 0;
       answers = {};
+      topicWeights = {};
       saveState();
       startEl.hidden = true;
       doneEl.hidden = true;
