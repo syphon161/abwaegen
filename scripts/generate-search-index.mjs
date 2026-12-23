@@ -106,10 +106,11 @@ for (const p of readJson('src/data/parties.json')) {
       l: lang,
       x: norm([name, short, overview].join(' ')).toLowerCase()
     });
-    // individual party page (DE has detail pages; others may resolve to DE route)
+    // Einzelnes Parteiprofil: Detailseiten gibt es nur auf Deutsch,
+    // daher verlinken alle Sprachen auf die deutsche Profilroute.
     const slug = norm(p.id || p.slug || '').toLowerCase();
     if (slug) {
-      const detailUrl = lang === 'de' ? `/parteien/${slug}/` : `${base}${slug}/`;
+      const detailUrl = `/parteien/${slug}/`;
       entries.push({
         t: short ? `${short} – Profil` : `${name} – Profil`,
         d: overview || (lang==='de' ? `Profil, Programm und Bilanz von ${name}.` : `Profile and program overview for ${name}.`),
