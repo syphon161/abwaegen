@@ -6,6 +6,9 @@ const briefData = await readJson('src/data/brief.json');
 const parties = await readJson('src/data/parties.json');
 const elections = await readJson('src/data/elections.json');
 const args = await readJson('src/data/arguments.json');
+const sources = await readJson('src/data/sources.json');
+const programme = await readJson('src/data/programme.json');
+const landtag = await readJson('src/data/landtagswahlen.json');
 const changelog = []; // self-maintained changelog removed; GitHub commits are the public history
 
 const brief = Array.isArray(briefData?.items) ? briefData.items : (Array.isArray(briefData) ? briefData : []);
@@ -21,6 +24,14 @@ const partyTopicWithSource = partyTopicEntries.filter((t) => typeof t?.source ==
 const totalItems = brief.length + argClaims.length + partyTopicEntries.length;
 const sourcedItems = briefWithSource + argWithSource + partyTopicWithSource;
 const sourceCoverage = totalItems === 0 ? 0 : Number((sourcedItems / totalItems).toFixed(4));
+
+// Kennzahlen für die Startseite: direkt aus den Daten gezählt, nichts geschätzt.
+const sourceItems = Array.isArray(sources?.items) ? sources.items : [];
+const linkedSources = sourceItems.filter((s) => s?.ok === true && /^https?:\/\//.test(String(s?.url || ''))).length;
+const programmeParties = Array.isArray(programme?.parties) ? programme.parties : [];
+const linkedProgrammes = programmeParties.filter((p) => /^https?:\/\//.test(String(p?.url || ''))).length;
+const landtagStates = Array.isArray(landtag) ? landtag : [];
+const statesWithResult = landtagStates.filter((s) => s?.lastElection && Array.isArray(s.lastElection.parties) && s.lastElection.parties.length > 0).length;
 
 const topicIds = [...new Set(parties.flatMap((p) => Object.keys(p.topics || {})))];
 const topicCoverage = topicIds.map((id) => {
@@ -112,6 +123,12 @@ const report = {
   gaps: gaps.slice(0, 200),
   gapCount: gaps.length,
   correctionsCount: Array.isArray(changelog) ? changelog.length : 0,
+  linkedSources,
+  linkedSourcesTotal: sourceItems.length,
+  linkedProgrammes,
+  linkedProgrammesTotal: programmeParties.length,
+  statesWithResult,
+  statesTotal: landtagStates.length,
   externalConnections: 0,
   status: gaps.length === 0 ? 'Quellenbasiert geprüft: keine fehlenden Pflichtfelder gefunden' : `Quellenbasiert geprüft: ${gaps.length} Lücke(n) sichtbar markiert`
 };
