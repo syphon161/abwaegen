@@ -287,6 +287,9 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
   }
   @media (max-width: 640px) {
     .brief-summary { padding: 18px; }
-    .brief-earlier-list a { flex-direction: column; gap: 2px; }
+    /* Spalte: baseline würde die Zeile auf Max-Content-Breite ziehen und aus dem
+       Container laufen lassen – stretch hält sie in der Karte. */
+    .brief-earlier-list a { flex-direction: column; gap: 2px; align-items: stretch; }
+    .brief-earlier-top { max-width: 100%; }
   }
 </style>
