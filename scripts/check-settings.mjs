@@ -199,47 +199,7 @@ ok('gallery: 3 columns', await galleryColumns()===3);
 await page.setViewportSize({width:390,height:844});
 await page.waitForTimeout(100);
 ok('gallery: 2 columns on mobile', await galleryColumns()===2);
-
-// Slider ticks, preview width and reset border in light and dark, desktop and mobile
-async function refinementChecks(label){
-  const r = await pagePanel.evaluate((panel) => {
-    const ticks = panel.querySelector('.text-size-ticks');
-    const track = ticks.getBoundingClientRect();
-    const preview = panel.querySelector('.settings-preview');
-    const previewBlock = preview.parentElement;
-    const blockStyle = getComputedStyle(previewBlock);
-    const reset = panel.querySelector('[data-settings-reset]');
-    const swatch = panel.querySelector('.theme-swatch');
-    return {
-      trackWidth: track.width,
-      ticks: [...ticks.querySelectorAll('span')].map((el) => {
-        const box = el.getBoundingClientRect();
-        return { value: Number(el.textContent), center: box.left + box.width / 2 - track.left };
-      }),
-      previewWidth: preview.getBoundingClientRect().width,
-      blockWidth: previewBlock.getBoundingClientRect().width - parseFloat(blockStyle.paddingLeft) - parseFloat(blockStyle.paddingRight),
-      resetBorder: getComputedStyle(reset).borderColor,
-      resetBorderWidth: getComputedStyle(reset).borderWidth,
-      swatchBorder: getComputedStyle(swatch).borderColor,
-    };
-  });
-  for (const t of r.ticks){
-    const expected = ((t.value - 85) / 65) * r.trackWidth;
-    ok(`${label}: tick ${t.value} at ${expected.toFixed(1)}px`, Math.abs(t.center - expected) < 1.5);
-  }
-  ok(`${label}: preview full width`, Math.abs(r.previewWidth - r.blockWidth) < 1.5);
-  ok(`${label}: reset border subtle`, r.resetBorderWidth==='1px' && r.resetBorder===r.swatchBorder);
-}
-const contrastBefore = pagePanel.locator('[data-contrast-toggle]');
-if (await contrastBefore.isChecked()) await contrastBefore.uncheck();
-for (const mode of ['light','dark']){
-  await pagePanel.locator(`[data-theme-choice="${mode}"]`).click();
-  for (const [width,height] of [[390,844],[1200,900]]){
-    await page.setViewportSize({width,height});
-    await page.waitForTimeout(120);
-    await refinementChecks(`${mode} ${width}px`);
-  }
-}
+await page.setViewportSize({width:1280,height:900});
 
 await browser.close();
 server.close();

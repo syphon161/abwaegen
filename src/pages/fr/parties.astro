@@ -7,7 +7,7 @@ import landesData from "../../data/landesparteien.json";
 import topicsData from "../../data/topics.json";
 
 
-const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[]};
+const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[],"ssw":["SSW"]};
 const noDataLabel = "aucune donnée";
 function btwFor(id) {
   const keys = btwKeyMap[id] || [];
@@ -43,8 +43,8 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.fr || t.label.d
     <h1>Programs in<br>the same grid.</h1>
     <p class="dek">Same topics, same questions for all: What's the position? What does it cost? Is it feasible? What argues against it? What does a fact-check note say? Always with source.</p>
     <div class="page-meta">
-      <span class="badge">15 parties</span>
-      <span class="badge">Criterion: &gt;0.5% in at least one state election</span>
+      <span class="badge">{parties.length} parties</span>
+      <span class="badge">Criterion: § 18 PartG (0.5 % federal/EU or 1.0 % state election) or a seat in the Bundestag/state parliament</span>
       <span class="badge">{topics.length} topics</span>
     </div>
       <div class="actions print-actions">
@@ -56,7 +56,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.fr || t.label.d
     <div class="notice">
       <strong>Important:</strong> Summaries are an entry point, not a rating and not a substitute for the program. Costs/financing are often only partly specified - where unclear, that is stated. Check the primary source.
       <br /><br />
-      <strong>Small-party criterion:</strong> parties included reached at least 0.5% in at least one state election (or above). Historically banned parties (e.g. KPD, banned 1956) are not listed as selectable options. For some small parties, source depth/program detail is thinner - shown openly.
+      <strong>Criterion for inclusion:</strong> entitlement to state funding under § 18 PartG (at least 0.5% in the last federal or European election or 1.0% in a state election) or a seat in the Bundestag or a state parliament. Parties that do not meet it remain visible as legacy entries and are not removed. For some small parties, source depth/program detail is thinner - shown openly.
     </div>
   </section>
 
