@@ -87,17 +87,21 @@ const hintSourceDate = "abgerufen 2026-12-19";
           </button>
         </div>
       </div>
-      <label class="small muted map-toolbar-label" for={`${id}-state-select`}>Bundesland:</label>
-      <select id={`${id}-state-select`} class="map-select">
-        <option value="">Alle Bundesländer</option>
-        {states.map((name) => <option value={name}>{name}</option>)}
-      </select>
+      <div class="map-field">
+        <label class="small muted map-toolbar-label" for={`${id}-state-select`}>Bundesland</label>
+        <select id={`${id}-state-select`} class="map-select">
+          <option value="">Alle Bundesländer</option>
+          {states.map((name) => <option value={name}>{name}</option>)}
+        </select>
+      </div>
 
-      <label class="small muted map-toolbar-label" id={`${id}-party-label`} for={`${id}-party-select`}>{partyFilterLabel}:</label>
-      <select id={`${id}-party-select`} class="map-select">
-        <option value="">Alle</option>
-        {winners.map((w)=> <option value={w}>{w}</option>)}
-      </select>
+      <div class="map-field">
+        <label class="small muted map-toolbar-label" id={`${id}-party-label`} for={`${id}-party-select`}>{partyFilterLabel}</label>
+        <select id={`${id}-party-select`} class="map-select">
+          <option value="">Alle</option>
+          {winners.map((w)=> <option value={w}>{w}</option>)}
+        </select>
+      </div>
 
       <div class="zoom-controls" aria-label="Kartenzoom">
         <button type="button" class="icon-btn" id={`${id}-zoom-in`} aria-label="Hineinzoomen" title="Hineinzoomen">
@@ -143,8 +147,12 @@ const hintSourceDate = "abgerufen 2026-12-19";
           <p class="kicker map-kicker">Wahlkreis</p>
           <h3 id={`${id}-panel-title`} class="map-panel-title">Wahlkreis wählen</h3>
           <p class="small muted" id={`${id}-panel-sub`}>Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.</p>
+          <ul class="map-panel-hints" id={`${id}-panel-hints`}>
+            <li>Farbe: Gewinner oder stärkste Partei je Stimme</li>
+            <li>Klick: Erststimme, Zweitstimmen, Wahlbeteiligung und Quelle</li>
+          </ul>
         </div>
-        <button type="button" class="icon-btn map-panel-close" id={`${id}-panel-close`} aria-label="Panel schließen">
+        <button type="button" class="icon-btn map-panel-close is-hidden" id={`${id}-panel-close`} aria-label="Panel schließen">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -192,6 +200,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
     const panelBody = root.querySelector('#' + id + '-panel-body');
     const panel = root.querySelector('#' + id + '-panel');
     const panelClose = root.querySelector('#' + id + '-panel-close');
+    const panelHints = root.querySelector('#' + id + '-panel-hints');
     const modeBtns = Array.from(root.querySelectorAll('[data-wk-mode]'));
     const legendItems = Array.from(root.querySelectorAll('.legend-item[data-legend-mode]'));
     const modeNote = root.querySelector('#' + id + '-mode-note');
@@ -360,7 +369,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
 
     zoomInBtn && zoomInBtn.addEventListener('click', ()=>zoomBy(0.8));
     zoomOutBtn && zoomOutBtn.addEventListener('click', ()=>zoomBy(1.25));
-    reset && reset.addEventListener('click', ()=>{ resetZoom(); if(select) select.value=''; if(partySelect) partySelect.value=''; active=null; applyColors(); panelBody.hidden=true; panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.'; });
+    reset && reset.addEventListener('click', ()=>{ resetZoom(); if(select) select.value=''; if(partySelect) partySelect.value=''; active=null; applyColors(); panelBody.hidden=true; panel.classList.remove('is-open'); if(panelHints) panelHints.hidden=false; if(panelClose) panelClose.classList.add('is-hidden'); panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.'; });
 
     function zoomToLand(land){
       if(!land){ resetZoom(); applyColors(); return; }
@@ -428,6 +437,8 @@ const hintSourceDate = "abgerufen 2026-12-19";
       src.innerHTML = '<a class="inline" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">' + esc(pageLabel) + '</a>' + (sourceDate ? ' (' + esc(sourceDate) + ')' : '') + '<br><span class="small muted">Datengrundlage: ' + esc(sourceLabel) + '</span>';
       panelBody.hidden = false;
       panel.classList.add('is-open');
+      if(panelHints) panelHints.hidden = true;
+      if(panelClose) panelClose.classList.remove('is-hidden');
     }
 
     paths.forEach(p => {
@@ -440,7 +451,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
       p.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPanel(p); } });
     });
 
-    panelClose && panelClose.addEventListener('click', () => { active=null; applyColors(); panelBody.hidden=true; panel.classList.remove('is-open'); panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.'; });
+    panelClose && panelClose.addEventListener('click', () => { active=null; applyColors(); panelBody.hidden=true; panel.classList.remove('is-open'); if(panelHints) panelHints.hidden=false; panelClose.classList.add('is-hidden'); panelTitle.textContent='Wahlkreis wählen'; panelSub.textContent='Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.'; });
 
     select && select.addEventListener('change', () => { zoomToLand(select.value); });
     partySelect && partySelect.addEventListener('change', () => { applyColors(); });
@@ -458,7 +469,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
       modeBtns.forEach(b => { const on = b.getAttribute('data-wk-mode') === mode; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); });
       legendItems.forEach(el => { el.hidden = el.getAttribute('data-legend-mode') !== mode; });
       if(modeNote) modeNote.textContent = modeNoteText[mode];
-      if(partyLabel) partyLabel.textContent = (mode === 'zweit' ? 'Partei' : partyFilterLabel) + ':';
+      if(partyLabel) partyLabel.textContent = mode === 'zweit' ? 'Partei' : partyFilterLabel;
       rebuildPartySelect();
       hideTooltip();
       applyColors();

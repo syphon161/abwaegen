@@ -111,6 +111,10 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
           <p class="kicker map-kicker">Bundesland</p>
           <h3 id="map-panel-title" class="map-panel-title">Bundesland wählen</h3>
           <p class="small muted map-panel-sub" id="map-panel-sub">Klicke auf ein Bundesland in der Karte.</p>
+          <ul class="map-panel-hints" id="map-panel-hints">
+            <li>Farbe: stärkste Partei im Bundesland</li>
+            <li>Klick: Datum, Wahlbeteiligung, Ergebnis und Quelle</li>
+          </ul>
         </div>
       </div>
 
@@ -140,6 +144,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
     const panelTitle = root.querySelector('#map-panel-title');
     const panelSub = root.querySelector('#map-panel-sub');
     const panelBody = root.querySelector('#map-panel-body');
+    const panelHints = root.querySelector('#map-panel-hints');
     const electionEl = root.querySelector('#mp-election');
     const metaEl = root.querySelector('#mp-meta');
     const turnoutEl = root.querySelector('#mp-turnout');
@@ -232,6 +237,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       active = slug;
       applyColors();
       renderPanel();
+      if (panelHints) panelHints.hidden = true;
       if (window.matchMedia('(max-width: 980px)').matches) {
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
