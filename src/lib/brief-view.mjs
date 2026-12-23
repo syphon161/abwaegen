@@ -117,60 +117,46 @@ export function parseEventDate(title) {
   return `${m[3]}-${String(month).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
 }
 
-function stripDatePrefix(title) {
-  return String(title || '').replace(/^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]\s*/, '').trim();
-}
-
-// Erste Aussage eines Eintrags, die nicht nur den Titel wiederholt.
-function leadSentence(entry = {}) {
-  const title = String(entry.title || '').replace(/\s+/g, ' ').trim();
-  const text = String(entry.summary || entry.what || '').replace(/\s+/g, ' ').trim();
-  const normTitle = normalizeTitle(title);
-  const extra = splitSentences(text).find((s) => normalizeTitle(s) !== normTitle);
-  return (extra || title).trim();
-}
-
-// "Das Wichtigste": höchstens max Sätze, ausschließlich aus den Meldungen des Tages.
-export function composeBriefSummary(items, { daySummary = null, date = null, max = 5 } = {}) {
+// "Das Wichtigste": Mit KI höchstens fünf ganze Sätze. Ohne KI ausschließlich
+// die drei wichtigsten Titel als Liste – niemals aneinandergeklebte Textreste.
+export function composeBriefSummary(items, { daySummary = null, max = 5 } = {}) {
   const all = items || [];
-  const sentences = [];
-  const push = (s) => {
-    let t = String(s || '').replace(/\s+/g, ' ').trim();
-    if (!t) return;
-    if (!/[.!?:…]$/.test(t)) t += '.';
-    const key = normalizeTitle(t);
-    if (sentences.some((x) => normalizeTitle(x) === key)) return;
-    sentences.push(t);
-  };
+  const limit = Math.min(Math.max(Number(max) || 5, 1), 5);
 
-  if (daySummary?.ai && Array.isArray(daySummary.sentences)) {
-    for (const s of daySummary.sentences) push(s);
-  }
-  const aiCount = sentences.length;
-
-  const upcoming = [];
-  const votes = [];
-  for (const e of all) {
-    if (date && isAppointmentEntry(e) && parseEventDate(e.title) === date) upcoming.push(stripDatePrefix(e.title));
-    if (e.category === 'abstimmung') votes.push(String(e.title || '').replace(/\s+/g, ' ').trim());
-  }
-
-  const reserved = (upcoming.length ? 1 : 0) + (votes.length ? 1 : 0);
-  const mainSlots = Math.max(0, max - reserved - aiCount);
-  const main = rankEntries(all.filter((e) => !isRoutineEntry(e) && isRelevantEntry(e)));
-  for (const e of main) {
-    if (sentences.length >= aiCount + mainSlots) break;
-    push(leadSentence(e));
+  if (daySummary?.ai) {
+    const raw = Array.isArray(daySummary.sentences) && daySummary.sentences.length
+      ? daySummary.sentences
+      : splitSentences(daySummary.text || '');
+    const sentences = [];
+    const seen = new Set();
+    for (const value of raw) {
+      let sentence = String(value || '').replace(/\s+/g, ' ').trim();
+      if (!sentence) continue;
+      if (!/[.!?…]$/.test(sentence)) sentence += '.';
+      const key = normalizeTitle(sentence);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      sentences.push(sentence);
+      if (sentences.length >= limit) break;
+    }
+    return sentences;
   }
 
-  if (upcoming.length) push(`Heute ansteht: ${upcoming.slice(0, 3).join('; ')}.`);
-  const openVotes = votes.filter((t) => !sentences.some((s) => normalizeTitle(s).includes(normalizeTitle(t))));
-  if (openVotes.length) {
-    const past = openVotes.some((t) => /beschlossen|beschließt|verabschiedet|abgelehnt|angenommen/i.test(t));
-    push(`${past ? 'Beschlossen' : 'Zur Abstimmung'}: ${openVotes.slice(0, 3).join('; ')}.`);
+  const top = Array.isArray(daySummary?.top) && daySummary.top.length
+    ? daySummary.top
+    : rankEntries(all.filter((e) => e && !isRoutineEntry(e) && isRelevantEntry(e)));
+  const titles = [];
+  const seen = new Set();
+  for (const item of top) {
+    const title = String(item?.title || item || '').replace(/\s+/g, ' ').trim();
+    if (!title) continue;
+    const key = normalizeTitle(title);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    titles.push(title);
+    if (titles.length >= 3) break;
   }
-
-  return sentences.slice(0, max);
+  return titles;
 }
 
 export function sourceHost(url) {

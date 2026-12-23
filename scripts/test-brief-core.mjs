@@ -241,6 +241,7 @@ const aiSummary = composeBriefSummary(briefItems, { daySummary: { ai: true, sent
 eq('composeBriefSummary mit KI: höchstens fünf Sätze', aiSummary.length, 5);
 eq('composeBriefSummary mit KI: erster ganzer Satz', aiSummary[0], 'Eins.');
 eq('composeBriefSummary mit KI: letzter übernommener Satz', aiSummary[4], 'Fünf.');
+eq('composeBriefSummary mit KI: auch mit max 10 höchstens fünf Sätze', composeBriefSummary(briefItems, { daySummary: { ai: true, sentences: manySentences }, max: 10 }).length, 5);
 const aiFromText = composeBriefSummary(briefItems, { daySummary: { ai: true, text: 'Erster Satz. Zweiter Satz.' } });
 eq('composeBriefSummary mit KI: Text wird in Sätze zerlegt', aiFromText.join(' '), 'Erster Satz. Zweiter Satz.');
 

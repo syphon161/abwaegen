@@ -27,7 +27,8 @@ const groups = BRIEF_GROUPS
   .map((g) => ({ ...g, entries: selected.filter((e) => institutionGroup(e) === g.id) }))
   .filter((g) => g.entries.length > 0);
 
-const highlights = composeBriefSummary(items, { daySummary: day?.summary, date: latestDate });
+const highlights = composeBriefSummary(items, { daySummary: day?.summary });
+const isAiSummary = Boolean(day?.summary?.ai && highlights.length > 0);
 
 const fmtLong = (d) => {
   try { return new Date(`${d}T12:00:00`).toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long", year: "numeric" }); }
@@ -57,10 +58,19 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
 
   {day && items.length > 0 && (
     <section class="content brief-today" aria-labelledby="brief-wichtigste">
-      <div class="brief-summary">
-        <h2 id="brief-wichtigste">Das Wichtigste</h2>
+      <div class="brief-summary no-glossary">
+        <div class="brief-summary-head">
+          <h2 id="brief-wichtigste">Das Wichtigste</h2>
+          {isAiSummary && <span class="badge">KI-Zusammenfassung</span>}
+        </div>
         {highlights.length > 0 ? (
-          <p>{highlights.join(" ")}</p>
+          isAiSummary ? (
+            <p>{highlights.join(" ")}</p>
+          ) : (
+            <ol class="brief-summary-titles">
+              {highlights.map((title) => <li>{title}</li>)}
+            </ol>
+          )
         ) : (
           <p class="muted">Für diesen Tag liegt keine Zusammenfassung vor.</p>
         )}
@@ -139,8 +149,15 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
   }
-  .brief-summary h2 {
+  .brief-summary-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     margin: 0 0 10px;
+  }
+  .brief-summary h2 {
+    margin: 0;
     font-size: 1.05rem;
     font-family: var(--font-body);
     font-weight: 700;
@@ -152,6 +169,20 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     line-height: 1.75;
     font-size: 1.02rem;
     max-width: 72ch;
+  }
+  .brief-summary-titles {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--color-text-soft);
+    line-height: 1.6;
+    font-size: 1.02rem;
+    max-width: 72ch;
+  }
+  .brief-summary-titles li::marker {
+    color: var(--color-text-muted);
   }
 
   .brief-group {

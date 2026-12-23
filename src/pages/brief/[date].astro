@@ -43,7 +43,7 @@ const catIcon = (c) => {
   </section>
 
   {day?.summary && (
-    <section class="content" aria-labelledby="tagesueberblick">
+    <section class="content no-glossary" aria-labelledby="tagesueberblick">
       <div class="section-index"><span>Tagesüberblick</span><span>{day.summary.ai ? 'KI' : 'ohne KI'}</span></div>
       <h2 class="section-heading" id="tagesueberblick">{day.summary.ai ? 'KI-Zusammenfassung des Tages' : 'Top-Meldungen des Tages'}</h2>
       {day.summary.ai ? (
