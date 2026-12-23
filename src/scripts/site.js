@@ -282,28 +282,45 @@ if ('serviceWorker' in navigator) {
 
 // Header popover menus (settings / trust / more)
 (() => {
-  const pairs = [
-    ['settings-toggle','settings-menu'],
-    ['trust-toggle','trust-menu'],
-    ['more-toggle','more-menu'],
+  const defs = [
+    { btnIds: ['settings-toggle'], menuId: 'settings-menu' },
+    { btnIds: ['trust-toggle'], menuId: 'trust-menu' },
+    { btnIds: ['more-toggle', 'more-toggle-mobile'], menuId: 'more-menu', backdropId: 'more-backdrop', closeId: 'more-menu-close' },
   ];
   const menus = [];
-  for (const [btnId, menuId] of pairs) {
-    const btn = document.getElementById(btnId);
-    const menu = document.getElementById(menuId);
-    if (!btn || !menu) continue;
-    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded','false'); };
-    const open = () => {
-      menus.forEach(m => { if (m.menu !== menu) m.close(); });
+  const focusables = (menu) => Array.from(menu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+    .filter((el) => el instanceof HTMLElement && el.offsetParent !== null);
+
+  for (const def of defs) {
+    const btns = def.btnIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const menu = document.getElementById(def.menuId);
+    if (!btns.length || !menu) continue;
+    const backdrop = def.backdropId ? document.getElementById(def.backdropId) : null;
+    const closeBtn = def.closeId ? document.getElementById(def.closeId) : null;
+    let lastTrigger = btns[0];
+
+    const setExpanded = (open) => btns.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    const close = (restoreFocus = false) => {
+      menu.hidden = true;
+      if (backdrop) backdrop.hidden = true;
+      setExpanded(false);
+      document.body.classList.remove('more-open');
+      if (restoreFocus && lastTrigger instanceof HTMLElement) lastTrigger.focus({ preventScroll: true });
+    };
+    const open = (trigger) => {
+      menus.forEach((m) => { if (m.menu !== menu) m.close(); });
+      lastTrigger = trigger || btns[0];
       menu.hidden = false;
-      btn.setAttribute('aria-expanded','true');
+      if (backdrop) backdrop.hidden = false;
+      setExpanded(true);
+      document.body.classList.add('more-open');
       // Wide popovers (settings) stay inside the viewport: flip to the right
       // of the trigger when there is not enough room to its left.
       if (menu.classList.contains('settings-popover')) {
         const margin = 12;
         menu.style.left = '';
         menu.style.right = '';
-        const wrap = btn.parentElement?.getBoundingClientRect();
+        const wrap = lastTrigger.parentElement?.getBoundingClientRect();
         if (wrap) {
           const width = menu.offsetWidth;
           const spaceLeft = wrap.right - margin;
@@ -314,14 +331,53 @@ if ('serviceWorker' in navigator) {
           }
         }
       }
-      const first = menu.querySelector('button, [href], input, [tabindex]:not([tabindex="-1"])');
-      if (first instanceof HTMLElement) first.focus({ preventScroll: true });
+      const first = focusables(menu)[0];
+      if (first) first.focus({ preventScroll: true });
     };
-    const entry = {btn, menu, close, open};
-    menus.push(entry);
-    btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open() : close(); });
-    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+
+    menus.push({ menu, close });
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); menu.hidden ? open(btn) : close(); });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' && menu.hidden) { e.preventDefault(); open(btn); }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu.hidden) return;
+      const target = e.target;
+      if (menu.contains(target) || btns.some((b) => b.contains(target))) return;
+      close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); close(true); }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      const items = focusables(menu);
+      if (!items.length) return;
+      const idx = items.indexOf(document.activeElement);
+      let next = 0;
+      if (e.key === 'ArrowDown') next = idx < 0 ? 0 : (idx + 1) % items.length;
+      else if (e.key === 'ArrowUp') next = idx <= 0 ? items.length - 1 : idx - 1;
+      else if (e.key === 'End') next = items.length - 1;
+      e.preventDefault();
+      items[next].focus();
+    });
+
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) close();
+    });
+    if (closeBtn) closeBtn.addEventListener('click', () => close(true));
+
+    const mq = window.matchMedia('(max-width: 900px)');
+    const onBreakpoint = () => { if (!menu.hidden) close(); };
+    if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
+    else if (mq.addListener) mq.addListener(onBreakpoint);
   }
 })();
 
