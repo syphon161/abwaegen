@@ -611,10 +611,18 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
         const dir = e.key === 'ArrowRight' ? 1 : -1;
         const next = buttons[(i + dir + buttons.length) % buttons.length];
         activate(next.getAttribute('data-tab') || 'ueberblick', true);
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        const next = buttons[e.key === 'Home' ? 0 : buttons.length - 1];
+        activate(next.getAttribute('data-tab') || 'ueberblick', true);
       }
     });
     const hash = (location.hash || '').replace('#','');
     if (hash && buttons.some(b => b.getAttribute('data-tab') === hash)) activate(hash);
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '').replace('#','');
+      if (h && buttons.some(b => b.getAttribute('data-tab') === h)) activate(h);
+    });
   });
 
   // Sticky-Tab-Leiste: Abstand zur Sticky-Kopfzeile messen
