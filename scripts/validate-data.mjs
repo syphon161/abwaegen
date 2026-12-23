@@ -6,6 +6,8 @@ const root = process.cwd();
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
 const isoDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(new Date(s + 'T00:00:00Z').getTime());
 const isUrl = (s) => typeof s === 'string' && /^https?:\/\/[^\s]+$/i.test(s);
+// Platzhalter-Domains duerfen nie als echte Quelle in den Daten landen.
+const isPlaceholderUrl = (s) => /(^|\.)example\.(com|org|net|de)(\/|$)|placeholder/i.test(String(s || ''));
 const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
 
 const errors = [];
@@ -96,6 +98,7 @@ function checkParties() {
     ids.add(p.id);
     if (!nonEmpty(p.name)) err(`${loc}: missing name`);
     if (!isUrl(p.programUrl)) err(`${loc}: invalid/missing programUrl`);
+    else if (isPlaceholderUrl(p.programUrl)) err(`${loc}: programUrl ist eine Platzhalter-URL`);
     if (!isoDate(p.sourceDate)) err(`${loc}: invalid/missing sourceDate (YYYY-MM-DD)`);
     if (!nonEmpty(p.overview)) err(`${loc}: missing overview`);
     for (const key of topicKeys) {
@@ -104,6 +107,7 @@ function checkParties() {
       if (!t) { err(`${tl}: missing topic entry`); continue; }
       if (!nonEmpty(t.position)) err(`${tl}: missing position`);
       if (!isUrl(t.source)) err(`${tl}: invalid/missing source`);
+      else if (isPlaceholderUrl(t.source)) err(`${tl}: source ist eine Platzhalter-URL`);
       if (!nonEmpty(t.costs)) err(`${tl}: missing costs`);
       if (!nonEmpty(t.feasibility)) err(`${tl}: missing feasibility`);
       if (!nonEmpty(t.criticism)) err(`${tl}: missing criticism`);
