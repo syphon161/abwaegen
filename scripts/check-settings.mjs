@@ -78,6 +78,39 @@ s = await getState();
 ok('system: themeMode', s.themeMode==='system');
 ok('system: localStorage', s.lsTheme==='system');
 
+// Named design replaces the appearance choice
+async function designState(){
+  return page.evaluate(() => {
+    const panel = document.querySelector('.settings-page-card [data-settings-panel]');
+    return {
+      name: document.documentElement.dataset.themeName,
+      stored: localStorage.getItem('abwaegen-theme-design'),
+      modes: [...panel.querySelectorAll('[data-theme-choice][aria-pressed="true"]')].map((el) => el.getAttribute('data-theme-choice')),
+      designs: [...panel.querySelectorAll('[data-theme-design][aria-pressed="true"]')].map((el) => el.getAttribute('data-theme-design')),
+    };
+  });
+}
+await pagePanel.locator('[data-theme-design="alizedezign"]').click();
+await page.waitForTimeout(50);
+let d = await designState();
+ok('design: applied', d.name==='alizedezign' && d.stored==='alizedezign');
+ok('design: no appearance mode selected', d.modes.length===0);
+ok('design: exactly one design selected', d.designs.length===1 && d.designs[0]==='alizedezign');
+
+await page.reload({waitUntil:'networkidle'});
+await page.waitForTimeout(100);
+d = await designState();
+ok('design: persisted after reload', d.name==='alizedezign' && d.stored==='alizedezign');
+ok('design reload: no appearance mode selected', d.modes.length===0);
+
+// Choosing an appearance mode leaves the design again
+await pagePanel.locator('[data-theme-choice="system"]').click();
+await page.waitForTimeout(50);
+d = await designState();
+const systemPressed = await pagePanel.locator('[data-theme-choice="system"]').getAttribute('aria-pressed');
+ok('design: cleared by appearance choice', d.name==='' && d.stored===null);
+ok('design: appearance choice selected again', systemPressed==='true');
+
 // Contrast on
 const contrastToggle = pagePanel.locator('[data-contrast-toggle]');
 await contrastToggle.check({force:false});
@@ -157,6 +190,16 @@ ok('reload2: dark', s.themeMode==='dark' && s.darkClass===true && s.lsTheme==='d
 ok('reload2: contrast', s.contrastClass===true && s.lsContrast==='high');
 ok('reload2: motion', s.reduceMotionClass===true && s.lsMotion==='reduce');
 ok('reload2: text 115', s.textSizePercent==='115' && s.lsText==='115' && s.fontSize==='20.7px');
+
+// Design gallery layout: 3 columns on desktop, 2 on mobile
+const galleryColumns = async () => pagePanel.locator('.theme-gallery').evaluate((el) =>
+  getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length
+);
+ok('gallery: 3 columns', await galleryColumns()===3);
+await page.setViewportSize({width:390,height:844});
+await page.waitForTimeout(100);
+ok('gallery: 2 columns on mobile', await galleryColumns()===2);
+await page.setViewportSize({width:1280,height:900});
 
 await browser.close();
 server.close();

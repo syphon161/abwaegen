@@ -75,9 +75,12 @@ function preferredMotionReduced() {
 }
 
 function syncSettingsControls(state) {
+  // A named design replaces the standard light/system/dark choice, so the two
+  // groups never look selected at the same time.
+  const hasDesign = !!state.design;
   document.querySelectorAll('[data-theme-choice]').forEach((el) => {
     const value = el.getAttribute('data-theme-choice');
-    const active = value === state.theme;
+    const active = !hasDesign && value === state.theme;
     el.classList.toggle('is-active', active);
     el.setAttribute('aria-pressed', String(active));
   });
@@ -220,7 +223,9 @@ document.addEventListener('click', (e) => {
     const next = normalizeTheme(themeBtn.getAttribute('data-theme-choice')) || 'system';
     writeStorage(THEME_KEY, next);
     writeStorage(THEME_KEY_LEGACY, next);
-    applyTheme(next, preferredDesign());
+    // Choosing light/system/dark leaves the extra design again.
+    removeStorage(DESIGN_KEY);
+    applyTheme(next, '');
     return;
   }
 

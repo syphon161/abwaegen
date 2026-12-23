@@ -1232,15 +1232,20 @@ html,body{overflow-x:clip}
 .action-primary:disabled{opacity:.5;cursor:default;transform:none}
 .action-primary svg{flex:none}
 
-/* Theme gallery in the settings panel */
-.theme-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px;margin-top:8px}
-.theme-swatch{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-bg);color:var(--color-text);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+/* Theme gallery in the settings panel: 3x2 tiles (2 columns on mobile) */
+.theme-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.theme-swatch{appearance:none;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-bg);color:var(--color-text);font:inherit;font-size:.84rem;font-weight:600;text-align:left;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
 .theme-swatch:hover{background:var(--color-bg-muted);border-color:color-mix(in srgb,var(--color-primary) 25%,var(--color-border))}
 .theme-swatch[aria-pressed="true"]{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 7%,var(--color-bg));box-shadow:inset 0 0 0 1px var(--color-primary)}
 .theme-swatch:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-.theme-swatch-preview{display:flex;gap:4px}
-.theme-swatch-dot{width:16px;height:16px;border-radius:999px;border:1px solid rgba(0,0,0,.18)}
-.theme-swatch-name{line-height:1.2}
+.theme-swatch:focus:not(:focus-visible){outline:none}
+.theme-swatch-preview{display:flex;width:100%;height:36px;border-radius:10px;overflow:hidden;border:1px solid color-mix(in srgb,var(--color-text) 16%,transparent)}
+.theme-swatch-dot{flex:1 1 0;height:100%;min-width:0}
+.theme-swatch-name{line-height:1.25;overflow-wrap:anywhere}
+
+@media (max-width:560px){
+  .theme-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 .badge.danger{color:color-mix(in srgb,#b3261e 72%,var(--color-text));border-color:color-mix(in srgb,#b3261e 42%,var(--color-border));background:color-mix(in srgb,#b3261e 7%,transparent)}
 .compass-result-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
