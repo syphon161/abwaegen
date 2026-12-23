@@ -1,0 +1,652 @@
+﻿---
+import "../styles.css";
+import Icon from "../components/Icon.astro";
+import CiteButton from "../components/CiteButton.astro";
+import SettingsPanel from "../components/SettingsPanel.astro";
+import BrandLockup from "../components/BrandLockup.astro";
+import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState } from "../lib/locale-routes.mjs";
+import i18nStatus from "../data/i18n-status.json";
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+  lang?: "de" | "en" | "fr" | "tr" | "es" | "it" | "pl" | "pt";
+  altDe?: string;
+  altEn?: string;
+  altFr?: string;
+  altTr?: string;
+  altEs?: string;
+  altIt?: string;
+  altPl?: string;
+  altPt?: string;
+  canonical?: string;
+  noindex?: boolean;
+  image?: string;
+}
+const {
+  title,
+  description = "Politik verstehen. Selbst entscheiden. UnabhÃ¤ngige politische Informationen mit Quellen.",
+  active = "",
+  lang = "de",
+  altDe,
+  altEn,
+  altFr,
+  altTr,
+  altEs,
+  altIt,
+  altPl,
+  altPt,
+  canonical,
+  noindex = false,
+  image = "/og.png",
+} = Astro.props;
+
+
+// Absolute URLs for canonical, hreflang and social previews.
+const site = Astro.site ?? new URL("https://abwaegen.syphon161.workers.dev");
+const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
+const ogSlug = (Astro.url.pathname.replace(/\/$/, '') || '/home').replace(/^\//,'').replace(/[^a-zA-Z0-9-]/g,'-') || 'home';
+const ogImage = image !== "/og.png" ? new URL(image, site) : new URL(`/og/${ogSlug}.png`, site);
+const absolute = (p: string) => new URL(p, site).href;
+const localeMap = { de: "de_DE", en: "en_GB", fr: "fr_FR", tr: "tr_TR", es: "es_ES", it: "it_IT", pl: "pl_PL" } as const;
+const locales = ["de","en","fr","tr","es","it","pl"] as const;
+type Locale = typeof locales[number];
+const localeNames: Record<Locale,string> = { de: "Deutsch", en: "English", fr: "FranÃ§ais", tr: "TÃ¼rkÃ§e", es: "EspaÃ±ol", it: "Italiano", pl: "Polski" };
+
+const copy = {
+  de: {
+    skip: "Zum Inhalt springen",
+    trust: "NeutralitÃ¤t prÃ¼fen", theme: "Darstellung", navLabel: "Hauptnavigation",
+    tagline: "OHNE WERBUNG - OHNE TRACKING",
+    footerLine: "Ein unabhÃ¤ngiges Informationsprojekt.<br>Erst abwÃ¤gen, dann wÃ¤hlen.",
+    info: "Informationen", status: "STAND: QUELLENBASIERT - WIRD LAUFEND AKTUALISIERT",
+    rules: "Regeln", method: "Methodik", sources: "Quellen", corrections: "Korrekturen",
+    privacy: "Datenschutz", imprint: "Impressum", accessibility: "Barrierefreiheit",
+    ai: "KI-Transparenz", settings: "Einstellungen", langLabel: "Sprache", home:"/",
+    nav: [["/brief/","brief","Brief"],["/wahlen/","wahlen","Wahlen"],["/parteien/","parteien","Parteien"],["/argumente/","argumente","Argumente"],["/wahlkompass/","wahlkompass","Wahlkompass"]],
+    moreLabel: "Mehr", close: "SchlieÃŸen",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","Aussagen"],["/vergleich/","vergleich","Vergleich"],["/politik-check/","politikcheck","Politik-Check"],["/profil/","profil","Profil"],["/versprechen/","versprechen","Versprechen"],["/umfragen/","umfragen","Umfragen"],["/glossar/","glossar","Glossar"],["/quellen/","quellen","Quellen"]],
+    groups: [{label:"Entdecken", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"Mitmachen", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Nachschlagen", items:["versprechen","umfragen","glossar","quellen"]},{label:"Transparenz", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"Mitmachen", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Nachschlagen", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Kurze Aussagen wischen â€“ zustimmen, ablehnen, Ã¼berspringen.", aussagen:"Belegte Zitate lesen, einordnen und den Faktencheck sehen.", vergleich:"Parteien im gleichen Raster gegenÃ¼berstellen.", politikcheck:"Themen prÃ¼fen, Quellen lesen, selbst urteilen.", profil:"Deine Ergebnisse aus Wahlkompass, Swiper und Aussagen-Check â€“ bleibt im Browser.", versprechen:"Wahl- und Koalitionsversprechen mit Status und Beleg.", umfragen:"Sonntagsfrage und Umfragen mit Quelle und Datum.", glossar:"Politische Begriffe kurz und verstÃ¤ndlich erklÃ¤rt.", quellen:"Die Quellenbibliothek â€“ durchsuchbar und mit Abrufdatum." },
+    trustPopoverTitle: "UnabhÃ¤ngig",
+    trustPopoverText: "Ohne Werbung Â· Ohne Tracking Â· Open Source",
+    trustPopoverLink: "Regeln lesen",
+    paths: {rules:"/regeln/",method:"/methodik/",glossary:"/glossar/",sources:"/quellen/",blacklist:"/quellen-blacklist/",profiles:"/quellen-profile/",corrections:"/korrekturen/",privacy:"/datenschutz/",imprint:"/impressum/",accessibility:"/barrierefreiheit/",settings:"/einstellungen/",ai:"/ki-transparenz/",neutrality:"/neutralitaet/"}
+  },
+  en: {
+    skip: "Skip to content",
+    trust: "Check neutrality", theme: "Theme", navLabel: "Main navigation",
+    tagline: "NO ADS - NO TRACKING",
+    footerLine: "An independent information project.<br>Weigh first. Then vote.",
+    info: "Information", status: "STATUS: SOURCE-BASED - UPDATED CONTINUOUSLY",
+    rules: "Rules", method: "Method", sources: "Sources", corrections: "Corrections",
+    privacy: "Privacy", imprint: "Imprint", accessibility: "Accessibility",
+    ai: "AI transparency", settings: "Settings", langLabel: "Language", home:"/en/",
+    nav: [["/en/brief/","brief","Brief"],["/en/elections/","wahlen","Elections"],["/en/parties/","parteien","Parties"],["/en/arguments/","argumente","Arguments"],["/en/compass/","wahlkompass","Compass"]],
+    moreLabel: "More", close: "Close",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","Statements"],["/vergleich/","vergleich","Compare"],["/en/politik-check/","politikcheck","Policy check"],["/profil/","profil","Profile"],["/versprechen/","versprechen","Promises"],["/umfragen/","umfragen","Polls"],["/en/glossary/","glossar","Glossary"],["/en/sources/","quellen","Sources"]],
+    groups: [{label:"Explore", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"Take part", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Look up", items:["versprechen","umfragen","glossar","quellen"]},{label:"Transparency", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"Take part", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Look up", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Swipe short statements â€“ agree, disagree, skip.", aussagen:"Read sourced quotes, place them, see the fact check.", vergleich:"Compare parties on the same grid.", politikcheck:"Check topics, read sources, judge for yourself.", profil:"Your results from compass, swiper and statement check â€“ kept in your browser.", versprechen:"Election and coalition promises with status and evidence.", umfragen:"Polling and the Sunday question with source and date.", glossar:"Political terms explained briefly and clearly.", quellen:"The source library â€“ searchable, with access dates." },
+    trustPopoverTitle: "Independent",
+    trustPopoverText: "No ads Â· No tracking Â· Open source",
+    trustPopoverLink: "Read the rules",
+    paths: {rules:"/en/rules/",method:"/en/method/",glossary:"/en/glossary/",sources:"/en/sources/",blacklist:"/en/source-blacklist/",profiles:"/en/source-profiles/",corrections:"/en/corrections/",privacy:"/en/privacy/",imprint:"/en/imprint/",accessibility:"/en/accessibility/",settings:"/en/settings/",ai:"/en/ai-transparency/",neutrality:"/en/neutrality/"}
+  },
+  fr: {
+    skip: "Aller au contenu",
+    trust: "VÃ©rifier la neutralitÃ©", theme: "Affichage", navLabel: "Navigation principale",
+    tagline: "SANS PUB - SANS TRAÃ‡AGE",
+    footerLine: "Un projet d'information indÃ©pendant.<br>D'abord peser. Puis voter.",
+    info: "Informations", status: "Ã‰TAT : BASÃ‰ SUR LES SOURCES - MIS Ã€ JOUR EN CONTINU",
+    rules: "RÃ¨gles", method: "MÃ©thode", sources: "Sources", corrections: "Corrections",
+    privacy: "ConfidentialitÃ©", imprint: "Mentions lÃ©gales", accessibility: "AccessibilitÃ©",
+    ai: "Transparence IA", settings: "ParamÃ¨tres", langLabel: "Langue", home:"/fr/",
+    nav: [["/fr/brief/","brief","Brief"],["/fr/elections/","wahlen","Ã‰lections"],["/fr/parties/","parteien","Partis"],["/fr/arguments/","argumente","Arguments"],["/fr/compass/","wahlkompass","Boussole"]],
+    moreLabel: "Plus", close: "Fermer",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","DÃ©clarations"],["/vergleich/","vergleich","Comparaison"],["/fr/politik-check/","politikcheck","Politique-Check"],["/profil/","profil","Profil"],["/versprechen/","versprechen","Promesses"],["/umfragen/","umfragen","Sondages"],["/fr/glossary/","glossar","Glossaire"],["/fr/sources/","quellen","Sources"]],
+    groups: [{label:"DÃ©couvrir", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"Participer", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consulter", items:["versprechen","umfragen","glossar","quellen"]},{label:"Transparence", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"Participer", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consulter", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Balayez de courtes dÃ©clarations : dâ€™accord, pas dâ€™accord, passer.", aussagen:"Lire des citations sourcÃ©es, les situer, voir la vÃ©rification.", vergleich:"Comparer les partis sur la mÃªme grille.", politikcheck:"Examiner les thÃ¨mes, lire les sources, juger par soi-mÃªme.", profil:"Vos rÃ©sultats du compas, du swiper et du check des dÃ©clarations â€“ conservÃ©s dans le navigateur.", versprechen:"Promesses Ã©lectorales et de coalition : statut et preuves.", umfragen:"Sondages et question du dimanche avec source et date.", glossar:"Les termes politiques expliquÃ©s briÃ¨vement et clairement.", quellen:"La bibliothÃ¨que de sources â€“ consultable et datÃ©e." },
+    trustPopoverTitle: "IndÃ©pendant",
+    trustPopoverText: "Sans pub Â· Sans pistage Â· Open source",
+    trustPopoverLink: "Lire les rÃ¨gles",
+    paths: {rules:"/fr/rules/",method:"/fr/method/",glossary:"/fr/glossary/",sources:"/fr/sources/",blacklist:"/fr/source-blacklist/",profiles:"/fr/source-profiles/",corrections:"/fr/corrections/",privacy:"/fr/privacy/",imprint:"/fr/imprint/",accessibility:"/fr/accessibility/",settings:"/fr/settings/",ai:"/fr/ai-transparency/",neutrality:"/fr/neutrality/"}
+  },
+  tr: {
+    skip: "Ä°Ã§eriÄŸe atla",
+    trust: "TarafsÄ±zlÄ±ÄŸÄ± kontrol et", theme: "GÃ¶rÃ¼nÃ¼m", navLabel: "Ana gezinme",
+    tagline: "REKLAMSIZ - TAKÄ°PSÄ°Z",
+    footerLine: "BaÄŸÄ±msÄ±z bir bilgilendirme projesi.<br>Ã–nce tart. Sonra seÃ§.",
+    info: "Bilgiler", status: "DURUM: KAYNAK TEMELLÄ° - SÃœREKLÄ° GÃœNCELLENÄ°R",
+    rules: "Kurallar", method: "YÃ¶ntem", sources: "Kaynaklar", corrections: "DÃ¼zeltmeler",
+    privacy: "Gizlilik", imprint: "KÃ¼nye", accessibility: "EriÅŸilebilirlik",
+    ai: "Yapay zekÃ¢ ÅŸeffaflÄ±ÄŸÄ±", settings: "Ayarlar", langLabel: "Dil", home:"/tr/",
+    nav: [["/tr/brief/","brief","Brief"],["/tr/elections/","wahlen","SeÃ§imler"],["/tr/parties/","parteien","Partiler"],["/tr/arguments/","argumente","ArgÃ¼manlar"],["/tr/compass/","wahlkompass","Pusula"]],
+    moreLabel: "Daha fazla", close: "Kapat",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","AÃ§Ä±klamalar"],["/vergleich/","vergleich","KarÅŸÄ±laÅŸtÄ±rma"],["/tr/politik-check/","politikcheck","Politika kontrolÃ¼"],["/profil/","profil","Profil"],["/versprechen/","versprechen","SÃ¶zler"],["/umfragen/","umfragen","Anketler"],["/tr/glossary/","glossar","SÃ¶zlÃ¼k"],["/tr/sources/","quellen","Kaynaklar"]],
+    groups: [{label:"KeÅŸfet", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"KatÄ±l", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"BaÅŸvuru", items:["versprechen","umfragen","glossar","quellen"]},{label:"ÅžeffaflÄ±k", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"KatÄ±l", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"BaÅŸvuru", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"KÄ±sa ifadeleri kaydÄ±r â€“ katÄ±l, katÄ±lma, geÃ§.", aussagen:"KaynaklÄ± alÄ±ntÄ±larÄ± oku, konumlandÄ±r, doÄŸrulamayÄ± gÃ¶r.", vergleich:"Partileri aynÄ± Ã§erÃ§evede karÅŸÄ±laÅŸtÄ±r.", politikcheck:"KonularÄ± incele, kaynaklarÄ± oku, kendin karar ver.", profil:"Pusula, swiper ve aÃ§Ä±klama kontrolÃ¼nden sonuÃ§larÄ±n â€“ tarayÄ±cÄ±nda kalÄ±r.", versprechen:"SeÃ§im ve koalisyon sÃ¶zleri: durum ve kanÄ±tlarla.", umfragen:"Anketler ve pazar gÃ¼nÃ¼ sorusu â€“ kaynak ve tarihle.", glossar:"Siyasi kavramlar kÄ±sa ve anlaÅŸÄ±lÄ±r ÅŸekilde.", quellen:"Kaynak kÃ¼tÃ¼phanesi â€“ aranabilir ve eriÅŸim tarihli." },
+    trustPopoverTitle: "BaÄŸÄ±msÄ±z",
+    trustPopoverText: "ReklamsÄ±z Â· Takipsiz Â· AÃ§Ä±k kaynak",
+    trustPopoverLink: "KurallarÄ± oku",
+    paths: {rules:"/tr/rules/",method:"/tr/method/",glossary:"/tr/glossary/",sources:"/tr/sources/",blacklist:"/tr/source-blacklist/",profiles:"/tr/source-profiles/",corrections:"/tr/corrections/",privacy:"/tr/privacy/",imprint:"/tr/imprint/",accessibility:"/tr/accessibility/",settings:"/tr/settings/",ai:"/tr/ai-transparency/",neutrality:"/tr/neutrality/"}
+  },
+  es: {
+    skip: "Saltar al contenido",
+    trust: "Comprobar la neutralidad", theme: "Apariencia", navLabel: "NavegaciÃ³n principal",
+    tagline: "SIN PUBLICIDAD - SIN RASTREO",
+    footerLine: "Un proyecto informativo independiente.<br>Primero sopesar. Luego votar.",
+    info: "InformaciÃ³n", status: "ESTADO: BASADO EN FUENTES - ACTUALIZADO CONTINUAMENTE",
+    rules: "Reglas", method: "MÃ©todo", sources: "Fuentes", corrections: "Correcciones",
+    privacy: "Privacidad", imprint: "Aviso legal", accessibility: "Accesibilidad",
+    ai: "Transparencia de IA", settings: "Ajustes", langLabel: "Idioma", home:"/es/",
+    nav: [["/es/brief/","brief","Brief"],["/es/elections/","wahlen","Elecciones"],["/es/parties/","parteien","Partidos"],["/es/arguments/","argumente","Argumentos"],["/es/compass/","wahlkompass","BrÃºjula"]],
+    moreLabel: "MÃ¡s", close: "Cerrar",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","Declaraciones"],["/vergleich/","vergleich","Comparar"],["/es/politik-check/","politikcheck","Chequeo polÃ­tico"],["/profil/","profil","Perfil"],["/versprechen/","versprechen","Promesas"],["/umfragen/","umfragen","Encuestas"],["/es/glossary/","glossar","Glosario"],["/es/sources/","quellen","Fuentes"]],
+    groups: [{label:"Explorar", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"Participar", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consultar", items:["versprechen","umfragen","glossar","quellen"]},{label:"Transparencia", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"Participar", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consultar", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Desliza afirmaciones breves: de acuerdo, en desacuerdo, omitir.", aussagen:"Lee citas con fuente, ubÃ­calas y mira la verificaciÃ³n.", vergleich:"Compara partidos con la misma cuadrÃ­cula.", politikcheck:"Revisa temas, lee fuentes, decide por ti mismo.", profil:"Tus resultados de brÃºjula, swiper y chequeo de afirmaciones â€“ se quedan en el navegador.", versprechen:"Promesas electorales y de coaliciÃ³n con estado y pruebas.", umfragen:"Encuestas y la pregunta del domingo con fuente y fecha.", glossar:"TÃ©rminos polÃ­ticos explicados breve y claramente.", quellen:"La biblioteca de fuentes: consultable y con fecha de acceso." },
+    trustPopoverTitle: "Independiente",
+    trustPopoverText: "Sin publicidad Â· Sin rastreo Â· CÃ³digo abierto",
+    trustPopoverLink: "Leer las reglas",
+    paths: {rules:"/es/rules/",method:"/es/method/",glossary:"/es/glossary/",sources:"/es/sources/",blacklist:"/es/source-blacklist/",profiles:"/es/source-profiles/",corrections:"/es/corrections/",privacy:"/es/privacy/",imprint:"/es/imprint/",accessibility:"/es/accessibility/",settings:"/es/settings/",ai:"/es/ai-transparency/",neutrality:"/es/neutrality/"}
+  },
+  it: {
+    skip: "Vai al contenuto",
+    trust: "Verifica la neutralitÃ ", theme: "Aspetto", navLabel: "Navigazione principale",
+    tagline: "SENZA PUBBLICITÃ€ - SENZA TRACKING",
+    footerLine: "Un progetto informativo indipendente.<br>Prima valutare. Poi votare.",
+    info: "Informazioni", status: "STATO: BASATO SULLE FONTI - AGGIORNATO DI CONTINUO",
+    rules: "Regole", method: "Metodo", sources: "Fonti", corrections: "Correzioni",
+    privacy: "Privacy", imprint: "Note legali", accessibility: "AccessibilitÃ ",
+    ai: "Trasparenza IA", settings: "Impostazioni", langLabel: "Lingua", home:"/it/",
+    nav: [["/it/brief/","brief","Brief"],["/it/elections/","wahlen","Elezioni"],["/it/parties/","parteien","Partiti"],["/it/arguments/","argumente","Argomenti"],["/it/compass/","wahlkompass","Bussola"]],
+    moreLabel: "Altro", close: "Chiudi",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","Dichiarazioni"],["/vergleich/","vergleich","Confronto"],["/it/politik-check/","politikcheck","Politica-Check"],["/profil/","profil","Profilo"],["/versprechen/","versprechen","Promesse"],["/umfragen/","umfragen","Sondaggi"],["/it/glossary/","glossar","Glossario"],["/it/sources/","quellen","Fonti"]],
+    groups: [{label:"Esplora", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"Partecipa", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consultare", items:["versprechen","umfragen","glossar","quellen"]},{label:"Trasparenza", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"Partecipa", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consultare", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Scorri brevi affermazioni: dâ€™accordo, contrario, salta.", aussagen:"Leggi citazioni con fonti, collocale, vedi la verifica.", vergleich:"Confronta i partiti sulla stessa griglia.", politikcheck:"Esamina i temi, leggi le fonti, giudica da te.", profil:"I tuoi risultati da bussola, swiper e controllo affermazioni â€“ restano nel browser.", versprechen:"Promesse elettorali e di coalizione: stato e prove.", umfragen:"Sondaggi e domanda della domenica con fonte e data.", glossar:"Termini politici spiegati in breve e con chiarezza.", quellen:"La biblioteca delle fonti: consultabile e con data di accesso." },
+    trustPopoverTitle: "Indipendente",
+    trustPopoverText: "Senza pubblicitÃ  Â· Senza tracciamento Â· Open source",
+    trustPopoverLink: "Leggi le regole",
+    paths: {rules:"/it/rules/",method:"/it/method/",glossary:"/it/glossary/",sources:"/it/sources/",blacklist:"/it/source-blacklist/",profiles:"/it/source-profiles/",corrections:"/it/corrections/",privacy:"/it/privacy/",imprint:"/it/imprint/",accessibility:"/it/accessibility/",settings:"/it/settings/",ai:"/it/ai-transparency/",neutrality:"/it/neutrality/"}
+  },
+  pl: {
+    skip: "PrzejdÅº do treÅ›ci",
+    trust: "SprawdÅº neutralnoÅ›Ä‡", theme: "WyglÄ…d", navLabel: "Nawigacja gÅ‚Ã³wna",
+    tagline: "BEZ REKLAM - BEZ ÅšLEDZENIA",
+    footerLine: "NiezaleÅ¼ny projekt informacyjny.<br>Najpierw rozwaÅ¼. Potem wybierz.",
+    info: "Informacje", status: "STATUS: OPARTE NA Å¹RÃ“DÅACH - STALE AKTUALIZOWANE",
+    rules: "Zasady", method: "Metoda", sources: "Å¹rÃ³dÅ‚a", corrections: "Korekty",
+    privacy: "PrywatnoÅ›Ä‡", imprint: "Impressum", accessibility: "DostÄ™pnoÅ›Ä‡",
+    ai: "TransparentnoÅ›Ä‡ AI", settings: "Ustawienia", langLabel: "JÄ™zyk", home:"/pl/",
+    nav: [["/pl/brief/","brief","Brief"],["/pl/elections/","wahlen","Wybory"],["/pl/parties/","parteien","Partie"],["/pl/arguments/","argumente","Argumenty"],["/pl/compass/","wahlkompass","Kompas"]],
+    moreLabel: "WiÄ™cej", close: "Zamknij",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","Wypowiedzi"],["/vergleich/","vergleich","PorÃ³wnanie"],["/pl/politik-check/","politikcheck","Polityka-Check"],["/profil/","profil","Profil"],["/versprechen/","versprechen","Obietnice"],["/umfragen/","umfragen","SondaÅ¼e"],["/pl/glossary/","glossar","SÅ‚ownik"],["/pl/sources/","quellen","Å¹rÃ³dÅ‚a"]],
+    groups: [{label:"Odkrywaj", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"WeÅº udziaÅ‚", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"SprawdÅº", items:["versprechen","umfragen","glossar","quellen"]},{label:"TransparentnoÅ›Ä‡", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"WeÅº udziaÅ‚", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"SprawdÅº", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Przesuwaj krÃ³tkie wypowiedzi: zgoda, sprzeciw, pomiÅ„.", aussagen:"Czytaj cytaty ze ÅºrÃ³dÅ‚ami, oceniaj, zobacz weryfikacjÄ™.", vergleich:"PorÃ³wnuj partie w tej samej siatce.", politikcheck:"Sprawdzaj tematy, czytaj ÅºrÃ³dÅ‚a, decyduj sam.", profil:"Twoje wyniki z kompasu, swipera i kontroli wypowiedzi â€“ zostajÄ… w przeglÄ…darce.", versprechen:"Obietnice wyborcze i koalicyjne: status i dowody.", umfragen:"SondaÅ¼e i pytanie niedzielne ze ÅºrÃ³dÅ‚em i datÄ….", glossar:"PojÄ™cia polityczne wyjaÅ›nione krÃ³tko i jasno.", quellen:"Biblioteka ÅºrÃ³deÅ‚ â€“ przeszukiwalna, z datÄ… dostÄ™pu." },
+    trustPopoverTitle: "NiezaleÅ¼nie",
+    trustPopoverText: "Bez reklam Â· Bez Å›ledzenia Â· Open source",
+    trustPopoverLink: "Przeczytaj zasady",
+    paths: {rules:"/pl/rules/",method:"/pl/method/",glossary:"/pl/glossary/",sources:"/pl/sources/",blacklist:"/pl/source-blacklist/",profiles:"/pl/source-profiles/",corrections:"/pl/corrections/",privacy:"/pl/privacy/",imprint:"/pl/imprint/",accessibility:"/pl/accessibility/",settings:"/pl/settings/",ai:"/pl/ai-transparency/",neutrality:"/pl/neutrality/"}
+  },
+  pt: {
+    skip: "Saltar para o conteÃºdo",
+    trust: "Verificar neutralidade", theme: "Aspeto", navLabel: "NavegaÃ§Ã£o principal",
+    tagline: "SEM PUBLICIDADE - SEM RASTREAMENTO",
+    footerLine: "Um projeto de informaÃ§Ã£o independente.<br>Primeiro pesar. Depois votar.",
+    info: "InformaÃ§Ãµes", status: "ESTADO: BASEADO EM FONTES - ATUALIZADO CONTINUAMENTE",
+    rules: "Regras", method: "Metodologia", sources: "Fontes", corrections: "CorreÃ§Ãµes",
+    privacy: "Privacidade", imprint: "ImpressÃ£o", accessibility: "Acessibilidade",
+    ai: "TransparÃªncia de IA", settings: "DefiniÃ§Ãµes", langLabel: "Idioma", home:"/pt/",
+    nav: [["/pt/brief/","brief","Brief"],["/pt/elections/","wahlen","EleiÃ§Ãµes"],["/pt/parties/","parteien","Partidos"],["/pt/arguments/","argumente","Argumentos"],["/pt/compass/","wahlkompass","BÃºssola"]],
+    moreLabel: "Mais", close: "Fechar",
+    more: [["/swiper/","swiper","Swiper"],["/aussagen/","aussagen","DeclaraÃ§Ãµes"],["/vergleich/","vergleich","Comparar"],["/pt/politik-check/","politikcheck","PolÃ­tica-Check"],["/profil/","profil","Perfil"],["/versprechen/","versprechen","Promessas"],["/umfragen/","umfragen","Sondagens"],["/pt/glossary/","glossar","GlossÃ¡rio"],["/pt/sources/","quellen","Fontes"]],
+    groups: [{label:"Explorar", items:["brief","wahlen","parteien","argumente","wahlkompass"]},{label:"Participar", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consultar", items:["versprechen","umfragen","glossar","quellen"]},{label:"TransparÃªncia", items:["regeln","methodik","neutralitaet","korrekturen"]}],
+    moreGroups: [{label:"Participar", items:["swiper","aussagen","vergleich","politikcheck","profil"]},{label:"Consultar", items:["versprechen","umfragen","glossar","quellen"]}],
+    desc: { swiper:"Deslize afirmaÃ§Ãµes curtas: concordo, discordo, ignorar.", aussagen:"Leia citaÃ§Ãµes com fonte, enquadre-as e veja a verificaÃ§Ã£o.", vergleich:"Compare partidos na mesma grelha.", politikcheck:"Analise temas, leia fontes, decida por si.", profil:"Os seus resultados da bÃºssola, do swiper e da verificaÃ§Ã£o de afirmaÃ§Ãµes â€“ ficam no navegador.", versprechen:"Promessas eleitorais e de coligaÃ§Ã£o: estado e provas.", umfragen:"Sondagens e a pergunta de domingo com fonte e data.", glossar:"Termos polÃ­ticos explicados de forma breve e clara.", quellen:"A biblioteca de fontes â€“ pesquisÃ¡vel e com data de acesso." },
+    trustPopoverTitle: "Independente",
+    trustPopoverText: "Sem publicidade Â· Sem rastreamento Â· Open source",
+    trustPopoverLink: "Ler as regras",
+    paths: {rules:"/pt/rules/",method:"/pt/method/",glossary:"/pt/glossary/",sources:"/pt/sources/",blacklist:"/pt/source-blacklist/",profiles:"/pt/source-profiles/",corrections:"/pt/corrections/",privacy:"/pt/privacy/",imprint:"/pt/imprint/",accessibility:"/pt/accessibility/",settings:"/pt/settings/",ai:"/pt/ai-transparency/",neutrality:"/pt/neutrality/"}
+  }
+} as const;
+
+const t = copy[lang] || copy.de;
+const nav = t.nav.map(([href,id,label]) => ({href,id,label}));
+const moreNav = (t.more || []).map(([href,id,label]) => ({href,id,label}));
+const allNavItems = [...nav, ...moreNav];
+const extraNavItems = [
+  { href: t.paths.rules, id: "regeln", label: t.rules },
+  { href: t.paths.method, id: "methodik", label: t.method },
+  { href: t.paths.neutrality, id: "neutralitaet", label: (lang==="de"?"NeutralitÃ¤t prÃ¼fen":lang==="en"?"Check neutrality":lang==="fr"?"VÃ©rifier la neutralitÃ©":lang==="tr"?"TarafsÄ±zlÄ±ÄŸÄ± kontrol et":lang==="es"?"Comprobar neutralidad":lang==="it"?"Verifica neutralitÃ ":lang==="pt"?"Verificar neutralidade":"SprawdÅº neutralnoÅ›Ä‡") },
+  { href: t.paths.corrections, id: "korrekturen", label: t.corrections },
+];
+const navLabelById = new Map([...allNavItems, ...extraNavItems].map(i => [i.id, i]));
+const navGroups = (t.groups || []).map(g => ({ label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) }));
+const moreGroups = (t.moreGroups || []).map(g => ({ label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) }));
+const moreActive = moreNav.some(i => i.id === active);
+// Ein lokales Lucide-Set fÃ¼r alle NavigationseintrÃ¤ge (gleiche GrÃ¶ÃŸe und StrichstÃ¤rke Ã¼ber Icon.astro).
+const navIcon: Record<string,string> = { brief:"newspaper", wahlen:"vote", parteien:"users-round", argumente:"messages-square", wahlkompass:"compass" };
+const moreIcon: Record<string,string> = { swiper:"layers", aussagen:"quote", vergleich:"columns-2", politikcheck:"clipboard-check", profil:"circle-user-round", versprechen:"handshake", umfragen:"chart-line", glossar:"book-a", quellen:"library" };
+const itemIcon: Record<string,string> = { ...navIcon, ...moreIcon, regeln:"book-a", methodik:"compass", neutralitaet:"clipboard-check", korrekturen:"quote" };
+const moreDesc: Record<string,string> = t.desc || {};
+// Kurze Tab-Labels fÃ¼r die mobile Leiste, wenn der volle Name dort nicht passt.
+const tabShort: Record<string, Record<string,string>> = { de: { wahlkompass: "Kompass" } };
+
+const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
+const pageUrl = canonical || Astro.url.pathname;
+const current = normalize(pageUrl.split(/[?#]/)[0]);
+const localeTargets = getLocaleTargets(current).targets;
+const translationState = getPageTranslationState(current, lang);
+// Key fÃ¼r i18n-status.json: aktive Seite oder erster Pfadabschnitt
+const pageKey =
+  active ||
+  (current === "/"
+    ? "index"
+    : current
+        .replace(/^\/(en|fr|tr|es|it|pl|pt)(\/|$)/, "/")
+        .replace(/^\//, "")
+        .split("/")[0] || "index");
+// Show stale notice based on i18n status
+// "teilweise" or "nur Deutsch": notice that parts are only in German
+const pageStatus = i18nStatus[pageKey]?.[lang] || 'vollstÃ¤ndig';
+const showStaleNotice = lang !== "de" && (translationState.stale || pageStatus !== 'vollstÃ¤ndig');
+const staleNoticeTranslations = {
+  en: 'Parts of this page are only available in German. German is authoritative.',
+  fr: "Certaines parties de cette page ne sont disponibles qu'en allemand. L'allemand fait foi.",
+  tr: 'Bu sayfanÄ±n bazÄ± bÃ¶lÃ¼mleri yalnÄ±zca Almanca mevcuttur. Almanca belirleyicidir.',
+  es: 'Partes de esta pÃ¡gina solo estÃ¡n disponibles en alemÃ¡n. El alemÃ¡n es determinante.',
+  it: 'Alcune parti di questa pagina sono disponibili solo in tedesco. Il tedesco Ã¨ determinante.',
+  pl: 'CzÄ™Å›ci tej strony sÄ… dostÄ™pne tylko w jÄ™zyku niemieckim. Wersja niemiecka jest rozstrzygajÄ…ca.',
+  pt: 'Partes desta pÃ¡gina sÃ³ estÃ£o disponÃ­veis em alemÃ£o. O alemÃ£o Ã© determinante.'
+};
+const staleNoticeText = staleNoticeTranslations[lang] || staleNoticeTranslations.en;
+const languageChoices = ALL_LOCALES.map((code) => {
+  const status = i18nStatus[pageKey]?.[code] || 'vollstÃ¤ndig';
+  const label = LOCALE_LABELS[code];
+  const href = localeTargets[code];
+  return {
+    code,
+    label,
+    href,
+    status,
+    // When status is 'nur Deutsch', only show German flag or link to de version
+    // When status is 'teilweise', show with notice
+  };
+});
+// Determine URLs based on i18n status
+const getLocaleUrl = (code: string, altUrl?: string) => {
+  const status = i18nStatus[pageKey]?.[code] || 'vollstÃ¤ndig';
+  if (status === 'nur Deutsch') {
+    // Only link to German version; other languages fall back to German homepage
+    return altDe || localeTargets.de;
+  }
+  if (status === 'teilweise') {
+    // Link available, but show notice on the page
+    return altUrl || localeTargets[code];
+  }
+  // vollstÃ¤ndig - full translation available
+  return altUrl || localeTargets[code];
+};
+
+const deUrl = getLocaleUrl('de', altDe || localeTargets.de);
+const enUrl = getLocaleUrl('en', altEn || localeTargets.en);
+const frUrl = getLocaleUrl('fr', altFr || localeTargets.fr);
+const trUrl = getLocaleUrl('tr', altTr || localeTargets.tr);
+const esUrl = getLocaleUrl('es', altEs || localeTargets.es);
+const itUrl = getLocaleUrl('it', altIt || localeTargets.it);
+const plUrl = getLocaleUrl('pl', altPl || localeTargets.pl);
+const ptUrl = getLocaleUrl('pt', altPt || localeTargets.pt);
+const localeUrls: Record<Locale,string> = noindex
+  ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/',pt:'/pt/'}
+  : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl,pt:ptUrl};
+const homeLabel: Record<Locale,string> = {de:"Start",en:"Home",fr:"Accueil",tr:"Ana sayfa",es:"Inicio",it:"Home",pl:"Start"};
+const brandLabel: Record<Locale,string> = {de:"AbwÃ¤gen â€“ Startseite",en:"AbwÃ¤gen â€“ Home",fr:"AbwÃ¤gen â€“ Accueil",tr:"AbwÃ¤gen â€“ Ana sayfa",es:"AbwÃ¤gen â€“ Inicio",it:"AbwÃ¤gen â€“ Home",pl:"AbwÃ¤gen â€“ Strona gÅ‚Ã³wna",pt:"AbwÃ¤gen â€“ InÃ­cio"};
+const navLabels: Record<Locale, Record<string,string>> = {
+  de: {brief:"Daily Brief",wahlen:"Wahlen",parteien:"Parteien",argumente:"Argumente",wahlkompass:"Wahlkompass",neutrality:"NeutralitÃ¤t",rules:"Regeln",method:"Methodik",sources:"Quellen",corrections:"Korrekturen",imprint:"Impressum",privacy:"Datenschutz",accessibility:"Barrierefreiheit",ai:"KI-Transparenz",settings:"Einstellungen",about:"Ãœber AbwÃ¤gen",glossary:"Glossar",faq:"FAQ",learning:"Lernen",funding:"Finanzierung",education:"Bildung"},
+  en: {brief:"Daily Brief",wahlen:"Elections",parteien:"Parties",argumente:"Arguments",wahlkompass:"Compass",neutrality:"Neutrality",rules:"Rules",method:"Methodology",sources:"Sources",corrections:"Corrections",imprint:"Imprint",privacy:"Privacy",accessibility:"Accessibility",ai:"AI transparency",settings:"Settings",about:"About",glossary:"Glossary",faq:"FAQ",learning:"Learning",funding:"Funding",education:"Education"},
+  fr: {brief:"Brief quotidien",wahlen:"Ã‰lections",parteien:"Partis",argumente:"Arguments",wahlkompass:"Boussole",neutrality:"NeutralitÃ©",rules:"RÃ¨gles",method:"MÃ©thode",sources:"Sources",corrections:"Corrections",imprint:"Mentions lÃ©gales",privacy:"ConfidentialitÃ©",accessibility:"AccessibilitÃ©",ai:"Transparence IA",settings:"RÃ©glages",about:"Ã€ propos",glossary:"Glossaire",faq:"FAQ",learning:"Apprendre",funding:"Financement",education:"Ã‰ducation"},
+  tr: {brief:"GÃ¼nlÃ¼k Ã–zet",wahlen:"SeÃ§imler",parteien:"Partiler",argumente:"ArgÃ¼manlar",wahlkompass:"Pusula",neutrality:"TarafsÄ±zlÄ±k",rules:"Kurallar",method:"YÃ¶ntem",sources:"Kaynaklar",corrections:"DÃ¼zeltmeler",imprint:"KÃ¼nye",privacy:"Gizlilik",accessibility:"EriÅŸilebilirlik",ai:"YZ ÅŸeffaflÄ±ÄŸÄ±",settings:"Ayarlar",about:"HakkÄ±nda",glossary:"SÃ¶zlÃ¼k",faq:"SSS",learning:"Ã–ÄŸrenme",funding:"Finansman",education:"EÄŸitim"},
+  es: {brief:"Brief diario",wahlen:"Elecciones",parteien:"Partidos",argumente:"Argumentos",wahlkompass:"BrÃºjula",neutrality:"Neutralidad",rules:"Reglas",method:"MetodologÃ­a",sources:"Fuentes",corrections:"Correcciones",imprint:"Aviso legal",privacy:"Privacidad",accessibility:"Accesibilidad",ai:"Transparencia de IA",settings:"Ajustes",about:"Sobre",glossary:"Glosario",faq:"FAQ",learning:"Aprender",funding:"FinanciaciÃ³n",education:"EducaciÃ³n"},
+  it: {brief:"Brief quotidiano",wahlen:"Elezioni",parteien:"Partiti",argumente:"Argomenti",wahlkompass:"Bussola",neutrality:"NeutralitÃ ",rules:"Regole",method:"Metodo",sources:"Fonti",corrections:"Correzioni",imprint:"Note legali",privacy:"Privacy",accessibility:"AccessibilitÃ ",ai:"Trasparenza IA",settings:"Impostazioni",about:"Chi siamo",glossary:"Glossario",faq:"FAQ",learning:"Imparare",funding:"Finanziamento",education:"Educazione"},
+  pl: {brief:"Brief dzienny",wahlen:"Wybory",parteien:"Partie",argumente:"Argumenty",wahlkompass:"Kompas",neutrality:"NeutralnoÅ›Ä‡",rules:"Zasady",method:"Metoda",sources:"Å¹rÃ³dÅ‚a",corrections:"Korekty",imprint:"Impressum",privacy:"PrywatnoÅ›Ä‡",accessibility:"DostÄ™pnoÅ›Ä‡",ai:"TransparentnoÅ›Ä‡ AI",settings:"Ustawienia",about:"O projekcie",glossary:"SÅ‚ownik",faq:"FAQ",learning:"Nauka",funding:"Finansowanie",education:"Edukacja"},
+};
+const pathParts = current.replace(/^\/(en|fr|tr|es|it|pl|pt)\//,'/').replace(/^\/(en|fr|tr|es|it|pl|pt)$/,'/').replace(/\/$/,'').split('/').filter(Boolean);
+const homeUrl = absolute(t.home);
+const breadcrumbItems = [
+  { "@type":"ListItem", position: 1, name: homeLabel[lang] || "Home", item: homeUrl }
+];
+if (pathParts.length > 0) {
+  const sectionKey = active || (Object.entries(t.paths).find(([,v]) => v === current)?.[0]) || '';
+  const sectionLabel = (sectionKey && navLabels[lang]?.[sectionKey]) || title.replace(/\s*[â€“-]\s*AbwÃ¤gen\s*$/, '').trim() || pathParts[0];
+  const sectionUrl = absolute(current.endsWith('/') ? current : current + '/');
+  breadcrumbItems.push({ "@type":"ListItem", position: 2, name: sectionLabel, item: sectionUrl });
+}
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.origin}/#organization`,
+      name: "AbwÃ¤gen",
+      url: `${site.origin}/`,
+      logo: { "@type": "ImageObject", url: `${site.origin}/icons/icon-512.png`, width: 512, height: 512 },
+      sameAs: ["https://github.com/syphon161/abwaegen"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.origin}/#website`,
+      url: `${site.origin}/`,
+      name: "AbwÃ¤gen",
+      inLanguage: lang,
+      publisher: { "@id": `${site.origin}/#organization` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl.href}#webpage`,
+      url: canonicalUrl.href,
+      name: title,
+      description,
+      isPartOf: { "@id": `${site.origin}/#website` },
+      inLanguage: lang,
+      about: { "@id": `${site.origin}/#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalUrl.href}#breadcrumb`,
+      itemListElement: breadcrumbItems
+    }
+  ],
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content={description} />
+  <link rel="alternate" type="application/rss+xml" title="AbwÃ¤gen - Daily Brief (RSS)" href="/brief/feed.xml" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <script is:inline>
+    (() => {
+      try {
+        const mode = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
+        const design = localStorage.getItem('abwaegen-theme-design') || '';
+        const named = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
+        const legacy = named.includes(mode) ? mode : '';
+        const activeDesign = named.includes(design) ? design : legacy;
+        const dark = mode === 'light' ? false : mode === 'dark' ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (activeDesign) document.documentElement.dataset.themeName = activeDesign;
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        const m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', dark ? '#14181d' : '#f7f6f2');
+      } catch {}
+    })();
+  </script>
+  <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/feinschliff.css" />
+  {!noindex && (
+    <>
+      <link rel="alternate" hreflang="de" href={absolute(deUrl)} />
+      <link rel="alternate" hreflang="en" href={absolute(enUrl)} />
+      <link rel="alternate" hreflang="fr" href={absolute(frUrl)} />
+      <link rel="alternate" hreflang="tr" href={absolute(trUrl)} />
+      <link rel="alternate" hreflang="es" href={absolute(esUrl)} />
+      <link rel="alternate" hreflang="it" href={absolute(itUrl)} />
+      <link rel="alternate" hreflang="pl" href={absolute(plUrl)} />
+      <link rel="alternate" hreflang="pt" href={absolute(ptUrl)} />
+      <link rel="alternate" hreflang="x-default" href={absolute(deUrl)} />
+    </>
+  )}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AbwÃ¤gen" />
+  <meta property="og:locale" content={localeMap[lang]} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AbwÃ¤gen" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <title>{title}</title>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</head>
+<body id="top">
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class="site-top">
+  <header class="masthead">
+    <BrandLockup href={t.home} label={brandLabel[lang]} variant="header" />
+    <div class="mast-tools">
+      <div class="lang-menu-wrap trust-menu-wrap">
+        <button class="icon-btn trust-btn" id="trust-toggle" type="button" aria-label={t.trustPopoverTitle} aria-haspopup="menu" aria-expanded="false" aria-controls="trust-menu" title={t.trustPopoverTitle}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </button>
+        <div class="lang-menu trust-menu" id="trust-menu" aria-label={t.trustPopoverTitle} hidden>
+          <p class="menu-label">{t.trustPopoverTitle}</p>
+          <p class="trust-popover-text">{t.trustPopoverText}</p>
+          <a class="menu-link trust-popover-link" href={t.paths.rules}><Icon name="book-a" size={14} stroke={1.75} /><span>{t.trustPopoverLink}</span></a>
+          <a class="menu-link trust-popover-link subtle" href={t.paths.neutrality}>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>{t.trust}</span>
+          </a>
+        </div>
+      </div>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label={lang==='de'?'MenÃ¼ Ã¶ffnen':lang==='fr'?'Ouvrir le menu':lang==='tr'?'MenÃ¼yÃ¼ aÃ§':lang==='es'?'Abrir menÃº':lang==='it'?'Apri menu':lang==='pl'?'OtwÃ³rz menu':lang==='pt'?'Abrir menu':'Open menu'} aria-controls="primary-nav" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="icon-btn" id="search-toggle" type="button" aria-label={lang==='de'?'Suche Ã¶ffnen (Strg+K)':lang==='fr'?'Ouvrir la recherche (Ctrl+K)':lang==='tr'?'AramayÄ± aÃ§ (Ctrl+K)':lang==='es'?'Abrir bÃºsqueda (Ctrl+K)':lang==='it'?'Apri ricerca (Ctrl+K)':lang==='pl'?'OtwÃ³rz wyszukiwanie (Ctrl+K)':lang==='pt'?'Abrir pesquisa (Ctrl+K)':'Open search (Ctrl+K)'} aria-haspopup="dialog" aria-controls="search-dialog" title={lang==='de'?'Suche (Strg+K)':lang==='fr'?'Recherche (Ctrl+K)':lang==='tr'?'Arama (Ctrl+K)':lang==='es'?'BÃºsqueda (Ctrl+K)':lang==='it'?'Ricerca (Ctrl+K)':lang==='pl'?'Szukaj (Ctrl+K)':lang==='pt'?'Pesquisa (Ctrl+K)':'Search (Ctrl+K)'}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <div class="lang-menu-wrap">
+        <button class="icon-btn" id="settings-toggle" type="button" aria-label={t.settings} aria-haspopup="menu" aria-expanded="false" title={t.settings}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2 .01l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.2a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2 .01l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2-.01l.16.1a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.2a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2-.01l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <div class="lang-menu settings-menu settings-popover" id="settings-menu" aria-label={t.settings} hidden>
+          <div class="settings-popover-head">
+            <p class="menu-label settings-popover-title">{t.settings}</p>
+          </div>
+          <div class="settings-popover-body">
+            <SettingsPanel lang={lang} idPrefix="header" compact={true} path={current} />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="primary-nav" id="primary-nav" aria-label={t.navLabel}>
+    <div class="nav-primary">
+      {nav.map((item) => (
+        <a class:list={["nav-pill", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+          <Icon name={navIcon[item.id]} size={16} stroke={1.75} class="nav-icon" />
+          <span class="nav-label">{item.label}</span>
+        </a>
+      ))}
+      <button class:list={["nav-pill","nav-more-btn",{"is-active": moreActive}]} id="more-toggle" type="button" aria-expanded="false" aria-controls="more-menu" aria-current={moreActive ? "true" : undefined}>
+        <Icon name="layout-grid" size={16} stroke={1.75} class="nav-icon" />
+        <span class="nav-label">{t.moreLabel || "Mehr"}</span>
+        <Icon name="chevron-down" size={14} stroke={1.75} class="nav-caret" />
+      </button>
+    </div>
+
+    <div class="mobile-nav-sheet" aria-label={t.navLabel}>
+      {navGroups.map((group) => (
+        <div class="mobile-nav-group">
+          <p class="mobile-nav-group-label">{group.label}</p>
+          {group.items.map((item) => (
+            <a class:list={["mobile-nav-item", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+              <Icon name={itemIcon[item.id] || "layers"} size={18} stroke={1.75} class="nav-icon" />
+              <span class="nav-label">{item.label}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </nav>
+  <div class="more-backdrop" id="more-backdrop" hidden></div>
+  <div class="lang-menu more-menu" id="more-menu" role="region" aria-labelledby="more-menu-title" hidden>
+    <div class="more-menu-head">
+      <p class="more-menu-title" id="more-menu-title">{t.moreLabel || "Mehr"}</p>
+      <button class="icon-btn more-menu-close" id="more-menu-close" type="button" aria-label={t.close || "SchlieÃŸen"}>
+        <Icon name="x" size={18} stroke={1.75} />
+      </button>
+    </div>
+    <div class="more-menu-groups">
+      {moreGroups.map((group, gi) => (
+        <div class="more-group">
+          <p class="more-group-label" id={`more-group-${gi}`}>{group.label}</p>
+          <div class="more-group-list" aria-labelledby={`more-group-${gi}`}>
+            {group.items.map((item) => (
+              <a class:list={["more-menu-item", { "is-featured": item.id === "swiper" }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+                <span class="more-item-icon" aria-hidden="true"><Icon name={moreIcon[item.id] || "layers"} size={18} stroke={1.75} /></span>
+                <span class="more-item-text">
+                  <span class="more-item-name">{item.label}</span>
+                  {moreDesc[item.id] && <span class="more-item-desc">{moreDesc[item.id]}</span>}
+                </span>
+                {item.id === "swiper" && <Icon name="arrow-right" size={16} stroke={1.75} class="more-item-arrow" />}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  </div>
+  <main id="main" tabindex="-1">
+    {breadcrumbItems.length > 1 && (
+      <nav class="breadcrumbs" aria-label={lang==='de' ? 'Brotkrumen' : lang==='fr' ? "Fil d'Ariane" : lang==='tr' ? 'Gezinti yolu' : lang==='es' ? 'Migas de pan' : lang==='it' ? 'Percorso' : lang==='pl' ? 'Okruszki' : 'Breadcrumb'}>
+        <ol class="breadcrumbs-list">
+          {breadcrumbItems.map((item, i) => {
+            const href = new URL(item.item).pathname;
+            const isLast = i === breadcrumbItems.length - 1;
+            return (
+              <li class="breadcrumbs-item">
+                {isLast ? <span aria-current="page">{item.name}</span> : <a href={href}>{i === 0 && <Icon name="house" size={14} stroke={1.75} class="breadcrumb-icon" />}{item.name}</a>}
+                {!isLast && <span class="breadcrumbs-sep" aria-hidden="true">/</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    )}
+    {showStaleNotice && (
+      <div class="stale-notice-wrap">
+        <div class="notice stale-notice" role="note">
+          <span lang="de">Teile dieser Seite sind nur auf Deutsch verfÃ¼gbar. Deutsch ist maÃŸgeblich.</span>
+          <span lang={lang}> ({staleNoticeText})</span>
+        </div>
+      </div>
+    )}
+    <slot />
+  </main>
+  <nav class="mobile-tabbar" aria-label={t.navLabel}>
+    {nav.map((item) => (
+      <a class="mobile-tab" href={item.href} aria-current={active === item.id ? "page" : undefined}>
+        <Icon name={navIcon[item.id]} size={20} stroke={1.75} class="tab-icon" />
+        <span class="tab-label">{tabShort[lang]?.[item.id] || item.label}</span>
+      </a>
+    ))}
+    <button class:list={["mobile-tab","mobile-tab-more",{"is-active": moreActive}]} id="more-toggle-mobile" type="button" aria-expanded="false" aria-controls="more-menu" aria-current={moreActive ? "true" : undefined}>
+      <Icon name="layout-grid" size={20} stroke={1.75} class="tab-icon" />
+      <span class="tab-label">{t.moreLabel || "Mehr"}</span>
+    </button>
+  </nav>
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
+        <p class="footer-mission">{lang==="de" ? "Politik verstehen. Selbst entscheiden. Mit Quellen, gleichen Regeln und Ã¶ffentlichen Korrekturen." : lang==="en" ? "Understand politics. Decide for yourself. With sources, equal rules, and public corrections." : lang==="fr" ? "Comprendre la politique. DÃ©cider soi-mÃªme. Avec sources, rÃ¨gles communes et corrections publiques." : lang==="tr" ? "Siyaseti anlayÄ±n. Kendiniz karar verin. Kaynaklar, eÅŸit kurallar ve aÃ§Ä±k dÃ¼zeltmelerle." : lang==="es" ? "Entender la polÃ­tica. Decidir por ti mismo. Con fuentes, reglas iguales y correcciones pÃºblicas." : lang==="it" ? "Capire la politica. Decidere da soli. Con fonti, regole uguali e correzioni pubbliche." : lang==="pt" ? "Entender a polÃ­tica. Decidir por si. Com fontes, regras iguais e correÃ§Ãµes pÃºblicas." : "ZrozumieÄ‡ politykÄ™. ZdecydowaÄ‡ samemu. Ze ÅºrÃ³dÅ‚ami, rÃ³wnymi zasadami i publicznymi korektami."}</p>
+        <p class="small muted" style="margin-top:10px;" set:html={t.footerLine} />
+        <p class="small muted footer-trustline">{lang==="de" ? "Ohne Werbung Â· Ohne Tracking Â· Open Source" : lang==="en" ? "No ads Â· No tracking Â· Open source" : lang==="fr" ? "Sans pub Â· Sans pistage Â· Open source" : lang==="tr" ? "ReklamsÄ±z Â· Takipsiz Â· AÃ§Ä±k kaynak" : lang==="es" ? "Sin publicidad Â· Sin rastreo Â· CÃ³digo abierto" : lang==="it" ? "Senza pubblicitÃ  Â· Senza tracciamento Â· Open source" : lang==="pt" ? "Sem publicidade Â· Sem rastreamento Â· Open source" : "Bez reklam Â· Bez Å›ledzenia Â· Open source"}</p>
+        <CiteButton lang={lang} title={title} />
+      </div>
+      <nav class="footer-cols" aria-label={t.info}>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Entdecken":lang==="en"?"Explore":lang==="fr"?"DÃ©couvrir":lang==="tr"?"KeÅŸfet":lang==="es"?"Explorar":lang==="it"?"Esplora":lang==="pt"?"Explorar":"Odkrywaj"}</p>
+          <a href={nav[0]?.href || t.home}>Brief</a>
+          <a href={nav[1]?.href || t.home}>{nav[1]?.label || "Wahlen"}</a>
+          <a href={nav[2]?.href || t.home}>{nav[2]?.label || "Parteien"}</a>
+          <a href={nav[3]?.href || t.home}>{nav[3]?.label || "Argumente"}</a>
+          <a href={nav[4]?.href || t.home}>{nav[4]?.label || "Wahlkompass"}</a>
+          <a href={nav[5]?.href || "/swiper/"}>Swiper</a>
+          <a href={lang==="de"?"/aussagen/":"/aussagen/"}>{lang==="de"?"Aussagen":lang==="en"?"Statements":lang==="fr"?"DÃ©clarations":lang==="tr"?"AÃ§Ä±klamalar":lang==="es"?"Declaraciones":lang==="it"?"Dichiarazioni":lang==="pt"?"DeclaraÃ§Ãµes":"Wypowiedzi"}</a>
+          <a href={lang==="de"?"/versprechen/":"/versprechen/"}>{lang==="de"?"Versprechen":lang==="en"?"Promises":lang==="fr"?"Promesses":lang==="tr"?"SÃ¶zler":lang==="es"?"Promesas":lang==="it"?"Promesse":lang==="pt"?"Promessas":"Obietnice"}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Mitmachen":lang==="en"?"Contribute":lang==="fr"?"Participer":lang==="tr"?"KatÄ±l":lang==="es"?"Participar":lang==="it"?"Partecipa":lang==="pt"?"Participar":"WspÃ³Å‚twÃ³rz"}</p>
+          <a href={lang==="de"?"/vergleich/":"/vergleich/"}>{lang==="de"?"Vergleich":lang==="en"?"Compare":lang==="fr"?"Comparaison":lang==="tr"?"KarÅŸÄ±laÅŸtÄ±rma":lang==="es"?"Comparar":lang==="it"?"Confronto":lang==="pt"?"Comparar":"PorÃ³wnanie"}</a>
+          <a href={lang==="de"?"/politik-check/":"/politik-check/"}>{lang==="de"?"Politik-Check":lang==="en"?"Politics check":lang==="fr"?"Politique-Check":lang==="tr"?"Politika kontrolÃ¼":lang==="es"?"Chequeo polÃ­tico":lang==="it"?"Politica-Check":lang==="pt"?"PolÃ­tica-Check":"Polityka-Check"}</a>
+          <a href={t.paths.settings}>{t.settings}</a>
+          <a href="https://github.com/syphon161/politix/issues/new/choose" target="_blank" rel="noopener noreferrer">{lang==="de"?"Feedback geben":lang==="en"?"Give feedback":lang==="fr"?"Donner un avis":lang==="tr"?"Geri bildirim ver":lang==="es"?"Enviar comentarios":lang==="it"?"Invia feedback":lang==="pt"?"Dar feedback":"PrzekaÅ¼ opiniÄ™"}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Transparenz":lang==="en"?"Transparency":lang==="fr"?"Transparence":lang==="tr"?"ÅžeffaflÄ±k":lang==="es"?"Transparencia":lang==="it"?"Trasparenza":lang==="pt"?"TransparÃªncia":"TransparentnoÅ›Ä‡"}</p>
+          <a href={t.paths.rules}>{t.rules}</a>
+          <a href={t.paths.method}>{t.method}</a>
+          <a href={t.paths.sources}>{t.sources}</a>
+          <a href={t.paths.neutrality}>{lang==="de"?"NeutralitÃ¤t prÃ¼fen":lang==="en"?"Check neutrality":lang==="fr"?"VÃ©rifier la neutralitÃ©":lang==="tr"?"TarafsÄ±zlÄ±ÄŸÄ± kontrol et":lang==="es"?"Comprobar neutralidad":lang==="it"?"Verifica neutralitÃ ":lang==="pt"?"Verificar neutralidade":"SprawdÅº neutralnoÅ›Ä‡"}</a>
+          <a href={t.paths.corrections}>{t.corrections}</a>
+          <a href={t.paths.ai}>{t.ai}</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">{lang==="de"?"Rechtliches":lang==="en"?"Legal":lang==="fr"?"LÃ©gal":lang==="tr"?"Hukuki":lang==="es"?"Legal":lang==="it"?"Legale":lang==="pt"?"Legal":"Prawne"}</p>
+          <a href={t.paths.privacy}>{t.privacy}</a>
+          <a href={t.paths.imprint}>{t.imprint}</a>
+          <a href={t.paths.accessibility}>{t.accessibility}</a>
+          <a href={lang==="de"?"/seitenuebersicht/":`/${lang}/site-overview/`}>{lang==="de"?"SeitenÃ¼bersicht":lang==="en"?"Site overview":lang==="fr"?"AperÃ§u du site":lang==="tr"?"Site genel bakÄ±ÅŸÄ±":lang==="es"?"Resumen del sitio":lang==="it"?"Panoramica del sito":lang==="pt"?"VisÃ£o geral do site":"PrzeglÄ…d strony"}</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <small>{t.status}</small>
+      <a class="back-to-top" href="#top"><Icon name="arrow-up" size={14} stroke={1.75} /><span>{lang==="de"?"Nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"YukarÄ± dÃ¶n":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pt"?"Voltar ao topo":"Do gÃ³ry"}</span></a>
+    </div>
+  </footer>
+  <dialog class="search-dialog" id="search-dialog" aria-label={lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'BÃºsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':lang==='pt'?'Pesquisa':'Search'}>
+    <div class="search-dialog-inner">
+      <div class="search-dialog-head">
+        <label class="search-label" for="search-input">{lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'BÃºsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':lang==='pt'?'Pesquisa':'Search'}</label>
+        <button type="button" class="icon-btn search-close" id="search-close" aria-label={lang==='de'?'SchlieÃŸen':lang==='fr'?'Fermer':lang==='tr'?'Kapat':lang==='es'?'Cerrar':lang==='it'?'Chiudi':lang==='pl'?'Zamknij':lang==='pt'?'Fechar':'Close'}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-input-wrap">
+        <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" class="search-input" type="search" placeholder={lang==='de'?'Thema, Partei, Begriff â€¦':lang==='fr'?'Sujet, parti, termeâ€¦':lang==='tr'?'Konu, parti, kavramâ€¦':lang==='es'?'Tema, partido, tÃ©rminoâ€¦':lang==='it'?'Tema, partito, termineâ€¦':lang==='pl'?'Temat, partia, pojÄ™cieâ€¦':lang==='pt'?'Tema, partido, termoâ€¦':'Topic, party, termâ€¦'} autocomplete="off" spellcheck="false" />
+        <kbd class="search-kbd" aria-hidden="true">Esc</kbd>
+      </div>
+      <p class="search-meta" id="search-meta" aria-live="polite"></p>
+      <ul class="search-results" id="search-results" role="listbox" aria-label={lang==='de'?'Suchergebnisse':lang==='fr'?'RÃ©sultats':lang==='tr'?'SonuÃ§lar':lang==='es'?'Resultados':lang==='it'?'Risultati':lang==='pl'?'Wyniki':lang==='pt'?'Resultados':'Results'}></ul>
+    </div>
+  </dialog>
+    <button type="button" class="back-to-top-fab" id="back-to-top-fab" aria-label={lang==="de"?"ZurÃ¼ck nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"YukarÄ± dÃ¶n":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"WrÃ³Ä‡ na gÃ³rÄ™"}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+    <span class="sr-only">{lang==="de"?"ZurÃ¼ck nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"YukarÄ± dÃ¶n":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"WrÃ³Ä‡ na gÃ³rÄ™"}</span>
+  </button>
+  <script>
+    import "../scripts/site.js";
+  </script>
+</body>
+</html>
+

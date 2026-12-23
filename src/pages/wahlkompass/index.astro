@@ -462,7 +462,7 @@ const payload = {
           <div class="compass-result-head">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">${pMark(s.id, s.name)}<div style="min-width:0;"><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
             <div class="compass-result-badges">
-              <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar'}</span>
+              <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${tooLittle ? 'Zu wenig Daten' : (s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar')}</span>
               ${tooLittle && s.compared>0 ? '<span class="badge danger">Zu wenige Daten für eine richtige Auswertung</span>' : ''}
             </div>
           </div>
@@ -500,7 +500,7 @@ const payload = {
         '',
         ...scores.map((s, i) => {
           const tooLittle = !hasEnoughCoverage(s, answeredCount);
-          return (i+1) + '. ' + s.name + ': ' + (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar') + (tooLittle ? ' – zu wenige Daten für eine richtige Auswertung' : '') + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
+          return (i+1) + '. ' + s.name + ': ' + (tooLittle ? 'zu wenig Daten' : (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar')) + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
         }),
         '',
         'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
