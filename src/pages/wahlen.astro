@@ -126,6 +126,8 @@ const wkFeatures = (wkMap.features || []).map((f) => {
     winner,
     zweitParty: topZweit ? canonParty(topZweit.party) : '',
     zweitPct: topZweit ? topZweit.pct : null,
+    cx: f.cx ?? null,
+    cy: f.cy ?? null,
     d: f.d,
   };
 });

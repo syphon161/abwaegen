@@ -92,9 +92,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
               aria-label={`${s.name}. Ergebnisse: Enter öffnet Details.`}
               aria-pressed="false"
               d={s.d}
-            >
-              <title>{s.name}</title>
-            </path>
+            />
           ))}
         </svg>
       </div>
@@ -116,6 +114,9 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
             <li>Klick: Datum, Wahlbeteiligung, Ergebnis und Quelle</li>
           </ul>
         </div>
+        <button type="button" class="icon-btn map-panel-close is-hidden" id="map-panel-close" aria-label="Panel schließen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <div id="map-panel-body" hidden>
@@ -145,6 +146,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
     const panelSub = root.querySelector('#map-panel-sub');
     const panelBody = root.querySelector('#map-panel-body');
     const panelHints = root.querySelector('#map-panel-hints');
+    const panelClose = root.querySelector('#map-panel-close');
     const electionEl = root.querySelector('#mp-election');
     const metaEl = root.querySelector('#mp-meta');
     const turnoutEl = root.querySelector('#mp-turnout');
@@ -234,16 +236,35 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       }
     }
 
+    function closePanel() {
+      active = null;
+      applyColors();
+      if (panelBody) panelBody.hidden = true;
+      if (panelHints) panelHints.hidden = false;
+      if (panelClose) panelClose.classList.add('is-hidden');
+      if (panelTitle) panelTitle.textContent = 'Bundesland wählen';
+      if (panelSub) panelSub.textContent = 'Klicke auf ein Bundesland in der Karte.';
+    }
+
     function openPanel(slug) {
       if (!bySlug[slug]) return;
+      if (active === slug) { closePanel(); return; }
       active = slug;
       applyColors();
       renderPanel();
       if (panelHints) panelHints.hidden = true;
+      if (panelClose) panelClose.classList.remove('is-hidden');
       if (window.matchMedia('(max-width: 980px)').matches) {
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
+
+    panelClose && panelClose.addEventListener('click', () => closePanel());
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      hideTooltip();
+      if (active) closePanel();
+    });
 
     paths.forEach((p) => {
       const slug = p.getAttribute('data-state');
@@ -252,7 +273,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       p.addEventListener('mouseleave', hideTooltip);
       p.addEventListener('focus', () => { const r = p.getBoundingClientRect(); const fr = frame.getBoundingClientRect(); showTooltip(bySlug[slug], { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); });
       p.addEventListener('blur', hideTooltip);
-      p.addEventListener('click', () => openPanel(slug));
+      p.addEventListener('click', () => { hideTooltip(); openPanel(slug); });
       p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(slug); } });
     });
 
