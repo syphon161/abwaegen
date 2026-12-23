@@ -121,12 +121,6 @@ const DEFINITIONS = [
     source: 'https://www.oedp.de/',
   },
   {
-    id: 'piraten',
-    color: '#FF820A',
-    aliases: ['Piraten', 'Piratenpartei Deutschland'],
-    source: 'https://www.piratenpartei.de/ · public/parteien/piraten.svg',
-  },
-  {
     id: 'die-heimat',
     color: '#D79E2A',
     aliases: ['Die Heimat', 'Die Heimat (vormals NPD)', 'NPD'],
