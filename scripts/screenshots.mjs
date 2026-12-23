@@ -1,5 +1,5 @@
 /**
- * Playwright Screenshot Script for politix
+ * Playwright Screenshot Script for Abwägen
  * Erstellt Vollseiten-Screenshots bei 390 und 1440 px in Light und Dark Mode.
  * 
  * Voraussetzung: npx playwright install chromium (einmalig)

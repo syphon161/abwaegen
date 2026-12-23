@@ -1,5 +1,5 @@
 /**
- * WCAG-Kontrast- und Seitencheck für politix
+ * WCAG-Kontrast- und Seitencheck für Abwägen
  *
  * - Liest die Farb-Tokens aus public/tokens.css (dem ausgelieferten Token-File),
  *   getrennt nach Theme-Blöcken (hell, dunkel, Hochkontrast, Hochkontrast + dunkel).
