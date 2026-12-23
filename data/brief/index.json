@@ -1,24 +1,24 @@
 {
   "meta": {
     "generatedAt": "2026-12-23",
-    "updatedAt": "2026-12-23T12:38:06.358Z",
+    "updatedAt": "2026-12-23T19:29:46.034Z",
     "latest": "2026-12-23",
-    "days": 5,
-    "rule": "Top-Meldung: Abstimmung/Gesetz vor Regierung vor Debatte vor Anfrage; bei Gleichstand neueste. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
+    "days": 13,
+    "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
       "date": "2026-12-23",
-      "count": 33,
+      "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-inland-gesellschaft-friseure-kostenlose-ha",
-        "title": "\"Barber Angels\" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen",
-        "category": "meldung",
-        "what": "\"Barber Angels\" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen. Die \"Barber Angels\" schneiden Bedürftigen kostenlos die Haare und schenken damit Würde und Selbstwert. Ihr Markenzeichen ist der Rocker-Look.",
+        "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
+        "title": "Bund überprüft Gesetz zum Schutz vor Kinderehen",
+        "category": "gesetz",
+        "what": "Bund überprüft Gesetz zum Schutz vor Kinderehen",
         "source": {
-          "label": "Tagesschau - Aktuelle Meldungen",
-          "url": "https://www.tagesschau.de/inland/gesellschaft/friseure-kostenlose-haarschnitte-barber-angels-100.html",
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247126",
           "date": "2026-12-23"
         }
       },
@@ -31,37 +31,173 @@
         "dropped": [],
         "top": [
           {
+            "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
+            "title": "Bund überprüft Gesetz zum Schutz vor Kinderehen",
+            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247126"
+          },
+          {
             "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
             "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
             "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398"
           },
           {
-            "id": "auto-www-bundesregierung-de-breg-de-aktuelles-abschaffung-bonpfli",
-            "title": "Digitale Belege statt Papierbons",
-            "url": "https://www.bundesregierung.de/breg-de/aktuelles/abschaffung-bonpflicht-2453568"
-          },
-          {
-            "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247122",
-            "title": "Einsatz von KI und Automatisierung in deutschen Unternehmen",
-            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247122"
+            "id": "auto-www-tagesschau-de-ausland-europa-eu-wiederaufbaufond-ungarn-",
+            "title": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder",
+            "url": "https://www.tagesschau.de/ausland/europa/eu-wiederaufbaufond-ungarn-100.html"
           }
         ],
-        "text": "Zoll kann stärker gegen Finanzkriminalität vorgehen · Digitale Belege statt Papierbons · Einsatz von KI und Automatisierung in deutschen Unternehmen"
+        "text": "Bund überprüft Gesetz zum Schutz vor Kinderehen · Zoll kann stärker gegen Finanzkriminalität vorgehen · Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder"
       }
     },
     {
       "date": "2026-12-22",
-      "count": 7,
+      "count": 6,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m",
-        "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
-        "category": "meldung",
-        "what": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?. Kanzler Merz und Innenminister Dobrindt stellen sich gegen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD. Wie es jetzt weitergehen könnte, welche Rolle die Länder spielen und wie belastbar die bisherigen Erkenntnisse sind.",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
+        "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
+        "category": "gesetz",
+        "what": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "source": {
-          "label": "Tagesschau - Aktuelle Meldungen",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
           "date": "2026-12-22"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-21",
+      "count": 8,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bezugsdauer-kurzarb",
+        "title": "Bezugsdauer wieder zwölf Monate",
+        "category": "gesetz",
+        "what": "Bezugsdauer wieder zwölf Monate",
+        "source": {
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/bezugsdauer-kurzarbeitergeld-2326616",
+          "date": "2026-12-21"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-20",
+      "count": 4,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-tagesschau-de-ausland-asien-proteste-im-libanon-worum-ge",
+        "title": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
+        "category": "regierung",
+        "what": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
+        "source": {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/asien/proteste-im-libanon-worum-geht-es-der-hisbollah-100.html",
+          "date": "2026-12-20"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-18",
+      "count": 8,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-regelalte",
+        "title": "Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "category": "abstimmung",
+        "what": "Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "source": {
+          "label": "Deutscher Bundestag – Aktuelle Themen",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+          "date": "2026-12-18"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-17",
+      "count": 8,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
+        "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "category": "gesetz",
+        "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "source": {
+          "label": "Bundesrat – Plenum kompakt",
+          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
+          "date": "2026-12-17"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-16",
+      "count": 4,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zukunftsprojekt-ddb",
+        "title": "Zukunftsprojekt „DDBnext“: Bund investiert vier Millionen Euro in KI für die Deutsche Digitale Bibliothek - Bundesminister Wildberger und Kulturstaatsminister Weimer stärken die digitale Souveränität",
+        "category": "regierung",
+        "what": "Zukunftsprojekt „DDBnext“: Bund investiert vier Millionen Euro in KI für die Deutsche Digitale Bibliothek - Bundesminister Wildberger und Kulturstaatsminister Weimer stärken die digitale Souveränität",
+        "source": {
+          "label": "Bundesregierung – Pressemitteilungen",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/zukunftsprojekt-ddbnext-bund-investiert-vier-millionen-euro-in-ki-fuer-die-deutsche-digitale-bibliothek-bundesminister-wildberger-und-kulturstaatsminister-weimer-staerken-die-digitale-souveraenitaet-2467188",
+          "date": "2026-12-16"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-15",
+      "count": 2,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-3-3-millionen-euro-",
+        "title": "3,3 Millionen Euro für das Palais Schaumburg – Staatsminister Weimer: „Wir schaffen ein ‚Haus der Kanzler‘ als Lern- und Erinnerungsort der Demokratie“",
+        "category": "abstimmung",
+        "what": "3,3 Millionen Euro für das Palais Schaumburg – Staatsminister Weimer: „Wir schaffen ein ‚Haus der Kanzler‘ als Lern- und Erinnerungsort der Demokratie“",
+        "source": {
+          "label": "Bundesregierung – Pressemitteilungen",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/3-3-millionen-euro-fuer-das-palais-schaumburg-staatsminister-weimer-wir-schaffen-ein-haus-der-kanzler-als-lern-und-erinnerungsort-der-demokratie--2466414",
+          "date": "2026-12-15"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-14",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-kulturbauten-initia",
+        "title": "Kulturbauten-Initiative: 16,7 Millionen Euro für Kulturbauten von nationaler Bedeutung – Staatsminister Weimer: „Zukunft braucht Herkunft. Wir investieren in die kulturellen Gehäuse unserer Identität“",
+        "category": "regierung",
+        "what": "Kulturbauten-Initiative: 16,7 Millionen Euro für Kulturbauten von nationaler Bedeutung – Staatsminister Weimer: „Zukunft braucht Herkunft. Wir investieren in die kulturellen Gehäuse unserer Identität“",
+        "source": {
+          "label": "Bundesregierung – Pressemitteilungen",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/kulturbauten-initiative-16-7-millionen-euro-fuer-kulturbauten-von-nationaler-bedeutung-staatsminister-weimer-zukunft-braucht-herkunft-wir-investieren-in-die-kulturellen-gehaeuse-unserer-identitaet--2466212",
+          "date": "2026-12-14"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-11",
+      "count": 5,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
+        "title": "Wochenzeitung „Das Parlament“: Demokratieforscher Hans Vorländer sieht in Wahl Siegmunds zweite Zeitenwende",
+        "category": "regierung",
+        "what": "Wochenzeitung „Das Parlament“: Demokratieforscher Hans Vorländer sieht in Wahl Siegmunds zweite Zeitenwende",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
+          "date": "2026-12-11"
         }
       },
       "summary": null

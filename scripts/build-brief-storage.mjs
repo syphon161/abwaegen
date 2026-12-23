@@ -11,6 +11,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { rankEntries, topEntries } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
@@ -20,20 +21,9 @@ const INDEX_PATH = path.join(DAY_DIR, 'index.json');
 const COMPAT_SRC = path.join(ROOT, 'src/data/brief.json');
 const SUMMARY_PATH = path.join(DAY_DIR, 'daily-summaries.json');
 
-const priority = { abstimmung: 0, gesetz: 1, regierung: 2, debatte: 3, 'kleine-anfrage': 4, meldung: 5 };
-
 function readJson(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }
 function writeJson(p,v){ fs.mkdirSync(path.dirname(p),{recursive:true}); fs.writeFileSync(p, JSON.stringify(v,null,2) + '\n', 'utf8'); }
 function isIsoDate(s){ return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
-
-function pickTop(items){
-  return items.slice().sort((a,b)=>{
-    const pa = priority[a.category] ?? 9;
-    const pb = priority[b.category] ?? 9;
-    if (pa !== pb) return pa - pb;
-    return String(b.date||'').localeCompare(String(a.date||''));
-  })[0] || null;
-}
 
 function condensedEntry(item){
   if(!item) return null;
@@ -87,7 +77,7 @@ async function main(){
   const prevUpdated = prev?.meta?.updatedAt || null;
   // Preserve real last-update timestamp unless explicitly refreshed (fetch job) or missing.
   const updatedAt = (process.env.BRIEF_UPDATED_NOW === '1') ? nowIso : (prevUpdated || (latest ? (latest + 'T18:00:00Z') : nowIso));
-  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung: Abstimmung/Gesetz vor Regierung vor Debatte vor Anfrage; bei Gleichstand neueste. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
+  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
   const compat = [];
 
   fs.mkdirSync(DAY_DIR, {recursive:true});
@@ -99,12 +89,8 @@ async function main(){
   }
 
   for(const date of dates){
-    const dayItems = byDate.get(date).slice().sort((a,b)=>{
-      const pa=priority[a.category]??9, pb=priority[b.category]??9;
-      if(pa!==pb) return pa-pb;
-      return 0;
-    });
-    const top = pickTop(dayItems);
+    const dayItems = rankEntries(byDate.get(date));
+    const top = topEntries(dayItems, 1)[0] || null;
     const dayTime = new Date(date+'T00:00:00Z').getTime();
     const full = dayTime >= cutoff;
     const storedItems = full ? dayItems : (top ? [condensedEntry(top)] : []);
