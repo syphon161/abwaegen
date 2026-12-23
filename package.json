@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "node scripts/validate-data.mjs && node scripts/check-ki-summaries.mjs && node scripts/report-neutrality.mjs && node scripts/check-election-dates.mjs && astro build && node scripts/generate-og-images.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-search-index.mjs && node scripts/generate-brief-rss.mjs && node scripts/check-external-links.mjs && node scripts/optimize-dist.mjs",
     "preview": "astro preview",
-    "test": "node scripts/validate-data.mjs && node scripts/check-encoding.mjs && node scripts/test-compass-score.mjs && node scripts/test-argument-check.mjs && node scripts/check-contrast.mjs && node scripts/check-locale-parity.mjs && node scripts/validate-sync.mjs",
+    "test": "node scripts/validate-data.mjs && node scripts/check-encoding.mjs && node scripts/test-compass-score.mjs && node scripts/test-argument-check.mjs && node scripts/test-brief-core.mjs && node scripts/check-worker-cron.mjs && node scripts/check-contrast.mjs && node scripts/check-locale-parity.mjs && node scripts/validate-sync.mjs",
     "audit:security": "node scripts/audit-security.mjs",
     "hooks:install": "node scripts/install-hooks.mjs",
     "lint:neutrality": "node scripts/lint-neutrality.mjs",
@@ -32,6 +32,8 @@
     "update:taten": "node scripts/update-taten.mjs",
     "check:encoding": "node scripts/check-encoding.mjs",
     "test:compass": "node scripts/test-compass-score.mjs",
+    "test:brief": "node scripts/test-brief-core.mjs",
+    "check:cron": "node scripts/check-worker-cron.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "check:contrast": "node scripts/check-contrast.mjs"
   },
