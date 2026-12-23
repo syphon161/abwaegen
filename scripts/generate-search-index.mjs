@@ -2,7 +2,13 @@ import fs from 'fs';
 import path from 'path';
 
 const root = process.cwd();
-const dist = path.join(root, 'dist');
+// Zielverzeichnis: standardmäßig dist/ (Produktionsbuild).
+// Für den Dev-Server schreibt `npm run dev` den Index vorab nach public/,
+// damit die Suche auch unter `astro dev` funktioniert.
+const outArgIndex = process.argv.indexOf('--out');
+const outDir = outArgIndex !== -1 && process.argv[outArgIndex + 1]
+  ? path.resolve(root, process.argv[outArgIndex + 1])
+  : path.join(root, 'dist');
 
 const langs = ['de','en','fr','tr','es','it','pl','pt'];
 const sectionPath = {
@@ -171,6 +177,6 @@ for (const e of entries) {
   deduped.push(e);
 }
 
-fs.mkdirSync(dist, { recursive: true });
-fs.writeFileSync(path.join(dist, 'search-index.json'), JSON.stringify(deduped), 'utf8');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'search-index.json'), JSON.stringify(deduped), 'utf8');
 console.log(`search-index: ${deduped.length} entries`);
