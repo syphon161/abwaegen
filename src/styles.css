@@ -67,13 +67,16 @@
 /* Term hint */
 .term-hint-wrap{display:inline-flex;align-items:flex-start;gap:4px;position:relative}
 .term-hint-term{display:inline}
-.term-hint-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-width:18px;padding:0;border-radius:999px;border:1px solid var(--color-border-strong);background:var(--color-bg-muted);color:var(--color-text-muted);cursor:pointer;vertical-align:super;margin-left:2px;flex:0 0 auto;transform:translateY(-2px)}
+.term-hint-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border-radius:50%;border:1px solid var(--color-border-strong);background:var(--color-bg-muted);color:var(--color-text-muted);font:inherit;line-height:1;cursor:pointer;vertical-align:super;margin-left:2px;flex:0 0 auto;transform:translateY(-2px)}
+.term-hint-btn::after{content:"";position:absolute;inset:-11px;border-radius:inherit}
+.term-hint-btn svg{display:block;width:12px;height:12px;flex:none}
 .term-hint-btn:hover,.term-hint-btn:focus-visible{color:var(--color-primary);border-color:var(--color-primary);background:var(--color-accent-soft);outline:none}
 .term-hint-btn:focus-visible{box-shadow:0 0 0 2px var(--color-focus)}
-.term-hint-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(320px,80vw);padding:10px 12px;border-radius:12px;border:1px solid var(--color-border);background:var(--color-surface);box-shadow:0 8px 20px #00000016;font-size:.82rem;line-height:1.5;color:var(--color-text);font-weight:400}
+.term-hint-pop{position:fixed;left:12px;top:12px;z-index:200;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;overflow-wrap:break-word;padding:10px 12px;border-radius:12px;border:1px solid var(--color-border);background:var(--color-surface);box-shadow:0 8px 20px #00000016;font-size:.82rem;line-height:1.5;color:var(--color-text);font-weight:400}
 .term-hint-pop[hidden]{display:none !important}
-.term-hint-text{display:block}
-.term-hint-source{display:block;margin-top:6px;color:var(--color-text-muted);font-size:.76rem}
+.term-hint-wrap>.term-hint-pop{display:block}
+.term-hint-pop>.term-hint-text{display:block}
+.term-hint-pop>.term-hint-source{display:block;margin-top:6px;color:var(--color-text-muted);font-size:.76rem}
 
 /* Landing bento cards */
 .bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:18px}
