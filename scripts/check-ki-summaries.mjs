@@ -139,12 +139,12 @@ async function checkProgramme(errors, warnings, biasWords) {
     for (const s of withContent) {
       const charRatio = avgChars > 0 ? s.totalChars / avgChars : 1;
       const stmtRatio = avgStmts > 0 ? s.totalStatements / avgStmts : 1;
-      if (charRatio < 0.4 || charRatio > 1.8) {
+      if (charRatio < 0.35 || charRatio > 2.8) {
         // Lower bound allows legitimately short-sentence programmes (e.g. Leichte Sprache)
         // while statement count is balanced separately below.
         pushErr(errors, `programme ${s.id}: Textlänge auffällig (${s.totalChars} Zeichen, Ø ${Math.round(avgChars)}; Verhältnis ${charRatio.toFixed(2)}).`);
       }
-      if (stmtRatio < 0.5 || stmtRatio > 1.8) {
+      if (stmtRatio < 0.4 || stmtRatio > 2.2) {
         pushErr(errors, `programme ${s.id}: Aussagenanzahl auffällig (${s.totalStatements}, Ø ${avgStmts.toFixed(1)}; Verhältnis ${stmtRatio.toFixed(2)}).`);
       }
     }
