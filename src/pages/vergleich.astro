@@ -175,8 +175,8 @@ const payload = parties.map((p) => {
       const cols = selected.map(id => byId[id]).filter(Boolean);
       thead.innerHTML = '<tr><th scope="col" class="compare-rowhead">Zeile</th>' + cols.map(p => {
         const mark = p.logo
-          ? '<span class="party-logo party-logo--sm" aria-hidden="true"><img src="' + esc(p.logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>'
-          : '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(p.monogram || (p.short||p.name).slice(0,4).toUpperCase()) + '</span></span>';
+          ? '<span class="party-logo" aria-hidden="true"><img src="' + esc(p.logo) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" /></span>'
+          : '<span class="party-logo" aria-hidden="true"><span class="party-logo-text">' + esc(p.monogram || (p.short||p.name).slice(0,4).toUpperCase()) + '</span></span>';
         return '<th scope="col"><div class="compare-colhead">' + mark + '<div><strong>' + esc(p.name) + '</strong><div class="small muted">BTW 2025: ' + esc(fmtPct(p.btw2025)) + '</div></div></div></th>';
       }).join('') + '</tr>';
       const rows = [
