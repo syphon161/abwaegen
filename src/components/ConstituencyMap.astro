@@ -4,7 +4,6 @@ import { PARTY_COLORS, PARTY_OUTLINES, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } fr
 
 interface Feature { nr: string; name: string; land: string; winner: string; zweitParty?: string; zweitPct?: number | null; cx?: number | null; cy?: number | null; d: string; }
 interface Zweit { party: string; pct: number; }
-interface WaffleRow { name: string; pct: number; count: number; color: string; outline: string; }
 interface Detail {
   nr: string; name: string; state: string; turnoutPct: number | null;
   winner: string; winnerHasMandate: boolean;
@@ -17,7 +16,6 @@ interface Props {
   id?: string;
   features: Feature[];
   details: Detail[];
-  waffle?: WaffleRow[];
   states: string[];
   viewBox: string;
   mapSource: string;
@@ -31,7 +29,6 @@ const {
   id = "wk",
   features = [],
   details = [],
-  waffle = [],
   states = [],
   viewBox,
   mapSource,
@@ -159,24 +156,6 @@ const hintSourceDate = "abgerufen 2026-12-19";
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      {waffle.length > 0 && (
-        <div class="map-panel-section" id={`${id}-panel-waffle`}>
-          <h4>Bundesweit 2025 · Zweitstimmen</h4>
-          <div class="waffle-wrap">
-            <div class="vote-waffle" role="img" aria-label={'Zweitstimmen bundesweit 2025: ' + waffle.map((w) => w.name + ' ' + w.pct.toFixed(1).replace('.', ',') + ' Prozent').join(', ')}>
-              {waffle.flatMap((w) => Array.from({ length: w.count }, () => (
-                <span class="vote-waffle-cell" style={`background:${w.color}${w.outline ? `;--party-outline:${w.outline}` : ''}`}></span>
-              )))}
-            </div>
-            <div class="waffle-legend">
-              {waffle.map((w) => (
-                <span><i class="dot" style={`background:${w.color}${w.outline ? `;--party-outline:${w.outline}` : ''}`}></i>{w.name}<b>{w.pct.toFixed(1).replace('.', ',')} %</b></span>
-              ))}
-            </div>
-          </div>
-          <p class="small muted" style="margin:10px 0 0 0;">100 Kästchen = 100 % · amtliches Endergebnis</p>
-        </div>
-      )}
       <div id={`${id}-panel-body`} hidden>
         <div class="map-panel-section">
           <h4>Erststimmen-Gewinner</h4>
@@ -222,7 +201,6 @@ const hintSourceDate = "abgerufen 2026-12-19";
     const panel = root.querySelector('#' + id + '-panel');
     const panelClose = root.querySelector('#' + id + '-panel-close');
     const panelHints = root.querySelector('#' + id + '-panel-hints');
-    const panelWaffle = root.querySelector('#' + id + '-panel-waffle');
     const modeBtns = Array.from(root.querySelectorAll('[data-wk-mode]'));
     const legendItems = Array.from(root.querySelectorAll('.legend-item[data-legend-mode]'));
     const modeNote = root.querySelector('#' + id + '-mode-note');
@@ -438,7 +416,6 @@ const hintSourceDate = "abgerufen 2026-12-19";
       panelBody.hidden = true;
       panel.classList.remove('is-open');
       if(panelHints) panelHints.hidden = false;
-      if(panelWaffle) panelWaffle.hidden = false;
       if(panelClose) panelClose.classList.add('is-hidden');
       panelTitle.textContent = 'Wahlkreis wählen';
       panelSub.textContent = 'Klicke auf einen Wahlkreis in der Karte oder filtere nach Bundesland.';
@@ -476,7 +453,6 @@ const hintSourceDate = "abgerufen 2026-12-19";
       panelBody.hidden = false;
       panel.classList.add('is-open');
       if(panelHints) panelHints.hidden = true;
-      if(panelWaffle) panelWaffle.hidden = true;
       if(panelClose) panelClose.classList.remove('is-hidden');
     }
 
