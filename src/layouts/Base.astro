@@ -4,6 +4,7 @@ import Icon from "../components/Icon.astro";
 import CiteButton from "../components/CiteButton.astro";
 import SettingsPanel from "../components/SettingsPanel.astro";
 import BrandLockup from "../components/BrandLockup.astro";
+import BalanceMark from "../components/BalanceMark.astro";
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState } from "../lib/locale-routes.mjs";
 import i18nStatus from "../data/i18n-status.json";
 
@@ -62,7 +63,7 @@ const copy = {
     footer: {
       mission: "Politik verstehen. Selbst entscheiden.",
       explore: "Entdecken", takePart: "Mitmachen", transparency: "Transparenz", legal: "Rechtliches",
-      overview: "Seitenübersicht", feedback: "Feedback geben",
+      overview: "Seitenübersicht", feedback: "Feedback geben", signoff: "Erst abwägen, dann wählen.",
     },
     info: "Informationen", status: "STAND: QUELLENBASIERT - WIRD LAUFEND AKTUALISIERT",
     rules: "Regeln", method: "Methodik", sources: "Quellen", corrections: "Korrekturen",
@@ -86,7 +87,7 @@ const copy = {
     footer: {
       mission: "Understand politics. Decide for yourself.",
       explore: "Explore", takePart: "Take part", transparency: "Transparency", legal: "Legal",
-      overview: "Site overview", feedback: "Give feedback",
+      overview: "Site overview", feedback: "Give feedback", signoff: "Weigh first. Then vote.",
     },
     info: "Information", status: "STATUS: SOURCE-BASED - UPDATED CONTINUOUSLY",
     rules: "Rules", method: "Method", sources: "Sources", corrections: "Corrections",
@@ -110,7 +111,7 @@ const copy = {
     footer: {
       mission: "Comprendre la politique. Décider soi-même.",
       explore: "Découvrir", takePart: "Participer", transparency: "Transparence", legal: "Légal",
-      overview: "Aperçu du site", feedback: "Donner un avis",
+      overview: "Aperçu du site", feedback: "Donner un avis", signoff: "D'abord peser. Puis voter.",
     },
     info: "Informations", status: "ÉTAT : BASÉ SUR LES SOURCES - MIS À JOUR EN CONTINU",
     rules: "Règles", method: "Méthode", sources: "Sources", corrections: "Corrections",
@@ -134,7 +135,7 @@ const copy = {
     footer: {
       mission: "Siyaseti anlayın. Kendiniz karar verin.",
       explore: "Keşfet", takePart: "Katıl", transparency: "Şeffaflık", legal: "Hukuki",
-      overview: "Site genel bakışı", feedback: "Geri bildirim ver",
+      overview: "Site genel bakışı", feedback: "Geri bildirim ver", signoff: "Önce tart. Sonra seç.",
     },
     info: "Bilgiler", status: "DURUM: KAYNAK TEMELLİ - SÜREKLİ GÜNCELLENİR",
     rules: "Kurallar", method: "Yöntem", sources: "Kaynaklar", corrections: "Düzeltmeler",
@@ -158,7 +159,7 @@ const copy = {
     footer: {
       mission: "Entender la política. Decidir por ti mismo.",
       explore: "Explorar", takePart: "Participar", transparency: "Transparencia", legal: "Legal",
-      overview: "Resumen del sitio", feedback: "Enviar comentarios",
+      overview: "Resumen del sitio", feedback: "Enviar comentarios", signoff: "Primero sopesar. Luego votar.",
     },
     info: "Información", status: "ESTADO: BASADO EN FUENTES - ACTUALIZADO CONTINUAMENTE",
     rules: "Reglas", method: "Método", sources: "Fuentes", corrections: "Correcciones",
@@ -182,7 +183,7 @@ const copy = {
     footer: {
       mission: "Capire la politica. Decidere da soli.",
       explore: "Esplora", takePart: "Partecipa", transparency: "Trasparenza", legal: "Legale",
-      overview: "Panoramica del sito", feedback: "Invia feedback",
+      overview: "Panoramica del sito", feedback: "Invia feedback", signoff: "Prima valutare. Poi votare.",
     },
     info: "Informazioni", status: "STATO: BASATO SULLE FONTI - AGGIORNATO DI CONTINUO",
     rules: "Regole", method: "Metodo", sources: "Fonti", corrections: "Correzioni",
@@ -206,7 +207,7 @@ const copy = {
     footer: {
       mission: "Zrozumieć politykę. Zdecydować samemu.",
       explore: "Odkrywaj", takePart: "Weź udział", transparency: "Transparentność", legal: "Prawne",
-      overview: "Przegląd strony", feedback: "Przekaż opinię",
+      overview: "Przegląd strony", feedback: "Przekaż opinię", signoff: "Najpierw rozważ. Potem wybierz.",
     },
     info: "Informacje", status: "STATUS: OPARTE NA ŹRÓDŁACH - STALE AKTUALIZOWANE",
     rules: "Zasady", method: "Metoda", sources: "Źródła", corrections: "Korekty",
@@ -230,7 +231,7 @@ const copy = {
     footer: {
       mission: "Entender a política. Decidir por si.",
       explore: "Explorar", takePart: "Participar", transparency: "Transparência", legal: "Legal",
-      overview: "Visão geral do site", feedback: "Dar feedback",
+      overview: "Visão geral do site", feedback: "Dar feedback", signoff: "Primeiro pesar. Depois votar.",
     },
     info: "Informações", status: "ESTADO: BASEADO EM FONTES - ATUALIZADO CONTINUAMENTE",
     rules: "Regras", method: "Metodologia", sources: "Fontes", corrections: "Correções",
@@ -644,11 +645,13 @@ const structuredData = {
     </button>
   </nav>
   <footer class="site-footer">
+    <BalanceMark class="footer-mark" />
     <div class="footer-top">
       <div class="footer-brand">
         <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
         <p class="footer-mission">{t.footer.mission}</p>
         <p class="footer-tagline">{t.tagline}</p>
+        <p class="footer-status"><span class="footer-status-dot" aria-hidden="true"></span>{t.status}</p>
       </div>
       <nav class="footer-cols" aria-label={t.info}>
         {footerColumns.map((column) => (
@@ -664,10 +667,8 @@ const structuredData = {
       </nav>
     </div>
     <div class="footer-bottom">
-      <p class="footer-meta">
-        <span class="footer-copyright">© {footerYear} Abwägen</span>
-        <span class="footer-status"><span class="footer-status-dot" aria-hidden="true"></span>{t.status}</span>
-      </p>
+      <p class="footer-copyright">© {footerYear} Abwägen</p>
+      <p class="footer-signoff">{t.footer.signoff}</p>
     </div>
   </footer>
   <dialog class="search-dialog" id="search-dialog" aria-label={lang==='de'?'Suche':lang==='fr'?'Recherche':lang==='tr'?'Arama':lang==='es'?'Búsqueda':lang==='it'?'Ricerca':lang==='pl'?'Szukaj':lang==='pt'?'Pesquisa':'Search'}>
