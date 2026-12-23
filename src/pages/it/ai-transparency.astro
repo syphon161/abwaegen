@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import programmeSummary from "../../../data/programme-zusammenfassung.json";
-const model = programmeSummary?.meta?.model || "@cf/meta/llama-3.1-8b-instruct";
+const model = programmeSummary?.meta?.model || "@cf/zai-org/glm-4.7-flash";
 const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
 <Base lang="it" title="Trasparenza IA - Abwägen" description="Come Abwägen usa l'IA: modelli, scopi, regole di controllo e segnalazione errori." altDe="/ki-transparenz/" altEn="/en/ai-transparency/">
@@ -17,7 +17,7 @@ const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 
     <h2>Quali modelli vengono usati</h2>
     <ul>
-      <li><strong>Daily Brief (riassunti):</strong> Cloudflare Workers AI Binding (<code>@cf/meta/llama-3.1-8b-instruct</code>) nel cron worker, se configurato. Fallback REST opzionale via Cloudflare Workers AI (stesso modello) solo con secret env. Senza IA, si usa un fallback estrattivo basato su regole (solo testo fonte).</li><li><strong>Riassunti dei programmi:</strong> script <code>scripts/summarize-programme.mjs</code> (modello predefinito: <code>@cf/meta/llama-3.1-8b-instruct</code>). Senza testo del programma/riferimento di pagina, non vengono inventate affermazioni; i temi sono segnati come "Non trattato".</li>
+      <li><strong>Daily Brief (riassunti):</strong> Cloudflare Workers AI Binding (<code>@cf/zai-org/glm-4.7-flash</code>) nel cron worker, se configurato. Fallback REST opzionale via Cloudflare Workers AI (stesso modello) solo con secret env. Senza IA, si usa un fallback estrattivo basato su regole (solo testo fonte).</li><li><strong>Riassunti dei programmi:</strong> script <code>scripts/summarize-programme.mjs</code> (modello predefinito: <code>@cf/zai-org/glm-4.7-flash</code>). Senza testo del programma/riferimento di pagina, non vengono inventate affermazioni; i temi sono segnati come "Non trattato".</li>
     </ul>
 
     <h2>Per cosa viene usata l'IA</h2>

@@ -2,13 +2,14 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const PROGRAM_DIR = path.join(ROOT, 'data', 'programme');
 const OUT_FILE = path.join(ROOT, 'data', 'programme-zusammenfassung.json');
 const PARTIES = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/parties.json'), 'utf8'));
 
-const MODEL_NAME = process.env.PROGRAM_SUMMARY_MODEL || '@cf/meta/llama-3.1-8b-instruct';
+const MODEL_NAME = process.env.PROGRAM_SUMMARY_MODEL || AI_MODEL;
 const GENERATED_AT = new Date().toISOString();
 const MAX_STATEMENTS_PER_TOPIC = 3;
 const MAX_CHARS_PER_STATEMENT = 220;
@@ -245,8 +246,9 @@ async function summarizeTopicWithAI(envAi, party, topic, chunks) {
     ],
     temperature: 0.1,
     max_tokens: 500,
+    ...AI_REQUEST_OPTIONS,
   });
-  const raw = typeof result?.response === 'string' ? result.response : JSON.stringify(result?.result ?? result);
+  const raw = extractAiText(result) || JSON.stringify(result?.result ?? result);
   const m = raw.match(/\[[\s\S]*\]/);
   if (!m) return null;
   try {

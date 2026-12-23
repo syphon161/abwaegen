@@ -12,7 +12,7 @@
  * - ARGUMENT_CHECK_ENABLED: "1" to enable /api/argument-check (default: off)
  */
 
-import { FEEDS, fetchFeed, summarizeItem } from './lib/brief-core.mjs';
+import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
 import { sanitizeInput, detectAbuse, findRelevantSources, buildPrompt, postValidateAnswer, refusalForAbuse, MAX_INPUT } from './lib/argument-check.mjs';
 import argumentTopicsData from './data/argument-themen.json';
 import sourcesData from './data/sources.json';
@@ -324,17 +324,16 @@ async function handleArgumentCheck(request, env) {
   const prompt = buildPrompt(sanitized.value, found);
   let answerText = '';
   try {
-    const result = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+    const result = await env.AI.run(AI_MODEL, {
       messages: [
         { role: 'system', content: prompt.system },
         { role: 'user', content: prompt.user }
       ],
       temperature: 0.1,
       max_tokens: 500,
+      ...AI_REQUEST_OPTIONS,
     });
-    answerText = typeof result?.response === 'string'
-      ? result.response
-      : (Array.isArray(result?.result) ? result.result.join(' ') : (result?.result?.response || ''));
+    answerText = extractAiText(result);
   } catch (e) {
     return jsonResponse({ ok: false, error: 'ai_error', message: 'Die KI-Anfrage konnte nicht verarbeitet werden.' }, 502);
   }

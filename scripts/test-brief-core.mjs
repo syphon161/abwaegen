@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 import {
   parseRss,
+  stripHibResourcePrefix,
   canonicalUrl,
   normalizeTitle,
   dedupeFeedItems,
   dedupeEntries,
   classifyCategory,
+  politicalRelevance,
+  isPoliticalItem,
+  isPoliticalEntry,
+  impactScore,
   relevanceScore,
   topEntries,
   limitEntriesPerDay,
@@ -14,7 +19,10 @@ import {
   finalizeDailySummary,
   buildDailySummaryPrompt,
   hasCopiedSpan,
+  extractAiText,
+  summaryDatesFor,
 } from '../src/lib/brief-core.mjs';
+import { composeBriefSummary } from '../src/lib/brief-view.mjs';
 
 let failed = 0;
 function ok(name, cond) {
@@ -35,6 +43,30 @@ eq('parseRss: Titel', parsed[0].title, 'Abstimmung über Gesetzentwurf');
 eq('parseRss: Link', parsed[0].link, 'https://example.org/a?utm_source=x');
 eq('parseRss: Kategorie', parsed[0].categories[0], 'Parlament');
 eq('parseRss: Datum', parsed[0].date, '2026-12-23');
+
+// --- hib-Ressortpräfix -----------------------------------------------------
+const HIB_RSS = `<?xml version="1.0"?><rss version="2.0"><channel>
+<item><title>AfD fragt nach Förderung</title><link>https://example.org/hib</link><description>Recht und Verbraucherschutz/KleineAnfrage Über die Förderung verlangt die AfD-Fraktion Auskunft.</description><category>Recht und Verbraucherschutz</category><category>KleineAnfrage</category><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate></item>
+</channel></rss>`;
+const hibParsed = parseRss(HIB_RSS);
+eq('parseRss: hib-Ressortpräfix entfernt', hibParsed[0].description, 'Über die Förderung verlangt die AfD-Fraktion Auskunft.');
+ok('parseRss: hib-Präfix nicht mehr enthalten', !hibParsed[0].description.includes('KleineAnfrage'));
+
+eq(
+  'stripHibResourcePrefix: Kategorien entfernen das Präfix',
+  stripHibResourcePrefix('Recht und Verbraucherschutz/KleineAnfrage Über die Förderung.', ['Recht und Verbraucherschutz', 'KleineAnfrage']),
+  'Über die Förderung.'
+);
+eq(
+  'stripHibResourcePrefix: auch ohne Kategorien',
+  stripHibResourcePrefix('Wirtschaft und Energie/Antwort Die Bundesregierung antwortet.'),
+  'Die Bundesregierung antwortet.'
+);
+eq(
+  'stripHibResourcePrefix: normaler Text bleibt',
+  stripHibResourcePrefix('Die CDU/CSU-Fraktion fordert mehr Mittel.'),
+  'Die CDU/CSU-Fraktion fordert mehr Mittel.'
+);
 
 // --- Normalisierung / Dedupe ---------------------------------------------
 eq('canonicalUrl: Tracking und Fragment entfernt', canonicalUrl('https://example.org/a?utm_source=x&b=1#frag'), 'https://example.org/a?b=1');
@@ -59,6 +91,7 @@ eq('classifyCategory: Abstimmung', classifyCategory('Abstimmung über den Antrag
 eq('classifyCategory: Beschluss zählt als Abstimmung', classifyCategory('Beschlussempfehlung des Ausschusses', ''), 'abstimmung');
 eq('classifyCategory: Gesetz', classifyCategory('Gesetzentwurf zur Änderung', ''), 'gesetz');
 eq('classifyCategory: Tagesordnung', classifyCategory('Tagesordnung der Sitzung', ''), 'debatte');
+eq('classifyCategory: hib-Anfrage "fragt zu"', classifyCategory('AfD fragt zu Ausgaben aus Infrastruktur-Sondervermögen', ''), 'kleine-anfrage');
 
 const scoreAbstimmung = relevanceScore({ title: 'Abstimmung über den Gesetzentwurf', category: 'meldung' });
 const scoreBeschluss = relevanceScore({ title: 'Beschluss gefasst', category: 'meldung' });
@@ -73,6 +106,53 @@ const ranked = topEntries([
 ], 3);
 eq('topEntries: Abstimmung zuerst', ranked[0].title, 'Abstimmung');
 eq('topEntries: Gesetz vor Meldung', ranked[1].title, 'Gesetzentwurf');
+
+// --- Politikfilter ---------------------------------------------------------
+const nonPolitical = [
+  { title: '"Barber Angels" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen', description: 'Die "Barber Angels" schneiden Bedürftigen kostenlos die Haare und schenken damit Würde und Selbstwert. Ihr Markenzeichen ist der Rocker-Look.' },
+  { title: '60 Jahre "Zwei glorreiche Halunken": Ein Italowestern schreibt Filmgeschichte', description: 'Vor 60 Jahren kam "The Good, the Bad and the Ugly" ins Kino. Der Western machte Clint Eastwood endgültig zum Weltstar.' },
+  { title: 'Advent und Weihnachten erleben viele als Zeit großer Einsamkeit', description: 'Weihnachten ist das Fest der Familie - für viele aber nicht.' },
+  { title: 'Wetter an Weihnachten wird windig und grau', description: 'Die Wetteraussichten für die Feiertage.' },
+  { title: 'Schauspieler und Regisseur Clint Eastwood mit 96 Jahren gestorben', description: 'Der Western-Star starb im Alter von 96 Jahren.' },
+  { title: 'Bundesliga: Bayern gewinnt Spitzenspiel', description: 'Fußball am Wochenende.' },
+];
+for (const item of nonPolitical) ok(`Politikfilter: raus – ${item.title}`, !isPoliticalItem(item));
+ok('Politikfilter: Barber Angels ist kein Politikthema', !politicalRelevance('"Barber Angels" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen', 'Rocker-Look').relevant);
+
+const political = [
+  { title: 'Bundestag beschließt Speicherpflicht für IP-Adressen', description: 'Die Abgeordneten stimmten für eine neue Regelung.' },
+  { title: 'Bundesrat beschließt Spritpreisdeckel', description: 'Die Bundesregierung hatte den Ländern Zugeständnisse gemacht.' },
+  { title: 'EU-Kommission verhängt Sanktionen', description: 'Brüssel reagiert auf den Angriff.' },
+  { title: 'Koalition streitet über Asylpolitik', description: 'SPD und Union beraten über Abschiebungen.' },
+  { title: 'Wirtschaftsministerin Reiche: Mit Energie anecken', description: 'Ihr Kurs in der Energiepolitik sorgt für Spannungen.' },
+  { title: 'Kosten für Pflegeheime deutlich gestiegen', description: 'Etwa 800.000 Menschen leben in Pflegeheimen.' },
+  { title: 'Raketeneinschläge in Kiew gemeldet', description: 'Tote in Saporischschja.' },
+  { title: 'Israels neuer Regierungschef von Trump empfangen', description: 'Treffen in Florida.' },
+];
+for (const item of political) ok(`Politikfilter: bleibt – ${item.title}`, isPoliticalItem(item));
+ok('Politikfilter: institutionelle Quelle bleibt ungefiltert', isPoliticalItem({ title: 'Personal, Finanzierung und Tätigkeit des DEval', description: '' }, { institution: 'bundestag' }));
+ok('Politikfilter: Tagesschau-Eintrag mit Kulturthema fällt raus', !isPoliticalEntry({ title: '60 Jahre "Zwei glorreiche Halunken": Ein Italowestern schreibt Filmgeschichte', summary: 'Clint Eastwood wurde zum Weltstar.', tags: ['tagesschau'] }));
+ok('Politikfilter: Bundestags-Eintrag bleibt', isPoliticalEntry({ title: 'Personal, Finanzierung und Tätigkeit des DEval', summary: '', tags: ['bundestag'] }));
+
+// --- Reichweite / Relevanz ------------------------------------------------
+const beschlussEntry = { title: 'Bundesrat beschließt Spritpreisdeckel', summary: 'Die Regelung gilt ab Januar.', category: 'abstimmung', date: '2026-12-23' };
+const anfrageEntry = { title: 'AfD fragt nach Förderung der Extremismusforschung', summary: 'Die Fraktion will Auskunft.', category: 'kleine-anfrage', date: '2026-12-23' };
+ok('relevanceScore: Beschluss vor Kleiner Anfrage', relevanceScore(beschlussEntry) > relevanceScore(anfrageEntry));
+
+const breitesThema = { title: 'Bundestag beschließt Rentenreform', summary: 'Die Reform betrifft Millionen Rentner.', category: 'gesetz', date: '2026-12-23' };
+const einzelfall = { title: 'Verein erhält Preis', summary: 'Ein kleiner Verein in Musterstadt.', category: 'meldung', date: '2026-12-23' };
+ok('impactScore: breites Thema betrifft mehr Menschen', impactScore(breitesThema) > impactScore(einzelfall));
+ok('relevanceScore: breites Thema vor Einzelfall', relevanceScore(breitesThema) > relevanceScore(einzelfall));
+
+const topWithAnfragen = topEntries([
+  { title: 'Anfrage A', category: 'kleine-anfrage', date: '2026-12-23' },
+  { title: 'Anfrage B', category: 'kleine-anfrage', date: '2026-12-23' },
+  { title: 'Anfrage C', category: 'kleine-anfrage', date: '2026-12-23' },
+  { title: 'Beschluss', category: 'abstimmung', date: '2026-12-23' },
+  { title: 'Meldung', category: 'meldung', date: '2026-12-23' },
+], 3);
+eq('topEntries: höchstens eine Kleine Anfrage in den Top 3', topWithAnfragen.filter((e) => e.category === 'kleine-anfrage').length, 1);
+eq('topEntries: Beschluss zuerst', topWithAnfragen[0].title, 'Beschluss');
 
 const limited = limitEntriesPerDay([
   { title: 'A1', category: 'abstimmung', date: '2026-12-23' },
@@ -113,6 +193,24 @@ const listResult = finalizeDailySummary('Hier ist die Zusammenfassung:\n1. Der B
 eq('finalizeDailySummary: Meta-Satz und Nummerierung entfernt', listResult.sentences.length, 2);
 ok('finalizeDailySummary: kein Meta-Satz übernommen', !listResult.text.startsWith('Hier ist'));
 
+// --- Workers-AI-Antwortformate -------------------------------------------
+eq('extractAiText: response-Format', extractAiText({ response: 'Hallo Welt' }), 'Hallo Welt');
+eq('extractAiText: OpenAI-choices-Format', extractAiText({ choices: [{ message: { content: 'Aus choices' } }] }), 'Aus choices');
+eq('extractAiText: verschachteltes result', extractAiText({ result: { choices: [{ message: { content: 'Aus result' } }] } }), 'Aus result');
+eq('extractAiText: leere Antwort', extractAiText({}), '');
+eq('extractAiText: null', extractAiText(null), '');
+
+// --- Tagesauswahl für die Zusammenfassung --------------------------------
+const dayItems2 = [
+  { date: '2026-12-22' }, { date: '2026-12-22' }, { date: '2026-12-22' },
+  { date: '2026-12-23' },
+];
+eq('summaryDatesFor: automatisch neuester voller Tag', summaryDatesFor(dayItems2, '', { today: '2026-12-23' })[0], '2026-12-22');
+ok('summaryDatesFor: "today" wird zusätzlich erzeugt', summaryDatesFor(dayItems2, 'today', { today: '2026-12-23' }).includes('2026-12-23'));
+ok('summaryDatesFor: explizites Datum wird erzeugt', summaryDatesFor(dayItems2, '2026-12-21', { today: '2026-12-23' }).includes('2026-12-21'));
+eq('summaryDatesFor: keine Dopplung', summaryDatesFor(dayItems2, 'today', { today: '2026-12-22' }).length, 1);
+eq('summaryDatesFor: leer ohne Meldungen', summaryDatesFor([], 'today', { today: '2026-12-23' }).join(','), '2026-12-23');
+
 // --- Prompt / Kopier-Schutz ----------------------------------------------
 const prompt = buildDailySummaryPrompt(dayItems);
 ok('buildDailySummaryPrompt: enthält Tagesmeldungen', prompt.user.includes('Abstimmung: 78 Prozent') && prompt.user.includes('Das Gesetz wurde verabschiedet'));
@@ -122,6 +220,29 @@ ok('hasCopiedSpan: kopierte Passage erkannt',
   hasCopiedSpan('eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf', 'X eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf Y', 12));
 ok('hasCopiedSpan: eigener Satz nicht erkannt',
   !hasCopiedSpan('Der Bundestag beriet über Haushalt und Verteidigung.', 'Der Bundestag hat am Mittwoch über den Haushalt beraten. Ein Beschluss steht noch aus.', 12));
+
+// --- "Das Wichtigste" -----------------------------------------------------
+const briefItems = [
+  { title: 'Vierter Titel', summary: 'Vierter Titel. Gesundheit/Antwort Rest.', category: 'meldung', date: '2026-12-23', tags: ['Bundestag'] },
+  { title: 'Erster Titel', summary: 'Erster Titel. Recht und Verbraucherschutz/KleineAnfrage Rest.', category: 'meldung', date: '2026-12-23', tags: ['Bundestag'] },
+  { title: 'Dritter Titel', summary: 'Dritter Titel. Finanzen/KleineAnfrage Rest.', category: 'meldung', date: '2026-12-23', tags: ['Bundestag'] },
+  { title: 'Zweiter Titel', summary: 'Zweiter Titel. Inneres/KleineAnfrage Rest.', category: 'meldung', date: '2026-12-23', tags: ['Bundestag'] },
+];
+const plainSummary = composeBriefSummary(briefItems);
+eq('composeBriefSummary ohne KI: genau drei Titel', plainSummary.length, 3);
+ok('composeBriefSummary ohne KI: nur Titel, keine Textreste', plainSummary.every((t) => briefItems.some((i) => i.title === t)));
+ok('composeBriefSummary ohne KI: kein Ressortpräfix', plainSummary.every((t) => !t.includes('KleineAnfrage')));
+
+const topTitles = composeBriefSummary(briefItems, { daySummary: { ai: false, top: [{ title: 'Top A' }, { title: 'Top B' }] } });
+eq('composeBriefSummary ohne KI: Top-Titel aus der Tageszusammenfassung', topTitles.join('|'), 'Top A|Top B');
+
+const manySentences = ['Eins.', 'Zwei.', 'Drei.', 'Vier.', 'Fünf.', 'Sechs.', 'Sieben.'];
+const aiSummary = composeBriefSummary(briefItems, { daySummary: { ai: true, sentences: manySentences } });
+eq('composeBriefSummary mit KI: höchstens fünf Sätze', aiSummary.length, 5);
+eq('composeBriefSummary mit KI: erster ganzer Satz', aiSummary[0], 'Eins.');
+eq('composeBriefSummary mit KI: letzter übernommener Satz', aiSummary[4], 'Fünf.');
+const aiFromText = composeBriefSummary(briefItems, { daySummary: { ai: true, text: 'Erster Satz. Zweiter Satz.' } });
+eq('composeBriefSummary mit KI: Text wird in Sätze zerlegt', aiFromText.join(' '), 'Erster Satz. Zweiter Satz.');
 
 if (failed) {
   console.error(`brief-core tests failed: ${failed}`);

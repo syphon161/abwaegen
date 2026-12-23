@@ -4,6 +4,11 @@ on:
   # Kein eigener Zeitplan: Der Cloudflare-Worker-Cron (0 0 * * *) löst diesen Workflow
   # per workflow_dispatch aus (src/worker.js). Ein GitHub-Zeitplan würde doppelt laufen.
   workflow_dispatch:
+    inputs:
+      summary_date:
+        description: 'Tag der neu zu erzeugenden Zusammenfassung (YYYY-MM-DD oder "today"; leer = automatisch)'
+        required: false
+        default: 'today'
 
 permissions:
   contents: write
@@ -41,6 +46,8 @@ jobs:
         id: brief
         env:
           BRIEF_FORCE: "1"
+          # Manuell gewählter Tag; bei API-Dispatch ohne Inputs greift der Standard "today".
+          BRIEF_SUMMARY_DATE: ${{ inputs.summary_date }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
