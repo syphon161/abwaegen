@@ -1,4 +1,4 @@
----
+﻿---
 import Base from "../../layouts/Base.astro";
 import data from "../../data/argument-themen.json";
 
@@ -20,7 +20,35 @@ function fmtDate(d) {
   const p = String(d).split("-");
   return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : d;
 }
+function splitSentences(text) {
+  const s = String(text || "").trim();
+  if (!s) return [];
+  const parts = s.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g);
+  return (parts || [s]).map((x) => x.trim()).filter(Boolean);
+}
+function firstSentences(text, n) {
+  const parts = splitSentences(text);
+  if (parts.length <= n) return { visible: String(text || "").trim(), rest: "" };
+  return { visible: parts.slice(0, n).join(" "), rest: parts.slice(n).join(" ") };
+}
+function ensureSentence(text) {
+  const s = String(text || "").trim();
+  if (!s) return "";
+  return /[.!?]$/.test(s) ? s : s + ".";
+}
+
 const stand = fmtDate(topic.stand);
+const maxLen = Math.max((topic.pro || []).length, (topic.contra || []).length);
+const rows = Array.from({ length: maxLen }, (_, i) => ({
+  pro: (topic.pro || [])[i] || null,
+  contra: (topic.contra || [])[i] || null,
+}));
+const related = (data.topics || []).filter((t) => t.slug !== topic.slug).slice(0, 3);
+const aboutSentences = [
+  ensureSentence(topic.lead),
+  "Diese Seite stellt Argumente dafür und dagegen gegenüber.",
+  "Jedes Argument nennt eine Quelle."
+].filter(Boolean);
 ---
 <Base title={pageTitle} description={pageDesc} active="argumente">
   <section class="page-hero">
@@ -35,85 +63,130 @@ const stand = fmtDate(topic.stand);
   </section>
 
   <section class="content">
-    <div class="arg-layout" data-arg-layout>
-      <div class="arg-tabs" role="tablist" aria-label="Pro oder Contra">
-        <button type="button" class="arg-tab is-active" role="tab" aria-selected="true" aria-controls="arg-pro" id="arg-tab-pro" data-arg-tab="pro">Pro ({topic.pro.length})</button>
-        <button type="button" class="arg-tab" role="tab" aria-selected="false" aria-controls="arg-contra" id="arg-tab-contra" data-arg-tab="contra" tabindex="-1">Contra ({topic.contra.length})</button>
-      </div>
-
-      <div class="arg-columns">
-        <div class="arg-col" id="arg-pro" role="tabpanel" aria-labelledby="arg-tab-pro" data-arg-panel="pro">
-          <div class="arg-col-head">
-            <h2 class="arg-col-title">Pro</h2>
-            <p class="small muted">Argumente, die die Frage eher bejahen.</p>
-          </div>
-          <div class="arg-list">
-            {topic.pro.map((a, i) => (
-              <article class="card arg-card">
-                <p class="arg-claim">{a.claim}</p>
-                {a.reasoning ? <p class="arg-reasoning small muted">{a.reasoning}</p> : null}
-                <div class="arg-evidence">
-                  {a.sourceUrl ? (
-                    <a class="arg-chip" href={a.sourceUrl} target="_blank" rel="noopener noreferrer">
-                      <span class="arg-chip-label">Quelle</span>
-                      <span class="arg-chip-value">{a.sourceLabel || 'Quelle'}</span>
-                    </a>
-                  ) : null}
-                  {a.sourceType ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Typ</span><span class="arg-chip-value">{a.sourceType}</span></span> : null}
-                  {yearOf(a.sourceDate) ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Jahr</span><span class="arg-chip-value">{yearOf(a.sourceDate)}</span></span> : null}
-                  {a.contested ? <span class="arg-chip arg-chip-static arg-chip-warn"><span class="arg-chip-label">Hinweis</span><span class="arg-chip-value">umstritten</span></span> : null}
-                </div>
-                <details class="arg-cite">
-                  <summary>Zitieren</summary>
-                  <div class="arg-cite-menu">
-                    <button type="button" class="btn arg-cite-btn" data-cite="plain" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>Zitat kopieren</button>
-                    <button type="button" class="btn arg-cite-btn" data-cite="apa" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>APA</button>
-                    <button type="button" class="btn arg-cite-btn" data-cite="bib" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>BibTeX</button>
-                    <span class="small muted arg-cite-status" aria-live="polite"></span>
-                  </div>
-                </details>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div class="arg-col" id="arg-contra" role="tabpanel" aria-labelledby="arg-tab-contra" data-arg-panel="contra">
-          <div class="arg-col-head">
-            <h2 class="arg-col-title">Contra</h2>
-            <p class="small muted">Argumente, die die Frage eher verneinen oder einwenden.</p>
-          </div>
-          <div class="arg-list">
-            {topic.contra.map((a, i) => (
-              <article class="card arg-card">
-                <p class="arg-claim">{a.claim}</p>
-                {a.reasoning ? <p class="arg-reasoning small muted">{a.reasoning}</p> : null}
-                <div class="arg-evidence">
-                  {a.sourceUrl ? (
-                    <a class="arg-chip" href={a.sourceUrl} target="_blank" rel="noopener noreferrer">
-                      <span class="arg-chip-label">Quelle</span>
-                      <span class="arg-chip-value">{a.sourceLabel || 'Quelle'}</span>
-                    </a>
-                  ) : null}
-                  {a.sourceType ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Typ</span><span class="arg-chip-value">{a.sourceType}</span></span> : null}
-                  {yearOf(a.sourceDate) ? <span class="arg-chip arg-chip-static"><span class="arg-chip-label">Jahr</span><span class="arg-chip-value">{yearOf(a.sourceDate)}</span></span> : null}
-                  {a.contested ? <span class="arg-chip arg-chip-static arg-chip-warn"><span class="arg-chip-label">Hinweis</span><span class="arg-chip-value">umstritten</span></span> : null}
-                </div>
-                <details class="arg-cite">
-                  <summary>Zitieren</summary>
-                  <div class="arg-cite-menu">
-                    <button type="button" class="btn arg-cite-btn" data-cite="plain" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>Zitat kopieren</button>
-                    <button type="button" class="btn arg-cite-btn" data-cite="apa" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>APA</button>
-                    <button type="button" class="btn arg-cite-btn" data-cite="bib" data-claim={a.claim} data-source={a.sourceLabel || ''} data-url={a.sourceUrl || ''} data-date={a.sourceDate || ''} data-question={topic.question}>BibTeX</button>
-                    <span class="small muted arg-cite-status" aria-live="polite"></span>
-                  </div>
-                </details>
-              </article>
-            ))}
-          </div>
-        </div>
+    <div class="card arg-about">
+      <p class="eyebrow">Worum geht's</p>
+      <div class="arg-about-text">
+        {aboutSentences.map((s) => <p>{s}</p>)}
       </div>
     </div>
   </section>
+
+  <section class="content">
+    <div class="arg-layout" data-arg-layout>
+      <div class="arg-tabs" role="tablist" aria-label="Pro oder Contra">
+        <button type="button" class="arg-tab is-active" role="tab" aria-selected="true" aria-controls="arg-grid" id="arg-tab-pro" data-arg-tab="pro">Pro ({topic.pro.length})</button>
+        <button type="button" class="arg-tab" role="tab" aria-selected="false" aria-controls="arg-grid" id="arg-tab-contra" data-arg-tab="contra" tabindex="-1">Contra ({topic.contra.length})</button>
+      </div>
+
+      <div class="arg-grid-heads" aria-hidden="true">
+        <div class="arg-col-head">
+          <h2 class="arg-col-title">Pro</h2>
+          <p class="small muted">Argumente, die die Frage eher bejahen.</p>
+        </div>
+        <div class="arg-col-head">
+          <h2 class="arg-col-title">Contra</h2>
+          <p class="small muted">Argumente, die die Frage eher verneinen oder einwenden.</p>
+        </div>
+      </div>
+
+      <div class="arg-paired-grid" id="arg-grid" data-arg-grid data-active-side="pro">
+        {rows.map((row, i) => (
+          <>
+            {(["pro", "contra"] as const).map((side) => {
+              const a = row[side];
+              if (!a) {
+                return <div class="arg-cell arg-cell-empty" data-arg-side={side} aria-hidden="true"></div>;
+              }
+              const reasoning = String(a.reasoning || "").trim();
+              const parts = firstSentences(reasoning, 2);
+              const hasMore = Boolean(parts.rest);
+              const moreId = `arg-more-${side}-${i}`;
+              const meta = [a.sourceType, yearOf(a.sourceDate)].filter(Boolean).join(" · ");
+              return (
+                <div class="arg-cell" data-arg-side={side}>
+                  <article class="card arg-card">
+                    <p class="arg-claim">{a.claim}</p>
+                    {reasoning ? (
+                      <div class="arg-reasoning-wrap">
+                        <p class="arg-reasoning small muted">
+                          {parts.visible}
+                          {hasMore ? <span class="arg-reasoning-rest" id={moreId} hidden>{" " + parts.rest}</span> : null}
+                        </p>
+                        {hasMore ? (
+                          <button type="button" class="arg-more-btn" data-arg-more aria-expanded="false" aria-controls={moreId}>Mehr anzeigen</button>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    <div class="arg-source-row">
+                      {a.sourceUrl ? (
+                        <a class="arg-source-link" href={a.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          <span class="arg-source-prefix">Quelle:</span> {a.sourceLabel || "Quelle"}
+                        </a>
+                      ) : (
+                        <span class="arg-source-link is-missing">Quelle: keine Angabe</span>
+                      )}
+                      {meta ? <span class="arg-source-meta">{meta}</span> : null}
+                    </div>
+
+                    {a.contested ? (
+                      <div class="arg-contested">
+                        <span class="arg-badge-contested">umstritten</span>
+                        <span class="arg-contested-note">Die Bewertung dieses Punkts ist in Quellen nicht einheitlich.</span>
+                      </div>
+                    ) : null}
+
+                    <div class="arg-card-actions">
+                      <details class="arg-cite">
+                        <summary class="arg-cite-summary">
+                          <span class="arg-cite-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M9 9h6"></path>
+                              <path d="M9 13h6"></path>
+                              <path d="M9 17h3"></path>
+                              <path d="M5 4h10l4 4v12H5z"></path>
+                              <path d="M15 4v4h4"></path>
+                            </svg>
+                          </span>
+                          <span class="arg-cite-label">Zitieren</span>
+                        </summary>
+                        <div class="arg-cite-menu">
+                          <button type="button" class="btn arg-cite-btn" data-cite="plain" data-claim={a.claim} data-source={a.sourceLabel || ""} data-url={a.sourceUrl || ""} data-date={a.sourceDate || ""} data-question={topic.question}>Zitat kopieren</button>
+                          <button type="button" class="btn arg-cite-btn" data-cite="apa" data-claim={a.claim} data-source={a.sourceLabel || ""} data-url={a.sourceUrl || ""} data-date={a.sourceDate || ""} data-question={topic.question}>APA</button>
+                          <button type="button" class="btn arg-cite-btn" data-cite="bib" data-claim={a.claim} data-source={a.sourceLabel || ""} data-url={a.sourceUrl || ""} data-date={a.sourceDate || ""} data-question={topic.question}>BibTeX</button>
+                          <span class="small muted arg-cite-status" aria-live="polite"></span>
+                        </div>
+                      </details>
+                    </div>
+                  </article>
+                </div>
+              );
+            })}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {related.length ? (
+    <section class="content">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Weiter</p>
+          <h2>Verwandte Themen</h2>
+        </div>
+      </div>
+      <div class="card-grid">
+        {related.map((t) => (
+          <a class="card arg-related-card" href={`/argumente/${t.slug}/`}>
+            <p class="arg-related-topic small muted">{t.topic}</p>
+            <h3 class="arg-related-title">{t.question}</h3>
+            <p class="small muted arg-related-meta">{t.pro.length} Pro · {t.contra.length} Contra</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ) : null}
 
   <section class="content">
     <p class="small muted" style="margin:0;">{stand ? <span>Stand: {stand}. </span> : null}Quellen und Belege stehen direkt bei den Argumenten. <a class="inline" href="/methodik/">Methodik</a> · <a class="inline" href="/neutralitaet/">Prüfstand</a></p>
@@ -123,7 +196,7 @@ const stand = fmtDate(topic.stand);
     (function(){
       // Mobile tabs for Pro/Contra
       const tabs = Array.from(document.querySelectorAll('[data-arg-tab]'));
-      const panels = Array.from(document.querySelectorAll('[data-arg-panel]'));
+      const grid = document.querySelector('[data-arg-grid]');
       function activate(name){
         tabs.forEach((t) => {
           const on = t.getAttribute('data-arg-tab') === name;
@@ -131,19 +204,14 @@ const stand = fmtDate(topic.stand);
           t.setAttribute('aria-selected', on ? 'true' : 'false');
           t.tabIndex = on ? 0 : -1;
         });
-        panels.forEach((p) => {
-          const on = p.getAttribute('data-arg-panel') === name;
-          p.hidden = !on;
-          p.classList.toggle('is-active', on);
-        });
+        if (grid) grid.setAttribute('data-active-side', name);
       }
       tabs.forEach((t) => t.addEventListener('click', () => activate(t.getAttribute('data-arg-tab') || 'pro')));
-      // On desktop show both
-      const mq = window.matchMedia('(min-width: 860px)');
+      const mq = window.matchMedia('(min-width: 861px)');
       function syncLayout(){
+        if (!grid) return;
         if (mq.matches) {
-          panels.forEach(p => { p.hidden = false; p.classList.add('is-active'); });
-          tabs.forEach(t => { t.setAttribute('aria-selected', t.getAttribute('data-arg-tab') === 'pro' ? 'true' : 'false'); });
+          grid.removeAttribute('data-active-side');
         } else {
           const active = tabs.find(t => t.classList.contains('is-active'))?.getAttribute('data-arg-tab') || 'pro';
           activate(active);
@@ -151,6 +219,19 @@ const stand = fmtDate(topic.stand);
       }
       syncLayout();
       mq.addEventListener?.('change', syncLayout);
+
+      // "Mehr anzeigen" toggle
+      document.querySelectorAll('[data-arg-more]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('aria-controls');
+          const target = id ? document.getElementById(id) : null;
+          if (!target) return;
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          target.hidden = expanded;
+          btn.textContent = expanded ? 'Mehr anzeigen' : 'Weniger anzeigen';
+        });
+      });
 
       // Cite
       function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
