@@ -250,8 +250,12 @@ const copy = {
 } as const;
 
 const t = copy[lang] || copy.de;
-const nav = t.nav.map(([href,id,label]) => ({href,id,label}));
-const moreNav = (t.more || []).map(([href,id,label]) => ({href,id,label}));
+// Kopfzeile: vier Direktlinks, alles Weitere steckt in den zwei Aufklappmenüs
+// „Mitmachen" und „Nachschlagen". Wahlkompass steht dafür in den moreGroups.
+const headerLinks = [...t.nav, ...(t.more || [])].map(([href,id,label]) => ({href,id,label}));
+const topNavIds = ["brief","wahlen","parteien","argumente"];
+const nav = headerLinks.filter(i => topNavIds.includes(i.id));
+const moreNav = headerLinks.filter(i => !topNavIds.includes(i.id));
 const allNavItems = [...nav, ...moreNav];
 const extraNavItems = [
   { href: t.paths.rules, id: "regeln", label: t.rules },
@@ -260,21 +264,45 @@ const extraNavItems = [
   { href: t.paths.corrections, id: "korrekturen", label: t.corrections },
 ];
 const navLabelById = new Map([...allNavItems, ...extraNavItems].map(i => [i.id, i]));
-const navGroups = (t.groups || []).map(g => ({ label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) }));
-const moreGroups = (t.moreGroups || []).map(g => ({ label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) }));
+const menuIds = ["mitmachen", "nachschlagen"];
+const menuGroups = (t.moreGroups || []).map((g, gi) => {
+  const items = g.items.map(id => navLabelById.get(id)).filter(Boolean);
+  const wahlkompass = navLabelById.get("wahlkompass");
+  if (gi === 0 && wahlkompass && !items.some(i => i.id === "wahlkompass")) items.unshift(wahlkompass);
+  return { id: menuIds[gi] || `menu-${gi}`, label: g.label, items, active: items.some(i => i.id === active) };
+});
+// Mobile Sheet: erste Gruppe nur mit den Direktlinks, danach exakt dieselben
+// zwei Menügruppen wie im Kopf (Wahlkompass also unter „Mitmachen"), dann der Rest.
+const navGroups = (t.groups || []).map((g, gi) => {
+  if (gi === 0) return { label: g.label, items: nav.filter(i => g.items.includes(i.id)) };
+  if (menuGroups[gi - 1]) return { label: menuGroups[gi - 1].label, items: menuGroups[gi - 1].items };
+  return { label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) };
+});
 const moreActive = moreNav.some(i => i.id === active);
 // Ein lokales Lucide-Set für alle Navigationseinträge (gleiche Größe und Strichstärke über Icon.astro).
 const navIcon: Record<string,string> = { brief:"newspaper", wahlen:"vote", parteien:"users-round", argumente:"messages-square", wahlkompass:"compass" };
 const moreIcon: Record<string,string> = { swiper:"layers", aussagen:"quote", vergleich:"columns-2", politikcheck:"clipboard-check", profil:"circle-user-round", versprechen:"handshake", umfragen:"chart-line", glossar:"book-a", quellen:"library" };
 const itemIcon: Record<string,string> = { ...navIcon, ...moreIcon, regeln:"book-a", methodik:"compass", neutralitaet:"clipboard-check", korrekturen:"quote" };
-const moreDesc: Record<string,string> = t.desc || {};
+const menuIcon: Record<string,string> = { mitmachen:"hand-helping", nachschlagen:"book-open" };
+// Kurze Zeile für Wahlkompass, der nicht im more-Datensatz steht (einmal je Sprache).
+const wahlkompassDesc: Record<string,string> = {
+  de:"In wenigen Fragen die eigene Position finden – und mit den Parteien vergleichen.",
+  en:"Find your position in a few questions – and compare it with the parties.",
+  fr:"Trouver sa position en quelques questions – et la comparer aux partis.",
+  tr:"Birkaç soruda kendi konumunu bul – ve partilerle karşılaştır.",
+  es:"Encuentra tu posición en pocas preguntas y compárala con los partidos.",
+  it:"Trova la tua posizione in poche domande – e confrontala con i partiti.",
+  pl:"Określ swoją pozycję w kilku pytaniach – i porównaj z partiami.",
+  pt:"Encontre a sua posição em poucas perguntas – e compare com os partidos."
+};
+const moreDesc: Record<string,string> = { ...(t.desc || {}), wahlkompass: wahlkompassDesc[lang] || wahlkompassDesc.de };
 // Kurze Tab-Labels für die mobile Leiste, wenn der volle Name dort nicht passt.
 const tabShort: Record<string, Record<string,string>> = { de: { wahlkompass: "Kompass" } };
 
 // Footer-Spalten: dieselben Navigationsziele wie Kopf- und Mehr-Menü, ergänzt um Transparenz und Rechtliches.
 const footerTakePart = [
   ...moreNav
-    .filter((item) => ["swiper", "aussagen", "vergleich", "politikcheck"].includes(item.id))
+    .filter((item) => ["wahlkompass", "swiper", "aussagen", "vergleich", "politikcheck"].includes(item.id))
     .map((item) => ({ href: item.href, label: item.label, external: false })),
   { href: "https://github.com/syphon161/abwaegen/issues/new/choose", label: t.footer.feedback, external: true },
   { href: t.paths.settings, label: t.settings, external: false },
@@ -510,6 +538,54 @@ const structuredData = {
   <div class="site-top">
   <header class="masthead">
     <BrandLockup href={t.home} label={brandLabel[lang]} variant="header" />
+    <nav class="primary-nav" id="primary-nav" aria-label={t.navLabel}>
+      <div class="nav-primary">
+        {nav.map((item) => (
+          <a class:list={["nav-pill", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+            <Icon name={navIcon[item.id]} size={16} stroke={1.75} class="nav-icon" />
+            <span class="nav-label">{item.label}</span>
+          </a>
+        ))}
+        {menuGroups.map((group, gi) => (
+          <div class:list={["nav-dropdown", { "nav-dropdown-end": gi === menuGroups.length - 1 }]} data-nav-dropdown>
+            <button class:list={["nav-pill","nav-menu-btn",{"is-active": group.active}]} id={`nav-menu-${group.id}-btn`} type="button" aria-expanded="false" aria-controls={`nav-menu-${group.id}`} aria-current={group.active ? "true" : undefined}>
+              <Icon name={menuIcon[group.id] || "layout-grid"} size={16} stroke={1.75} class="nav-icon" />
+              <span class="nav-label">{group.label}</span>
+              <Icon name="chevron-down" size={14} stroke={1.75} class="nav-caret" />
+            </button>
+            <div class="nav-panel" id={`nav-menu-${group.id}`} aria-labelledby={`nav-menu-${group.id}-btn`} hidden>
+              <ul class="nav-panel-list">
+                {group.items.map((item) => (
+                  <li class="nav-panel-item">
+                    <a class="more-menu-item" href={item.href} aria-current={active === item.id ? "page" : undefined}>
+                      <span class="more-item-icon" aria-hidden="true"><Icon name={itemIcon[item.id] || "layers"} size={18} stroke={1.75} /></span>
+                      <span class="more-item-text">
+                        <span class="more-item-name">{item.label}</span>
+                        {moreDesc[item.id] && <span class="more-item-desc">{moreDesc[item.id]}</span>}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mobile-nav-sheet" aria-label={t.navLabel}>
+        {navGroups.map((group) => (
+          <div class="mobile-nav-group">
+            <p class="mobile-nav-group-label">{group.label}</p>
+            {group.items.map((item) => (
+              <a class:list={["mobile-nav-item", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
+                <Icon name={itemIcon[item.id] || "layers"} size={18} stroke={1.75} class="nav-icon" />
+                <span class="nav-label">{item.label}</span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </nav>
     <div class="mast-tools">
       <div class="lang-menu-wrap trust-menu-wrap">
         <button class="icon-btn trust-btn" id="trust-toggle" type="button" aria-label={t.trustPopoverTitle} aria-haspopup="menu" aria-expanded="false" aria-controls="trust-menu" title={t.trustPopoverTitle}>
@@ -546,35 +622,6 @@ const structuredData = {
       </div>
     </div>
   </header>
-  <nav class="primary-nav" id="primary-nav" aria-label={t.navLabel}>
-    <div class="nav-primary">
-      {nav.map((item) => (
-        <a class:list={["nav-pill", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
-          <Icon name={navIcon[item.id]} size={16} stroke={1.75} class="nav-icon" />
-          <span class="nav-label">{item.label}</span>
-        </a>
-      ))}
-      <button class:list={["nav-pill","nav-more-btn",{"is-active": moreActive}]} id="more-toggle" type="button" aria-expanded="false" aria-controls="more-menu" aria-current={moreActive ? "true" : undefined}>
-        <Icon name="layout-grid" size={16} stroke={1.75} class="nav-icon" />
-        <span class="nav-label">{t.moreLabel || "Mehr"}</span>
-        <Icon name="chevron-down" size={14} stroke={1.75} class="nav-caret" />
-      </button>
-    </div>
-
-    <div class="mobile-nav-sheet" aria-label={t.navLabel}>
-      {navGroups.map((group) => (
-        <div class="mobile-nav-group">
-          <p class="mobile-nav-group-label">{group.label}</p>
-          {group.items.map((item) => (
-            <a class:list={["mobile-nav-item", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
-              <Icon name={itemIcon[item.id] || "layers"} size={18} stroke={1.75} class="nav-icon" />
-              <span class="nav-label">{item.label}</span>
-            </a>
-          ))}
-        </div>
-      ))}
-    </div>
-  </nav>
   <div class="more-backdrop" id="more-backdrop" hidden></div>
   <div class="lang-menu more-menu" id="more-menu" role="region" aria-labelledby="more-menu-title" hidden>
     <div class="more-menu-head">
@@ -584,18 +631,17 @@ const structuredData = {
       </button>
     </div>
     <div class="more-menu-groups">
-      {moreGroups.map((group, gi) => (
+      {menuGroups.map((group, gi) => (
         <div class="more-group">
           <p class="more-group-label" id={`more-group-${gi}`}>{group.label}</p>
           <div class="more-group-list" aria-labelledby={`more-group-${gi}`}>
             {group.items.map((item) => (
-              <a class:list={["more-menu-item", { "is-featured": item.id === "swiper" }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
-                <span class="more-item-icon" aria-hidden="true"><Icon name={moreIcon[item.id] || "layers"} size={18} stroke={1.75} /></span>
+              <a class="more-menu-item" href={item.href} aria-current={active === item.id ? "page" : undefined}>
+                <span class="more-item-icon" aria-hidden="true"><Icon name={itemIcon[item.id] || "layers"} size={18} stroke={1.75} /></span>
                 <span class="more-item-text">
                   <span class="more-item-name">{item.label}</span>
                   {moreDesc[item.id] && <span class="more-item-desc">{moreDesc[item.id]}</span>}
                 </span>
-                {item.id === "swiper" && <Icon name="arrow-right" size={16} stroke={1.75} class="more-item-arrow" />}
               </a>
             ))}
           </div>
