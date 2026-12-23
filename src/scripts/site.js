@@ -772,62 +772,6 @@ document.addEventListener('click', (e) => {
   if (btn) window.print();
 });
 
-// Share button (Web Share API + copy fallback, no tracking)
-(() => {
-  const btn = document.getElementById('share-toggle');
-  const feedback = document.getElementById('share-feedback');
-  if (!btn) return;
-  let timer = 0;
-  const show = (msg) => {
-    if (!feedback) return;
-    feedback.textContent = msg;
-    feedback.classList.add('is-visible');
-    clearTimeout(timer);
-    timer = window.setTimeout(() => feedback.classList.remove('is-visible'), 1800);
-  };
-  const copyText = async (text) => {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'absolute';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  };
-
-  btn.addEventListener('click', async () => {
-    const url = window.location.href;
-    const title = document.title;
-    const shareData = { title, url };
-    if (navigator.share) {
-      try {
-        if (!navigator.canShare || navigator.canShare(shareData)) {
-          await navigator.share(shareData);
-          return;
-        }
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-        // fall through to copy
-      }
-    }
-    try {
-      const ok = await copyText(url);
-      show(ok ? (btn.dataset.labelCopied || 'Link copied') : (btn.dataset.labelError || 'Copy failed'));
-    } catch {
-      try {
-        window.prompt(btn.dataset.labelShare || 'Share', url);
-      } catch {}
-    }
-  });
-})();
-
 // Global search (Ctrl/Cmd+K) - local index only, no tracking
 (() => {
   const toggle = document.getElementById('search-toggle');
