@@ -1,5 +1,5 @@
 /**
- * Locale Parity Checker for politix
+ * Locale Parity Checker for Abwägen
  * 
  * Prüft den i18n-status.json File statt Dateigleichheit und listet Lücken.
  * Erkennt "vollständig", "teilweise" und "nur Deutsch" Status pro Seite und Sprache.
