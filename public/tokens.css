@@ -32,6 +32,7 @@
   --color-ok:#2F6A57;
   --color-focus:#0F5C5C;
   --color-overlay:rgba(247,246,242,0.92);
+  color-scheme:light;
 
   /* Kompatibilität zu bestehendem CSS */
   --paper:var(--color-bg);
@@ -303,6 +304,7 @@ html.dark[data-theme-name="alizedezign"]{
   --shadow-sm:none;
   --shadow-md:none;
   --shadow-lg:none;
+  color-scheme:light;
 }
 html.dark.contrast{
   --color-bg:#000000;
@@ -332,6 +334,31 @@ html.dark.contrast{
   --accent:var(--color-primary);
   --accent-soft:var(--color-primary-soft);
   color-scheme:dark;
+}
+
+/* Globale Scrollbalken im Theme-Stil:
+   schmaler, runder Daumen in Theme-Farbe, transparente Spur, Hover kräftiger.
+   Chromium/Safari nutzen die WebKit-Pseudoelemente; Firefox bekommt die
+   Standard-Eigenschaften nur im Firefox-Zweig (scrollbar-color würde sonst
+   in Chromium die WebKit-Regeln überschreiben). */
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{
+  background:var(--color-primary);
+  border:2px solid transparent;
+  border-radius:999px;
+  background-clip:content-box;
+}
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active{
+  background:color-mix(in srgb, var(--color-primary) 72%, var(--color-text));
+  border:2px solid transparent;
+  border-radius:999px;
+  background-clip:content-box;
+}
+*::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){
+  html{scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent}
 }
 
 /* Grundkomponenten (token-basiert) */
@@ -573,7 +600,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .compare-chip.is-active{background:var(--color-primary-soft);color:var(--color-primary);border-color:color-mix(in srgb,var(--color-primary) 28%, var(--color-border))}
 .compare-chip:disabled{opacity:.5;cursor:not-allowed}
 .compare-chip-mono,.compare-colhead .compare-chip-mono{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:#ECEAE5;border:1px solid #D9D6CF;color:#4B4F57;font-size:.72rem;font-weight:700}
-.compare-topic-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
+.compare-topic-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .compare-wrap{overflow:auto;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface);box-shadow:var(--shadow-soft);-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .compare-table{width:100%;min-width:860px;border-collapse:separate;border-spacing:0}
 .compare-table th,.compare-table td{padding:14px 14px;border-bottom:1px solid var(--color-border);vertical-align:top;text-align:left;font-size:.9rem;line-height:1.55}
@@ -633,7 +660,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .map-legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px}
 .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--color-text-muted)}
 .legend-item .dot{width:10px;height:10px;border-radius:999px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
-.map-panel{position:sticky;top:88px;padding:16px;max-height:calc(100vh - 100px);overflow:auto}
+.map-panel{padding:16px}
 .map-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .map-panel-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--color-border)}
 .map-panel-section h4{margin:0 0 8px 0;font-size:.95rem}
@@ -645,7 +672,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .mini-bar-val{font-size:.76rem;color:var(--color-text-muted);text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width: 900px){
   .map-layout{grid-template-columns:1fr}
-  .map-panel{position:fixed;left:10px;right:10px;bottom:10px;top:auto;max-height:58vh;z-index:40;box-shadow:var(--shadow);display:none}
+  .map-panel{position:fixed;left:10px;right:10px;bottom:10px;top:auto;max-height:58vh;overflow:auto;z-index:40;box-shadow:var(--shadow);display:none}
   .map-panel.is-open{display:block}
   .map-controls-note{margin-left:0;width:100%}
 }
