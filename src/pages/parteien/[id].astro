@@ -103,6 +103,10 @@ const MONO = {
 const monogram = MONO[p.id] || (p.short || p.name || "").trim().toUpperCase();
 
 const steckbrief = [];
+// Parteiname mit Quelle (Namensänderung belegt)
+if (p.nameSource?.url) {
+  steckbrief.push({ label: 'Parteiname', value: p.nameSource.value, href: null, sourceLabel: p.nameSource.label, sourceUrl: p.nameSource.url, sourceDate: p.nameSource.date });
+}
 // Website
 if (p.website) {
   steckbrief.push({ label: 'Website', value: p.website.replace(/^https?:\/\//,'').replace(/\/$/,''), href: p.website, sourceLabel: 'Offizielle Partei-Website', sourceUrl: p.website, sourceDate: p.sourceDate || null });
