@@ -2,7 +2,7 @@
 import TermHint from "./TermHint.astro";
 import { PARTY_COLORS, PARTY_OUTLINES, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
 
-interface Feature { nr: string; name: string; land: string; winner: string; d: string; }
+interface Feature { nr: string; name: string; land: string; winner: string; zweitParty?: string; zweitPct?: number | null; d: string; }
 interface Zweit { party: string; pct: number; }
 interface Detail {
   nr: string; name: string; state: string; turnoutPct: number | null;
@@ -58,6 +58,13 @@ const legendItems = legendNames.map((name) => ({
 const winners = [...new Set(features.map(f=>f.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
 const spd = winners.indexOf('SPD'); if(spd>0){ winners.splice(spd,1); winners.splice(Math.max(0,spd-1),0,'SPD'); }
 const kein = winners.findIndex(x=>x.toLowerCase().includes('kein wahlkreismandat')); if(kein>-1){ const [v]=winners.splice(kein,1); winners.push(v); }
+// Parteien, die per Zweitstimme irgendwo stärkste Kraft sind, alphabetisch.
+const zweitParties = [...new Set(features.map(f=>f.zweitParty).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+const zweitLegend = zweitParties.map((name) => ({
+  name,
+  color: PARTY_COLORS[name] || NEUTRAL_COLORS[name] || FALLBACK_PARTY_COLOR,
+  outline: PARTY_OUTLINES[name] || '',
+}));
 
 const hintText = "Bei der Bundestagswahl zählt die Erststimme für die Person im Wahlkreis. Seit 2025 bekommt diese Person den Sitz aber nur, wenn ihre Partei im Bundesland genug Zweitstimmen für diese Sitze hat (Zweitstimmendeckung). Fehlt diese Deckung, bleibt der Wahlkreis ohne direkt zugewiesenes Mandat. Beispiel: Eine Person hat im Wahlkreis die meisten Erststimmen, aber ihre Partei hat im Bundesland zu wenige Zweitstimmen – dann wird dieser Wahlkreis nicht direkt vergeben.";
 const hintSourceUrl = "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html";
@@ -67,13 +74,26 @@ const hintSourceDate = "abgerufen 2026-12-19";
 <div class="const-map" data-const-map id={`${id}-root`}>
   <div class="map-controls card" role="group" aria-label="Wahlkreiskarten-Ansicht">
     <div class="const-controls-row">
+      <div class="map-mode-block wk-mode-block">
+        <span class="small muted map-toolbar-label" id={`${id}-mode-label`}>Stimme</span>
+        <div class="map-segmented" role="radiogroup" aria-labelledby={`${id}-mode-label`}>
+          <button type="button" class="map-seg is-active" role="radio" aria-checked="true" data-wk-mode="erst">
+            <span class="map-seg-title">Erststimme</span>
+            <span class="map-seg-desc">Gewinner im Wahlkreis</span>
+          </button>
+          <button type="button" class="map-seg" role="radio" aria-checked="false" data-wk-mode="zweit">
+            <span class="map-seg-title">Zweitstimme</span>
+            <span class="map-seg-desc">Stärkste Partei im Wahlkreis</span>
+          </button>
+        </div>
+      </div>
       <label class="small muted map-toolbar-label" for={`${id}-state-select`}>Bundesland:</label>
       <select id={`${id}-state-select`} class="map-select">
         <option value="">Alle Bundesländer</option>
         {states.map((name) => <option value={name}>{name}</option>)}
       </select>
 
-      <label class="small muted map-toolbar-label" for={`${id}-party-select`}>{partyFilterLabel}:</label>
+      <label class="small muted map-toolbar-label" id={`${id}-party-label`} for={`${id}-party-select`}>{partyFilterLabel}:</label>
       <select id={`${id}-party-select`} class="map-select">
         <option value="">Alle</option>
         {winners.map((w)=> <option value={w}>{w}</option>)}
@@ -89,7 +109,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
         <button type="button" class="btn" id={`${id}-zoom-reset`}>Zurücksetzen</button>
       </div>
     </div>
-    <p class="small muted" style="margin:8px 0 0 0;">Farbe = Gewinner im Wahlkreis (Erststimme, amtlich). Zoom: +/−, Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
+    <p class="small muted" style="margin:8px 0 0 0;"><span id={`${id}-mode-note`}>Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).</span> Zoom: +/−, Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
   </div>
 
   <div class="map-layout">
@@ -101,14 +121,17 @@ const hintSourceDate = "abgerufen 2026-12-19";
           <desc>Interaktive Karte der Wahlkreise. Farbe zeigt den Gewinner der Erststimme. Klick öffnet Details.</desc>
           <g id={`${id}-viewport`}>
             {features.map((f) => (
-              <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}, ${f.land}: ${f.winner}`} d={f.d} />
+              <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} data-zweit-party={f.zweitParty || ''} data-zweit-pct={f.zweitPct ?? ''} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}, ${f.land}: ${f.winner}`} d={f.d} />
             ))}
           </g>
         </svg>
       </div>
       <div class="map-legend" aria-label="Legende Wahlkreiskarte">
         {legendItems.map((item) => (
-          <span class="legend-item"><i class="dot" style={`background:${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}`}></i>{item.name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={item.name} label="Begriff erklären: Zweitstimmendeckung" text={hintText} sourceUrl={hintSourceUrl} sourceLabel={hintSourceLabel} sourceDate={hintSourceDate} /> : item.name}</span>
+          <span class="legend-item" data-legend-mode="erst"><i class="dot" style={`background:${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}`}></i>{item.name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={item.name} label="Begriff erklären: Zweitstimmendeckung" text={hintText} sourceUrl={hintSourceUrl} sourceLabel={hintSourceLabel} sourceDate={hintSourceDate} /> : item.name}</span>
+        ))}
+        {zweitLegend.map((item) => (
+          <span class="legend-item" data-legend-mode="zweit" hidden><i class="dot" style={`background:${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}`}></i>{item.name}</span>
         ))}
       </div>
       <p class="small muted" style="margin-top:10px;">Kartenquelle: {mapSource}. <a class="inline" href={mapSourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: <a class="inline" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}</a>{sourceDate ? ` (${sourceDate})` : ''}.</p>
@@ -149,7 +172,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
   </div>
 </div>
 
-<script define:vars={{ id, detailByNr, partyColors: PARTY_COLORS, partyOutlines: PARTY_OUTLINES, neutralColors: NEUTRAL_COLORS, fallbackColor: FALLBACK_PARTY_COLOR, sourceLabel, sourceUrl, sourceDate, hintText, hintSourceUrl, hintSourceLabel, hintSourceDate }}>
+<script define:vars={{ id, detailByNr, partyColors: PARTY_COLORS, partyOutlines: PARTY_OUTLINES, neutralColors: NEUTRAL_COLORS, fallbackColor: FALLBACK_PARTY_COLOR, winners, zweitParties, partyFilterLabel, sourceLabel, sourceUrl, sourceDate, hintText, hintSourceUrl, hintSourceLabel, hintSourceDate }}>
   (() => {
     const root = document.getElementById(id + '-root');
     if (!root) return;
@@ -160,6 +183,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
     const tooltip = root.querySelector('#' + id + '-tooltip');
     const select = root.querySelector('#' + id + '-state-select');
     const partySelect = root.querySelector('#' + id + '-party-select');
+    const partyLabel = root.querySelector('#' + id + '-party-label');
     const reset = root.querySelector('#' + id + '-zoom-reset');
     const zoomInBtn = root.querySelector('#' + id + '-zoom-in');
     const zoomOutBtn = root.querySelector('#' + id + '-zoom-out');
@@ -168,19 +192,28 @@ const hintSourceDate = "abgerufen 2026-12-19";
     const panelBody = root.querySelector('#' + id + '-panel-body');
     const panel = root.querySelector('#' + id + '-panel');
     const panelClose = root.querySelector('#' + id + '-panel-close');
+    const modeBtns = Array.from(root.querySelectorAll('[data-wk-mode]'));
+    const legendItems = Array.from(root.querySelectorAll('.legend-item[data-legend-mode]'));
+    const modeNote = root.querySelector('#' + id + '-mode-note');
     const fullView = (svg && svg.getAttribute('viewBox')) || '0 0 600 820';
     let active = null;
+    let mode = 'erst';
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : '–'; }
     function color(w){ return partyColors[w] || neutralColors[w] || fallbackColor; }
     function outline(w){ return partyOutlines[w] || ''; }
+    function shownParty(p){ return mode === 'zweit' ? (p.dataset.zweitParty || '') : (p.dataset.winner || ''); }
+    const modeNoteText = {
+      erst: 'Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).',
+      zweit: 'Farbe = stärkste Partei im Wahlkreis (Zweitstimme, amtlich).',
+    };
 
     function applyColors(){
       const land = select && select.value;
       const party = partySelect && partySelect.value;
       paths.forEach(p => {
-        const w = p.dataset.winner || '';
+        const w = shownParty(p);
         p.style.fill = color(w);
         p.classList.toggle('is-outlined', Boolean(outline(w)));
         p.classList.toggle('is-active', active === p.dataset.wknr);
@@ -188,6 +221,9 @@ const hintSourceDate = "abgerufen 2026-12-19";
         const partyOk = !party || w === party;
         p.style.opacity = (landOk && partyOk) ? '1' : '0.18';
         p.style.pointerEvents = (landOk && partyOk) ? 'auto' : 'none';
+        p.setAttribute('aria-label', mode === 'zweit'
+          ? 'Wahlkreis ' + p.dataset.wknr + ' ' + p.dataset.name + ', ' + p.dataset.land + ': stärkste Zweitstimme ' + (w || 'keine Angabe') + ' ' + fmtPct(Number(p.dataset.zweitPct))
+          : 'Wahlkreis ' + p.dataset.wknr + ' ' + p.dataset.name + ', ' + p.dataset.land + ': ' + (p.dataset.winner || 'offen'));
       });
     }
 
@@ -195,8 +231,14 @@ const hintSourceDate = "abgerufen 2026-12-19";
       if(!tooltip) return;
       const nr = p.dataset.wknr;
       const d = detailByNr[String(Number(nr))] || detailByNr[nr];
-      const extra = d && d.erstLeader ? (' · Erststimme: ' + d.erstLeader.party + ' ' + fmtPct(d.erstLeader.pct)) : '';
-      tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + esc(p.dataset.land) + ' · ' + esc(p.dataset.winner) + esc(extra) + '</span>';
+      let line;
+      if(mode === 'zweit'){
+        line = esc(p.dataset.land) + ' · Zweitstimme: ' + esc(p.dataset.zweitParty || 'keine Angabe') + ' ' + esc(fmtPct(Number(p.dataset.zweitPct)));
+      } else {
+        const extra = d && d.erstLeader ? (' · Erststimme: ' + d.erstLeader.party + ' ' + fmtPct(d.erstLeader.pct)) : '';
+        line = esc(p.dataset.land) + ' · ' + esc(p.dataset.winner) + esc(extra);
+      }
+      tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + line + '</span>';
       tooltip.classList.add('is-visible');
       moveTooltip(evt, p);
     }
@@ -402,6 +444,25 @@ const hintSourceDate = "abgerufen 2026-12-19";
 
     select && select.addEventListener('change', () => { zoomToLand(select.value); });
     partySelect && partySelect.addEventListener('change', () => { applyColors(); });
+
+    function rebuildPartySelect(){
+      if(!partySelect) return;
+      const list = mode === 'zweit' ? zweitParties : winners;
+      partySelect.innerHTML = '<option value="">Alle</option>' + list.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+    }
+
+    modeBtns.forEach(btn => btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-wk-mode') || 'erst';
+      if(next === mode) return;
+      mode = next;
+      modeBtns.forEach(b => { const on = b.getAttribute('data-wk-mode') === mode; b.classList.toggle('is-active', on); b.setAttribute('aria-checked', String(on)); });
+      legendItems.forEach(el => { el.hidden = el.getAttribute('data-legend-mode') !== mode; });
+      if(modeNote) modeNote.textContent = modeNoteText[mode];
+      if(partyLabel) partyLabel.textContent = (mode === 'zweit' ? 'Partei' : partyFilterLabel) + ':';
+      rebuildPartySelect();
+      hideTooltip();
+      applyColors();
+    }));
 
     applyColors();
   })();
