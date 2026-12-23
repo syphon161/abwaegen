@@ -101,9 +101,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
           <desc>Interaktive Karte der Wahlkreise. Farbe zeigt den Gewinner der Erststimme. Klick öffnet Details.</desc>
           <g id={`${id}-viewport`}>
             {features.map((f) => (
-              <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}, ${f.land}: ${f.winner}`} d={f.d}>
-                <title>{`WK ${f.nr} ${f.name} – ${f.winner}`}</title>
-              </path>
+              <path class="map-state wk-path" data-wknr={String(f.nr)} data-land={f.land} data-name={f.name} data-winner={f.winner} tabindex="0" role="button" aria-label={`Wahlkreis ${f.nr} ${f.name}, ${f.land}: ${f.winner}`} d={f.d} />
             ))}
           </g>
         </svg>
@@ -200,15 +198,31 @@ const hintSourceDate = "abgerufen 2026-12-19";
       const extra = d && d.erstLeader ? (' · Erststimme: ' + d.erstLeader.party + ' ' + fmtPct(d.erstLeader.pct)) : '';
       tooltip.innerHTML = '<strong>WK ' + esc(p.dataset.wknr) + ' · ' + esc(p.dataset.name) + '</strong><span>' + esc(p.dataset.land) + ' · ' + esc(p.dataset.winner) + esc(extra) + '</span>';
       tooltip.classList.add('is-visible');
-      moveTooltip(evt);
+      moveTooltip(evt, p);
     }
-    function moveTooltip(evt){
-      if(!tooltip || !frame || !evt) return;
+    function moveTooltip(evt, p){
+      if(!tooltip || !frame) return;
       const wrap = frame.getBoundingClientRect();
-      const x = (evt.clientX||0) - wrap.left + 12;
-      const y = (evt.clientY||0) - wrap.top + 12;
-      tooltip.style.left = Math.max(8, Math.min(x, wrap.width - 260)) + 'px';
-      tooltip.style.top = Math.max(8, Math.min(y, wrap.height - 70)) + 'px';
+      const tw = tooltip.offsetWidth || 240;
+      const th = tooltip.offsetHeight || 56;
+      const gap = 12;
+      let x, y;
+      if(p){
+        // Neben dem gehoverten Wahlkreis platzieren, nicht darüber:
+        // bevorzugt rechts, sonst links, sonst am Cursor.
+        const r = p.getBoundingClientRect();
+        x = r.right - wrap.left + gap;
+        if(x + tw > wrap.width - 8) x = r.left - wrap.left - tw - gap;
+        if(x < 8) x = (evt && evt.clientX ? evt.clientX : r.left + r.width / 2) - wrap.left + 20;
+        y = r.top - wrap.top + r.height / 2 - th / 2;
+      } else {
+        x = (evt.clientX||0) - wrap.left + 20;
+        y = (evt.clientY||0) - wrap.top + 20;
+      }
+      x = Math.max(8, Math.min(x, wrap.width - tw - 8));
+      y = Math.max(8, Math.min(y, wrap.height - th - 8));
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
     }
     function hideTooltip(){ tooltip && tooltip.classList.remove('is-visible'); }
 
@@ -376,7 +390,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
 
     paths.forEach(p => {
       p.addEventListener('mouseenter', (e)=>{ showTooltip(p,e); });
-      p.addEventListener('mousemove', (e)=>{ moveTooltip(e); });
+      p.addEventListener('mousemove', (e)=>{ moveTooltip(e, p); });
       p.addEventListener('mouseleave', hideTooltip);
       p.addEventListener('focus', ()=>{ const r=p.getBoundingClientRect(); showTooltip(p,{clientX:r.left+r.width/2, clientY:r.top+r.height/2}); });
       p.addEventListener('blur', hideTooltip);

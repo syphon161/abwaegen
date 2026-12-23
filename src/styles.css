@@ -638,7 +638,7 @@ img,svg{border-radius:0}
 .const-controls-row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:flex-end}
 .const-controls-row .map-select{min-width:180px;max-width:320px}
 .zoom-controls{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
-.wk-map-frame{padding:8px}
+.wk-map-frame{padding:8px;position:relative}
 .wk-map-svg{width:100%;height:min(72vh,760px);display:block;touch-action:none;cursor:grab}
 .wk-map-svg.is-dragging{cursor:grabbing}
 .const-map .map-frame{background:var(--color-bg-muted)}
