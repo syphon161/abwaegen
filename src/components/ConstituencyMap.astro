@@ -79,11 +79,11 @@ const hintSourceDate = "abgerufen 2026-12-19";
         <div class="map-segmented" role="radiogroup" aria-labelledby={`${id}-mode-label`}>
           <button type="button" class="map-seg is-active" role="radio" aria-checked="true" data-wk-mode="erst">
             <span class="map-seg-title">Erststimme</span>
-            <span class="map-seg-desc">Gewinner im Wahlkreis</span>
+            <span class="map-seg-desc">Wahl einer Kandidatin oder eines Kandidaten im Wahlkreis</span>
           </button>
           <button type="button" class="map-seg" role="radio" aria-checked="false" data-wk-mode="zweit">
             <span class="map-seg-title">Zweitstimme</span>
-            <span class="map-seg-desc">Stärkste Partei im Wahlkreis</span>
+            <span class="map-seg-desc">Wahl der Landesliste einer Partei; maßgeblich für die Sitze im Bundestag</span>
           </button>
         </div>
       </div>
@@ -114,7 +114,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
         <button type="button" class="btn" id={`${id}-zoom-reset`}>Zurücksetzen</button>
       </div>
     </div>
-    <p class="small muted" style="margin:8px 0 0 0;"><span id={`${id}-mode-note`}>Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).</span> Zoom: +/−, Strg+Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
+    <p class="small muted" style="margin:8px 0 0 0;"><span id={`${id}-mode-note`}>Kartenfarbe: meiste Erststimmen im Wahlkreis (amtliches Endergebnis).</span> Zoom: +/−, Strg+Mausrad oder Pinch. Verschieben: Ziehen. Doppelklick: hineinzoomen.</p>
   </div>
 
   <div class="map-layout">
@@ -216,8 +216,8 @@ const hintSourceDate = "abgerufen 2026-12-19";
     function outline(w){ return partyOutlines[w] || ''; }
     function shownParty(p){ return mode === 'zweit' ? (p.dataset.zweitParty || '') : (p.dataset.winner || ''); }
     const modeNoteText = {
-      erst: 'Farbe = Gewinner im Wahlkreis (Erststimme, amtlich).',
-      zweit: 'Farbe = stärkste Partei im Wahlkreis (Zweitstimme, amtlich).',
+      erst: 'Kartenfarbe: meiste Erststimmen im Wahlkreis (amtliches Endergebnis).',
+      zweit: 'Kartenfarbe: meiste Zweitstimmen im Wahlkreis (amtliches Endergebnis).',
     };
 
     function applyColors(){
