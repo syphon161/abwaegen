@@ -44,13 +44,13 @@ Die amtliche Festsetzung für 2025 nennt 21 anspruchsberechtigte Parteien. CDU u
 
 ## Ergebnis: Parteien ohne Kriteriumserfüllung
 
-Diese Parteien erfüllen das Kriterium nach der geprüften Datenlage nicht. Sie wurden **nicht entfernt**, sondern bleiben als Bestandseinträge sichtbar.
+Diese Parteien erfüllen das Kriterium nach der geprüften Datenlage nicht. DKP und Die Heimat bleiben als Bestandseinträge sichtbar. Die Piratenpartei wurde am 2026-12-23 auf ausdrücklichen Wunsch aus der Übersicht entfernt.
 
 | Partei | Geprüfte Ergebnisse | Status auf /parteien |
 |---|---|---|
-| Piratenpartei Deutschland | BTW 2025 0,0 %, EU 2024 gerundet 0,5 % (unter der Schwelle; nicht in der amtlichen Festsetzung 2025), kein Landtagssitz | bleibt (`piraten`) |
-| DKP | BTW 2025 0,0 %, EU 2024 0,0 %, kein Landtagssitz, nicht in der amtlichen Festsetzung 2025 | bleibt (`dkp`) |
-| Die Heimat (vormals NPD) | BTW 2025 0,0 %, EU 2024 0,1 %, kein Landtagssitz, nicht in der amtlichen Festsetzung 2025 | bleibt (`die-heimat`) |
+| Piratenpartei Deutschland | BTW 2025 0,0 %, EU 2024 gerundet 0,5 % (unter der Schwelle; nicht in der amtlichen Festsetzung 2025), kein Landtagssitz | entfernt auf Wunsch (`piraten`) |
+| DKP | BTW 2025 nicht separat ausgewiesen (Übrige), EU 2024 0,0 %, kein Landtagssitz, nicht in der amtlichen Festsetzung 2025 | bleibt (`dkp`) |
+| Die Heimat (vormals NPD) | BTW 2025 nicht separat ausgewiesen (Übrige), EU 2024 0,1 %, kein Landtagssitz, nicht in der amtlichen Festsetzung 2025 | bleibt (`die-heimat`) |
 
 ### Weitere geprüfte Fälle ohne Aufnahme
 
@@ -66,6 +66,10 @@ Für alle neu aufgenommenen Parteien wurden Einträge im gleichen Raster angeleg
 - `src/data/compass.json`: SSW mit allen 75 Thesen als „keine Aussage im Programm“ eingetragen, bis eine belegte Position vorliegt. Die übrigen neuen Parteien folgen, sobald ihre Programme für den Kompass geprüft sind.
 - `data/programme-zusammenfassung.json`: SSW-Auszüge mit Seitenangaben aus dem Wahlprogramm 2025; für die übrigen neuen Parteien nutzt die Seite die Zusammenfassung aus `parties.json` (ohne Seitenangabe) als Fallback.
 - `src/data/btw2025.json`: SSW-Zweitstimmenergebnis 0,2 % (bundesweit) und 4,0 % in Schleswig-Holstein ergänzt; die Sonstige-Restposition entsprechend angepasst.
+
+## Entfernt
+
+- **Piratenpartei Deutschland** am 2026-12-23 auf ausdrücklichen Wunsch: Einträge aus `parties.json`, `compass.json`, `programme-zusammenfassung.json`, `logos.json` und `landesparteien.json` entfernt; die Logo-Datei `public/parteien/piraten.svg` wurde gelöscht, nachdem `rg piraten.svg` keine Referenz mehr fand. Amtliche Wahlergebnisse in `btw2025.json` und `landtagswahlen.json` bleiben als historische Daten erhalten.
 
 ## Offene Lücken
 
