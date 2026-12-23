@@ -133,6 +133,7 @@ for (const file of files) {
     fitTo: { mode: 'width', value: 1200 },
     font: { loadSystemFonts: true },
   }).render().asPng();
+  fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, slug + '.png'), png);
   count++;
 }
