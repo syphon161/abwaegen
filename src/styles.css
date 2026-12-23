@@ -588,7 +588,7 @@ img,svg{border-radius:0}
 .state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 .state-map .map-card{padding:16px;position:relative}
 .state-map .map-frame{position:relative;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:16px;padding:10px;overflow:hidden}
-.state-map .de-map{width:100%;height:auto;display:block;aspect-ratio: 594 / 508}
+.state-map .de-map{width:100%;height:auto;display:block}
 .state-map .map-bg{fill:var(--color-bg-muted)}
 .state-map .map-state{stroke:var(--color-bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s ease,stroke-width .15s ease,filter .15s ease;paint-order:stroke fill}
 .state-map .map-state:hover,.state-map .map-state:focus-visible{opacity:.88;stroke:var(--color-ink,#14171F);stroke-width:2;outline:none}
