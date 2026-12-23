@@ -1035,32 +1035,93 @@ document.addEventListener('click', (e) => {
 
 // Term hints (delegated, works for dynamic content)
 (() => {
+  const MARGIN = 12;
+  const MAX_WIDTH = 320;
+  const GAP = 8;
+  let openBtn = null;
+  let repositionQueued = false;
+
+  function popFor(btn){ return document.getElementById(btn.getAttribute('aria-controls') || ''); }
+  function resetPop(pop){
+    if (!pop) return;
+    pop.hidden = true;
+    pop.style.left = ''; pop.style.top = ''; pop.style.width = ''; pop.style.maxHeight = '';
+  }
   function closeAll(except){
+    openBtn = null;
     document.querySelectorAll('.term-hint-btn[aria-expanded="true"]').forEach(btn => {
       if (except && btn === except) return;
       btn.setAttribute('aria-expanded','false');
-      const pop = document.getElementById(btn.getAttribute('aria-controls') || '');
-      if (pop) pop.hidden = true;
       btn.closest('.term-hint-wrap')?.classList.remove('is-open');
+      resetPop(popFor(btn));
     });
   }
+  function place(btn, pop){
+    pop.hidden = false;
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const width = Math.min(MAX_WIDTH, vw - MARGIN * 2);
+    const r = btn.getBoundingClientRect();
+    pop.style.width = width + 'px';
+    pop.style.maxHeight = Math.max(96, vh - MARGIN * 2) + 'px';
+
+    let left = r.left;
+    if (left + width > vw - MARGIN) left = r.right - width;
+    left = Math.min(Math.max(MARGIN, left), vw - MARGIN - width);
+
+    const h = pop.getBoundingClientRect().height;
+    const below = r.bottom + GAP;
+    const above = r.top - GAP - h;
+    let top;
+    if (below + h <= vh - MARGIN) top = below;
+    else if (above >= MARGIN) top = above;
+    else top = Math.max(MARGIN, Math.min(below, vh - MARGIN - h));
+
+    pop.style.left = Math.floor(left) + 'px';
+    pop.style.top = Math.floor(top) + 'px';
+  }
+
+  function reposition(){
+    if (repositionQueued || !openBtn) return;
+    repositionQueued = true;
+    requestAnimationFrame(() => {
+      repositionQueued = false;
+      if (!openBtn) return;
+      const pop = popFor(openBtn);
+      if (pop && !pop.hidden) place(openBtn, pop);
+    });
+  }
+
   document.addEventListener('click', (e) => {
     const btn = e.target instanceof Element ? e.target.closest('.term-hint-btn') : null;
     if (btn) {
       e.preventDefault();
       e.stopPropagation();
-      const pop = document.getElementById(btn.getAttribute('aria-controls') || '');
+      const pop = popFor(btn);
+      if (!pop) return;
       const open = btn.getAttribute('aria-expanded') === 'true';
       closeAll(btn);
       btn.setAttribute('aria-expanded', String(!open));
-      if (pop) pop.hidden = open;
       btn.closest('.term-hint-wrap')?.classList.toggle('is-open', !open);
+      openBtn = open ? null : btn;
+      if (open) resetPop(pop); else place(btn, pop);
       return;
     }
     if (e.target instanceof Element && e.target.closest('.term-hint-pop')) return;
     closeAll();
   }, true);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('.term-hint-btn[aria-expanded="true"]');
+    if (!open) return;
+    closeAll();
+    open.focus();
+  });
+  window.addEventListener('resize', reposition);
+  window.addEventListener('scroll', (e) => {
+    if (e.target instanceof Element && e.target.closest('.term-hint-pop')) return;
+    reposition();
+  }, true);
 })();
 
 // Prefetch internal pages on intent
