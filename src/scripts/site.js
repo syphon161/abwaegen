@@ -356,6 +356,15 @@ if ('serviceWorker' in navigator) {
     });
 
     menu.addEventListener('keydown', (e) => {
+      // Fokus im mobilen Mehr-Sheet halten (es liegt modal über der Seite)
+      if (e.key === 'Tab' && menu.id === 'more-menu' && window.matchMedia('(max-width: 900px)').matches) {
+        const items = focusables(menu);
+        if (items.length) {
+          const first = items[0], last = items[items.length - 1];
+          if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        }
+      }
       const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
       if (!keys.includes(e.key)) return;
       const items = focusables(menu);
@@ -1211,16 +1220,18 @@ document.addEventListener('click', (e) => {
     document.head.appendChild(link);
   };
   const idle = (fn) => ('requestIdleCallback' in window) ? window.requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 200);
+  const intentSelector = '.primary-nav a[href^="/"], .mobile-tabbar a[href^="/"], .more-menu a[href^="/"], .hero-quicklinks a[href^="/"], .bento-card[href^="/"]';
   document.addEventListener('pointerover', (e) => {
-    const a = e.target?.closest?.('.primary-nav a[href^="/"], .hero-quicklinks a[href^="/"], .bento-card[href^="/"]');
+    const a = e.target?.closest?.(intentSelector);
     if (a) prefetch(toUrl(a));
   }, { passive: true });
   document.addEventListener('focusin', (e) => {
-    const a = e.target?.closest?.('.primary-nav a[href^="/"], .hero-quicklinks a[href^="/"], .bento-card[href^="/"]');
+    const a = e.target?.closest?.(intentSelector);
     if (a) prefetch(toUrl(a));
   });
   idle(() => {
-    Array.from(document.querySelectorAll('.primary-nav a[href^="/"]'))
+    Array.from(document.querySelectorAll('.primary-nav a[href^="/"], .mobile-tabbar a[href^="/"]'))
+      .filter((a) => a.offsetParent !== null)
       .map(toUrl)
       .filter(Boolean)
       .slice(0, 6)
@@ -1246,3 +1257,9 @@ document.addEventListener('click', (e) => {
     if (main && typeof main.focus === 'function') main.focus({ preventScroll: true });
   });
 })();
+
+// iOS wendet :active-Press-Feedback nur an, wenn ein Touch-Listener registriert ist.
+// Passiv registriert: kostet nichts und blockiert das Scrollen nicht.
+if ('ontouchstart' in window) {
+  document.addEventListener('touchstart', () => {}, { passive: true });
+}
