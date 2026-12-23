@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "updatedAt": "2026-12-23T12:57:20.969Z",
+    "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
+  },
+  "days": {
+    "2026-12-23": {
+      "date": "2026-12-23",
+      "kind": "top-titles",
+      "ai": false,
+      "label": "Ohne KI – Top-Meldungen",
+      "sentences": [],
+      "dropped": [],
+      "top": [
+        {
+          "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
+          "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398"
+        },
+        {
+          "id": "auto-www-bundesregierung-de-breg-de-aktuelles-abschaffung-bonpfli",
+          "title": "Digitale Belege statt Papierbons",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/abschaffung-bonpflicht-2453568"
+        },
+        {
+          "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247122",
+          "title": "Einsatz von KI und Automatisierung in deutschen Unternehmen",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247122"
+        }
+      ],
+      "text": "Zoll kann stärker gegen Finanzkriminalität vorgehen · Digitale Belege statt Papierbons · Einsatz von KI und Automatisierung in deutschen Unternehmen"
+    }
+  }
+}
