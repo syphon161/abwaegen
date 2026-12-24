@@ -67,13 +67,6 @@ function partyMatch(partyName, partyId) {
     'die-partei': ['die partei'],
     'bp': ['bp','bayernpartei'],
     'ssw': ['ssw','südschleswigscher wählerverband','suedschleswigscher waehlerverband'],
-    'familien-partei': ['familie','familien-partei','familien-partei deutschlands'],
-    'partei-des-fortschritts': ['pdf','partei des fortschritts'],
-    'die-basis': ['diebasis','die basis','basisdemokratische partei deutschland'],
-    'freie-sachsen': ['freie sachsen'],
-    'bvb-freie-waehler': ['bvb/freie wähler','bvb/freie waehler','bvb/fw'],
-    'tierschutz-hier': ['tierschutz hier!','tierschutz hier','aktion partei für tierschutz'],
-    'buendnis-deutschland': ['bündnis deutschland','buendnis deutschland']
   };
   const keys = map[partyId] || [partyId];
   return keys.some(k => n === k || n.replace(/[^a-z0-9\/ ]/g,'') === k);
@@ -111,13 +104,6 @@ const MONO = {
   "die-heimat": "HEIMAT",
   "dkp": "DKP",
   "ssw": "SSW",
-  "familien-partei": "FAMILIE",
-  "partei-des-fortschritts": "PdF",
-  "die-basis": "dieBasis",
-  "freie-sachsen": "FREIE SACHSEN",
-  "bvb-freie-waehler": "BVB/FW",
-  "tierschutz-hier": "TIERSCHUTZ hier!",
-  "buendnis-deutschland": "BÜNDNIS DEUTSCHLAND",
 };
 const monogram = MONO[p.id] || (p.short || p.name || "").trim().toUpperCase();
 

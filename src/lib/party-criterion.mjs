@@ -41,13 +41,6 @@ export const CRITERION_PARTY_IDS = new Set([
   'die-partei',
   'oedp',
   'ssw',
-  'familien-partei',
-  'partei-des-fortschritts',
-  'die-basis',
-  'freie-sachsen',
-  'bvb-freie-waehler',
-  'tierschutz-hier',
-  'buendnis-deutschland',
 ]);
 
 export function meetsCriterion(id) {

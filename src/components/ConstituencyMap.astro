@@ -47,7 +47,7 @@ const detailByNr: Record<string, Detail> = Object.fromEntries(details.map(d => [
 // ohne Wahlkreismandat steht am Ende.
 const legendNames = [
   'CDU', 'CSU', 'SPD', 'Grüne', 'AfD', 'Die Linke', 'FDP', 'BSW',
-  'Freie Wähler', 'SSW', 'Tierschutzpartei', 'Volt', 'dieBasis', 'Die PARTEI',
+  'Freie Wähler', 'SSW', 'Tierschutzpartei', 'Volt', 'Die PARTEI',
 ].sort((a, b) => a.localeCompare(b, 'de')).concat('Kein Wahlkreismandat (Zweitstimmendeckung)');
 const legendItems = legendNames.map((name) => ({
   name,
