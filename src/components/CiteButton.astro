@@ -1,19 +1,23 @@
 ---
 interface Props {
-  lang?: "de" | "en" | "fr" | "tr" | "es" | "it" | "pl";
+  lang?: "de" | "en" | "fr" | "tr" | "es" | "it" | "pl" | "pt";
   title: string;
   path?: string;
 }
 const { lang = "de", title, path = Astro.url.pathname } = Astro.props;
 const site = Astro.site ?? new URL("https://abwaegen.syphon161.workers.dev");
 const url = new URL(path, site).href;
-const locale = lang === "de" ? "de-DE" : lang === "en" ? "en-GB" : lang === "fr" ? "fr-FR" : lang === "tr" ? "tr-TR" : lang === "es" ? "es-ES" : lang === "it" ? "it-IT" : lang === "pl" ? "pl-PL" : "de-DE";
+const locale = lang === "de" ? "de-DE" : lang === "en" ? "en-GB" : lang === "fr" ? "fr-FR" : lang === "tr" ? "tr-TR" : lang === "es" ? "es-ES" : lang === "it" ? "it-IT" : lang === "pl" ? "pl-PL" : lang === "pt" ? "pt-PT" : "de-DE";
 const accessed = new Date().toLocaleDateString(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
 const labels = {
   de: ["Zitieren", "Kopiert", "abgerufen am"],
   en: ["Cite", "Copied", "accessed"],
   fr: ["Citer", "Copié", "consulté le"],
   tr: ["Alıntıla", "Kopyalandı", "erişim"],
+  es: ["Citar", "Copiado", "consultado el"],
+  it: ["Cita", "Copiato", "consultato il"],
+  pl: ["Cytuj", "Skopiowano", "dostęp"],
+  pt: ["Citar", "Copiado", "acedido em"],
 } as const;
 const [label, copiedLabel, accessedLabel] = labels[lang] ?? labels.de;
 const citation = `Abwägen: „${title}“. ${url} – ${accessedLabel} ${accessed}.`;
