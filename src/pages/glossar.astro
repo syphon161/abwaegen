@@ -9,7 +9,12 @@ const entries = [...glossary]
 
 function groupLetter(term: string): string {
   const first = term.trim().charAt(0).toUpperCase();
-  const normalisiert = first.replace("Ä", "A").replace("Ö", "O").replace("Ü", "U");
+  const normalisiert = first
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace("Ä", "A")
+    .replace("Ö", "O")
+    .replace("Ü", "U");
   return /[A-Z]/.test(normalisiert) ? normalisiert : "#";
 }
 
@@ -27,132 +32,377 @@ groups.sort((a, b) => a.letter.localeCompare(b.letter, "de"));
 
 const title = "Glossar – politische Begriffe";
 const description =
-  "Kurzerklärungen wichtiger politischer Begriffe rund um Wahlen, Parteien, Parlamente und Abstimmungen.";
+  "Kurzerklärungen wichtiger politischer Begriffe rund um Wahlen, Parlamente, Parteien und politische Entscheidungen.";
+const total = entries.length;
 ---
 
 <Base title={title} description={description} active="glossar">
   <section class="page-hero">
-    <p class="kicker">Glossar</p>
+    <p class="kicker">Nachschlagen</p>
     <h1>Politisches Glossar</h1>
-    <p class="dek">Wichtige Begriffe aus der Politik einfach erklärt.</p>
+    <p class="dek">Wichtige Begriffe aus Politik und Wahlen kurz und verständlich erklärt.</p>
+    <div class="page-meta">
+      <span class="badge">{total} Begriffe</span>
+      <span class="badge">Alphabetisch sortiert</span>
+    </div>
   </section>
 
   <section class="content">
-    <div class="glossar-search">
-      <label for="glossar-search" class="small muted">Begriff suchen</label>
-      <input
-        type="search"
-        id="glossar-search"
-        class="glossar-search-input"
-        placeholder="Begriff suchen …"
-        autocomplete="off"
-      />
+    <div class="card glossar-toolbar">
+      <div class="glossar-toolbar-row">
+        <label class="glossar-search-label" for="glossar-search">Begriff suchen</label>
+        <div class="glossar-search-wrap">
+          <svg class="glossar-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input
+            type="search"
+            id="glossar-search"
+            class="glossar-search-input"
+            placeholder="Zum Beispiel: Fraktion, Koalition, Erststimme …"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+      <div class="glossar-toolbar-meta">
+        <p class="small muted glossar-count" id="glossar-count" aria-live="polite">{total} von {total} Begriffen</p>
+        <button type="button" class="glossar-reset" id="glossar-reset" hidden>Suche zurücksetzen</button>
+      </div>
     </div>
 
-    <nav class="letter-nav" aria-label="Nach Buchstaben springen">
+    <nav class="glossar-letter-nav" aria-label="Nach Anfangsbuchstaben springen">
       {groups.map((group) => (
-        <a href={`#glossar-${group.letter}`}>{group.letter}</a>
+        <a class="glossar-letter" href={`#glossar-${group.letter}`} data-letter-link={group.letter}>
+          <span class="glossar-letter-char">{group.letter}</span>
+          <span class="glossar-letter-count" aria-hidden="true">{group.terms.length}</span>
+        </a>
       ))}
     </nav>
 
-    {groups.map((group) => (
-      <section class="glossar-section" id={`glossar-${group.letter}`}>
-        <h2 class="glossar-section-head">{group.letter}</h2>
-        {group.terms.map((entry) => (
-          <div class="glossar-term" data-search={`${entry.term.de} ${entry.def?.de || ""}`.toLocaleLowerCase("de-DE")}>
-            <h3 id={`begriff-${entry.id}`}>{entry.term.de}</h3>
-            <p class="glossar-definition">{entry.def?.de || "keine Angabe"}</p>
+    <div class="glossar-groups" id="glossar-groups">
+      {groups.map((group) => (
+        <section class="glossar-section" id={`glossar-${group.letter}`} data-letter-section={group.letter}>
+          <div class="glossar-section-head">
+            <h2 class="glossar-section-letter">
+              <span class="glossar-section-char">{group.letter}</span>
+              <span class="glossar-section-label">Begriffe mit {group.letter}</span>
+            </h2>
+            <span class="glossar-section-count small muted" data-letter-count={group.letter}>{group.terms.length}</span>
           </div>
-        ))}
-      </section>
-    ))}
+          <div class="glossar-term-grid">
+            {group.terms.map((entry) => (
+              <article class="glossar-term" id={`begriff-${entry.id}`} data-search={`${entry.term.de} ${entry.def?.de || ""}`.toLocaleLowerCase("de-DE")}>
+                <h3 class="glossar-term-title">{entry.term.de}</h3>
+                <p class="glossar-definition">{entry.def?.de || "Keine Angabe."}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
 
-    <p id="glossar-empty" class="glossar-empty" hidden>Keine Begriffe gefunden.</p>
+    <div id="glossar-empty" class="card glossar-empty" hidden>
+      <p class="glossar-empty-title">Kein passender Begriff gefunden.</p>
+      <p class="small muted glossar-empty-text">Versuche einen anderen Suchbegriff oder setze die Suche zurück.</p>
+    </div>
 
-    <div class="glossar-sources">
-      <h2 class="section-title">Quellen</h2>
-      <p class="small muted">Die Definitionen sind redaktionelle Kurzerklärungen. Zum Nachprüfen und Vertiefen dienen diese öffentlichen Referenzen:</p>
-      <ul class="list-clean">
-        <li><a class="inline" href="https://www.bundestag.de/">Deutscher Bundestag</a> – Gesetzgebung, Plenum und Ausschüsse</li>
-        <li><a class="inline" href="https://www.bundeswahlleiterin.de/">Die Bundeswahlleiterin</a> – Wahlsystem, Wahltermine und amtliche Ergebnisse</li>
-        <li><a class="inline" href="https://www.bpb.de/">Bundeszentrale für politische Bildung</a> – politische Grundbegriffe und Einordnungen</li>
-        <li><a class="inline" href="https://www.gesetze-im-internet.de/gg/">Grundgesetz</a> – Verfassungsrecht, bereitgestellt vom Bundesministerium der Justiz</li>
-        <li><a class="inline" href="https://www.bundesregierung.de/">Bundesregierung</a> – Regierungshandeln, Ministerien und Beschlüsse</li>
+    <div class="glossar-sources card">
+      <p class="kicker">Einordnung</p>
+      <h2 class="section-title glossar-sources-title">Quellen und Hinweise</h2>
+      <p class="glossar-sources-lead">Die Definitionen sind redaktionelle Kurzerklärungen in einfacher Sprache. Zum Nachprüfen und Vertiefen dienen diese öffentlichen Referenzen:</p>
+      <ul class="list-clean glossar-source-list">
+        <li><a class="inline" href="https://www.bundestag.de/" target="_blank" rel="noopener noreferrer">Deutscher Bundestag</a> <span class="muted">– Gesetzgebung, Plenum und Ausschüsse</span></li>
+        <li><a class="inline" href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Die Bundeswahlleiterin</a> <span class="muted">– Wahlsystem, Wahltermine und amtliche Ergebnisse</span></li>
+        <li><a class="inline" href="https://www.bpb.de/" target="_blank" rel="noopener noreferrer">Bundeszentrale für politische Bildung</a> <span class="muted">– politische Grundbegriffe und Einordnungen</span></li>
+        <li><a class="inline" href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer">Grundgesetz</a> <span class="muted">– Verfassungsrecht, bereitgestellt vom Bundesministerium der Justiz</span></li>
+        <li><a class="inline" href="https://www.bundesregierung.de/" target="_blank" rel="noopener noreferrer">Bundesregierung</a> <span class="muted">– Regierungshandeln, Ministerien und Beschlüsse</span></li>
       </ul>
-      <p class="small muted">Korrekturhinweise: <a href="/korrekturen/">Korrekturen</a> · <a href="/quellen/">Quellenübersicht</a>.</p>
+      <p class="small muted glossar-sources-note">Hinweis gesehen? <a href="/korrekturen/">Korrektur melden</a> · <a href="/quellen/">Quellenübersicht</a></p>
     </div>
   </section>
 
   <script is:inline>
     const input = document.getElementById('glossar-search');
     const terms = Array.from(document.querySelectorAll('.glossar-term'));
-    const sections = Array.from(document.querySelectorAll('.glossar-section'));
+    const sections = Array.from(document.querySelectorAll('[data-letter-section]'));
+    const letterLinks = Array.from(document.querySelectorAll('[data-letter-link]'));
     const empty = document.getElementById('glossar-empty');
+    const count = document.getElementById('glossar-count');
+    const reset = document.getElementById('glossar-reset');
+    const total = terms.length;
 
     function normalize(value) {
-      return String(value || '').toLocaleLowerCase('de-DE');
+      return String(value || '').toLocaleLowerCase('de-DE').trim();
     }
 
     function filter(query) {
-      const q = normalize(query.trim());
+      const q = normalize(query);
       let visible = 0;
+
       terms.forEach((term) => {
         const show = !q || normalize(term.dataset.search).includes(q);
         term.hidden = !show;
         if (show) visible++;
       });
+
       sections.forEach((section) => {
-        section.hidden = !section.querySelector('.glossar-term:not([hidden])');
+        const letter = section.getAttribute('data-letter-section') || '';
+        const matches = section.querySelectorAll('.glossar-term:not([hidden])').length;
+        section.hidden = matches === 0;
+        const countEl = section.querySelector('[data-letter-count]');
+        if (countEl) countEl.textContent = String(matches);
+        const link = letterLinks.find((l) => l.getAttribute('data-letter-link') === letter);
+        if (link) {
+          link.classList.toggle('is-muted', matches === 0);
+          link.setAttribute('aria-disabled', matches === 0 ? 'true' : 'false');
+          link.tabIndex = matches === 0 ? -1 : 0;
+        }
       });
-      empty.hidden = visible > 0;
+
+      if (count) count.textContent = visible + ' von ' + total + ' Begriffen';
+      if (empty) empty.hidden = visible > 0;
+      if (reset) reset.hidden = !q;
     }
 
-    input.addEventListener('input', () => filter(input.value));
+    input?.addEventListener('input', () => filter(input.value));
+    reset?.addEventListener('click', () => {
+      if (!input) return;
+      input.value = '';
+      filter('');
+      input.focus();
+    });
   </script>
 </Base>
 
 <style>
-  .letter-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 1rem 0 1.5rem;
+  .glossar-toolbar {
+    padding: 20px 22px;
+    margin-bottom: 18px;
   }
-  .letter-nav a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2rem;
-    height: 2rem;
-    border: 1px solid var(--line, currentColor);
-    border-radius: 0.4rem;
-    text-decoration: none;
-    font-size: 0.9rem;
-  }
-  .glossar-search {
+  .glossar-toolbar-row {
     display: grid;
-    gap: 0.35rem;
-    max-width: 26rem;
+    gap: 10px;
+  }
+  .glossar-search-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-text-soft);
+  }
+  .glossar-search-wrap {
+    position: relative;
+  }
+  .glossar-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    pointer-events: none;
   }
   .glossar-search-input {
     width: 100%;
+    padding-left: 42px !important;
+  }
+  .glossar-toolbar-meta {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .glossar-count {
+    margin: 0;
+  }
+  .glossar-reset {
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .glossar-reset:hover {
+    color: var(--color-text);
+  }
+
+  .glossar-letter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 28px;
+  }
+  .glossar-letter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+  .glossar-letter:hover {
+    background: var(--color-bg-muted);
+    border-color: var(--color-border-strong);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+  .glossar-letter:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .glossar-letter.is-muted {
+    opacity: 0.45;
+  }
+  .glossar-letter-char {
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1;
+    min-width: 0.7em;
+    text-align: center;
+  }
+  .glossar-letter-count {
+    font-size: 0.72rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .glossar-groups {
+    display: grid;
+    gap: 28px;
   }
   .glossar-section {
-    margin-top: 2rem;
+    scroll-margin-top: 96px;
   }
   .glossar-section-head {
-    border-bottom: 1px solid var(--line, currentColor);
-    padding-bottom: 0.35rem;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .glossar-section-letter {
+    margin: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .glossar-section-char {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+  }
+  .glossar-section-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+  .glossar-section-count {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .glossar-term-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
   .glossar-term {
-    margin-top: 1rem;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md, 16px);
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    scroll-margin-top: 96px;
   }
-  .glossar-term h3 {
-    margin-bottom: 0.25rem;
+  .glossar-term-title {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    color: var(--color-text);
   }
+  .glossar-definition {
+    margin: 0;
+    color: var(--color-text-soft);
+    line-height: 1.72;
+    font-size: 0.96rem;
+  }
+
+  .glossar-empty {
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .glossar-empty-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .glossar-empty-text {
+    margin: 8px 0 0;
+  }
+
   .glossar-sources {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--color-border, currentColor);
+    margin-top: 34px;
+    padding: 24px 24px 22px;
+  }
+  .glossar-sources-title {
+    margin-bottom: 10px;
+  }
+  .glossar-sources-lead {
+    margin: 0;
+    color: var(--color-text-soft);
+    line-height: 1.72;
+    max-width: 70ch;
+  }
+  .glossar-source-list {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+  }
+  .glossar-source-list li {
+    line-height: 1.65;
+  }
+  .glossar-sources-note {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 800px) {
+    .glossar-term-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .glossar-toolbar {
+      padding: 18px;
+    }
+    .glossar-letter-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .glossar-letter {
+      flex: 0 0 auto;
+    }
+    .glossar-section-label {
+      display: none;
+    }
+    .glossar-sources {
+      padding: 20px 18px;
+    }
   }
 </style>
