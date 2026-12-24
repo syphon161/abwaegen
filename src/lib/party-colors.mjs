@@ -133,22 +133,10 @@ const DEFINITIONS = [
     source: 'public/parteien/dkp.svg',
   },
   {
-    id: 'die-basis',
-    color: '#FF5100',
-    aliases: ['dieBasis', 'Basisdemokratische Partei Deutschland'],
-    source: 'https://diebasis-partei.de/',
-  },
-  {
     id: 'bayernpartei',
     color: '#386ABC',
     aliases: ['Bayernpartei', 'BP'],
     source: 'https://www.bayernpartei.de/',
-  },
-  {
-    id: 'familien-partei',
-    color: '#FF6600',
-    aliases: ['Familien-Partei', 'Familien-Partei Deutschlands'],
-    source: 'https://www.familien-partei.de/',
   },
 ];
 

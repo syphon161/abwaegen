@@ -165,16 +165,9 @@ const PARTY_ALIASES = {
   'dkp': 'dkp',
   'pdh': 'pdh',
   'ssw': 'ssw', 'südschleswigscher wählerverband': 'ssw',
-  'familie': 'familien-partei', 'familien-partei': 'familien-partei', 'familien-partei deutschlands': 'familien-partei',
-  'pdf': 'partei-des-fortschritts', 'partei des fortschritts': 'partei-des-fortschritts',
-  'diebasis': 'die-basis', 'die basis': 'die-basis', 'basisdemokratische partei deutschland': 'die-basis',
-  'freie sachsen': 'freie-sachsen',
-  'bvb/freie wähler': 'bvb-freie-waehler',
-  'tierschutz hier!': 'tierschutz-hier',
-  'bündnis deutschland': 'buendnis-deutschland', 'buendnis deutschland': 'buendnis-deutschland'
 };
 const NON_PARTY_LABELS = new Set(['fraktionslos', 'sonstige']);
-const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'freie sachsen', 'bunt.saar', 'diebasis', 'tierschutz hier!']);
+const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'bunt.saar']);
 
 function partyIdFor(name) {
   const key = normalizeText(name).toLowerCase();

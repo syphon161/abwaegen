@@ -8,7 +8,7 @@ import { logoFileMap } from "../lib/party-logos.mjs";
 const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));
 const byId = Object.fromEntries((programmeSummary?.parties || []).map((p) => [p.id, p]));
 
-const MONO = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP","ssw":"SSW","familien-partei":"FAMILIE","partei-des-fortschritts":"PdF","die-basis":"dieBasis","freie-sachsen":"FREIE SACHSEN","bvb-freie-waehler":"BVB/FW","tierschutz-hier":"TIERSCHUTZ hier!","buendnis-deutschland":"BÜNDNIS DEUTSCHLAND"};
+const MONO = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP","ssw":"SSW"};
 const logoMap = logoFileMap();
 const logosFor = (id) => logoMap[id] || [];
 const monoFor = (p) => MONO[p.id] || (p.short||p.name||'').trim().slice(0,4).toUpperCase();
