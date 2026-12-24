@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23",
-    "updatedAt": "2026-12-23T19:29:46.034Z",
+    "generatedAt": "2026-12-24",
+    "updatedAt": "2026-12-24T00:03:35.730Z",
     "latest": "2026-12-23",
     "days": 12,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
@@ -9,7 +9,7 @@
   "days": [
     {
       "date": "2026-12-23",
-      "count": 8,
+      "count": 7,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
@@ -24,34 +24,25 @@
       },
       "summary": {
         "date": "2026-12-23",
-        "kind": "top-titles",
-        "ai": false,
-        "label": "Ohne KI – Top-Meldungen",
-        "sentences": [],
-        "dropped": [],
-        "top": [
-          {
-            "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
-            "title": "Bund überprüft Gesetz zum Schutz vor Kinderehen",
-            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247126"
-          },
-          {
-            "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
-            "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-            "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398"
-          },
-          {
-            "id": "auto-www-tagesschau-de-ausland-europa-eu-wiederaufbaufond-ungarn-",
-            "title": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder",
-            "url": "https://www.tagesschau.de/ausland/europa/eu-wiederaufbaufond-ungarn-100.html"
-          }
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-24T00:03:35.687Z",
+        "sentences": [
+          "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen.",
+          "Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen.",
+          "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder.",
+          "Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude.",
+          "Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
         ],
-        "text": "Bund überprüft Gesetz zum Schutz vor Kinderehen · Zoll kann stärker gegen Finanzkriminalität vorgehen · Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder"
+        "dropped": [],
+        "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude. Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
       }
     },
     {
       "date": "2026-12-22",
-      "count": 6,
+      "count": 3,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
@@ -68,13 +59,13 @@
     },
     {
       "date": "2026-12-21",
-      "count": 8,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bezugsdauer-kurzarb",
         "title": "Bezugsdauer wieder zwölf Monate",
         "category": "gesetz",
-        "what": "Bezugsdauer wieder zwölf Monate",
+        "what": "Ab dem 1. Januar 2027 gilt wieder die gesetzliche Bezugsdauer von zwölf Monaten für Kurzarbeitergeld. Die Verordnung zur Verlängerung der maximalen Bezugsdauer auf 24 Monate endet Ende 2026.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/bezugsdauer-kurzarbeitergeld-2326616",
@@ -85,7 +76,7 @@
     },
     {
       "date": "2026-12-20",
-      "count": 4,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-ausland-asien-proteste-im-libanon-worum-ge",
@@ -122,13 +113,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
-        "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
-        "category": "gesetz",
-        "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
+        "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
+        "category": "abstimmung",
+        "what": "Ablösung des Abfallverbringungsgesetzes beschlossen",
         "source": {
-          "label": "Bundesrat – Plenum kompakt",
-          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
+          "label": "Deutscher Bundestag – Aktuelle Themen",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
           "date": "2026-12-17"
         }
       },
@@ -136,7 +127,7 @@
     },
     {
       "date": "2026-12-16",
-      "count": 4,
+      "count": 1,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zukunftsprojekt-ddb",
@@ -153,7 +144,7 @@
     },
     {
       "date": "2026-12-15",
-      "count": 2,
+      "count": 1,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-3-3-millionen-euro-",
@@ -187,7 +178,7 @@
     },
     {
       "date": "2026-12-11",
-      "count": 5,
+      "count": 1,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
