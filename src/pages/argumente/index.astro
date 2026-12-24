@@ -1,4 +1,4 @@
----
+﻿---
 import Base from "../../layouts/Base.astro";
 import data from "../../data/argument-themen.json";
 
@@ -10,6 +10,7 @@ const topics = (data.topics || []).slice().sort((a, b) => {
 });
 const totalArgs = topics.reduce((s, t) => s + (t.count || ((t.pro?.length || 0) + (t.contra?.length || 0))), 0);
 const areas = AREA_ORDER.filter((a) => topics.some((t) => t.area === a));
+const areaCounts = Object.fromEntries(areas.map((a) => [a, topics.filter((t) => t.area === a).length]));
 
 const icons = {
   users: '<svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
@@ -51,28 +52,30 @@ const icons = {
       <p class="small muted arg-count" id="arg-count" aria-live="polite">{topics.length} Themen</p>
     </div>
 
-    <div class="arg-filters" role="group" aria-label="Bereich filtern">
-      <button type="button" class="arg-filter is-active" data-arg-filter="all" aria-pressed="true">Alle</button>
+    <div class="arg-filters" role="group" aria-label="Nach Bereich filtern">
+      <button type="button" class="arg-filter is-active" data-arg-filter="all" aria-pressed="true">Alle <span class="arg-filter-n">{topics.length}</span></button>
       {areas.map((area) => (
-        <button type="button" class="arg-filter" data-arg-filter={area} aria-pressed="false">{area}</button>
+        <button type="button" class="arg-filter" data-arg-filter={area} aria-pressed="false">{area} <span class="arg-filter-n">{areaCounts[area]}</span></button>
       ))}
     </div>
 
     <div class="arg-topic-grid" id="arg-topic-grid">
       {topics.map((t) => (
         <a class="card arg-topic-card" href={'/argumente/' + t.slug + '/'} data-area={t.area} data-search={(t.topic + ' ' + t.question + ' ' + t.lead + ' ' + t.area).toLowerCase()}>
-          <div class="arg-topic-top">
-            <div class="arg-topic-icon" aria-hidden="true" set:html={icons[t.icon] || icons.scale}></div>
-            <span class="arg-topic-area">{t.area}</span>
+          <div class="arg-topic-head">
+            <span class="arg-topic-icon" aria-hidden="true" set:html={icons[t.icon] || icons.scale}></span>
+            <div class="arg-topic-head-text">
+              <p class="arg-topic-area">{t.area}</p>
+              <h3 class="arg-topic-title">{t.topic}</h3>
+            </div>
           </div>
-          <h3 class="arg-topic-title">{t.topic}</h3>
           <p class="arg-topic-question">{t.question}</p>
-          <div class="arg-topic-meta">
+          <p class="arg-topic-meta">
             <span class="arg-topic-count">{t.pro.length} Pro · {t.contra.length} Contra</span>
             <span class="arg-topic-arrow" aria-hidden="true">
               <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </span>
-          </div>
+          </p>
         </a>
       ))}
     </div>
