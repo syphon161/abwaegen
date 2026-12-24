@@ -159,9 +159,10 @@ const textValueId = idPrefix + "-text-value";
       <div class="text-size-slider-wrap">
         <input id={sliderId} class="text-size-slider" type="range" min="85" max="150" step="5" value="100" data-text-size-slider aria-labelledby={sliderId + "-label"} />
         <div class="text-size-ticks" aria-hidden="true">
-          {[85, 100, 110, 125, 150].map((value) => (
-            <span style={`--at:${(((value - 85) / 65) * 100).toFixed(4)}%`}>{value}</span>
-          ))}
+          {[85, 100, 110, 125, 150].map((value) => {
+            const left = (((value - 85) / 65) * 100).toFixed(4);
+            return <span style={`left:${left}%`}>{value}</span>;
+          })}
         </div>
       </div>
       <span class="text-size-mark text-size-mark-large" aria-hidden="true">A</span>
