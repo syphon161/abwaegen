@@ -22,3 +22,11 @@ crons = ["0 0 * * *"]
 # Workers AI binding for Daily Brief summarization (no secret in repo)
 [ai]
 binding = "AI"
+
+# Optional (empfohlen, globales Rate-Limit für /api/argument-check):
+# In Cloudflare Dashboard/Wrangler einen Rate-Limit-Binding anlegen und hier eintragen.
+# Name muss AC_RATE_LIMITER sein. Beispiel (namespace_id im Dashboard anlegen):
+# [[ratelimits]]
+# name = "AC_RATE_LIMITER"
+# namespace_id = "<deine-namespace-id>"
+# simple = { limit = 20, period = 60 }
