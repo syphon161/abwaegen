@@ -8,7 +8,7 @@
 4. **Neutralität & Gleichbehandlung:** Alle Parteien, Argumente und Programme werden im selben Schema, mit gleichem Umfang und gleicher Darstellungslogik behandelt. Reihenfolge nicht wertend (alphabetisch, sofern keine andere neutrale fachliche Ordnung nötig ist). Parteifarben werden nie als Akzent für Bedienelemente benutzt. Ausnahme sind ausschließlich Datenvisualisierungen (Karten, Balken, Punkte, Parteiseiten): Dort gelten die offiziellen Farben aus `src/lib/party-colors.mjs`. Kartenhintergrund, Grenzen und Legenden nutzen Theme-Variablen.
 5. **Keine externen Abhängigkeiten beim Laden:** Keine externen Requests beim Laden, kein Tracking. Schriften und Icons lokal.
 6. **Sprache/Encoding:** Alle Texte auf Deutsch mit echten Umlauten, UTF-8.
-7. **Arbeitsweise:** Arbeite jede Aufgabe selbstständig bis zum Ende, stelle keine Rückfragen, behebe gefundene Probleme sofort selbst, teste lokal und committe am Ende.
+7. **Arbeitsweise:** Arbeite jede Aufgabe selbstständig bis zum Ende, stelle keine Rückfragen, behebe gefundene Probleme sofort selbst, teste lokal, committe am Ende und pushe sichere, geforderte Commits direkt per Git.
 8. **Commit-Gate:** Vor jedem Commit müssen `npm run build` und `npm test` mit Exit-Code 0 durchlaufen. Schlägt einer der beiden fehl, wird nicht committet, sondern zuerst repariert.
 9. **Löschregel:** Dateien nie löschen, ohne per Suche (z. B. `rg <name>`) zu belegen, dass nichts sie mehr verwendet. Den Beleg im Commit dokumentieren.
 10. **Ein Commit, eine Aufgabe:** Pro Commit genau eine abgeschlossene Aufgabe – keine Vermischung unabhängiger Änderungen.
