@@ -120,10 +120,20 @@ function svgFor({ title, kicker, pathname }) {
 </svg>`;
 }
 
-const files = walk(DIST).filter(f => f.endsWith('.html'));
+function readFileSafe(file) {
+  try {
+    return fs.readFileSync(file, 'utf8');
+  } catch (err) {
+    if (err && err.code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+const files = walk(DIST).filter((f) => f.endsWith('.html'));
 let count = 0;
 for (const file of files) {
-  const html = fs.readFileSync(file,'utf8');
+  const html = readFileSafe(file);
+  if (html === null) continue;
   const pathname = pathnameFor(file);
   const slug = slugFor(pathname);
   const title = pageTitle(html, file);
