@@ -1,15 +1,48 @@
 {
   "meta": {
     "generatedAt": "2026-12-24",
-    "updatedAt": "2026-12-24T00:03:35.730Z",
-    "latest": "2026-12-23",
-    "days": 12,
+    "updatedAt": "2026-12-24T11:34:52.434Z",
+    "latest": "2026-12-24",
+    "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
+      "date": "2026-12-24",
+      "count": 2,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
+        "title": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+        "category": "regierung",
+        "what": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+        "source": {
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/statement-by-the-president-of-the-french-republic-the-federal-chancellor-of-germany-the-president-of-the-council-of-ministers-of-the-italian-republic-the-prime-minister-of-poland-the-prime-minister-of-the-united-kingdom-the-president-of-the-european-council-and-the-president-of-the-european-commission-2467724",
+          "date": "2026-12-24"
+        }
+      },
+      "summary": {
+        "date": "2026-12-24",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-24T11:34:52.398Z",
+        "sentences": [
+          "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben.",
+          "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt.",
+          "Die genannten Politiker haben sich zu aktuellen Themen geäußert.",
+          "Der Richterbund äußert sich zur Situation in Sachsen-Anhalt.",
+          "Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+        ],
+        "dropped": [],
+        "text": "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt. Die genannten Politiker haben sich zu aktuellen Themen geäußert. Der Richterbund äußert sich zur Situation in Sachsen-Anhalt. Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+      }
+    },
+    {
       "date": "2026-12-23",
-      "count": 7,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
@@ -28,21 +61,21 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-24T00:03:35.687Z",
+        "generatedAt": "2026-12-24T11:34:51.504Z",
         "sentences": [
           "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen.",
           "Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen.",
           "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder.",
-          "Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude.",
-          "Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
+          "Christen in Syrien äußern Bedenken, die Weihnachtsfreude zu behindern.",
+          "Die Bundesregierung plant digitale Belege statt Papierbons und eine Wohnungsbau-Investitionsfonds."
         ],
         "dropped": [],
-        "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude. Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
+        "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken, die Weihnachtsfreude zu behindern. Die Bundesregierung plant digitale Belege statt Papierbons und eine Wohnungsbau-Investitionsfonds."
       }
     },
     {
       "date": "2026-12-22",
-      "count": 3,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
@@ -96,13 +129,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-regelalte",
-        "title": "Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-regelbedarfsermittl",
+        "title": "Regelbedarfe bleiben stabil",
         "category": "abstimmung",
-        "what": "Oppositionsanträge zur Rentenpolitik abgelehnt",
+        "what": "Das Kabinett hat ein Gesetz beschlossen, das die Höhe der Grundsicherung und der Asylbewerberleistungen neu ermittelt. Die Regelbedarfe bleiben stabil bis Juli 2028. Wer bedürftig ist, hat Anspruch auf Sozialleistungen.",
         "source": {
-          "label": "Deutscher Bundestag – Aktuelle Themen",
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/regelbedarfsermittlungsgesetz-2466226",
           "date": "2026-12-18"
         }
       },
@@ -121,57 +154,6 @@
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
           "date": "2026-12-17"
-        }
-      },
-      "summary": null
-    },
-    {
-      "date": "2026-12-16",
-      "count": 1,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zukunftsprojekt-ddb",
-        "title": "Zukunftsprojekt „DDBnext“: Bund investiert vier Millionen Euro in KI für die Deutsche Digitale Bibliothek - Bundesminister Wildberger und Kulturstaatsminister Weimer stärken die digitale Souveränität",
-        "category": "regierung",
-        "what": "Zukunftsprojekt „DDBnext“: Bund investiert vier Millionen Euro in KI für die Deutsche Digitale Bibliothek - Bundesminister Wildberger und Kulturstaatsminister Weimer stärken die digitale Souveränität",
-        "source": {
-          "label": "Bundesregierung – Pressemitteilungen",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/zukunftsprojekt-ddbnext-bund-investiert-vier-millionen-euro-in-ki-fuer-die-deutsche-digitale-bibliothek-bundesminister-wildberger-und-kulturstaatsminister-weimer-staerken-die-digitale-souveraenitaet-2467188",
-          "date": "2026-12-16"
-        }
-      },
-      "summary": null
-    },
-    {
-      "date": "2026-12-15",
-      "count": 1,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-3-3-millionen-euro-",
-        "title": "3,3 Millionen Euro für das Palais Schaumburg – Staatsminister Weimer: „Wir schaffen ein ‚Haus der Kanzler‘ als Lern- und Erinnerungsort der Demokratie“",
-        "category": "abstimmung",
-        "what": "3,3 Millionen Euro für das Palais Schaumburg – Staatsminister Weimer: „Wir schaffen ein ‚Haus der Kanzler‘ als Lern- und Erinnerungsort der Demokratie“",
-        "source": {
-          "label": "Bundesregierung – Pressemitteilungen",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/3-3-millionen-euro-fuer-das-palais-schaumburg-staatsminister-weimer-wir-schaffen-ein-haus-der-kanzler-als-lern-und-erinnerungsort-der-demokratie--2466414",
-          "date": "2026-12-15"
-        }
-      },
-      "summary": null
-    },
-    {
-      "date": "2026-12-14",
-      "count": 1,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-kulturbauten-initia",
-        "title": "Kulturbauten-Initiative: 16,7 Millionen Euro für Kulturbauten von nationaler Bedeutung – Staatsminister Weimer: „Zukunft braucht Herkunft. Wir investieren in die kulturellen Gehäuse unserer Identität“",
-        "category": "regierung",
-        "what": "Kulturbauten-Initiative: 16,7 Millionen Euro für Kulturbauten von nationaler Bedeutung – Staatsminister Weimer: „Zukunft braucht Herkunft. Wir investieren in die kulturellen Gehäuse unserer Identität“",
-        "source": {
-          "label": "Bundesregierung – Pressemitteilungen",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/kulturbauten-initiative-16-7-millionen-euro-fuer-kulturbauten-von-nationaler-bedeutung-staatsminister-weimer-zukunft-braucht-herkunft-wir-investieren-in-die-kulturellen-gehaeuse-unserer-identitaet--2466212",
-          "date": "2026-12-14"
         }
       },
       "summary": null

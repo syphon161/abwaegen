@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-24T00:03:35.690Z",
+    "updatedAt": "2026-12-24T11:34:52.400Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -10,16 +10,33 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-24T00:03:35.687Z",
+      "generatedAt": "2026-12-24T11:34:51.504Z",
       "sentences": [
         "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen.",
         "Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen.",
         "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder.",
-        "Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude.",
-        "Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
+        "Christen in Syrien äußern Bedenken, die Weihnachtsfreude zu behindern.",
+        "Die Bundesregierung plant digitale Belege statt Papierbons und eine Wohnungsbau-Investitionsfonds."
       ],
       "dropped": [],
-      "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude. Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
+      "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken, die Weihnachtsfreude zu behindern. Die Bundesregierung plant digitale Belege statt Papierbons und eine Wohnungsbau-Investitionsfonds."
+    },
+    "2026-12-24": {
+      "date": "2026-12-24",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-24T11:34:52.398Z",
+      "sentences": [
+        "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben.",
+        "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt.",
+        "Die genannten Politiker haben sich zu aktuellen Themen geäußert.",
+        "Der Richterbund äußert sich zur Situation in Sachsen-Anhalt.",
+        "Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+      ],
+      "dropped": [],
+      "text": "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt. Die genannten Politiker haben sich zu aktuellen Themen geäußert. Der Richterbund äußert sich zur Situation in Sachsen-Anhalt. Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
     }
   }
 }
