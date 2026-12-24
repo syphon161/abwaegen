@@ -700,14 +700,19 @@ const structuredData = {
       </div>
       <nav class="footer-cols" aria-label={t.info}>
         {footerColumns.map((column) => (
-          <div class="footer-col">
-            <p class="footer-head">{column.label}</p>
-            {column.links.map((link) => (
-              <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <details class="footer-col" open>
+            <summary class="footer-head">
+              <span class="footer-head-label">{column.label}</span>
+              <svg class="footer-head-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="footer-links">
+              {column.links.map((link) => (
+                <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </details>
         ))}
       </nav>
     </div>
