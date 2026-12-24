@@ -824,6 +824,7 @@ img,svg{border-radius:0}
 .party-group-head{margin:0 0 12px 0}
 .party-group-head h3{margin:0 0 4px 0}
 .party-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.party-card[hidden],.party-group[hidden]{display:none !important}
 .party-card{display:flex;flex-direction:column;min-width:0;min-height:100%;padding:18px;border:1px solid var(--color-line);border-radius:16px;background:var(--color-surface);text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
 .party-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);border-color:color-mix(in srgb, var(--color-primary) 28%, var(--color-line));text-decoration:none}
 .party-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
