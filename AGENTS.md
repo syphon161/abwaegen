@@ -12,6 +12,7 @@
 8. **Commit-Gate:** Vor jedem Commit müssen `npm run build` und `npm test` mit Exit-Code 0 durchlaufen. Schlägt einer der beiden fehl, wird nicht committet, sondern zuerst repariert.
 9. **Löschregel:** Dateien nie löschen, ohne per Suche (z. B. `rg <name>`) zu belegen, dass nichts sie mehr verwendet. Den Beleg im Commit dokumentieren.
 10. **Ein Commit, eine Aufgabe:** Pro Commit genau eine abgeschlossene Aufgabe – keine Vermischung unabhängiger Änderungen.
+11. **Git-Identität:** Commits und Pushes werden ausschließlich vom Account `syphon161` ausgeführt. Niemals von OpenCode oder von Apruzzese Francesco committen oder pushen.
 
 ## Projekt: Build, Start, Test
 
