@@ -1,34 +1,25 @@
 {
   "meta": {
-    "updatedAt": "2026-12-23T19:29:45.932Z",
+    "updatedAt": "2026-12-24T00:03:35.690Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
     "2026-12-23": {
       "date": "2026-12-23",
-      "kind": "top-titles",
-      "ai": false,
-      "label": "Ohne KI – Top-Meldungen",
-      "sentences": [],
-      "dropped": [],
-      "top": [
-        {
-          "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
-          "title": "Bund überprüft Gesetz zum Schutz vor Kinderehen",
-          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247126"
-        },
-        {
-          "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
-          "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398"
-        },
-        {
-          "id": "auto-www-tagesschau-de-ausland-europa-eu-wiederaufbaufond-ungarn-",
-          "title": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder",
-          "url": "https://www.tagesschau.de/ausland/europa/eu-wiederaufbaufond-ungarn-100.html"
-        }
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-24T00:03:35.687Z",
+      "sentences": [
+        "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen.",
+        "Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen.",
+        "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder.",
+        "Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude.",
+        "Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
       ],
-      "text": "Bund überprüft Gesetz zum Schutz vor Kinderehen · Zoll kann stärker gegen Finanzkriminalität vorgehen · Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder"
+      "dropped": [],
+      "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude. Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
     }
   }
 }

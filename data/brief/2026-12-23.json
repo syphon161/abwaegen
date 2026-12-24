@@ -1,34 +1,25 @@
 {
   "meta": {
     "date": "2026-12-23",
-    "count": 8,
+    "count": 7,
     "condensed": false
   },
   "summary": {
     "date": "2026-12-23",
-    "kind": "top-titles",
-    "ai": false,
-    "label": "Ohne KI – Top-Meldungen",
-    "sentences": [],
-    "dropped": [],
-    "top": [
-      {
-        "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
-        "title": "Bund überprüft Gesetz zum Schutz vor Kinderehen",
-        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247126"
-      },
-      {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
-        "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-        "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398"
-      },
-      {
-        "id": "auto-www-tagesschau-de-ausland-europa-eu-wiederaufbaufond-ungarn-",
-        "title": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder",
-        "url": "https://www.tagesschau.de/ausland/europa/eu-wiederaufbaufond-ungarn-100.html"
-      }
+    "kind": "ai",
+    "ai": true,
+    "label": "KI-Zusammenfassung",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "generatedAt": "2026-12-24T00:03:35.687Z",
+    "sentences": [
+      "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen.",
+      "Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen.",
+      "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder.",
+      "Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude.",
+      "Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
     ],
-    "text": "Bund überprüft Gesetz zum Schutz vor Kinderehen · Zoll kann stärker gegen Finanzkriminalität vorgehen · Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder"
+    "dropped": [],
+    "text": "Der Bundestag prüft ein Gesetz zum Schutz vor Kinderehen. Die Zollbehörden sollen künftig stärker gegen Finanzkriminalität vorgehen. Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder. Christen in Syrien äußern Bedenken bezüglich der Weihnachtsfreude. Die Bundesregierung setzt auf digitale Belege und eine energiepolitische Planbarkeit."
   },
   "top": {
     "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
@@ -115,55 +106,6 @@
       "what": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder"
     },
     {
-      "id": "auto-www-tagesschau-de-ausland-amerika-usa-trump-verkauft-regieru",
-      "date": "2026-12-23",
-      "title": "Trump-Stiftung kauft Rotkreuz-Grundstück nahe dem Weißen Haus",
-      "summary": "Trump-Stiftung kauft Rotkreuz-Grundstück nahe dem Weißen Haus. Beste Lage, Preis unter Marktwert und keine anderen Bieter: Trumps Regierung hat ein Grundstück nahe dem Weißen Haus verkauft. Käuferin ist eine Stiftung des Präsidenten.",
-      "status": "Quellenbasiert (Auszug)",
-      "lastChecked": "2026-12-23",
-      "sources": [
-        {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/amerika/usa-trump-verkauft-regierungsgebaude-100.html",
-          "date": "2026-12-23"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch"
-      ],
-      "auto": true,
-      "aiDraft": false,
-      "aiMode": "extractive-fallback-after-ai-reject",
-      "category": "regierung",
-      "what": "Trump-Stiftung kauft Rotkreuz-Grundstück nahe dem Weißen Haus. Beste Lage, Preis unter Marktwert und keine anderen Bieter: Trumps Regierung hat ein Grundstück nahe dem Weißen Haus verkauft. Käuferin ist eine Stiftung des Präsidenten."
-    },
-    {
-      "id": "auto-www-tagesschau-de-ausland-amerika-usa-trump-eisenkot-100-htm",
-      "date": "2026-12-23",
-      "title": "Israels neuer Regierungschef Eisenkot von Trump in Florida empfangen",
-      "summary": "US-Präsident Trump hat Israels neuen Premier Eisenkot auf seinem Anwesen in Florida empfangen. Nach dem Gespräch sagte Trump, dass es keine unmittelbaren Pläne für einen weiteren Angriff gegen Iran gebe.",
-      "status": "KI-Entwurf (quellenbasiert)",
-      "lastChecked": "2026-12-23",
-      "sources": [
-        {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/amerika/usa-trump-eisenkot-100.html",
-          "date": "2026-12-23"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch",
-        "KI-Entwurf"
-      ],
-      "auto": true,
-      "aiDraft": true,
-      "aiMode": "workers-ai-binding",
-      "category": "regierung",
-      "what": "US-Präsident Trump hat Israels neuen Premier Eisenkot auf seinem Anwesen in Florida empfangen. Nach dem Gespräch sagte Trump, dass es keine unmittelbaren Pläne für einen weiteren Angriff gegen Iran gebe."
-    },
-    {
       "id": "auto-www-tagesschau-de-ausland-asien-syrien-christen-sorgen-weihn",
       "date": "2026-12-23",
       "title": "Christen in Syrien: \"Hindert uns, Weihnachtsfreude zu empfinden\"",
@@ -234,6 +176,30 @@
       "aiMode": "title-only",
       "category": "regierung",
       "what": "Energiepolitik: Planbar, effizient und sicher"
+    },
+    {
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247170",
+      "date": "2026-12-23",
+      "title": "Finanzierungsmöglichkeiten für Startups und Scaleups",
+      "summary": "Finanzierungsmöglichkeiten für Startups und Scaleups",
+      "status": "Ohne KI – nur Titel",
+      "lastChecked": "2026-12-23",
+      "sources": [
+        {
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247170",
+          "date": "2026-12-23"
+        }
+      ],
+      "tags": [
+        "Bundestag",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "title-only",
+      "category": "regierung",
+      "what": "Finanzierungsmöglichkeiten für Startups und Scaleups"
     }
   ]
 }
