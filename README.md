@@ -64,7 +64,11 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen. V
 
 ## Zitieren
 
-Wenn du das Projekt als Quelle nutzt, zitiere es bitte über [`CITATION.cff`](CITATION.cff). Dort ist das Projekt als MIT-lizenziert angegeben – eine separate `LICENSE`-Datei liegt derzeit nicht im Repository.
+Wenn du das Projekt als Quelle nutzt, zitiere es bitte über [`CITATION.cff`](CITATION.cff).
+
+## Lizenz
+
+Dieses Projekt ist unter der [MIT-Lizenz](LICENSE) veröffentlicht. Die MIT-Lizenz ist eine von der [Open Source Initiative (OSI)](https://opensource.org/license/mit) anerkannte Open-Source-Lizenz.
 
 <details>
 <summary><b>Für Entwickler:innen: alle Skripte, Updates, Konfiguration und Datenquellen</b></summary>
