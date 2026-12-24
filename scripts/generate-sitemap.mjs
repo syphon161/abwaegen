@@ -19,25 +19,35 @@ async function walk(dir) {
   return files;
 }
 
-const files = await walk(DIST);
-const found = [];
-for (const file of files) {
-  const html = await readFile(file, 'utf8');
-  if (/<meta name="robots" content="noindex/i.test(html)) continue;
-  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
-  if (!canonical) continue;
-  const pathname = new URL(canonical, 'https://abwaegen.syphon161.workers.dev').pathname;
-  if (['/404','/404/','/404.html','/offline','/offline.html','/placeholder','/placeholder.html'].includes(pathname)) continue;
-  found.push(canonical);
+async function collectCanonicals() {
+  const files = await walk(DIST);
+  const found = [];
+  for (const file of files) {
+    const html = await readFile(file, 'utf8');
+    if (/<meta name="robots" content="noindex/i.test(html)) continue;
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    if (!canonical) continue;
+    const pathname = new URL(canonical, 'https://abwaegen.syphon161.workers.dev').pathname;
+    if (['/404', '/404/', '/404.html', '/offline', '/offline.html', '/placeholder', '/placeholder.html'].includes(pathname)) continue;
+    found.push(canonical);
+  }
+  return { files, found };
 }
 
-// Redirect pages may carry a relative canonical – resolve everything against
+let { files, found } = await collectCanonicals();
+for (let attempt = 0; attempt < 3 && (files.length === 0 || found.length === 0); attempt++) {
+  // Retry: guards against transient FS visibility during chained builds on Windows.
+  await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+  ({ files, found } = await collectCanonicals());
+}
+
+// Redirect pages may carry a relative canonical - resolve everything against
 // the first absolute URL we saw (or the configured production origin).
 const base = found.find((u) => /^https?:\/\//.test(u)) ?? 'https://abwaegen.syphon161.workers.dev';
 const urls = new Set(found.map((u) => new URL(u, base).href));
 
 const sorted = [...urls].sort();
-if (sorted.length === 0) throw new Error('Sitemap: no canonical URLs found – did the build run?');
+if (sorted.length === 0) throw new Error('Sitemap: no canonical URLs found - did the build run? (cwd=' + process.cwd() + ', files=' + files.length + ', found=' + found.length + ')');
 const origin = new URL(sorted[0]).origin;
 const today = new Date().toISOString().slice(0, 10);
 
@@ -57,4 +67,4 @@ try {
 robots = robots.replace(/^Sitemap:.*$/gim, '').trimEnd() + `\n\nSitemap: ${origin}/sitemap.xml\n`;
 await writeFile(path.join(DIST, 'robots.txt'), robots);
 
-console.log(`Sitemap: ${sorted.length} URLs für ${origin} erzeugt. robots.txt aktualisiert.`);
+console.log(`Sitemap: ${sorted.length} URLs f?r ${origin} erzeugt. robots.txt aktualisiert.`);
