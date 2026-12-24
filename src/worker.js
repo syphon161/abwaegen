@@ -23,7 +23,7 @@ const DEFAULT_WORKFLOW = "update-brief.yml";
 const EXPECTED_CRON = "0 0 * * *";
 
 const SECURITY_HEADERS = {
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -261,6 +261,23 @@ function acRateLimit(ip) {
   return { ok: true, remaining: max - arr.length };
 }
 
+async function acGlobalRateLimit(env, ip) {
+  const limiter = env?.AC_RATE_LIMITER;
+  if (!limiter || typeof limiter.limit !== 'function') return { ok: true, checked: false };
+  try {
+    const { success } = await limiter.limit({ key: String(ip || 'unknown') });
+    return { ok: Boolean(success), checked: true };
+  } catch (e) {
+    console.error(JSON.stringify({ scope: 'argument-check', event: 'rate_limiter_error', message: e?.message || String(e) }));
+    // Fail open to the local in-memory limit; the local limit still applies.
+    return { ok: true, checked: false, error: true };
+  }
+}
+
+function acLog(event, fields = {}) {
+  console.log(JSON.stringify({ scope: 'argument-check', event, ...fields }));
+}
+
 function timingSafeEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
   let diff = 0;
@@ -276,47 +293,69 @@ function jsonResponse(obj, status = 200, extraHeaders = {}) {
 }
 
 async function handleArgumentCheck(request, env) {
-  if (request.method !== 'POST') return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405);
+  if (request.method !== 'POST') {
+    acLog('method_not_allowed', { method: request.method });
+    return jsonResponse({ ok: false, error: 'method_not_allowed' }, 405);
+  }
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) {
+  const requestOrigin = new URL(request.url).origin;
+  if (origin && origin !== requestOrigin) {
+    acLog('forbidden_origin', { origin });
     return jsonResponse({ ok: false, error: 'forbidden_origin' }, 403);
   }
   const declaredLength = Number(request.headers.get('content-length') || 0);
   if (Number.isFinite(declaredLength) && declaredLength > 20000) {
+    acLog('payload_too_large', { declaredLength });
     return jsonResponse({ ok: false, error: 'payload_too_large' }, 413);
   }
   const enabled = String(env?.ARGUMENT_CHECK_ENABLED || '').toLowerCase() === '1' || String(env?.ARGUMENT_CHECK_ENABLED || '').toLowerCase() === 'true';
   if (!enabled) {
+    acLog('disabled');
     return jsonResponse({ ok: false, disabled: true, error: 'disabled', message: 'Der KI-Argument-Check ist derzeit nicht aktiviert.' }, 503);
   }
 
   const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('x-forwarded-for') || 'unknown';
   const rl = acRateLimit(ip);
-  if (!rl.ok) return jsonResponse({ ok: false, error: 'rate_limited', message: 'Zu viele Anfragen. Bitte später erneut versuchen.' }, 429);
+  if (!rl.ok) {
+    acLog('rate_limited', { layer: 'local' });
+    return jsonResponse({ ok: false, error: 'rate_limited', message: 'Zu viele Anfragen. Bitte sp?ter erneut versuchen.' }, 429);
+  }
+  const globalRl = await acGlobalRateLimit(env, ip);
+  if (!globalRl.ok) {
+    acLog('rate_limited', { layer: 'global' });
+    return jsonResponse({ ok: false, error: 'rate_limited', message: 'Zu viele Anfragen. Bitte sp?ter erneut versuchen.' }, 429);
+  }
 
   let body;
-  try { body = await request.json(); } catch { return jsonResponse({ ok: false, error: 'bad_json' }, 400); }
+  try { body = await request.json(); } catch {
+    acLog('bad_json');
+    return jsonResponse({ ok: false, error: 'bad_json' }, 400);
+  }
   const sanitized = sanitizeInput(body?.question);
   if (!sanitized.ok) {
+    acLog('invalid_input', { reason: sanitized.reason });
     const msg = sanitized.reason === 'too_long' ? `Die Eingabe ist zu lang (maximal ${MAX_INPUT} Zeichen).` : 'Bitte gib eine Frage ein.';
     return jsonResponse({ ok: false, error: sanitized.reason, message: msg }, 400);
   }
 
   const abuse = detectAbuse(sanitized.value);
   if (abuse.blocked) {
+    acLog('blocked', { kind: abuse.kind });
     return jsonResponse({ ok: true, mode: 'refusal', ki: true, answer: refusalForAbuse(abuse.kind), sources: [] });
   }
 
   const found = findRelevantSources(sanitized.value, { argumentTopics: argumentTopicsData.topics || [], sources: sourcesData.items || [] });
   if (!found.topics.length && !found.sources.length) {
+    acLog('no_sources');
     return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
   }
 
   if (!env?.AI || typeof env.AI.run !== 'function') {
+    acLog('ai_unavailable');
     return jsonResponse({
       ok: false,
       error: 'ai_unavailable',
-      message: 'KI ist auf diesem System nicht konfiguriert. Der Check kann nur mit aktivierter Workers-AI-Binding ausgeführt werden.',
+      message: 'KI ist auf diesem System nicht konfiguriert. Der Check kann nur mit aktivierter Workers-AI-Binding ausgef?hrt werden.',
       sources: found.sources
     }, 503);
   }
@@ -335,23 +374,29 @@ async function handleArgumentCheck(request, env) {
     });
     answerText = extractAiText(result);
   } catch (e) {
+    acLog('ai_error', { message: e?.message || String(e) });
     return jsonResponse({ ok: false, error: 'ai_error', message: 'Die KI-Anfrage konnte nicht verarbeitet werden.' }, 502);
   }
 
   answerText = String(answerText || '').trim();
-  if (!answerText) return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
+  if (!answerText) {
+    acLog('no_sources', { reason: 'empty_ai_answer' });
+    return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
+  }
 
   const validation = postValidateAnswer(answerText, found.sources);
   if (!validation.ok) {
+    acLog('fallback', { reason: validation.reason || 'post_validation_failed' });
     return jsonResponse({
       ok: true,
       mode: 'fallback',
       ki: true,
-      answer: 'Dazu habe ich keine belegten Quellen im eigenen Datenbestand, die diese Antwort sicher stützen.',
+      answer: 'Dazu habe ich keine belegten Quellen im eigenen Datenbestand, die diese Antwort sicher st?tzt.',
       sources: found.sources
     });
   }
 
+  acLog('answer', { topics: found.topics.length, sources: found.sources.length });
   return jsonResponse({ ok: true, mode: 'answer', ki: true, answer: answerText, sources: found.sources, topics: found.topics.map(t => ({ slug: t.slug, question: t.question })) });
 }
 
@@ -359,13 +404,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Manual protected test endpoint (only when a secret is configured).
+    // Manual protected test endpoint (only when a strong secret is configured).
     if (url.pathname === "/__scheduled-test") {
       const expected = env.CRON_TEST_TOKEN;
       const provided = request.headers.get("x-cron-test-token");
-      if (!expected || !timingSafeEqual(provided || "", expected)) {
+      const configured = typeof expected === 'string' && expected.length >= 24;
+      if (!configured || !timingSafeEqual(provided || '', expected)) {
         return new Response("Not found", { status: 404 });
       }
+      console.log(JSON.stringify({ scope: 'worker', event: 'scheduled_test_authorized' }));
       const result = await triggerGithubWorkflow(env);
       return Response.json(result, { status: result.ok ? 200 : 500 });
     }
