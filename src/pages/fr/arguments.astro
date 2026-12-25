@@ -44,7 +44,7 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
         <article class="card arg-item" id={item.id} data-topic={((String(item.title||'').match(/^([^:]+):/)||[])[1]||String(item.title||'')).trim()} data-search={[item.title, item.context, item.costs, item.feasibility, item.factcheck, ...(item.pro||[]).map((p)=>p.claim), ...(item.contra||[]).map((cc)=>cc.claim)].join(' ').toLowerCase()}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.updatedAt}</span>
-            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" ? "vérifié" : item.status}</span>
+            <span class={`badge ${item.status === "geprüft" || item.status === "checked" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "vérifié" : item.status}</span>
           </div>
           <h2>{item.title}</h2>
           <p>{item.context}</p>
