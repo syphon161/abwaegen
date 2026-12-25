@@ -1,7 +1,7 @@
 {
   "meta": {
     "generatedAt": "2026-12-25",
-    "updatedAt": "2026-12-25T15:40:06.478Z",
+    "updatedAt": "2026-12-25T18:03:26.522Z",
     "latest": "2026-12-25",
     "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
@@ -24,29 +24,20 @@
       },
       "summary": {
         "date": "2026-12-25",
-        "kind": "top-titles",
-        "ai": false,
-        "label": "Ohne KI – Top-Meldungen",
-        "sentences": [],
-        "dropped": [],
-        "top": [
-          {
-            "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
-            "title": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht?",
-            "url": "https://www.tagesschau.de/inland/innenpolitik/schwarz-rot-reformen-bilanz-100.html"
-          },
-          {
-            "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-streit-gesetz-ki",
-            "title": "Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen",
-            "url": "https://www.tagesschau.de/ausland/amerika/usa-china-streit-gesetz-ki-chips-100.html"
-          },
-          {
-            "id": "auto-www-tagesschau-de-ausland-russland-ukraine-waffenruhe-116-ht",
-            "title": "Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt",
-            "url": "https://www.tagesschau.de/ausland/russland-ukraine-waffenruhe-116.html"
-          }
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-25T18:03:26.478Z",
+        "sentences": [
+          "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt.",
+          "US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt.",
+          "In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war.",
+          "In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm.",
+          "Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
         ],
-        "text": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht? · Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen · Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt"
+        "dropped": [],
+        "text": "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt. US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt. In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war. In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm. Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
       }
     },
     {
@@ -57,7 +48,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
         "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "Sachsen-Anhalts neuer Justizminister Brämer von der AfD hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Für den Richterbund ist das ein Alarmsignal, das notfalls auch Schritte der Bundesregierung erfordere.",
+        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Die Organisation sieht darin ein Alarmsignal und erwägt Schritte der Bundesregierung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
@@ -90,7 +81,7 @@
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung geht einen weiteren Schritt im Kampf gegen Finanzkriminalität. Mit einem Gesetz zur Neuaufstellung und Ausweitung der Befugnisse des Zolls setzt die Bundesregierung einen zentralen Teil ihres Aktionsplans Organisierte Kriminalität um.",
+        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität stärken. Damit wird ein Teil des Aktionsplans zur Organisierten Kriminalität umgesetzt.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -123,7 +114,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "2020 beschloss der Bund ein Gesetz, das Angehörige von Pflegebedürftigen finanziell entlastet. Die Kosten tragen die Kommunen.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -188,13 +179,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-opferbeau",
-        "title": "Bundestag beschließt das Bundesopferbeauftragtengesetz",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
+        "title": "Bundestag beschließt Stärkung von Medizinregistern",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am Freitag, 18. Dezember 2026, das sogenannte Bundesopferbeauftragtengesetz, 21/8413(Dokument, öffnet ein neues Fenster)) beschlossen. Mit dem Gesetz will die Bundesregierung eine dauerhafte rechtliche Grundlage für das Amt ihres Beauftragten „für die Anliegen von Betroffenen von terroristischen Straftaten im Inland“ schaffen.",
+        "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister beim BfArM einrichten. Anträge der AfD-Fraktion zur Einrichtung eines nationalen Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-opferbeauftragter-1245332",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-medizinregister-1244640",
           "date": "2026-12-18"
         }
       },
@@ -205,13 +196,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-menschenh",
-        "title": "Gesetz gegen Menschen­handel und sexuelle Ausbeutung beschlossen",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
+        "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, einen Gesetzentwurf der Bundesregierung zur Stärkung der strafrechtlichen Verfolgung des Menschenhandels und der sexuellen Ausbeutung sowie zur Umsetzung der Richtlinie (EU) 2024 / 1712 (21/6584(Dokument, öffnet ein neues Fenster), 21/7562(Dokument, öffnet ein neues Fenster)) in der vom Rechtsausschuss geänderten Fassung (21/9934(Dokument, öffnet ein neues Fenster).",
+        "what": "Der Bundestag hat am 17. Dezember 2026 den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den illegalen Abfallhandel bekämpfen und die Überwachung verbessern. Ab Mai 2027 dürfen Abfälle nur noch in Nicht-OECD-Staaten exportiert werden, wenn das Zielland zustimmt.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-menschenhandel-1245326",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
           "date": "2026-12-17"
         }
       },
@@ -225,7 +216,7 @@
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
         "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
         "category": "debatte",
-        "what": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
+        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung. Es liegt eine Ergänzungsmitteilung vor.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",

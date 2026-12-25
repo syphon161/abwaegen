@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-25T15:40:04.637Z",
+    "updatedAt": "2026-12-25T18:03:26.483Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -40,29 +40,20 @@
     },
     "2026-12-25": {
       "date": "2026-12-25",
-      "kind": "top-titles",
-      "ai": false,
-      "label": "Ohne KI – Top-Meldungen",
-      "sentences": [],
-      "dropped": [],
-      "top": [
-        {
-          "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
-          "title": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht?",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/schwarz-rot-reformen-bilanz-100.html"
-        },
-        {
-          "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-streit-gesetz-ki",
-          "title": "Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen",
-          "url": "https://www.tagesschau.de/ausland/amerika/usa-china-streit-gesetz-ki-chips-100.html"
-        },
-        {
-          "id": "auto-www-tagesschau-de-ausland-russland-ukraine-waffenruhe-116-ht",
-          "title": "Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt",
-          "url": "https://www.tagesschau.de/ausland/russland-ukraine-waffenruhe-116.html"
-        }
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-25T18:03:26.478Z",
+      "sentences": [
+        "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt.",
+        "US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt.",
+        "In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war.",
+        "In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm.",
+        "Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
       ],
-      "text": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht? · Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen · Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt"
+      "dropped": [],
+      "text": "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt. US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt. In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war. In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm. Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
     }
   }
 }

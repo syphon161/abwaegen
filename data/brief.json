@@ -99,8 +99,8 @@
     "id": "auto-www-tagesschau-de-ausland-europa-ukraine-waffenruhe-verstoes",
     "date": "2026-12-25",
     "title": "Ukraine meldet Tote und Verletzte trotz Waffenruhe",
-    "summary": "Noch gilt die Waffenruhe zwischen Russland und der Ukraine für einige Stunden. Doch beide Kriegsparteien berichteten seit Beginn von Hunderten Verstößen gegen die Feuerpause.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine wurden Tote und Verletzte gemeldet.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-25",
     "sources": [
       {
@@ -111,20 +111,21 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Noch gilt die Waffenruhe zwischen Russland und der Ukraine für einige Stunden. Doch beide Kriegsparteien berichteten seit Beginn von Hunderten Verstößen gegen die Feuerpause."
+    "what": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine wurden Tote und Verletzte gemeldet."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
     "date": "2026-12-24",
     "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
-    "summary": "Sachsen-Anhalts neuer Justizminister Brämer von der AfD hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Für den Richterbund ist das ein Alarmsignal, das notfalls auch Schritte der Bundesregierung erfordere.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Die Organisation sieht darin ein Alarmsignal und erwägt Schritte der Bundesregierung.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-24",
     "sources": [
       {
@@ -135,13 +136,14 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Sachsen-Anhalts neuer Justizminister Brämer von der AfD hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Für den Richterbund ist das ein Alarmsignal, das notfalls auch Schritte der Bundesregierung erfordere."
+    "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Die Organisation sieht darin ein Alarmsignal und erwägt Schritte der Bundesregierung."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
@@ -192,54 +194,6 @@
     "what": "Die Waffenruhe zwischen Russland und der Ukraine wird offenbar weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Zwei Tage lang sollen die Kämpfe ruhen."
   },
   {
-    "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe-7c4d9579",
-    "date": "2026-12-24",
-    "title": "EU-Staatschefs fordern Verlängerung der Waffenruhe in der Ukraine",
-    "summary": "Die Waffenruhe in der Ukraine scheint bislang zu halten. Doch die zweitägige Feuerpause ist mehreren EU-Staatschefs zu kurz, darunter Kanzler Merz.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-24",
-    "sources": [
-      {
-        "label": "Tagesschau – Ausland",
-        "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-100.html",
-        "date": "2026-12-24"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "meldung",
-    "what": "Die Waffenruhe in der Ukraine scheint bislang zu halten. Doch die zweitägige Feuerpause ist mehreren EU-Staatschefs zu kurz, darunter Kanzler Merz."
-  },
-  {
-    "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-handelsstreit-12",
-    "date": "2026-12-24",
-    "title": "Außenhandel: USA und China verlängern Pause im Zollstreit",
-    "summary": "Die USA und China verlängern die Pause im Zoll- und Handelsstreit. Nachdem US-Präsident Trump dies ankündigt hatte, bestätigte China später, dass der sogenannte Handelsfrieden bis zum 10. Juli kommenden Jahres dauern soll.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-24",
-    "sources": [
-      {
-        "label": "Tagesschau – Ausland",
-        "url": "https://www.tagesschau.de/ausland/amerika/usa-china-handelsstreit-122.html",
-        "date": "2026-12-24"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "meldung",
-    "what": "Die USA und China verlängern die Pause im Zoll- und Handelsstreit. Nachdem US-Präsident Trump dies ankündigt hatte, bestätigte China später, dass der sogenannte Handelsfrieden bis zum 10. Juli kommenden Jahres dauern soll."
-  },
-  {
     "id": "auto-www-tagesschau-de-inland-angriffe-bahn-mitarbeiter-zahlen-10",
     "date": "2026-12-24",
     "title": "Mehr Angriffe auf Mitarbeiter der Deutschen Bahn",
@@ -264,11 +218,36 @@
     "what": "Der gewaltsame Tod eines Zugbegleiters im Februar hatte bundesweit Entsetzen ausgelöst. Nun zeigen neue Zahlen der deutschen Bahn: Bis Oktober dieses Jahres hat es mehr Angriffe auf Bahn-Beschäftigte gegeben als im Vorjahreszeitraum."
   },
   {
+    "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe-7c4d9579",
+    "date": "2026-12-24",
+    "title": "EU-Staatschefs fordern Verlängerung der Waffenruhe in der Ukraine",
+    "summary": "EU-Staatschefs fordern eine Verlängerung der Waffenruhe in der Ukraine. Mehrere Regierungschefs halten die bisherige zweitägige Pause für zu kurz. Sie wünschen eine Aussetzung der Kämpfe für mindestens zwei Wochen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-24",
+    "sources": [
+      {
+        "label": "Tagesschau – Ausland",
+        "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-100.html",
+        "date": "2026-12-24"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "meldung",
+    "what": "EU-Staatschefs fordern eine Verlängerung der Waffenruhe in der Ukraine. Mehrere Regierungschefs halten die bisherige zweitägige Pause für zu kurz. Sie wünschen eine Aussetzung der Kämpfe für mindestens zwei Wochen."
+  },
+  {
     "id": "auto-www-tagesschau-de-ausland-amerika-un-versammlung-pollard-100",
     "date": "2026-12-24",
     "title": "Vereinte Nationen: Catherine Pollard als Interims-UN-Generalsekretärin bestätigt",
-    "summary": "Die UN-Vollversammlung hat die Diplomatin Pollard als kommissarische Generalsekretärin der Vereinten Nationen bestätigt. Vom 1. Januar an hat sie das Amt zwei Monate lang inne.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Die UN-Vollversammlung hat die Diplomatin Catherine Pollard als kommissarische Generalsekretärin bestätigt. Sie übernimmt das Amt am 1. Januar für zwei Monate.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-24",
     "sources": [
       {
@@ -279,13 +258,14 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Die UN-Vollversammlung hat die Diplomatin Pollard als kommissarische Generalsekretärin der Vereinten Nationen bestätigt. Vom 1. Januar an hat sie das Amt zwei Monate lang inne."
+    "what": "Die UN-Vollversammlung hat die Diplomatin Catherine Pollard als kommissarische Generalsekretärin bestätigt. Sie übernimmt das Amt am 1. Januar für zwei Monate."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-niederlande-meta-glasses-10",
@@ -312,11 +292,36 @@
     "what": "Ein Gericht in Amsterdam hat dem US-Konzern Meta den Verkauf sogenannter Smart Glasses in den Niederlanden verboten. Die mit Kamera und Mikrofon ausgestatteten Brillen seien eine Gefahr für die Privatsphäre von Menschen."
   },
   {
+    "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-handelsstreit-12",
+    "date": "2026-12-24",
+    "title": "Außenhandel: USA und China verlängern Pause im Zollstreit",
+    "summary": "Die USA und China haben die Pause im Zollstreit verlängert. Die Vereinbarung soll bis zum 10. Juli gelten. Die Ankündigung erfolgte durch den US-Präsidenten.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-24",
+    "sources": [
+      {
+        "label": "Tagesschau – Ausland",
+        "url": "https://www.tagesschau.de/ausland/amerika/usa-china-handelsstreit-122.html",
+        "date": "2026-12-24"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "meldung",
+    "what": "Die USA und China haben die Pause im Zollstreit verlängert. Die Vereinbarung soll bis zum 10. Juli gelten. Die Ankündigung erfolgte durch den US-Präsidenten."
+  },
+  {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
     "date": "2026-12-23",
     "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-    "summary": "Die Bundesregierung geht einen weiteren Schritt im Kampf gegen Finanzkriminalität. Mit einem Gesetz zur Neuaufstellung und Ausweitung der Befugnisse des Zolls setzt die Bundesregierung einen zentralen Teil ihres Aktionsplans Organisierte Kriminalität um.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität stärken. Damit wird ein Teil des Aktionsplans zur Organisierten Kriminalität umgesetzt.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
       {
@@ -327,13 +332,14 @@
     ],
     "tags": [
       "Bundesregierung",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "Die Bundesregierung geht einen weiteren Schritt im Kampf gegen Finanzkriminalität. Mit einem Gesetz zur Neuaufstellung und Ausweitung der Befugnisse des Zolls setzt die Bundesregierung einen zentralen Teil ihres Aktionsplans Organisierte Kriminalität um."
+    "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität stärken. Damit wird ein Teil des Aktionsplans zur Organisierten Kriminalität umgesetzt."
   },
   {
     "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247126",
@@ -363,8 +369,8 @@
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw52-psp-rohwer-1",
     "date": "2026-12-23",
     "title": "Lars Rohwer hilft Deutsch-Kubaner aus Willkür-Haft zurück in die Freiheit",
-    "summary": "Der Bundestagsabgeordnete Lars Rohwer (CDU/CSU) hat sich im Rahmen des PsP-Programms (Parlamentarier schützen Parlamentarier) des Menschenrechtsausschusses erfolgreich für den jahrelang auf Kuba inhaftierten Deutsch-Kubaner Luis Frómeta Compte eingesetzt. Kürzlich durfte dieser ausreisen. „Es ist wie ein vorgezogenes Weihnachtsgeschenk“, so der Abgeordnete aus Dresden.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundestagsabgeordnete Lars Rohwer setzte sich im Rahmen des PsP-Programms für den Deutsch-Kubaner Luis Frómeta Compte ein. Dieser wurde nach über fünf Jahren Haft und Hausarrest ausreisen und nach Deutschland zurückkehren. Rohwer bezeichnete das Vorgehen der kubanischen Behörden als willkürlich und verweist auf die Verletzung von Menschenrechten.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
       {
@@ -375,13 +381,14 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestagsabgeordnete Lars Rohwer (CDU/CSU) hat sich im Rahmen des PsP-Programms (Parlamentarier schützen Parlamentarier) des Menschenrechtsausschusses erfolgreich für den jahrelang auf Kuba inhaftierten Deutsch-Kubaner Luis Frómeta Compte eingesetzt. Kürzlich durfte dieser ausreisen. „Es ist wie ein vorgezogenes Weihnachtsgeschenk“, so der Abgeordnete aus Dresden."
+    "what": "Der Bundestagsabgeordnete Lars Rohwer setzte sich im Rahmen des PsP-Programms für den Deutsch-Kubaner Luis Frómeta Compte ein. Dieser wurde nach über fünf Jahren Haft und Hausarrest ausreisen und nach Deutschland zurückkehren. Rohwer bezeichnete das Vorgehen der kubanischen Behörden als willkürlich und verweist auf die Verletzung von Menschenrechten."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eeg-novelle-netzpak",
@@ -411,8 +418,8 @@
     "id": "auto-www-tagesschau-de-ausland-europa-eu-wiederaufbaufond-ungarn-",
     "date": "2026-12-23",
     "title": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder",
-    "summary": "Unter Orban waren EU-Gelder eingefroren worden, nach dem Regierungswechsel fließen sie wieder: Ungarn hat rund neun Milliarden Euro aus Brüssel erhalten. Einen Teil hält die Kommission aber weiterhin zurück.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Ungarn erhält rund neun Milliarden Euro aus Brüssel. Die Gelder waren zuvor eingefroren worden. Ein Teil davon wird jedoch weiterhin zurückgehalten.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
       {
@@ -423,20 +430,21 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Unter Orban waren EU-Gelder eingefroren worden, nach dem Regierungswechsel fließen sie wieder: Ungarn hat rund neun Milliarden Euro aus Brüssel erhalten. Einen Teil hält die Kommission aber weiterhin zurück."
+    "what": "Ungarn erhält rund neun Milliarden Euro aus Brüssel. Die Gelder waren zuvor eingefroren worden. Ein Teil davon wird jedoch weiterhin zurückgehalten."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-asien-syrien-christen-sorgen-weihn",
     "date": "2026-12-23",
     "title": "Christen in Syrien: \"Hindert uns, Weihnachtsfreude zu empfinden\"",
-    "summary": "Die Zahl der Christen in Syrien schrumpft, auch in der neuen Regierung sind sie nicht mehr vertreten. Vielen Gläubigen fällt es schwer, die Weihnachtszeit zu genießen - denn sicher fühlen sie sich weiterhin nicht.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Die Zahl der Christen in Syrien nimmt ab. In der neuen Regierung sind sie nicht mehr vertreten. Viele Gläubige empfinden keine Weihnachtsfreude.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
       {
@@ -447,44 +455,21 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die Zahl der Christen in Syrien schrumpft, auch in der neuen Regierung sind sie nicht mehr vertreten. Vielen Gläubigen fällt es schwer, die Weihnachtszeit zu genießen - denn sicher fühlen sie sich weiterhin nicht."
-  },
-  {
-    "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247170",
-    "date": "2026-12-23",
-    "title": "Finanzierungsmöglichkeiten für Startups und Scaleups",
-    "summary": "Die Finanzierungsmöglichkeiten für Startups und Scaleups in Deutschland bleiben trotz ihrer positiven Entwicklung im internationalen Vergleich ausbaufähig, antwortet die Bundesregierung der AfD.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-23",
-    "sources": [
-      {
-        "label": "Deutscher Bundestag – heute im Bundestag (hib)",
-        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247170",
-        "date": "2026-12-23"
-      }
-    ],
-    "tags": [
-      "Bundestag",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "regierung",
-    "what": "Die Finanzierungsmöglichkeiten für Startups und Scaleups in Deutschland bleiben trotz ihrer positiven Entwicklung im internationalen Vergleich ausbaufähig, antwortet die Bundesregierung der AfD."
+    "what": "Die Zahl der Christen in Syrien nimmt ab. In der neuen Regierung sind sie nicht mehr vertreten. Viele Gläubige empfinden keine Weihnachtsfreude."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-abschaffung-bonpfli",
     "date": "2026-12-23",
     "title": "Digitale Belege statt Papierbons",
-    "summary": "Die Pflicht zur Ausgabe von Kassenbelegen aus Papier soll ab 2028 wegfallen. Stattdessen sollen Belege digital bereitgestellt werden.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Ab 2028 entfällt die Pflicht für Kassen, Papierbons auszustellen. Stattdessen sollen Belege digital bereitgestellt werden. Die Bundesregierung plant weitere Maßnahmen gegen Steuerhinterziehung.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
       {
@@ -495,20 +480,46 @@
     ],
     "tags": [
       "Bundesregierung",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die Pflicht zur Ausgabe von Kassenbelegen aus Papier soll ab 2028 wegfallen. Stattdessen sollen Belege digital bereitgestellt werden."
+    "what": "Ab 2028 entfällt die Pflicht für Kassen, Papierbons auszustellen. Stattdessen sollen Belege digital bereitgestellt werden. Die Bundesregierung plant weitere Maßnahmen gegen Steuerhinterziehung."
+  },
+  {
+    "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247170",
+    "date": "2026-12-23",
+    "title": "Finanzierungsmöglichkeiten für Startups und Scaleups",
+    "summary": "Die Bundesregierung antwortet der AfD auf die Frage nach der Finanzierung von Startups und Scaleups in Deutschland. Die Entwicklung in Deutschland bleibt im internationalen Vergleich ausbaufähig.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-23",
+    "sources": [
+      {
+        "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+        "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247170",
+        "date": "2026-12-23"
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "regierung",
+    "what": "Die Bundesregierung antwortet der AfD auf die Frage nach der Finanzierung von Startups und Scaleups in Deutschland. Die Entwicklung in Deutschland bleibt im internationalen Vergleich ausbaufähig."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
     "date": "2026-12-22",
     "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
-    "summary": "2020 beschloss der Bund ein Gesetz, das Angehörige von Pflegebedürftigen finanziell entlastet. Die Kosten tragen die Kommunen.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
       {
@@ -519,13 +530,14 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "2020 beschloss der Bund ein Gesetz, das Angehörige von Pflegebedürftigen finanziell entlastet. Die Kosten tragen die Kommunen."
+    "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-reiche-wirtschaftsmini",
@@ -552,30 +564,6 @@
     "what": "Wirtschaftsministerin Reiche setzt auf mehr Marktwirtschaft und weniger staatliche Förderung in der Energiepolitik. Ihr Kurs sorgte in diesem Jahr mehrmals für Spannungen - auch innerhalb der schwarz-roten Koalition."
   },
   {
-    "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m",
-    "date": "2026-12-22",
-    "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
-    "summary": "Kanzler Merz und Innenminister Dobrindt stellen sich gegen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD. Wie es jetzt weitergehen könnte, welche Rolle die Länder spielen und wie belastbar die bisherigen Erkenntnisse sind.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-22",
-    "sources": [
-      {
-        "label": "Tagesschau – Inland",
-        "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
-        "date": "2026-12-22"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "regierung",
-    "what": "Kanzler Merz und Innenminister Dobrindt stellen sich gegen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD. Wie es jetzt weitergehen könnte, welche Rolle die Länder spielen und wie belastbar die bisherigen Erkenntnisse sind."
-  },
-  {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-ausbau-stromnetze-2",
     "date": "2026-12-22",
     "title": "Für schnelleren und kosteneffizienten Stromnetz-Ausbau",
@@ -598,6 +586,31 @@
     "aiMode": "excerpt",
     "category": "regierung",
     "what": "Leistungsfähige Stromnetze sind zentral für eine sichere und bezahlbare Energieversorgung. Die Bundesregierung hat wichtige Ausbauvorhaben für die großen Stromleitungen in die Planung aufgenommen."
+  },
+  {
+    "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m",
+    "date": "2026-12-22",
+    "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
+    "summary": "Die Bundeskanzlerin und der Innenminister lehnen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Die Rolle der Bundesländer und die Belastbarkeit der bisherigen Erkenntnisse sind noch unklar. Es ist ungewiss, wie es weitergeht.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-22",
+    "sources": [
+      {
+        "label": "Tagesschau – Inland",
+        "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
+        "date": "2026-12-22"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "regierung",
+    "what": "Die Bundeskanzlerin und der Innenminister lehnen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Die Rolle der Bundesländer und die Belastbarkeit der bisherigen Erkenntnisse sind noch unklar. Es ist ungewiss, wie es weitergeht."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-serbien-russland-102-html",
@@ -651,8 +664,8 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m-be679a9e",
     "date": "2026-12-22",
     "title": "Absage an Prüfung von AfD-Verbotsverfahren: Kritik an Kanzler Merz",
-    "summary": "Das Ringen um ein mögliches AfD-Verbotsverfahren geht weiter: Bundeskanzler Merz lehnt die vom Bundesrat geforderte Prüfung ab - und erntet dafür scharfe Kritik aus mehreren Parteien.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Verfahren wird nicht weiterverfolgt.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
       {
@@ -663,13 +676,14 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Das Ringen um ein mögliches AfD-Verbotsverfahren geht weiter: Bundeskanzler Merz lehnt die vom Bundesrat geforderte Prüfung ab - und erntet dafür scharfe Kritik aus mehreren Parteien."
+    "what": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Verfahren wird nicht weiterverfolgt."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-italien-ruecknahme-asylbewe",
@@ -723,8 +737,8 @@
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-mindestlohn-steigt-",
     "date": "2026-12-21",
     "title": "So hoch liegt der Mindestlohn 2027",
-    "summary": "Der gesetzliche Mindestlohn ist zum 1. Januar 2027 auf 14,60 Euro brutto in der Stunde gestiegen. Er liegt damit 70 Cent höher als im vergangenen Jahr.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der gesetzliche Mindestlohn beträgt ab dem 1. Januar 2027 14,60 Euro pro Stunde. Er ist um 70 Cent höher als im Vorjahr. Die Verdienstgrenze für Minijobs wurde ebenfalls angehoben.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
       {
@@ -735,68 +749,21 @@
     ],
     "tags": [
       "Bundesregierung",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "Der gesetzliche Mindestlohn ist zum 1. Januar 2027 auf 14,60 Euro brutto in der Stunde gestiegen. Er liegt damit 70 Cent höher als im vergangenen Jahr."
-  },
-  {
-    "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-bundesregierung-ar",
-    "date": "2026-12-21",
-    "title": "Prüfung von AfD-Verbot: Dobrindt bremst Länderinitiative aus - und jetzt?",
-    "summary": "Der Bundesrat fordert eine Arbeitsgruppe, um die Erfolgschancen eines AfD-Verbotsverfahrens auszuloten. Bundesinnenminister Dobrindt hält das für wenig sinnvoll.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-21",
-    "sources": [
-      {
-        "label": "Tagesschau – Inland",
-        "url": "https://www.tagesschau.de/inland/innenpolitik/afd-bundesregierung-arbeitsgruppe-verbotsverfahren-100.html",
-        "date": "2026-12-21"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "regierung",
-    "what": "Der Bundesrat fordert eine Arbeitsgruppe, um die Erfolgschancen eines AfD-Verbotsverfahrens auszuloten. Bundesinnenminister Dobrindt hält das für wenig sinnvoll."
-  },
-  {
-    "id": "auto-www-tagesschau-de-inland-innenpolitik-pruefung-afd-verbot-de",
-    "date": "2026-12-21",
-    "title": "SPD für Kompromisslösung bei AfD-Verbotsprüfung",
-    "summary": "Für die Prüfung eines AfD-Verbotsverfahrens lehnt Innenminister Dobrindt eine vom Bundesrat geforderte Bund-Länder-Arbeitsgruppe ab. Die SPD beharrt auf deren Einsetzung - bringt nun aber eine Kompromisslösung ins Gespräch.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-21",
-    "sources": [
-      {
-        "label": "Tagesschau – Inland",
-        "url": "https://www.tagesschau.de/inland/innenpolitik/pruefung-afd-verbot-debatte-100.html",
-        "date": "2026-12-21"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "regierung",
-    "what": "Für die Prüfung eines AfD-Verbotsverfahrens lehnt Innenminister Dobrindt eine vom Bundesrat geforderte Bund-Länder-Arbeitsgruppe ab. Die SPD beharrt auf deren Einsetzung - bringt nun aber eine Kompromisslösung ins Gespräch."
+    "what": "Der gesetzliche Mindestlohn beträgt ab dem 1. Januar 2027 14,60 Euro pro Stunde. Er ist um 70 Cent höher als im Vorjahr. Die Verdienstgrenze für Minijobs wurde ebenfalls angehoben."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-asien-israel-terrorangriff-hamas-a",
     "date": "2026-12-21",
     "title": "Die Suche nach Antworten - Israels Aufarbeitung des 7. Oktober",
-    "summary": "Wurden Warnzeichen übersehen? Warum kam die Armee so spät?",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Eine Kommission soll die Hintergründe des Angriffs der Hamas untersuchen. Angehörige der Opfer hoffen auf mehr Klarheit. Die Regierung hat die Untersuchung angeordnet.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
       {
@@ -807,13 +774,64 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Wurden Warnzeichen übersehen? Warum kam die Armee so spät?"
+    "what": "Eine Kommission soll die Hintergründe des Angriffs der Hamas untersuchen. Angehörige der Opfer hoffen auf mehr Klarheit. Die Regierung hat die Untersuchung angeordnet."
+  },
+  {
+    "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-bundesregierung-ar",
+    "date": "2026-12-21",
+    "title": "Prüfung von AfD-Verbot: Dobrindt bremst Länderinitiative aus - und jetzt?",
+    "summary": "Der Bundesrat will eine Arbeitsgruppe zur Prüfung der Erfolgsaussichten eines Verbotsverfahrens gegen die AfD einrichten. Innenminister Dobrindt hält dieses Vorhaben für wenig sinnvoll. Mehrere Länder drängen jedoch auf ein abgestimmtes Vorgehen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-21",
+    "sources": [
+      {
+        "label": "Tagesschau – Inland",
+        "url": "https://www.tagesschau.de/inland/innenpolitik/afd-bundesregierung-arbeitsgruppe-verbotsverfahren-100.html",
+        "date": "2026-12-21"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "regierung",
+    "what": "Der Bundesrat will eine Arbeitsgruppe zur Prüfung der Erfolgsaussichten eines Verbotsverfahrens gegen die AfD einrichten. Innenminister Dobrindt hält dieses Vorhaben für wenig sinnvoll. Mehrere Länder drängen jedoch auf ein abgestimmtes Vorgehen."
+  },
+  {
+    "id": "auto-www-tagesschau-de-inland-innenpolitik-pruefung-afd-verbot-de",
+    "date": "2026-12-21",
+    "title": "SPD für Kompromisslösung bei AfD-Verbotsprüfung",
+    "summary": "Die SPD lehnt die Ablehnung einer Bund-Länder-Arbeitsgruppe durch den Innenminister ab. Die Partei setzt auf die Einsetzung einer solchen Gruppe. Nun wird eine Kompromisslösung diskutiert.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-21",
+    "sources": [
+      {
+        "label": "Tagesschau – Inland",
+        "url": "https://www.tagesschau.de/inland/innenpolitik/pruefung-afd-verbot-debatte-100.html",
+        "date": "2026-12-21"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "regierung",
+    "what": "Die SPD lehnt die Ablehnung einer Bund-Länder-Arbeitsgruppe durch den Innenminister ab. Die Partei setzt auf die Einsetzung einer solchen Gruppe. Nun wird eine Kompromisslösung diskutiert."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-kabinett-arbeitsver",
@@ -843,8 +861,8 @@
     "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-42-html",
     "date": "2026-12-21",
     "title": "18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung der Fahrschulausbildung mit Maßgaben zu",
-    "summary": "18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung der Fahrschulausbildung mit Maßgaben zu",
-    "status": "Ohne KI – nur Titel",
+    "summary": "Der Bundesrat stimmt der Modernisierung der Fahrschulausbildung zu. Die Entscheidung erfolgt unter bestimmten Auflagen. Die Reform betrifft die Ausbildung von Fahrschülern.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
       {
@@ -855,13 +873,14 @@
     ],
     "tags": [
       "Bundesrat",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "title-only",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung der Fahrschulausbildung mit Maßgaben zu"
+    "what": "Der Bundesrat stimmt der Modernisierung der Fahrschulausbildung zu. Die Entscheidung erfolgt unter bestimmten Auflagen. Die Reform betrifft die Ausbildung von Fahrschülern."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-krim-bruecke-angriff-zugver",
@@ -915,8 +934,8 @@
     "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-208-html",
     "date": "2026-12-20",
     "title": "Israel: Proteste gegen Regierung von Eisenkot in Tel Aviv",
-    "summary": "Das zweite Wochenende in Folge haben Anhänger von Ex-Regierungschef Netanjahu gegen die neue israelische Regierung demonstriert. Die Demonstranten blockierten auch eine Straße.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Anhänger von Ex-Regierungschef Netanjahu demonstrieren zum zweiten Wochenende in Folge gegen die neue Regierung. Die Demonstranten blockierten eine Straße und es kam zu Zusammenstößen mit der Polizei.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-20",
     "sources": [
       {
@@ -927,20 +946,21 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Das zweite Wochenende in Folge haben Anhänger von Ex-Regierungschef Netanjahu gegen die neue israelische Regierung demonstriert. Die Demonstranten blockierten auch eine Straße."
+    "what": "Anhänger von Ex-Regierungschef Netanjahu demonstrieren zum zweiten Wochenende in Folge gegen die neue Regierung. Die Demonstranten blockierten eine Straße und es kam zu Zusammenstößen mit der Polizei."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-d",
     "date": "2026-12-20",
     "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
-    "summary": "Seit der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremst Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundesrat hat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation und einen Kompromiss.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-20",
     "sources": [
       {
@@ -951,20 +971,21 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Seit der Bundesrat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt hat, bremst Innenminister Dobrindt. Ministerpräsident Özdemir hält den Konflikt für lösbar."
+    "what": "Der Bundesrat hat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation und einen Kompromiss."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-ozeanien-hackerangriff-australiern",
     "date": "2026-12-20",
     "title": "Neue Welle von Cyberangriffen in Australien",
-    "summary": "In Australien häufen sich die Cyberattacken. Nach Angriffen auf die Supermarktkette Woolworth und den Discounter Aldi traf es jetzt das Innenministerium.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "In Australien häufen sich Cyberangriffe. Nach Angriffen auf Supermarktketten und das Innenministerium warnen Experten vor weiteren Angriffen.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-20",
     "sources": [
       {
@@ -975,20 +996,21 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "In Australien häufen sich die Cyberattacken. Nach Angriffen auf die Supermarktkette Woolworth und den Discounter Aldi traf es jetzt das Innenministerium."
+    "what": "In Australien häufen sich Cyberangriffe. Nach Angriffen auf Supermarktketten und das Innenministerium warnen Experten vor weiteren Angriffen."
   },
   {
     "id": "auto-www-tagesschau-de-inland-gesellschaft-bahn-bilger-ticketschr",
     "date": "2026-12-20",
     "title": "Pläne des Verkehrsministers zur Ticketschranke für die Bahn",
-    "summary": "In Ländern wie Frankreich und Großbritannien ist der Zugang zum Bahnsteig nur mit Fahrkarte möglich. In Deutschland wird meist erst im Zug kontrolliert.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Verkehrsminister prüft die Einführung von Ticketschranken. In anderen Ländern ist der Zugang zum Bahnsteig bereits mit Fahrkarte möglich. In Deutschland erfolgt die Kontrolle bisher meist erst im Zug.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-20",
     "sources": [
       {
@@ -999,13 +1021,14 @@
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "In Ländern wie Frankreich und Großbritannien ist der Zugang zum Bahnsteig nur mit Fahrkarte möglich. In Deutschland wird meist erst im Zug kontrolliert."
+    "what": "Der Verkehrsminister prüft die Einführung von Ticketschranken. In anderen Ländern ist der Zugang zum Bahnsteig bereits mit Fahrkarte möglich. In Deutschland erfolgt die Kontrolle bisher meist erst im Zug."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-juden-antisemitism",
@@ -1080,35 +1103,11 @@
     "what": "Die SPD soll mit Schwesig und Heil eine neue Führung bekommen. Aber wer wird künftig hinter dieser Doppelspitze stehen?"
   },
   {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-opferbeau",
-    "date": "2026-12-18",
-    "title": "Bundestag beschließt das Bundesopferbeauftragtengesetz",
-    "summary": "Der Bundestag hat am Freitag, 18. Dezember 2026, das sogenannte Bundesopferbeauftragtengesetz, 21/8413(Dokument, öffnet ein neues Fenster)) beschlossen. Mit dem Gesetz will die Bundesregierung eine dauerhafte rechtliche Grundlage für das Amt ihres Beauftragten „für die Anliegen von Betroffenen von terroristischen Straftaten im Inland“ schaffen.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-18",
-    "sources": [
-      {
-        "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-opferbeauftragter-1245332",
-        "date": "2026-12-18"
-      }
-    ],
-    "tags": [
-      "Bundestag",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "abstimmung",
-    "what": "Der Bundestag hat am Freitag, 18. Dezember 2026, das sogenannte Bundesopferbeauftragtengesetz, 21/8413(Dokument, öffnet ein neues Fenster)) beschlossen. Mit dem Gesetz will die Bundesregierung eine dauerhafte rechtliche Grundlage für das Amt ihres Beauftragten „für die Anliegen von Betroffenen von terroristischen Straftaten im Inland“ schaffen."
-  },
-  {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
     "date": "2026-12-18",
     "title": "Bundestag beschließt Stärkung von Medizinregistern",
-    "summary": "Der Bundestag hat am Freitag, 18. Dezember 2026, den Gesetzentwurf der Bundesregierung „zur Stärkung von Medizinregistern und zur Verbesserung der Medizinregisterdatennutzung“ (21/5922(Dokument, öffnet ein neues Fenster)) in der vom Gesundheitsausschuss geänderten Fassung (21/9932(Dokument, öffnet ein neues Fenster)) angenommen. Mit dem Gesetz sollen Gesundheitsdaten effektiver genutzt werden können.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister beim BfArM einrichten. Anträge der AfD-Fraktion zur Einrichtung eines nationalen Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
       {
@@ -1119,13 +1118,64 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am Freitag, 18. Dezember 2026, den Gesetzentwurf der Bundesregierung „zur Stärkung von Medizinregistern und zur Verbesserung der Medizinregisterdatennutzung“ (21/5922(Dokument, öffnet ein neues Fenster)) in der vom Gesundheitsausschuss geänderten Fassung (21/9932(Dokument, öffnet ein neues Fenster)) angenommen. Mit dem Gesetz sollen Gesundheitsdaten effektiver genutzt werden können."
+    "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister beim BfArM einrichten. Anträge der AfD-Fraktion zur Einrichtung eines nationalen Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt."
+  },
+  {
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-ip-adress",
+    "date": "2026-12-18",
+    "title": "Einführung einer IP-Adressspeicherung beschlossen",
+    "summary": "Der Bundestag verabschiedete ein Gesetz, das Internetanbieter verpflichtet, IP-Adressen und Anschlussinhaber für drei Monate zu speichern. Die Koalitionsfraktionen stimmten dem Gesetzentwurf gegen die Stimmen der Opposition zu. Die Bundesregierung begründet die Maßnahme mit der Verfolgung von Verbrechen, während Kritiker eine unangemessene Überwachung sehen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-18",
+    "sources": [
+      {
+        "label": "Deutscher Bundestag – Aktuelle Themen",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+        "date": "2026-12-18"
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "abstimmung",
+    "what": "Der Bundestag verabschiedete ein Gesetz, das Internetanbieter verpflichtet, IP-Adressen und Anschlussinhaber für drei Monate zu speichern. Die Koalitionsfraktionen stimmten dem Gesetzentwurf gegen die Stimmen der Opposition zu. Die Bundesregierung begründet die Maßnahme mit der Verfolgung von Verbrechen, während Kritiker eine unangemessene Überwachung sehen."
+  },
+  {
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-opferbeau",
+    "date": "2026-12-18",
+    "title": "Bundestag beschließt das Bundesopferbeauftragtengesetz",
+    "summary": "Der Bundestag hat am 18. Dezember 2026 das Bundesopferbeauftragtengesetz beschlossen. Die Bundesregierung will damit eine dauerhafte rechtliche Grundlage für das Amt schaffen. Zudem soll eine spezialgesetzliche Basis für die Datenverarbeitung geschaffen werden.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-18",
+    "sources": [
+      {
+        "label": "Deutscher Bundestag – Aktuelle Themen",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-opferbeauftragter-1245332",
+        "date": "2026-12-18"
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "abstimmung",
+    "what": "Der Bundestag hat am 18. Dezember 2026 das Bundesopferbeauftragtengesetz beschlossen. Die Bundesregierung will damit eine dauerhafte rechtliche Grundlage für das Amt schaffen. Zudem soll eine spezialgesetzliche Basis für die Datenverarbeitung geschaffen werden."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-versorgungsausgleic",
@@ -1152,35 +1202,11 @@
     "what": "Die Bundesregierung will die Regelungen zum Versorgungsausgleich nach Scheidungen reformieren, um eine faire Aufteilung von Ansprüchen zu erreichen. Die entsprechenden Regelungen hat der Bundestag nun beschlossen."
   },
   {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-regelalte",
-    "date": "2026-12-18",
-    "title": "Oppositionsanträge zur Rentenpolitik abgelehnt",
-    "summary": "Der Bundestag hat sich am Freitag, 18. Dezember 2026, mit parlamentarischen Initiativen der Fraktion Die Linke und der Fraktion Bündnis 90/Die Grünen zur Rentenpolitik befasst.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-18",
-    "sources": [
-      {
-        "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
-        "date": "2026-12-18"
-      }
-    ],
-    "tags": [
-      "Bundestag",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "abstimmung",
-    "what": "Der Bundestag hat sich am Freitag, 18. Dezember 2026, mit parlamentarischen Initiativen der Fraktion Die Linke und der Fraktion Bündnis 90/Die Grünen zur Rentenpolitik befasst."
-  },
-  {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-boeller-1",
     "date": "2026-12-18",
     "title": "Anträge für einen Silvester-Böllerstopp beraten",
-    "summary": "Der Bundestag hat am Freitag, 18. Dezember 2026, über Anträge der Fraktion Bündnis 90/Die Grünen mit den Titeln \"Böllerstopp jetzt – Für ein friedliches und farbenfrohes Silvester für alle\" (21/9889(Dokument, öffnet ein neues Fenster)) und der Fraktion Die Linke mit dem Titel \"Lokale Regeln für privates Feuerwerk\" (21/2909(Dokument, öffnet ein neues Fenster)) beraten.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundestag beriet am 18. Dezember 2026 Anträge der Grünen und der Linken auf einen Böllerverbot. Der Antrag der Grünen wurde an den Innenausschuss überwiesen, der Antrag der Linken wurde abgelehnt. Die Grünen fordern eine bundesweite Aufhebung der Ausnahmeregelung für Feuerwerkskörper der Kategorie F2.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
       {
@@ -1191,20 +1217,46 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am Freitag, 18. Dezember 2026, über Anträge der Fraktion Bündnis 90/Die Grünen mit den Titeln \"Böllerstopp jetzt – Für ein friedliches und farbenfrohes Silvester für alle\" (21/9889(Dokument, öffnet ein neues Fenster)) und der Fraktion Die Linke mit dem Titel \"Lokale Regeln für privates Feuerwerk\" (21/2909(Dokument, öffnet ein neues Fenster)) beraten."
+    "what": "Der Bundestag beriet am 18. Dezember 2026 Anträge der Grünen und der Linken auf einen Böllerverbot. Der Antrag der Grünen wurde an den Innenausschuss überwiesen, der Antrag der Linken wurde abgelehnt. Die Grünen fordern eine bundesweite Aufhebung der Ausnahmeregelung für Feuerwerkskörper der Kategorie F2."
+  },
+  {
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-regelalte",
+    "date": "2026-12-18",
+    "title": "Oppositionsanträge zur Rentenpolitik abgelehnt",
+    "summary": "Der Bundestag hat am 18. Dezember 2026 Anträge der Opposition zur Rentenpolitik abgelehnt. Die Fraktionen Die Linke und Bündnis 90/Die Grünen wollten unter anderem die Regelaltersgrenze nicht erhöhen und die Altersteilzeit erhalten. Die Abstimmungsergebnisse variieren je nach Antrag zwischen 306 und 427 Gegenstimmen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-18",
+    "sources": [
+      {
+        "label": "Deutscher Bundestag – Aktuelle Themen",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+        "date": "2026-12-18"
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "abstimmung",
+    "what": "Der Bundestag hat am 18. Dezember 2026 Anträge der Opposition zur Rentenpolitik abgelehnt. Die Fraktionen Die Linke und Bündnis 90/Die Grünen wollten unter anderem die Regelaltersgrenze nicht erhöhen und die Altersteilzeit erhalten. Die Abstimmungsergebnisse variieren je nach Antrag zwischen 306 und 427 Gegenstimmen."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-aktuelle-",
     "date": "2026-12-18",
     "title": "Fraktionen äußern sich zu hohen Lebenshaltungskosten vor den Feiertagen",
-    "summary": "Zum Abschluss des Sitzungstages am Freitag, 18. Dezember 2026, mit dem das Sitzungsjahr 2026 endet, fand im Bundestag eine Aktuelle Stunde zum Thema „Bezahlbare Festtage – Entlastungsoffensive jetzt“ statt. Dabei wiederholte Janine Wissler (Die Linke) die sozialpolitischen Forderungen ihrer Fraktion.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Im Bundestag fand eine Aktuelle Stunde zum Thema „Bezahlbare Festtage“ statt. Die Fraktionen diskutierten über die Lebenshaltungskosten und verschiedene Entlastungsvorschläge. Dabei wurde unter anderem über eine Steuerreform, die Abschöpfung von Krisengewinnen und den Wettbewerb im Einzelhandel gesprochen.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
       {
@@ -1215,37 +1267,14 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Zum Abschluss des Sitzungstages am Freitag, 18. Dezember 2026, mit dem das Sitzungsjahr 2026 endet, fand im Bundestag eine Aktuelle Stunde zum Thema „Bezahlbare Festtage – Entlastungsoffensive jetzt“ statt. Dabei wiederholte Janine Wissler (Die Linke) die sozialpolitischen Forderungen ihrer Fraktion."
-  },
-  {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-ip-adress",
-    "date": "2026-12-18",
-    "title": "Einführung einer IP-Adressspeicherung beschlossen",
-    "summary": "Schutz des Fernmeldegeheimnisses versus Verfolgung von Verbrechen: Zwischen diesen beiden Polen wird seit mehr als 20 Jahren über die Speicherung sogenannter IP-Adressen diskutiert. Die internet protocol address gilt als „digitale Anschrift“ für Computer in Netzwerken oder im Internet.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-18",
-    "sources": [
-      {
-        "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
-        "date": "2026-12-18"
-      }
-    ],
-    "tags": [
-      "Bundestag",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "abstimmung",
-    "what": "Schutz des Fernmeldegeheimnisses versus Verfolgung von Verbrechen: Zwischen diesen beiden Polen wird seit mehr als 20 Jahren über die Speicherung sogenannter IP-Adressen diskutiert. Die internet protocol address gilt als „digitale Anschrift“ für Computer in Netzwerken oder im Internet."
+    "what": "Im Bundestag fand eine Aktuelle Stunde zum Thema „Bezahlbare Festtage“ statt. Die Fraktionen diskutierten über die Lebenshaltungskosten und verschiedene Entlastungsvorschläge. Dabei wurde unter anderem über eine Steuerreform, die Abschöpfung von Krisengewinnen und den Wettbewerb im Einzelhandel gesprochen."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesrat-pflege-organ",
@@ -1272,59 +1301,11 @@
     "what": "Von Pflegereform über Zuckersteuer bis Spritpreisdeckel: Der Bundesrat hat über zahlreiche Gesetze abgestimmt - einige greifen bereits ab Januar. Ein Überblick über alle beschlossenen Regelungen."
   },
   {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-menschenh",
-    "date": "2026-12-17",
-    "title": "Gesetz gegen Menschen­handel und sexuelle Ausbeutung beschlossen",
-    "summary": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, einen Gesetzentwurf der Bundesregierung zur Stärkung der strafrechtlichen Verfolgung des Menschenhandels und der sexuellen Ausbeutung sowie zur Umsetzung der Richtlinie (EU) 2024 / 1712 (21/6584(Dokument, öffnet ein neues Fenster), 21/7562(Dokument, öffnet ein neues Fenster)) in der vom Rechtsausschuss geänderten Fassung (21/9934(Dokument, öffnet ein neues Fenster).",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-17",
-    "sources": [
-      {
-        "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-menschenhandel-1245326",
-        "date": "2026-12-17"
-      }
-    ],
-    "tags": [
-      "Bundestag",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "abstimmung",
-    "what": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, einen Gesetzentwurf der Bundesregierung zur Stärkung der strafrechtlichen Verfolgung des Menschenhandels und der sexuellen Ausbeutung sowie zur Umsetzung der Richtlinie (EU) 2024 / 1712 (21/6584(Dokument, öffnet ein neues Fenster), 21/7562(Dokument, öffnet ein neues Fenster)) in der vom Rechtsausschuss geänderten Fassung (21/9934(Dokument, öffnet ein neues Fenster)."
-  },
-  {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-strafrech",
-    "date": "2026-12-17",
-    "title": "Gesetz zum strafrechtlichen Schutz der Umwelt beschlossen",
-    "summary": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Gesetzentwurf der Bundesregierung zur Änderung des Strafrechts – Umsetzung der Richtlinie (EU) 2024 / 1203 über den Strafrechtlichen Schutz der Umwelt sowie zur Änderung der Zustellungspauschalen und Gebühren im Gesetz über Ordnungswidrigkeiten und in den Justizkostengesetzen (21/6133(Dokument, öffnet ein neues Fenster), 21/6668(Dok.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-17",
-    "sources": [
-      {
-        "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-strafrecht-umwelt-1245322",
-        "date": "2026-12-17"
-      }
-    ],
-    "tags": [
-      "Bundestag",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "abstimmung",
-    "what": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Gesetzentwurf der Bundesregierung zur Änderung des Strafrechts – Umsetzung der Richtlinie (EU) 2024 / 1203 über den Strafrechtlichen Schutz der Umwelt sowie zur Änderung der Zustellungspauschalen und Gebühren im Gesetz über Ordnungswidrigkeiten und in den Justizkostengesetzen (21/6133(Dokument, öffnet ein neues Fenster), 21/6668(Dok."
-  },
-  {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
     "date": "2026-12-17",
     "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
-    "summary": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Gesetzentwurf der Bundesregierung „zur Ablösung des Abfallverbringungsgesetzes und zur Änderung weiterer Rechtsvorschriften“ (21/8866(Dokument, öffnet ein neues Fenster), 21/9649(Dokument, öffnet ein neues Fenster)) in der vom Ausschuss für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit geänderten Fassung (21/9925(Dokument.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundestag hat am 17. Dezember 2026 den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den illegalen Abfallhandel bekämpfen und die Überwachung verbessern. Ab Mai 2027 dürfen Abfälle nur noch in Nicht-OECD-Staaten exportiert werden, wenn das Zielland zustimmt.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-17",
     "sources": [
       {
@@ -1335,20 +1316,71 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Gesetzentwurf der Bundesregierung „zur Ablösung des Abfallverbringungsgesetzes und zur Änderung weiterer Rechtsvorschriften“ (21/8866(Dokument, öffnet ein neues Fenster), 21/9649(Dokument, öffnet ein neues Fenster)) in der vom Ausschuss für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit geänderten Fassung (21/9925(Dokument."
+    "what": "Der Bundestag hat am 17. Dezember 2026 den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den illegalen Abfallhandel bekämpfen und die Überwachung verbessern. Ab Mai 2027 dürfen Abfälle nur noch in Nicht-OECD-Staaten exportiert werden, wenn das Zielland zustimmt."
+  },
+  {
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-menschenh",
+    "date": "2026-12-17",
+    "title": "Gesetz gegen Menschen­handel und sexuelle Ausbeutung beschlossen",
+    "summary": "Der Bundestag hat am 17. Dezember 2026 einen Gesetzentwurf zur Stärkung der Verfolgung von Menschenhandel angenommen. Die Bundesregierung plant eine grundlegende Überarbeitung des Strafgesetzbuches und die Umsetzung einer EU-Richtlinie. Die Grünen enthielten sich bei der Abstimmung, lehnten jedoch einen eigenen Antrag zur stärkeren Opferschutzmaßnahmen ab.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-17",
+    "sources": [
+      {
+        "label": "Deutscher Bundestag – Aktuelle Themen",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-menschenhandel-1245326",
+        "date": "2026-12-17"
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "abstimmung",
+    "what": "Der Bundestag hat am 17. Dezember 2026 einen Gesetzentwurf zur Stärkung der Verfolgung von Menschenhandel angenommen. Die Bundesregierung plant eine grundlegende Überarbeitung des Strafgesetzbuches und die Umsetzung einer EU-Richtlinie. Die Grünen enthielten sich bei der Abstimmung, lehnten jedoch einen eigenen Antrag zur stärkeren Opferschutzmaßnahmen ab."
+  },
+  {
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-strafrech",
+    "date": "2026-12-17",
+    "title": "Gesetz zum strafrechtlichen Schutz der Umwelt beschlossen",
+    "summary": "Der Bundestag hat am 17. Dezember 2026 einen Gesetzentwurf zur Umsetzung einer EU-Richtlinie zum Umweltschutz angenommen. Die Koalitionsfraktionen stimmten zu, während AfD, Bündnis 90/Die Grünen und Die Linke dagegen waren. Der Rechtsausschuss änderte unter anderem die Begründung für Fahrlässigkeitsstraftaten und senkte die Mindeststrafe bei Katastrophenfällen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-17",
+    "sources": [
+      {
+        "label": "Deutscher Bundestag – Aktuelle Themen",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-strafrecht-umwelt-1245322",
+        "date": "2026-12-17"
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "abstimmung",
+    "what": "Der Bundestag hat am 17. Dezember 2026 einen Gesetzentwurf zur Umsetzung einer EU-Richtlinie zum Umweltschutz angenommen. Die Koalitionsfraktionen stimmten zu, während AfD, Bündnis 90/Die Grünen und Die Linke dagegen waren. Der Rechtsausschuss änderte unter anderem die Begründung für Fahrlässigkeitsstraftaten und senkte die Mindeststrafe bei Katastrophenfällen."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-versorgun",
     "date": "2026-12-17",
     "title": "Bundestag ändert das Recht des Versorgungsausgleichs",
-    "summary": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Gesetzentwurf der Bundesregierung zur Änderung des Versorgungsausgleichsrechts (21/6510(Dokument, öffnet ein neues Fenster)) in der vom Rechtsausschuss geänderten Fassung (21/9935(Dokument, öffnet ein neues Fenster)) in dritter Beratung mit den Stimmen von CDU/CSU, AfD, SPD und Die Linke bei Enthaltung von Bündnis 90/Die Grünen ange.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundestag hat den Gesetzentwurf zur Änderung des Versorgungsausgleichsrechts angenommen. Die Regelungen zum Versorgungsausgleich wurden einstimmig beschlossen. Der Rechtsausschuss fügte eine Ergänzung im Energiewirtschaftsgesetz ein.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-17",
     "sources": [
       {
@@ -1359,20 +1391,21 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Gesetzentwurf der Bundesregierung zur Änderung des Versorgungsausgleichsrechts (21/6510(Dokument, öffnet ein neues Fenster)) in der vom Rechtsausschuss geänderten Fassung (21/9935(Dokument, öffnet ein neues Fenster)) in dritter Beratung mit den Stimmen von CDU/CSU, AfD, SPD und Die Linke bei Enthaltung von Bündnis 90/Die Grünen ange."
+    "what": "Der Bundestag hat den Gesetzentwurf zur Änderung des Versorgungsausgleichsrechts angenommen. Die Regelungen zum Versorgungsausgleich wurden einstimmig beschlossen. Der Rechtsausschuss fügte eine Ergänzung im Energiewirtschaftsgesetz ein."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-reservest",
     "date": "2026-12-17",
     "title": "Bundestag beschließt das Reservestärkungsgesetz",
-    "summary": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Entwurf der Bundesregierung für ein „Reservestärkungsgesetz“ (21/8407(Dokument, öffnet ein neues Fenster)) in der vom Verteidigungsausschuss geänderten Fassung (21/9717(Dokument, öffnet ein neues Fenster)) angenommen. Für den Gesetzentwurf stimmten CDU/CSU und SPD, dagegen die AfD und die Linksfraktion.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Bundestag hat am 17. Dezember 2026 das Reservestärkungsgesetz angenommen. Die Union und die SPD stimmten dem Gesetzentwurf zu, während AfD und Linksfraktion dagegen votierten. Das Gesetz soll die Verfügbarkeit der Reserve verbessern und die Heranziehungsmöglichkeiten außerhalb von Verteidigungsfällen ausweiten.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-17",
     "sources": [
       {
@@ -1383,20 +1416,21 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am Donnerstag, 17. Dezember 2026, nach 20-minütiger Aussprache den Entwurf der Bundesregierung für ein „Reservestärkungsgesetz“ (21/8407(Dokument, öffnet ein neues Fenster)) in der vom Verteidigungsausschuss geänderten Fassung (21/9717(Dokument, öffnet ein neues Fenster)) angenommen. Für den Gesetzentwurf stimmten CDU/CSU und SPD, dagegen die AfD und die Linksfraktion."
+    "what": "Der Bundestag hat am 17. Dezember 2026 das Reservestärkungsgesetz angenommen. Die Union und die SPD stimmten dem Gesetzentwurf zu, während AfD und Linksfraktion dagegen votierten. Das Gesetz soll die Verfügbarkeit der Reserve verbessern und die Heranziehungsmöglichkeiten außerhalb von Verteidigungsfällen ausweiten."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bundestag-beschlies",
     "date": "2026-12-17",
     "title": "Bundestag beschließt Investitionspflicht für Netflix & Co. – Staatsminister Weimer: „Wir zünden die nächste Stufe des Filmboosters und erwarten Milliardeninvestitionen“",
-    "summary": "Der Deutsche Bundestag hat heute das Mediendienste-Investitionsverpflichtungs-Gesetz (MedienInvestVG) in 2. und 3. Lesung beschlossen. Streamingdienste und Fernsehsender sind damit ab dem kommenden Jahr zu angemessenen Investitionen in deutsche und europäische Produktionen verpflichtet.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der Deutsche Bundestag hat das Mediendienste-Investitionsverpflichtungs-Gesetz beschlossen. Streamingdienste und Sender müssen ab dem kommenden Jahr in deutsche und europäische Produktionen investieren. Für die nächsten fünf Jahre rechnet der Bund mit Investitionen in einem zweistelligen Milliardenbereich.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-17",
     "sources": [
       {
@@ -1407,13 +1441,39 @@
     ],
     "tags": [
       "Bundesregierung",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Deutsche Bundestag hat heute das Mediendienste-Investitionsverpflichtungs-Gesetz (MedienInvestVG) in 2. und 3. Lesung beschlossen. Streamingdienste und Fernsehsender sind damit ab dem kommenden Jahr zu angemessenen Investitionen in deutsche und europäische Produktionen verpflichtet."
+    "what": "Der Deutsche Bundestag hat das Mediendienste-Investitionsverpflichtungs-Gesetz beschlossen. Streamingdienste und Sender müssen ab dem kommenden Jahr in deutsche und europäische Produktionen investieren. Für die nächsten fünf Jahre rechnet der Bund mit Investitionen in einem zweistelligen Milliardenbereich."
+  },
+  {
+    "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-01b-htm",
+    "date": "2026-12-17",
+    "title": "18.12.2026 | Stromsteuer sinkt, Zuckergetränkesteuer kommt – Bundesrat billigt Haushaltsbegleitgesetz 2027",
+    "summary": "Der Bundesrat hat das Haushaltsbegleitgesetz 2027 verabschiedet. Die Stromsteuer wird gesenkt. Eine Steuer auf Zuckergetränke wird eingeführt.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-17",
+    "sources": [
+      {
+        "label": "Bundesrat – Plenum kompakt",
+        "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01b.html#top-1b",
+        "date": "2026-12-17"
+      }
+    ],
+    "tags": [
+      "Bundesrat",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "gesetz",
+    "what": "Der Bundesrat hat das Haushaltsbegleitgesetz 2027 verabschiedet. Die Stromsteuer wird gesenkt. Eine Steuer auf Zuckergetränke wird eingeführt."
   },
   {
     "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
@@ -1440,35 +1500,11 @@
     "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg"
   },
   {
-    "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-01b-htm",
-    "date": "2026-12-17",
-    "title": "18.12.2026 | Stromsteuer sinkt, Zuckergetränkesteuer kommt – Bundesrat billigt Haushaltsbegleitgesetz 2027",
-    "summary": "18.12.2026 | Stromsteuer sinkt, Zuckergetränkesteuer kommt – Bundesrat billigt Haushaltsbegleitgesetz 2027",
-    "status": "Ohne KI – nur Titel",
-    "lastChecked": "2026-12-17",
-    "sources": [
-      {
-        "label": "Bundesrat – Plenum kompakt",
-        "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01b.html#top-1b",
-        "date": "2026-12-17"
-      }
-    ],
-    "tags": [
-      "Bundesrat",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "title-only",
-    "category": "gesetz",
-    "what": "18.12.2026 | Stromsteuer sinkt, Zuckergetränkesteuer kommt – Bundesrat billigt Haushaltsbegleitgesetz 2027"
-  },
-  {
     "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
     "date": "2026-12-16",
     "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
-    "summary": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
-    "status": "Ohne KI – nur Titel",
+    "summary": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung. Es liegt eine Ergänzungsmitteilung vor.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-16",
     "sources": [
       {
@@ -1479,20 +1515,21 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "title-only",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "debatte",
-    "what": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung"
+    "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung. Es liegt eine Ergänzungsmitteilung vor."
   },
   {
     "id": "auto-www-bundestag-de-resource-blob-1245060-38-sitzung-16-12-2026",
     "date": "2026-12-16",
     "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 2. Ergänzungsmitteilung",
-    "summary": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 2. Ergänzungsmitteilung",
-    "status": "Ohne KI – nur Titel",
+    "summary": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur 38. Sitzung. Das Thema umfasst Bauwesen, Wohnen und Stadtentwicklung.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-16",
     "sources": [
       {
@@ -1503,20 +1540,21 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "title-only",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "debatte",
-    "what": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 2. Ergänzungsmitteilung"
+    "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur 38. Sitzung. Das Thema umfasst Bauwesen, Wohnen und Stadtentwicklung."
   },
   {
     "id": "auto-www-bundestag-de-resource-blob-1245206-38-sitzung-16-12-2026",
     "date": "2026-12-16",
     "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 3. Ergänzungsmitteilung",
-    "summary": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 3. Ergänzungsmitteilung",
-    "status": "Ohne KI – nur Titel",
+    "summary": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung. Das Thema umfasst Bauwesen, Wohnen und Stadtentwicklung.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-16",
     "sources": [
       {
@@ -1527,12 +1565,13 @@
     ],
     "tags": [
       "Bundestag",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "title-only",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "debatte",
-    "what": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 3. Ergänzungsmitteilung"
+    "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung. Das Thema umfasst Bauwesen, Wohnen und Stadtentwicklung."
   }
 ]

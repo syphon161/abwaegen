@@ -6,29 +6,20 @@
   },
   "summary": {
     "date": "2026-12-25",
-    "kind": "top-titles",
-    "ai": false,
-    "label": "Ohne KI – Top-Meldungen",
-    "sentences": [],
-    "dropped": [],
-    "top": [
-      {
-        "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
-        "title": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht?",
-        "url": "https://www.tagesschau.de/inland/innenpolitik/schwarz-rot-reformen-bilanz-100.html"
-      },
-      {
-        "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-streit-gesetz-ki",
-        "title": "Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen",
-        "url": "https://www.tagesschau.de/ausland/amerika/usa-china-streit-gesetz-ki-chips-100.html"
-      },
-      {
-        "id": "auto-www-tagesschau-de-ausland-russland-ukraine-waffenruhe-116-ht",
-        "title": "Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt",
-        "url": "https://www.tagesschau.de/ausland/russland-ukraine-waffenruhe-116.html"
-      }
+    "kind": "ai",
+    "ai": true,
+    "label": "KI-Zusammenfassung",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "generatedAt": "2026-12-25T18:03:26.478Z",
+    "sentences": [
+      "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt.",
+      "US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt.",
+      "In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war.",
+      "In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm.",
+      "Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
     ],
-    "text": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht? · Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen · Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt"
+    "dropped": [],
+    "text": "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt. US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt. In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war. In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm. Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
   },
   "top": {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
@@ -142,8 +133,8 @@
       "id": "auto-www-tagesschau-de-ausland-europa-ukraine-waffenruhe-verstoes",
       "date": "2026-12-25",
       "title": "Ukraine meldet Tote und Verletzte trotz Waffenruhe",
-      "summary": "Noch gilt die Waffenruhe zwischen Russland und der Ukraine für einige Stunden. Doch beide Kriegsparteien berichteten seit Beginn von Hunderten Verstößen gegen die Feuerpause.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine wurden Tote und Verletzte gemeldet.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-25",
       "sources": [
         {
@@ -154,13 +145,14 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Noch gilt die Waffenruhe zwischen Russland und der Ukraine für einige Stunden. Doch beide Kriegsparteien berichteten seit Beginn von Hunderten Verstößen gegen die Feuerpause."
+      "what": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine wurden Tote und Verletzte gemeldet."
     }
   ]
 }
