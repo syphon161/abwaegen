@@ -4,7 +4,7 @@ import Icon from "../components/Icon.astro";
 import SettingsPanel from "../components/SettingsPanel.astro";
 import BrandLockup from "../components/BrandLockup.astro";
 import BalanceMark from "../components/BalanceMark.astro";
-import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState } from "../lib/locale-routes.mjs";
+import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState, normalizeLocalePath } from "../lib/locale-routes.mjs";
 import i18nStatus from "../data/i18n-status.json";
 
 interface Props {
@@ -333,9 +333,8 @@ const footerColumns = [
 ];
 const footerYear = new Date().getFullYear();
 
-const normalize = (p: string) => (p.endsWith("/") ? p : p + "/");
 const pageUrl = canonical || Astro.url.pathname;
-const current = normalize(pageUrl.split(/[?#]/)[0]);
+const current = normalizeLocalePath(pageUrl.split(/[?#]/)[0]);
 const localeTargets = getLocaleTargets(current).targets;
 const translationState = getPageTranslationState(current, lang);
 // Key für i18n-status.json: aktive Seite oder erster Pfadabschnitt
