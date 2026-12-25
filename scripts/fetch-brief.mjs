@@ -28,7 +28,7 @@ const OUT_SRC = path.join(ROOT, 'src/data/brief.json');
 const OUT_DATA = path.join(ROOT, 'data/brief.json');
 const SUMMARY_FILE = path.join(ROOT, 'data/brief/daily-summaries.json');
 
-const MAX_ITEMS = Number(process.env.BRIEF_MAX_ITEMS || 40);
+const MAX_ITEMS = Number(process.env.BRIEF_MAX_ITEMS || 64);
 const MAX_PER_FEED = Number(process.env.BRIEF_MAX_PER_FEED || 25);
 const MAX_AGE_DAYS = Number(process.env.BRIEF_MAX_AGE_DAYS || 7);
 const MAX_PER_DAY = Number(process.env.BRIEF_MAX_PER_DAY || 8);
@@ -319,7 +319,21 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   // Deduplizieren und Relevanz bewerten – erst danach KI einsetzen.
   const unique = dedupeFeedItems(rawItems);
   const provisional = unique.map((it) => ({ ...it, category: classifyCategory(it.title, it.description || '') }));
-  const toSummarize = rankEntries(provisional).slice(0, MAX_ITEMS);
+  // Neueste Tage zuerst auswählen: Sonst verdrängen ältere, formal höher
+  // bewertete Meldungen (z. B. Gesetze vom Vortag) die Meldungen des heutigen
+  // Tages aus dem festen KI-Budget.
+  const rankedProvisional = rankEntries(provisional);
+  const datesDesc = [...new Set(rankedProvisional.map((it) => it.date || ''))]
+    .sort((a, b) => String(b).localeCompare(String(a)));
+  const toSummarize = [];
+  for (const day of datesDesc) {
+    if (toSummarize.length >= MAX_ITEMS) break;
+    const dayItems = rankedProvisional.filter((it) => (it.date || '') === day);
+    const nonKA = dayItems.filter((it) => it.category !== 'kleine-anfrage');
+    const ka = selectBalancedKleineAnfragen(dayItems.filter((it) => it.category === 'kleine-anfrage'), 3);
+    const room = Math.min(MAX_PER_DAY, MAX_ITEMS - toSummarize.length);
+    toSummarize.push(...rankEntries([...nonKA, ...ka]).slice(0, room));
+  }
 
   const summarized = [];
   let rejected = 0;

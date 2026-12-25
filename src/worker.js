@@ -20,7 +20,7 @@ import sourcesData from './data/sources.json';
 const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";
 // Muss mit wrangler.toml [triggers] crons übereinstimmen (siehe scripts/check-worker-cron.mjs).
-const EXPECTED_CRON = "0 0 * * *";
+const EXPECTED_CRONS = ["0 6 * * *", "0 12 * * *", "0 18 * * *"];
 
 const SECURITY_HEADERS = {
   "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
@@ -225,7 +225,7 @@ async function triggerGithubWorkflow(env) {
       "X-GitHub-Api-Version": "2022-11-28",
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ ref: "main" })
+    body: JSON.stringify({ ref: "main", inputs: { summary_date: "today" } })
   });
 
   if (!res.ok) {
@@ -426,15 +426,15 @@ export default {
 
   async scheduled(event, env, ctx) {
     const cron = event?.cron || "";
-    if (cron && cron !== EXPECTED_CRON) {
-      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet "${EXPECTED_CRON}") – GitHub-Workflow wird nicht ausgelöst.`);
+    if (cron && !EXPECTED_CRONS.includes(cron)) {
+      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')}) – GitHub-Workflow wird nicht ausgelöst.`);
       return;
     }
     ctx.waitUntil((async () => {
       try {
         const result = await triggerGithubWorkflow(env);
         if (result.ok) {
-          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Cron ${cron || EXPECTED_CRON})`);
+          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Cron ${cron || EXPECTED_CRONS[0]})`);
         } else if (result.skipped) {
           console.error(`[cron] GitHub-Workflow NICHT ausgelöst: ${result.reason}`);
         } else {
