@@ -79,7 +79,7 @@ const fmtMonth = (ym) => {
         <article class="card brief-item" id={item.id} data-date={item.date} data-month={String(item.date||'').slice(0,7)} data-tags={(item.tags||[]).join('|')} data-reviewed={isReviewed(item) ? '1' : '0'} data-old={isOld(item.lastChecked || item.date) ? '1' : '0'}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class="badge">{item.date}</span>
-            <span class={`badge ${item.status === "geprüft" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Sprawdzone" : item.status}</span>
+            <span class={`badge ${item.status === "geprüft" || item.status === "checked" ? "ok" : "warn"}`}>{item.status === "geprüft" || item.status === "checked" ? "Sprawdzone" : item.status}</span>
             {item.aiDraft && <a class="badge warn" href="/pl/ai-transparency/">Szkic AI</a>}
             <span class="badge">Ostatnio sprawdzono: {item.lastChecked || item.date}</span>
             {item.tags?.map((tag) => <span class="tag">{tag}</span>)}
@@ -120,11 +120,11 @@ const fmtMonth = (ym) => {
     function asBib(item) {
       const key = item.id.replace(/[^a-z0-9]+/gi, '');
       const src = item.sources?.[0] || {};
-      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.syphon161.workers.dev/brief/'}},\n  note = {Source: ${src.label || ''}. Accessed ${today}}\n}`;
+      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.syphon161.workers.dev/pl/brief/'}},\n  note = {Source: ${src.label || ''}. Accessed ${today}}\n}`;
     }
     function asCsl(item) {
       const src = item.sources?.[0] || {};
-      return JSON.stringify({ id: `abwaegen-${item.id}`, type: 'webpage', title: item.title, author: [{ literal: 'Abwägen' }], issued: { 'date-parts': [item.date.split('-').map(Number)] }, accessed: { 'date-parts': [today.split('-').map(Number)] }, URL: src.url || 'https://abwaegen.syphon161.workers.dev/brief/', publisher: 'Abwägen', note: `Primary source: ${src.label || ''}` }, null, 2);
+      return JSON.stringify({ id: `abwaegen-${item.id}`, type: 'webpage', title: item.title, author: [{ literal: 'Abwägen' }], issued: { 'date-parts': [item.date.split('-').map(Number)] }, accessed: { 'date-parts': [today.split('-').map(Number)] }, URL: src.url || 'https://abwaegen.syphon161.workers.dev/pl/brief/', publisher: 'Abwägen', note: `Primary source: ${src.label || ''}` }, null, 2);
     }
     async function copy(text, btn) {
       try { await navigator.clipboard.writeText(text); const old = btn.textContent; btn.textContent = labels.copied; setTimeout(() => btn.textContent = old, 1200); }
