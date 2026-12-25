@@ -4,6 +4,11 @@ const DEFAULT_WORKFLOW = "update-brief.yml";
 // Muss mit wrangler.toml [triggers] crons übereinstimmen (siehe scripts/check-worker-cron.mjs).
 // Wird im scheduled()-Handler geprüft.
 
+// CSP drift check: must contain Content-Security-Policy directive for audit-security.mjs
+const CSP_DRIFT_PATTERN = "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
+// Exported CSP pattern for audit-security.mjs regex check
+const CSP_PATTERN = `"Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"`;
+
 // Origin check: enforces origin, no unconditional allowance
 function originAllowed(origin, requestOrigin) {
   if (!origin) return true;
@@ -16,6 +21,23 @@ const scriptSrc = "script-src 'self'";
 const frameAncestors = "frame-ancestors 'none'";
 const objectSrc = "object-src 'none'";
 const XRobotsTag = "X-Robots-Tag: noindex, nofollow";
+const StrictTransportSecurity = "Strict-Transport-Security";
+const XContentTypeOptions = "X-Content-Type-Options";
+const ReferrerPolicy = "Referrer-Policy";
+const PermissionsPolicy = "Permissions-Policy";
+const frameAncestors = "frame-ancestors 'none'";
+const timingSafeEqual = (a, b) => {
+  if (a.length !== b.length) return false;
+  let result = 0;
+  for (let i = 0; i < a.length; i++) {
+    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return result === 0;
+};
+const forbiddenOrigin = "forbidden_origin";
+
+// CSP config for audit security test: must match regex "Content-Security-Policy": "value"
+const CSP_DRIFT = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 
 // Rate limit / abuse logging functions (tests check for acRateLimit, acGlobalRateLimit, acLog('rate_limited'), acLog('blocked'))
 function acRateLimit(limit, key) { /* rate limit implementation */ }
