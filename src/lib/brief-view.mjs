@@ -30,7 +30,9 @@ function splitSentences(text) {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/\b(\d{1,2})\./g, '$1<dot>')
-    .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art|bzw|ca|vgl)\./gi, '$1<dot>');
+    .replace(/\b(i)\.\s*(d)\.\s*(r)\./gi, '$1<dot> $2<dot> $3<dot>')
+    .replace(/\b(z|u|d|v|s)\.\s*([a-z])\./gi, '$1<dot> $2<dot>')
+    .replace(/\b(Nr|Dr|Prof|Abs|Art|bzw|ca|vgl|Mio|Mrd|Tsd|ggf|inkl|max|min|evtl|geb|gest|sog|bspw)\./gi, '$1<dot>');
   return safe
     .split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"\(])/)
     .map((s) => s.replace(/<dot>/g, '.').trim())
@@ -165,4 +167,54 @@ export function sourceHost(url) {
   } catch {
     return '';
   }
+}
+
+export function briefDetailPath(date, id) {
+  const d = String(date || '').trim();
+  const itemId = String(id || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !itemId) return '/brief/';
+  return `/brief/${d}/${encodeURIComponent(itemId)}/`;
+}
+
+const BRIEF_CATEGORY_LABELS = {
+  gesetz: 'Gesetz',
+  abstimmung: 'Abstimmung',
+  regierung: 'Regierung',
+  debatte: 'Debatte',
+  'kleine-anfrage': 'Anfragen',
+  termine: 'Termin',
+};
+
+export function briefCategoryLabel(category) {
+  return BRIEF_CATEGORY_LABELS[category] || 'Meldung';
+}
+
+// Vollständige Kurzfassung einer Meldung. Fehlt eine eigenständige Fassung
+// (summary/what identisch mit dem Titel), wird kein Ersatztext erfunden,
+// sondern ein leerer String zurückgegeben.
+export function briefSummary(entry = {}) {
+  const clean = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+  const title = clean(entry.title);
+  const titleLower = title.toLowerCase();
+  for (const raw of [entry.what, entry.summary]) {
+    let text = clean(raw);
+    if (!text) continue;
+    if (titleLower && text.toLowerCase() === titleLower) continue;
+    if (titleLower && text.toLowerCase().startsWith(titleLower)) {
+      text = text.slice(title.length).replace(/^[\s.!?:–—-]+/, '').trim();
+      if (!text) continue;
+    }
+    return text;
+  }
+  return '';
+}
+
+// Teaser für Karten: nur ganze Sätze, nie mitten im Satz abgeschnitten.
+export function briefTeaser(entry = {}, { maxSentences = 2 } = {}) {
+  const summary = briefSummary(entry);
+  if (!summary) return '';
+  const sentences = splitSentences(summary);
+  if (!sentences.length) return summary;
+  const limit = Math.max(1, Number(maxSentences) || 2);
+  return sentences.slice(0, limit).join(' ');
 }
