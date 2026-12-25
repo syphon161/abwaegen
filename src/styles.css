@@ -1551,6 +1551,9 @@ a,button,summary,label,[role="button"]{touch-action:manipulation}
 /* Offene Men├╝s/Dialoge scrollen nicht die Seite dahinter mit */
 .primary-nav,.more-menu,.lang-menu,.search-results{overscroll-behavior:contain}
 
+/* Anchor offset for sticky header */
+html{scroll-padding-top:88px}
+
 @media (max-width:900px){
   /* Anker-Spr├╝nge landen nicht unter dem klebenden Header */
   html{scroll-padding-top:84px}
