@@ -1,14 +1,3 @@
-name = "abwaegen"
-compatibility_date = "2026-12-18"
-main = "./src/worker.js"
-
-# Static Astro build output
-[assets]
-directory = "./dist"
-binding = "ASSETS"
-not_found_handling = "404-page"
-run_worker_first = true
-
 # Tägliche Cron-Auslöser (UTC): 07:00, 13:00 und 19:00 Uhr deutscher Zeit.
 # Ein Lauf um Mitternacht UTC wäre zu früh – dann liegt der heutige Brief noch
 # nicht vor und die Seite zeigt weiter den Vortag.
@@ -19,7 +8,6 @@ run_worker_first = true
 #   GITHUB_WORKFLOW="update-brief.yml"
 [triggers]
 crons = ["0 6 * * *", "0 12 * * *", "0 18 * * *"]
-
 
 # Workers AI binding for Daily Brief summarization (no secret in repo)
 [ai]
