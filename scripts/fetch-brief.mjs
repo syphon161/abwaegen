@@ -22,7 +22,6 @@ import {
   AI_REQUEST_OPTIONS,
   SYSTEM_PROMPT,
 } from '../src/lib/brief-core.mjs';
-import syncData from './sync-data.mjs';
 
 const ROOT = process.cwd();
 const OUT_SRC = path.join(ROOT, 'src/data/brief.json');
@@ -89,39 +88,59 @@ function describeWorkersAiError(status, bodyText) {
 }
 
 // Workers AI über die Cloudflare-REST-API (GitHub Actions hat kein AI-Binding).
+const AI_TIMEOUT_MS = 30000;
+const AI_RETRIES = 2;
+
 async function runWorkersAiRest(system, user, { maxTokens = 220, temperature = 0.1 } = {}, env = process.env) {
   const accountId = env.CLOUDFLARE_ACCOUNT_ID;
   const token = env.CLOUDFLARE_API_TOKEN || env.CF_AI_TOKEN;
   if (!accountId || !token) return null;
   const url = `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${AI_MODEL}`;
   aiStats.calls++;
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        messages: [
-          { role: 'system', content: system },
-          { role: 'user', content: user }
-        ],
-        temperature,
-        max_tokens: maxTokens,
-        ...AI_REQUEST_OPTIONS,
-      }),
-    });
-    const bodyText = await res.text();
-    if (!res.ok) throw new Error(describeWorkersAiError(res.status, bodyText));
-    let json;
-    try { json = JSON.parse(bodyText); } catch { throw new Error(`Workers AI REST: ungültige JSON-Antwort (HTTP ${res.status}, Modell ${AI_MODEL})`); }
-    const text = extractAiText(json?.result ?? json);
-    if (!text) throw new Error(`Workers AI REST: leere Antwort (HTTP ${res.status}, Modell ${AI_MODEL})`);
-    aiStats.ok++;
-    return text;
-  } catch (e) {
-    aiStats.failed++;
-    if (!aiStats.firstError) aiStats.firstError = e?.message || String(e);
-    throw e;
+  let lastError = null;
+  for (let attempt = 0; attempt <= AI_RETRIES; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [
+            { role: 'system', content: system },
+            { role: 'user', content: user }
+          ],
+          temperature,
+          max_tokens: maxTokens,
+          ...AI_REQUEST_OPTIONS,
+        }),
+        signal: AbortSignal.timeout(AI_TIMEOUT_MS),
+      });
+      const bodyText = await res.text();
+      if (!res.ok) {
+        const err = new Error(describeWorkersAiError(res.status, bodyText));
+        err.retryable = res.status === 408 || res.status === 429 || res.status >= 500;
+        throw err;
+      }
+      let json;
+      try { json = JSON.parse(bodyText); } catch { throw new Error(`Workers AI REST: ungültige JSON-Antwort (HTTP ${res.status}, Modell ${AI_MODEL})`); }
+      const text = extractAiText(json?.result ?? json);
+      if (!text) throw new Error(`Workers AI REST: leere Antwort (HTTP ${res.status}, Modell ${AI_MODEL})`);
+      aiStats.ok++;
+      return text;
+    } catch (e) {
+      lastError = e;
+      // Netzwerkfehler, Timeouts und 429/5xx sind vorübergehend; 4xx wie
+      // ungültige Zugangsdaten oder ein abgeschaltetes Modell nicht.
+      const retryable = e?.retryable !== false;
+      if (attempt >= AI_RETRIES || !retryable) {
+        aiStats.failed++;
+        if (!aiStats.firstError) aiStats.firstError = e?.message || String(e);
+        throw e;
+      }
+      console.warn(`[fetch-brief] Workers AI: ${e?.message || e} – neuer Versuch (${attempt + 1}/${AI_RETRIES})`);
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
   }
+  throw lastError;
 }
 
 async function summarizeWithRestFallback(item, feed, env = process.env) {
@@ -435,21 +454,14 @@ async function main() {
   }
 
   // Tagesbasierte Ablage (data/brief/YYYY-MM-DD.json + index.json) und Kompatibilitätsdatei neu bauen.
+  // Fehler hier müssen den Lauf abbrechen: Sonst würden neue Meldungen ohne passende
+  // Tagesdateien/Index committed und der Deploy zeigte weiter den alten Briefstand.
   process.env.BRIEF_UPDATED_NOW = '1';
-  try {
-    const { execSync } = await import('node:child_process');
-    execSync('node scripts/build-brief-storage.mjs', { cwd: ROOT, stdio: 'inherit' });
-  } catch (e) {
-    console.warn('[fetch-brief] build-brief-storage failed:', e?.message || e);
-  }
+  const { execSync } = await import('node:child_process');
+  execSync('node scripts/build-brief-storage.mjs', { cwd: ROOT, stdio: 'inherit' });
 
-  // Sync src/data/ -> data/ für alle geteilten Dateien.
-  try {
-    await syncData.syncData();
-    console.log('[fetch-brief] Synced src/data/ -> data/');
-  } catch (e) {
-    console.warn('[fetch-brief] Sync warning:', e?.message || e);
-  }
+  // build-brief-storage synchronisiert src/data/ -> data/ für alle geteilten Dateien.
+  console.log('[fetch-brief] Tagesdateien und Index aktualisiert.');
 
   if (feedErrors.length) console.warn(`[fetch-brief] ${feedErrors.length} Quelle(n) fehlgeschlagen: ${feedErrors.map((f) => f.url).join(', ')}`);
   console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);

@@ -112,18 +112,17 @@ async function main(){
   // legacy flat copy
   writeJson(path.join(ROOT,'data','brief.json'), compat);
 
-  // Sync src/data/ -> data/ for all shared data files
-  try {
-    const syncDataImport = await import('./sync-data.mjs');
-    if (syncDataImport.syncData) {
-      await syncDataImport.syncData();
-      console.log('[brief-storage] Synced src/data/ -> data/');
-    }
-  } catch (e) {
-    console.warn('[brief-storage] Sync warning:', e?.message || e);
+  // Sync src/data/ -> data/ for all shared data files (Fehler brechen den Lauf ab)
+  const syncDataImport = await import('./sync-data.mjs');
+  if (syncDataImport.syncData) {
+    await syncDataImport.syncData();
+    console.log('[brief-storage] Synced src/data/ -> data/');
   }
 
   console.log(`[brief-storage] days=${dates.length} latest=${latest} compatItems=${compat.length}`);
 }
 
-main();
+main().catch((e) => {
+  console.error('[brief-storage] Fehler:', e?.message || e);
+  process.exit(1);
+});
