@@ -9,14 +9,16 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 run_worker_first = true
 
-# Daily cron trigger (UTC). Triggers GitHub Actions data update workflow.
+# Tägliche Cron-Auslöser (UTC): 07:00, 13:00 und 19:00 Uhr deutscher Zeit.
+# Ein Lauf um Mitternacht UTC wäre zu früh – dann liegt der heutige Brief noch
+# nicht vor und die Seite zeigt weiter den Vortag.
 # Configure secrets in Cloudflare (NOT in this file):
 #   wrangler secret put GITHUB_TOKEN
 # Optional vars:
 #   GITHUB_REPO="syphon161/abwaegen"
 #   GITHUB_WORKFLOW="update-brief.yml"
 [triggers]
-crons = ["0 0 * * *"]
+crons = ["0 6 * * *", "0 12 * * *", "0 18 * * *"]
 
 
 # Workers AI binding for Daily Brief summarization (no secret in repo)

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Verdrahtungs-Check für den täglichen Cron:
- *   wrangler.toml (0 0 * * *) -> src/worker.js scheduled() -> GitHub workflow_dispatch
+ * Verdrahtungs-Check für die täglichen Cron-Läufe:
+ *   wrangler.toml (0 6, 12, 18 UTC) -> src/worker.js scheduled() -> GitHub workflow_dispatch
  * Stellt außerdem sicher, dass kein GitHub-Zeitplan denselben Lauf doppelt auslöst.
  * Der echte Dispatch braucht GITHUB_TOKEN in Cloudflare und wird hier nicht ausgeführt.
  */
@@ -14,19 +14,27 @@ const notes = [];
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 // 1) Worker-Zeitplan
+const EXPECTED_CRONS = ['0 6 * * *', '0 12 * * *', '0 18 * * *'];
 const wrangler = read('wrangler.toml');
 const cronsBlock = wrangler.match(/crons\s*=\s*\[([^\]]*)\]/s);
 const crons = cronsBlock ? [...cronsBlock[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [];
-if (!crons.includes('0 0 * * *')) errors.push(`wrangler.toml: Cron "0 0 * * *" fehlt (gefunden: ${crons.join(', ') || 'keine'}).`);
+for (const expected of EXPECTED_CRONS) {
+  if (!crons.includes(expected)) errors.push(`wrangler.toml: Cron "${expected}" fehlt (gefunden: ${crons.join(', ') || 'keine'}).`);
+}
 if (!/GITHUB_TOKEN/.test(wrangler)) errors.push('wrangler.toml: GITHUB_TOKEN ist nicht dokumentiert.');
 
 // 2) Worker-Code
 const worker = read('src/worker.js');
 if (!/async\s+scheduled\s*\(/.test(worker)) errors.push('src/worker.js: scheduled-Handler fehlt.');
 if (!/triggerGithubWorkflow\s*\(/.test(worker)) errors.push('src/worker.js: scheduled löst triggerGithubWorkflow nicht aus.');
-const expectedCron = worker.match(/EXPECTED_CRON\s*=\s*["']([^"']+)["']/);
-if (!expectedCron) errors.push('src/worker.js: EXPECTED_CRON fehlt.');
-else if (expectedCron[1] !== '0 0 * * *') errors.push(`src/worker.js: EXPECTED_CRON ist "${expectedCron[1]}", erwartet "0 0 * * *".`);
+const expectedBlock = worker.match(/EXPECTED_CRONS\s*=\s*\[([^\]]*)\]/);
+const expectedCrons = expectedBlock ? [...expectedBlock[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]) : [];
+if (!expectedBlock) errors.push('src/worker.js: EXPECTED_CRONS fehlt.');
+else {
+  for (const expected of EXPECTED_CRONS) {
+    if (!expectedCrons.includes(expected)) errors.push(`src/worker.js: EXPECTED_CRONS enthält "${expected}" nicht (gefunden: ${expectedCrons.join(', ') || 'keine'}).`);
+  }
+}
 if (!/actions\/workflows\/\$\{workflow\}\/dispatches/.test(worker)) errors.push('src/worker.js: Dispatch-URL (actions/workflows/.../dispatches) fehlt.');
 if (!/console\.error\(/.test(worker)) errors.push('src/worker.js: Fehler werden nicht mit console.error geloggt.');
 
@@ -58,4 +66,4 @@ if (errors.length) {
   process.exit(1);
 }
 for (const n of notes) console.log('[check-worker-cron] ' + n);
-console.log('[check-worker-cron] OK: Worker-Cron 0 0 * * * ist mit dem GitHub-Workflow verdrahtet, kein doppelter Zeitplan.');
+console.log(`[check-worker-cron] OK: Worker-Cron ${EXPECTED_CRONS.join(', ')} ist mit dem GitHub-Workflow verdrahtet, kein doppelter Zeitplan.`);

@@ -268,6 +268,7 @@ hat haben hatte hatten kann können soll sollen muss müssen darf dürfen will w
 nach über unter vor durch für gegen ohne um bis seit trotz wegen
 beim ins ans aufs durchs übers ums
 alle allen aller alles einige einigen einiger mehrere mehreren meisten viele vielen wenige wenigen beide beiden
+erste erster erstes ersten erstem zweite zweiter zweites zweiten dritte dritter drittes dritten vierte fünfte letzte letzter letztes letzten
 nun jetzt heute gestern morgen dort hier da dann also etwa rund`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
 
 function foldGerman(value) {
@@ -297,6 +298,58 @@ function germanStem(word) {
   return word;
 }
 
+// Häufige Sachbegriffe aus Politik und Verwaltung. Die KI soll in eigenen Worten
+// formulieren; solche Wörter müssen daher nicht wörtlich im kurzen Quelltext
+// stehen. Erfundene Eigennamen (Personen, Orte, Organisationen) bleiben auffällig.
+const GENERIC_TERMS_RAW = `bund bundestag bundesregierung bundesrepublik deutschland berlin
+gesetz gesetzentwurf antrag fraktion koalition ausschuss regierung ministerium minister kanzler
+parlament abgeordneter opposition partei wahl reform regelung aufhebung antwort geld ablauf bereich
+milliarde million vorjahr jahr monat tag land stadt gemeinde burger mensch unternehmen wirtschaft
+energie sicherheit verteidigung bildung gesundheit pflege rente steuer haushalt miete wohnung asyl
+migration umwelt klima verkehr digitalisierung forschung beschluss abstimmung debatte meldung quelle
+recht export abfall sache thema themen punkt punkte frage fragen angabe angaben kabinett bürgermeister
+ministerpräsident präsident präsidentin kommunen gemeinden länder`;
+const GENERIC_TERMS = new Set(GENERIC_TERMS_RAW.split(/\s+/).filter(Boolean).flatMap((w) => {
+  const norm = normalizeWord(w);
+  return norm ? [norm, germanStem(norm)] : [];
+}));
+
+function genericTermIsGrounded(word, stem) {
+  return GENERIC_TERMS.has(word) || GENERIC_TERMS.has(stem);
+}
+
+// Einzelner Wortbestandteil eines Kompositums: exakt, im Quelltext enthalten,
+// als Wortstamm oder als allgemeiner Sachbegriff.
+function wordPartIsGrounded(part, sourceWords, sourceStems) {
+  const word = normalizeWord(part);
+  if (word.length <= 2) return true;
+  const stem = germanStem(word);
+  if (sourceWords.has(word) || sourceStems.has(stem) || genericTermIsGrounded(word, stem)) return true;
+  for (const sourceWord of sourceWords) {
+    if (sourceWord.length < 4) continue;
+    if (sourceWord.startsWith(word) || (word.length >= 4 && word.startsWith(sourceWord))) return true;
+  }
+  return false;
+}
+
+// Komposita wie Rechtsausschuss, Bundesgesetz oder Milliardenbereich dürfen aus
+// belegten/allgemeinen Bestandteilen zusammengesetzt sein (inkl. Fugen-s/es).
+function compoundIsGrounded(word, sourceWords, sourceStems) {
+  if (word.length < 8) return false;
+  for (let i = 4; i <= word.length - 4; i++) {
+    const left = word.slice(0, i);
+    if (!wordPartIsGrounded(left, sourceWords, sourceStems)) continue;
+    const right = word.slice(i);
+    const candidates = [right];
+    if (/^(?:es|en|s|n)/.test(right)) candidates.push(right.slice(1));
+    if (/^(?:es|en)/.test(right)) candidates.push(right.slice(2));
+    for (const candidate of candidates) {
+      if (candidate.length >= 3 && wordPartIsGrounded(candidate, sourceWords, sourceStems)) return true;
+    }
+  }
+  return false;
+}
+
 // Prüft einen großgeschriebenen Begriff tolerant gegen den Quelltext:
 // exakt, flektiert, als Kompositum oder als gängige Wortbildung. Erfundene
 // Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auffällig.
@@ -307,6 +360,7 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   if (word.length <= 2) return false;
   const stem = germanStem(word);
   if (sourceStems.has(stem)) return true;
+  if (genericTermIsGrounded(word, stem)) return true;
   for (const sourceWord of sourceWords) {
     if (sourceWord.length < 4) continue;
     if (sourceWord.startsWith(stem) || (stem.length >= 5 && stem.startsWith(sourceWord) && sourceWord.length >= 4)) return true;
@@ -321,6 +375,7 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
     if (sourceWord.length < 8) continue;
     if (word.startsWith(sourceWord.slice(0, 8))) return true;
   }
+  if (compoundIsGrounded(word, sourceWords, sourceStems)) return true;
   return false;
 }
 
@@ -965,10 +1020,18 @@ export async function summarizeItem(item, feed, env = {}) {
   }
 
   if (!summary) {
-    // Ohne (gültige) KI: nur den Titel übernehmen – keinen Quelltext kopieren.
-    summary = title;
-    mode = 'title-only';
-    aiDraft = false;
+    // Ohne (gültige) KI: kurzen Auszug aus der Quellenbeschreibung übernehmen,
+    // sofern einer vorliegt; sonst bleibt nur der Titel.
+    const excerpt = clampToSentences(extractiveFallbackSummary(item.description || '', 2), 2, 420);
+    if (excerpt && excerpt.length >= 20 && normalizeTitle(excerpt) !== normalizeTitle(title)) {
+      summary = excerpt;
+      mode = 'excerpt';
+      aiDraft = false;
+    } else {
+      summary = title;
+      mode = 'title-only';
+      aiDraft = false;
+    }
   }
 
   const date = item.date || new Date().toISOString().slice(0, 10);
@@ -980,7 +1043,7 @@ export async function summarizeItem(item, feed, env = {}) {
       date,
       title,
       summary,
-      status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : 'Ohne KI – nur Titel',
+      status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : (mode === 'excerpt' ? 'Quellenbasiert (Auszug)' : 'Ohne KI – nur Titel'),
       lastChecked: date,
       sources: [{ label: feed.sourceLabel, url: item.link, date }],
       tags: [feed.tag, 'Automatisch', ...(aiDraft ? ['KI-Entwurf'] : [])],

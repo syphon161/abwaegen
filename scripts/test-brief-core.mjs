@@ -22,6 +22,7 @@ import {
   extractAiText,
   summaryDatesFor,
   summaryIsGrounded,
+  summarizeItem,
   fetchFeed,
 } from '../src/lib/brief-core.mjs';
 import {
@@ -244,6 +245,29 @@ const badOrg = summaryIsGrounded('Der Bundesrat stimmte zu.', groundedSource);
 ok('summaryIsGrounded: erfundene Organisation wird abgelehnt', !badOrg.ok && badOrg.reason.includes('Bundesrat'));
 ok('summaryIsGrounded: andere Schreibweise im Quelltext', summaryIsGrounded('Der Richterbund kritisiert das Alarmsignal.', 'Für den Richterbund ist das ein Alarmsignal.').ok);
 ok('summaryIsGrounded: Kompositum aus Quellwort', summaryIsGrounded('Die Milliardenbereich-Pläne sind umstritten.', 'Der Bund rechnet mit einem zweistelligen Milliardenbetrag.').ok);
+ok('summaryIsGrounded: allgemeine Sachbegriffe in eigenen Worten', summaryIsGrounded('Die Anträge wurden abgelehnt.', 'Das Gremium beriet am Freitag.').ok);
+ok('summaryIsGrounded: Bundestag als allgemeiner Sachbegriff', summaryIsGrounded('Der Bundestag beschloss ein Bundesgesetz.', 'Das Parlament tagte.').ok);
+ok('summaryIsGrounded: Kompositum aus allgemeinen Bestandteilen', summaryIsGrounded('Der Rechtsausschuss und die Koalitionsfraktionen beraten.', 'Das Gremium tagt.').ok);
+ok('summaryIsGrounded: Kompositum mit Quellpräfix', summaryIsGrounded('Im Milliardenbereich sind 20 Milliarden Euro vorgesehen.', 'Der Haushalt umfasst 20 Milliarden Euro.').ok);
+const badPersonAfterFix = summaryIsGrounded('Die Ministerin Müller sagte dies.', groundedSource);
+ok('summaryIsGrounded: erfundener Personenname bleibt auffällig', !badPersonAfterFix.ok && badPersonAfterFix.reason.includes('Müller'));
+
+// --- Fallback ohne gültige KI-Kurzfassung ---------------------------------
+const excerptResult = await summarizeItem(
+  { title: 'Testmeldung', link: 'https://example.org/excerpt', description: 'Der Bundestag hat am Freitag ein Gesetz beschlossen. Es soll im Januar gelten.', date: '2026-12-24' },
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  {}
+);
+eq('summarizeItem: Auszug aus Quellenbeschreibung als Fallback', excerptResult.entry.aiMode, 'excerpt');
+ok('summarizeItem: Auszug ist eigenständig und nicht KI-Entwurf', excerptResult.entry.summary !== excerptResult.entry.title && excerptResult.entry.aiDraft === false);
+eq('summarizeItem: Auszug-Status', excerptResult.entry.status, 'Quellenbasiert (Auszug)');
+const titleOnlyResult = await summarizeItem(
+  { title: 'Nur Titel', link: 'https://example.org/title', description: '', date: '2026-12-24' },
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  {}
+);
+eq('summarizeItem: ohne Beschreibung bleibt der Titel', titleOnlyResult.entry.aiMode, 'title-only');
+eq('summarizeItem: Titel-Status', titleOnlyResult.entry.status, 'Ohne KI – nur Titel');
 
 // --- Feed-Abruf: Timeout/Retry --------------------------------------------
 const realFetch = globalThis.fetch;
