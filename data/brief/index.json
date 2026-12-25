@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-24",
-    "updatedAt": "2026-12-24T11:34:52.434Z",
+    "generatedAt": "2026-12-25",
+    "updatedAt": "2026-12-25T00:02:25.228Z",
     "latest": "2026-12-24",
     "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
@@ -9,16 +9,16 @@
   "days": [
     {
       "date": "2026-12-24",
-      "count": 2,
+      "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
-        "title": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+        "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe",
+        "title": "Waffenruhe im Ukraine-Krieg scheint weitgehend zu halten",
         "category": "regierung",
-        "what": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+        "what": "Die Waffenruhe zwischen Russland und der Ukraine wird weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschef fordern eine Verlängerung.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/statement-by-the-president-of-the-french-republic-the-federal-chancellor-of-germany-the-president-of-the-council-of-ministers-of-the-italian-republic-the-prime-minister-of-poland-the-prime-minister-of-the-united-kingdom-the-president-of-the-european-council-and-the-president-of-the-european-commission-2467724",
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
           "date": "2026-12-24"
         }
       },
@@ -28,16 +28,16 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-24T11:34:52.398Z",
+        "generatedAt": "2026-12-25T00:02:25.180Z",
         "sentences": [
-          "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben.",
-          "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt.",
-          "Die genannten Politiker haben sich zu aktuellen Themen geäußert.",
-          "Der Richterbund äußert sich zur Situation in Sachsen-Anhalt.",
-          "Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+          "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden.",
+          "Die Waffenruhe soll zwei Tage lang dauern.",
+          "Mehrere EU-Regierungschefs fordern eine Verlängerung.",
+          "Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben.",
+          "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
         ],
         "dropped": [],
-        "text": "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt. Die genannten Politiker haben sich zu aktuellen Themen geäußert. Der Richterbund äußert sich zur Situation in Sachsen-Anhalt. Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+        "text": "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschefs fordern eine Verlängerung. Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
       }
     },
     {
@@ -129,13 +129,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-regelbedarfsermittl",
-        "title": "Regelbedarfe bleiben stabil",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
+        "title": "Bundestag beschließt Stärkung von Medizinregistern",
         "category": "abstimmung",
-        "what": "Das Kabinett hat ein Gesetz beschlossen, das die Höhe der Grundsicherung und der Asylbewerberleistungen neu ermittelt. Die Regelbedarfe bleiben stabil bis Juli 2028. Wer bedürftig ist, hat Anspruch auf Sozialleistungen.",
+        "what": "Der Bundestag hat am 18. Dezember 2026 den Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Mit dem Gesetz soll ein einheitlicher Rechtsrahmen geschaffen und ein Zentrum für Medizinregister beim BfArM eingerichtet werden. Die AfD-Fraktion stellte zwei Anträge, die einen nationalen Mortalitätsregister und die Offenlegung von Studienrohdaten betrafen, und wurden abgelehnt.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/regelbedarfsermittlungsgesetz-2466226",
+          "label": "Deutscher Bundestag – Aktuelle Themen",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-medizinregister-1244640",
           "date": "2026-12-18"
         }
       },
@@ -146,13 +146,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
-        "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-versorgun",
+        "title": "Bundestag ändert das Recht des Versorgungsausgleichs",
         "category": "abstimmung",
-        "what": "Ablösung des Abfallverbringungsgesetzes beschlossen",
+        "what": "Der Bundestag nahm am 17. Dezember 2026 den Gesetzentwurf zur Änderung des Versorgungsausgleichsrechts in dritter Beratung an. Die CDU/CSU, AfD, SPD und Die Linke stimmten zu, während Bündnis 90/Die Grünen enthielten. Die Regelungen zum Versorgungsausgleich wurden einstimmig angenommen.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-versorgungsausgleich-1245324",
           "date": "2026-12-17"
         }
       },
