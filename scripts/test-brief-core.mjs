@@ -24,7 +24,13 @@ import {
   summaryIsGrounded,
   fetchFeed,
 } from '../src/lib/brief-core.mjs';
-import { composeBriefSummary } from '../src/lib/brief-view.mjs';
+import {
+  composeBriefSummary,
+  briefDetailPath,
+  briefSummary,
+  briefTeaser,
+  briefCategoryLabel,
+} from '../src/lib/brief-view.mjs';
 
 let failed = 0;
 function ok(name, cond) {
@@ -287,6 +293,25 @@ eq('composeBriefSummary mit KI: letzter übernommener Satz', aiSummary[4], 'Fün
 eq('composeBriefSummary mit KI: auch mit max 10 höchstens fünf Sätze', composeBriefSummary(briefItems, { daySummary: { ai: true, sentences: manySentences }, max: 10 }).length, 5);
 const aiFromText = composeBriefSummary(briefItems, { daySummary: { ai: true, text: 'Erster Satz. Zweiter Satz.' } });
 eq('composeBriefSummary mit KI: Text wird in Sätze zerlegt', aiFromText.join(' '), 'Erster Satz. Zweiter Satz.');
+
+// --- Detailseite und Karten-Teaser ----------------------------------------
+eq('briefDetailPath: Datum und ID', briefDetailPath('2026-12-24', 'meldung-1'), '/brief/2026-12-24/meldung-1/');
+eq('briefDetailPath: ungültiges Datum fällt auf Brief zurück', briefDetailPath('24.12.2026', 'meldung-1'), '/brief/');
+eq('briefDetailPath: leere ID fällt auf Brief zurück', briefDetailPath('2026-12-24', ''), '/brief/');
+eq('briefCategoryLabel: bekannte Kategorie', briefCategoryLabel('abstimmung'), 'Abstimmung');
+eq('briefCategoryLabel: unbekannte Kategorie', briefCategoryLabel('sonstiges'), 'Meldung');
+
+eq('briefSummary: vollständige Kurzfassung', briefSummary({ title: 'Titel', summary: 'Erster Satz. Zweiter Satz.' }), 'Erster Satz. Zweiter Satz.');
+eq('briefSummary: what hat Vorrang vor summary', briefSummary({ title: 'Titel', summary: 'Kurz.', what: 'Vollständige Fassung.' }), 'Vollständige Fassung.');
+eq('briefSummary: Titel als summary wird übersprungen und what genutzt', briefSummary({ title: 'Nur Titel', summary: 'Nur Titel', what: 'Eigenständige Kurzfassung.' }), 'Eigenständige Kurzfassung.');
+eq('briefSummary: Titelpräfix wird entfernt', briefSummary({ title: 'Nur Titel', summary: 'Nur Titel. Eigenständige Kurzfassung.' }), 'Eigenständige Kurzfassung.');
+eq('briefSummary: title-only ergibt leeren String', briefSummary({ title: 'Nur Titel', summary: 'Nur Titel', what: 'Nur Titel' }), '');
+
+const teaserSource = { title: 'Titel', summary: 'Erster Satz. Zweiter Satz. Dritter Satz.' };
+eq('briefTeaser: höchstens zwei ganze Sätze', briefTeaser(teaserSource), 'Erster Satz. Zweiter Satz.');
+ok('briefTeaser: kein abgeschnittenes Wort', !briefTeaser({ title: 'Titel', summary: 'Ein sehr langer erster Satz mit vielen Wörtern. Zweiter Satz.' }).endsWith('Wör…'));
+eq('briefTeaser: Abkürzung z. B. trennt nicht', briefTeaser({ title: 'Titel', summary: 'Das gilt z. B. für den Bundestag. Zweiter Satz.' }), 'Das gilt z. B. für den Bundestag. Zweiter Satz.');
+eq('briefTeaser: title-only ergibt leeren String', briefTeaser({ title: 'Nur Titel', summary: 'Nur Titel' }), '');
 
 if (failed) {
   console.error(`brief-core tests failed: ${failed}`);

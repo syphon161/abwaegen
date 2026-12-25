@@ -1,0 +1,308 @@
+---
+import Base from "../../../layouts/Base.astro";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  briefCategoryLabel,
+  briefDetailPath,
+  briefSummary,
+  sourceHost,
+} from "../../../lib/brief-view.mjs";
+
+export function getStaticPaths() {
+  const dir = path.resolve("data/brief");
+  const files = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
+    : [];
+  const paths = [];
+  for (const f of files) {
+    const date = f.replace(/\.json$/, "");
+    const day = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const valid = (Array.isArray(day?.items) ? day.items : []).filter((item) => item && item.id && item.title);
+    for (const item of valid) {
+      paths.push({
+        params: { date, id: item.id },
+        props: {
+          date,
+          item,
+          topId: day?.top?.id || null,
+          otherItems: valid
+            .filter((x) => x.id !== item.id)
+            .map((x) => ({ id: x.id, title: x.title })),
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+const { date, item, topId, otherItems } = Astro.props;
+const fmt = (d) => {
+  try {
+    return new Date(`${d}T00:00:00`).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+  } catch {
+    return d;
+  }
+};
+const fmtLong = (d) => {
+  try {
+    return new Date(`${d}T12:00:00`).toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+  } catch {
+    return d;
+  }
+};
+
+const summary = briefSummary(item);
+const category = briefCategoryLabel(item.category);
+const isTop = item.id === topId;
+const isAiDraft = Boolean(item.aiDraft || String(item.status || "").includes("KI-Entwurf"));
+const sources = (Array.isArray(item.sources) ? item.sources : []).filter((s) => s && s.url);
+const itemDate = item.date || date;
+const metaText = summary || `${item.title} – Meldung im Brief vom ${fmt(date)} mit Originalquelle.`;
+const description = metaText.length > 160 ? metaText.slice(0, 159).trimEnd() + "…" : metaText;
+const voteText = item.category === "abstimmung"
+  ? (Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length
+    ? item.vote.byFaction.map((v) => `${v.faction}: ${v.vote}`).join("; ")
+    : "nicht im Quelltext ausgewiesen")
+  : "";
+const why = item.why && item.why !== summary ? item.why : "";
+---
+<Base title={`${item.title} - Brief vom ${fmt(date)} - Abwägen`} description={description} active="brief">
+  <section class="page-hero brief-detail-hero">
+    <p class="kicker">
+      <a class="inline" href="/brief/">Brief</a>
+      <span aria-hidden="true">·</span>
+      <a class="inline" href={`/brief/${date}/`}>{fmt(date)}</a>
+      <span aria-hidden="true">·</span>
+      <span>Meldung</span>
+    </p>
+    <h1>{item.title}</h1>
+    <div class="page-meta">
+      <span class="badge">{category}</span>
+      {isTop && <span class="badge">Top-Meldung</span>}
+      {item.faction && <span class="badge">{item.faction}</span>}
+      {isAiDraft && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
+      <time class="badge" datetime={itemDate}>{fmt(itemDate)}</time>
+      <span class="small muted">{fmtLong(date)}</span>
+      <span class="small muted">Status: {item.status || "keine Angabe"}</span>
+    </div>
+  </section>
+
+  <section class="content brief-detail-body" aria-labelledby="kurzfassung">
+    <div class="section-index">
+      <span>Kurzfassung</span>
+      <span>{isAiDraft ? "KI-Entwurf" : summary ? "Quellenbasiert" : "Keine Kurzfassung"}</span>
+    </div>
+    <h2 class="section-heading" id="kurzfassung">Kurzfassung des Artikels</h2>
+    {summary ? (
+      <p class="brief-detail-summary">{summary}</p>
+    ) : (
+      <p class="brief-detail-summary is-missing">Für diese Meldung liegt keine Kurzfassung vor. Sie ist bislang nur als Titel erfasst. Die Originalquelle ist unten verlinkt.</p>
+    )}
+    {isAiDraft && summary && (
+      <p class="small muted">Automatisch erzeugte Kurzfassung (KI-Entwurf), ausschließlich aus der unten verlinkten Originalquelle. Maßgeblich ist die Originalquelle.</p>
+    )}
+    {why && (
+      <>
+        <h3 class="brief-detail-subhead">Warum relevant</h3>
+        <p class="brief-detail-text">{why}</p>
+      </>
+    )}
+    {item.category === "abstimmung" && (
+      <>
+        <h3 class="brief-detail-subhead">Wer stimmt zu</h3>
+        <p class="brief-detail-text">{voteText}</p>
+      </>
+    )}
+  </section>
+
+  <section class="content brief-detail-sources" aria-labelledby="originalquelle">
+    <div class="section-index">
+      <span>Quelle</span>
+      <span>{sources.length === 1 ? "1 Angabe" : `${sources.length} Angaben`}</span>
+    </div>
+    <h2 class="section-heading" id="originalquelle">Originalquelle</h2>
+    {sources.length > 0 ? (
+      <ul class="brief-source-list">
+        {sources.map((source) => {
+          const sourceDate = source.date || itemDate;
+          const host = sourceHost(source.url);
+          return (
+            <li class="brief-source-item">
+              <a class="brief-source-link" href={source.url} target="_blank" rel="noopener noreferrer">
+                <span class="arg-chip-label">Originalquelle</span>
+                <span class="arg-chip-value">{source.label || host || "Quelle"}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              </a>
+              <span class="brief-source-meta">
+                <time datetime={sourceDate}>{fmt(sourceDate)}</time>
+                {host ? <span> · {host}</span> : null}
+              </span>
+              <span class="brief-source-url">{source.url}</span>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <p class="small muted">Quelle: keine Angabe.</p>
+    )}
+  </section>
+
+  <section class="content brief-detail-nav" aria-label="Navigation und weitere Meldungen">
+    <div class="brief-detail-actions">
+      <a class="btn" href={`/brief/${date}/`}>Zur Tagesübersicht</a>
+      <a class="btn" href="/brief/">Zum Brief</a>
+    </div>
+    {otherItems.length > 0 && (
+      <>
+        <div class="section-index brief-detail-more-index">
+          <span>Weitere Meldungen</span>
+          <span>{fmt(date)}</span>
+        </div>
+        <h2 class="section-heading" id="weitere-meldungen">Weitere Meldungen vom Tag</h2>
+        <ul class="brief-detail-more">
+          {otherItems.map((other) => (
+            <li>
+              <a href={briefDetailPath(date, other.id)}>{other.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+</Base>
+
+<style>
+  .brief-detail-hero h1 {
+    font-size: clamp(1.9rem, 4vw, 3.2rem);
+    line-height: 1.14;
+    max-width: 42ch;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .brief-detail-hero .page-meta {
+    align-items: center;
+  }
+  .brief-detail-body .section-heading,
+  .brief-detail-sources .section-heading,
+  .brief-detail-nav .section-heading {
+    margin-top: 18px;
+    margin-bottom: 18px;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+  }
+  .brief-detail-summary {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--color-text-soft);
+    font-size: 1.06rem;
+    line-height: 1.8;
+  }
+  .brief-detail-summary.is-missing {
+    color: var(--color-text-muted);
+  }
+  .brief-detail-text {
+    margin: 0;
+    max-width: 72ch;
+    color: var(--color-text-soft);
+    line-height: 1.75;
+  }
+  .brief-detail-subhead {
+    margin: 26px 0 8px;
+    font-size: 1.05rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+  .brief-detail-body .small.muted {
+    margin-top: 12px;
+  }
+  .brief-source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .brief-source-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+  .brief-source-link {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-muted);
+    color: var(--color-text);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .brief-source-link:hover,
+  .brief-source-link:focus-visible {
+    border-color: var(--color-border-strong);
+    text-decoration: none;
+  }
+  .brief-source-meta {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .brief-source-url {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .brief-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brief-detail-more-index {
+    margin-top: 28px;
+  }
+  .brief-detail-more {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 72ch;
+  }
+  .brief-detail-more li {
+    padding: 10px 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .brief-detail-more li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .brief-detail-more a {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .brief-detail-more a:hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 640px) {
+    .brief-source-item {
+      padding: 12px;
+    }
+  }
+</style>

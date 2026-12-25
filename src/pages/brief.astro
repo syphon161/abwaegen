@@ -10,6 +10,8 @@ import {
   selectBriefEntries,
   composeBriefSummary,
   sourceHost,
+  briefDetailPath,
+  briefTeaser,
 } from "../lib/brief-view.mjs";
 
 const days = (indexData.days || [])
@@ -38,16 +40,6 @@ const fmtShort = (d) => {
   try { return new Date(`${d}T12:00:00`).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }); }
   catch { return d; }
 };
-const lead = (entry) => {
-  const title = String(entry.title || "").replace(/\s+/g, " ").trim();
-  const text = String(entry.summary || entry.what || "").replace(/\s+/g, " ").trim();
-  if (!text || text === title) return "";
-  let rest = text.toLowerCase().startsWith(title.toLowerCase()) ? text.slice(title.length) : text;
-  rest = rest.replace(/^[\s.!?:–-]+/, "").trim();
-  if (!rest) return "";
-  return rest.length > 220 ? rest.slice(0, 219).trimEnd() + "…" : rest;
-};
-
 const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
 ---
 <Base title="Der Brief - Abwägen" description="Der Brief: die wichtigsten Meldungen des Tages, gegliedert nach Bundestag, Regierung und weiteren Quellen, jeweils mit Quellenlink." active="brief">
@@ -80,20 +72,37 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
         <div class="brief-group">
           <h2 class="brief-group-title">{g.label}</h2>
           <div class="brief-list">
-            {g.entries.map((entry) => (
-              <article class="brief-item">
-                <h3 class="brief-item-title">{entry.title}</h3>
-                {lead(entry) && <p class="brief-item-lead">{lead(entry)}</p>}
-                {entry.sources?.[0]?.url ? (
-                  <a class="brief-source" href={entry.sources[0].url} target="_blank" rel="noopener noreferrer">
-                    Quelle: {sourceHost(entry.sources[0].url) || entry.sources[0].label}
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  </a>
-                ) : (
-                  <span class="brief-source is-missing">Quelle: keine Angabe</span>
-                )}
-              </article>
-            ))}
+            {g.entries.map((entry) => {
+              const teaser = briefTeaser(entry);
+              const detailHref = briefDetailPath(entry.date || latestDate, entry.id);
+              const source = entry.sources?.[0];
+              return (
+                <article class="brief-item">
+                  <h3 class="brief-item-title">
+                    <a class="brief-item-link" href={detailHref}>{entry.title}</a>
+                  </h3>
+                  {teaser ? (
+                    <p class="brief-item-lead">{teaser}</p>
+                  ) : (
+                    <p class="brief-item-lead is-missing">Keine Kurzfassung verfügbar – Details und Originalquelle öffnen.</p>
+                  )}
+                  <div class="brief-item-foot">
+                    {source?.url ? (
+                      <a class="brief-source" href={source.url} target="_blank" rel="noopener noreferrer">
+                        Quelle: {sourceHost(source.url) || source.label}
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                      </a>
+                    ) : (
+                      <span class="brief-source is-missing">Quelle: keine Angabe</span>
+                    )}
+                    <span class="brief-item-more" aria-hidden="true">
+                      Details
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       ))}
@@ -205,6 +214,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     gap: var(--space-4);
   }
   .brief-item {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -213,6 +223,11 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-surface);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  }
+  .brief-item:hover,
+  .brief-item:focus-within {
+    border-color: var(--color-border-strong);
   }
   .brief-item-title {
     margin: 0;
@@ -221,26 +236,57 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     font-family: var(--font-body);
     font-weight: 700;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  .brief-item-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brief-item-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radius-md);
+  }
+  .brief-item-link:focus-visible {
+    outline: none;
+  }
+  .brief-item-link:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .brief-item:hover .brief-item-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .brief-item-lead {
     margin: 0;
     color: var(--color-text-muted);
     font-size: 0.92rem;
     line-height: 1.6;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  }
+  .brief-item-lead.is-missing {
+    color: var(--color-text-muted);
+  }
+  .brief-item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-top: auto;
+    padding-top: 4px;
   }
   .brief-source {
+    position: relative;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     align-self: flex-start;
-    margin-top: auto;
     padding: 4px 10px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
@@ -257,6 +303,19 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
   }
   .brief-source.is-missing {
     color: var(--color-text-muted);
+  }
+  .brief-item-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .brief-item:hover .brief-item-more,
+  .brief-item:focus-within .brief-item-more {
+    color: var(--color-text);
   }
 
   .brief-gap {
