@@ -337,6 +337,25 @@ ok('briefTeaser: kein abgeschnittenes Wort', !briefTeaser({ title: 'Titel', summ
 eq('briefTeaser: Abk√ºrzung z. B. trennt nicht', briefTeaser({ title: 'Titel', summary: 'Das gilt z. B. f√ºr den Bundestag. Zweiter Satz.' }), 'Das gilt z. B. f√ºr den Bundestag. Zweiter Satz.');
 eq('briefTeaser: title-only ergibt leeren String', briefTeaser({ title: 'Nur Titel', summary: 'Nur Titel' }), '');
 
+
+
+// --- Fallback ohne g¸ltige KI-Kurzfassung ---------------------------------
+const excerptResult = await summarizeItem(
+  { title: 'Testmeldung', link: 'https://example.org/excerpt', description: 'Der Bundestag hat am Freitag ein Gesetz beschlossen. Es soll im Januar gelten.', date: '2026-12-24' },
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  {}
+);
+eq('summarizeItem: Auszug aus Quellenbeschreibung als Fallback', excerptResult.entry.aiMode, 'excerpt');
+ok('summarizeItem: Auszug ist eigenst‰ndig und nicht KI-Entwurf', excerptResult.entry.summary !== excerptResult.entry.title && excerptResult.entry.aiDraft === false);
+ok('summarizeItem: Auszug-Status', excerptResult.entry.status, 'Quellenbasiert (Auszug)');
+
+const titleOnlyResult = await summarizeItem(
+  { title: 'Nur Titel', link: 'https://example.org/title', description: '', date: '2026-12-24' },
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  {}
+);
+eq('summarizeItem: ohne Beschreibung bleibt der Titel', titleOnlyResult.entry.aiMode, 'title-only');
+ok('summarizeItem: Titel-Status', titleOnlyResult.entry.status, 'Ohne KI ñ nur Titel');
 if (failed) {
   console.error(`brief-core tests failed: ${failed}`);
   process.exit(1);
