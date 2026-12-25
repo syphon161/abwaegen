@@ -1692,3 +1692,8 @@ html[data-motion="reduce"] .reveal{opacity:1 !important;transform:none !importan
   .notfound-grid{grid-template-columns:1fr}
   .notfound-links{flex-direction:column;align-items:flex-start}
 }
+
+/* Brief source list */
+.source-list{margin:10px 0 0;padding-left:18px}
+.source-list li+li{margin-top:6px}
+.source-list a{overflow-wrap:anywhere}
