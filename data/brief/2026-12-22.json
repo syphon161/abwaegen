@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-22",
-    "count": 2,
+    "count": 8,
     "condensed": false
   },
   "summary": null,
@@ -9,7 +9,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
     "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
     "category": "gesetz",
-    "what": "Kosten für Pflege: Kommunen müssen weiter einspringen",
+    "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen.",
     "source": {
       "label": "Tagesschau – Inland",
       "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -21,8 +21,8 @@
       "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
       "date": "2026-12-22",
       "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
-      "summary": "Kosten für Pflege: Kommunen müssen weiter einspringen",
-      "status": "Ohne KI – nur Titel",
+      "summary": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-22",
       "sources": [
         {
@@ -33,20 +33,21 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "title-only",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Kosten für Pflege: Kommunen müssen weiter einspringen"
+      "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen."
     },
     {
       "id": "auto-www-tagesschau-de-inland-innenpolitik-reiche-wirtschaftsmini",
       "date": "2026-12-22",
       "title": "Wirtschaftsministerin Reiche: Mit Energie anecken",
-      "summary": "Wirtschaftsministerin Reiche: Mit Energie anecken",
-      "status": "Ohne KI – nur Titel",
+      "summary": "Wirtschaftsministerin Reiche setzt auf mehr Marktwirtschaft und weniger staatliche Förderung in der Energiepolitik. Ihr Kurs sorgte in diesem Jahr mehrmals für Spannungen - auch innerhalb der schwarz-roten Koalition.",
+      "status": "Quellenbasiert (Auszug)",
       "lastChecked": "2026-12-22",
       "sources": [
         {
@@ -61,9 +62,155 @@
       ],
       "auto": true,
       "aiDraft": false,
-      "aiMode": "title-only",
+      "aiMode": "excerpt",
       "category": "regierung",
-      "what": "Wirtschaftsministerin Reiche: Mit Energie anecken"
+      "what": "Wirtschaftsministerin Reiche setzt auf mehr Marktwirtschaft und weniger staatliche Förderung in der Energiepolitik. Ihr Kurs sorgte in diesem Jahr mehrmals für Spannungen - auch innerhalb der schwarz-roten Koalition."
+    },
+    {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-ausbau-stromnetze-2",
+      "date": "2026-12-22",
+      "title": "Für schnelleren und kosteneffizienten Stromnetz-Ausbau",
+      "summary": "Leistungsfähige Stromnetze sind zentral für eine sichere und bezahlbare Energieversorgung. Die Bundesregierung hat wichtige Ausbauvorhaben für die großen Stromleitungen in die Planung aufgenommen.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-22",
+      "sources": [
+        {
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/ausbau-stromnetze-2426546",
+          "date": "2026-12-22"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Leistungsfähige Stromnetze sind zentral für eine sichere und bezahlbare Energieversorgung. Die Bundesregierung hat wichtige Ausbauvorhaben für die großen Stromleitungen in die Planung aufgenommen."
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m",
+      "date": "2026-12-22",
+      "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
+      "summary": "Die Bundeskanzlerin und der Innenminister lehnen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Die Rolle der Bundesländer und die Belastbarkeit der bisherigen Erkenntnisse sind noch unklar. Es ist ungewiss, wie es weitergeht.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-22",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
+          "date": "2026-12-22"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die Bundeskanzlerin und der Innenminister lehnen die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Die Rolle der Bundesländer und die Belastbarkeit der bisherigen Erkenntnisse sind noch unklar. Es ist ungewiss, wie es weitergeht."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-serbien-russland-102-html",
+      "date": "2026-12-22",
+      "title": "Nach Explosion: Russland bietet Serbien Katastrophenhilfe an",
+      "summary": "Nach der Explosion in Serbiens Sprengstofffabrik ist überraschend der russische Wirtschaftsminister in Serbien aufgetaucht, um Katastrophenhilfe anzubieten. Ist das ernst gemeint oder Heuchelei?",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-22",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/serbien-russland-102.html",
+          "date": "2026-12-22"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Nach der Explosion in Serbiens Sprengstofffabrik ist überraschend der russische Wirtschaftsminister in Serbien aufgetaucht, um Katastrophenhilfe anzubieten. Ist das ernst gemeint oder Heuchelei?"
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-unklarheit-zum-ende-de",
+      "date": "2026-12-22",
+      "title": "Aus für telefonische Krankschreibung - oder nicht?",
+      "summary": "Nach langer Debatte hatte sich Schwarz-Rot auf das Ende der Krankschreibung per Telefon geeinigt - eigentlich. Doch kurz vor dem Jahreswechsel ist unklar, ob sie zum 1. Januar wie geplant wegfällt.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-22",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/unklarheit-zum-ende-der-telefonischen-krankschreibung-100.html",
+          "date": "2026-12-22"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "debatte",
+      "what": "Nach langer Debatte hatte sich Schwarz-Rot auf das Ende der Krankschreibung per Telefon geeinigt - eigentlich. Doch kurz vor dem Jahreswechsel ist unklar, ob sie zum 1. Januar wie geplant wegfällt."
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m-be679a9e",
+      "date": "2026-12-22",
+      "title": "Absage an Prüfung von AfD-Verbotsverfahren: Kritik an Kanzler Merz",
+      "summary": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Verfahren wird nicht weiterverfolgt.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-22",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-kritik-100.html",
+          "date": "2026-12-22"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Verfahren wird nicht weiterverfolgt."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-italien-ruecknahme-asylbewe",
+      "date": "2026-12-22",
+      "title": "EU-Asylpolitik: Italien nimmt Asylbewerber zurück - und dann?",
+      "summary": "Nach vier Jahren nimmt Italien offenbar wieder Asylbewerber aus Deutschland zurück - sogenannte Dublin-Fälle. Doch der Fall eines Syrers zeigt, dass dies der Anfang einer Odyssee durch das Land sein kann.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-22",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/italien-ruecknahme-asylbewerber-odyssee-100.html",
+          "date": "2026-12-22"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Nach vier Jahren nimmt Italien offenbar wieder Asylbewerber aus Deutschland zurück - sogenannte Dublin-Fälle. Doch der Fall eines Syrers zeigt, dass dies der Anfang einer Odyssee durch das Land sein kann."
     }
   ]
 }
