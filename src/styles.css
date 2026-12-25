@@ -1586,7 +1586,7 @@ html{scroll-padding-top:88px}
   textarea{font-size:16px}
 
   /* Tabellen: dichter auf kleinen Screens, seitliches Scrollen bleibt im Kasten */
-  .table-wrap,.compare-wrap{overscroll-behavior-x:contain;scrollbar-width:thin}
+  .table-wrap,.compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
   .table-wrap th,.table-wrap td{padding:10px 12px}
 
   /* Suchtreffer: kompakte Zeile statt gestapelter Spalte; Titel l├ñuft nicht aus dem Dialog */
