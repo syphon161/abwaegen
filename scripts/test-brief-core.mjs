@@ -21,6 +21,8 @@ import {
   hasCopiedSpan,
   extractAiText,
   summaryDatesFor,
+  summaryIsGrounded,
+  fetchFeed,
 } from '../src/lib/brief-core.mjs';
 import { composeBriefSummary } from '../src/lib/brief-view.mjs';
 
@@ -220,6 +222,47 @@ ok('hasCopiedSpan: kopierte Passage erkannt',
   hasCopiedSpan('eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf', 'X eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf Y', 12));
 ok('hasCopiedSpan: eigener Satz nicht erkannt',
   !hasCopiedSpan('Der Bundestag beriet über Haushalt und Verteidigung.', 'Der Bundestag hat am Mittwoch über den Haushalt beraten. Ein Beschluss steht noch aus.', 12));
+
+// --- Quellbindung der KI-Kurzfassungen -----------------------------------
+const groundedSource = 'Der Bundestag hat am Freitag die Anträge der Linken abgelehnt. Die Koalitionsfraktionen begrüßen die Reform. Bundeskanzler Merz sagte, 78 Prozent der Abgeordneten stimmten zu.';
+ok('summaryIsGrounded: Artikel + Substantiv am Satzanfang', summaryIsGrounded('Der Bundestag lehnte die Anträge ab.', groundedSource).ok);
+ok('summaryIsGrounded: Pronomen am Satzanfang', summaryIsGrounded('Sie begrüßen die Reform.', groundedSource).ok);
+ok('summaryIsGrounded: Präposition mit Umlaut am Satzanfang', summaryIsGrounded('Für die Reform stimmten 78 Prozent.', groundedSource).ok);
+ok('summaryIsGrounded: Flexion und Kompositum', summaryIsGrounded('Die Koalitionsfraktionen begrüßen die Reformen.', groundedSource).ok);
+ok('summaryIsGrounded: Zahl vorhanden', summaryIsGrounded('78 Prozent stimmten zu.', groundedSource).ok);
+const badNumber = summaryIsGrounded('79 Prozent stimmten zu.', groundedSource);
+ok('summaryIsGrounded: erfundene Zahl wird abgelehnt', !badNumber.ok && badNumber.reason.includes('79'));
+const badName = summaryIsGrounded('Bundeskanzler Scholz sagte dies.', groundedSource);
+ok('summaryIsGrounded: erfundener Name wird abgelehnt', !badName.ok && badName.reason.includes('Scholz'));
+const badOrg = summaryIsGrounded('Der Bundesrat stimmte zu.', groundedSource);
+ok('summaryIsGrounded: erfundene Organisation wird abgelehnt', !badOrg.ok && badOrg.reason.includes('Bundesrat'));
+ok('summaryIsGrounded: andere Schreibweise im Quelltext', summaryIsGrounded('Der Richterbund kritisiert das Alarmsignal.', 'Für den Richterbund ist das ein Alarmsignal.').ok);
+ok('summaryIsGrounded: Kompositum aus Quellwort', summaryIsGrounded('Die Milliardenbereich-Pläne sind umstritten.', 'Der Bund rechnet mit einem zweistelligen Milliardenbetrag.').ok);
+
+// --- Feed-Abruf: Timeout/Retry --------------------------------------------
+const realFetch = globalThis.fetch;
+let feedCalls = 0;
+globalThis.fetch = async () => {
+  feedCalls++;
+  if (feedCalls < 3) throw new TypeError('fetch failed');
+  return new Response('<?xml version="1.0"?><rss version="2.0"><channel><item><title>Testmeldung</title><link>https://example.org/test</link><description>Der Bundestag hat abgestimmt.</description><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>', { status: 200 });
+};
+try {
+  const fetched = await fetchFeed({ url: 'https://example.org/feed.xml', institution: 'bundestag', sourceLabel: 'Test', tag: 'Test' });
+  ok('fetchFeed: vorübergehender Fehler wird wiederholt', feedCalls === 3 && fetched.items.length === 1);
+} finally {
+  globalThis.fetch = realFetch;
+}
+let notFoundCalls = 0;
+globalThis.fetch = async () => { notFoundCalls++; return new Response('', { status: 404 }); };
+try {
+  let failed404 = false;
+  try { await fetchFeed({ url: 'https://example.org/missing.xml', institution: 'bundestag', sourceLabel: 'Test', tag: 'Test' }); }
+  catch (e) { failed404 = /HTTP 404/.test(e.message); }
+  ok('fetchFeed: endgültiger 404 wird nicht wiederholt', failed404 && notFoundCalls === 1);
+} finally {
+  globalThis.fetch = realFetch;
+}
 
 // --- "Das Wichtigste" -----------------------------------------------------
 const briefItems = [

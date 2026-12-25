@@ -30,6 +30,7 @@ export const SYSTEM_PROMPT = [
   '- Nur Inhalte aus dem Quelltext.',
   '- Keine Zahlen erfinden.',
   '- Keine Namen erfinden.',
+  '- In eigenen Worten formulieren; keine vollständigen Sätze wörtlich aus dem Quelltext übernehmen.',
   '- Maximal 3 kurze Sätze.',
   '- Deutsch.',
   '- Wenn der Quelltext zu wenig enthält: gib nur die sicher belegten Fakten aus dem Quelltext wieder.',
@@ -255,15 +256,82 @@ function extractNumbers(text) {
   return [...new Set(matches.map((m) => m.trim()).filter(Boolean))];
 }
 
+// Häufige Funktionswörter (Artikel, Pronomen, Konjunktionen, Adverbien), die
+// am Satzanfang großgeschrieben werden, aber keine Namen oder Begriffe sind.
+const NAME_STOPWORDS = new Set(`der die das den dem des ein eine einen einem einer eines
+dieser diese dieses diesen diesem jener jene jenes jenen jenem
+er sie es wir ihr ich man wer was welche welcher welches welchen welchem
+damit dazu dabei davon dagegen daher deshalb deswegen dennoch allerdings jedoch
+aber oder und sondern auch somit zudem außerdem ferner hingegen während weil dass wenn als wie wo wann warum
+im am an auf aus bei mit von vom zu zum zur in ist sind war waren wird werden wurde wurden
+hat haben hatte hatten kann können soll sollen muss müssen darf dürfen will wollen
+nach über unter vor durch für gegen ohne um bis seit trotz wegen
+beim ins ans aufs durchs übers ums
+alle allen aller alles einige einigen einiger mehrere mehreren meisten viele vielen wenige wenigen beide beiden
+nun jetzt heute gestern morgen dort hier da dann also etwa rund`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
+
+function foldGerman(value) {
+  return String(value || '').toLowerCase()
+    .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss');
+}
+
+function normalizeWord(value) {
+  return foldGerman(value).replace(/[^a-z0-9]/g, '');
+}
+
+function sourceWordSet(text) {
+  const set = new Set();
+  for (const m of String(text || '').matchAll(/[\p{L}\p{N}]+/gu)) {
+    const word = normalizeWord(m[0]);
+    if (word) set.add(word);
+  }
+  return set;
+}
+
+// Grobe deutsche Stammform, damit Flexionen (Reform/Reformen, Antrag/Anträge,
+// Verfügung/verfügen) nicht als erfundene Begriffe gelten.
+function germanStem(word) {
+  for (const suffix of ['ungen', 'ung', 'heiten', 'heit', 'keiten', 'keit', 'schaften', 'schaft', 'nisse', 'nis', 'tumer', 'tum', 'tionen', 'tion', 'itaten', 'itat', 'ismus', 'innen', 'in', 'ern', 'en', 'er', 'es', 'em', 'e', 'n', 's']) {
+    if (word.length - suffix.length >= 4 && word.endsWith(suffix)) return word.slice(0, -suffix.length);
+  }
+  return word;
+}
+
+// Prüft einen großgeschriebenen Begriff tolerant gegen den Quelltext:
+// exakt, flektiert, als Kompositum oder als gängige Wortbildung. Erfundene
+// Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auffällig.
+function nameTokenIsGrounded(token, sourceWords, sourceStems) {
+  const word = normalizeWord(token);
+  if (!word || NAME_STOPWORDS.has(word)) return true;
+  if (sourceWords.has(word)) return true;
+  if (word.length <= 2) return false;
+  const stem = germanStem(word);
+  if (sourceStems.has(stem)) return true;
+  for (const sourceWord of sourceWords) {
+    if (sourceWord.length < 4) continue;
+    if (sourceWord.startsWith(stem) || (stem.length >= 5 && stem.startsWith(sourceWord) && sourceWord.length >= 4)) return true;
+    if (word.startsWith(sourceWord) || word.endsWith(sourceWord) || stem.endsWith(sourceWord)) return true;
+    if ((word.length >= 5 && sourceWord.endsWith(word)) || (stem.length >= 5 && sourceWord.endsWith(stem))) return true;
+  }
+  // Geläufige deutsche Nominalisierungen/Plurale sind keine Eigennamen.
+  if (/(?:ung|heit|keit|schaft|nis|tum|tion|ität|ismus|chen|lein|en)$/.test(word) && word.length >= 7) return true;
+  if (/s$/.test(word) && word.length >= 5) return true;
+  // Lange gemeinsame Wortstämme bei Komposita (z. B. Milliardenbereich/Milliardenbetrag).
+  for (const sourceWord of sourceWords) {
+    if (sourceWord.length < 8) continue;
+    if (word.startsWith(sourceWord.slice(0, 8))) return true;
+  }
+  return false;
+}
+
 function extractNameCandidates(text) {
   const out = new Set();
-  const s = String(text || '');
-  const re = /\b([A-ZÄÖÜ][a-zäöüß]{2,}(?:[- ][A-ZÄÖÜ][a-zäöüß]{2,}){0,2})\b/g;
-  let m;
-  while ((m = re.exec(s)) !== null) {
-    const token = m[1].trim();
-    const ignore = new Set(['Der', 'Die', 'Das', 'Ein', 'Eine', 'Bundestag', 'Deutschland', 'Berlin', 'Quelle', 'Meldung', 'Thema', 'Hintergrund', 'Deutscher', 'Deutsche']);
-    if (ignore.has(token)) continue;
+  const re = /\b[\p{Lu}][\p{L}\p{N}\p{M}'’-]*/gu;
+  for (const m of String(text || '').matchAll(re)) {
+    const token = m[0].replace(/['’-]+$/g, '');
+    if (!token) continue;
+    const normalized = normalizeWord(token);
+    if (!normalized || NAME_STOPWORDS.has(normalized)) continue;
     out.add(token);
   }
   return [...out];
@@ -285,9 +353,11 @@ export function summaryIsGrounded(summary, sourceText) {
   for (const n of numbers) {
     if (!sourceContains(sourceText, n)) return { ok: false, reason: `Zahl nicht im Quelltext: ${n}` };
   }
+  const sourceWords = sourceWordSet(sourceText);
+  const sourceStems = new Set([...sourceWords].map(germanStem));
   const names = extractNameCandidates(summary);
   for (const name of names) {
-    if (!sourceContains(sourceText, name)) return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${name}` };
+    if (!nameTokenIsGrounded(name, sourceWords, sourceStems)) return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${name}` };
   }
   return { ok: true };
 }
@@ -922,19 +992,41 @@ export async function summarizeItem(item, feed, env = {}) {
   };
 }
 
+const FEED_TIMEOUT_MS = 15000;
+const FEED_RETRIES = 2;
+
 export async function fetchFeed(feed) {
-  const res = await fetch(feed.url, {
-    headers: {
-      'accept': 'application/rss+xml, application/xml, text/xml, */*',
-      'user-agent': 'abwaegen-brief/1.0 (+https://abwaegen.syphon161.workers.dev)',
-    },
-  });
-  if (!res.ok) throw new Error(`Feed ${feed.url} failed: HTTP ${res.status}`);
-  const xml = await res.text();
-  const parsed = parseRss(xml);
-  if (!parsed.length) throw new Error(`Feed ${feed.url} enthält keine RSS-Einträge`);
-  // Nur Meldungen mit klarem Politikbezug weiterreichen (Kultur, Sport,
-  // Lifestyle, Buntes und Jubiläen fallen bei tagesschau heraus).
-  const items = parsed.filter((item) => isPoliticalItem(item, feed));
-  return { feed, items };
+  let lastError = null;
+  for (let attempt = 0; attempt <= FEED_RETRIES; attempt++) {
+    try {
+      const res = await fetch(feed.url, {
+        headers: {
+          'accept': 'application/rss+xml, application/xml, text/xml, */*',
+          'user-agent': 'abwaegen-brief/1.0 (+https://abwaegen.syphon161.workers.dev)',
+        },
+        signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
+      });
+      if (!res.ok) {
+        const err = new Error(`Feed ${feed.url} failed: HTTP ${res.status}`);
+        err.retryable = res.status === 408 || res.status === 429 || res.status >= 500;
+        throw err;
+      }
+      const xml = await res.text();
+      const parsed = parseRss(xml);
+      if (!parsed.length) throw new Error(`Feed ${feed.url} enthält keine RSS-Einträge`);
+      // Nur Meldungen mit klarem Politikbezug weiterreichen (Kultur, Sport,
+      // Lifestyle, Buntes und Jubiläen fallen bei tagesschau heraus).
+      const items = parsed.filter((item) => isPoliticalItem(item, feed));
+      return { feed, items };
+    } catch (err) {
+      lastError = err;
+      // Netzwerkfehler, Timeouts und 5xx/429 sind vorübergehend und werden
+      // erneut versucht; endgültige 4xx (z. B. umgezogene Feed-URL) nicht.
+      const retryable = err?.retryable !== false;
+      if (attempt >= FEED_RETRIES || !retryable) break;
+      if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} – neuer Versuch`);
+      await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
+    }
+  }
+  throw lastError;
 }
