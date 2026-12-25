@@ -164,6 +164,12 @@ export function getLocaleTargets(pathname = "/") {
     else targets[locale] = LOCALE_HOMES[locale];
   }
 
+  // The 404 page is locale-independent and served as /404.html (not /404/).
+  if (!entry && current === "/404/") {
+    targets.de = "/404.html";
+    for (const locale of LOCALES) targets[locale] = LOCALE_HOMES[locale];
+  }
+
   return { current, key, targets, known: Boolean(entry), currentLocale };
 }
 
