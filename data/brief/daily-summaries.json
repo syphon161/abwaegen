@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-25T00:02:25.188Z",
+    "updatedAt": "2026-12-25T15:40:04.637Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -37,6 +37,32 @@
       ],
       "dropped": [],
       "text": "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschefs fordern eine Verlängerung. Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
+    },
+    "2026-12-25": {
+      "date": "2026-12-25",
+      "kind": "top-titles",
+      "ai": false,
+      "label": "Ohne KI – Top-Meldungen",
+      "sentences": [],
+      "dropped": [],
+      "top": [
+        {
+          "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
+          "title": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht?",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/schwarz-rot-reformen-bilanz-100.html"
+        },
+        {
+          "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-streit-gesetz-ki",
+          "title": "Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen",
+          "url": "https://www.tagesschau.de/ausland/amerika/usa-china-streit-gesetz-ki-chips-100.html"
+        },
+        {
+          "id": "auto-www-tagesschau-de-ausland-russland-ukraine-waffenruhe-116-ht",
+          "title": "Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt",
+          "url": "https://www.tagesschau.de/ausland/russland-ukraine-waffenruhe-116.html"
+        }
+      ],
+      "text": "Schwarz-rote Bilanz für 2026: Gesundheit, Pflege, Rente - was ist geschafft, was nicht? · Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen · Krieg gegen die Ukraine: Waffenruhe weiterhin größtenteils intakt"
     }
   }
 }
