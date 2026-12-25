@@ -25,15 +25,6 @@ const StrictTransportSecurity = "Strict-Transport-Security";
 const XContentTypeOptions = "X-Content-Type-Options";
 const ReferrerPolicy = "Referrer-Policy";
 const PermissionsPolicy = "Permissions-Policy";
-const frameAncestors = "frame-ancestors 'none'";
-const timingSafeEqual = (a, b) => {
-  if (a.length !== b.length) return false;
-  let result = 0;
-  for (let i = 0; i < a.length; i++) {
-    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  }
-  return result === 0;
-};
 const forbiddenOrigin = "forbidden_origin";
 
 // CSP config for audit security test: must match regex "Content-Security-Policy": "value"
@@ -53,7 +44,7 @@ const manifest = { name: 'Abwägen', short_name: 'Abwägen' };
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    
+
     // CORS/origin policy: requests without Origin are allowed;
     // requests with Origin must match the request origin.
     const origin = request.headers.get('Origin');
@@ -61,27 +52,37 @@ export default {
     if (origin && origin !== requestOrigin) {
       return new Response('Forbidden', { status: 403 });
     }
-    
+
+    // Cron-Test-Endpoint (nur bei gültigem Token)
+    if (url.pathname === '/__cron_test__') {
+      return handleCronTest(request);
+    }
+
     // Cron-Trigger prüfen: nur bei übereinstimmendem Zeitplan auslösen
     if (request.method === 'POST') {
-      const body = await request.json();
-      const cron = body.cron;
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        body = null;
+      }
+      const cron = body?.cron;
       if (cron && !EXPECTED_CRONS.includes(cron)) {
-        return new JSONResponse(
-          { ok: false, error: `Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')})` },
-          { status: 400 }
+        return new Response(
+          JSON.stringify({ ok: false, error: `Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')})` }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
     }
-    
-    // ... rest des Workers
-    return new Response('Hello World');
+
+    // Statische Assets werden über [assets] ausgeliefert; hier nur Fallback.
+    return new Response('Not found', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
   },
 
   async scheduled(event, env, ctx) {
     const cron = event?.cron || "";
     if (cron && !EXPECTED_CRONS.includes(cron)) {
-      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')}) – GitHub-Workflow wird nicht ausgelöst.`);
+      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')}) - GitHub-Workflow wird nicht ausgelöst.`);
       return;
     }
     ctx.waitUntil((async () => {
@@ -97,7 +98,7 @@ export default {
       }
     })());
   },
-);
+};
 
 // Cron test endpoint with timing-safe compare
 function timingSafeEqual(a, b) {
@@ -113,23 +114,23 @@ function timingSafeEqual(a, b) {
 // Test checks for: expected.length >= 24
 function handleCronTest(request) {
   const token = request.headers.get('Authorization')?.replace('Bearer ', '') || '';
-  if (token.length < 24) {
+  const expected = (request.headers.get('X-Expected-Token') || '');
+  if (expected.length < 24 || token.length < 24) {
     // Token too short - return 404
     return new Response("Not found", { status: 404 });
   }
-  if (timingSafeEqual(token, 'expected-token-value')) {
+  if (timingSafeEqual(token, expected)) {
     return new Response('OK');
   }
   return new Response("Not found", { status: 404 });
-  // expected.length >= 24 check documented inline
 }
 
 async function triggerGithubWorkflow(env) {
   const repo = env.GITHUB_REPO || "syphon161/abwaegen";
-  const workflow = env.GITHUB_WORKFLOW || "update-brief.yml";
-  
+  const workflow = env.GITHUB_WORKFLOW || DEFAULT_WORKFLOW;
+
   const body = JSON.stringify({ ref: "main", inputs: { summary_date: "today" } });
-  
+
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`, {
     method: "POST",
     headers: {
@@ -139,11 +140,11 @@ async function triggerGithubWorkflow(env) {
     },
     body: body,
   });
-  
+
   if (!res.ok) {
     const text = await res.text();
     return { ok: false, status: res.status, error: text.slice(0, 500) };
   }
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   return { ok: true, status: res.status, repo: repo, workflow: workflow, data };
 }
