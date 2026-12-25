@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-24",
-    "count": 2,
+    "count": 3,
     "condensed": false
   },
   "summary": {
@@ -10,29 +10,54 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-24T11:34:52.398Z",
+    "generatedAt": "2026-12-25T00:02:25.180Z",
     "sentences": [
-      "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben.",
-      "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt.",
-      "Die genannten Politiker haben sich zu aktuellen Themen geäußert.",
-      "Der Richterbund äußert sich zur Situation in Sachsen-Anhalt.",
-      "Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+      "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden.",
+      "Die Waffenruhe soll zwei Tage lang dauern.",
+      "Mehrere EU-Regierungschefs fordern eine Verlängerung.",
+      "Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben.",
+      "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
     ],
     "dropped": [],
-    "text": "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt. Die genannten Politiker haben sich zu aktuellen Themen geäußert. Der Richterbund äußert sich zur Situation in Sachsen-Anhalt. Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+    "text": "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschefs fordern eine Verlängerung. Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
   },
   "top": {
-    "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
-    "title": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+    "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe",
+    "title": "Waffenruhe im Ukraine-Krieg scheint weitgehend zu halten",
     "category": "regierung",
-    "what": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+    "what": "Die Waffenruhe zwischen Russland und der Ukraine wird weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschef fordern eine Verlängerung.",
     "source": {
-      "label": "Bundesregierung – kompakt",
-      "url": "https://www.bundesregierung.de/breg-de/aktuelles/statement-by-the-president-of-the-french-republic-the-federal-chancellor-of-germany-the-president-of-the-council-of-ministers-of-the-italian-republic-the-prime-minister-of-poland-the-prime-minister-of-the-united-kingdom-the-president-of-the-european-council-and-the-president-of-the-european-commission-2467724",
+      "label": "Tagesschau – Ausland",
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
       "date": "2026-12-24"
     }
   },
   "items": [
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe",
+      "date": "2026-12-24",
+      "title": "Waffenruhe im Ukraine-Krieg scheint weitgehend zu halten",
+      "summary": "Die Waffenruhe zwischen Russland und der Ukraine wird weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschef fordern eine Verlängerung.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-24",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-eu-102.html",
+          "date": "2026-12-24"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die Waffenruhe zwischen Russland und der Ukraine wird weitgehend eingehalten, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschef fordern eine Verlängerung."
+    },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
       "date": "2026-12-24",

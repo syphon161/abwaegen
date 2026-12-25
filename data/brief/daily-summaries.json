@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-24T11:34:52.400Z",
+    "updatedAt": "2026-12-25T00:02:25.188Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -27,16 +27,16 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-24T11:34:52.398Z",
+      "generatedAt": "2026-12-25T00:02:25.180Z",
       "sentences": [
-        "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben.",
-        "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt.",
-        "Die genannten Politiker haben sich zu aktuellen Themen geäußert.",
-        "Der Richterbund äußert sich zur Situation in Sachsen-Anhalt.",
-        "Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+        "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden.",
+        "Die Waffenruhe soll zwei Tage lang dauern.",
+        "Mehrere EU-Regierungschefs fordern eine Verlängerung.",
+        "Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben.",
+        "Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
       ],
       "dropped": [],
-      "text": "Die Staats- und Regierungschefs der genannten Länder haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt. Die genannten Politiker haben sich zu aktuellen Themen geäußert. Der Richterbund äußert sich zur Situation in Sachsen-Anhalt. Die Meldungen beziehen sich auf Statements und eine Kritik aus dem Justizbereich."
+      "text": "Die Waffenruhe zwischen Russland und der Ukraine hält weitgehend, auch wenn beide Seiten Verstöße melden. Die Waffenruhe soll zwei Tage lang dauern. Mehrere EU-Regierungschefs fordern eine Verlängerung. Die französische, deutsche, italienische, polnische, britische sowie die europäische Regierungschefs und Präsidenten haben ein Statement abgegeben. Der Richterbund kritisiert die Personalie des Justizministers der AfD in Sachsen-Anhalt."
     }
   }
 }
