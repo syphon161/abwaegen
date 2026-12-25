@@ -117,8 +117,18 @@ async function runPool(items, n, fn) {
   return out;
 }
 
-if (process.env.SKIP_LINK_CHECK === '1') {
-  console.log('[link-check] Skipped (SKIP_LINK_CHECK=1).');
+// Der externe Link-Check ist ein Qualitätsgate der GitHub-CI. Im Cloudflare-
+// Produktions-Build (Workers Builds/Pages) darf ein langsamer oder vorübergehend
+// nicht erreichbarer Drittanbieter-Host das Deployment nicht blockieren.
+function linkCheckSkipReason(env = process.env) {
+  if (env.SKIP_LINK_CHECK === '1') return 'SKIP_LINK_CHECK=1';
+  if (env.WORKERS_CI === '1') return 'WORKERS_CI=1 (Link-Check läuft in der GitHub-CI)';
+  if (env.CF_PAGES === '1') return 'CF_PAGES=1 (Link-Check läuft in der GitHub-CI)';
+  return '';
+}
+const skipReason = linkCheckSkipReason();
+if (skipReason) {
+  console.log(`[link-check] Skipped (${skipReason}).`);
   process.exit(0);
 }
 const { filesCount, map } = collectLinks();
