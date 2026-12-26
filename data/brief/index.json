@@ -1,22 +1,48 @@
 {
   "meta": {
     "generatedAt": "2026-12-26",
-    "updatedAt": "2026-12-25T18:03:26.522Z",
+    "updatedAt": "2026-12-26T18:05:12.499Z",
     "latest": "2026-12-26",
-    "days": 11,
+    "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
       "date": "2026-12-26",
-      "count": 0,
+      "count": 8,
       "condensed": false,
-      "top": null,
-      "summary": null
+      "top": {
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
+        "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
+        "category": "gesetz",
+        "what": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
+        "source": {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
+          "date": "2026-12-26"
+        }
+      },
+      "summary": {
+        "date": "2026-12-26",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-26T18:05:12.452Z",
+        "sentences": [
+          "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen.",
+          "Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben.",
+          "Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat.",
+          "In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet.",
+          "Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
+        ],
+        "dropped": [],
+        "text": "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen. Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben. Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat. In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet. Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
+      }
     },
     {
       "date": "2026-12-25",
-      "count": 5,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
@@ -49,7 +75,7 @@
     },
     {
       "date": "2026-12-24",
-      "count": 8,
+      "count": 6,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
@@ -88,7 +114,7 @@
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität stärken. Damit wird ein Teil des Aktionsplans zur Organisierten Kriminalität umgesetzt.",
+        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll dies ermöglichen. Damit soll der Kampf gegen Finanzkriminalität gestärkt werden.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -121,7 +147,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -149,16 +175,16 @@
     },
     {
       "date": "2026-12-20",
-      "count": 6,
+      "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-asien-proteste-im-libanon-worum-ge",
-        "title": "Hisbollah mobilisiert in Beirut zu Großkundgebung gegen Regierung",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-d",
+        "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
         "category": "regierung",
-        "what": "Seit Anfang Dezember ruft die Hisbollah-Miliz immer wieder zu Protesten gegen die libanesische Regierung auf - so auch heute. Dabei wurde mindestens ein Mensch getötet.",
+        "what": "Der Bundesrat hat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation.",
         "source": {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/asien/proteste-im-libanon-worum-geht-es-der-hisbollah-100.html",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
           "date": "2026-12-20"
         }
       },
@@ -166,16 +192,16 @@
     },
     {
       "date": "2026-12-19",
-      "count": 2,
+      "count": 1,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-asien-westjordanland-israel-banken",
-        "title": "Kappt Israel die \"Lebensader\" palästinensischer Banken?",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-spitze-personal-10",
+        "title": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
         "category": "meldung",
-        "what": "Die palästinensischen Gebiete haben keine eigene Währung. Viele Geschäfte werden mit dem israelischen Schekel gemacht - ein spezielles Abkommen ermöglicht das.",
+        "what": "Die SPD soll eine neue Führung mit Schwesig und Heil bilden. Hinter dieser Doppelspitze stehen künftig andere Personen. Ein Personalpaket wurde zusammengestellt.",
         "source": {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/asien/westjordanland-israel-banken-100.html",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
           "date": "2026-12-19"
         }
       },
@@ -189,7 +215,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
         "title": "Bundestag beschließt Stärkung von Medizinregistern",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister beim BfArM einrichten. Anträge der AfD-Fraktion zur Einrichtung eines nationalen Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
+        "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Anträge der AfD-Fraktion zur Einrichtung eines nationalen Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-medizinregister-1244640",
@@ -200,34 +226,17 @@
     },
     {
       "date": "2026-12-17",
-      "count": 8,
+      "count": 6,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
         "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am 17. Dezember 2026 den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den illegalen Abfallhandel bekämpfen und die Überwachung verbessern. Ab Mai 2027 dürfen Abfälle nur noch in Nicht-OECD-Staaten exportiert werden, wenn das Zielland zustimmt.",
+        "what": "Der Bundestag hat am 17. Dezember 2026 den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den illegale Abfallhandel bekämpfen und die Überwachung verbessern. Ab Mai 2027 dürfen Abfälle nur noch in Nicht-OECD-Staaten exportiert werden, wenn das Zielland zustimmt.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
           "date": "2026-12-17"
-        }
-      },
-      "summary": null
-    },
-    {
-      "date": "2026-12-16",
-      "count": 3,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
-        "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
-        "category": "debatte",
-        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung. Es liegt eine Ergänzungsmitteilung vor.",
-        "source": {
-          "label": "Deutscher Bundestag – Tagesordnungen",
-          "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
-          "date": "2026-12-16"
         }
       },
       "summary": null

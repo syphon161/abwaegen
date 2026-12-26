@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-25T18:03:26.483Z",
+    "updatedAt": "2026-12-26T18:05:12.457Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -54,6 +54,23 @@
       ],
       "dropped": [],
       "text": "Die schwarz-rote Bundesregierung hat trotz Meinungsverschiedenheiten 2026 viele Vorhaben umgesetzt. US-Präsident Trump will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt. In Finnland wurde ein Flugobjekt abgeschossen, das höchstwahrscheinlich eine russische Rakete war. In der Ukraine kam es trotz Waffenruhe zu sporadischen Kampfhandlungen und Luftalarm. Beide Kriegsparteien berichten seit Beginn der Feuerpause von Hunderten Verstößen und Toten."
+    },
+    "2026-12-26": {
+      "date": "2026-12-26",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-26T18:05:12.452Z",
+      "sentences": [
+        "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen.",
+        "Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben.",
+        "Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat.",
+        "In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet.",
+        "Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
+      ],
+      "dropped": [],
+      "text": "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen. Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben. Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat. In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet. Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
     }
   }
 }
