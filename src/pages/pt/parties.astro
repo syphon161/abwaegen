@@ -90,7 +90,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
                   </tbody>
                 </table>
               </div>
-              <p class="small muted" style="margin-top:8px;">Nãote: Second-vote shares. CDU/CSU combined nationally (CSU only in Bavaria, CDU in other states).</p>
+              <p class="small muted" style="margin-top:8px;">Nota: Second-vote shares. CDU/CSU combined nationally (CSU only in Bavaria, CDU in other states).</p>
             </details>
 
             <details class="result-box ltw-box">
@@ -239,13 +239,13 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
         <article class="card state-party-card" data-party={p.id} data-fallback-url={p.programUrl || '#'}>
           <div class="page-meta" style="margin-top:0;margin-bottom:8px;"><span class="badge">{p.name}</span><span class="badge state-name-badge"></span></div>
           <p class="small"><strong>State branch / program:</strong> <a class="inline state-lv-link" href="#" target="_blank" rel="noopener noreferrer">Official page</a></p>
-          <p class="small"><strong>Difference from federal program:</strong> <span class="state-diff muted">Nãot assessed generically. Please check the linked state program/position paper.</span></p>
+          <p class="small"><strong>Difference from federal program:</strong> <span class="state-diff muted">Não avaliado de forma genérica. Consulte o programa/posição do estado ligado.</span></p>
           <p class="small"><strong>Campaign focus points (last state election):</strong> <span class="state-campaign muted">See the linked state program and official election pages (no unsubstantiated summary).</span></p>
           <p class="small muted state-note"></p>
         </article>
       ))}
     </div>
-    <p class="footer-note">Nãote: State branches may be independent. The linked official state programs/pages are authoritative. Não voting recommendation.</p>
+    <p class="footer-note">Nota: State branches may be independent. The linked official state programs/pages are authoritative. Sem recomendação de voto.</p>
   </section>
 
   <script is:inline define:vars={{ landesData }}>
@@ -267,7 +267,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
           if (badge) badge.textContent = state;
           if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : 'Bundesprogramm (keine Landesebene im Datensatz)'; }
           if (note) note.textContent = entry && entry.note ? entry.note : '';
-          if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Nãot assessed generically. Please check the linked state program/position paper.';
+          if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Não avaliado de forma genérica. Consulte o programa/posição do estado ligado.';
           if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'See the linked state program and official election pages (no unsubstantiated summary).';
         });
       }

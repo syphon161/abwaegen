@@ -90,7 +90,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     <h2 class="section-heading">Constituency winners (first vote)</h2>
     
     <div class="card card-pad overflow-auto" style="margin:14px 0;">
-      <p class="small" style="margin:0 0 10px 0;"><strong>Schematic constituency map (299 constituencies)</strong> <span class="muted">- color = winner/seat (first vote, second-vote coverage). Nãot exact geography; real official data.</span></p>
+      <p class="small" style="margin:0 0 10px 0;"><strong>Schematic constituency map (299 constituencies)</strong> <span class="muted">- color = winner/seat (first vote, second-vote coverage). Não é geografia exata; dados oficiais reais.</span></p>
       <PartySeatMap label="Schematic map of Germany: winners of the 299 constituencies in the 2025 federal election by first vote/seat assignment" />
       <div class="map-legend" aria-label="Constituency map legend" style="margin-top:10px;">
         <span><i class="dot" style={dotStyle('CDU')}></i>CDU</span>
@@ -107,7 +107,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     <div class="split" style="gap:12px;margin:14px 0;"><div class="field" style="max-width:420px;margin:0;"><label for="wk-filter">Filtrar constituency or state</label><input id="wk-filter" type="search" placeholder="Berlin, 001 ..." /></div><div class="field" style="max-width:280px;margin:0;"><label for="wk-party">Partido / winner</label><select id="wk-party"><option value="">Tudo</option>{[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}</select></div></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
       <table class="tbl" id="wk-table">
-        <thead><tr><th>Não.</th><th>Constituency</th><th>State</th><th>Elected / seat</th></tr></thead>
+        <thead><tr><th>Nº</th><th>Constituency</th><th>State</th><th>Elected / seat</th></tr></thead>
         <tbody>
           {wahlkreise.map((w) => (<tr data-search={`${w.nr} ${w.name} ${w.state} ${w.winner}`.toLowerCase()}><td>{w.nr}</td><td>{w.name}</td><td>{w.state}</td><td>{w.winner}</td></tr>))}
         </tbody>
