@@ -49,10 +49,10 @@ const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
 const ogSlug = (Astro.url.pathname.replace(/\/$/, '') || '/home').replace(/^\//,'').replace(/[^a-zA-Z0-9-]/g,'-') || 'home';
 const ogImage = image !== "/og.png" ? new URL(image, site) : new URL(`/og/${ogSlug}.png`, site);
 const absolute = (p: string) => new URL(p, site).href;
-const localeMap = { de: "de_DE", en: "en_GB", fr: "fr_FR", tr: "tr_TR", es: "es_ES", it: "it_IT", pl: "pl_PL" } as const;
-const locales = ["de","en","fr","tr","es","it","pl"] as const;
+const localeMap = { de: "de_DE", en: "en_GB", fr: "fr_FR", tr: "tr_TR", es: "es_ES", it: "it_IT", pl: "pl_PL", pt: "pt_PT" } as const;
+const locales = ["de","en","fr","tr","es","it","pl","pt"] as const;
 type Locale = typeof locales[number];
-const localeNames: Record<Locale,string> = { de: "Deutsch", en: "English", fr: "Français", tr: "Türkçe", es: "Español", it: "Italiano", pl: "Polski" };
+const localeNames: Record<Locale,string> = { de: "Deutsch", en: "English", fr: "Français", tr: "Türkçe", es: "Español", it: "Italiano", pl: "Polski", pt: "Português" };
 
 const copy = {
   de: {
@@ -234,7 +234,7 @@ const copy = {
     },
     info: "Informações", status: "ESTADO: BASEADO EM FONTES - ATUALIZADO CONTINUAMENTE",
     rules: "Regras", method: "Metodologia", sources: "Fontes", corrections: "Correções",
-    privacy: "Privacidade", imprint: "Impressão", accessibility: "Acessibilidade",
+    privacy: "Privacidade", imprint: "Aviso legal", accessibility: "Acessibilidade",
     ai: "Transparência de IA", settings: "Definições", langLabel: "Idioma", home:"/pt/",
     nav: [["/pt/brief/","brief","Brief"],["/pt/elections/","wahlen","Eleições"],["/pt/parties/","parteien","Partidos"],["/pt/arguments/","argumente","Argumentos"],["/pt/compass/","wahlkompass","Bússola"]],
     moreLabel: "Mais", close: "Fechar",
@@ -399,7 +399,7 @@ const ptUrl = getLocaleUrl('pt', altPt || localeTargets.pt);
 const localeUrls: Record<Locale,string> = noindex
   ? {de:'/',en:'/en/',fr:'/fr/',tr:'/tr/',es:'/es/',it:'/it/',pl:'/pl/',pt:'/pt/'}
   : {de:deUrl,en:enUrl,fr:frUrl,tr:trUrl,es:esUrl,it:itUrl,pl:plUrl,pt:ptUrl};
-const homeLabel: Record<Locale,string> = {de:"Start",en:"Home",fr:"Accueil",tr:"Ana sayfa",es:"Inicio",it:"Home",pl:"Start"};
+const homeLabel: Record<Locale,string> = {de:"Start",en:"Home",fr:"Accueil",tr:"Ana sayfa",es:"Inicio",it:"Home",pl:"Start",pt:"Início"};
 const brandLabel: Record<Locale,string> = {de:"Abwägen – Startseite",en:"Abwägen – Home",fr:"Abwägen – Accueil",tr:"Abwägen – Ana sayfa",es:"Abwägen – Inicio",it:"Abwägen – Home",pl:"Abwägen – Strona główna",pt:"Abwägen – Início"};
 const navLabels: Record<Locale, Record<string,string>> = {
   de: {brief:"Daily Brief",wahlen:"Wahlen",parteien:"Parteien",argumente:"Argumente",wahlkompass:"Wahlkompass",neutrality:"Neutralität",rules:"Regeln",method:"Methodik",sources:"Quellen",corrections:"Korrekturen",imprint:"Impressum",privacy:"Datenschutz",accessibility:"Barrierefreiheit",ai:"KI-Transparenz",settings:"Einstellungen",about:"Über Abwägen",glossary:"Glossar",faq:"FAQ",learning:"Lernen",funding:"Finanzierung",education:"Bildung"},
@@ -409,6 +409,7 @@ const navLabels: Record<Locale, Record<string,string>> = {
   es: {brief:"Brief diario",wahlen:"Elecciones",parteien:"Partidos",argumente:"Argumentos",wahlkompass:"Brújula",neutrality:"Neutralidad",rules:"Reglas",method:"Metodología",sources:"Fuentes",corrections:"Correcciones",imprint:"Aviso legal",privacy:"Privacidad",accessibility:"Accesibilidad",ai:"Transparencia de IA",settings:"Ajustes",about:"Sobre",glossary:"Glosario",faq:"FAQ",learning:"Aprender",funding:"Financiación",education:"Educación"},
   it: {brief:"Brief quotidiano",wahlen:"Elezioni",parteien:"Partiti",argumente:"Argomenti",wahlkompass:"Bussola",neutrality:"Neutralità",rules:"Regole",method:"Metodo",sources:"Fonti",corrections:"Correzioni",imprint:"Note legali",privacy:"Privacy",accessibility:"Accessibilità",ai:"Trasparenza IA",settings:"Impostazioni",about:"Chi siamo",glossary:"Glossario",faq:"FAQ",learning:"Imparare",funding:"Finanziamento",education:"Educazione"},
   pl: {brief:"Brief dzienny",wahlen:"Wybory",parteien:"Partie",argumente:"Argumenty",wahlkompass:"Kompas",neutrality:"Neutralność",rules:"Zasady",method:"Metoda",sources:"Źródła",corrections:"Korekty",imprint:"Impressum",privacy:"Prywatność",accessibility:"Dostępność",ai:"Transparentność AI",settings:"Ustawienia",about:"O projekcie",glossary:"Słownik",faq:"FAQ",learning:"Nauka",funding:"Finansowanie",education:"Edukacja"},
+  pt: {brief:"Brief diário",wahlen:"Eleições",parteien:"Partidos",argumente:"Argumentos",wahlkompass:"Bússola",neutrality:"Neutralidade",rules:"Regras",method:"Metodologia",sources:"Fontes",corrections:"Correções",imprint:"Aviso legal",privacy:"Privacidade",accessibility:"Acessibilidade",ai:"Transparência de IA",settings:"Definições",about:"Sobre",glossary:"Glossário",faq:"FAQ",learning:"Aprender",funding:"Financiamento",education:"Educação"},
 };
 const pathParts = current.replace(/^\/(en|fr|tr|es|it|pl|pt)\//,'/').replace(/^\/(en|fr|tr|es|it|pl|pt)$/,'/').replace(/\/$/,'').split('/').filter(Boolean);
 const homeUrl = absolute(t.home);
@@ -651,7 +652,7 @@ const structuredData = {
   </div>
   <main id="main" tabindex="-1">
     {breadcrumbItems.length > 1 && (
-      <nav class="breadcrumbs" aria-label={lang==='de' ? 'Brotkrumen' : lang==='fr' ? "Fil d'Ariane" : lang==='tr' ? 'Gezinti yolu' : lang==='es' ? 'Migas de pan' : lang==='it' ? 'Percorso' : lang==='pl' ? 'Okruszki' : 'Breadcrumb'}>
+      <nav class="breadcrumbs" aria-label={lang==='de' ? 'Brotkrumen' : lang==='fr' ? "Fil d'Ariane" : lang==='tr' ? 'Gezinti yolu' : lang==='es' ? 'Migas de pan' : lang==='it' ? 'Percorso' : lang==='pl' ? 'Okruszki' : lang==='pt' ? 'Navegação estrutural' : 'Breadcrumb'}>
         <ol class="breadcrumbs-list">
           {breadcrumbItems.map((item, i) => {
             const href = new URL(item.item).pathname;
@@ -737,9 +738,9 @@ const structuredData = {
       <ul class="search-results" id="search-results" role="listbox" aria-label={lang==='de'?'Suchergebnisse':lang==='fr'?'Résultats':lang==='tr'?'Sonuçlar':lang==='es'?'Resultados':lang==='it'?'Risultati':lang==='pl'?'Wyniki':lang==='pt'?'Resultados':'Results'}></ul>
     </div>
   </dialog>
-    <button type="button" class="back-to-top-fab" id="back-to-top-fab" aria-label={lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"Wróć na górę"}>
+    <button type="button" class="back-to-top-fab" id="back-to-top-fab" aria-label={lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pl"?"Wróć na górę":lang==="pt"?"Voltar ao topo":"Back to top"}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
-    <span class="sr-only">{lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":"Wróć na górę"}</span>
+    <span class="sr-only">{lang==="de"?"Zurück nach oben":lang==="en"?"Back to top":lang==="fr"?"Retour en haut":lang==="tr"?"Yukarı dön":lang==="es"?"Volver arriba":lang==="it"?"Torna su":lang==="pl"?"Wróć na górę":lang==="pt"?"Voltar ao topo":"Back to top"}</span>
   </button>
   <script>
     import "../scripts/site.js";

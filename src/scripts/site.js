@@ -529,6 +529,7 @@ if ('serviceWorker' in navigator) {
     es: {d:'días', h:'h', m:'min', today:'Hoy', tomorrow:'Mañana', prefix:'en '},
     it: {d:'giorni', h:'h', m:'min', today:'Oggi', tomorrow:'Domani', prefix:'tra '},
     pl: {d:'dni', h:'godz.', m:'min', today:'Dziś', tomorrow:'Jutro', prefix:'za '},
+    pt: {d:'dias', h:'h', m:'min', today:'Hoje', tomorrow:'Amanhã', prefix:'em '},
   }[lang] || {d:'days', h:'hrs', m:'min', today:'Today', tomorrow:'Tomorrow', prefix:'in '};
 
   const fmtFallback = (dateStr) => {
