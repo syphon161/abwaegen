@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 
 import {
 
@@ -679,40 +679,6 @@ eq('briefTeaser: title-only ergibt leeren String', briefTeaser({ title: 'Nur Tit
 
 
 
-
-// --- Fallback ohne g�ltige KI-Kurzfassung ---------------------------------
-
-const excerptResult22 = await summarizeItem(
-
-  { title: 'Testmeldung', link: 'https://example.org/excerpt', description: 'Der Bundestag hat am Freitag ein Gesetz beschlossen. Es soll im Januar gelten.', date: '2026-12-24' },
-
-  { sourceLabel: 'Testquelle', tag: 'Test' },
-
-  {}
-
-);
-
-eq('summarizeItem: Auszug aus Quellenbeschreibung als Fallback', excerptResult2.entry.aiMode, 'excerpt');
-
-ok('summarizeItem: Auszug ist eigenst�ndig und nicht KI-Entwurf', excerptResult2.entry.summary !== excerptResult2.entry.title && excerptResult2.entry.aiDraft === false);
-
-ok('summarizeItem: Auszug-Status', excerptResult2.entry.status, 'Quellenbasiert (Auszug)');
-
-
-
-const titleOnlyResult22 = await summarizeItem(
-
-  { title: 'Nur Titel', link: 'https://example.org/title', description: '', date: '2026-12-24' },
-
-  { sourceLabel: 'Testquelle', tag: 'Test' },
-
-  {}
-
-);
-
-eq('summarizeItem: ohne Beschreibung bleibt der Titel', titleOnlyResult2.entry.aiMode, 'title-only');
-
-ok('summarizeItem: Titel-Status', titleOnlyResult22.entry.status, 'Ohne KI � nur Titel');
 
 if (failed) {
 

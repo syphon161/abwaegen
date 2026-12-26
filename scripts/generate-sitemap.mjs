@@ -67,4 +67,4 @@ try {
 robots = robots.replace(/^Sitemap:.*$/gim, '').trimEnd() + `\n\nSitemap: ${origin}/sitemap.xml\n`;
 await writeFile(path.join(DIST, 'robots.txt'), robots);
 
-console.log(`Sitemap: ${sorted.length} URLs f?r ${origin} erzeugt. robots.txt aktualisiert.`);
+console.log(`Sitemap: ${sorted.length} URLs für ${origin} erzeugt. robots.txt aktualisiert.`);

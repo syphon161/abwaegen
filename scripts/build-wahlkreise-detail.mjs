@@ -18,7 +18,6 @@ function pct(v){ if(v===undefined||v===null||v==='') return null; const n=Number
 function normGew(v){ const s=String(v||'').trim(); return (!s || s==='-' || s==='–' || s==='—') ? '' : s; }
 const nameMap = {
   'GRÜNE':'Bündnis 90/Die Grünen',
-  'GR�NE':'Bündnis 90/Die Grünen',
   'Die Linke':'Die Linke',
   'CSU':'CSU',
   'CDU':'CDU',
@@ -27,16 +26,13 @@ const nameMap = {
   'FDP':'FDP',
   'SSW':'SSW',
   'FREIE WÄHLER':'FREIE WÄHLER',
-  'FREIE W�HLER':'FREIE WÄHLER',
   'dieBasis':'dieBasis',
   'Die PARTEI':'Die PARTEI',
   'Tierschutzpartei':'Tierschutzpartei',
   'Volt':'Volt',
   'ÖDP':'ÖDP',
-  '�DP':'ÖDP',
   'MLPD':'MLPD',
   'Bündnis Deutschland':'BÜNDNIS DEUTSCHLAND',
-  'B�ndnis Deutschland':'BÜNDNIS DEUTSCHLAND',
   'BÜNDNIS DEUTSCHLAND':'BÜNDNIS DEUTSCHLAND',
   'BSW':'BSW',
   'BP':'BP',
@@ -65,8 +61,8 @@ for(let i=headerIdx+1;i<lines.length;i++){
   const gew = normGew(cols[idx['Gewählt']] || '');
 
   if(gArt === 'System-Gruppe' && gName === 'Wahlberechtigte') { rec.eligible = anzahl; }
-  if(gArt === 'System-Gruppe' && (gName === 'Wählende' || gName === 'Waehlende' || gName === 'W�hlende')) { rec.turnoutCount = anzahl; rec.turnoutPct = prozent; }
-  if(gArt === 'System-Gruppe' && (gName === 'Gültige' || gName === 'Gueltige' || gName === 'G�ltige')) { if(stimme==='1') rec.valid1 = anzahl; if(stimme==='2') rec.valid2 = anzahl; }
+  if(gArt === 'System-Gruppe' && (gName === 'Wählende' || gName === 'Waehlende')) { rec.turnoutCount = anzahl; rec.turnoutPct = prozent; }
+  if(gArt === 'System-Gruppe' && (gName === 'Gültige' || gName === 'Gueltige')) { if(stimme==='1') rec.valid1 = anzahl; if(stimme==='2') rec.valid2 = anzahl; }
 
   if((gArt === 'Partei' || gArt === 'Einzelbewerber/Wählergruppe' || gArt === 'Einzelbewerber/Waehlergruppe' || gArt === 'Wählergruppe' || gArt === 'Waehlergruppe' || gArt === 'Einzelbewerber') && gName) {
     const party = normParty(gName);
