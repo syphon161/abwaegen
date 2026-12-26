@@ -11,7 +11,7 @@ const latestBrief = briefItems[0];
 const electionsTudo = (Array.isArray(wahlenData?.items) ? wahlenData.items : (Array.isArray(wahlenData) ? wahlenData : [])).filter((x)=>x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
 const today = new Date().toISOString().slice(0,10);
 const nextEleição = electionsTudo.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
-const fmtData = (d) => { try { return new Date(d+"T00:00:00").toLocaleDataString("pt-PT",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
+const fmtData = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 ---
 <Base altTr="/tr/" altFr="/fr/" lang="pt" title="Abwägen - Compreender a política. Decidir por si." description="Informação política independente com fontes. Brief, eleições, partidos, argumentos e bússola." active="" altDe="/" altEn="/en/" altPt="/pt/">
   <section class="lead-grid hero-home">

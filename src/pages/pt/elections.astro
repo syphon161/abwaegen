@@ -23,7 +23,7 @@ function leaderFor(state){
   return best;
 }
 const states = (btw.states||[]).map(s => ({...s, leader: leaderFor(s)}));
-const grid = {"Schleswig-Holstein":{c:2,r:1},"Hamburg":{c:2,r:2},"Bremen":{c:1,r:2},"Mecklenburg-Vorpommern":{c:4,r:1},"Niedersachsen":{c:2,r:3},"Brandenburg":{c:4,r:2},"Berlin":{c:4,r:3},"Sachsen-Anhalt":{c:3,r:3},"Nãordrhein-Westfalen":{c:1,r:4},"Hessen":{c:2,r:4},"Thüringen":{c:3,r:4},"Sachsen":{c:4,r:4},"Rheinland-Pfalz":{c:1,r:5},"Saarland":{c:1,r:6},"Baden-Württemberg":{c:2,r:5},"Bayern":{c:3,r:5}};
+const grid = {"Schleswig-Holstein":{c:2,r:1},"Hamburg":{c:2,r:2},"Bremen":{c:1,r:2},"Mecklenburg-Vorpommern":{c:4,r:1},"Niedersachsen":{c:2,r:3},"Brandenburg":{c:4,r:2},"Berlin":{c:4,r:3},"Sachsen-Anhalt":{c:3,r:3},"Nordrhein-Westfalen":{c:1,r:4},"Hessen":{c:2,r:4},"Thüringen":{c:3,r:4},"Sachsen":{c:4,r:4},"Rheinland-Pfalz":{c:1,r:5},"Saarland":{c:1,r:6},"Baden-Württemberg":{c:2,r:5},"Bayern":{c:3,r:5}};
 const cellW=118, cellH=54, gap=6, offX=20, offY=20, maxC=4, maxR=6;
 const svgW = offX*2 + maxC*cellW + (maxC-1)*gap;
 const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
@@ -78,7 +78,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
           const x = offX + (pos.c-1)*(cellW+gap);
           const y = offY + (pos.r-1)*(cellH+gap);
           const color = partyColor[s.leader.name] || FALLBACK_PARTY_COLOR; const outline = partyOutline(s.leader.name) || color;
-          return (<g><rect x={x} y={y} width={cellW} height={cellH} rx="6" fill={color} fill-opacity="0.22" stroke={outline} stroke-width="1.5" /><text x={x+8} y={y+18} font-size="10" fill="currentColor" font-weight="700">{s.name === 'Mecklenburg-Vorpommern' ? 'Meckl.-Vorp.' : s.name === 'Baden-Württemberg' ? 'BaWü' : s.name === 'Nãordrhein-Westfalen' ? 'NRW' : s.name === 'Rheinland-Pfalz' ? 'Rheinl.-Pfalz' : s.name === 'Sachsen-Anhalt' ? 'Saxony-Anh.' : s.name === 'Schleswig-Holstein' ? 'Schl.-Holstein' : s.name}</text><text x={x+8} y={y+35} font-size="10" fill="currentColor">{s.leader.name}</text><text x={x+8} y={y+47} font-size="9" fill="currentColor" opacity="0.8">{s.leader.value.toFixed(1)} %</text></g>);
+          return (<g><rect x={x} y={y} width={cellW} height={cellH} rx="6" fill={color} fill-opacity="0.22" stroke={outline} stroke-width="1.5" /><text x={x+8} y={y+18} font-size="10" fill="currentColor" font-weight="700">{s.name === 'Mecklenburg-Vorpommern' ? 'Meckl.-Vorp.' : s.name === 'Baden-Württemberg' ? 'BaWü' : s.name === 'Nordrhein-Westfalen' ? 'NRW' : s.name === 'Rheinland-Pfalz' ? 'Rheinl.-Pfalz' : s.name === 'Sachsen-Anhalt' ? 'Saxony-Anh.' : s.name === 'Schleswig-Holstein' ? 'Schl.-Holstein' : s.name}</text><text x={x+8} y={y+35} font-size="10" fill="currentColor">{s.leader.name}</text><text x={x+8} y={y+47} font-size="9" fill="currentColor" opacity="0.8">{s.leader.value.toFixed(1)} %</text></g>);
         })}
       </svg>
       <div class="map-legend" aria-label="Legend"><span><i class="dot" style={dotStyle('AfD')}></i>AfD</span><span><i class="dot" style={dotStyle('CDU/CSU')}></i>CDU/CSU</span><span><i class="dot" style={dotStyle('Die Linke')}></i>Left</span><span><i class="dot" style={dotStyle('Grüne')}></i>Greens</span><span><i class="dot" style={dotStyle('SPD')}></i>SPD</span></div>
