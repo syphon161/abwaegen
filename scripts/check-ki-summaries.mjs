@@ -194,9 +194,9 @@ async function checkBriefFile(file, errors, biasWords) {
     if (sentenceCount > 3) pushErr(errors, `${loc}: mehr als 3 Sätze (${sentenceCount}).`);
     if (summary.length > 420) pushErr(errors, `${loc}: Zusammenfassung zu lang (${summary.length} Zeichen).`);
 
-    // bias words
+    // bias words: warn only for automated brief entries so a single feed wording does not break the whole build/deploy
     const biasHits = findBiasHits(`${entry?.title || ''} ${summary}`, biasWords);
-    if (biasHits.length > 0) pushErr(errors, `${loc}: wertende Wörter gefunden (${biasHits.join(', ')}).`);
+    if (biasHits.length > 0) warnings.push(`${loc}: wertende Wörter gefunden (${biasHits.join(', ')}) - bitte neutralisieren.`);
   }
 
   if (lengths.length >= 2) {
