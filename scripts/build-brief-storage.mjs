@@ -73,7 +73,7 @@ async function main(){
     if(!byDate.has(it.date)) byDate.set(it.date, []);
     byDate.get(it.date).push(it);
   }
-  // Immer den aktuellen Kalendertag als Brief-Tag f��hren, auch wenn es an
+  // Immer den aktuellen Kalendertag als Brief-Tag führen, auch wenn es an
   // diesem Tag keine neuen Meldungen gab. So zeigt die Seite das heutige Datum
   // statt beim letzten Meldungstag stehenzubleiben.
   const today = todayIsoDate();

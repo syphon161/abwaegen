@@ -1,7 +1,7 @@
 ﻿import fs from 'fs';
 import path from 'path';
 
-const roots = ['src','data'];
+const roots = ['src','data','scripts','public'];
 const exts = new Set(['.astro','.ts','.tsx','.js','.mjs','.css','.json','.md','.yml','.yaml','.html','.txt','.xml']);
 const bad = [];
 
@@ -9,6 +9,8 @@ function walk(dir){
   for(const e of fs.readdirSync(dir,{withFileTypes:true})){
     const p = path.join(dir,e.name);
     if(e.isDirectory()) { walk(p); continue; }
+    // This file contains the detector patterns themselves.
+    if (p.replace(/\\/g,'/').endsWith('scripts/check-encoding.mjs')) continue;
     if(!exts.has(path.extname(e.name).toLowerCase())) continue;
     const text = fs.readFileSync(p,'utf8');
     const lines = text.split(/\r?\n/);
@@ -17,7 +19,7 @@ function walk(dir){
         ['replacement-char', /\uFFFD/],
         ['mojibake-utf8-latin1', /Ã¼|Ã¶|Ã¤|ÃŸ|Ã„|Ã–|Ãœ/],
         ['mojibake-cp1252', /â€™|â€œ|â€\x9d|â€ž|â€“|â€”|â€¦|ðŸ/],
-        ['broken-umlaut', /FǬr|FǬR|fǬr|f�r|F�r|�ber|�hn|�ff|l�sst|k�nnen|m�glich|w�hlen|f�nf|gr�n|B�ndnis|M�nchen|D�sseldorf|K�ln|W�rttemberg|Th�ringen|S�chs/],
+        ['broken-umlaut', /F\?r|F\?R|f\?r|\?ber|\?hn|\?ff|l\?sst|k\?nnen|m\?glich|w\?hlen|f\?nf|gr\?n|B\?ndnis|M\?nchen|D\?sseldorf|K\?ln|W\?rttemberg|Th\?ringen|S\?chs/],
       ];
       for(const [name,re] of checks){
         if(re.test(line)) bad.push({file:p.replace(/\\/g,'/'), line:i+1, name, text:line.trim().slice(0,180)});
