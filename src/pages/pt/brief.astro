@@ -8,7 +8,7 @@ const isReviewed = (item) => item.status === 'geprüft' || item.status === 'chec
 const tags = [...new Set(sorted.flatMap((i) => i.tags || []))].sort((a,b)=>a.localeCompare(b,'en'));
 const months = [...new Set(sorted.map((i) => String(i.date||'').slice(0,7)).filter(Boolean))].sort().reverse();
 const fmtMonth = (ym) => {
-  try { return new Date(ym + '-01T00:00:00').toLocaleDataString('pt-PT', { month:'long', year:'numeric' }); } catch { return ym; }
+  try { return new Date(ym + '-01T00:00:00').toLocaleDateString('pt-PT', { month:'long', year:'numeric' }); } catch { return ym; }
 };
 ---
 <Base lang="pt" title="Brief diário: What matters - Abwägen" description="Short political briefings with primary sources, date and review status." active="brief" altDe="/brief/" altEn="/en/brief/" altPt="/pt/brief/">
