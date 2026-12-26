@@ -212,10 +212,13 @@ async function refinementChecks(label){
     const swatch = panel.querySelector('.theme-swatch');
     return {
       trackWidth: track.width,
+      // Hidden ticks (e.g. the crowded middle label on narrow screens) are intentional.
       ticks: [...ticks.querySelectorAll('span')].map((el) => {
         const box = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || box.width === 0 || box.height === 0) return null;
         return { value: Number(el.textContent), center: box.left + box.width / 2 - track.left };
-      }),
+      }).filter(Boolean),
       previewWidth: preview.getBoundingClientRect().width,
       blockWidth: previewBlock.getBoundingClientRect().width - parseFloat(blockStyle.paddingLeft) - parseFloat(blockStyle.paddingRight),
       resetBorder: getComputedStyle(reset).borderColor,
@@ -234,6 +237,8 @@ const contrastBefore = pagePanel.locator('[data-contrast-toggle]');
 if (await contrastBefore.isChecked()) await contrastBefore.uncheck();
 for (const mode of ['light','dark']){
   await pagePanel.locator(`[data-theme-choice="${mode}"]`).click();
+  // Let the theme transition (border/background, ~180ms) settle before measuring.
+  await page.waitForTimeout(350);
   for (const [width,height] of [[390,844],[1200,900]]){
     await page.setViewportSize({width,height});
     await page.waitForTimeout(120);

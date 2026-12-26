@@ -29,9 +29,16 @@ const ok = (name, cond) => { if(cond) console.log('OK  ' + name); else { console
 await page.goto(base + '/wahlen/', {waitUntil:'networkidle'});
 await page.waitForTimeout(100);
 
-// default mode = next
+// default mode = landtag
 const activeMode = await page.$eval('.map-seg.is-active', el => el.getAttribute('data-map-mode')).catch(()=>null);
-ok('default mode is next', activeMode === 'next');
+ok('default mode is landtag', activeMode === 'landtag');
+
+const panelState = async () => page.evaluate(() => ({
+  bodyHidden: document.querySelector('#map-panel-body')?.hidden,
+  hintsHidden: document.querySelector('#map-panel-hints')?.hidden,
+  closeHidden: document.querySelector('#map-panel-close')?.classList.contains('is-hidden'),
+  title: (document.querySelector('#map-panel-title')?.textContent || '').trim(),
+}));
 
 const states = await page.$$eval('[data-state-map] .map-state[data-state]', els => els.map(e => ({slug:e.getAttribute('data-state'), label:e.getAttribute('aria-label')||'', tabindex:e.getAttribute('tabindex'), role:e.getAttribute('role')})));
 ok('16 states rendered', states.length === 16);
@@ -51,37 +58,24 @@ for (const s of states) {
   await page.waitForTimeout(30);
   const marked = await page.$eval(sel, el => el.classList.contains('is-active') && el.getAttribute('aria-pressed') === 'true');
   ok(`${s.slug} marked active on click`, marked);
-  const title = (await page.textContent('#map-panel-title'))?.trim() || '';
-  ok(`${s.slug} panel title not empty`, title.length > 0 && title !== 'Bundesland wählen');
-  const panelOpen = await page.$eval('#map-panel', el => el.classList.contains('is-open') && el.dataset.open === 'true');
-  ok(`${s.slug} panel open`, panelOpen);
-  const bodyHidden = await page.$eval('#map-panel-body', el => el.hidden);
-  ok(`${s.slug} panel body visible`, bodyHidden === false);
-  // real data: next meta + government + links + last meta exist
-  const nextMeta = (await page.textContent('#mp-next-meta'))?.trim() || '';
-  const gov = (await page.textContent('#mp-gov'))?.trim() || '';
-  const linksCount = await page.$$eval('#mp-links li', els => els.length);
-  const lastMeta = (await page.textContent('#mp-last-meta'))?.trim() || '';
-  ok(`${s.slug} has next meta`, nextMeta.length > 5);
-  ok(`${s.slug} has government text`, gov.length > 3);
-  ok(`${s.slug} has links`, linksCount >= 2);
-  ok(`${s.slug} has last election meta`, lastMeta.length > 5);
+  const panel = await panelState();
+  ok(`${s.slug} panel title not empty`, panel.title.length > 0 && panel.title !== 'Bundesland wählen');
+  ok(`${s.slug} panel open`, panel.bodyHidden === false && panel.closeHidden === false && panel.hintsHidden === true);
+  // real data: election/meta/turnout/bars/source exist
+  const election = (await page.textContent('#mp-election'))?.trim() || '';
+  const meta = (await page.textContent('#mp-meta'))?.trim() || '';
+  const turnout = (await page.textContent('#mp-turnout'))?.trim() || '';
+  const barsCount = await page.$$eval('#mp-bars .mini-bar-row', els => els.length);
+  const source = (await page.textContent('#mp-source'))?.trim() || '';
+  ok(`${s.slug} has election label`, election.length > 3);
+  ok(`${s.slug} has meta`, meta.length > 3);
+  ok(`${s.slug} has turnout`, turnout.length > 5);
+  ok(`${s.slug} has result bars`, barsCount >= 1);
+  ok(`${s.slug} has source`, source.length > 5);
   // only this one active
   const activeCount = await page.$$eval('[data-state-map] .map-state.is-active', els => els.length);
   ok(`${s.slug} only one active`, activeCount === 1);
 }
-
-// dropdown selection marks map
-const first = slugs[0];
-const second = slugs[1];
-await page.selectOption('#map-state-select', first);
-await page.waitForTimeout(30);
-ok('dropdown selects first: marked', await page.$eval(`.map-state[data-state="${first}"]`, el => el.classList.contains('is-active')));
-ok('dropdown selects first: panel title matches', ((await page.textContent('#map-panel-title'))||'').trim().length > 0);
-await page.selectOption('#map-state-select', second);
-await page.waitForTimeout(30);
-ok('dropdown selects second: marked', await page.$eval(`.map-state[data-state="${second}"]`, el => el.classList.contains('is-active')));
-ok('dropdown selects second: first unmarked', !(await page.$eval(`.map-state[data-state="${first}"]`, el => el.classList.contains('is-active'))));
 
 // keyboard activation
 const third = slugs[2];
@@ -89,14 +83,28 @@ await page.focus(`.map-state[data-state="${third}"]`);
 await page.keyboard.press('Enter');
 await page.waitForTimeout(30);
 ok('keyboard Enter marks state', await page.$eval(`.map-state[data-state="${third}"]`, el => el.classList.contains('is-active')));
-ok('keyboard Enter opens panel', await page.$eval('#map-panel', el => el.classList.contains('is-open')));
+let panel = await panelState();
+ok('keyboard Enter opens panel', panel.bodyHidden === false && panel.closeHidden === false && panel.title.length > 0);
+
+// close button closes panel but keeps selection state cleared
+await page.locator('#map-panel-close').click();
+await page.waitForTimeout(30);
+panel = await panelState();
+ok('close button closes panel', panel.bodyHidden === true && panel.closeHidden === true && panel.title === 'Bundesland wählen');
+ok('close clears active state', await page.$$eval('[data-state-map] .map-state.is-active', els => els.length) === 0);
 
 // mode switch works
 await page.locator('[data-map-mode="btw"]').click();
 await page.waitForTimeout(30);
 ok('mode btw active', await page.$eval('[data-map-mode="btw"]', el => el.classList.contains('is-active')));
 ok('legend shows btw', await page.$eval('.legend-item[data-legend="btw"]', el => !el.hidden));
-ok('legend hides next', await page.$eval('.legend-item[data-legend="next"]', el => el.hidden));
+ok('legend hides landtag', await page.$eval('.legend-item[data-legend="landtag"]', el => el.hidden));
+
+// btw data visible for a state after mode switch
+await page.locator(`.map-state[data-state="${slugs[0]}"]`).click({force:true});
+await page.waitForTimeout(30);
+const btwElection = (await page.textContent('#mp-election'))?.trim() || '';
+ok('btw mode shows Bundestag result', btwElection.includes('Bundestagswahl 2025'));
 
 await browser.close();
 server.close();
