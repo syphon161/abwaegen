@@ -20,7 +20,7 @@ function walk(dir){
         ['mojibake-utf8-latin1', /Ã¼|Ã¶|Ã¤|ÃŸ|Ã„|Ã–|Ãœ/],
         ['mojibake-cp1252', /â€™|â€œ|â€\x9d|â€ž|â€“|â€”|â€¦|ðŸ/],
         ['broken-umlaut', /F\?r|F\?R|f\?r|\?ber|\?hn|\?ff|l\?sst|k\?nnen|m\?glich|w\?hlen|f\?nf|gr\?n|B\?ndnis|M\?nchen|D\?sseldorf|K\?ln|W\?rttemberg|Th\?ringen|S\?chs/],
-        ['broken-pt-replacement', /Não[a-zA-Z]|toLocaleDataString|sourceNãote/],
+        ['broken-pt-replacement', /Nãot|Nãordrhein|toLocaleDataString|sourceData|source2Data|sourceNãote|Não[a-zA-Z]/],
         ['broken-dash-placeholder', /Abwägen \? |\? independent/],
       ];
       for(const [name,re] of checks){
