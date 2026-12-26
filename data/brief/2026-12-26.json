@@ -1,10 +1,231 @@
 {
   "meta": {
     "date": "2026-12-26",
-    "count": 0,
+    "count": 8,
     "condensed": false
   },
-  "summary": null,
-  "top": null,
-  "items": []
+  "summary": {
+    "date": "2026-12-26",
+    "kind": "ai",
+    "ai": true,
+    "label": "KI-Zusammenfassung",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "generatedAt": "2026-12-26T18:05:12.452Z",
+    "sentences": [
+      "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen.",
+      "Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben.",
+      "Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat.",
+      "In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet.",
+      "Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
+    ],
+    "dropped": [],
+    "text": "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen. Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben. Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat. In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet. Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
+  },
+  "top": {
+    "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
+    "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
+    "category": "gesetz",
+    "what": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
+    "source": {
+      "label": "Tagesschau – Inland",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
+      "date": "2026-12-26"
+    }
+  },
+  "items": [
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
+      "date": "2026-12-26",
+      "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
+      "summary": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen."
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-abschiebung-syrien-106",
+      "date": "2026-12-26",
+      "title": "Nach wochenlangem Kampf: Syrerin mit Tochter muss nach Damaskus zurück",
+      "summary": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen - vergeblich. Die Bundespolizei hat die beiden in einen Flieger nach Damaskus gesetzt.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/abschiebung-syrien-106.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "Wochenlang hat eine Syrerin mit ihrem Kind dafür gekämpft, zu ihrem Ehemann nach Deutschland einzureisen - vergeblich. Die Bundespolizei hat die beiden in einen Flieger nach Damaskus gesetzt."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-asien-irak-kataibmiliz-100-html",
+      "date": "2026-12-26",
+      "title": "Drohung gegen US-Botschaft: Machtprobe mit schwerbewaffneter Miliz im Irak",
+      "summary": "Die irakische Regierung plant die Entwaffnung zahlreicher Milizen. Ein Konflikt mit einer der mächtigsten Gruppen verschärft sich. Die Kataib Hisbollah kündigt einen Angriff auf die US-Botschaft an.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die irakische Regierung plant die Entwaffnung zahlreicher Milizen. Ein Konflikt mit einer der mächtigsten Gruppen verschärft sich. Die Kataib Hisbollah kündigt einen Angriff auf die US-Botschaft an."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-regierung-10",
+      "date": "2026-12-26",
+      "title": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
+      "summary": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt."
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-wildberger-ki-regulier",
+      "date": "2026-12-26",
+      "title": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
+      "summary": "Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in Europa auszubremsen.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in Europa auszubremsen."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-finnland-russland-luftraum-",
+      "date": "2026-12-26",
+      "title": "Finnland meldet Luftraumverletzung durch Russland",
+      "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium untersucht den Vorfall.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium untersucht den Vorfall."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-nach-waffe",
+      "date": "2026-12-26",
+      "title": "Nach Ende der Waffenruhe: Russland greift erneut Kiew mit Raketen an",
+      "summary": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Kurz nach dem Ende der Waffenruhe in der Ukraine hat Russland erneut angegriffen. In Kiew starb mindestens ein Mensch, weitere wurden verletzt."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-amerika-kuba-usa-kriegsschiff-100-",
+      "date": "2026-12-26",
+      "title": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
+      "summary": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an."
+    }
+  ]
 }

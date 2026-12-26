@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-25",
-    "count": 5,
+    "count": 8,
     "condensed": false
   },
   "summary": {
@@ -61,8 +61,8 @@
       "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-streit-gesetz-ki",
       "date": "2026-12-25",
       "title": "Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen",
-      "summary": "Mehrfach hat US-Präsident Trump vor negativen Folgen eines geplanten Gesetzes gewarnt, durch das der Export von KI-Chips eingeschränkt werden soll. Unterzeichnen will er es trotzdem.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "US-Präsident Trump will ein Gesetz unterschreiben, das den Export von KI-Chips einschränkt. Er warnt vor negativen Folgen, unterzeichnet das Gesetz jedoch trotzdem. China droht mit Gegenmaßnahmen.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-25",
       "sources": [
         {
@@ -73,13 +73,14 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Mehrfach hat US-Präsident Trump vor negativen Folgen eines geplanten Gesetzes gewarnt, durch das der Export von KI-Chips eingeschränkt werden soll. Unterzeichnen will er es trotzdem."
+      "what": "US-Präsident Trump will ein Gesetz unterschreiben, das den Export von KI-Chips einschränkt. Er warnt vor negativen Folgen, unterzeichnet das Gesetz jedoch trotzdem. China droht mit Gegenmaßnahmen."
     },
     {
       "id": "auto-www-tagesschau-de-ausland-russland-ukraine-waffenruhe-116-ht",
@@ -104,6 +105,80 @@
       "aiMode": "excerpt",
       "category": "meldung",
       "what": "An der Frontlinie scheint es trotz Waffenruhe sporadisch zu Kampfhandlungen zu kommen - sowohl Präsident Selenskyj als auch Kremlchef Putin beschuldigten sich gegenseitig. In der Nacht gab es in der Ukraine vereinzelt Luftalarm."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe",
+      "date": "2026-12-25",
+      "title": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
+      "summary": "Die befristete Waffenruhe im Ukraine-Krieg ist ausgelaufen. Die Pause brachte dem Hinterland der Ukraine Ruhe. Viele erlebten ein Weihnachtsfest ohne Angst vor Luftangriffen.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-25",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-waffenruhe-104.html",
+          "date": "2026-12-25"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Die befristete Waffenruhe im Ukraine-Krieg ist ausgelaufen. Die Pause brachte dem Hinterland der Ukraine Ruhe. Viele erlebten ein Weihnachtsfest ohne Angst vor Luftangriffen."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-eu-wahlen-2027-100-html",
+      "date": "2026-12-25",
+      "title": "EU: Sorgenvoller Blick auf viele Wahlen",
+      "summary": "In drei großen EU-Ländern wird 2027 gewählt - in Frankreich, Italien und Polen. In Brüssel stellt man sich darauf ein, dass EU-kritische Stimmen in den Wahlen gestärkt werden oder sich behaupten können.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-25",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/eu-wahlen-2027-100.html",
+          "date": "2026-12-25"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "In drei großen EU-Ländern wird 2027 gewählt - in Frankreich, Italien und Polen. In Brüssel stellt man sich darauf ein, dass EU-kritische Stimmen in den Wahlen gestärkt werden oder sich behaupten können."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-finnland-marschflugkoerper-",
+      "date": "2026-12-25",
+      "title": "Finnischer Grenzschutz: \"Es handelt sich um einen russischen Marschflugkörper\"",
+      "summary": "Der finnische Grenzschutz identifizierte das abgeschossene Flugobjekt als einen russischen Marschflugkörper. Präsident Stubb nannte den Vorfall ernst, betonte aber, dass das Land militärisch nicht bedroht war.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-25",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/finnland-marschflugkoerper-russland-100.html",
+          "date": "2026-12-25"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Der finnische Grenzschutz identifizierte das abgeschossene Flugobjekt als einen russischen Marschflugkörper. Präsident Stubb nannte den Vorfall ernst, betonte aber, dass das Land militärisch nicht bedroht war."
     },
     {
       "id": "auto-www-tagesschau-de-ausland-europa-finnland-russische-rakete-1",
@@ -133,7 +208,7 @@
       "id": "auto-www-tagesschau-de-ausland-europa-ukraine-waffenruhe-verstoes",
       "date": "2026-12-25",
       "title": "Ukraine meldet Tote und Verletzte trotz Waffenruhe",
-      "summary": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine wurden Tote und Verletzte gemeldet.",
+      "summary": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine werden Tote und Verletzte gemeldet.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-25",
       "sources": [
@@ -152,7 +227,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine wurden Tote und Verletzte gemeldet."
+      "what": "Die Waffenruhe zwischen Russland und der Ukraine gilt noch für einige Stunden. Seit Beginn der Feuerpause berichten beide Kriegsparteien von Hunderten Verstößen. In der Ukraine werden Tote und Verletzte gemeldet."
     }
   ]
 }

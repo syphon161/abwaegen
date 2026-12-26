@@ -2,7 +2,7 @@
 
 ## Verbindliche Regeln
 
-1. **Aktualität:** Heutiges Datum ist der 25.12.2026. Dein Trainingswissen über Wahlen, Termine, Ergebnisse und Politiker ist veraltet.
+1. **Aktualität:** Heutiges Datum ist der 26.12.2026. Dein Trainingswissen über Wahlen, Termine, Ergebnisse und Politiker ist veraltet.
 2. **Quellenpflicht:** Verwende für Wahltermine, Ergebnisse und politische Fakten ausschließlich Daten aus den Dateien im Repo oder aus abgerufenen offiziellen Quellen (z. B. Bundeswahlleiterin, Landeswahlleiter, Bundestag), niemals dein Gedächtnis. Jede inhaltliche Aussage braucht eine Quell-URL und ein Datum; sonst wird sie nicht angezeigt. Nichts erfinden. Bei fehlenden Daten steht "keine Angabe".
 3. **Lücken markieren:** Wenn eine Quelle fehlt oder ein Fakt nicht belegbar ist, markiere die Lücke klar statt zu raten.
 4. **Neutralität & Gleichbehandlung:** Alle Parteien, Argumente und Programme werden im selben Schema, mit gleichem Umfang und gleicher Darstellungslogik behandelt. Reihenfolge nicht wertend (alphabetisch, sofern keine andere neutrale fachliche Ordnung nötig ist). Parteifarben werden nie als Akzent für Bedienelemente benutzt. Ausnahme sind ausschließlich Datenvisualisierungen (Karten, Balken, Punkte, Parteiseiten): Dort gelten die offiziellen Farben aus `src/lib/party-colors.mjs`. Kartenhintergrund, Grenzen und Legenden nutzen Theme-Variablen.
