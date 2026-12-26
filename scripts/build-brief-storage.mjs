@@ -59,6 +59,12 @@ function loadDailySummaries(){
   }
 }
 
+function todayIsoDate(){
+  const env = String(process.env.BRIEF_TODAY || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(env)) return env;
+  return new Date().toISOString().slice(0, 10);
+}
+
 async function main(){
   const items = loadFlat();
   const summaries = loadDailySummaries();
@@ -67,6 +73,12 @@ async function main(){
     if(!byDate.has(it.date)) byDate.set(it.date, []);
     byDate.get(it.date).push(it);
   }
+  // Immer den aktuellen Kalendertag als Brief-Tag f��hren, auch wenn es an
+  // diesem Tag keine neuen Meldungen gab. So zeigt die Seite das heutige Datum
+  // statt beim letzten Meldungstag stehenzubleiben.
+  const today = todayIsoDate();
+  if (today && !byDate.has(today)) byDate.set(today, []);
+
   const dates = Array.from(byDate.keys()).sort((a,b)=>b.localeCompare(a));
   const latest = dates[0];
   const latestTime = latest ? new Date(latest+'T00:00:00Z').getTime() : Date.now();
