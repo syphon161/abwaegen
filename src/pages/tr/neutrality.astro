@@ -32,7 +32,7 @@ const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
           <div><span>KAYNAK KAPSAMI</span><b>{pct(report.sourceCoverage)}</b></div>
           <div><span>PARTİLER / PROGRAMLAR</span><b>{report.partyCount} / {report.programCount}</b></div>
           <div><span>BRIEF / ARGÜMAN</span><b>{report.briefCount} / {report.argumentCount}</b></div>
-          <div><span>LEHTE/ALEYHTE DENGESİ</span><b>{report.proContraBalance ?? "-"}</b></div>
+          <div><span>PRO/CONTRA</span><b>{report.proContraBalance ?? "-"}</b></div>
           <div><span>DIŞ BAĞLANTILAR</span><b>{report.externalConnections}</b></div>
         </div>
         <p class="footer-note">Dış bağlantı hedefi: 0. Kaynak kapsamı hedefi: yayınlanan içerik için %100.</p>
