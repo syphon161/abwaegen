@@ -42,6 +42,7 @@ ok('blocked logged', worker.includes("acLog('blocked'"));
 ok('cron test endpoint uses timing-safe compare', worker.includes('timingSafeEqual('));
 ok('cron test endpoint returns 404 when token missing/wrong', worker.includes('return new Response("Not found", { status: 404 })'));
 ok('cron test token requires minimum length', worker.includes('expected.length >= 24'));
+ok('cron test secret is read from server-side env', worker.includes('env.CRON_TEST_TOKEN') && !worker.includes('X-Expected-Token'));
 
 // Manifest
 const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'));
