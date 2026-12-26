@@ -313,7 +313,8 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     }
   }
   if (!rawItems.length) {
-    throw new Error(`Keine Meldungen aus ${FEEDS.length} Quellen erhalten (${feedErrors.length} Fehler)`);
+    console.warn(`[fetch-brief] Keine Meldungen aus ${FEEDS.length} Quellen erhalten (${feedErrors.length} Fehler) - bestehende Daten bleiben erhalten.`);
+    return { merged: previousList.map(normalizeExistingEntry), autoCount: 0, manualCount: manual.length, rejected: 0, dailySummaries: [], feedErrors, noNewItems: true };
   }
 
   // Deduplizieren und Relevanz bewerten – erst danach KI einsetzen.
@@ -442,13 +443,17 @@ async function main() {
     console.warn('[fetch-brief] WARNUNG: BRIEF_FORCE=1 ohne Workers-AI-Zugang – KI-Kurzfassungen werden durch Titel ersetzt.');
   }
 
-  const { merged, autoCount, manualCount, rejected, dailySummaries, feedErrors } = await buildBrief({ env: process.env });
+  const { merged, autoCount, manualCount, rejected, dailySummaries, feedErrors, noNewItems } = await buildBrief({ env: process.env });
 
-  await fs.mkdir(path.dirname(OUT_SRC), { recursive: true });
-  await fs.mkdir(path.dirname(OUT_DATA), { recursive: true });
-  const json = JSON.stringify(merged, null, 2) + '\n';
-  await fs.writeFile(OUT_SRC, json, 'utf8');
-  await fs.writeFile(OUT_DATA, json, 'utf8');
+  if (!noNewItems) {
+    await fs.mkdir(path.dirname(OUT_SRC), { recursive: true });
+    await fs.mkdir(path.dirname(OUT_DATA), { recursive: true });
+    const json = JSON.stringify(merged, null, 2) + '\n';
+    await fs.writeFile(OUT_SRC, json, 'utf8');
+    await fs.writeFile(OUT_DATA, json, 'utf8');
+  } else {
+    console.warn('[fetch-brief] Keine neuen Meldungen - bestehende brief.json bleibt unver?ndert.');
+  }
 
   if (dailySummaries.length) {
     for (const { date, summary } of dailySummaries) await writeDailySummary(date, summary);
@@ -457,7 +462,7 @@ async function main() {
   }
 
   // Deutliche Warnung, wenn trotz vorhandenem Key keine KI-Zusammenfassung entstand.
-  if (hasAi) {
+  if (hasAi && !noNewItems) {
     if (aiStats.failed > 0) {
       warnAiFailure(`Workers AI: ${aiStats.failed} von ${aiStats.calls} Aufrufen fehlgeschlagen (Modell ${AI_MODEL}). Erste Meldung: ${aiStats.firstError}`);
     } else if (!dailySummaries.some((d) => d.summary.ai)) {
@@ -467,18 +472,22 @@ async function main() {
     }
   }
 
-  // Tagesbasierte Ablage (data/brief/YYYY-MM-DD.json + index.json) und Kompatibilitätsdatei neu bauen.
-  // Fehler hier müssen den Lauf abbrechen: Sonst würden neue Meldungen ohne passende
+  // Tagesbasierte Ablage (data/brief/YYYY-MM-DD.json + index.json) und Kompatibilit?tsdatei neu bauen.
+  // Fehler hier m?ssen den Lauf abbrechen: Sonst w?rden neue Meldungen ohne passende
   // Tagesdateien/Index committed und der Deploy zeigte weiter den alten Briefstand.
   process.env.BRIEF_UPDATED_NOW = '1';
   const { execSync } = await import('node:child_process');
   execSync('node scripts/build-brief-storage.mjs', { cwd: ROOT, stdio: 'inherit' });
 
-  // build-brief-storage synchronisiert src/data/ -> data/ für alle geteilten Dateien.
+  // build-brief-storage synchronisiert src/data/ -> data/ f?r alle geteilten Dateien.
   console.log('[fetch-brief] Tagesdateien und Index aktualisiert.');
 
   if (feedErrors.length) console.warn(`[fetch-brief] ${feedErrors.length} Quelle(n) fehlgeschlagen: ${feedErrors.map((f) => f.url).join(', ')}`);
-  console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
+  if (noNewItems) {
+    console.log(`[fetch-brief] Keine neuen Meldungen; Tagesablage wurde trotzdem f?r den aktuellen Tag aktualisiert (${merged.length} bestehende Eintr?ge).`);
+  } else {
+    console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
+  }
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

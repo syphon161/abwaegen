@@ -117,6 +117,12 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     </section>
   )}
 
+  {day && items.length === 0 && (
+    <section class="content brief-today" aria-labelledby="brief-leer">
+      <p class="brief-gap muted">F?r diesen Tag liegen keine relevanten Meldungen vor.</p>
+    </section>
+  )}
+
   {earlier.length > 0 && (
     <section class="content brief-earlier" aria-labelledby="brief-frueher">
       <h2 id="brief-frueher">Frühere Tage</h2>
