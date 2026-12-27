@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-26T18:05:12.457Z",
+    "updatedAt": "2026-12-27T06:03:37.951Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -71,6 +71,23 @@
       ],
       "dropped": [],
       "text": "Die Bundesregierung plant Änderungen für die gesetzliche Krankenversicherung, die 2027 für Versicherte gelten sollen. Eine syrische Familie wurde von der Bundespolizei nach Damaskus abgeschoben. Im Irak verschärft sich der Konflikt um die Entwaffnung von Milizen, nachdem die Kataib Hisbollah die US-Botschaft bedroht hat. In Israel sind Proteste gegen die Regierung von Premier Eisenkot geplant, während Finnland einen Vorfall mit einem russischen Flugzeug meldet. Kurz nach dem Ende einer Waffenruhe griff Russland erneut Kiew mit Raketen an, und in Kuba wird ein möglicher Militärschlag diskutiert."
+    },
+    "2026-12-27": {
+      "date": "2026-12-27",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-27T06:03:37.945Z",
+      "sentences": [
+        "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten.",
+        "Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen.",
+        "Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten.",
+        "Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre.",
+        "Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+      ],
+      "dropped": [],
+      "text": "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten. Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen. Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
     }
   }
 }
