@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T06:03:37.951Z",
+    "updatedAt": "2026-12-27T12:03:37.773Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -78,16 +78,16 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-27T06:03:37.945Z",
+      "generatedAt": "2026-12-27T12:03:37.769Z",
       "sentences": [
-        "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten.",
-        "Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen.",
-        "Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten.",
+        "Der Gesundheitsminister Linnemann fordert schnellere Facharzttermine für Kassenpatienten.",
+        "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt.",
+        "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba.",
         "Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre.",
-        "Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+        "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic."
       ],
       "dropped": [],
-      "text": "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten. Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen. Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+      "text": "Der Gesundheitsminister Linnemann fordert schnellere Facharzttermine für Kassenpatienten. In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt. Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic."
     }
   }
 }

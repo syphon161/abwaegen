@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-27",
-    "count": 4,
+    "count": 6,
     "condensed": false
   },
   "summary": {
@@ -10,29 +10,53 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-27T06:03:37.945Z",
+    "generatedAt": "2026-12-27T12:03:37.769Z",
     "sentences": [
-      "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten.",
-      "Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen.",
-      "Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten.",
+      "Der Gesundheitsminister Linnemann fordert schnellere Facharzttermine für Kassenpatienten.",
+      "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt.",
+      "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba.",
       "Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre.",
-      "Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+      "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic."
     ],
     "dropped": [],
-    "text": "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten. Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen. Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+    "text": "Der Gesundheitsminister Linnemann fordert schnellere Facharzttermine für Kassenpatienten. In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt. Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic."
   },
   "top": {
-    "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
-    "title": "Erneut Proteste gegen Regierung in Israel",
-    "category": "regierung",
-    "what": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
+    "id": "auto-www-tagesschau-de-inland-innenpolitik-facharzt-termin-debatt",
+    "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+    "category": "termine",
+    "what": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge.",
     "source": {
-      "label": "Tagesschau – Ausland",
-      "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+      "label": "Tagesschau – Inland",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
       "date": "2026-12-27"
     }
   },
   "items": [
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-facharzt-termin-debatt",
+      "date": "2026-12-27",
+      "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+      "summary": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-27",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+          "date": "2026-12-27"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "termine",
+      "what": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge."
+    },
     {
       "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
       "date": "2026-12-27",
@@ -58,28 +82,29 @@
       "what": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen."
     },
     {
-      "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+      "id": "auto-www-tagesschau-de-ausland-amerika-kuba-usa-angriff-100-html",
       "date": "2026-12-27",
-      "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
-      "summary": "Nach dem Wahlsieg der Studentische Liste stehen die Zeichen in Serbien auf Reform. Nun wählt das Land auch einen neuen Staatspräsidenten.",
-      "status": "Quellenbasiert (Auszug)",
+      "title": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
+      "summary": "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die US-Regierung erhöhte den Druck auf das Land durch Drohungen. Die US-Demokraten äußerten Warnungen gegenüber dem Präsidenten.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-27",
       "sources": [
         {
           "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+          "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
           "date": "2026-12-27"
         }
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "meldung",
-      "what": "Nach dem Wahlsieg der Studentische Liste stehen die Zeichen in Serbien auf Reform. Nun wählt das Land auch einen neuen Staatspräsidenten."
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die US-Regierung erhöhte den Druck auf das Land durch Drohungen. Die US-Demokraten äußerten Warnungen gegenüber dem Präsidenten."
     },
     {
       "id": "auto-www-tagesschau-de-ausland-europa-osze-vorsitz-102-html",
@@ -106,9 +131,34 @@
       "what": "Ein Durchbruch kurz vor Jahresende: Die OSZE hat sich auf vier Staaten verständigt, die in den kommenden Jahren rotierend den Vorsitz der Organisation übernehmen. Die Einigung wäre fast am Streit über den Ukraine-Krieg gescheitert."
     },
     {
+      "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+      "date": "2026-12-27",
+      "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
+      "summary": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-27",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+          "date": "2026-12-27"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit."
+    },
+    {
       "id": "auto-www-tagesschau-de-ausland-asien-israel-hisbollah-libanon-110",
       "date": "2026-12-27",
-      "title": "Erstmals seit Monaten wieder israelischer Luftangriff nahe Beirut",
+      "title": "Hisbollah bestätigt Tod eines Kommandeurs durch Israel",
       "summary": "Der israelische Luftangriff fand nur wenige Kilometer südlich der libanesischen Hauptstadt Beirut statt. Dabei wurde der Stabsschef der Hisbollah-Miliz getötet.",
       "status": "Quellenbasiert (Auszug)",
       "lastChecked": "2026-12-27",

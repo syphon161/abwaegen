@@ -1,5 +1,29 @@
 [
   {
+    "id": "auto-www-tagesschau-de-inland-innenpolitik-facharzt-termin-debatt",
+    "date": "2026-12-27",
+    "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+    "summary": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge.",
+    "status": "Quellenbasiert (Auszug)",
+    "lastChecked": "2026-12-27",
+    "sources": [
+      {
+        "label": "Tagesschau – Inland",
+        "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+        "date": "2026-12-27"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch"
+    ],
+    "auto": true,
+    "aiDraft": false,
+    "aiMode": "excerpt",
+    "category": "termine",
+    "what": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge."
+  },
+  {
     "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
     "date": "2026-12-27",
     "title": "Erneut Proteste gegen Regierung in Israel",
@@ -24,28 +48,29 @@
     "what": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen."
   },
   {
-    "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+    "id": "auto-www-tagesschau-de-ausland-amerika-kuba-usa-angriff-100-html",
     "date": "2026-12-27",
-    "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
-    "summary": "Nach dem Wahlsieg der Studentische Liste stehen die Zeichen in Serbien auf Reform. Nun wählt das Land auch einen neuen Staatspräsidenten.",
-    "status": "Quellenbasiert (Auszug)",
+    "title": "Spekulationen über Militäreinsatz: US-Luftwaffe verlegt Tankflugzeuge nahe Kuba",
+    "summary": "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die US-Regierung erhöhte den Druck auf das Land durch Drohungen. Die US-Demokraten äußerten Warnungen gegenüber dem Präsidenten.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-27",
     "sources": [
       {
         "label": "Tagesschau – Ausland",
-        "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+        "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-angriff-100.html",
         "date": "2026-12-27"
       }
     ],
     "tags": [
       "tagesschau",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "meldung",
-    "what": "Nach dem Wahlsieg der Studentische Liste stehen die Zeichen in Serbien auf Reform. Nun wählt das Land auch einen neuen Staatspräsidenten."
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "regierung",
+    "what": "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die US-Regierung erhöhte den Druck auf das Land durch Drohungen. Die US-Demokraten äußerten Warnungen gegenüber dem Präsidenten."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-osze-vorsitz-102-html",
@@ -72,9 +97,34 @@
     "what": "Ein Durchbruch kurz vor Jahresende: Die OSZE hat sich auf vier Staaten verständigt, die in den kommenden Jahren rotierend den Vorsitz der Organisation übernehmen. Die Einigung wäre fast am Streit über den Ukraine-Krieg gescheitert."
   },
   {
+    "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+    "date": "2026-12-27",
+    "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
+    "summary": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-27",
+    "sources": [
+      {
+        "label": "Tagesschau – Ausland",
+        "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+        "date": "2026-12-27"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "meldung",
+    "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit."
+  },
+  {
     "id": "auto-www-tagesschau-de-ausland-asien-israel-hisbollah-libanon-110",
     "date": "2026-12-27",
-    "title": "Erstmals seit Monaten wieder israelischer Luftangriff nahe Beirut",
+    "title": "Hisbollah bestätigt Tod eines Kommandeurs durch Israel",
     "summary": "Der israelische Luftangriff fand nur wenige Kilometer südlich der libanesischen Hauptstadt Beirut statt. Dabei wurde der Stabsschef der Hisbollah-Miliz getötet.",
     "status": "Quellenbasiert (Auszug)",
     "lastChecked": "2026-12-27",
@@ -193,35 +243,10 @@
     "what": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt."
   },
   {
-    "id": "auto-www-tagesschau-de-ausland-europa-finnland-russland-luftraum-",
-    "date": "2026-12-26",
-    "title": "Finnland meldet Luftraumverletzung durch Russland",
-    "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium kündigt eine Untersuchung an.",
-    "status": "KI-Entwurf (quellenbasiert)",
-    "lastChecked": "2026-12-26",
-    "sources": [
-      {
-        "label": "Tagesschau – Ausland",
-        "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
-        "date": "2026-12-26"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch",
-      "KI-Entwurf"
-    ],
-    "auto": true,
-    "aiDraft": true,
-    "aiMode": "workers-ai-rest",
-    "category": "regierung",
-    "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium kündigt eine Untersuchung an."
-  },
-  {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-wildberger-ki-regulier",
     "date": "2026-12-26",
     "title": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
-    "summary": "Die USA und China entwickeln KI mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit von beiden Staaten. Er befürchtet, dass zu viel Regulierung den Anschluss verliert und Jobs gefährdet.",
+    "summary": "Die USA und China entwickeln Künstliche Intelligenz mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit dieser Länder. Er befürchtet, dass zu viel Regulierung den Anschluss in Europa gefährdet.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-26",
     "sources": [
@@ -240,7 +265,32 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die USA und China entwickeln KI mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit von beiden Staaten. Er befürchtet, dass zu viel Regulierung den Anschluss verliert und Jobs gefährdet."
+    "what": "Die USA und China entwickeln Künstliche Intelligenz mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit dieser Länder. Er befürchtet, dass zu viel Regulierung den Anschluss in Europa gefährdet."
+  },
+  {
+    "id": "auto-www-tagesschau-de-ausland-europa-finnland-russland-luftraum-",
+    "date": "2026-12-26",
+    "title": "Finnland meldet Luftraumverletzung durch Russland",
+    "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Die finnische Luftwaffe hat zuvor einen russischen Marschflugkörper abgeschossen. Das Außenministerium wird den Vorfall untersuchen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-26",
+    "sources": [
+      {
+        "label": "Tagesschau – Ausland",
+        "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+        "date": "2026-12-26"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "regierung",
+    "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Die finnische Luftwaffe hat zuvor einen russischen Marschflugkörper abgeschossen. Das Außenministerium wird den Vorfall untersuchen."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-nach-waffe",
@@ -318,7 +368,7 @@
     "id": "auto-www-tagesschau-de-ausland-amerika-usa-china-streit-gesetz-ki",
     "date": "2026-12-25",
     "title": "Trump will Gesetz zu KI-Chipexporten zustimmen - China droht mit Gegenmaßnahmen",
-    "summary": "US-Präsident Trump will ein Gesetz unterschreiben, das den Export von KI-Chips einschränkt. Er warnt vor negativen Folgen, unterzeichnet das Gesetz jedoch trotzdem. China droht mit Gegenmaßnahmen.",
+    "summary": "Der US-Präsident will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt. Er warnt vor negativen Folgen, unterschreibt das Gesetz aber trotzdem. China droht mit Gegenmaßnahmen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-25",
     "sources": [
@@ -337,7 +387,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "US-Präsident Trump will ein Gesetz unterschreiben, das den Export von KI-Chips einschränkt. Er warnt vor negativen Folgen, unterzeichnet das Gesetz jedoch trotzdem. China droht mit Gegenmaßnahmen."
+    "what": "Der US-Präsident will ein Gesetz unterzeichnen, das den Export von KI-Chips einschränkt. Er warnt vor negativen Folgen, unterschreibt das Gesetz aber trotzdem. China droht mit Gegenmaßnahmen."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-russland-ukraine-waffenruhe-116-ht",
@@ -367,7 +417,7 @@
     "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe",
     "date": "2026-12-25",
     "title": "Weihnachts-Waffenruhe im Ukraine-Krieg offiziell zu Ende",
-    "summary": "Die befristete Waffenruhe im Ukraine-Krieg ist ausgelaufen. Die Pause brachte dem Hinterland der Ukraine Ruhe. Viele erlebten ein Weihnachtsfest ohne Luftangriffe.",
+    "summary": "Die befristete Waffenruhe im Ukraine-Krieg ist ausgelaufen. Die Pause brachte dem ukrainischen Hinterland Ruhe. Viele erlebten Weihnachten ohne Angst vor Luftangriffen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-25",
     "sources": [
@@ -386,13 +436,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Die befristete Waffenruhe im Ukraine-Krieg ist ausgelaufen. Die Pause brachte dem Hinterland der Ukraine Ruhe. Viele erlebten ein Weihnachtsfest ohne Luftangriffe."
+    "what": "Die befristete Waffenruhe im Ukraine-Krieg ist ausgelaufen. Die Pause brachte dem ukrainischen Hinterland Ruhe. Viele erlebten Weihnachten ohne Angst vor Luftangriffen."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-eu-wahlen-2027-100-html",
     "date": "2026-12-25",
     "title": "EU: Sorgenvoller Blick auf viele Wahlen",
-    "summary": "In Frankreich, Italien und Polen finden 2027 Wahlen statt. Die EU bereitet sich auf mögliche Stimmen für EU-kritische Parteien vor. Die Wahlen werden in Brüssel mit Sorge betrachtet.",
+    "summary": "In Frankreich, Italien und Polen finden 2027 Wahlen statt. In Brüssel wird erwartet, dass EU-kritische Stimmen in den Wahlen stark werden. Die Situation wird als sorgenvoll betrachtet.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-25",
     "sources": [
@@ -411,7 +461,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "In Frankreich, Italien und Polen finden 2027 Wahlen statt. Die EU bereitet sich auf mögliche Stimmen für EU-kritische Parteien vor. Die Wahlen werden in Brüssel mit Sorge betrachtet."
+    "what": "In Frankreich, Italien und Polen finden 2027 Wahlen statt. In Brüssel wird erwartet, dass EU-kritische Stimmen in den Wahlen stark werden. Die Situation wird als sorgenvoll betrachtet."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-finnland-marschflugkoerper-",
@@ -564,7 +614,7 @@
     "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-waffenruhe-7c4d9579",
     "date": "2026-12-24",
     "title": "EU-Staatschefs fordern Verlängerung der Waffenruhe in der Ukraine",
-    "summary": "EU-Staatschefs fordern eine Verlängerung der Waffenruhe in der Ukraine. Mehrere Regierungschefs halten die aktuelle zweitägige Pause für zu kurz. Sie wünschen eine mindestens zweiwöchige Unterbrechung der Kämpfe.",
+    "summary": "EU-Staatschefs fordern eine Verlängerung der Waffenruhe in der Ukraine. Mehrere Regierungschefs halten die derzeitige zweitägige Pause für zu kurz. Sie wünschen eine Aussetzung der Kämpfe für mindestens zwei Wochen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-24",
     "sources": [
@@ -583,7 +633,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "EU-Staatschefs fordern eine Verlängerung der Waffenruhe in der Ukraine. Mehrere Regierungschefs halten die aktuelle zweitägige Pause für zu kurz. Sie wünschen eine mindestens zweiwöchige Unterbrechung der Kämpfe."
+    "what": "EU-Staatschefs fordern eine Verlängerung der Waffenruhe in der Ukraine. Mehrere Regierungschefs halten die derzeitige zweitägige Pause für zu kurz. Sie wünschen eine Aussetzung der Kämpfe für mindestens zwei Wochen."
   },
   {
     "id": "auto-www-tagesschau-de-ausland-europa-niederlande-meta-glasses-10",
@@ -736,7 +786,7 @@
     "id": "auto-www-tagesschau-de-ausland-europa-eu-wiederaufbaufond-ungarn-",
     "date": "2026-12-23",
     "title": "Ungarn erhält neun Milliarden Euro eingefrorene EU-Gelder",
-    "summary": "Ungarn erhält rund neun Milliarden Euro aus Brüssel. Die Gelder waren zuvor eingefroren worden. Ein Teil davon wird jedoch weiterhin zurückgehalten.",
+    "summary": "Ungarn erhält rund neun Milliarden Euro aus Brüssel. Die Zahlung erfolgt nach einem Regierungswechsel. Ein Teil der Gelder wird von der Kommission weiterhin zurückgehalten.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
@@ -755,13 +805,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Ungarn erhält rund neun Milliarden Euro aus Brüssel. Die Gelder waren zuvor eingefroren worden. Ein Teil davon wird jedoch weiterhin zurückgehalten."
+    "what": "Ungarn erhält rund neun Milliarden Euro aus Brüssel. Die Zahlung erfolgt nach einem Regierungswechsel. Ein Teil der Gelder wird von der Kommission weiterhin zurückgehalten."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-abschaffung-bonpfli",
     "date": "2026-12-23",
     "title": "Digitale Belege statt Papierbons",
-    "summary": "Die Pflicht zur Ausgabe von Kassenbelegen aus Papier soll ab 2028 entfallen. Stattdessen sollen Belege digital bereitgestellt werden. Die Bundesregierung plant weitere Maßnahmen gegen Steuerhinterziehung.",
+    "summary": "Ab 2028 entfällt die Pflicht zur Ausgabe von Kassenbelegen aus Papier. Stattdessen sollen die Belege digital bereitgestellt werden. Die Bundesregierung plant weitere Maßnahmen gegen Steuerhinterziehung.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
@@ -780,13 +830,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die Pflicht zur Ausgabe von Kassenbelegen aus Papier soll ab 2028 entfallen. Stattdessen sollen Belege digital bereitgestellt werden. Die Bundesregierung plant weitere Maßnahmen gegen Steuerhinterziehung."
+    "what": "Ab 2028 entfällt die Pflicht zur Ausgabe von Kassenbelegen aus Papier. Stattdessen sollen die Belege digital bereitgestellt werden. Die Bundesregierung plant weitere Maßnahmen gegen Steuerhinterziehung."
   },
   {
     "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247170",
     "date": "2026-12-23",
     "title": "Finanzierungsmöglichkeiten für Startups und Scaleups",
-    "summary": "Die Bundesregierung weist darauf hin, dass Finanzierungsmöglichkeiten für Startups und Scaleups in Deutschland ausbaufähig sind. Die AfD hatte nachgefragt. Die Antwort bezieht sich auf den internationalen Vergleich.",
+    "summary": "Die Bundesregierung antwortet der AfD auf die Finanzierungssituation für Startups und Scaleups in Deutschland. Die Entwicklung sei im internationalen Vergleich positiv, könne aber laut der Antwort weiter ausgebaut werden.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-23",
     "sources": [
@@ -805,7 +855,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die Bundesregierung weist darauf hin, dass Finanzierungsmöglichkeiten für Startups und Scaleups in Deutschland ausbaufähig sind. Die AfD hatte nachgefragt. Die Antwort bezieht sich auf den internationalen Vergleich."
+    "what": "Die Bundesregierung antwortet der AfD auf die Finanzierungssituation für Startups und Scaleups in Deutschland. Die Entwicklung sei im internationalen Vergleich positiv, könne aber laut der Antwort weiter ausgebaut werden."
   },
   {
     "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247160",
@@ -885,7 +935,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m",
     "date": "2026-12-22",
     "title": "Absage an Bund-Länder-Gruppe: Ist ein AfD-Verbotsantrag jetzt vom Tisch?",
-    "summary": "Die Bundesregierung lehnt die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Kanzler Merz und Innenminister Dobrindt widersprechen dem Vorhaben. Die Rolle der Länder und die Verlässlichkeit der bisherigen Erkenntnisse sind noch offen.",
+    "summary": "Die Bundesregierung lehnt die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Kanzler Merz und Innenminister Dobrindt widersprechen dem Vorhaben. Die Rolle der Länder und die Belastbarkeit der Erkenntnisse sind noch unklar.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
@@ -904,7 +954,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die Bundesregierung lehnt die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Kanzler Merz und Innenminister Dobrindt widersprechen dem Vorhaben. Die Rolle der Länder und die Verlässlichkeit der bisherigen Erkenntnisse sind noch offen."
+    "what": "Die Bundesregierung lehnt die Einsetzung einer Bund-Länder-Arbeitsgruppe zur AfD ab. Kanzler Merz und Innenminister Dobrindt widersprechen dem Vorhaben. Die Rolle der Länder und die Belastbarkeit der Erkenntnisse sind noch unklar."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-ausbau-stromnetze-2",
@@ -958,7 +1008,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-m-be679a9e",
     "date": "2026-12-22",
     "title": "Absage an Prüfung von AfD-Verbotsverfahren: Kritik an Kanzler Merz",
-    "summary": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Ringen um das Verfahren geht weiter.",
+    "summary": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Verfahren wird fortgesetzt.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
@@ -977,7 +1027,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Ringen um das Verfahren geht weiter."
+    "what": "Bundeskanzler Merz lehnt die Prüfung eines AfD-Verbotsverfahrens ab. Mehrere Parteien äußern Kritik an dieser Entscheidung. Das Verfahren wird fortgesetzt."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-r",
@@ -1007,7 +1057,7 @@
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-deutschlandticket-2",
     "date": "2026-12-22",
     "title": "Ein Ticket für ganz Deutschland",
-    "summary": "Das Deutschlandticket ist digital, bundesweit gültig und monatlich kündbar. Damit ist der öffentliche Nahverkehr in Deutschland nutzbar. Die Nutzung erfolgt unabhängig von Bundesland, Verkehrsverbund oder Tarifgebiet.",
+    "summary": "Das Deutschlandticket ist digital, bundesweit gültig und monatlich kündbar. Damit können Nutzer den öffentlichen Nahverkehr in ganz Deutschland nutzen. Die Nutzung erfolgt unabhängig von Bundesland, Verkehrsverbund oder Tarifgebiet.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
@@ -1026,7 +1076,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Das Deutschlandticket ist digital, bundesweit gültig und monatlich kündbar. Damit ist der öffentliche Nahverkehr in Deutschland nutzbar. Die Nutzung erfolgt unabhängig von Bundesland, Verkehrsverbund oder Tarifgebiet."
+    "what": "Das Deutschlandticket ist digital, bundesweit gültig und monatlich kündbar. Damit können Nutzer den öffentlichen Nahverkehr in ganz Deutschland nutzen. Die Nutzung erfolgt unabhängig von Bundesland, Verkehrsverbund oder Tarifgebiet."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bezugsdauer-kurzarb",
@@ -1081,7 +1131,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-bundesregierung-ar",
     "date": "2026-12-21",
     "title": "Prüfung von AfD-Verbot: Dobrindt bremst Länderinitiative aus - und jetzt?",
-    "summary": "Der Bundesrat will eine Arbeitsgruppe zur Prüfung eines Verbotsverfahrens gegen die AfD einrichten. Innenminister Dobrindt hält dieses Vorgehen für wenig sinnvoll. Mehrere Länder drängen auf ein abgestimmtes Vorgehen.",
+    "summary": "Der Bundesrat will eine Arbeitsgruppe zur Prüfung der Erfolgsaussichten eines Verbotsverfahrens gegen die AfD einrichten. Innenminister Dobrindt hält dieses Vorgehen für wenig sinnvoll. Mehrere Länder drängen jedoch auf ein abgestimmtes Vorgehen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
@@ -1100,7 +1150,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Der Bundesrat will eine Arbeitsgruppe zur Prüfung eines Verbotsverfahrens gegen die AfD einrichten. Innenminister Dobrindt hält dieses Vorgehen für wenig sinnvoll. Mehrere Länder drängen auf ein abgestimmtes Vorgehen."
+    "what": "Der Bundesrat will eine Arbeitsgruppe zur Prüfung der Erfolgsaussichten eines Verbotsverfahrens gegen die AfD einrichten. Innenminister Dobrindt hält dieses Vorgehen für wenig sinnvoll. Mehrere Länder drängen jedoch auf ein abgestimmtes Vorgehen."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-kabinett-arbeitsver",
@@ -1131,7 +1181,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-pruefung-afd-verbot-de",
     "date": "2026-12-21",
     "title": "SPD für Kompromisslösung bei AfD-Verbotsprüfung",
-    "summary": "Die SPD lehnt die Ablehnung einer Bund-Länder-Arbeitsgruppe durch Innenminister Dobrindt ab. Die Partei schlägt nun eine Kompromisslösung vor. Das Verfahren zur Prüfung eines Verbots der AfD soll dadurch vorangebracht werden.",
+    "summary": "Die SPD lehnt die Ablehnung einer Bund-Länder-Arbeitsgruppe durch den Innenminister ab. Die Partei hält die Einsetzung der Arbeitsgruppe für notwendig. Nun wird eine Kompromisslösung vorgeschlagen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
@@ -1150,38 +1200,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die SPD lehnt die Ablehnung einer Bund-Länder-Arbeitsgruppe durch Innenminister Dobrindt ab. Die Partei schlägt nun eine Kompromisslösung vor. Das Verfahren zur Prüfung eines Verbots der AfD soll dadurch vorangebracht werden."
-  },
-  {
-    "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-42-html",
-    "date": "2026-12-21",
-    "title": "18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung der Fahrschulausbildung mit Maßgaben zu",
-    "summary": "Der Bundesrat stimmt der Modernisierung der Fahrschulausbildung zu. Die Entscheidung erfolgt unter bestimmten Auflagen. Die Reform betrifft die Ausbildung von Fahrschülern.",
-    "status": "KI-Entwurf (quellenbasiert)",
-    "lastChecked": "2026-12-21",
-    "sources": [
-      {
-        "label": "Bundesrat – Plenum kompakt",
-        "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/42.html#top-42",
-        "date": "2026-12-21"
-      }
-    ],
-    "tags": [
-      "Bundesrat",
-      "Automatisch",
-      "KI-Entwurf"
-    ],
-    "auto": true,
-    "aiDraft": true,
-    "aiMode": "workers-ai-rest",
-    "category": "meldung",
-    "what": "Der Bundesrat stimmt der Modernisierung der Fahrschulausbildung zu. Die Entscheidung erfolgt unter bestimmten Auflagen. Die Reform betrifft die Ausbildung von Fahrschülern."
+    "what": "Die SPD lehnt die Ablehnung einer Bund-Länder-Arbeitsgruppe durch den Innenminister ab. Die Partei hält die Einsetzung der Arbeitsgruppe für notwendig. Nun wird eine Kompromisslösung vorgeschlagen."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-steuerreform-bundesreg",
     "date": "2026-12-21",
     "title": "Schwarz-rote Koalition: Warum die Steuerreform nicht vor Weihnachten kommt",
-    "summary": "Die schwarz-rote Koalition hält bei der Einkommensteuerreform den Zeitplan nicht ein. Ein Paket, das für beide Parteien akzeptabel ist, wird nicht fertiggestellt. Die Situation erinnert an die Verzögerungen bei der Rente.",
+    "summary": "Die schwarz-rote Koalition hält bei der Einkommensteuerreform den Zeitplan nicht ein. Ein Paket, das für beide Parteien akzeptabel ist, wird nicht fertiggestellt. Beobachter vergleichen die Situation mit der Rente.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
@@ -1200,13 +1225,38 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Die schwarz-rote Koalition hält bei der Einkommensteuerreform den Zeitplan nicht ein. Ein Paket, das für beide Parteien akzeptabel ist, wird nicht fertiggestellt. Die Situation erinnert an die Verzögerungen bei der Rente."
+    "what": "Die schwarz-rote Koalition hält bei der Einkommensteuerreform den Zeitplan nicht ein. Ein Paket, das für beide Parteien akzeptabel ist, wird nicht fertiggestellt. Beobachter vergleichen die Situation mit der Rente."
+  },
+  {
+    "id": "auto-www-tagesschau-de-inland-gesellschaft-pflegeheim-kosten-anst",
+    "date": "2026-12-21",
+    "title": "Kosten für Pflegeheime deutlich gestiegen",
+    "summary": "Die Kosten für Pflegeheime sind gestiegen. Rund 800.000 Menschen leben in solchen Einrichtungen. Die Pflegeversicherung übernimmt nur einen Teil der Kosten, der Rest wird selbst getragen.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-21",
+    "sources": [
+      {
+        "label": "Tagesschau – Inland",
+        "url": "https://www.tagesschau.de/inland/gesellschaft/pflegeheim-kosten-anstieg-100.html",
+        "date": "2026-12-21"
+      }
+    ],
+    "tags": [
+      "tagesschau",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "meldung",
+    "what": "Die Kosten für Pflegeheime sind gestiegen. Rund 800.000 Menschen leben in solchen Einrichtungen. Die Pflegeversicherung übernimmt nur einen Teil der Kosten, der Rest wird selbst getragen."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-unterstuetzung-isra",
     "date": "2026-12-21",
     "title": "Deutschland steht in tiefer Freundschaft an der Seite Israels",
-    "summary": "Deutschland betont seine Verbundenheit mit Israel. Der Waffenstillstand in Gaza hält sich. Die zweite Phase des Friedensplans soll nun umgesetzt werden.",
+    "summary": "Deutschland betont die enge Freundschaft zu Israel. Der Waffenstillstand in Gaza hält stabil. Die zweite Phase des Friedensplans soll nun umgesetzt werden.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
@@ -1225,13 +1275,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Deutschland betont seine Verbundenheit mit Israel. Der Waffenstillstand in Gaza hält sich. Die zweite Phase des Friedensplans soll nun umgesetzt werden."
+    "what": "Deutschland betont die enge Freundschaft zu Israel. Der Waffenstillstand in Gaza hält stabil. Die zweite Phase des Friedensplans soll nun umgesetzt werden."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-d",
     "date": "2026-12-20",
     "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
-    "summary": "Der Bundesrat hat eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gebildet. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation.",
+    "summary": "Bundesinnenminister Dobrindt bremst die Einrichtung einer Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens ab. Ministerpräsident Özdemir hält den Konflikt für lösbar und ruft auf Kooperation. Ministerpräsident Wüst fordert ebenfalls einen Kompromiss.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-20",
     "sources": [
@@ -1250,13 +1300,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Der Bundesrat hat eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gebildet. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation."
+    "what": "Bundesinnenminister Dobrindt bremst die Einrichtung einer Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens ab. Ministerpräsident Özdemir hält den Konflikt für lösbar und ruft auf Kooperation. Ministerpräsident Wüst fordert ebenfalls einen Kompromiss."
   },
   {
     "id": "auto-www-tagesschau-de-inland-gesellschaft-bahn-bilger-ticketschr",
     "date": "2026-12-20",
     "title": "Pläne des Verkehrsministers zur Ticketschranke für die Bahn",
-    "summary": "Der Verkehrsminister prüft die Einführung von Ticketschranken. In anderen Ländern ist der Zugang zum Bahnsteig bereits mit Fahrkarte möglich. In Deutschland erfolgt die Kontrolle bisher meist erst im Zug.",
+    "summary": "Der Verkehrsminister prüft die Einführung von Ticketschranken. In anderen Ländern ist der Zugang zum Bahnsteig bereits an eine Fahrkarte gebunden. In Deutschland erfolgt die Kontrolle bisher meist erst im Zug.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-20",
     "sources": [
@@ -1275,7 +1325,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Der Verkehrsminister prüft die Einführung von Ticketschranken. In anderen Ländern ist der Zugang zum Bahnsteig bereits mit Fahrkarte möglich. In Deutschland erfolgt die Kontrolle bisher meist erst im Zug."
+    "what": "Der Verkehrsminister prüft die Einführung von Ticketschranken. In anderen Ländern ist der Zugang zum Bahnsteig bereits an eine Fahrkarte gebunden. In Deutschland erfolgt die Kontrolle bisher meist erst im Zug."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-juden-antisemitism",
@@ -1302,35 +1352,10 @@
     "what": "Die AfD wirbt damit, jüdisches Leben in Deutschland zu schützen. Kann eine Partei, der Rechtsextremismus und antisemitische Rhetorik vorgeworfen werden, \"Schutzmacht\" für Juden in Deutschland sein?"
   },
   {
-    "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-spitze-personal-10",
-    "date": "2026-12-19",
-    "title": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
-    "summary": "Die SPD soll eine neue Führung mit Schwesig und Heil erhalten. Hinter dieser Doppelspitze stehen künftig andere Personen. Ein Personalpaket wurde zusammengestellt.",
-    "status": "KI-Entwurf (quellenbasiert)",
-    "lastChecked": "2026-12-19",
-    "sources": [
-      {
-        "label": "Tagesschau – Inland",
-        "url": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
-        "date": "2026-12-19"
-      }
-    ],
-    "tags": [
-      "tagesschau",
-      "Automatisch",
-      "KI-Entwurf"
-    ],
-    "auto": true,
-    "aiDraft": true,
-    "aiMode": "workers-ai-rest",
-    "category": "meldung",
-    "what": "Die SPD soll eine neue Führung mit Schwesig und Heil erhalten. Hinter dieser Doppelspitze stehen künftig andere Personen. Ein Personalpaket wurde zusammengestellt."
-  },
-  {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
     "date": "2026-12-18",
     "title": "Bundestag beschließt Stärkung von Medizinregistern",
-    "summary": "Der Bundestag hat am 18. Dezember 2026 den Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Anträge der AfD-Fraktion zur Einrichtung eines Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
+    "summary": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Die AfD-Fraktion lehnte Anträge zur Einrichtung eines nationalen Mortalitätsregisters sowie zur Offenlegung von Studienrohdaten ab.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
@@ -1349,13 +1374,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am 18. Dezember 2026 den Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Anträge der AfD-Fraktion zur Einrichtung eines Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt."
+    "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Die AfD-Fraktion lehnte Anträge zur Einrichtung eines nationalen Mortalitätsregisters sowie zur Offenlegung von Studienrohdaten ab."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-ip-adress",
     "date": "2026-12-18",
     "title": "Einführung einer IP-Adressspeicherung beschlossen",
-    "summary": "Der Bundestag verabschiedete ein Gesetz, das Internetanbieter verpflichtet, IP-Adressen und Anschlussinhaber für drei Monate zu speichern. Die Koalitionsfraktionen stimmten dem Gesetzentwurf gegen die Stimmen der Opposition zu. Die Bundesregierung begründet die Maßnahme mit der Verfolgung von Straftaten, während Kritiker von einer unangemessenen Überwachung sprechen.",
+    "summary": "Der Bundestag verabschiedete ein Gesetz, das Internetanbieter verpflichtet, IP-Adressen und Inhabernamen für drei Monate zu speichern. Die Koalitionsfraktionen stimmten dem Gesetzentwurf gegen die Stimmen der Opposition zu. Die Bundesregierung begründet die Maßnahme mit der Verfolgung von Verbrechen, während Kritiker eine unangemessene Überwachung sehen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
@@ -1374,19 +1399,19 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag verabschiedete ein Gesetz, das Internetanbieter verpflichtet, IP-Adressen und Anschlussinhaber für drei Monate zu speichern. Die Koalitionsfraktionen stimmten dem Gesetzentwurf gegen die Stimmen der Opposition zu. Die Bundesregierung begründet die Maßnahme mit der Verfolgung von Straftaten, während Kritiker von einer unangemessenen Überwachung sprechen."
+    "what": "Der Bundestag verabschiedete ein Gesetz, das Internetanbieter verpflichtet, IP-Adressen und Inhabernamen für drei Monate zu speichern. Die Koalitionsfraktionen stimmten dem Gesetzentwurf gegen die Stimmen der Opposition zu. Die Bundesregierung begründet die Maßnahme mit der Verfolgung von Verbrechen, während Kritiker eine unangemessene Überwachung sehen."
   },
   {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-boeller-1",
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-regelalte",
     "date": "2026-12-18",
-    "title": "Anträge für einen Silvester-Böllerstopp beraten",
-    "summary": "Der Bundestag beriet am 18. Dezember 2026 Anträge der Grünen und der Linken auf einen Böllerverbot. Der Antrag der Grünen wurde an den Innenausschuss überwiesen, der Antrag der Linken wurde abgelehnt. Die Grünen fordern eine Änderung der Verordnung zum Sprengstoffgesetz, um das Abbrennen von Feuerwerk ganzjährig zu verbieten.",
+    "title": "Oppositionsanträge zur Rentenpolitik abgelehnt",
+    "summary": "Der Bundestag hat am 18. Dezember 2026 Anträge der Opposition zur Rentenpolitik abgelehnt. Die Fraktionen Die Linke und Bündnis 90/Die Grünen hatten Initiativen zur Regelaltersgrenze, zur Abschlagsfreien Rente sowie zur Altersteilzeit eingebracht. Die Abstimmungen verliefen einstimmig gegen die Vorschläge der Opposition.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
       {
         "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-boeller-1245330",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
         "date": "2026-12-18"
       }
     ],
@@ -1399,7 +1424,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag beriet am 18. Dezember 2026 Anträge der Grünen und der Linken auf einen Böllerverbot. Der Antrag der Grünen wurde an den Innenausschuss überwiesen, der Antrag der Linken wurde abgelehnt. Die Grünen fordern eine Änderung der Verordnung zum Sprengstoffgesetz, um das Abbrennen von Feuerwerk ganzjährig zu verbieten."
+    "what": "Der Bundestag hat am 18. Dezember 2026 Anträge der Opposition zur Rentenpolitik abgelehnt. Die Fraktionen Die Linke und Bündnis 90/Die Grünen hatten Initiativen zur Regelaltersgrenze, zur Abschlagsfreien Rente sowie zur Altersteilzeit eingebracht. Die Abstimmungen verliefen einstimmig gegen die Vorschläge der Opposition."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-opferbeau",
@@ -1476,16 +1501,16 @@
     "what": "Der Bundesrat hat Maßnahmen beschlossen, um Unternehmen und Verwaltung im Agrarbereich von Bürokratie zu entlasten. Die Abläufe sollen optimiert und die Rechtsklarheit verbessert werden. Zudem werden bestimmte Meldepflichten abgeschafft."
   },
   {
-    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-regelalte",
+    "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-boeller-1",
     "date": "2026-12-18",
-    "title": "Oppositionsanträge zur Rentenpolitik abgelehnt",
-    "summary": "Der Bundestag hat am 18. Dezember 2026 Anträge der Opposition zur Rentenpolitik abgelehnt. Es handelte sich um Initiativen von Die Linke und Bündnis 90/Die Grünen, darunter Forderungen nach einer Erhöhung der Regelaltersgrenze und der Abschaffung von Abschlägen. Die Abstimmungen verliefen einstimmig gegen die Vorschläge der Fraktionen.",
+    "title": "Anträge für einen Silvester-Böllerstopp beraten",
+    "summary": "Der Bundestag beriet am 18. Dezember 2026 Anträge der Grünen und der Linken auf ein Böllerverbot. Der Antrag der Grünen wurde an den Innenausschuss überwiesen, während der Antrag der Linken abgelehnt wurde. Die Grünen fordern eine bundesweite Aufhebung der Ausnahmeregelung für Feuerwerkskörper der Kategorie F2.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
       {
         "label": "Deutscher Bundestag – Aktuelle Themen",
-        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-regelaltersgrenze-1244656",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-boeller-1245330",
         "date": "2026-12-18"
       }
     ],
@@ -1498,13 +1523,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Bundestag hat am 18. Dezember 2026 Anträge der Opposition zur Rentenpolitik abgelehnt. Es handelte sich um Initiativen von Die Linke und Bündnis 90/Die Grünen, darunter Forderungen nach einer Erhöhung der Regelaltersgrenze und der Abschaffung von Abschlägen. Die Abstimmungen verliefen einstimmig gegen die Vorschläge der Fraktionen."
+    "what": "Der Bundestag beriet am 18. Dezember 2026 Anträge der Grünen und der Linken auf ein Böllerverbot. Der Antrag der Grünen wurde an den Innenausschuss überwiesen, während der Antrag der Linken abgelehnt wurde. Die Grünen fordern eine bundesweite Aufhebung der Ausnahmeregelung für Feuerwerkskörper der Kategorie F2."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-aktuelle-",
     "date": "2026-12-18",
     "title": "Fraktionen äußern sich zu hohen Lebenshaltungskosten vor den Feiertagen",
-    "summary": "Im Bundestag fand eine Aktuelle Stunde zum Thema „Bezahlbare Festtage“ statt. Die Fraktionen diskutierten über Lebenshaltungskosten und die Auswirkungen des Heizungsgesetzes. Janine Wissler forderte die Abschöpfung von Krisengewinnen der Energiekonzerne.",
+    "summary": "Im Bundestag fand eine Aktuelle Stunde zum Thema „Bezahlbare Festtage“ statt. Die Fraktionen diskutierten über Lebenshaltungskosten, Steuerreformen und das Heizungsgesetz. Janine Wissler forderte die Abschöpfung von Krisengewinnen der Energiekonzerne.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-18",
     "sources": [
@@ -1523,7 +1548,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Im Bundestag fand eine Aktuelle Stunde zum Thema „Bezahlbare Festtage“ statt. Die Fraktionen diskutierten über Lebenshaltungskosten und die Auswirkungen des Heizungsgesetzes. Janine Wissler forderte die Abschöpfung von Krisengewinnen der Energiekonzerne."
+    "what": "Im Bundestag fand eine Aktuelle Stunde zum Thema „Bezahlbare Festtage“ statt. Die Fraktionen diskutierten über Lebenshaltungskosten, Steuerreformen und das Heizungsgesetz. Janine Wissler forderte die Abschöpfung von Krisengewinnen der Energiekonzerne."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
@@ -1549,29 +1574,5 @@
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
     "what": "Der Bundestag hat den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den Abfallhandel verschärfen und elektronische Verfahren einführen. Der Bundesrat hatte Forderungen gestellt, die die Bundesregierung weitgehend ablehnte."
-  },
-  {
-    "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
-    "date": "2026-12-17",
-    "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
-    "summary": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
-    "status": "Ohne KI – nur Titel",
-    "lastChecked": "2026-12-17",
-    "sources": [
-      {
-        "label": "Bundesrat – Plenum kompakt",
-        "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
-        "date": "2026-12-17"
-      }
-    ],
-    "tags": [
-      "Bundesrat",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "title-only",
-    "category": "gesetz",
-    "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg"
   }
 ]
