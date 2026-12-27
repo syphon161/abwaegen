@@ -4,6 +4,10 @@ import {
 
   parseRss,
 
+  berlinDate,
+
+  filterFutureItems,
+
   stripHibResourcePrefix,
 
   canonicalUrl,
@@ -105,6 +109,18 @@ eq('parseRss: Link', parsed[0].link, 'https://example.org/a?utm_source=x');
 eq('parseRss: Kategorie', parsed[0].categories[0], 'Parlament');
 
 eq('parseRss: Datum', parsed[0].date, '2026-12-23');
+
+eq('berlinDate: 22:59 UTC ist in Deutschland noch der Vortag', berlinDate('2026-12-27T22:59:59Z'), '2026-12-27');
+
+eq('berlinDate: 23:00 UTC ist in Deutschland schon der Folgetag', berlinDate('2026-12-27T23:00:00Z'), '2026-12-28');
+
+const tzParsed = parseRss('<?xml version="1.0"?><rss version="2.0"><channel><item><title>Nachtrag</title><link>https://example.org/tz</link><description>Text.</description><pubDate>Sun, 27 Dec 2026 23:30:00 GMT</pubDate></item></channel></rss>');
+
+eq('parseRss: GMT-Zeitstempel wird dem deutschen Kalendertag zugeordnet', tzParsed[0].date, '2026-12-28');
+
+eq('filterFutureItems: verwirft Datum nach heute', filterFutureItems([{ date: '2026-12-28' }, { date: '2026-12-27' }], '2026-12-27').length, 1);
+
+ok('filterFutureItems: übernimmt den heutigen Tag', filterFutureItems([{ date: '2026-12-27' }], '2026-12-27').length === 1);
 
 
 
@@ -561,6 +577,24 @@ try {
   const fetched = await fetchFeed({ url: 'https://example.org/feed.xml', institution: 'bundestag', sourceLabel: 'Test', tag: 'Test' });
 
   ok('fetchFeed: vorübergehender Fehler wird wiederholt', feedCalls === 3 && fetched.items.length === 1);
+
+} finally {
+
+  globalThis.fetch = realFetch;
+
+}
+
+globalThis.fetch = async () => new Response('<?xml version="1.0"?><rss version="2.0"><channel><item><title>Vorschau</title><link>https://example.org/vorschau</link><description>Der Bundestag berät morgen.</description><pubDate>Mon, 28 Dec 2026 09:58:07 GMT</pubDate></item></channel></rss>', { status: 200 });
+
+try {
+
+  const fetchedFuture = await fetchFeed({ url: 'https://example.org/feed.xml', institution: 'bundestag', sourceLabel: 'Test', tag: 'Test' }, { today: '2026-12-27' });
+
+  ok('fetchFeed: Meldung mit Datum nach heute (deutsche Ortszeit) wird verworfen', fetchedFuture.items.length === 0);
+
+  const fetchedToday = await fetchFeed({ url: 'https://example.org/feed.xml', institution: 'bundestag', sourceLabel: 'Test', tag: 'Test' }, { today: '2026-12-28' });
+
+  ok('fetchFeed: Meldung am heutigen Tag bleibt erhalten', fetchedToday.items.length === 1);
 
 } finally {
 
