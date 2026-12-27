@@ -131,35 +131,10 @@
       "what": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt."
     },
     {
-      "id": "auto-www-tagesschau-de-inland-innenpolitik-wildberger-ki-regulier",
-      "date": "2026-12-26",
-      "title": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
-      "summary": "Die USA und China entwickeln Künstliche Intelligenz mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit dieser Länder. Er befürchtet, dass zu viel Regulierung den Anschluss in Europa gefährdet.",
-      "status": "KI-Entwurf (quellenbasiert)",
-      "lastChecked": "2026-12-26",
-      "sources": [
-        {
-          "label": "Tagesschau – Inland",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
-          "date": "2026-12-26"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch",
-        "KI-Entwurf"
-      ],
-      "auto": true,
-      "aiDraft": true,
-      "aiMode": "workers-ai-rest",
-      "category": "regierung",
-      "what": "Die USA und China entwickeln Künstliche Intelligenz mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit dieser Länder. Er befürchtet, dass zu viel Regulierung den Anschluss in Europa gefährdet."
-    },
-    {
       "id": "auto-www-tagesschau-de-ausland-europa-finnland-russland-luftraum-",
       "date": "2026-12-26",
       "title": "Finnland meldet Luftraumverletzung durch Russland",
-      "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Die finnische Luftwaffe hat zuvor einen russischen Marschflugkörper abgeschossen. Das Außenministerium wird den Vorfall untersuchen.",
+      "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium leitet eine Untersuchung ein.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-26",
       "sources": [
@@ -178,7 +153,32 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "regierung",
-      "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Die finnische Luftwaffe hat zuvor einen russischen Marschflugkörper abgeschossen. Das Außenministerium wird den Vorfall untersuchen."
+      "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium leitet eine Untersuchung ein."
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-wildberger-ki-regulier",
+      "date": "2026-12-26",
+      "title": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
+      "summary": "Die USA und China entwickeln Künstliche Intelligenz mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit von beiden Staaten. Er befürchtet, dass zu viel Regulierung den Anschluss verliert und Jobs gefährdet.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-26",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+          "date": "2026-12-26"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die USA und China entwickeln Künstliche Intelligenz mit hohem Tempo. Wildberger warnt vor einer Abhängigkeit von beiden Staaten. Er befürchtet, dass zu viel Regulierung den Anschluss verliert und Jobs gefährdet."
     },
     {
       "id": "auto-www-tagesschau-de-ausland-europa-ukraine-russland-nach-waffe",
@@ -208,8 +208,8 @@
       "id": "auto-www-tagesschau-de-ausland-amerika-kuba-usa-kriegsschiff-100-",
       "date": "2026-12-26",
       "title": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
-      "summary": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Präsident Trump deutete wiederholt einen möglichen Militärschlag gegen Kuba an. Ein US-Marineschiff wurde vor der Küste gesichtet. Die Bevölkerung hat andere Sorgen.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-26",
       "sources": [
         {
@@ -220,13 +220,14 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Kommt es zu einem Militärschlag gegen Kuba? Präsident Trump deutete dies wiederholt an."
+      "what": "Präsident Trump deutete wiederholt einen möglichen Militärschlag gegen Kuba an. Ein US-Marineschiff wurde vor der Küste gesichtet. Die Bevölkerung hat andere Sorgen."
     }
   ]
 }

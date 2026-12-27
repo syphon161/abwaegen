@@ -1,24 +1,57 @@
 {
   "meta": {
     "generatedAt": "2026-12-27",
-    "updatedAt": "2026-12-27T12:03:37.799Z",
-    "latest": "2026-12-27",
+    "updatedAt": "2026-12-27T18:04:29.710Z",
+    "latest": "2026-12-28",
     "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
-      "date": "2026-12-27",
-      "count": 6,
+      "date": "2026-12-28",
+      "count": 4,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-inland-innenpolitik-facharzt-termin-debatt",
-        "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
-        "category": "termine",
-        "what": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge.",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-interview-fr",
+        "title": "Thorsten Frei: Wir sorgen für Wohlstand und einen leistungsfähigen Sozialstaat",
+        "category": "gesetz",
+        "what": "Thorsten Frei sieht die größte Herausforderung für das Jahr 2027 darin, Deutschland international wettbewerbsfähig zu machen und soziale Sicherungssysteme zukunftsfest zu gestalten. Er plant Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform zur Entlastung der Bürger.",
         "source": {
-          "label": "Tagesschau – Inland",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+          "label": "Deutscher Bundestag – Aktuelle Themen",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-interview-frei-1239296",
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "date": "2026-12-28",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-27T18:04:19.758Z",
+        "sentences": [
+          "Thorsten Frei plant Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform für das Jahr 2027.",
+          "Sören Pellmann kritisiert die geplanten Rüstungsausgaben und fordert 25 Milliarden Euro für den sozialen Wohnungsbau.",
+          "Die Grünen-Fraktion will das Leben bezahlbar machen und eine Allianz der Gegenmacht auf internationaler Ebene aufbauen.",
+          "Matthias Miersch bezeichnet das Tariftreuegesetz als wichtigen Erfolg der SPD-Fraktion im Jahr 2026.",
+          "Miersch bemängelt, dass viele weitere Erfolge der Koalition durch den Streit in der Regierung überlagert wurden."
+        ],
+        "dropped": [],
+        "text": "Thorsten Frei plant Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform für das Jahr 2027. Sören Pellmann kritisiert die geplanten Rüstungsausgaben und fordert 25 Milliarden Euro für den sozialen Wohnungsbau. Die Grünen-Fraktion will das Leben bezahlbar machen und eine Allianz der Gegenmacht auf internationaler Ebene aufbauen. Matthias Miersch bezeichnet das Tariftreuegesetz als wichtigen Erfolg der SPD-Fraktion im Jahr 2026. Miersch bemängelt, dass viele weitere Erfolge der Koalition durch den Streit in der Regierung überlagert wurden."
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "count": 8,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+        "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
+        "category": "meldung",
+        "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann zuvor eine Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit bei der aktuellen Abstimmung.",
+        "source": {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
           "date": "2026-12-27"
         }
       },
@@ -28,16 +61,16 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-27T12:03:37.769Z",
+        "generatedAt": "2026-12-27T18:04:29.660Z",
         "sentences": [
-          "Der Gesundheitsminister Linnemann fordert schnellere Facharzttermine für Kassenpatienten.",
-          "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt.",
-          "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba.",
-          "Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre.",
-          "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic."
+          "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic, wobei die Studentische Liste mit einem Reformkandidaten als Favorit gilt.",
+          "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die von Ex-Premier Netanjahu unterstützt wurden.",
+          "Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba, während die US-Regierung Drohungen aussprach.",
+          "Bei Angriffen in der Ukraine sind mindestens vier Menschen getötet worden, wobei die Ukraine eine selbst entwickelte Rakete einsetzte.",
+          "In Deutschland laufen zum Jahresende der Tankrabatt und die 12-Uhr-Regel aus, während der Spitzenverband der Krankenkassen die Garantie für Facharzttermine als unzureichend bewertet."
         ],
         "dropped": [],
-        "text": "Der Gesundheitsminister Linnemann fordert schnellere Facharzttermine für Kassenpatienten. In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt. Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic."
+        "text": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic, wobei die Studentische Liste mit einem Reformkandidaten als Favorit gilt. In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die von Ex-Premier Netanjahu unterstützt wurden. Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba, während die US-Regierung Drohungen aussprach. Bei Angriffen in der Ukraine sind mindestens vier Menschen getötet worden, wobei die Ukraine eine selbst entwickelte Rakete einsetzte. In Deutschland laufen zum Jahresende der Tankrabatt und die 12-Uhr-Regel aus, während der Spitzenverband der Krankenkassen die Garantie für Facharzttermine als unzureichend bewertet."
       }
     },
     {
@@ -147,7 +180,7 @@
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls stärken. Ein Gesetz soll die Aufgaben des Zolls ausweiten. Damit soll der Kampf gegen Finanzkriminalität vorangetrieben werden.",
+        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität stärken. Damit wird ein Teil des Aktionsplans zur Organisierten Kriminalität umgesetzt.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -180,7 +213,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -194,13 +227,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bezugsdauer-kurzarb",
-        "title": "Bezugsdauer wieder zwölf Monate",
-        "category": "gesetz",
-        "what": "Ab 1. Januar 2027 gilt für Kurzarbeitergeld wieder die gesetzliche Bezugsdauer von zwölf Monaten. Die Verordnung zur Verlängerung der maximalen Bezugsdauer auf 24 Monate läuft Ende 2026 aus.",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
+        "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
+        "category": "abstimmung",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren und äußeren Sicherheit sowie erste Sozialstaatsreformen wurden verabschiedet. Auch Themen wie die Organspende und die Wahl von Bundesbeauftragten beschäftigten den Bundestag.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/bezugsdauer-kurzarbeitergeld-2326616",
+          "label": "Deutscher Bundestag – Aktuelle Themen",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
           "date": "2026-12-21"
         }
       },
@@ -225,34 +258,17 @@
     },
     {
       "date": "2026-12-18",
-      "count": 8,
+      "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
-        "title": "Bundestag beschließt Stärkung von Medizinregistern",
+        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-versorgungsausgleic",
+        "title": "Finanzielle Gerechtigkeit nach Scheidung im Alter stärken",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Die AfD-Fraktion lehnte Anträge zur Einrichtung eines nationalen Mortalitätsregisters sowie zur Offenlegung von Studienrohdaten ab.",
+        "what": "Die Bundesregierung will die Regelungen zum Versorgungsausgleich nach Scheidungen reformieren, um eine faire Aufteilung von Ansprüchen zu erreichen. Die entsprechenden Regelungen hat der Bundestag nun beschlossen.",
         "source": {
-          "label": "Deutscher Bundestag – Aktuelle Themen",
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-medizinregister-1244640",
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/versorgungsausgleichsgesetz-2422574",
           "date": "2026-12-18"
-        }
-      },
-      "summary": null
-    },
-    {
-      "date": "2026-12-17",
-      "count": 1,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
-        "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
-        "category": "abstimmung",
-        "what": "Der Bundestag hat den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den Abfallhandel verschärfen und elektronische Verfahren einführen. Der Bundesrat hatte Forderungen gestellt, die die Bundesregierung weitgehend ablehnte.",
-        "source": {
-          "label": "Deutscher Bundestag – Aktuelle Themen",
-          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
-          "date": "2026-12-17"
         }
       },
       "summary": null
