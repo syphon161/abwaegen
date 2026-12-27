@@ -1,12 +1,45 @@
 {
   "meta": {
-    "generatedAt": "2026-12-26",
-    "updatedAt": "2026-12-26T18:05:12.499Z",
-    "latest": "2026-12-26",
-    "days": 10,
+    "generatedAt": "2026-12-27",
+    "updatedAt": "2026-12-27T06:03:37.999Z",
+    "latest": "2026-12-27",
+    "days": 11,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
+    {
+      "date": "2026-12-27",
+      "count": 4,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
+        "title": "Erneut Proteste gegen Regierung in Israel",
+        "category": "regierung",
+        "what": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
+        "source": {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+          "date": "2026-12-27"
+        }
+      },
+      "summary": {
+        "date": "2026-12-27",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-27T06:03:37.945Z",
+        "sentences": [
+          "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten.",
+          "Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen.",
+          "Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten.",
+          "Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre.",
+          "Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+        ],
+        "dropped": [],
+        "text": "In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die zu Ausschreitungen führten. Ex-Premier Netanjahu hatte zuvor erneut zu den Demonstrationen aufgerufen. Serbien wählt nach dem Rücktritt von Vucic einen neuen Staatspräsidenten. Die OSZE einigte sich auf vier rotierende Vorsitzstaaten für die kommenden vier Jahre. Ein israelischer Luftangriff nahe Beirut tötete den Stabsschef der Hisbollah-Miliz."
+      }
+    },
     {
       "date": "2026-12-26",
       "count": 8,
@@ -81,7 +114,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
         "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Die Organisation sieht darin ein Alarmsignal und erwägt Schritte der Bundesregierung.",
+        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Notfalls könnten daraufhin Schritte der Bundesregierung folgen.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
@@ -114,7 +147,7 @@
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll dies ermöglichen. Damit soll der Kampf gegen Finanzkriminalität gestärkt werden.",
+        "what": "Die Bundesregierung will die Befugnisse des Zolls stärken. Ein Gesetz soll die Aufgaben des Zolls ausweiten. Damit soll der Kampf gegen Finanzkriminalität vorangetrieben werden.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -147,7 +180,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -181,7 +214,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-d",
         "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
         "category": "regierung",
-        "what": "Der Bundesrat hat für eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gestimmt. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation.",
+        "what": "Der Bundesrat hat eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gebildet. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
@@ -198,7 +231,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-spitze-personal-10",
         "title": "SPD-Präsidium einig bei weiterem Spitzenpersonal",
         "category": "meldung",
-        "what": "Die SPD soll eine neue Führung mit Schwesig und Heil bilden. Hinter dieser Doppelspitze stehen künftig andere Personen. Ein Personalpaket wurde zusammengestellt.",
+        "what": "Die SPD soll eine neue Führung mit Schwesig und Heil erhalten. Hinter dieser Doppelspitze stehen künftig andere Personen. Ein Personalpaket wurde zusammengestellt.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/spd-spitze-personal-100.html",
@@ -215,7 +248,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-medizinre",
         "title": "Bundestag beschließt Stärkung von Medizinregistern",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am 18. Dezember 2026 einen Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Anträge der AfD-Fraktion zur Einrichtung eines nationalen Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
+        "what": "Der Bundestag hat am 18. Dezember 2026 den Gesetzentwurf zur Stärkung von Medizinregistern angenommen. Das Gesetz soll die Nutzung von Gesundheitsdaten erleichtern und ein Zentrum für Medizinregister einrichten. Anträge der AfD-Fraktion zur Einrichtung eines Mortalitätsregisters und zur Offenlegung von Studienrohdaten wurden abgelehnt.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-medizinregister-1244640",
@@ -226,13 +259,13 @@
     },
     {
       "date": "2026-12-17",
-      "count": 6,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw51-de-abfallver",
         "title": "Ablösung des Abfallverbringungsgesetzes beschlossen",
         "category": "abstimmung",
-        "what": "Der Bundestag hat am 17. Dezember 2026 den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den illegale Abfallhandel bekämpfen und die Überwachung verbessern. Ab Mai 2027 dürfen Abfälle nur noch in Nicht-OECD-Staaten exportiert werden, wenn das Zielland zustimmt.",
+        "what": "Der Bundestag hat den Gesetzentwurf zur Ablösung des Abfallverbringungsgesetzes angenommen. Die neue EU-Verordnung soll den Abfallhandel verschärfen und elektronische Verfahren einführen. Der Bundesrat hatte Forderungen gestellt, die die Bundesregierung weitgehend ablehnte.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-abfallverbringungsgesetz-1244644",
