@@ -11,7 +11,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { rankEntries, topEntries } from '../src/lib/brief-core.mjs';
+import { rankEntries, topEntries, berlinToday } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
@@ -62,11 +62,18 @@ function loadDailySummaries(){
 function todayIsoDate(){
   const env = String(process.env.BRIEF_TODAY || '').trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(env)) return env;
-  return new Date().toISOString().slice(0, 10);
+  return berlinToday();
 }
 
 async function main(){
-  const items = loadFlat();
+  const today = todayIsoDate();
+  // Vorsorglich: Einträge nach dem heutigen Tag (deutsche Ortszeit) gehören
+  // noch nicht in die Tagesablage/das Frontend.
+  const rawItems = loadFlat();
+  const items = rawItems.filter((it) => it.date <= today);
+  if (items.length !== rawItems.length) {
+    console.warn(`[brief-storage] ${rawItems.length - items.length} Eintrag/Einträge mit Datum nach ${today} übersprungen`);
+  }
   const summaries = loadDailySummaries();
   const byDate = new Map();
   for(const it of items){
@@ -76,7 +83,6 @@ async function main(){
   // Immer den aktuellen Kalendertag als Brief-Tag führen, auch wenn es an
   // diesem Tag keine neuen Meldungen gab. So zeigt die Seite das heutige Datum
   // statt beim letzten Meldungstag stehenzubleiben.
-  const today = todayIsoDate();
   if (today && !byDate.has(today)) byDate.set(today, []);
 
   const dates = Array.from(byDate.keys()).sort((a,b)=>b.localeCompare(a));

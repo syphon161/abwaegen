@@ -21,6 +21,7 @@ import {
   AI_MODEL,
   AI_REQUEST_OPTIONS,
   SYSTEM_PROMPT,
+  berlinToday,
 } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
@@ -268,7 +269,7 @@ function selectBalancedKleineAnfragen(items, maxPerDay = 3) {
 
 function latestDateOf(items) {
   const dates = items.map((i) => i.date).filter(Boolean).sort();
-  return dates[dates.length - 1] || new Date().toISOString().slice(0, 10);
+  return dates[dates.length - 1] || berlinToday();
 }
 
 function filterFreshItems(items, maxAgeDays = MAX_AGE_DAYS) {

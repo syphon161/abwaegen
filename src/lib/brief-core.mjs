@@ -109,6 +109,33 @@ export function stripHibResourcePrefix(text, categories = []) {
   return out;
 }
 
+// Kalendertag in deutscher Ortszeit (Europe/Berlin). Feed-Zeitstempel sind oft
+// in GMT; der Brief richtet sich nach dem lokalen Datum in Deutschland, nicht nach UTC.
+const BERLIN_DATE_FMT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Berlin',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+export function berlinDate(value = new Date()) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  const parts = BERLIN_DATE_FMT.formatToParts(d);
+  const get = (type) => parts.find((p) => p.type === type)?.value || '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+
+export function berlinToday() {
+  return berlinDate(new Date());
+}
+
+// Vorschau-Einträge mit Datum nach dem heutigen Tag (deutsche Ortszeit) dürfen
+// noch nicht im Brief erscheinen.
+export function filterFutureItems(items, today = berlinToday()) {
+  return (items || []).filter((item) => !item?.date || String(item.date) <= today);
+}
+
 export function parseRss(xml) {
   const items = [];
   const blocks = String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi);
@@ -124,7 +151,7 @@ export function parseRss(xml) {
     let date = '';
     if (pubDateRaw) {
       const d = new Date(pubDateRaw);
-      if (!Number.isNaN(d.getTime())) date = d.toISOString().slice(0, 10);
+      if (!Number.isNaN(d.getTime())) date = berlinDate(d);
     }
     if (!date) {
       // Manche Feeds (z. B. Bundesrat) tragen das Datum nur im Titel: "18.12.2026 | …".
@@ -555,7 +582,7 @@ export function pickSummaryDate(items, minItems = 3) {
 // zusätzlich ein angeforderter Tag ("today" oder YYYY-MM-DD, z. B. bei manuellem
 // Lauf). So wird die heutige Zusammenfassung neu erzeugt, ohne dass ein nächtlicher
 // Lauf den noch vollen Vortag verliert.
-export function summaryDatesFor(items, requested = '', { today = new Date().toISOString().slice(0, 10), minItems = 3 } = {}) {
+export function summaryDatesFor(items, requested = '', { today = berlinToday(), minItems = 3 } = {}) {
   const dates = [];
   const auto = pickSummaryDate(items, minItems);
   if (auto) dates.push(auto);
@@ -583,7 +610,7 @@ export function buildDailySummaryPrompt(items) {
 // Ergebnis der Tageszusammenfassung: KI-Text (geprüft) oder drei Top-Titel als Ersatz.
 export function finalizeDailySummary(text, items) {
   const list = items || [];
-  const date = list[0]?.date || new Date().toISOString().slice(0, 10);
+  const date = list[0]?.date || berlinToday();
   const top = topEntries(list, 3).map((e) => ({ id: e.id, title: e.title, url: e.sources?.[0]?.url || '' }));
   const fallback = {
     date,
@@ -914,7 +941,7 @@ function bundleTermineItems(terminenItems) {
   const weekGroups = {};
   
   for (const item of terminenItems) {
-    const date = item.date || new Date().toISOString().slice(0, 10);
+    const date = item.date || berlinToday();
     const weekKey = `KW${getWeekNumber(new Date(date))}`;
     
     if (!weekGroups[weekKey]) {
@@ -1034,7 +1061,7 @@ export async function summarizeItem(item, feed, env = {}) {
     }
   }
 
-  const date = item.date || new Date().toISOString().slice(0, 10);
+  const date = item.date || berlinToday();
   return {
     ok: true,
     aiRejectReason: aiRejectReason || undefined,
@@ -1058,7 +1085,7 @@ export async function summarizeItem(item, feed, env = {}) {
 const FEED_TIMEOUT_MS = 15000;
 const FEED_RETRIES = 2;
 
-export async function fetchFeed(feed) {
+export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   let lastError = null;
   for (let attempt = 0; attempt <= FEED_RETRIES; attempt++) {
     try {
@@ -1079,7 +1106,13 @@ export async function fetchFeed(feed) {
       if (!parsed.length) throw new Error(`Feed ${feed.url} enthält keine RSS-Einträge`);
       // Nur Meldungen mit klarem Politikbezug weiterreichen (Kultur, Sport,
       // Lifestyle, Buntes und Jubiläen fallen bei tagesschau heraus).
-      const items = parsed.filter((item) => isPoliticalItem(item, feed));
+      const political = parsed.filter((item) => isPoliticalItem(item, feed));
+      // Meldungen, die erst in der Zukunft (deutsche Ortszeit) datiert sind,
+      // sind Vorschau-/Fehlzeiten-Einträge der Quellen und noch nicht Teil des Briefs.
+      const items = filterFutureItems(political, today);
+      if (items.length !== political.length) {
+        console.warn(`[brief] Feed ${feed.url}: ${political.length - items.length} Meldung(en) mit Datum nach ${today} übersprungen`);
+      }
       return { feed, items };
     } catch (err) {
       lastError = err;
