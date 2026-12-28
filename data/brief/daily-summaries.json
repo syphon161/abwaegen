@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T22:12:27.746Z",
+    "updatedAt": "2026-12-28T06:03:04.302Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -88,6 +88,23 @@
       ],
       "dropped": [],
       "text": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic, wobei die Studentische Liste mit einem Reformkandidaten als Favorit gilt. In Israel fanden zum dritten Mal in Folge Proteste gegen die Regierung statt, die von Ex-Premier Netanjahu unterstützt wurden. Die US-Luftwaffe verlegte Tankflugzeuge und ein Kriegsschiff in die Nähe von Kuba, während die US-Regierung Drohungen aussprach. Bei Angriffen in der Ukraine sind mindestens vier Menschen getötet worden, wobei die Ukraine eine selbst entwickelte Rakete einsetzte. In Deutschland laufen zum Jahresende der Tankrabatt und die 12-Uhr-Regel aus, während der Spitzenverband der Krankenkassen die Garantie für Facharzttermine als unzureichend bewertet."
+    },
+    "2026-12-28": {
+      "date": "2026-12-28",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-28T06:03:04.298Z",
+      "sentences": [
+        "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll, während US-Präsident Trump ankündigte, dieses Gesetz nicht zu unterzeichnen.",
+        "Thorsten Frei sieht die größte Herausforderung für das Jahr 2027 darin, Deutschland international wettbewerbsfähig zu machen und Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform durchzuführen.",
+        "Sören Pellmann kritisiert die geplanten Rüstungsausgaben und fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau und den Abbau des Investitionsrückstands an Schulen.",
+        "Die Studentenliste Saicic gewann laut Teilergebnis die Präsidentenwahl in Serbien, nachdem die Liste bereits im Oktober die Parlamentswahl gewonnen hatte.",
+        "Die ehemalige Premierministerin Hasina soll aus Indien nach Bangladesch zurückkehren, wobei vor ihrer Ankunft Ausschreitungen stattfanden."
+      ],
+      "dropped": [],
+      "text": "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll, während US-Präsident Trump ankündigte, dieses Gesetz nicht zu unterzeichnen. Thorsten Frei sieht die größte Herausforderung für das Jahr 2027 darin, Deutschland international wettbewerbsfähig zu machen und Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform durchzuführen. Sören Pellmann kritisiert die geplanten Rüstungsausgaben und fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau und den Abbau des Investitionsrückstands an Schulen. Die Studentenliste Saicic gewann laut Teilergebnis die Präsidentenwahl in Serbien, nachdem die Liste bereits im Oktober die Parlamentswahl gewonnen hatte. Die ehemalige Premierministerin Hasina soll aus Indien nach Bangladesch zurückkehren, wobei vor ihrer Ankunft Ausschreitungen stattfanden."
     }
   }
 }
