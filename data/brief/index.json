@@ -1,21 +1,54 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27",
-    "updatedAt": "2026-12-27T22:12:27.841Z",
-    "latest": "2026-12-27",
-    "days": 9,
+    "generatedAt": "2026-12-28",
+    "updatedAt": "2026-12-28T06:03:04.342Z",
+    "latest": "2026-12-28",
+    "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
+    {
+      "date": "2026-12-28",
+      "count": 8,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-tagesschau-de-ausland-amerika-trump-ki-chips-china-100-h",
+        "title": "US-Präsident Trump will Gesetz zu Chip-Exporten nicht unterzeichnen",
+        "category": "gesetz",
+        "what": "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll. US-Präsident Trump kündigte an, dieses Gesetz nicht zu unterzeichnen. Er will den Export jedoch nicht stoppen.",
+        "source": {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/amerika/trump-ki-chips-china-100.html",
+          "date": "2026-12-28"
+        }
+      },
+      "summary": {
+        "date": "2026-12-28",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-28T06:03:04.298Z",
+        "sentences": [
+          "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll, während US-Präsident Trump ankündigte, dieses Gesetz nicht zu unterzeichnen.",
+          "Thorsten Frei sieht die größte Herausforderung für das Jahr 2027 darin, Deutschland international wettbewerbsfähig zu machen und Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform durchzuführen.",
+          "Sören Pellmann kritisiert die geplanten Rüstungsausgaben und fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau und den Abbau des Investitionsrückstands an Schulen.",
+          "Die Studentenliste Saicic gewann laut Teilergebnis die Präsidentenwahl in Serbien, nachdem die Liste bereits im Oktober die Parlamentswahl gewonnen hatte.",
+          "Die ehemalige Premierministerin Hasina soll aus Indien nach Bangladesch zurückkehren, wobei vor ihrer Ankunft Ausschreitungen stattfanden."
+        ],
+        "dropped": [],
+        "text": "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll, während US-Präsident Trump ankündigte, dieses Gesetz nicht zu unterzeichnen. Thorsten Frei sieht die größte Herausforderung für das Jahr 2027 darin, Deutschland international wettbewerbsfähig zu machen und Reformen der Alters-, Kranken- und Pflegeversicherung sowie eine Einkommensteuerreform durchzuführen. Sören Pellmann kritisiert die geplanten Rüstungsausgaben und fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau und den Abbau des Investitionsrückstands an Schulen. Die Studentenliste Saicic gewann laut Teilergebnis die Präsidentenwahl in Serbien, nachdem die Liste bereits im Oktober die Parlamentswahl gewonnen hatte. Die ehemalige Premierministerin Hasina soll aus Indien nach Bangladesch zurückkehren, wobei vor ihrer Ankunft Ausschreitungen stattfanden."
+      }
+    },
     {
       "date": "2026-12-27",
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+        "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa-184ad85d",
         "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
         "category": "meldung",
-        "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann zuvor eine Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit bei der aktuellen Abstimmung.",
+        "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit bei der aktuellen Abstimmung.",
         "source": {
           "label": "Tagesschau – Ausland",
           "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
@@ -108,13 +141,13 @@
     },
     {
       "date": "2026-12-24",
-      "count": 6,
+      "count": 4,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
         "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Notfalls könnten daraufhin Schritte der Bundesregierung folgen.",
+        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers. Nach MDR-Informationen wurde ein verurteilter Straftäter als Büroleiter eingestellt. Die Organisation sieht dies als Alarmsignal und erwägt Schritte der Bundesregierung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
@@ -147,7 +180,7 @@
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität stärken. Damit wird ein Teil des Aktionsplans zur Organisierten Kriminalität umgesetzt.",
+        "what": "Die Bundesregierung will den Zoll stärker in den Kampf gegen Finanzkriminalität einbinden. Ein Gesetz soll die Befugnisse des Zolls neu aufstellen und ausweiten. Damit wird ein Teil des Aktionsplans zur Bekämpfung der Organisierten Kriminalität umgesetzt.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -180,7 +213,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen gegen die Regelung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -197,7 +230,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren und äußeren Sicherheit sowie erste Sozialstaatsreformen wurden verabschiedet. Auch Themen wie die Organspende und die Wahl von Bundesbeauftragten beschäftigten den Bundestag.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren und äußeren Sicherheit sowie erste Sozialstaatsreformen wurden verabschiedet. Zudem beschloss der Bundestag den Haushalt 2027 und wählte neue Amtsträger.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -214,7 +247,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-afd-verbotsverfahren-d",
         "title": "Özdemir drängt auf Kooperation für Arbeitsgruppe zu AfD-Verbotsverfahren",
         "category": "regierung",
-        "what": "Bundesinnenminister Dobrindt bremst die Einrichtung einer Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens ab. Ministerpräsident Özdemir hält den Konflikt für lösbar und ruft auf Kooperation. Ministerpräsident Wüst fordert ebenfalls einen Kompromiss.",
+        "what": "Der Bundesrat hat eine Arbeitsgruppe zur Prüfung eines AfD-Verbotsverfahrens gebildet. Innenminister Dobrindt hält die Einrichtung dieser Gruppe zurück. Ministerpräsident Özdemir und Ministerpräsident Wüst fordern eine Kooperation.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-debatte-100.html",
@@ -225,16 +258,16 @@
     },
     {
       "date": "2026-12-18",
-      "count": 3,
+      "count": 1,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-versorgungsausgleic",
-        "title": "Finanzielle Gerechtigkeit nach Scheidung im Alter stärken",
-        "category": "abstimmung",
-        "what": "Die Bundesregierung will die Regelungen zum Versorgungsausgleich nach Scheidungen reformieren, um eine faire Aufteilung von Ansprüchen zu erreichen. Die entsprechenden Regelungen hat der Bundestag nun beschlossen.",
+        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
+        "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "category": "gesetz",
+        "what": "Der Bundesrat hat einen Gesetzentwurf eingebracht. Das Gesetz betrifft Vertrauenspersonen in familienrechtlichen Verfahren. Der Entwurf soll die Regelungen in diesem Bereich ändern.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/versorgungsausgleichsgesetz-2422574",
+          "label": "Bundesrat – Plenum kompakt",
+          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
           "date": "2026-12-18"
         }
       },
