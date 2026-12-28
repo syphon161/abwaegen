@@ -1,9 +1,9 @@
 {
   "meta": {
     "generatedAt": "2026-12-28",
-    "updatedAt": "2026-12-28T12:03:31.899Z",
+    "updatedAt": "2026-12-28T18:04:02.041Z",
     "latest": "2026-12-28",
-    "days": 9,
+    "days": 11,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
@@ -12,13 +12,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-amerika-trump-ki-chips-china-100-h",
-        "title": "US-Chipexporte: Trump unterschreibt nicht - will aber kein Veto",
-        "category": "gesetz",
-        "what": "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China strenger kontrollieren soll. Präsident Trump hat angekündigt, das Gesetz nicht zu unterzeichnen. Er will die Exporte jedoch auch nicht verhindern.",
+        "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247400",
+        "title": "Grüne fragen nach Finanzbildungsstrategie",
+        "category": "abstimmung",
+        "what": "Die Fraktion Bündnis 90/Die Grünen stellt eine Anfrage zur Finanzbildungsstrategie der Bundesregierung. Die Strategie wurde im November 2026 beschlossen. Die Grünen erkundigen sich nach ihrer Umsetzung.",
         "source": {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/amerika/trump-ki-chips-china-100.html",
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247400",
           "date": "2026-12-28"
         }
       },
@@ -28,16 +28,16 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-28T12:03:31.848Z",
+        "generatedAt": "2026-12-28T18:04:01.995Z",
         "sentences": [
-          "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll.",
-          "Präsident Trump hat angekündigt, das Gesetz nicht zu unterzeichnen, will die Exporte jedoch nicht verhindern.",
-          "Die Bundesregierung genehmigte 2026 Rüstungsexporte für 20,71 Milliarden Euro.",
-          "Die USA führten Luftschläge gegen militärische Anlagen in Kuba durch.",
-          "Bangladeschs Ex-Regierungschefin Hasina wurde an der Grenze die Einreise verweigert."
+          "Die Grünen fragen nach der Umsetzung der Finanzbildungsstrategie der Bundesregierung.",
+          "Der US-Kongress hat ein Gesetz verabschiedet, das Exporte von KI-Chips nach China kontrollieren soll.",
+          "Präsident Trump kündigt an, das Gesetz nicht zu unterzeichnen, will die Exporte aber nicht stoppen.",
+          "Die Bundesregierung hält den US-Angriff auf Kuba für einen möglichen Völkerrechtsverstoß.",
+          "Bisher wurden 81 Visa nach einer Härtefallregelung vergeben."
         ],
         "dropped": [],
-        "text": "Der US-Kongress hat ein Gesetz verabschiedet, das den Export von KI-Chips nach China kontrollieren soll. Präsident Trump hat angekündigt, das Gesetz nicht zu unterzeichnen, will die Exporte jedoch nicht verhindern. Die Bundesregierung genehmigte 2026 Rüstungsexporte für 20,71 Milliarden Euro. Die USA führten Luftschläge gegen militärische Anlagen in Kuba durch. Bangladeschs Ex-Regierungschefin Hasina wurde an der Grenze die Einreise verweigert."
+        "text": "Die Grünen fragen nach der Umsetzung der Finanzbildungsstrategie der Bundesregierung. Der US-Kongress hat ein Gesetz verabschiedet, das Exporte von KI-Chips nach China kontrollieren soll. Präsident Trump kündigt an, das Gesetz nicht zu unterzeichnen, will die Exporte aber nicht stoppen. Die Bundesregierung hält den US-Angriff auf Kuba für einen möglichen Völkerrechtsverstoß. Bisher wurden 81 Visa nach einer Härtefallregelung vergeben."
       }
     },
     {
@@ -45,13 +45,13 @@
       "count": 8,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
-        "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
-        "category": "meldung",
-        "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit bei der aktuellen Abstimmung.",
+        "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
+        "title": "Erneut Proteste gegen Regierung in Israel",
+        "category": "regierung",
+        "what": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
         "source": {
           "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
           "date": "2026-12-27"
         }
       },
@@ -108,7 +108,7 @@
     },
     {
       "date": "2026-12-25",
-      "count": 6,
+      "count": 1,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
@@ -144,13 +144,13 @@
       "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
-        "title": "Statement by the President of the French Republic, the Federal Chancellor of Germany, the President of the Council of Ministers of the Italian Republic, the Prime Minister of Poland, the Prime Minister of the United Kingdom, the President of the European Council and the President of the European Commission",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
+        "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "We welcome the holiday ceasefires in Ukraine announced by President Trump from December 24th through December 26th, from December 31st through January 2nd and from January 6th to January 8th. We hope that they will bring an end to the appalling Russian strikes which have yet again, yesterday, killed civilians and targeted energy and water infrastructure in Ukraine.",
+        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers Brämer. Dieser hat laut MDR einen verurteilten Straftäter als Büroleiter eingestellt. Der Richterbund hält dies für ein Alarmsignal und sieht Notwendigkeit für Schritte der Bundesregierung.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/statement-by-the-president-of-the-french-republic-the-federal-chancellor-of-germany-the-president-of-the-council-of-ministers-of-the-italian-republic-the-prime-minister-of-poland-the-prime-minister-of-the-united-kingdom-the-president-of-the-european-council-and-the-president-of-the-european-commission-2467724",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
           "date": "2026-12-24"
         }
       },
@@ -174,13 +174,13 @@
     },
     {
       "date": "2026-12-23",
-      "count": 8,
+      "count": 7,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls stärken. Ein Gesetz soll die Aufgaben des Zolls ausweiten. Damit soll der Kampf gegen Finanzkriminalität vorangetrieben werden.",
+        "what": "Die Bundesregierung will die Befugnisse des Zolls stärken. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität ausweiten. Damit wird ein Teil des Aktionsplans zur Bekämpfung der Organisierten Kriminalität umgesetzt.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -213,7 +213,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos dagegen.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen gegen die Regelung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -230,7 +230,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren und äußeren Sicherheit sowie erste Sozialstaatsreformen wurden verabschiedet. Auch die Organspende und der Haushalt 2027 standen auf der Tagesordnung.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Es wurden Gesetze zur inneren und äußeren Sicherheit verabschiedet sowie Sozialstaatsreformen eingeführt. Dazu zählen die Reform der Nachrichtendienste, die Senkung der Energiesteuer und die Einführung einer Widerspruchsregelung bei der Organspende.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -241,7 +241,7 @@
     },
     {
       "date": "2026-12-18",
-      "count": 7,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-01b-htm",
@@ -252,6 +252,40 @@
           "label": "Bundesrat – Plenum kompakt",
           "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01b.html#top-1b",
           "date": "2026-12-18"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-17",
+      "count": 2,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-resource-blob-473450-tagesordnung-komplett-",
+        "title": "Parlament: Tagesordnung komplett (120. - 122. Sitzung)",
+        "category": "debatte",
+        "what": "Die Sitzungen 120 bis 122 finden statt. Die Tagesordnung ist vollständig. Es liegen keine weiteren Details vor.",
+        "source": {
+          "label": "Deutscher Bundestag – Tagesordnungen",
+          "url": "https://www.bundestag.de/resource/blob/473450/Tagesordnung-komplett-kommende-Woche.pdf",
+          "date": "2026-12-17"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-16",
+      "count": 3,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
+        "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
+        "category": "debatte",
+        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur 38. Sitzung. Der Fokus liegt auf Bauwesen, Wohnen und Stadtentwicklung.",
+        "source": {
+          "label": "Deutscher Bundestag – Tagesordnungen",
+          "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
+          "date": "2026-12-16"
         }
       },
       "summary": null
