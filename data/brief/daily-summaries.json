@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-28T18:04:02.000Z",
+    "updatedAt": "2026-12-29T08:02:50.124Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -105,6 +105,23 @@
       ],
       "dropped": [],
       "text": "Die Grünen fragen nach der Umsetzung der Finanzbildungsstrategie der Bundesregierung. Der US-Kongress hat ein Gesetz verabschiedet, das Exporte von KI-Chips nach China kontrollieren soll. Präsident Trump kündigt an, das Gesetz nicht zu unterzeichnen, will die Exporte aber nicht stoppen. Die Bundesregierung hält den US-Angriff auf Kuba für einen möglichen Völkerrechtsverstoß. Bisher wurden 81 Visa nach einer Härtefallregelung vergeben."
+    },
+    "2026-12-29": {
+      "date": "2026-12-29",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-29T08:02:50.120Z",
+      "sentences": [
+        "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen.",
+        "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA.",
+        "Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht.",
+        "Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf.",
+        "Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+      ],
+      "dropped": [],
+      "text": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht. Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf. Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
     }
   }
 }

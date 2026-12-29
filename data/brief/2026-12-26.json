@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-26",
-    "count": 8,
+    "count": 6,
     "condensed": false
   },
   "summary": {
@@ -25,7 +25,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
     "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
     "category": "gesetz",
-    "what": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
+    "what": "Gesetzlich Krankenversicherte müssen ab 2027 bestimmte Ausgaben selbst tragen. Die Änderungen betreffen Bereiche wie Medikamente und Klinikaufenthalte. Eine Übersicht listet die wichtigsten Neuerungen auf.",
     "source": {
       "label": "Tagesschau – Inland",
       "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
@@ -37,8 +37,8 @@
       "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
       "date": "2026-12-26",
       "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
-      "summary": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Gesetzlich Krankenversicherte müssen ab 2027 bestimmte Ausgaben selbst tragen. Die Änderungen betreffen Bereiche wie Medikamente und Klinikaufenthalte. Eine Übersicht listet die wichtigsten Neuerungen auf.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-26",
       "sources": [
         {
@@ -49,13 +49,14 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen."
+      "what": "Gesetzlich Krankenversicherte müssen ab 2027 bestimmte Ausgaben selbst tragen. Die Änderungen betreffen Bereiche wie Medikamente und Klinikaufenthalte. Eine Übersicht listet die wichtigsten Neuerungen auf."
     },
     {
       "id": "auto-www-tagesschau-de-ausland-asien-irak-kataibmiliz-100-html",
@@ -83,34 +84,10 @@
       "what": "Die irakische Regierung plant die Entwaffnung zahlreicher Milizen. Ein Konflikt mit einer der mächtigsten Gruppen verschärft sich. Die Kataib Hisbollah kündigt einen Angriff auf die US-Botschaft an."
     },
     {
-      "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-regierung-10",
-      "date": "2026-12-26",
-      "title": "Israel: Erneut Proteste gegen Eisenkots Regierung erwartet",
-      "summary": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt.",
-      "status": "Quellenbasiert (Auszug)",
-      "lastChecked": "2026-12-26",
-      "sources": [
-        {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-regierung-108.html",
-          "date": "2026-12-26"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch"
-      ],
-      "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "regierung",
-      "what": "In Israel sind am Abend wieder Proteste gegen die Regierung von Premier Eisenkot geplant. In Tel Aviv wurden die Einsatzkräfte verstärkt."
-    },
-    {
       "id": "auto-www-tagesschau-de-ausland-europa-finnland-russland-luftraum-",
       "date": "2026-12-26",
       "title": "Finnland meldet Luftraumverletzung durch Russland",
-      "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium leitet eine Untersuchung ein.",
+      "summary": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium untersucht die Situation.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-26",
       "sources": [
@@ -129,7 +106,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "regierung",
-      "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium leitet eine Untersuchung ein."
+      "what": "Finnland meldet einen Vorfall mit einem russischen Flugzeug im Luftraum. Zwei Tage zuvor wurde ein Marschflugkörper abgeschossen. Das Außenministerium untersucht die Situation."
     },
     {
       "id": "auto-www-tagesschau-de-inland-innenpolitik-wildberger-ki-regulier",
@@ -184,7 +161,7 @@
       "id": "auto-www-tagesschau-de-ausland-europa-ukraine-angriffe-222-html",
       "date": "2026-12-26",
       "title": "Selenskyj warnt vor neuen russischen Angriffen",
-      "summary": "Der ukrainische Präsident warnt vor neuen russischen Angriffen. Nach Ablauf einer Waffenruhe griff Russland die Ukraine erneut an. Russland sammelt laut Selenskyj aktuell Raketen für Angriffe in den letzten Tagen des Jahres.",
+      "summary": "Der ukrainische Präsident warnt vor neuen russischen Angriffen. Nach Ablauf der Waffenruhe griff Russland die Ukraine erneut an. Russland sammelt laut Selenskyj aktuell Raketen für Angriffe in den letzten Tagen des Jahres.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-26",
       "sources": [
@@ -203,32 +180,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Der ukrainische Präsident warnt vor neuen russischen Angriffen. Nach Ablauf einer Waffenruhe griff Russland die Ukraine erneut an. Russland sammelt laut Selenskyj aktuell Raketen für Angriffe in den letzten Tagen des Jahres."
-    },
-    {
-      "id": "auto-www-tagesschau-de-ausland-amerika-kuba-usa-kriegsschiff-100-",
-      "date": "2026-12-26",
-      "title": "Sorgen vor Militäreinsatz: US-Drohungen inmitten der Krise in Kuba",
-      "summary": "US-Präsident Trump deutete wiederholt an, dass ein Militärschlag möglich sei. Ein US-Marineschiff wurde vor der Küste Kubas gesichtet. Die Bevölkerung hat jedoch andere Sorgen.",
-      "status": "KI-Entwurf (quellenbasiert)",
-      "lastChecked": "2026-12-26",
-      "sources": [
-        {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/amerika/kuba-usa-kriegsschiff-100.html",
-          "date": "2026-12-26"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch",
-        "KI-Entwurf"
-      ],
-      "auto": true,
-      "aiDraft": true,
-      "aiMode": "workers-ai-rest",
-      "category": "meldung",
-      "what": "US-Präsident Trump deutete wiederholt an, dass ein Militärschlag möglich sei. Ein US-Marineschiff wurde vor der Küste Kubas gesichtet. Die Bevölkerung hat jedoch andere Sorgen."
+      "what": "Der ukrainische Präsident warnt vor neuen russischen Angriffen. Nach Ablauf der Waffenruhe griff Russland die Ukraine erneut an. Russland sammelt laut Selenskyj aktuell Raketen für Angriffe in den letzten Tagen des Jahres."
     }
   ]
 }
