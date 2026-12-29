@@ -22,6 +22,11 @@ export const AI_MODEL = '@cf/zai-org/glm-4.7-flash';
 // GLM-4.7-Flash aktiviert Reasoning standardmäßig; für kurze, quellgebundene
 // Zusammenfassungen soll das Token-Budget nicht für Denk-Tokens draufgehen.
 export const AI_REQUEST_OPTIONS = { chat_template_kwargs: { enable_thinking: false } };
+// Längenrahmen für KI-Kurzfassungen einzelner Meldungen. Die Tageszusammenfassung
+// hat eigene Regeln (DAILY_SUMMARY_PROMPT) und bleibt unverändert.
+export const BRIEF_SUMMARY_MAX_SENTENCES = 4;
+export const BRIEF_SUMMARY_MAX_CHARS = 600;
+export const BRIEF_SUMMARY_MAX_TOKENS = 400;
 export const SYSTEM_PROMPT = [
   'Du fasst politische Meldungen neutral zusammen.',
   'Strenge Regeln:',
@@ -31,9 +36,11 @@ export const SYSTEM_PROMPT = [
   '- Keine Zahlen erfinden.',
   '- Keine Namen erfinden.',
   '- In eigenen Worten formulieren; keine vollständigen Sätze wörtlich aus dem Quelltext übernehmen.',
-  '- Maximal 3 kurze Sätze.',
+  `- 3 bis ${BRIEF_SUMMARY_MAX_SENTENCES} Sätze, insgesamt höchstens ${BRIEF_SUMMARY_MAX_CHARS} Zeichen; gib nur die Sätze aus (keine Überschrift, keine Aufzählung, keine Einleitung).`,
+  '- Nenne alle wichtigen Informationen aus dem Quelltext: wer, was, wo und wann (soweit genannt), zentrale Zahlen sowie Ziel, Hintergrund oder Folgen, sofern sie im Quelltext stehen.',
+  '- Keine Wiederholungen, keine Füllsätze und keine Nebensächlichkeiten.',
   '- Deutsch.',
-  '- Wenn der Quelltext zu wenig enthält: gib nur die sicher belegten Fakten aus dem Quelltext wieder.',
+  '- Wenn der Quelltext zu wenig enthält: gib nur die sicher belegten Fakten aus dem Quelltext wieder und fülle nicht auf.',
 ].join('\n');
 
 export const DAILY_SUMMARY_SENTENCES = 5;
@@ -262,7 +269,7 @@ function splitSentences(text) {
     .filter(Boolean);
 }
 
-function clampToSentences(text, max = 3, maxChars = 420) {
+function clampToSentences(text, max = BRIEF_SUMMARY_MAX_SENTENCES, maxChars = BRIEF_SUMMARY_MAX_CHARS) {
   const sentences = splitSentences(text);
   let out = sentences.length === 0 ? String(text || '').trim() : sentences.slice(0, max).join(' ');
   if (out.length > maxChars) {
@@ -1056,10 +1063,10 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
       { role: 'user', content: input }
     ],
     temperature: 0.1,
-    max_tokens: 220,
+    max_tokens: BRIEF_SUMMARY_MAX_TOKENS,
     ...AI_REQUEST_OPTIONS,
   });
-  return clampToSentences(stripBiasPhrases(extractAiText(result)), 3);
+  return clampToSentences(stripBiasPhrases(extractAiText(result)), BRIEF_SUMMARY_MAX_SENTENCES, BRIEF_SUMMARY_MAX_CHARS);
 }
 
 export async function summarizeItem(item, feed, env = {}) {
@@ -1074,7 +1081,11 @@ export async function summarizeItem(item, feed, env = {}) {
 
   if (env?.AI && typeof env.AI.run === 'function') {
     try {
-      const aiText = clampToSentences(stripBiasPhrases(await summarizeWithWorkersAi(env.AI, sourceText, title)), 3, 420);
+      const aiText = clampToSentences(
+        stripBiasPhrases(await summarizeWithWorkersAi(env.AI, sourceText, title)),
+        BRIEF_SUMMARY_MAX_SENTENCES,
+        BRIEF_SUMMARY_MAX_CHARS
+      );
       const grounded = summaryIsGrounded(aiText, sourceText);
       if (!aiText) aiRejectReason = 'Leere KI-Zusammenfassung';
       else if (!grounded.ok) aiRejectReason = grounded.reason;

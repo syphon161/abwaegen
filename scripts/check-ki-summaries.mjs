@@ -1,7 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {
+  BRIEF_SUMMARY_MAX_CHARS,
+  BRIEF_SUMMARY_MAX_SENTENCES,
+} from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
+const MIN_BRIEF_SUMMARY_CHARS = 40;
+const MAX_BRIEF_LENGTH_RATIO = 3.5;
 const BIAS_FILE = path.join(ROOT, 'data/bias-woerter.json');
 const PROGRAM_FILE = path.join(ROOT, 'data/programme-zusammenfassung.json');
 const BRIEF_FILES = [
@@ -173,7 +179,7 @@ async function checkBriefFile(file, errors, warnings, biasWords) {
     const loc = `brief ${rel(file)} (${entry?.id || '?'})`;
     const summary = normalize(entry?.summary);
     if (!summary) { pushErr(errors, `${loc}: Zusammenfassung fehlt.`); continue; }
-    lengths.push(summary.length);
+    lengths.push({ loc, len: summary.length });
 
     // source + date required
     const src = Array.isArray(entry?.sources) ? entry.sources[0] : null;
@@ -186,13 +192,20 @@ async function checkBriefFile(file, errors, warnings, biasWords) {
       pushErr(errors, `${loc}: KI-Entwurf Kennzeichen fehlt.`);
     }
 
-    // max 3 sentences / length frame
+    // Satz- und Längenrahmen (gemeinsam mit der KI-Erzeugung)
     const sentenceCount = (summary
       .replace(/\b(\d{1,2})\./g, '$1<dot>') // dates/ordinals
       .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art)\./gi, '$1<dot>')
       .match(/[.!?](\s|$)/g) || []).length;
-    if (sentenceCount > 3) pushErr(errors, `${loc}: mehr als 3 Sätze (${sentenceCount}).`);
-    if (summary.length > 420) pushErr(errors, `${loc}: Zusammenfassung zu lang (${summary.length} Zeichen).`);
+    if (sentenceCount > BRIEF_SUMMARY_MAX_SENTENCES) {
+      pushErr(errors, `${loc}: mehr als ${BRIEF_SUMMARY_MAX_SENTENCES} Sätze (${sentenceCount}).`);
+    }
+    if (summary.length > BRIEF_SUMMARY_MAX_CHARS) {
+      pushErr(errors, `${loc}: Zusammenfassung zu lang (${summary.length} Zeichen, max ${BRIEF_SUMMARY_MAX_CHARS}).`);
+    }
+    if (summary.length < MIN_BRIEF_SUMMARY_CHARS) {
+      pushErr(errors, `${loc}: Zusammenfassung zu kurz (${summary.length} Zeichen, min ${MIN_BRIEF_SUMMARY_CHARS}).`);
+    }
 
     // bias words: warn only for automated brief entries so a single feed wording does not break the whole build/deploy
     const biasHits = findBiasHits(`${entry?.title || ''} ${summary}`, biasWords);
@@ -200,14 +213,14 @@ async function checkBriefFile(file, errors, warnings, biasWords) {
   }
 
   if (lengths.length >= 2) {
-    const avg = lengths.reduce((a, b) => a + b, 0) / lengths.length;
-    for (let i = 0; i < aiEntries.length; i++) {
-      const len = lengths[i];
+    const avg = lengths.reduce((a, b) => a + b.len, 0) / lengths.length;
+    for (const { loc, len } of lengths) {
       const ratio = avg > 0 ? len / avg : 1;
-      // Einzelne Meldungen sind teils legitime Ein-Satz-Zusammenfassungen;
-      // deshalb nur extreme Ausreißer nach unten melden.
-      if (ratio < 0.25 || ratio > 2.2) {
-        pushErr(errors, `brief ${rel(file)} (${aiEntries[i]?.id || '?'}): Länge auffällig (${len} Zeichen, Ø ${Math.round(avg)}).`);
+      // Kurzfassungen reichen jetzt bis 600 Zeichen. Ältere, kürzere Einträge
+      // können übergangsweise noch dabei sein; die Untergrenze wird deshalb
+      // absolut geprüft und nur extreme Ausreißer nach oben gemeldet.
+      if (ratio > MAX_BRIEF_LENGTH_RATIO) {
+        pushErr(errors, `${loc}: Länge auffällig (${len} Zeichen, Ø ${Math.round(avg)}).`);
       }
     }
   }
