@@ -2,9 +2,11 @@ name = "abwaegen"
 compatibility_date = "2026-12-01"
 main = "src/worker.js"
 
-# Tägliche Cron-Auslöser (UTC): 07:00, 13:00 und 19:00 Uhr deutscher Zeit.
-# Ein Lauf um Mitternacht UTC wäre zu früh – dann liegt der heutige Brief noch
-# nicht vor und die Seite zeigt weiter den Vortag.
+# Cron-Auslöser (UTC). Der Worker prüft in scheduled() die deutsche Ortszeit
+# (Europe/Berlin, inkl. Sommer-/Winterzeit) und aktualisiert den Daily Brief
+# genau um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit.
+# Die stündlichen Läufe 06–23 UTC decken alle nötigen Zielzeiten ab
+# (Winter: 23, 08, 11, 14, 17, 20 UTC; Sommer: 22, 07, 10, 13, 16, 19 UTC).
 # Configure secrets in Cloudflare (NOT in this file):
 #   wrangler secret put GITHUB_TOKEN
 # Optional vars:
@@ -16,7 +18,7 @@ directory = "./dist"
 not_found_handling = "404-page"
 
 [triggers]
-crons = ["0 6 * * *", "0 12 * * *", "0 18 * * *"]
+crons = ["0 6-23 * * *"]
 
 # Workers AI binding for Daily Brief summarization (no secret in repo)
 [ai]

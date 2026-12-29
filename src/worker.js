@@ -13,6 +13,7 @@
  */
 
 import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
+import { isBriefUpdateSlot, berlinClock } from './lib/brief-schedule.mjs';
 import { sanitizeInput, detectAbuse, findRelevantSources, buildPrompt, postValidateAnswer, refusalForAbuse, MAX_INPUT } from './lib/argument-check.mjs';
 import argumentTopicsData from './data/argument-themen.json';
 import sourcesData from './data/sources.json';
@@ -20,7 +21,7 @@ import sourcesData from './data/sources.json';
 const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";
 // Muss mit wrangler.toml [triggers] crons übereinstimmen (siehe scripts/check-worker-cron.mjs).
-const EXPECTED_CRONS = ["0 6 * * *", "0 12 * * *", "0 18 * * *"];
+const EXPECTED_CRONS = ["0 6-23 * * *"];
 
 const SECURITY_HEADERS = {
   "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
@@ -430,11 +431,21 @@ export default {
       console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')}) – GitHub-Workflow wird nicht ausgelöst.`);
       return;
     }
+    const scheduledTime = Number(event?.scheduledTime);
+    if (!Number.isFinite(scheduledTime)) {
+      console.error("[cron] scheduledTime fehlt oder ist ungültig – GitHub-Workflow wird nicht ausgelöst.");
+      return;
+    }
+    const clock = berlinClock(scheduledTime);
+    if (!clock || !isBriefUpdateSlot(scheduledTime)) {
+      console.log(`[cron] Kein Brief-Update-Slot (${clock ? `${clock.label} Uhr Berlin` : 'unbekannte Zeit'}) – übersprungen.`);
+      return;
+    }
     ctx.waitUntil((async () => {
       try {
         const result = await triggerGithubWorkflow(env);
         if (result.ok) {
-          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Cron ${cron || EXPECTED_CRONS[0]})`);
+          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Cron ${cron || EXPECTED_CRONS[0]}, Berlin ${clock.label})`);
         } else if (result.skipped) {
           console.error(`[cron] GitHub-Workflow NICHT ausgelöst: ${result.reason}`);
         } else {
