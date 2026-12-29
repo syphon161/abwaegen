@@ -108,6 +108,13 @@ export function selectBriefEntries(items, { caps = BRIEF_GROUP_CAPS, max = BRIEF
   return rankEntries(picked).slice(0, max);
 }
 
+// Globale Top-Meldung oben anzeigen: unabhängig von der Quellgruppe zuerst,
+// der Rest bleibt ohne Dopplung für die Gruppenliste.
+export function splitBriefLead(entries) {
+  const list = Array.isArray(entries) ? entries : [];
+  return { lead: list[0] || null, rest: list.slice(1) };
+}
+
 const MONTHS_DE = { januar: 1, februar: 2, 'märz': 3, april: 4, mai: 5, juni: 6, juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12 };
 
 // Veranstaltungsdatum aus einem Termin-Titel ("... am Mittwoch, dem 13. Januar 2027 ...").

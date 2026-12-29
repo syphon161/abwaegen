@@ -8,6 +8,7 @@ import {
   BRIEF_MIN_ENTRIES,
   institutionGroup,
   selectBriefEntries,
+  splitBriefLead,
   composeBriefSummary,
   sourceHost,
   briefDetailPath,
@@ -25,9 +26,13 @@ const day = dayFile && fs.existsSync(dayFile) ? JSON.parse(fs.readFileSync(dayFi
 const items = Array.isArray(day?.items) ? day.items : [];
 
 const selected = selectBriefEntries(items);
+const { lead, rest } = splitBriefLead(selected);
 const groups = BRIEF_GROUPS
-  .map((g) => ({ ...g, entries: selected.filter((e) => institutionGroup(e) === g.id) }))
+  .map((g) => ({ ...g, entries: rest.filter((e) => institutionGroup(e) === g.id) }))
   .filter((g) => g.entries.length > 0);
+const leadTeaser = lead ? briefTeaser(lead) : "";
+const leadHref = lead ? briefDetailPath(lead.date || latestDate, lead.id) : "";
+const leadSource = lead?.sources?.[0] || null;
 
 const highlights = composeBriefSummary(items, { daySummary: day?.summary });
 const isAiSummary = Boolean(day?.summary?.ai && highlights.length > 0);
@@ -67,6 +72,39 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
           <p class="muted">Für diesen Tag liegt keine Zusammenfassung vor.</p>
         )}
       </div>
+
+      {lead && (
+        <section class="brief-group brief-group-top" aria-labelledby="brief-top">
+          <div class="brief-lead-head">
+            <h2 class="brief-group-title" id="brief-top">Top-Meldung</h2>
+            <span class="badge">Wichtigste Meldung des Tages</span>
+          </div>
+          <article class="brief-item brief-item-top">
+            <h3 class="brief-item-title brief-item-title-top">
+              <a class="brief-item-link" href={leadHref}>{lead.title}</a>
+            </h3>
+            {leadTeaser ? (
+              <p class="brief-item-lead">{leadTeaser}</p>
+            ) : (
+              <p class="brief-item-lead is-missing">Keine Kurzfassung verfügbar – Details und Originalquelle öffnen.</p>
+            )}
+            <div class="brief-item-foot">
+              {leadSource?.url ? (
+                <a class="brief-source" href={leadSource.url} target="_blank" rel="noopener noreferrer">
+                  Quelle: {sourceHost(leadSource.url) || leadSource.label}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              ) : (
+                <span class="brief-source is-missing">Quelle: keine Angabe</span>
+              )}
+              <span class="brief-item-more" aria-hidden="true">
+                Details
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </article>
+        </section>
+      )}
 
       {groups.map((g) => (
         <div class="brief-group">
@@ -213,6 +251,27 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     font-size: 1.15rem;
     font-family: var(--font-body);
     font-weight: 700;
+  }
+  .brief-lead-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brief-item-top {
+    padding: 22px 24px;
+    border-color: var(--color-border-strong);
+  }
+  .brief-item-title-top {
+    display: block;
+    overflow: visible;
+    font-size: clamp(1.18rem, 2vw, 1.4rem);
+    line-height: 1.3;
+  }
+  .brief-item-top .brief-item-lead {
+    color: var(--color-text-soft);
+    font-size: 0.98rem;
+    max-width: 72ch;
   }
   .brief-list {
     display: grid;
@@ -383,6 +442,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
   }
   @media (max-width: 640px) {
     .brief-summary { padding: 18px; }
+    .brief-item-top { padding: 18px; }
     /* Spalte: baseline würde die Zeile auf Max-Content-Breite ziehen und aus dem
        Container laufen lassen – stretch hält sie in der Karte. */
     .brief-earlier-list a { flex-direction: column; gap: 2px; align-items: stretch; }
