@@ -10,26 +10,22 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-29T11:03:29.504Z",
+    "generatedAt": "2026-12-29T13:20:19.447Z",
     "sentences": [
-      "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen.",
-      "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
-      "Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten.",
+      "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen.",
+      "Arbeitsminister Schweitzer hält an der abschlagsfreien Frührente fest.",
+      "Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten.",
+      "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren.",
       "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
     ],
-    "dropped": [
-      {
-        "sentence": "Das Elektromobilitätsgesetz soll Vorteile für E-Auto-Nutzer verlängern, teilweise entfristen und ausweiten.",
-        "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
-      }
-    ],
-    "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
+    "dropped": [],
+    "text": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Arbeitsminister Schweitzer hält an der abschlagsfreien Frührente fest. Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten. Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
   },
   "top": {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
     "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
     "category": "abstimmung",
-    "what": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
+    "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die Partei bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
     "source": {
       "label": "Tagesschau – Inland",
       "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -41,7 +37,7 @@
       "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
       "date": "2026-12-29",
       "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-      "summary": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
+      "summary": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die Partei bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -60,13 +56,13 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "abstimmung",
-      "what": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern."
+      "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die Partei bereitet offenbar einen Antrag vor, um die Regeln zu ändern."
     },
     {
       "id": "auto-www-tagesschau-de-inland-innenpolitik-schweitzer-rente-refor",
       "date": "2026-12-29",
       "title": "Arbeitsminister Schweitzer hält an abschlagsfreier Frührente fest",
-      "summary": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich der Union gegenüber kompromissbereit, allerdings nur auf Basis seines Gesetzentwurfs. Die CDU hatte ursprünglich ebenfalls eine solche Regelung angestrebt.",
+      "summary": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich gegenüber der Union kompromissbereit, allerdings nur auf Basis seines Gesetzentwurfs. Die CDU wollte die Regelung ebenfalls.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -85,13 +81,13 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich der Union gegenüber kompromissbereit, allerdings nur auf Basis seines Gesetzentwurfs. Die CDU hatte ursprünglich ebenfalls eine solche Regelung angestrebt."
+      "what": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich gegenüber der Union kompromissbereit, allerdings nur auf Basis seines Gesetzentwurfs. Die CDU wollte die Regelung ebenfalls."
     },
     {
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247410",
       "date": "2026-12-29",
       "title": "Enge Grenzen für Zurückstellung von Reservisten",
-      "summary": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz. Sie teilt Informationen über die Zurückstellung von Reservisten mit. Es gelten dabei enge Grenzen.",
+      "summary": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt dabei Grenzen für die Zurückstellung von Reservisten.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -110,7 +106,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz. Sie teilt Informationen über die Zurückstellung von Reservisten mit. Es gelten dabei enge Grenzen."
+      "what": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt dabei Grenzen für die Zurückstellung von Reservisten."
     },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-elektromobilitaetsg",
@@ -141,7 +137,7 @@
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247406",
       "date": "2026-12-29",
       "title": "Bund prüft Naturschutzmaßnahmen bei neuer Gentechnik",
-      "summary": "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken. Informationen zu den naturschutzrechtlichen Belangen sollen in einer Antwort auf eine Anfrage der Grünen vorgelegt werden.",
+      "summary": "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken. In einer Antwort auf eine Anfrage der Grünen informiert sie über naturschutzrechtliche Belange.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -160,7 +156,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "regierung",
-      "what": "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken. Informationen zu den naturschutzrechtlichen Belangen sollen in einer Antwort auf eine Anfrage der Grünen vorgelegt werden."
+      "what": "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken. In einer Antwort auf eine Anfrage der Grünen informiert sie über naturschutzrechtliche Belange."
     },
     {
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247412",
@@ -191,8 +187,8 @@
       "id": "auto-www-tagesschau-de-ausland-amerika-usa-angriff-kuba-einschaet",
       "date": "2026-12-29",
       "title": "Erhebliche Zweifel an Bedrohung der USA durch Kuba",
-      "summary": "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Doch Experten bezweifeln, dass von dem Inselstaat eine Gefahr ausgeht.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Die Trump-Regierung rechtfertigt Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Experten und Demokraten können keine Gefahr erkennen, die von dem Inselstaat ausgeht.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
         {
@@ -203,19 +199,20 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "regierung",
-      "what": "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Doch Experten bezweifeln, dass von dem Inselstaat eine Gefahr ausgeht."
+      "what": "Die Trump-Regierung rechtfertigt Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Experten und Demokraten können keine Gefahr erkennen, die von dem Inselstaat ausgeht."
     },
     {
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247404",
       "date": "2026-12-29",
       "title": "Finanzierung des neuen Fischereiforschungsschiffs",
-      "summary": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Ersatzbau für das Fischereiforschungsschiff \"Walther Herwig III\". Es geht um die Finanzierung des neuen Schiffes.",
+      "summary": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Ersatzbau für das Fischereiforschungsschiff \"Walther Herwig III\".",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -234,7 +231,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "regierung",
-      "what": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Ersatzbau für das Fischereiforschungsschiff \"Walther Herwig III\". Es geht um die Finanzierung des neuen Schiffes."
+      "what": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Ersatzbau für das Fischereiforschungsschiff \"Walther Herwig III\"."
     }
   ]
 }

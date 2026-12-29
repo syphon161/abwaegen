@@ -1,9 +1,9 @@
 {
   "meta": {
     "generatedAt": "2026-12-29",
-    "updatedAt": "2026-12-29T11:03:29.550Z",
+    "updatedAt": "2026-12-29T13:20:19.487Z",
     "latest": "2026-12-29",
-    "days": 12,
+    "days": 14,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
@@ -15,7 +15,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
         "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
         "category": "abstimmung",
-        "what": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
+        "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die Partei bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -28,20 +28,16 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-29T11:03:29.504Z",
+        "generatedAt": "2026-12-29T13:20:19.447Z",
         "sentences": [
-          "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen.",
-          "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
-          "Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten.",
+          "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen.",
+          "Arbeitsminister Schweitzer hält an der abschlagsfreien Frührente fest.",
+          "Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten.",
+          "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren.",
           "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
         ],
-        "dropped": [
-          {
-            "sentence": "Das Elektromobilitätsgesetz soll Vorteile für E-Auto-Nutzer verlängern, teilweise entfristen und ausweiten.",
-            "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
-          }
-        ],
-        "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
+        "dropped": [],
+        "text": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Arbeitsminister Schweitzer hält an der abschlagsfreien Frührente fest. Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten. Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
       }
     },
     {
@@ -79,16 +75,16 @@
     },
     {
       "date": "2026-12-27",
-      "count": 7,
+      "count": 6,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
-        "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
-        "category": "meldung",
-        "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit bei der aktuellen Abstimmung.",
+        "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
+        "title": "Erneut Proteste gegen Regierung in Israel",
+        "category": "regierung",
+        "what": "In Israel demonstrieren Regierungsgegner zum dritten Mal am Samstag. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premierminister Netanjahu hatte die Proteste erneut aufgerufen.",
         "source": {
           "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
           "date": "2026-12-27"
         }
       },
@@ -184,7 +180,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
         "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "Der Richterbund warnt vor der Personalie des sächsischen Justizministers Brämer. Dieser hat nach MDR-Informationen einen verurteilten Straftäter als Büroleiter eingestellt. Der Richterbund hält dies für ein Alarmsignal und sieht mögliche Schritte der Bundesregierung vor.",
+        "what": "Der Richterbund warnt vor der Personalie von Sachsen-Anhalts Justizminister Brämer von der AfD. Dieser hat laut MDR einen verurteilten Straftäter als Büroleiter eingestellt. Die Organisation sieht darin ein Alarmsignal und erwägt Schritte der Bundesregierung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
@@ -217,7 +213,7 @@
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
         "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
         "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls ausweiten. Ein Gesetz soll dies ermöglichen. Damit soll der Kampf gegen Finanzkriminalität gestärkt werden.",
+        "what": "Die Bundesregierung will den Zoll stärker gegen Finanzkriminalität einsetzen. Mit einem Gesetz zur Neuaufstellung und Ausweitung der Befugnisse des Zolls wird ein Teil des Aktionsplans Organisierte Kriminalität umgesetzt.",
         "source": {
           "label": "Bundesregierung – kompakt",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
@@ -250,7 +246,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung und verloren.",
+        "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten trägt die Kommune. Aus Nordrhein-Westfalen klagten sieben Kommunen vor dem Bundesverfassungsgericht, ohne Erfolg.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -267,7 +263,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und Energiepreise bestimmten das Parlamentsjahr 2026. Es wurden Gesetze zur inneren und äußeren Sicherheit sowie erste Sozialstaatsreformen verabschiedet. Dazu zählen eine Widerspruchsregelung für Organspenden, eine Reform der Pflegeversicherung und Gesetze zur Stärkung der Bundeswehr.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren und äußeren Sicherheit wurden verabschiedet, darunter Regelungen zum Schutz kritischer Infrastrukturen, zur Cyberabwehr, zur Nachrichtendienste und zur IP-Adressspeicherung. Zudem beschloss der Bundestag Gesetze zur Stärkung der Bundeswehr und Maßnahmen gegen steigende Spritpreise. Sozialstaatliche Reformen umfassten die Umbenennung von Bürgergeld in Grundsicherung, eine Finanzreform der Krankenversicherung sowie eine Neuordnung der Pflegeversicherung.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -278,16 +274,16 @@
     },
     {
       "date": "2026-12-18",
-      "count": 8,
+      "count": 1,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-01b-htm",
-        "title": "18.12.2026 | Stromsteuer sinkt, Zuckergetränkesteuer kommt – Bundesrat billigt Haushaltsbegleitgesetz 2027",
-        "category": "gesetz",
-        "what": "Der Bundesrat hat das Haushaltsbegleitgesetz 2027 verabschiedet. Die Stromsteuer wird gesenkt. Eine Steuer auf Zuckergetränke wird eingeführt.",
+        "id": "auto-www-bundestag-de-resource-blob-473454-ablaufplan-kommende-wo",
+        "title": "Parlament: Geplanter Ablauf der Plenarsitzung (120. - 122. Sitzung)",
+        "category": "debatte",
+        "what": "Das Parlament plant Sitzungen für die 120. bis 122. Sitzung. Der genaue Ablauf ist noch nicht bekannt. Es liegen keine weiteren Details vor.",
         "source": {
-          "label": "Bundesrat – Plenum kompakt",
-          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01b.html#top-1b",
+          "label": "Deutscher Bundestag – Tagesordnungen",
+          "url": "https://www.bundestag.de/resource/blob/473454/Ablaufplan-kommende-Woche.pdf",
           "date": "2026-12-18"
         }
       },
@@ -312,17 +308,51 @@
     },
     {
       "date": "2026-12-16",
-      "count": 5,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
         "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
         "category": "debatte",
-        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur 38. Sitzung. Das Thema umfasst Bauwesen, Wohnen und Stadtentwicklung.",
+        "what": "Die 38. Sitzung zum Thema Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung findet am Mittwoch, 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur Sitzung.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
           "date": "2026-12-16"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-11",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
+        "title": "Wochenzeitung „Das Parlament“: Demokratieforscher Hans Vorländer sieht in Wahl Siegmunds zweite Zeitenwende",
+        "category": "regierung",
+        "what": "Vorab-Meldung zu einem Interview in der nächsten Ausgabe der Wochenzeitung „Das Parlament“ (Erscheinungstag: 13. Dezember 2026) -- bei Nennung der Quelle frei zur sofortigen Veröffentlichung -- Der Demokratieforscher Hans Vorländer sieht die Wahl des AfD-Politikers Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt als „zweite Zeitenwende“ nach der Vollinvasion Russlands in der Ukraine.",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
+          "date": "2026-12-11"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-10",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
+        "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
+        "category": "termine",
+        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, 17. Dezember 2026 um 11.30 Uhr im Reichstagsgebäude den ägyptischen Außenminister Badr Abdelatty zu einem Gespräch. Die Sitzung findet auf der Präsidialebene im Saal 2 N 037 statt. Die Akkreditierung ist für den Zutritt notwendig.",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
+          "date": "2026-12-10"
         }
       },
       "summary": null
