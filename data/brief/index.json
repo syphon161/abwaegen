@@ -1,9 +1,9 @@
 {
   "meta": {
     "generatedAt": "2026-12-29",
-    "updatedAt": "2026-12-29T14:02:24.027Z",
+    "updatedAt": "2026-12-29T16:38:53.789Z",
     "latest": "2026-12-29",
-    "days": 12,
+    "days": 14,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
@@ -24,20 +24,29 @@
       },
       "summary": {
         "date": "2026-12-29",
-        "kind": "ai",
-        "ai": true,
-        "label": "KI-Zusammenfassung",
-        "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-29T14:02:23.969Z",
-        "sentences": [
-          "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen.",
-          "Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz.",
-          "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
-          "Die Bundesregierung plant, die Vorteile für Nutzer von E-Autos wie die Nutzung von Busspuren zu verlängern und auszuweiten.",
-          "Die britische Regierung erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen."
-        ],
+        "kind": "top-titles",
+        "ai": false,
+        "label": "Ohne KI – Top-Meldungen",
+        "sentences": [],
         "dropped": [],
-        "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung plant, die Vorteile für Nutzer von E-Autos wie die Nutzung von Busspuren zu verlängern und auszuweiten. Die britische Regierung erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen."
+        "top": [
+          {
+            "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
+            "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
+            "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html"
+          },
+          {
+            "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247410",
+            "title": "Enge Grenzen für Zurückstellung von Reservisten",
+            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247410"
+          },
+          {
+            "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-karlsruhe-abschuss-",
+            "title": "Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus",
+            "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/karlsruhe/abschuss-von-hornisgrinde-wolf-vorerst-ausgesetzt-100.html"
+          }
+        ],
+        "text": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen · Enge Grenzen für Zurückstellung von Reservisten · Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus"
       }
     },
     {
@@ -75,16 +84,16 @@
     },
     {
       "date": "2026-12-27",
-      "count": 6,
+      "count": 4,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-inland-innenpolitik-facharzt-termin-debatt",
-        "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
-        "category": "termine",
-        "what": "Gesundheitsminister Linnemann fordert für Kassenpatienten schnellere Facharzttermine, die in dringenden Fällen innerhalb von sieben Werktagen stattfinden sollen. Der Spitzenverband der gesetzlichen Krankenkassen hält diese Garantie für unzureichend und unterbreitet neue Vorschläge.",
+        "id": "auto-www-dw-com-de-wieder-krawalle-bei-protesten-gegen-regierung-",
+        "title": "Wieder Krawalle bei Protesten gegen Regierung in Israel",
+        "category": "gesetz",
+        "what": "In Israel ist es bei Kundgebungen gegen die Regierung von Premier Eisenkot erneut zu Ausschreitungen gekommen. Ex-Ministerpräsident Netanjahu bekräftigte, die Proteste würden bis zum Sturz der Regierung fortgesetzt.",
         "source": {
-          "label": "Tagesschau – Inland",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+          "label": "Deutsche Welle – Nachrichten",
+          "url": "https://www.dw.com/de/wieder-krawalle-bei-protesten-gegen-regierung-in-israel/a-80300665?maca=de-rss-de-all-1119-rdf",
           "date": "2026-12-27"
         }
       },
@@ -108,7 +117,7 @@
     },
     {
       "date": "2026-12-26",
-      "count": 5,
+      "count": 4,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
@@ -141,7 +150,7 @@
     },
     {
       "date": "2026-12-25",
-      "count": 1,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
@@ -174,7 +183,7 @@
     },
     {
       "date": "2026-12-24",
-      "count": 3,
+      "count": 4,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
@@ -207,7 +216,7 @@
     },
     {
       "date": "2026-12-23",
-      "count": 7,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
@@ -274,7 +283,7 @@
     },
     {
       "date": "2026-12-18",
-      "count": 8,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
@@ -308,7 +317,7 @@
     },
     {
       "date": "2026-12-16",
-      "count": 7,
+      "count": 3,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
@@ -319,6 +328,40 @@
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
           "date": "2026-12-16"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-11",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
+        "title": "Wochenzeitung „Das Parlament“: Demokratieforscher Hans Vorländer sieht in Wahl Siegmunds zweite Zeitenwende",
+        "category": "regierung",
+        "what": "Vorab-Meldung zu einem Interview in der nächsten Ausgabe der Wochenzeitung „Das Parlament“ (Erscheinungstag: 13. Dezember 2026) -- bei Nennung der Quelle frei zur sofortigen Veröffentlichung -- Der Demokratieforscher Hans Vorländer sieht die Wahl des AfD-Politikers Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt als „zweite Zeitenwende“ nach der Vollinvasion Russlands in der Ukraine.",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
+          "date": "2026-12-11"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-10",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
+        "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
+        "category": "termine",
+        "what": "Stand: 10.12.2026 – Änderungen vorbehalten Donnerstag, 17. Dezember 2026 Bundestagspräsidentin Julia Klöckner empfängt den Außenminister der Arabischen Republik Ägypten, Badr Abdelatty, zu einem Gespräch Zeit: 11.30 Uhr (Bildtermin) Ort: Reichstagsgebäude, Präsidialebene, Saal 2 N 037 Hinweis: Zutritt zur Präsidialebene ab 11.20 Uhr Hinweis: Zum Betreten der Gebäude des Deutschen Bundestages ist eine gültige Akkredi.",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
+          "date": "2026-12-10"
         }
       },
       "summary": null

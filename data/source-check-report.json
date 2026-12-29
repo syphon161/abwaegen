@@ -1,8 +1,14 @@
 {
-  "generatedAt": "2026-12-23",
-  "okCount": 244,
+  "generatedAt": "2026-12-29",
+  "okCount": 274,
   "brokenCount": 14,
   "broken": [
+    {
+      "url": "https://www.berlin.de/wahlen/",
+      "name": "Landeswahlleiterin Berlin",
+      "status": 403,
+      "error": null
+    },
     {
       "url": "https://wahlergebnisse.brandenburg.de/",
       "name": "Landeswahlleiter Brandenburg",
@@ -28,22 +34,28 @@
       "error": null
     },
     {
-      "url": "https://www.hamburgische-buergerschaft.de/recherchieren",
-      "name": "hamburgische-buergerschaft.de/recherchieren",
-      "status": 0,
-      "error": "fetch failed"
-    },
-    {
       "url": "https://web.archive.org/web/20250503162240/https:/www.verfassungsschutz.de/SharedDocs/pressemitteilungen/DE/2025/pressemitteilung-2025-05-02.html",
       "name": "web.archive.org/web/20250503162240/https:/www.verfassungsschutz.de/SharedDocs/pressemitteilungen/DE/2025/pressemitteilung-2025-05-02.html",
       "status": 429,
       "error": null
     },
     {
+      "url": "https://www.bundesverfassungsgericht.de/SiteGlobals/Forms/Suche/Entscheidungensuche_Formular.html",
+      "name": "bundesverfassungsgericht.de/SiteGlobals/Forms/Suche/Entscheidungensuche_Formular.html",
+      "status": 0,
+      "error": "This operation was aborted"
+    },
+    {
       "url": "https://www.verfassungsschutz.de/DE/themen/rechtsextremismus/parteien/parteien_node.html",
       "name": "verfassungsschutz.de/DE/themen/rechtsextremismus/parteien/parteien_node.html",
       "status": 404,
       "error": null
+    },
+    {
+      "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2017/bvg17-004.html",
+      "name": "bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2017/bvg17-004.html",
+      "status": 0,
+      "error": "This operation was aborted"
     },
     {
       "url": "https://www.bamf.de/DE/Themen/themen-node.html",
@@ -60,18 +72,6 @@
     {
       "url": "https://www.bundesnetzagentur.de/",
       "name": "bundesnetzagentur.de",
-      "status": 404,
-      "error": null
-    },
-    {
-      "url": "https://www.mindestlohn-kommission.de/de/Mindestlohnkommission/Gesetzlicher-Auftrag/gesetzlicher-auftrag_node",
-      "name": "mindestlohn-kommission.de/de/Mindestlohnkommission/Gesetzlicher-Auftrag/gesetzlicher-auftrag_node",
-      "status": 404,
-      "error": null
-    },
-    {
-      "url": "https://www.mindestlohn-kommission.de/de/Mindestlohnkommission/Beschluesse-der-Mindestlohnkommission/beschluesse-der-mindestlohnkommission_node",
-      "name": "mindestlohn-kommission.de/de/Mindestlohnkommission/Beschluesse-der-Mindestlohnkommission/beschluesse-der-mindestlohnkommission_node",
       "status": 404,
       "error": null
     },

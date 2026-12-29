@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-29",
   "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 209,
-    "sourcedItems": 209,
+    "totalItems": 238,
+    "sourcedItems": 238,
     "brief": {
-      "total": 35,
-      "sourced": 35
+      "total": 64,
+      "sourced": 64
     },
     "arguments": {
       "total": 84,
@@ -19,7 +19,7 @@
   },
   "partyCount": 15,
   "programCount": 15,
-  "briefCount": 35,
+  "briefCount": 64,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -65,33 +65,33 @@
     }
   ],
   "briefSourceMix": {
-    "amtlich": 29,
+    "amtlich": 38,
     "partei": 0,
-    "sonstige": 6
+    "sonstige": 26
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 35,
-    "noFactionRefCount": 33,
-    "noFactionRefShare": 0.9429,
+    "totalBriefs": 64,
+    "noFactionRefCount": 53,
+    "noFactionRefShare": 0.8281,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
-        "count": 1,
-        "share": 0.0286
+        "count": 2,
+        "share": 0.0313
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
         "count": 1,
-        "share": 0.0286
+        "share": 0.0156
       },
       {
         "id": "gruene",
         "label": "Bündnis 90/Die Grünen",
-        "count": 0,
-        "share": 0
+        "count": 2,
+        "share": 0.0313
       },
       {
         "id": "fdp",
@@ -102,14 +102,14 @@
       {
         "id": "afd",
         "label": "AfD",
-        "count": 1,
-        "share": 0.0286
+        "count": 5,
+        "share": 0.0781
       },
       {
         "id": "linke",
         "label": "Die Linke",
-        "count": 0,
-        "share": 0
+        "count": 1,
+        "share": 0.0156
       },
       {
         "id": "bsw",
@@ -128,8 +128,8 @@
   "gaps": [],
   "gapCount": 0,
   "correctionsCount": 0,
-  "linkedSources": 244,
-  "linkedSourcesTotal": 258,
+  "linkedSources": 274,
+  "linkedSourcesTotal": 288,
   "linkedProgrammes": 15,
   "linkedProgrammesTotal": 15,
   "statesWithResult": 16,

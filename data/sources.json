@@ -1,9 +1,9 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23",
+    "generatedAt": "2026-12-29",
     "method": "Automatisch aus Projektdaten gesammelt + kuratierte hochwertige Primär-/Fachquellen. Jede URL wurde beim Generieren per HTTP geprüft; nur URLs mit Status 200 werden als verlinkbar markiert.",
-    "total": 258,
-    "okCount": 244,
+    "total": 288,
+    "okCount": 274,
     "brokenCount": 14
   },
   "items": [
@@ -13,13 +13,12 @@
       "type": "Amtlich",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
-        "brief.json",
         "arguments.json"
       ],
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesagentur für Arbeit",
@@ -30,7 +29,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesamt für Verfassungsschutz",
@@ -41,7 +40,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesanzeiger",
@@ -52,7 +51,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesbank",
@@ -63,7 +62,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesbank.de/de/aufgaben/themen/schuldenbremse-613796",
@@ -76,7 +75,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesministerium der Finanzen",
@@ -89,7 +88,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesministerium der Justiz",
@@ -100,7 +99,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesministerium des Innern",
@@ -111,7 +110,7 @@
       "curated": true,
       "httpStatus": 400,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesministerium für Arbeit und Soziales",
@@ -122,7 +121,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesministerium für Wirtschaft und Klimaschutz",
@@ -135,7 +134,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesrechnungshof",
@@ -146,7 +145,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesregierung",
@@ -159,7 +158,72 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/abschaffung-bonpflicht-2453568",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/abschaffung-bonpflicht-2453568",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/ausbau-stromnetze-2426546",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/ausbau-stromnetze-2426546",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/deutschlandticket-2134074",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/deutschlandticket-2134074",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/eeg-novelle-netzpaket-strom-2448636",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/eeg-novelle-netzpaket-strom-2448636",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/elektromobilitaetsgesetz-2448642",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/elektromobilitaetsgesetz-2448642",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
@@ -167,13 +231,51 @@
       "type": "Amtlich",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
-        "brief.json",
         "arguments.json"
       ],
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/mittelstand-bundesregierung-2449296",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/mittelstand-bundesregierung-2449296",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/statement-by-the-president-of-the-french-republic-the-federal-chancellor-of-germany-the-president-of-the-council-of-ministers-of-the-italian-republic-the-prime-minister-of-poland-the-prime-minister-of-the-united-kingdom-the-president-of-the-european-council-and-the-president-of-the-european-commission-2467724",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/statement-by-the-president-of-the-french-republic-the-federal-chancellor-of-germany-the-president-of-the-council-of-ministers-of-the-italian-republic-the-prime-minister-of-poland-the-prime-minister-of-the-united-kingdom-the-president-of-the-european-council-and-the-president-of-the-european-commission-2467724",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesverfassungsgericht",
@@ -184,7 +286,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2017/bvg17-004.html",
@@ -195,9 +297,10 @@
         "parties.json"
       ],
       "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
+      "httpStatus": 0,
+      "ok": false,
+      "checkedAt": "2026-12-29",
+      "error": "This operation was aborted"
     },
     {
       "name": "bundesverfassungsgericht.de/SiteGlobals/Forms/Suche/Entscheidungensuche_Formular.html",
@@ -208,9 +311,10 @@
         "parties.json"
       ],
       "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
+      "httpStatus": 0,
+      "ok": false,
+      "checkedAt": "2026-12-29",
+      "error": "This operation was aborted"
     },
     {
       "name": "Bundeswahlleiterin",
@@ -221,7 +325,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundeswahlleiterin – Bundestagswahl 2025 (Ergebnisse)",
@@ -229,12 +333,13 @@
       "type": "Amtlich",
       "about": "Amtliches Endergebnis der Bundestagswahl 2025 (Zweitstimmen).",
       "usedIn": [
+        "parties.json",
         "btw2025.json"
       ],
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/bundestagswahlen/2025.html",
@@ -242,13 +347,12 @@
       "type": "Amtlich",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
-        "brief.json",
         "elections.json"
       ],
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/europawahlen/2024.html",
@@ -261,7 +365,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-1.html",
@@ -269,12 +373,13 @@
       "type": "Amtlich",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
+        "parties.json",
         "landtagswahlen.json"
       ],
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-10.html",
@@ -287,7 +392,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-11.html",
@@ -300,7 +405,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-12.html",
@@ -313,7 +418,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-13.html",
@@ -326,7 +431,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-14.html",
@@ -339,7 +444,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-15.html",
@@ -352,7 +457,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-16.html",
@@ -365,7 +470,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-2.html",
@@ -378,7 +483,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-3.html",
@@ -391,7 +496,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-4.html",
@@ -404,7 +509,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-5.html",
@@ -417,7 +522,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-6.html",
@@ -430,7 +535,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-7.html",
@@ -443,7 +548,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-8.html",
@@ -456,7 +561,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/landtagswahlen/land-9.html",
@@ -469,7 +574,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeswahlleiterin.de/service/wahltermine.html",
@@ -483,7 +588,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundeszentrale für politische Bildung (bpb)",
@@ -494,7 +599,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "destatis.de/DE/Themen/Arbeit/Verdienste/Mindestloehne/_inhalt.html",
@@ -507,7 +612,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "destatis.de/DE/Themen/Staat/Steuern/_inhalt.html",
@@ -520,7 +625,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Eurostat",
@@ -531,7 +636,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Gesetze im Internet",
@@ -544,7 +649,20 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "gesetze-im-internet.de/bwahlg/__4.html",
+      "url": "https://www.gesetze-im-internet.de/bwahlg/__4.html",
+      "type": "Amtlich",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "parties.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "gesetze-im-internet.de/gg",
@@ -557,7 +675,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Bayern",
@@ -568,7 +686,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Brandenburg",
@@ -579,7 +697,7 @@
       "curated": true,
       "httpStatus": 0,
       "ok": false,
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-29",
       "error": "fetch failed"
     },
     {
@@ -594,7 +712,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Mecklenburg-Vorpommern",
@@ -607,7 +725,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Niedersachsen",
@@ -618,7 +736,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Nordrhein-Westfalen",
@@ -629,7 +747,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Rheinland-Pfalz",
@@ -642,7 +760,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Saarland",
@@ -653,7 +771,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Sachsen",
@@ -666,7 +784,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Sachsen-Anhalt",
@@ -679,7 +797,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Schleswig-Holstein",
@@ -690,7 +808,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiter Thüringen",
@@ -701,7 +819,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiterin Baden-Württemberg",
@@ -712,18 +830,20 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiterin Berlin",
       "url": "https://www.berlin.de/wahlen/",
       "type": "Amtlich",
       "about": "Offizielle Wahlseite des Landes Berlin.",
-      "usedIn": [],
+      "usedIn": [
+        "wahlen.json"
+      ],
       "curated": true,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
+      "httpStatus": 403,
+      "ok": false,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiterin Bremen",
@@ -736,7 +856,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Landeswahlleiterin Hessen",
@@ -749,7 +869,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "landeswahlleiterin.niedersachsen.de/startseite",
@@ -762,7 +882,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "saarland.de/landeswahlleiterin/home",
@@ -775,7 +895,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "statistik.bayern.de/wahlen/landtagswahlen/index.html",
@@ -788,7 +908,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Statistisches Bundesamt (Destatis)",
@@ -799,11 +919,11 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/wirtschaft/verbraucher/immobilienpreise-deutschland-statistisches-bundesamt-100.html",
-      "url": "https://www.tagesschau.de/wirtschaft/verbraucher/immobilienpreise-deutschland-statistisches-bundesamt-100.html",
+      "name": "tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
       "type": "Amtlich",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -812,7 +932,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Umweltbundesamt",
@@ -825,7 +945,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "umweltbundesamt.de/themen/klima-energie",
@@ -839,7 +959,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "umweltbundesamt.de/themen/klima-energie/erneuerbare-energien",
@@ -852,7 +972,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "umweltbundesamt.de/themen/klima-energie/treibhausgas-emissionen",
@@ -865,7 +985,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "verfassungsschutz.de/DE/themen/linksextremismus/linksextremismus_node.html",
@@ -878,7 +998,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "verfassungsschutz.de/DE/themen/rechtsextremismus/parteien/parteien_node.html",
@@ -891,7 +1011,7 @@
       "curated": false,
       "httpStatus": 404,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "verfassungsschutz.de/DE/themen/rechtsextremismus/rechtsextremismus_node.html",
@@ -904,7 +1024,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "verfassungsschutz.de/SharedDocs/pressemitteilungen/DE/2022/pressemitteilung-2022-1-afd.html",
@@ -917,7 +1037,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wahlen.brandenburg.de/wahlen/de",
@@ -930,7 +1050,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wahlen.rlp.de/landtagswahl/bekanntmachungen/bekanntmachung-endergebnis-lw-2026",
@@ -944,7 +1064,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wahlen.sachsen-anhalt.de/zu-den-wahlen/landtagswahl",
@@ -957,7 +1077,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wahlen.thueringen.de/landtagswahlen/lw_informationen.asp",
@@ -970,7 +1090,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "web.archive.org/web/20250503162240/https:/www.verfassungsschutz.de/SharedDocs/pressemitteilungen/DE/2025/pressemitteilung-2025-05-02.html",
@@ -983,7 +1103,18 @@
       "curated": false,
       "httpStatus": 429,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "BR24",
+      "url": "https://www.br.de/nachrichten/",
+      "type": "Medien",
+      "about": "Öffentlich-rechtliches Nachrichtenportal des Bayerischen Rundfunks; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Correctiv",
@@ -994,7 +1125,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Deutsche Welle",
@@ -1005,7 +1136,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Deutschlandfunk",
@@ -1016,7 +1147,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "dpa",
@@ -1027,7 +1158,40 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "hessenschau",
+      "url": "https://www.hessenschau.de/",
+      "type": "Medien",
+      "about": "Regionalnachrichten aus Hessen; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "MDR",
+      "url": "https://www.mdr.de/nachrichten/index.html",
+      "type": "Medien",
+      "about": "Öffentlich-rechtliche Rundfunkanstalt; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "NDR",
+      "url": "https://www.ndr.de/nachrichten/",
+      "type": "Medien",
+      "about": "Öffentlich-rechtliche Rundfunkanstalt; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Phoenix",
@@ -1038,7 +1202,18 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "rbb24",
+      "url": "https://www.rbb24.de/",
+      "type": "Medien",
+      "about": "Regionalnachrichten aus Berlin und Brandenburg; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Reuters",
@@ -1049,7 +1224,18 @@
       "curated": true,
       "httpStatus": 401,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "SWR Aktuell",
+      "url": "https://www.swr.de/swraktuell/index.html",
+      "type": "Medien",
+      "about": "Regionalnachrichten aus dem Süden-Westen Deutschlands; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Tagesschau",
@@ -1060,11 +1246,11 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/amerika/eisenkot-antrittsbesuch-bei-trump-100.html",
-      "url": "https://www.tagesschau.de/ausland/amerika/eisenkot-antrittsbesuch-bei-trump-100.html",
+      "name": "tagesschau.de/ausland/amerika/trump-ki-chips-china-100.html",
+      "url": "https://www.tagesschau.de/ausland/amerika/trump-ki-chips-china-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1073,11 +1259,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/amerika/paketelieferung-drohnen-texas-100.html",
-      "url": "https://www.tagesschau.de/ausland/amerika/paketelieferung-drohnen-texas-100.html",
+      "name": "tagesschau.de/ausland/amerika/us-angriff-kuba-reaktionen-100.html",
+      "url": "https://www.tagesschau.de/ausland/amerika/us-angriff-kuba-reaktionen-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1086,11 +1272,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html",
-      "url": "https://www.tagesschau.de/ausland/amerika/usa-treffen-trump-eisenkot-100.html",
+      "name": "tagesschau.de/ausland/amerika/usa-angriff-kuba-einschaetzung-bedrohungslage-experten-100.html",
+      "url": "https://www.tagesschau.de/ausland/amerika/usa-angriff-kuba-einschaetzung-bedrohungslage-experten-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1099,11 +1285,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/amerika/usa-trump-eisenkot-100.html",
-      "url": "https://www.tagesschau.de/ausland/amerika/usa-trump-eisenkot-100.html",
+      "name": "tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
+      "url": "https://www.tagesschau.de/ausland/amerika/usa-kuba-angriff-104.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1112,11 +1298,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/amerika/usa-trump-verkauft-regierungsgebaude-100.html",
-      "url": "https://www.tagesschau.de/ausland/amerika/usa-trump-verkauft-regierungsgebaude-100.html",
+      "name": "tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
+      "url": "https://www.tagesschau.de/ausland/asien/irak-kataibmiliz-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1125,11 +1311,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/asien/iran-energiekrise-100.html",
-      "url": "https://www.tagesschau.de/ausland/asien/iran-energiekrise-100.html",
+      "name": "tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
+      "url": "https://www.tagesschau.de/ausland/asien/israel-hisbollah-libanon-110.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1138,11 +1324,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/europa/kiew-massiv-angegriffen-100.html",
-      "url": "https://www.tagesschau.de/ausland/europa/kiew-massiv-angegriffen-100.html",
+      "name": "tagesschau.de/ausland/asien/israel-proteste-210.html",
+      "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1151,11 +1337,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/europa/serbien-ministerpraesident-100.html",
-      "url": "https://www.tagesschau.de/ausland/europa/serbien-ministerpraesident-100.html",
+      "name": "tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+      "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1164,11 +1350,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/ausland/europa/soskic-neuer-premier-in-serbien-100.html",
-      "url": "https://www.tagesschau.de/ausland/europa/soskic-neuer-premier-in-serbien-100.html",
+      "name": "tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
+      "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1177,11 +1363,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/inland/gesellschaft/friseure-kostenlose-haarschnitte-barber-angels-100.html",
-      "url": "https://www.tagesschau.de/inland/gesellschaft/friseure-kostenlose-haarschnitte-barber-angels-100.html",
+      "name": "tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-222.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1190,11 +1376,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/inland/gesellschaft/rki-grippe-corona-100.html",
-      "url": "https://www.tagesschau.de/inland/gesellschaft/rki-grippe-corona-100.html",
+      "name": "tagesschau.de/ausland/europa/ukraine-angriffe-224.html",
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-angriffe-224.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1203,11 +1389,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/inland/gesellschaft/spendenbereitschaft-deutschland-100.html",
-      "url": "https://www.tagesschau.de/inland/gesellschaft/spendenbereitschaft-deutschland-100.html",
+      "name": "tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-russland-nach-waffenruhe-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1216,7 +1402,33 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/aenderungen-grenzkontrollen-100.html",
+      "url": "https://www.tagesschau.de/inland/aenderungen-grenzkontrollen-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/angriffe-bahn-mitarbeiter-zahlen-100.html",
+      "url": "https://www.tagesschau.de/inland/angriffe-bahn-mitarbeiter-zahlen-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-bund-laender-100.html",
@@ -1229,7 +1441,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-merz-kritik-100.html",
@@ -1242,7 +1454,124 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-reaktionen-merz-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/afd-verbotsverfahren-reaktionen-merz-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/reiche-wirtschaftsministerin-bilanz-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/reiche-wirtschaftsministerin-bilanz-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/schwarz-rot-reformen-bilanz-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/schwarz-rot-reformen-bilanz-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/schweitzer-rente-reform-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/schweitzer-rente-reform-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/tanken-jahreswechsel-100.html",
+      "type": "Medien",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "tagesschau.de/inland/innenpolitik/unklarheit-zum-ende-der-telefonischen-krankschreibung-100.html",
@@ -1255,11 +1584,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/kultur/60-jahre-glorreiche-halunken-western-100.html",
-      "url": "https://www.tagesschau.de/kultur/60-jahre-glorreiche-halunken-western-100.html",
+      "name": "tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
       "type": "Medien",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1268,122 +1597,29 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/kultur/clint-eastwood-tot-102.html",
-      "url": "https://www.tagesschau.de/kultur/clint-eastwood-tot-102.html",
+      "name": "WDR",
+      "url": "https://www1.wdr.de/nachrichten/index.html",
       "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
+      "about": "Öffentlich-rechtlicher Rundfunk; als Sekundärquelle einzuordnen.",
+      "usedIn": [],
+      "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "tagesschau.de/mehr/tagesschau24-nachrichten-102.html",
-      "url": "https://www.tagesschau.de/mehr/tagesschau24-nachrichten-102.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-weihnachtsrally-100.html",
-      "url": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-weihnachtsrally-100.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "tagesschau.de/wirtschaft/technologie/tesla-vorstufe-autonomes-fahren-assistenzsystem-100.html",
-      "url": "https://www.tagesschau.de/wirtschaft/technologie/tesla-vorstufe-autonomes-fahren-assistenzsystem-100.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "tagesschau.de/wirtschaft/unternehmen/commerzbank-unicredit-uebernahme-vorstaende-ruecktritt-100.html",
-      "url": "https://www.tagesschau.de/wirtschaft/unternehmen/commerzbank-unicredit-uebernahme-vorstaende-ruecktritt-100.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "tagesschau.de/wirtschaft/unternehmen/nvidia-uebergangsteam-100.html",
-      "url": "https://www.tagesschau.de/wirtschaft/unternehmen/nvidia-uebergangsteam-100.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "tagesschau.de/wirtschaft/unternehmen/spenden-engagement-wohlfahrt-100.html",
-      "url": "https://www.tagesschau.de/wirtschaft/unternehmen/spenden-engagement-wohlfahrt-100.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "tagesschau.de/wissen/gesundheit/mers-coronavirus-in-china-100.html",
-      "url": "https://www.tagesschau.de/wissen/gesundheit/mers-coronavirus-in-china-100.html",
-      "type": "Medien",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "brief.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "ZDF heute",
-      "url": "https://www.zdf.de/nachrichten",
+      "name": "ZDFheute",
+      "url": "https://www.zdfheute.de/",
       "type": "Medien",
       "about": "Öffentlich-rechtliche Nachrichten; als Sekundärquelle einzuordnen.",
       "usedIn": [],
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "abgeordnetenwatch.de",
@@ -1394,7 +1630,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "abgeordnetenwatch.de/api/v2/parliament-periods",
@@ -1407,7 +1643,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundesrat",
@@ -1418,7 +1654,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html",
@@ -1431,7 +1667,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html",
@@ -1444,7 +1680,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html",
@@ -1457,7 +1693,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html",
@@ -1470,7 +1706,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html",
@@ -1483,7 +1719,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrat.de/DE/bundesrat/mitglieder/mitglieder-node.html",
@@ -1496,7 +1732,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bundestag – Drucksachen und Dokumente",
@@ -1507,7 +1743,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundestag.de/dokumente/analysen",
@@ -1520,7 +1756,59 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/dokumente/textarchiv/2026/kw52-psp-rohwer-1246952",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw52-psp-rohwer-1246952",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/dokumente/textarchiv/2026/kw53-interview-frei-1239296",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-interview-frei-1239296",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/dokumente/textarchiv/2026/kw53-interview-pellmann-1239302",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-interview-pellmann-1239302",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundestag.de/parlament/aufgaben/haushalt_neu",
@@ -1534,7 +1822,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundestag.de/parlament/fraktionen",
@@ -1547,11 +1835,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1246990",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1246990",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247388",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247388",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1560,11 +1848,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1246992",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1246992",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247390",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247390",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1573,11 +1861,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247086",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247086",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247400",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247400",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1586,11 +1874,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247088",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247088",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247404",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247404",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1599,11 +1887,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247090",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247090",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247406",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247406",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1612,11 +1900,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247092",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247092",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247410",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247410",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1625,11 +1913,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247094",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247094",
+      "name": "bundestag.de/presse/hib/kurzmeldungen-1247412",
+      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247412",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1638,11 +1926,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247108",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247108",
+      "name": "bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
+      "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1651,11 +1939,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247110",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247110",
+      "name": "bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
+      "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1664,11 +1952,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247112",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247112",
+      "name": "bundestag.de/presse/pressemitteilungen/2026/pm-261217-akkreditierungsstelle-1245972",
+      "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261217-akkreditierungsstelle-1245972",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1677,11 +1965,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247114",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247114",
+      "name": "bundestag.de/resource/blob/1244388/TO-40-Sitzung.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1244388/TO-40-Sitzung.pdf",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1690,11 +1978,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247116",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247116",
+      "name": "bundestag.de/resource/blob/1244582/38-Sitzung-16-12-2026-TO.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1244582/38-Sitzung-16-12-2026-TO.pdf",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1703,11 +1991,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247118",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247118",
+      "name": "bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1716,11 +2004,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247120",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247120",
+      "name": "bundestag.de/resource/blob/1245060/38-Sitzung-16-12-2026-TO-2-E.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1245060/38-Sitzung-16-12-2026-TO-2-E.pdf",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1729,11 +2017,11 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
-      "name": "bundestag.de/presse/hib/kurzmeldungen-1247122",
-      "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247122",
+      "name": "bundestag.de/resource/blob/1245094/TO-40-Sitzung-1-Ergaenzungsmitteilung.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1245094/TO-40-Sitzung-1-Ergaenzungsmitteilung.pdf",
       "type": "Parlament",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
@@ -1742,7 +2030,85 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/resource/blob/1245206/38-Sitzung-16-12-2026-TO-3-E.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1245206/38-Sitzung-16-12-2026-TO-3-E.pdf",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/resource/blob/1245778/to_058_aend-erg2.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1245778/to_058_aend-erg2.pdf",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/resource/blob/1245914/to_63_12-01-2027_oeA_Einfuehrung_einer_Gasreserve.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1245914/to_63_12-01-2027_oeA_Einfuehrung_einer_Gasreserve.pdf",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/resource/blob/1246948/to_074.pdf",
+      "url": "https://www.bundestag.de/resource/blob/1246948/to_074.pdf",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/resource/blob/473450/Tagesordnung-komplett-kommende-Woche.pdf",
+      "url": "https://www.bundestag.de/resource/blob/473450/Tagesordnung-komplett-kommende-Woche.pdf",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "bundestag.de/resource/blob/473454/Ablaufplan-kommende-Woche.pdf",
+      "url": "https://www.bundestag.de/resource/blob/473454/Ablaufplan-kommende-Woche.pdf",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "brief.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundestag.de/services/suche",
@@ -1755,7 +2121,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundestag.de/services/suche",
@@ -1768,7 +2134,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundestag.de/services/suche",
@@ -1781,7 +2147,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Deutscher Bundestag",
@@ -1792,7 +2158,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "DIP Bundestag (Dokumentations- und Informationssystem)",
@@ -1803,7 +2169,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "freiewaehler.eu/unsere-politik/wahlprogramm-bundestagswahl-2025",
@@ -1816,7 +2182,7 @@
       "curated": false,
       "httpStatus": 404,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "gruene-bundestag.de/themen",
@@ -1829,7 +2195,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "spd.de/bundestagswahl/programm",
@@ -1843,7 +2209,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "spd.de/fileadmin/Dokumente/Regierungsprogramm/Bundestagswahlprogramm_LP_SPD_2025.pdf",
@@ -1858,7 +2224,20 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "ssw.de/bundestagswahl",
+      "url": "https://www.ssw.de/bundestagswahl",
+      "type": "Parlament",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "programme-zusammenfassung.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "voltdeutschland.org/storage/assets-btw25/volt-programm-bundestagswahl-2025.pdf",
@@ -1873,7 +2252,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Wissenschaftliche Dienste des Deutschen Bundestages",
@@ -1884,7 +2263,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "AfD",
@@ -1895,7 +2274,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "afd.de/grundsatzprogramm",
@@ -1911,7 +2290,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "afd.de/wp-content/uploads/2023/05/Programm_AfD_Online_.pdf",
@@ -1926,7 +2305,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "BSW",
@@ -1939,7 +2318,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bsw-vg.de/programm",
@@ -1954,7 +2333,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bsw-vg.de/wp-content/uploads/2024/02/BSW_Europawahlprogramm_2024.pdf",
@@ -1969,7 +2348,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Bündnis 90/Die Grünen",
@@ -1980,7 +2359,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "CDU",
@@ -1991,7 +2370,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "cdu.de/app/uploads/2025/08/240507_CDU_GSP_2024_Beschluss_Parteitag.pdf",
@@ -2006,7 +2385,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "cducsu.de/themen",
@@ -2019,7 +2398,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "cms.gruene.de/uploads/assets/20250318_Regierungsprogramm_DIGITAL_DINA5.pdf",
@@ -2036,7 +2415,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "CSU",
@@ -2047,7 +2426,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Die Heimat",
@@ -2060,7 +2439,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Die Linke",
@@ -2073,7 +2452,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Die PARTEI",
@@ -2086,7 +2465,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "die-heimat.de/grundsatzprogramm-die-heimat",
@@ -2101,7 +2480,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "die-heimat.de/wp-content/uploads/2026/12/Grundsatzprogramm-Die-Heimat-2026-1.pdf",
@@ -2116,7 +2495,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "die-linke.de/fileadmin/user_upload/Parteiprogramm_Die_Linke_2024-web.pdf",
@@ -2131,7 +2510,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "die-linke.de/partei/programm",
@@ -2145,7 +2524,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "die-linke.de/partei/programm/das-parteiprogramm-zum-download",
@@ -2159,7 +2538,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "die-partei.de/programm",
@@ -2175,7 +2554,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "DKP",
@@ -2188,7 +2567,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "dkp.de/programm",
@@ -2204,7 +2583,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "FDP",
@@ -2217,7 +2596,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "fdp.de/programm",
@@ -2233,7 +2612,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "fdp.de/sites/default/files/2024-12/fdp-wahlprogramm_2025.pdf",
@@ -2248,7 +2627,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Freie Wähler",
@@ -2261,7 +2640,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "gruene.de/programm",
@@ -2275,7 +2654,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "grundsatzprogramm-cdu.de",
@@ -2291,7 +2670,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "ÖDP",
@@ -2302,7 +2681,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "oedp.de/fileadmin/user_upload/01-instanzen/00/programm/programme/Grundsatzprogramm-OeDP_Dez-2026_Webversion_Screen_k.pdf",
@@ -2317,7 +2696,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "oedp.de/programm",
@@ -2330,7 +2709,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "oedp.de/programm/grundsatzprogramm",
@@ -2345,33 +2724,18 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Piratenpartei",
       "url": "https://www.piratenpartei.de/",
       "type": "Partei",
       "about": "Offizielle Website der Piratenpartei.",
-      "usedIn": [
-        "parties.json"
-      ],
+      "usedIn": [],
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "piratenpartei.de/programm",
-      "url": "https://www.piratenpartei.de/programm/",
-      "type": "Partei",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "parties.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "SPD",
@@ -2382,7 +2746,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "spd.de/programm",
@@ -2397,7 +2761,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Tierschutzpartei",
@@ -2408,7 +2772,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "tierschutzpartei.de/partei/grundsatzprogramm",
@@ -2423,7 +2787,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "tierschutzpartei.de/tierschutzpartei-beschliesst-neuen-namen-und-bereitet-fusion-mit-der-klimaliste-vor",
@@ -2436,7 +2800,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "tierschutzpartei.de/wp-content/uploads/2026/12/Grundsatzprogramm-2026.pdf",
@@ -2452,7 +2816,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Volt Deutschland",
@@ -2465,7 +2829,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "voltdeutschland.org/programm",
@@ -2478,7 +2842,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "voltdeutschland.org/programm/programme/wahlprogramme",
@@ -2492,7 +2856,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wiki.piratenpartei.de/Parteiprogramm",
@@ -2500,14 +2864,12 @@
       "type": "Partei",
       "about": "Automatisch aus Projektdaten erfasste Quelle.",
       "usedIn": [
-        "programme.json",
-        "programme-zusammenfassung.json",
-        "compass.json"
+        "programme.json"
       ],
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "anerkennung-in-deutschland.de/html/de",
@@ -2520,7 +2882,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "baden-wuerttemberg.de/de/regierung/koalitionsvertrag-fuer-baden-wuerttemberg",
@@ -2533,7 +2895,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bamf.de/DE/Themen/Forschung/Veroeffentlichungen/Migrationsberichte/migrationsberichte-node.html",
@@ -2546,7 +2908,7 @@
       "curated": false,
       "httpStatus": 404,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bamf.de/DE/Themen/themen-node.html",
@@ -2559,7 +2921,7 @@
       "curated": false,
       "httpStatus": 404,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bayern.de/staatsregierung/koalitionsvertrag-2023-2028",
@@ -2572,7 +2934,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bayern.landtag.de/dokumente/drucksachen",
@@ -2585,7 +2947,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bbsr.bund.de/BBSR/DE/startseite/_node.html",
@@ -2598,7 +2960,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "berlin.de/rbmskzl/politik/senat/senatsmitglieder",
@@ -2611,7 +2973,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "berlin.de/wahlen/pressemitteilungen/2026/pressemitteilung.1723954.php",
@@ -2625,7 +2987,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bildungsbericht.de/de/bildungsberichte-seit-2006/bildungsbericht-2024/pdf-dateien-2024/bildungsbericht-2024.pdf",
@@ -2638,7 +3000,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bmbf.de",
@@ -2651,7 +3013,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bmwsb.bund.de",
@@ -2664,7 +3026,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "brandenburg.de/de/landesregierung",
@@ -2677,21 +3039,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "hamburgische-buergerschaft.de/recherchieren",
-      "url": "https://www.hamburgische-buergerschaft.de/recherchieren",
-      "type": "Sonstige",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "parties.json"
-      ],
-      "curated": false,
-      "httpStatus": 0,
-      "ok": false,
-      "checkedAt": "2026-12-23",
-      "error": "fetch failed"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundeshaushalt.de",
@@ -2704,7 +3052,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesnetzagentur.de",
@@ -2717,7 +3065,7 @@
       "curated": false,
       "httpStatus": 404,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrechnungshof.de/fileadmin/import/___Alte_Struktur/Downloads/DE/Berichte/2025/einzelplan-2025_06-volltext-06-volltext.pdf",
@@ -2730,7 +3078,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bundesrechnungshof.de/SharedDocs/Kurzmeldungen/DE/-2022-Kurzmeldungen/-11-2022-buergergeld/11-2022-buergergeld.html",
@@ -2743,7 +3091,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "cdu-nrw.de/sites/www.neu.cdu-nrw.de/files/zukunftsvertrag_cdu-grune.pdf",
@@ -2756,7 +3104,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "dielinkebt.de/themen",
@@ -2769,7 +3117,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "doku.iab.de/forschungsbericht/2022/fb2322.pdf",
@@ -2782,7 +3130,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "eur-lex.europa.eu",
@@ -2795,7 +3143,7 @@
       "curated": false,
       "httpStatus": 202,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "fdpbt.de/themen",
@@ -2808,7 +3156,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "freiewaehler.eu/bund/wahlprogramm",
@@ -2821,7 +3169,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "freiewaehler.eu/unsere-politik",
@@ -2835,7 +3183,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "hamburg.de/politik-und-verwaltung/senat/senatsthemen/koalitionsvertrag-2025",
@@ -2848,7 +3196,20 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "hamburgische-buergerschaft.de/recherchieren",
+      "url": "https://www.hamburgische-buergerschaft.de/recherchieren",
+      "type": "Sonstige",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "parties.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "iab.de",
@@ -2861,7 +3222,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "im.baden-wuerttemberg.de/de/land-kommunen/lebendige-demokratie/wahlen/landtagswahl-2026",
@@ -2874,7 +3235,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "im.nrw/themen/wahlen/wahlen/landtagswahlen",
@@ -2887,7 +3248,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "laiv-mv.de/Wahlen/Landtagswahlen/2026/Ergebnisse",
@@ -2900,7 +3261,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "land.nrw/landeskabinett",
@@ -2913,7 +3274,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "make-it-in-germany.com/de",
@@ -2926,7 +3287,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "mindestlohn-kommission.de/de/Mindestlohnkommission/Beschluesse-der-Mindestlohnkommission/beschluesse-der-mindestlohnkommission_node",
@@ -2937,9 +3298,9 @@
         "arguments.json"
       ],
       "curated": false,
-      "httpStatus": 404,
-      "ok": false,
-      "checkedAt": "2026-12-23"
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "mindestlohn-kommission.de/de/Mindestlohnkommission/Gesetzlicher-Auftrag/gesetzlicher-auftrag_node",
@@ -2950,9 +3311,9 @@
         "arguments.json"
       ],
       "curated": false,
-      "httpStatus": 404,
-      "ok": false,
-      "checkedAt": "2026-12-23"
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "niedersachsen.de/politik_staat/landesregierung_ministerien/die-niedersachsische-landesregierung-20076.html",
@@ -2965,7 +3326,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "normenkontrollrat.bund.de/Webs/NKR/DE/home/home_node.html",
@@ -2978,7 +3339,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "rathaus.bremen.de/senat-734",
@@ -2991,7 +3352,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "schleswig-holstein.de/DE/landesregierung",
@@ -3004,7 +3365,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "schleswig-holstein.de/DE/landesregierung/themen/demokratie-gesellschaft/wahlen/wahlen_node.html",
@@ -3017,7 +3378,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "spd-rlp.de/wp-content/uploads/sites/1649/2026/04/KoaV_2026-2031.pdf",
@@ -3030,7 +3391,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "spdfraktion.de/themen",
@@ -3043,7 +3404,35 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "ssw.de",
+      "url": "https://www.ssw.de/",
+      "type": "Sonstige",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "parties.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "name": "ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+      "url": "https://www.ssw.de/fileadmin/user_upload/daten/aktuelles/2025/BTW25/SSW-Wahlprogramm_BTW_2025.pdf",
+      "type": "Sonstige",
+      "about": "Automatisch aus Projektdaten erfasste Quelle.",
+      "usedIn": [
+        "parties.json",
+        "programme-zusammenfassung.json",
+        "compass.json"
+      ],
+      "curated": false,
+      "httpStatus": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "staatsregierung.sachsen.de/download/staatsregierung/241204_Koalitionsvertrag_CDU_SPD.pdf",
@@ -3056,7 +3445,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "volteuropa.org",
@@ -3069,20 +3458,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
-    },
-    {
-      "name": "wahlen-berlin.de",
-      "url": "https://www.wahlen-berlin.de/",
-      "type": "Sonstige",
-      "about": "Automatisch aus Projektdaten erfasste Quelle.",
-      "usedIn": [
-        "wahlen.json"
-      ],
-      "curated": false,
-      "httpStatus": 200,
-      "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wahlrecht.de/termine.htm",
@@ -3095,7 +3471,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bpb.de/themen/innere-sicherheit",
@@ -3108,7 +3484,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bpb.de/themen/migration-integration",
@@ -3121,7 +3497,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bpb.de/themen/parteien",
@@ -3134,7 +3510,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bpb.de/themen/soziale-lage",
@@ -3147,7 +3523,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "bpb.de/themen/stadt-land",
@@ -3160,7 +3536,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "DIW Berlin",
@@ -3171,7 +3547,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "diw.de/de/diw_01.c.799974.de/publikationen/wochenberichte/2021_09_1/mietpreisbremse__mietpreisbegrenzungen_sind_ein_zweischneidiges_schwert.html",
@@ -3184,7 +3560,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "diw.de/de/diw_01.c.936339.de/publikationen/wochenberichte/2025_07_1/energiewende-monitor__deutschland_auf_dem_weg_zum_klimaneutralen_energiesystem.html",
@@ -3197,7 +3573,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Ifo / ZEW / IW / DIW – Gemeinschaftsdiagnose (Projektseite)",
@@ -3208,7 +3584,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "ifo Institut",
@@ -3219,7 +3595,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Institut der deutschen Wirtschaft (IW)",
@@ -3230,7 +3606,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "OECD",
@@ -3241,7 +3617,7 @@
       "curated": true,
       "httpStatus": 403,
       "ok": false,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "RWI – Leibniz-Institut für Wirtschaftsforschung",
@@ -3252,7 +3628,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "sachverstaendigenrat-wirtschaft.de/fileadmin/dateiablage/gutachten/jg202324/JG202324_Kapitel_5.pdf",
@@ -3265,7 +3641,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "sachverstaendigenrat-wirtschaft.de/presse/details/policy-brief-schuldenbremse-pressemitteilung.html",
@@ -3278,7 +3654,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Sachverständigenrat zur Begutachtung der gesamtwirtschaftlichen Entwicklung",
@@ -3289,7 +3665,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "Sozialpolitik-aktuell.de",
@@ -3300,7 +3676,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "wissenschaft.hessen.de/sites/hessen.hessen.de/files/2024-01/koalitionsvertrag_fuer_die_21._legislaturperiode.pdf",
@@ -3313,7 +3689,7 @@
       "curated": false,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "name": "ZEW Mannheim",
@@ -3324,7 +3700,7 @@
       "curated": true,
       "httpStatus": 200,
       "ok": true,
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     }
   ]
 }

@@ -1,5 +1,33 @@
 [
   {
+    "domain": "bundesverfassungsgericht.de",
+    "name": "Bundesverfassungsgericht",
+    "operator": "Bundesverfassungsgericht",
+    "type": "Primärquelle (Gericht)",
+    "uses": 2,
+    "score": 5,
+    "status": "geeignet",
+    "reason": "Höchstrichterliche Entscheidungen und Pressemitteilungen; maßgeblich für Rechtslage/Urteile.",
+    "limits": "Pressemitteilungen zusammenfassen; für Details Urteil/Leitsätze prüfen.",
+    "evidence": [
+      "https://www.bundesverfassungsgericht.de/"
+    ]
+  },
+  {
+    "domain": "bundeswahlleiterin.de",
+    "name": "Bundeswahlleiterin",
+    "operator": "Bundeswahlleiterin",
+    "type": "Primärquelle (amtlich)",
+    "uses": 20,
+    "score": 5,
+    "status": "geeignet",
+    "reason": "Amtliche Wahlergebnisse, Wahltermine und Wahlstatistiken.",
+    "limits": "Vorläufige Ergebnisse als vorläufig kennzeichnen.",
+    "evidence": [
+      "https://www.bundeswahlleiterin.de/"
+    ]
+  },
+  {
     "domain": "gesetze-im-internet.de",
     "name": "Gesetze im Internet",
     "operator": "Bundesamt für Justiz / BMJV",
@@ -11,6 +39,34 @@
     "limits": "Nicht immer als einzige Quelle für aktuelle Gesetzesänderungsstände ausreichend; bei Detailfragen zusätzlich Bundesgesetzblatt/Parlamentsdokument prüfen.",
     "evidence": [
       "https://www.gesetze-im-internet.de/"
+    ]
+  },
+  {
+    "domain": "bundestag.de",
+    "name": "Deutscher Bundestag",
+    "operator": "Deutscher Bundestag",
+    "type": "Primärquelle (amtlich/parlamentarisch)",
+    "uses": 10,
+    "score": 4.9,
+    "status": "geeignet",
+    "reason": "Offizielle Parlamentsdokumente, Gesetze, Drucksachen, Plenar-/Ausschussinformationen.",
+    "limits": "Einzelne Abgeordnetenmeinungen sind politische Positionen, keine neutralen Faktenbelege.",
+    "evidence": [
+      "https://www.bundestag.de/"
+    ]
+  },
+  {
+    "domain": "ec.europa.eu/eurostat",
+    "name": "Eurostat",
+    "operator": "Europäische Kommission / Eurostat",
+    "type": "Amtliche Statistik",
+    "uses": 3,
+    "score": 4.8,
+    "status": "geeignet",
+    "reason": "Offizielle europäische Statistikbehörde.",
+    "limits": "Definitionen/Methodik je Indikator beachten.",
+    "evidence": [
+      "https://ec.europa.eu/eurostat"
     ]
   },
   {
@@ -42,270 +98,17 @@
     ]
   },
   {
-    "domain": "bundeshaushalt.de",
-    "name": "bundeshaushalt.de (BMF)",
-    "operator": "Bundesministerium der Finanzen",
-    "type": "Amtliche Quelle",
-    "uses": 11,
-    "score": 4.3,
+    "domain": "destatis.de",
+    "name": "Destatis",
+    "operator": "Statistisches Bundesamt",
+    "type": "Amtliche Statistik",
+    "uses": 3,
+    "score": 4.5,
     "status": "geeignet",
-    "reason": "Offizielles BMF-Portal zum Bundeshaushalt. Gut für Haushaltsgrundlagen und offizielle Zahlen.",
-    "limits": "Regierungsnahe Darstellung; für Streitfragen zusätzlich Bundestagsunterlagen, Bundesrechnungshof oder Bundesbank einbeziehen.",
+    "reason": "Offizielle Statistiken zu Wirtschaft, Gesellschaft und Staat.",
+    "limits": "Statistische Veröffentlichungen; Einordnung der Daten erforderlich.",
     "evidence": [
-      "https://www.bundeshaushalt.de/"
-    ]
-  },
-  {
-    "domain": "bundesregierung.de",
-    "name": "bundesregierung.de",
-    "operator": "Presse- und Informationsamt der Bundesregierung",
-    "type": "Amtliche Regierungsquelle",
-    "uses": 4,
-    "score": 4.4,
-    "status": "geeignet",
-    "reason": "Offizielle Regierungsinformationen, Beschlüsse und Erklärungen.",
-    "limits": "Regierungskommunikation ist nicht neutral; politische Bewertung immer mit weiteren Quellen gegenprüfen.",
-    "evidence": [
-      "https://www.bundesregierung.de/"
-    ]
-  },
-  {
-    "domain": "spd.de",
-    "name": "SPD (Programm/Positionen)",
-    "operator": "Sozialdemokratische Partei Deutschlands",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 13,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
-    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.spd.de/"
-    ]
-  },
-  {
-    "domain": "grundsatzprogramm-cdu.de",
-    "name": "CDU Grundsatzprogramm",
-    "operator": "CDU",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 13,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
-    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.grundsatzprogramm-cdu.de/"
-    ]
-  },
-  {
-    "domain": "gruene.de",
-    "name": "Bündnis 90/Die Grünen (Programm/Positionen)",
-    "operator": "Bündnis 90/Die Grünen",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 10,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
-    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.gruene.de/"
-    ]
-  },
-  {
-    "domain": "fdp.de",
-    "name": "FDP (Programm/Positionen)",
-    "operator": "FDP",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 11,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
-    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.fdp.de/"
-    ]
-  },
-  {
-    "domain": "die-linke.de",
-    "name": "Die Linke (Programm/Positionen)",
-    "operator": "Die Linke",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 13,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
-    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.die-linke.de/"
-    ]
-  },
-  {
-    "domain": "afd.de",
-    "name": "AfD (Programm/Positionen)",
-    "operator": "AfD",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 13,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
-    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden. Sachbehauptungen aus Programmen werden zusätzlich geprüft.",
-    "evidence": [
-      "https://www.afd.de/"
-    ]
-  },
-  {
-    "domain": "bsw-vg.de",
-    "name": "BSW (Programm/Positionen)",
-    "operator": "Bündnis Sahra Wagenknecht",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Programmatik/Positionen.",
-    "limits": "Keine neutrale Quelle für Faktenlage; nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://bsw-vg.de/"
-    ]
-  },
-  {
-    "domain": "freiewaehler.eu",
-    "name": "Freie Wähler (Positionen)",
-    "operator": "Freie Wähler",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 3.9,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Positionen. Für programmatische Aussagen nutzbar.",
-    "limits": "Weniger zentral konsolidierte Programmdokumentation als bei großen Parteien; Eigenposition, kein Faktenbeleg.",
-    "evidence": [
-      "https://www.freiewaehler.eu/unsere-politik/"
-    ]
-  },
-  {
-    "domain": "voltdeutschland.org",
-    "name": "Volt Deutschland (Programm)",
-    "operator": "Volt Deutschland",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Programmatik/Positionen.",
-    "limits": "Eigenposition, kein Faktenbeleg. Programmatische Aussagen müssen an konkreten Vorhaben geprüft werden.",
-    "evidence": [
-      "https://voltdeutschland.org/programm"
-    ]
-  },
-  {
-    "domain": "tierschutzpartei.de",
-    "name": "Tierschutzpartei (Grundsatzprogramm)",
-    "operator": "PARTEI MENSCH KLIMA TIERSCHUTZ",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Programmatik.",
-    "limits": "Eigenposition, kein Faktenbeleg.",
-    "evidence": [
-      "https://www.tierschutzpartei.de/partei/grundsatzprogramm/"
-    ]
-  },
-  {
-    "domain": "die-partei.de",
-    "name": "Die PARTEI (Programm)",
-    "operator": "Die PARTEI",
-    "type": "Primärquelle (Parteiposition/Satirekontext)",
-    "uses": 7,
-    "score": 3.8,
-    "status": "geeignet",
-    "reason": "Offizielle Primärquelle für die eigene Programmatik. Für die Frage „was sagt die Partei“ geeignet.",
-    "limits": "Satirischer Charakter einzelner Inhalte; Aussagen nicht ohne Kontext als ernsthafte Policy-Fakten lesen. Nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.die-partei.de/programm/"
-    ]
-  },
-  {
-    "domain": "oedp.de",
-    "name": "ÖDP (Grundsatzprogramm)",
-    "operator": "ÖDP",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 4,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Programmatik.",
-    "limits": "Eigenposition, kein Faktenbeleg.",
-    "evidence": [
-      "https://www.oedp.de/programm/grundsatzprogramm"
-    ]
-  },
-  {
-    "domain": "piratenpartei.de",
-    "name": "Piratenpartei (Programm/Wiki)",
-    "operator": "Piratenpartei Deutschland",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 3.8,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Positionen. Programm ist öffentlich einsehbar.",
-    "limits": "Teils wiki-/basisdynamische Strukturen; für konkrete Aussagen Datum/Version prüfen. Nur als Eigenposition verwenden.",
-    "evidence": [
-      "https://www.piratenpartei.de/programm/"
-    ]
-  },
-  {
-    "domain": "dkp.de",
-    "name": "DKP (Programm)",
-    "operator": "Deutsche Kommunistische Partei",
-    "type": "Primärquelle (Parteiposition)",
-    "uses": 7,
-    "score": 3.8,
-    "status": "geeignet",
-    "reason": "Primärquelle für eigene Programmatik.",
-    "limits": "Eigenposition, kein neutraler Faktenbeleg. Politische Aussagen gegen unabhängige Quellen prüfen.",
-    "evidence": [
-      "https://www.dkp.de/programm/"
-    ]
-  },
-  {
-    "domain": "die-heimat.de",
-    "name": "Die Heimat (Programm)",
-    "operator": "Die Heimat (ehem. NPD)",
-    "type": "Primärquelle (Parteiposition) - nur mit Warnhinweis",
-    "uses": 7,
-    "score": 2.8,
-    "status": "nur mit Warnhinweis",
-    "reason": "Als Primärquelle für die Eigenposition der Partei dokumentarisch relevant (belegt, was die Partei selbst fordert).",
-    "limits": "Extremistisch/rechtsextrem verortete Partei; Inhalte sind politisch stark verzerrt und nicht als Faktenbeleg geeignet. Nur als Eigenpositions-Nachweis verwenden, immer mit Kontext/Warnhinweis und nie als alleiniger Beleg für Sachbehauptungen.",
-    "evidence": [
-      "https://www.verfassungsschutz.de/DE/themen/rechtsextremismus/parteien-und-organisationen/die-heimat/die-heimat_node.html",
-      "https://die-heimat.de/grundsatzprogramm-die-heimat/"
-    ]
-  },
-  {
-    "domain": "bundestag.de",
-    "name": "Deutscher Bundestag",
-    "operator": "Deutscher Bundestag",
-    "type": "Primärquelle (amtlich/parlamentarisch)",
-    "uses": 10,
-    "score": 4.9,
-    "status": "geeignet",
-    "reason": "Offizielle Parlamentsdokumente, Gesetze, Drucksachen, Plenar-/Ausschussinformationen.",
-    "limits": "Einzelne Abgeordnetenmeinungen sind politische Positionen, keine neutralen Faktenbelege.",
-    "evidence": [
-      "https://www.bundestag.de/"
-    ]
-  },
-  {
-    "domain": "bundesverfassungsgericht.de",
-    "name": "Bundesverfassungsgericht",
-    "operator": "Bundesverfassungsgericht",
-    "type": "Primärquelle (Gericht)",
-    "uses": 2,
-    "score": 5,
-    "status": "geeignet",
-    "reason": "Höchstrichterliche Entscheidungen und Pressemitteilungen; maßgeblich für Rechtslage/Urteile.",
-    "limits": "Pressemitteilungen zusammenfassen; für Details Urteil/Leitsätze prüfen.",
-    "evidence": [
-      "https://www.bundesverfassungsgericht.de/"
+      "https://www.destatis.de/"
     ]
   },
   {
@@ -337,20 +140,6 @@
     ]
   },
   {
-    "domain": "bundeswahlleiterin.de",
-    "name": "Bundeswahlleiterin",
-    "operator": "Bundeswahlleiterin",
-    "type": "Primärquelle (amtlich)",
-    "uses": 20,
-    "score": 5,
-    "status": "geeignet",
-    "reason": "Amtliche Wahlergebnisse, Wahltermine und Wahlstatistiken.",
-    "limits": "Vorläufige Ergebnisse als vorläufig kennzeichnen.",
-    "evidence": [
-      "https://www.bundeswahlleiterin.de/"
-    ]
-  },
-  {
     "domain": "bpb.de",
     "name": "Bundeszentrale für politische Bildung (bpb)",
     "operator": "bpb",
@@ -365,17 +154,396 @@
     ]
   },
   {
-    "domain": "ec.europa.eu/eurostat",
-    "name": "Eurostat",
-    "operator": "Europäische Kommission / Eurostat",
-    "type": "Amtliche Statistik",
-    "uses": 3,
-    "score": 4.8,
+    "domain": "bundesregierung.de",
+    "name": "bundesregierung.de",
+    "operator": "Presse- und Informationsamt der Bundesregierung",
+    "type": "Amtliche Regierungsquelle",
+    "uses": 4,
+    "score": 4.4,
     "status": "geeignet",
-    "reason": "Offizielle europäische Statistikbehörde.",
-    "limits": "Definitionen/Methodik je Indikator beachten.",
+    "reason": "Offizielle Regierungsinformationen, Beschlüsse und Erklärungen.",
+    "limits": "Regierungskommunikation ist nicht neutral; politische Bewertung immer mit weiteren Quellen gegenprüfen.",
     "evidence": [
-      "https://ec.europa.eu/eurostat"
+      "https://www.bundesregierung.de/"
+    ]
+  },
+  {
+    "domain": "bundeshaushalt.de",
+    "name": "bundeshaushalt.de (BMF)",
+    "operator": "Bundesministerium der Finanzen",
+    "type": "Amtliche Quelle",
+    "uses": 11,
+    "score": 4.3,
+    "status": "geeignet",
+    "reason": "Offizielles BMF-Portal zum Bundeshaushalt. Gut für Haushaltsgrundlagen und offizielle Zahlen.",
+    "limits": "Regierungsnahe Darstellung; für Streitfragen zusätzlich Bundestagsunterlagen, Bundesrechnungshof oder Bundesbank einbeziehen.",
+    "evidence": [
+      "https://www.bundeshaushalt.de/"
+    ]
+  },
+  {
+    "domain": "tagesschau.de",
+    "name": "Tagesschau",
+    "operator": "Öffentlich-rechtlicher Sender",
+    "type": "Medien",
+    "uses": 29,
+    "score": 4.2,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtliche Nachrichten aus dem Inland und Ausland.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.tagesschau.de/"
+    ]
+  },
+  {
+    "domain": "afd.de",
+    "name": "AfD (Programm/Positionen)",
+    "operator": "AfD",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 13,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
+    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden. Sachbehauptungen aus Programmen werden zusätzlich geprüft.",
+    "evidence": [
+      "https://www.afd.de/"
+    ]
+  },
+  {
+    "domain": "br.de",
+    "name": "BR24",
+    "operator": "Bayerischer Rundfunk (BR)",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtliches Nachrichtenportal.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.br.de/nachrichten/"
+    ]
+  },
+  {
+    "domain": "bsw-vg.de",
+    "name": "BSW (Programm/Positionen)",
+    "operator": "Bündnis Sahra Wagenknecht",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Programmatik/Positionen.",
+    "limits": "Keine neutrale Quelle für Faktenlage; nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://bsw-vg.de/"
+    ]
+  },
+  {
+    "domain": "deutschlandfunk.de",
+    "name": "Deutschlandfunk",
+    "operator": "Öffentlich-rechtlicher Sender (Hörfunk)",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtlicher Hörfunk; Nachrichten aus der Politik.",
+    "limits": "Hörfunk- und Audioquellen; redaktionelle Auswahl.",
+    "evidence": [
+      "https://www.deutschlandfunk.de/"
+    ]
+  },
+  {
+    "domain": "die-linke.de",
+    "name": "Die Linke (Programm/Positionen)",
+    "operator": "Die Linke",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 13,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
+    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.die-linke.de/"
+    ]
+  },
+  {
+    "domain": "dw.com",
+    "name": "Deutsche Welle",
+    "operator": "Internationaler öffentlich-rechtlicher Sender",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Internationaler öffentlich-rechtlicher Sender.",
+    "limits": "Auslandsbezug; Inhalte müssen über den Politikfilter abgehen.",
+    "evidence": [
+      "https://www.dw.com/"
+    ]
+  },
+  {
+    "domain": "fdp.de",
+    "name": "FDP (Programm/Positionen)",
+    "operator": "FDP",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 11,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
+    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.fdp.de/"
+    ]
+  },
+  {
+    "domain": "gruene.de",
+    "name": "Bündnis 90/Die Grünen (Programm/Positionen)",
+    "operator": "Bündnis 90/Die Grünen",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 10,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
+    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.gruene.de/"
+    ]
+  },
+  {
+    "domain": "grundsatzprogramm-cdu.de",
+    "name": "CDU Grundsatzprogramm",
+    "operator": "CDU",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 13,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
+    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.grundsatzprogramm-cdu.de/"
+    ]
+  },
+  {
+    "domain": "hessenschau.de",
+    "name": "hessenschau",
+    "operator": "Landesrundfunk Hessen",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Regionalnachrichten aus Hessen.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.hessenschau.de/"
+    ]
+  },
+  {
+    "domain": "mdr.de",
+    "name": "MDR",
+    "operator": "Medienanstalt für das Land Saarland",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtliche Rundfunknachrichten.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.mdr.de/nachrichten/index.html"
+    ]
+  },
+  {
+    "domain": "ndr.de",
+    "name": "NDR",
+    "operator": "Niederrheinischer Rundfunk (NDR)",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtliche Rundfunknachrichten.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.ndr.de/nachrichten/"
+    ]
+  },
+  {
+    "domain": "oedp.de",
+    "name": "ÖDP (Grundsatzprogramm)",
+    "operator": "ÖDP",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Programmatik.",
+    "limits": "Eigenposition, kein Faktenbeleg.",
+    "evidence": [
+      "https://www.oedp.de/programm/grundsatzprogramm"
+    ]
+  },
+  {
+    "domain": "rbb24.de",
+    "name": "rbb24",
+    "operator": "Radio Berlin/Brandenburg (rbb)",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Regionalnachrichten aus Berlin und Brandenburg.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.rbb24.de/"
+    ]
+  },
+  {
+    "domain": "spd.de",
+    "name": "SPD (Programm/Positionen)",
+    "operator": "Sozialdemokratische Partei Deutschlands",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 13,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Verlässliche Primärquelle für die eigene Position/Programmatik der Partei.",
+    "limits": "Keine neutrale Quelle für Faktenlage oder Bewertung anderer Akteure; nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.spd.de/"
+    ]
+  },
+  {
+    "domain": "swr.de",
+    "name": "SWR",
+    "operator": "Südwestrheinland (SWR)",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Regionalnachrichten aus dem Süden-Westen Deutschlands.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.swr.de/swraktuell/index.html"
+    ]
+  },
+  {
+    "domain": "tierschutzpartei.de",
+    "name": "Tierschutzpartei (Grundsatzprogramm)",
+    "operator": "PARTEI MENSCH KLIMA TIERSCHUTZ",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Programmatik.",
+    "limits": "Eigenposition, kein Faktenbeleg.",
+    "evidence": [
+      "https://www.tierschutzpartei.de/partei/grundsatzprogramm/"
+    ]
+  },
+  {
+    "domain": "voltdeutschland.org",
+    "name": "Volt Deutschland (Programm)",
+    "operator": "Volt Deutschland",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Programmatik/Positionen.",
+    "limits": "Eigenposition, kein Faktenbeleg. Programmatische Aussagen müssen an konkreten Vorhaben geprüft werden.",
+    "evidence": [
+      "https://voltdeutschland.org/programm"
+    ]
+  },
+  {
+    "domain": "www1.wdr.de",
+    "name": "WDR",
+    "operator": "Westdeutscher Rundfunk (WDR)",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtlicher Rundfunk.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www1.wdr.de/nachrichten/index.html"
+    ]
+  },
+  {
+    "domain": "zdfheute.de",
+    "name": "ZDFheute",
+    "operator": "Öffentlich-rechtlicher Sender",
+    "type": "Medien",
+    "uses": 1,
+    "score": 4,
+    "status": "geeignet",
+    "reason": "Öffentlich-rechtliche Nachrichten.",
+    "limits": "Redaktionelle Inhalte; Aussagen aus Medien sind nur über den Politikfilter abgedeckt.",
+    "evidence": [
+      "https://www.zdfheute.de/"
+    ]
+  },
+  {
+    "domain": "freiewaehler.eu",
+    "name": "Freie Wähler (Positionen)",
+    "operator": "Freie Wähler",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 3.9,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Positionen. Für programmatische Aussagen nutzbar.",
+    "limits": "Weniger zentral konsolidierte Programmdokumentation als bei großen Parteien; Eigenposition, kein Faktenbeleg.",
+    "evidence": [
+      "https://www.freiewaehler.eu/unsere-politik/"
+    ]
+  },
+  {
+    "domain": "die-partei.de",
+    "name": "Die PARTEI (Programm)",
+    "operator": "Die PARTEI",
+    "type": "Primärquelle (Parteiposition/Satirekontext)",
+    "uses": 7,
+    "score": 3.8,
+    "status": "geeignet",
+    "reason": "Offizielle Primärquelle für die eigene Programmatik. Für die Frage „was sagt die Partei“ geeignet.",
+    "limits": "Satirischer Charakter einzelner Inhalte; Aussagen nicht ohne Kontext als ernsthafte Policy-Fakten lesen. Nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.die-partei.de/programm/"
+    ]
+  },
+  {
+    "domain": "dkp.de",
+    "name": "DKP (Programm)",
+    "operator": "Deutsche Kommunistische Partei",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 3.8,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Programmatik.",
+    "limits": "Eigenposition, kein neutraler Faktenbeleg. Politische Aussagen gegen unabhängige Quellen prüfen.",
+    "evidence": [
+      "https://www.dkp.de/programm/"
+    ]
+  },
+  {
+    "domain": "piratenpartei.de",
+    "name": "Piratenpartei (Programm/Wiki)",
+    "operator": "Piratenpartei Deutschland",
+    "type": "Primärquelle (Parteiposition)",
+    "uses": 7,
+    "score": 3.8,
+    "status": "geeignet",
+    "reason": "Primärquelle für eigene Positionen. Programm ist öffentlich einsehbar.",
+    "limits": "Teils wiki-/basisdynamische Strukturen; für konkrete Aussagen Datum/Version prüfen. Nur als Eigenposition verwenden.",
+    "evidence": [
+      "https://www.piratenpartei.de/programm/"
+    ]
+  },
+  {
+    "domain": "die-heimat.de",
+    "name": "Die Heimat (Programm)",
+    "operator": "Die Heimat (ehem. NPD)",
+    "type": "Primärquelle (Parteiposition) - nur mit Warnhinweis",
+    "uses": 7,
+    "score": 2.8,
+    "status": "nur mit Warnhinweis",
+    "reason": "Als Primärquelle für die Eigenposition der Partei dokumentarisch relevant (belegt, was die Partei selbst fordert).",
+    "limits": "Extremistisch/rechtsextrem verortete Partei; Inhalte sind politisch stark verzerrt und nicht als Faktenbeleg geeignet. Nur als Eigenpositions-Nachweis verwenden, immer mit Kontext/Warnhinweis und nie als alleiniger Beleg für Sachbehauptungen.",
+    "evidence": [
+      "https://www.verfassungsschutz.de/DE/themen/rechtsextremismus/parteien-und-organisationen/die-heimat/die-heimat_node.html",
+      "https://die-heimat.de/grundsatzprogramm-die-heimat/"
     ]
   }
 ]

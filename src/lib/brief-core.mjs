@@ -1,5 +1,9 @@
-// Offizielle RSS-Quellen. URLs am 2026-12-23 abgerufen und auf gültiges RSS geprüft.
+// RSS-/Atom-Quellen des Daily Brief. URLs am 2026-12-29 abgerufen und auf gültige Feeds geprüft.
+// Institutionelle Feeds (Bundestag, Bundesregierung, Bundesrat) sind per Definition politisch;
+// alle übrigen Quellen (Medien, Statistik) müssen den Politikfilter bestehen.
 // Es werden nur Titel, Link und eine eigene Kurzfassung übernommen – keine Quelltexte.
+export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
+
 export const FEEDS = [
   // Bundestag inkl. Tagesordnungen
   { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – heute im Bundestag (hib)' },
@@ -14,7 +18,27 @@ export const FEEDS = [
   // tagesschau: nur Inland und Ausland (keine Kultur-, Sport- oder Boulevard-Feeds)
   { url: 'https://www.tagesschau.de/inland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Inland' },
   { url: 'https://www.tagesschau.de/ausland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Ausland' },
+  // Öffentlich-rechtliche Medien: nur Politik- bzw. Nachrichtenfeeds ohne Boulevard/Paywall,
+  // alle mit Politikfilter (siehe isPoliticalItem).
+  { url: 'https://www.zdfheute.de/rss/zdf/nachrichten/politik', tag: 'zdf', institution: 'medien', sourceLabel: 'ZDFheute – Politik' },
+  { url: 'https://www.deutschlandfunk.de/politikportal-100.rss', tag: 'dlf', institution: 'medien', sourceLabel: 'Deutschlandfunk – Politik' },
+  { url: 'https://feeds.br24.de/rss/nachrichten', tag: 'br24', institution: 'medien', sourceLabel: 'BR24 – Nachrichten' },
+  { url: 'https://www.rbb24.de/politik/index.xml/feed=rss.xml', tag: 'rbb24', institution: 'medien', sourceLabel: 'rbb24 – Politik' },
+  { url: 'https://www.ndr.de/nachrichten/info/index~rss2.xml', tag: 'ndr', institution: 'medien', sourceLabel: 'NDR Info' },
+  { url: 'https://www.mdr.de/nachrichten/index-rss.xml', tag: 'mdr', institution: 'medien', sourceLabel: 'MDR – Nachrichten' },
+  { url: 'https://www.swr.de/~rss/swraktuell/index.xml', tag: 'swr', institution: 'medien', sourceLabel: 'SWR Aktuell' },
+  // WDR liefert Atom (<entry>) statt RSS (<item>).
+  { url: 'https://www1.wdr.de/uebersicht-100.feed', tag: 'wdr', institution: 'medien', sourceLabel: 'WDR – Nachrichten' },
+  { url: 'https://www.hessenschau.de/politik/index.rss', tag: 'hessenschau', institution: 'medien', sourceLabel: 'hessenschau – Politik' },
+  // Deutsche Welle: allgemeiner Feed – Lifestyle-/Hobbyeinträge müssen über
+  // politischeRelevance herausfallen.
+  { url: 'https://rss.dw.com/rdf/rss-de-all', tag: 'dw', institution: 'medien', sourceLabel: 'Deutsche Welle – Nachrichten' },
+  // Amtliche Statistik: durchläuft den Politikfilter.
+  { url: 'https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml', tag: 'destatis', institution: 'destatis', sourceLabel: 'Destatis – Aktuell' },
 ];
+
+// EU-Kommission-Presscorner bewusst nicht in FEEDS: der Feed trägt überwiegend
+// englische Titel und "Factsheet"-Einträge ohne klaren Politikbezug.
 
 // Aktives Workers-AI-Modell (Katalog: https://developers.cloudflare.com/workers-ai/models/).
 // Das frühere @cf/meta/llama-3.1-8b-instruct wurde am 2026-05-30 abgeschaltet.
@@ -79,9 +103,12 @@ export function extractAiText(result) {
 }
 
 function decodeEntities(s = '') {
-  return s
+  return String(s || '')
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö').replace(/&uuml;/g, 'ü').replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö').replace(/&Uuml;/g, 'Ü').replace(/&szlig;/g, 'ß')
+    .replace(/&euro;/g, '€').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—').replace(/&hellip;/g, '…')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/<[^>]+>/g, ' ')
@@ -90,8 +117,36 @@ function decodeEntities(s = '') {
 }
 
 function pick(tag, xml) {
-  const m = xml.match(new RegExp('<' + tag + '[^>]*>([\\s\\S]*?)<\\/' + tag + '>', 'i'));
+  const escaped = escapeRegExp(tag);
+  const m = String(xml || '').match(new RegExp('<' + escaped + '[^>]*>([\\s\\S]*?)<\\/' + escaped + '>', 'i'));
   return m ? decodeEntities(m[1]) : '';
+}
+
+function pickAttr(attrs, name) {
+  const m = String(attrs || '').match(new RegExp('\\b' + escapeRegExp(name) + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i'));
+  return m ? decodeEntities(m[1] ?? m[2] ?? '') : '';
+}
+
+// Atom-Links stehen im Attribut href, bevorzugt mit rel="alternate".
+function pickAtomLink(block) {
+  let fallback = '';
+  for (const m of String(block || '').matchAll(/<link\b([^>]*?)\/?>/gi)) {
+    const href = pickAttr(m[1], 'href');
+    if (!href) continue;
+    const rel = pickAttr(m[1], 'rel').toLowerCase();
+    if (rel === 'alternate') return href;
+    if (!fallback) fallback = href;
+  }
+  return fallback || pick('link', block);
+}
+
+function extractCategories(block) {
+  const categories = [];
+  for (const m of String(block || '').matchAll(/<category\b([^>]*?)(?:\/>|>([\s\S]*?)<\/category>)/gi)) {
+    const value = decodeEntities(m[2] || '') || pickAttr(m[1], 'term');
+    if (value) categories.push(value);
+  }
+  return [...new Set(categories)];
 }
 
 // hib stellt der Beschreibung Ressort und Dokumenttyp voran, z. B.
@@ -147,17 +202,24 @@ export function filterFutureItems(items, today = berlinToday()) {
 }
 
 export function parseRss(xml) {
+  const src = String(xml || '');
+  const itemBlocks = [...src.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
+  const entryBlocks = itemBlocks.length ? [] : [...src.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)];
+  const atom = itemBlocks.length === 0 && entryBlocks.length > 0;
+  const blocks = itemBlocks.length ? itemBlocks : entryBlocks;
   const items = [];
-  const blocks = String(xml).matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi);
   for (const match of blocks) {
     const block = match[1];
     const title = pick('title', block);
-    const link = pick('link', block) || pick('guid', block);
-    const categories = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)]
-      .map((c) => decodeEntities(c[1]))
-      .filter(Boolean);
-    const description = stripHibResourcePrefix(pick('description', block), categories);
-    const pubDateRaw = pick('pubDate', block) || pick('dc:date', block);
+    const link = atom ? pickAtomLink(block) : (pick('link', block) || pick('guid', block));
+    const categories = extractCategories(block);
+    const rawDescription = atom
+      ? (pick('summary', block) || pick('content', block) || pick('description', block))
+      : (pick('description', block) || pick('content:encoded', block));
+    const description = stripHibResourcePrefix(rawDescription, categories);
+    const pubDateRaw = atom
+      ? (pick('published', block) || pick('updated', block) || pick('dc:date', block))
+      : (pick('pubDate', block) || pick('dc:date', block));
     let date = '';
     if (pubDateRaw) {
       const d = new Date(pubDateRaw);
@@ -600,6 +662,102 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
   return out;
 }
 
+// Tagesauswahl mit Quellenvielfalt: offizielle Meldungen bleiben nach Relevanz
+// vorn, einzelne Quellen werden gedeckelt, und Medienmeldungen unterschiedlicher
+// Häuser kommen zum Zug statt nur als niedrig bewertete "Meldung" unterzugehen.
+const DAY_INSTITUTION_CAPS = { bundestag: 3, bundesregierung: 2, bundesrat: 1, destatis: 1, 'eu-kommission': 1 };
+const DAY_SOURCE_CAP = 2;
+const DAY_MEDIA_MAX = 4;
+const DAY_MEDIA_MIN = 2;
+
+function linkHost(url) {
+  try { return new URL(String(url)).hostname.replace(/^www\d*\./, ''); } catch { return ''; }
+}
+
+function daySourceInfo(item = {}) {
+  const feed = item.feed || {};
+  const tags = (item.tags || []).map((t) => String(t).toLowerCase());
+  let institution = String(feed.institution || item.institution || '').toLowerCase();
+  if (!institution) {
+    if (tags.includes('bundestag')) institution = 'bundestag';
+    else if (tags.includes('bundesregierung')) institution = 'bundesregierung';
+    else if (tags.includes('bundesrat')) institution = 'bundesrat';
+    else if (tags.includes('tagesschau')) institution = 'tagesschau';
+    else if (tags.includes('destatis')) institution = 'destatis';
+  }
+  const isMedia = institution === 'medien' || institution === 'tagesschau';
+  const outlet = String(
+    feed.tag || item.tag || item.sourceLabel || feed.sourceLabel
+    || linkHost(item.link || item.sources?.[0]?.url || '') || institution || 'unbekannt'
+  ).toLowerCase();
+  return { institution: institution || 'sonstige', isMedia, outlet };
+}
+
+export function selectDiverseDayItems(items, maxPerDay = 8) {
+  const ranked = rankEntries(Array.isArray(items) ? items : []);
+  if (maxPerDay <= 0 || !ranked.length) return [];
+  const mediaCap = Math.min(DAY_MEDIA_MAX, Math.max(1, maxPerDay - 1));
+  const mediaMin = maxPerDay >= 4 ? Math.min(DAY_MEDIA_MIN, mediaCap) : 0;
+  const picked = new Set();
+  const outletCounts = new Map();
+  const institutionCounts = new Map();
+  let mediaCount = 0;
+
+  const info = (item) => daySourceInfo(item);
+  const canAdd = (item) => {
+    const { institution, isMedia, outlet } = info(item);
+    if (isMedia) {
+      if (mediaCount >= mediaCap) return false;
+      return !outletCounts.get(outlet);
+    }
+    const cap = DAY_INSTITUTION_CAPS[institution] ?? DAY_SOURCE_CAP;
+    return (institutionCounts.get(institution) || 0) < cap;
+  };
+  const add = (item) => {
+    const { institution, isMedia, outlet } = info(item);
+    picked.add(item);
+    if (isMedia) {
+      mediaCount++;
+      outletCounts.set(outlet, (outletCounts.get(outlet) || 0) + 1);
+    } else {
+      institutionCounts.set(institution, (institutionCounts.get(institution) || 0) + 1);
+    }
+  };
+  const remove = (item) => {
+    const { institution, isMedia, outlet } = info(item);
+    picked.delete(item);
+    if (isMedia) {
+      mediaCount--;
+      outletCounts.set(outlet, Math.max(0, (outletCounts.get(outlet) || 1) - 1));
+    } else {
+      institutionCounts.set(institution, Math.max(0, (institutionCounts.get(institution) || 1) - 1));
+    }
+  };
+
+  for (const item of ranked) {
+    if (picked.size >= maxPerDay) break;
+    if (canAdd(item)) add(item);
+  }
+
+  // Mindestanteil Medien sichern: dafür die niedrigstplatzierten Nicht-Medien-Meldungen ersetzen.
+  if (mediaCount < mediaMin) {
+    for (const candidate of ranked) {
+      if (mediaCount >= mediaMin) break;
+      if (picked.has(candidate) || !canAdd(candidate)) continue;
+      let victim = null;
+      for (let i = ranked.length - 1; i >= 0; i--) {
+        const it = ranked[i];
+        if (picked.has(it) && !info(it).isMedia) { victim = it; break; }
+      }
+      if (!victim) break;
+      remove(victim);
+      add(candidate);
+    }
+  }
+
+  return ranked.filter((item) => picked.has(item));
+}
+
 // Tag für die 5-Satz-Zusammenfassung: neuester Tag mit genug Meldungen, sonst der Tag mit den meisten.
 export function pickSummaryDate(items, minItems = 3) {
   const counts = new Map();
@@ -826,11 +984,11 @@ function classifyCategory(title, description) {
 const POLITICAL_SIGNALS = [
   { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
   { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekretär)/i },
-  { topic: 'gesetz', points: 3, re: /\b(gesetz|verordnung|beschluss|beschlossen|abstimmung|abgestimmt|verabschiedet|reform|novelle)/i },
+  { topic: 'gesetz', points: 3, re: /\b(gesetz(?!geber)|verordnung|beschluss|beschlossen|abstimmung|abgestimmt|verabschiedet|reform|novelle)/i },
   { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
   { topic: 'parteien', points: 2, re: /\bGrüne[n]?\b/ },
   { topic: 'wirtschaft', points: 2, re: /\b(wirtschaft|konjunktur|inflation|haushalt|steuer|zoll|arbeitsmarkt|unternehmen|industrie|gewerkschaft|tarif|preise|energiepolitik)/i },
-  { topic: 'soziales', points: 2, re: /\b(rente|pflege|gesundheit|kranken|krankschreibung|kassenärzt|grippe|corona|infektion|rki|robert koch|bürgergeld|sozial|bildung|schule|miete|wohn|armut)/i },
+  { topic: 'soziales', points: 2, re: /\b(rente|pflege|gesundheit|kranken|krankschreibung|kassenärzt|grippe|corona|infektion|rki\b|robert koch|bürgergeld|sozial|bildung|schule|miete|mieter|mietpreis|wohnung|wohnungen|wohnungsmarkt|wohnungsnot|wohnraum|wohnen|wohngeld|wohnkosten|armut)/i },
   { topic: 'sicherheit', points: 2, re: /\b(sicherheit|polizei|bundeswehr|verteidigung|krieg|angriff|raketen|einschläge|terror|spionage|kriminalität|justiz|gericht|verfassungsschutz|asyl|abschieb|migration|grenz|fahndung)/i },
   { topic: 'eu', points: 2, re: /\b(eu\b|europäische union|europäisches parlament|europäische kommission|kommission|brüssel|europäer|nato)/i },
   { topic: 'international', points: 2, re: /\b(usa|trump|russland|ukraine|israel|iran|china|serbien|türkei|syrien|außenpolitik|diplomatie|vereinte nationen|uno|kongress)/i },
@@ -840,11 +998,30 @@ const POLITICAL_SIGNALS = [
 const NON_POLITICAL_SIGNALS = [
   { topic: 'kultur', points: 4, re: /\b(film|kino|western|italowestern|schauspieler|regisseur|musik|album|konzert|festival|theater|museum|kunst|literatur|roman|serie|podcast|comedy|satire|promi)/i },
   { topic: 'sport', points: 4, re: /\b(sport|fußball|bundesliga|olympia|olympisch|tennis|handball|basketball|formel 1|dfb)/i },
-  { topic: 'lifestyle', points: 3, re: /\b(haarschnitt|friseur|barber|mode|beauty|kosmetik|rezept|küche|restaurant|reise|tourismus|wellness|horoskop|wetter|advent|weihnacht|geschenk|drohne|roboterhund|hund|katze)/i },
-  { topic: 'buntes', points: 3, re: /\b(jubiläum|jahrestag|geburtstag|jährig|jahre alt|gestorben|verstorben|lotterie|el gordo)/i },
+  { topic: 'lifestyle', points: 3, re: /\b(haarschnitt|friseur|barber\b|mode(?!ll|rn|r[aeiou])|beauty|kosmetik|rezept(?:e|en)?\b|küche|restaurant|reise(?!warn)|tourismus|wellness|horoskop|\w*wetter\b|advent|weihnacht|geschenk|roboterhund|hund(?!ert)|katze)/i },
+  { topic: 'service', points: 3, re: /\b(tipps?|ratgeber|service|verbrauchertipps?)\b/i },
+  { topic: 'buntes', points: 3, re: /\b(jubiläum|jahrestag|geburtstag|jährig|jahre alt|gestorben|verstorben|lotterie|el gordo|kurios\w*)/i },
   { topic: 'medien', points: 2, re: /\b(tagesschau24|fernsehprogramm|programmhinweis|marktbericht|dax|börse|aktie)/i },
   { topic: 'ziviles engagement', points: 2, re: /\b(spende|spenden|hilfsorganisation|ehrenamt|guten zweck|bedürftige)/i },
 ];
+
+// Programmhinweise und Sendungsseiten (z. B. "Politbarometer vom …") sind
+// keine Nachrichtenmeldungen und werden unabhängig vom Thema aussortiert.
+const PROGRAM_LISTING_PATTERNS = [
+  /^heute journal\b.*\bvom\b/i,
+  /^politbarometer\b.*\bvom\b/i,
+  /^berlin direkt\b.*\bvom\b/i,
+  /^was nun,\s*herr\b/i,
+  /^toll!\s+satirischer\s+jahresrückblick\b/i,
+  /^mdr aktuell live\s*:/i,
+  /^ndr info\s+\d{1,2}[:.]\d{2}\b/i,
+  /^tagesschau24\b/i,
+];
+
+export function isProgramListingTitle(title) {
+  const t = String(title || '').trim();
+  return PROGRAM_LISTING_PATTERNS.some((re) => re.test(t));
+}
 
 // Prüft, ob eine Meldung klaren Politikbezug hat. Kultur, Sport, Lifestyle,
 // Buntes und Jubiläen werden von politischen Themen überstimmt.
@@ -863,18 +1040,23 @@ export function politicalRelevance(title, description = '') {
     nonPolitical += signal.points;
     topics.add(signal.topic);
   }
+  const programListing = isProgramListingTitle(title);
+  if (programListing) {
+    nonPolitical += 10;
+    topics.add('medien');
+  }
   return {
-    relevant: political >= 2 && political > nonPolitical,
+    relevant: !programListing && political >= 2 && political > nonPolitical,
     political,
     nonPolitical,
     topics: [...topics],
   };
 }
 
-// Roh-Meldung: institutionelle Feeds (Bundestag, Regierung, Bundesrat) sind
-// per Definition politisch; tagesschau-Meldungen müssen den Filter bestehen.
+// Roh-Meldung: nur die institutionellen Feeds (Bundestag, Regierung, Bundesrat)
+// sind per Definition politisch; Medien- und Statistikfeeds müssen den Filter bestehen.
 export function isPoliticalItem(item = {}, feed = {}) {
-  if (feed.institution && feed.institution !== 'tagesschau') return true;
+  if (POLITICAL_INSTITUTIONS.includes(String(feed.institution || '').toLowerCase())) return true;
   return politicalRelevance(item.title, item.description || '').relevant;
 }
 

@@ -14,6 +14,7 @@ import {
   canonicalUrl,
   normalizeTitle,
   limitEntriesPerDay,
+  selectDiverseDayItems,
   buildDailySummaryPrompt,
   finalizeDailySummary,
   summaryDatesFor,
@@ -335,7 +336,7 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     const nonKA = dayItems.filter((it) => it.category !== 'kleine-anfrage');
     const ka = selectBalancedKleineAnfragen(dayItems.filter((it) => it.category === 'kleine-anfrage'), 3);
     const room = Math.min(MAX_PER_DAY, MAX_ITEMS - toSummarize.length);
-    toSummarize.push(...rankEntries([...nonKA, ...ka]).slice(0, room));
+    toSummarize.push(...selectDiverseDayItems([...nonKA, ...ka], room));
   }
 
   const summarized = [];
