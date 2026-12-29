@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T11:03:29.508Z",
+    "updatedAt": "2026-12-29T13:20:19.451Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -112,20 +112,16 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-29T11:03:29.504Z",
+      "generatedAt": "2026-12-29T13:20:19.447Z",
       "sentences": [
-        "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen.",
-        "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
-        "Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten.",
+        "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen.",
+        "Arbeitsminister Schweitzer hält an der abschlagsfreien Frührente fest.",
+        "Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten.",
+        "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren.",
         "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
       ],
-      "dropped": [
-        {
-          "sentence": "Das Elektromobilitätsgesetz soll Vorteile für E-Auto-Nutzer verlängern, teilweise entfristen und ausweiten.",
-          "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
-        }
-      ],
-      "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
+      "dropped": [],
+      "text": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Arbeitsminister Schweitzer hält an der abschlagsfreien Frührente fest. Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten. Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
     }
   }
 }
