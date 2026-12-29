@@ -53,7 +53,7 @@ function guessType(url, name='') {
   if (/bundestag|bundesrat|dip\.bundestag|abgeordnetenwatch|parlament/.test(u)) return 'Parlament';
   if (/spd\.de|cdu\.de|csu\.de|gruene\.de|fdp\.de|die-linke|afd\.de|bsw-vg|freie-waehler|voltdeutschland|tierschutzpartei|die-partei\.de|oedp\.de|piratenpartei|die-heimat|dkp\.de|cducsu\.de|grundsatzprogramm-cdu/.test(u)) return 'Partei';
   if (/diw\.de|ifo\.de|iwkoeln|zew\.de|rwi-essen|sachverstaendigenrat|gemeinschaftsdiagnose|bpb\.de|oecd\.org|sozialpolitik-aktuell|uni-|wissenschaft/.test(u)) return 'Wissenschaft';
-  if (/tagesschau|deutschlandfunk|zdf\.de|dw\.com|reuters|dpa\.com|correctiv|phoenix/.test(u)) return 'Medien';
+  if (/tagesschau|deutschlandfunk|zdf\.de|zdfheute\.de|dw\.com|reuters|dpa\.com|correctiv|phoenix|br\.de|rbb24\.de|ndr\.de|mdr\.de|swr\.de|wdr\.de|hessenschau\.de/.test(u)) return 'Medien';
   return 'Sonstige';
 }
 function guessName(url) {

@@ -65,12 +65,14 @@ const factionCounts = factions.map((f) => {
 });
 const noFactionRefCount = brief.filter((b) => !factions.some((f) => f.patterns.some((p) => p.test(briefText(b))))).length;
 
+const AMT_IDENT = /bundeswahlleiter|bundesregierung|bundestag|bundesrat|bmas|gesetze-im-internet|dip\.bundestag|bundesverfassungsgericht|verwaltungsgerichte|bundesanzeiger|destatis|ec\.europa\.eu\/commission|commission\.europa\.eu/;
+const PARTY_IDENT = /spd\.de|cdu\.de|csu\.de|gruene\.de|fdp\.de|die-linke\.de|afd\.de|bsw-vg\.de|freie-waehler\.de|voltdeutschland\.org|tierrechte\.de|die-partei\.de|oedp\.de|piratenpartei\.de|die-heimat\.de|dkp\.de/;
 const briefSourceMix = {
-  amtlich: brief.filter((b) => b.sources?.some((s) => /bundeswahlleiter|bundesregierung|bundestag|bundesrat|bmas|gesetze-im-internet|dip\.bundestag|bundesverfassungsgericht|verwaltungsgerichte|bundesanzeiger/.test(String(s.url||'')))).length,
-  partei: brief.filter((b) => b.sources?.some((s) => /spd\.de|cdu\.de|csu\.de|gruene\.de|fdp\.de|die-linke\.de|afd\.de|bsw-vg\.de|freie-waehler\.de|voltdeutschland\.org|tierrechte\.de|die-partei\.de|oedp\.de|piratenpartei\.de|die-heimat\.de|dkp\.de/.test(String(s.url||'')))).length,
+  amtlich: brief.filter((b) => b.sources?.some((s) => AMT_IDENT.test(String(s.url||'')))).length,
+  partei: brief.filter((b) => b.sources?.some((s) => PARTY_IDENT.test(String(s.url||'')))).length,
   sonstige: 0,
 };
-briefSourceMix.sonstige = Math.max(0, brief.length - brief.filter((b) => b.sources?.some((s) => /bundeswahlleiter|bundesregierung|bundestag|bundesrat|bmas|gesetze-im-internet|dip\.bundestag|bundesverfassungsgericht|verwaltungsgerichte|bundesanzeiger|spd\.de|cdu\.de|csu\.de|gruene\.de|fdp\.de|die-linke\.de|afd\.de|bsw-vg\.de|freie-waehler\.de|voltdeutschland\.org|tierrechte\.de|die-partei\.de|oedp\.de|piratenpartei\.de|die-heimat\.de|dkp\.de/.test(String(s.url||'')))).length);
+briefSourceMix.sonstige = Math.max(0, brief.length - brief.filter((b) => b.sources?.some((s) => AMT_IDENT.test(String(s.url||'')) || PARTY_IDENT.test(String(s.url||'')))).length);
 
 const gaps = [];
 for (const p of parties) {

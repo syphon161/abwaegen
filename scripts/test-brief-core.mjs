@@ -60,6 +60,14 @@ import {
 
   fetchFeed,
 
+  FEEDS,
+
+  POLITICAL_INSTITUTIONS,
+
+  selectDiverseDayItems,
+
+  isProgramListingTitle,
+
 } from '../src/lib/brief-core.mjs';
 
 import {
@@ -808,6 +816,77 @@ eq('splitBriefLead: Rest enthält die übrigen Meldungen', leadSplit.rest.length
 
 
 
+
+// --- Quellenerweiterung: Atom, content:encoded, Politikfilter ------------
+
+const ATOM = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title>Hauseinsturz in Leverkusen</title><link rel="self" href="https://example.org/self"/><link rel="alternate" href="https://example.org/atom-a"/><published>2026-12-29T13:59:56Z</published><updated>2026-12-29T14:05:00Z</updated><summary>Die Rettungskräfte suchen nach Vermissten.</summary><category term="NRW"/></entry>
+<entry><title>Zweiter Atom-Eintrag</title><link href="https://example.org/atom-b"/><updated>2026-12-28T10:00:00Z</updated><content type="html">&lt;p&gt;Der Bundestag berät.&lt;/p&gt;</content></entry>
+</feed>`;
+const atomParsed = parseRss(ATOM);
+eq('parseRss: Atom-Einträge', atomParsed.length, 2);
+eq('parseRss: Atom-Titel', atomParsed[0].title, 'Hauseinsturz in Leverkusen');
+eq('parseRss: Atom-Link rel=alternate', atomParsed[0].link, 'https://example.org/atom-a');
+eq('parseRss: Atom-Datum aus published', atomParsed[0].date, '2026-12-29');
+eq('parseRss: Atom-Zusammenfassung', atomParsed[0].description, 'Die Rettungskräfte suchen nach Vermissten.');
+eq('parseRss: Atom-Kategorie term', atomParsed[0].categories[0], 'NRW');
+eq('parseRss: Atom-Link ohne rel', atomParsed[1].link, 'https://example.org/atom-b');
+eq('parseRss: Atom-Datum aus updated', atomParsed[1].date, '2026-12-28');
+eq('parseRss: Atom-content als Beschreibung', atomParsed[1].description, 'Der Bundestag berät.');
+
+const CONTENT_FALLBACK = `<?xml version="1.0"?><rss version="2.0"><channel><item><title>Leere Beschreibung</title><link>https://example.org/rbb</link><description></description><content:encoded><![CDATA[<p>Der Landtag hat beschlossen.</p>]]></content:encoded><pubDate>Tue, 29 Dec 2026 10:00:00 +0100</pubDate></item></channel></rss>`;
+eq('parseRss: content:encoded als Fallback bei leerer Beschreibung', parseRss(CONTENT_FALLBACK)[0].description, 'Der Landtag hat beschlossen.');
+
+ok('Politikfilter: Medien-Feed muss Filter bestehen', !isPoliticalItem({ title: 'Personal, Finanzierung und Tätigkeit des DEval', description: '' }, { institution: 'medien' }));
+ok('Politikfilter: Destatis-Feed muss Filter bestehen', !isPoliticalItem({ title: 'Herbstaussaat zur Ernte 2027', description: 'Anbau von Wintergetreide.' }, { institution: 'destatis' }));
+ok('Politikfilter: Hunderte löst keinen Hund-Treffer aus', politicalRelevance('Hunderte Menschen protestieren vor US-Botschaft in Berlin', 'Angriff auf Kuba').relevant);
+ok('Politikfilter: Modellregion löst keinen Mode-Treffer aus', politicalRelevance('Bessere Versorgung bei Endometriose: Saarland möchte Modellregion werden', 'Die Krankenkassen sollen die Kosten übernehmen.').relevant);
+ok('Politikfilter: Reisewarnung löst keinen Reise-Treffer aus', !politicalRelevance('Reisewarnung für Region', 'Angriff auf Kuba').topics.includes('lifestyle'));
+ok('Politikfilter: RKI-Signal trifft nicht in Türkische Küche', !politicalRelevance('Türkische Küche in Deutschland: Mehr als nur Döner', 'Einwanderer aus der Türkei haben Deutschlands Esskultur bereichert.').topics.includes('soziales'));
+ok('Politikfilter: Gesetzgeber ist kein Gesetzes-Signal', !politicalRelevance('Winterwetter: Bußgelder für Autofahrer', 'Der Gesetzgeber hat Bußgelder vorgesehen.').topics.includes('gesetz'));
+ok('Politikfilter: Tipps für Silvester fällt raus', !isPoliticalItem({ title: 'Böller und Raketen: Die wichtigsten Tipps für Silvester', description: 'Was Kunden für die eigene Sicherheit beachten sollten.' }, { institution: 'medien' }));
+ok('Politikfilter: Kuriose Kriminalfälle fällt raus', !isPoliticalItem({ title: 'Kuriose Kriminalfälle aus NRW 2026', description: 'Die Polizei ermittelte in zehn Fällen.' }, { institution: 'medien' }));
+ok('Politikfilter: Winterwetter fällt raus', !isPoliticalItem({ title: 'Winterwetter: Bußgelder für Autofahrer bei Eis und Schnee', description: 'Der Gesetzgeber hat Regeln vorgesehen.' }, { institution: 'medien' }));
+ok('Politikfilter: Medien-Eintrag bleibt als relevanter Eintrag', isPoliticalEntry({ title: 'Koalition streitet über Asylpolitik', summary: 'SPD und Union beraten über Abschiebungen.', tags: ['zdf'] }));
+
+for (const title of [
+  'Politbarometer vom 10. Dezember 2026',
+  'heute journal vom 28. Dezember 2026',
+  'Berlin direkt vom 13. Dezember 2026',
+  'Was nun, Herr Merz?',
+  'Toll! Satirischer Jahresrückblick 2026',
+  'MDR aktuell live: Ukrainekrieg - Der Job als Kriegsreporter',
+  'NDR Info 21:45 | 28.12.2026',
+]) {
+  ok(`Politikfilter: Programmhinweis fällt raus – ${title}`, !isPoliticalItem({ title, description: 'Bundestag, Regierung und Gesetz' }, { institution: 'medien' }));
+}
+ok('isProgramListingTitle: erkennt Programmhinweis', isProgramListingTitle('Politbarometer vom 10. Dezember 2026') && !isProgramListingTitle('Politbarometer zeigt Umfragewerte'));
+
+// --- Feed-Metadaten und Tagesauswahl mit Quellenvielfalt -------------------
+
+ok('FEEDS: alle Einträge haben vollständige Metadaten', FEEDS.every((f) => f.url && f.tag && f.institution && f.sourceLabel));
+eq('FEEDS: keine doppelten URLs', new Set(FEEDS.map((f) => f.url)).size, FEEDS.length);
+ok('FEEDS: Medienquellen und amtliche Statistik enthalten', ['zdf', 'dlf', 'br24', 'rbb24', 'ndr', 'mdr', 'swr', 'wdr', 'hessenschau', 'dw', 'destatis'].every((tag) => FEEDS.some((f) => f.tag === tag)));
+ok('POLITICAL_INSTITUTIONS: nur Bundestag, Bundesregierung, Bundesrat', POLITICAL_INSTITUTIONS.join(',') === 'bundestag,bundesregierung,bundesrat');
+
+const dayPool = [
+  ...Array.from({ length: 5 }, (_, i) => ({ id: `bt${i}`, title: `Bundestag beschließt Gesetz ${i}`, date: '2026-12-29', category: 'abstimmung', feed: { institution: 'bundestag', tag: 'Bundestag' } })),
+  ...Array.from({ length: 4 }, (_, i) => ({ id: `gov${i}`, title: `Regierung beschließt Vorhaben ${i}`, date: '2026-12-29', category: 'regierung', feed: { institution: 'bundesregierung', tag: 'Bundesregierung' } })),
+  { id: 'br0', title: 'Bundesrat stimmt zu', date: '2026-12-29', category: 'abstimmung', feed: { institution: 'bundesrat', tag: 'Bundesrat' } },
+  { id: 'zdf0', title: 'ZDF-Meldung A', date: '2026-12-29', category: 'meldung', feed: { institution: 'medien', tag: 'zdf' } },
+  { id: 'zdf1', title: 'ZDF-Meldung B', date: '2026-12-29', category: 'meldung', feed: { institution: 'medien', tag: 'zdf' } },
+  { id: 'br240', title: 'BR24-Meldung', date: '2026-12-29', category: 'meldung', feed: { institution: 'medien', tag: 'br24' } },
+  { id: 'tag0', title: 'Tagesschau-Meldung', date: '2026-12-29', category: 'meldung', feed: { institution: 'tagesschau', tag: 'tagesschau' } },
+];
+const diverse = selectDiverseDayItems(dayPool, 8);
+eq('selectDiverseDayItems: höchstens 8 Einträge', diverse.length, 8);
+eq('selectDiverseDayItems: Bundestag gedeckelt', diverse.filter((e) => e.feed.institution === 'bundestag').length, 3);
+eq('selectDiverseDayItems: Bundesregierung gedeckelt', diverse.filter((e) => e.feed.institution === 'bundesregierung').length, 2);
+eq('selectDiverseDayItems: mindestens zwei Medienmeldungen', diverse.filter((e) => ['medien', 'tagesschau'].includes(e.feed.institution)).length >= 2, true);
+const mediaOutlets = diverse.filter((e) => ['medien', 'tagesschau'].includes(e.feed.institution)).map((e) => e.feed.tag);
+eq('selectDiverseDayItems: keine doppelte Medienquelle am selben Tag', new Set(mediaOutlets).size, mediaOutlets.length);
+ok('selectDiverseDayItems: Top-Meldung bleibt erhalten', diverse.some((e) => e.id === 'bt0'));
+ok('selectDiverseDayItems: ZDF nur einmal am selben Tag', diverse.filter((e) => e.feed.tag === 'zdf').length <= 1);
 
 if (failed) {
 

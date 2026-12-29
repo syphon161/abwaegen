@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T14:02:23.974Z",
+    "updatedAt": "2026-12-29T16:38:53.628Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -108,20 +108,29 @@
     },
     "2026-12-29": {
       "date": "2026-12-29",
-      "kind": "ai",
-      "ai": true,
-      "label": "KI-Zusammenfassung",
-      "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-29T14:02:23.969Z",
-      "sentences": [
-        "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen.",
-        "Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz.",
-        "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
-        "Die Bundesregierung plant, die Vorteile für Nutzer von E-Autos wie die Nutzung von Busspuren zu verlängern und auszuweiten.",
-        "Die britische Regierung erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen."
-      ],
+      "kind": "top-titles",
+      "ai": false,
+      "label": "Ohne KI – Top-Meldungen",
+      "sentences": [],
       "dropped": [],
-      "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung plant, die Vorteile für Nutzer von E-Autos wie die Nutzung von Busspuren zu verlängern und auszuweiten. Die britische Regierung erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen."
+      "top": [
+        {
+          "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
+          "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html"
+        },
+        {
+          "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247410",
+          "title": "Enge Grenzen für Zurückstellung von Reservisten",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247410"
+        },
+        {
+          "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-karlsruhe-abschuss-",
+          "title": "Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus",
+          "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/karlsruhe/abschuss-von-hornisgrinde-wolf-vorerst-ausgesetzt-100.html"
+        }
+      ],
+      "text": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen · Enge Grenzen für Zurückstellung von Reservisten · Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus"
     }
   }
 }
