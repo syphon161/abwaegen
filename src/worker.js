@@ -136,11 +136,16 @@ async function githubGetFile(env, repo, filePath) {
   const res = await fetch(`https://api.github.com/repos/${repo}/contents/${filePath}`, {
     headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'User-Agent': 'abwaegen-worker-cron' }
   });
-  if (!res.ok) return { sha: null, content: null, status: res.status };
+  if (res.status === 404) return { ok: true, missing: true, sha: null, content: null, status: res.status };
+  if (!res.ok) return { ok: false, sha: null, content: null, status: res.status };
   const json = await res.json();
   const text = json.content ? decodeURIComponent(escape(atob(String(json.content).replace(/\n/g, '')))) : null;
-  const content = text ? JSON.parse(text) : null;
-  return { sha: json.sha || null, content };
+  let content = null;
+  if (text) {
+    try { content = JSON.parse(text); }
+    catch { return { ok: false, sha: json.sha || null, content: null, status: res.status, parseError: true }; }
+  }
+  return { ok: true, missing: false, sha: json.sha || null, content, status: res.status };
 }
 
 async function githubPutFile(env, repo, filePath, content, message, sha) {
@@ -170,6 +175,9 @@ async function runBriefPipelineWithAI(env) {
   }
 
   const existingSrc = await githubGetFile(env, repo, 'src/data/brief.json');
+  if (!existingSrc.ok) {
+    return { ok: false, stage: 'read:src/data/brief.json', status: existingSrc.status, parseError: !!existingSrc.parseError };
+  }
   const previous = Array.isArray(existingSrc.content) ? existingSrc.content : [];
   const manual = previous.filter((e) => !e.auto);
 
@@ -204,6 +212,9 @@ async function runBriefPipelineWithAI(env) {
   const put1 = await githubPutFile(env, repo, 'src/data/brief.json', json, 'chore: update daily brief (AI draft)', existingSrc.sha);
   if (!put1.ok) return { ok: false, stage: 'src/data/brief.json', ...put1, auto: auto.length, rejected };
   const dataExisting = await githubGetFile(env, repo, 'data/brief.json');
+  if (!dataExisting.ok) {
+    return { ok: false, stage: 'read:data/brief.json', status: dataExisting.status, parseError: !!dataExisting.parseError, auto: auto.length, rejected, src: put1.status };
+  }
   const put2 = await githubPutFile(env, repo, 'data/brief.json', json, 'chore: update daily brief data (AI draft)', dataExisting.sha);
   return { ok: put2.ok, auto: auto.length, rejected, src: put1.status, data: put2.status, dataError: put2.ok ? undefined : put2.text };
 }
@@ -411,11 +422,11 @@ export default {
       const provided = request.headers.get("x-cron-test-token");
       const configured = typeof expected === 'string' && expected.length >= 24;
       if (!configured || !timingSafeEqual(provided || '', expected)) {
-        return new Response("Not found", { status: 404 });
+        return new Response("Not found", { status: 404, headers: { ...SECURITY_HEADERS, "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
       }
       console.log(JSON.stringify({ scope: 'worker', event: 'scheduled_test_authorized' }));
       const result = await triggerGithubWorkflow(env);
-      return Response.json(result, { status: result.ok ? 200 : 500 });
+      return jsonResponse(result, result.ok ? 200 : 500);
     }
 
     if (url.pathname === '/api/argument-check') {
