@@ -68,6 +68,10 @@ import {
 
   briefCategoryLabel,
 
+  selectBriefEntries,
+
+  splitBriefLead,
+
 } from '../src/lib/brief-view.mjs';
 
 
@@ -707,6 +711,17 @@ ok('briefTeaser: kein abgeschnittenes Wort', !briefTeaser({ title: 'Titel', summ
 eq('briefTeaser: Abkürzung z. B. trennt nicht', briefTeaser({ title: 'Titel', summary: 'Das gilt z. B. für den Bundestag. Zweiter Satz.' }), 'Das gilt z. B. für den Bundestag. Zweiter Satz.');
 
 eq('briefTeaser: title-only ergibt leeren String', briefTeaser({ title: 'Nur Titel', summary: 'Nur Titel' }), '');
+
+// --- Top-Meldung oben (unabhängig von der Quellgruppe) --------------------
+
+const leadCandidates = [
+  { id: 'bt', title: 'Kleine Anfrage aus dem Bundestag', summary: 'Die Fraktion fragt nach Mitteln.', category: 'kleine-anfrage', date: '2026-12-27', tags: ['Bundestag'], sources: [{ label: 'BT', url: 'https://example.org/bt', date: '2026-12-27' }] },
+  { id: 'top', title: 'Serbien wählt ein neues Staatsoberhaupt', summary: 'In Serbien findet eine Präsidentschaftswahl statt.', category: 'meldung', date: '2026-12-27', tags: ['tagesschau'], sources: [{ label: 'Tagesschau', url: 'https://example.org/top', date: '2026-12-27' }] },
+];
+const leadSplit = splitBriefLead(selectBriefEntries(leadCandidates));
+eq('splitBriefLead: globale Top-Meldung zuerst', leadSplit.lead?.id, 'top');
+ok('splitBriefLead: Top-Meldung nicht zusätzlich in den Gruppen', leadSplit.rest.every((entry) => entry.id !== 'top'));
+eq('splitBriefLead: Rest enthält die übrigen Meldungen', leadSplit.rest.length, 1);
 
 
 
