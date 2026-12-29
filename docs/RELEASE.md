@@ -19,5 +19,5 @@
 - In Cloudflare kann zusätzlich auf ein vorheriges Deployment zurückgewechselt werden (Dashboard/Workers Deployments).
 
 ## Daten-Updates
-- Täglicher Cron (Cloudflare) triggert GitHub-Workflow für Wahltermine/Brief.
+- Cron (Cloudflare) triggert den GitHub-Workflow für Wahltermine/Brief täglich um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit (Europe/Berlin).
 - Manuell: `workflow_dispatch` oder lokale Scripts (`npm run update:wahlen`, `npm run fetch:brief`).

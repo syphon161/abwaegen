@@ -1,8 +1,9 @@
 name: Update data (Daily Brief + elections)
 
 on:
-  # Kein eigener Zeitplan: Der Cloudflare-Worker-Cron (0 6, 12, 18 * * *) löst diesen Workflow
-  # per workflow_dispatch aus (src/worker.js). Ein GitHub-Zeitplan würde doppelt laufen.
+  # Kein eigener Zeitplan: Der Cloudflare-Worker-Cron (0 6-23 * * * UTC, im Worker
+  # auf 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit gefiltert)
+  # löst diesen Workflow per workflow_dispatch aus (src/worker.js). Ein GitHub-Zeitplan würde doppelt laufen.
   workflow_dispatch:
     inputs:
       summary_date:

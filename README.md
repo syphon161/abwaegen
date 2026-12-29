@@ -51,7 +51,7 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen. V
 ## Technik
 
 - **Astro 7** mit statischem HTML, **Tailwind CSS 4**, TypeScript und Zod
-- **Cloudflare Worker** liefert `dist/` aus (`wrangler.toml`), inklusive täglichem Cron
+- **Cloudflare Worker** liefert `dist/` aus (`wrangler.toml`), inklusive Cron für Daily-Brief-Updates um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit
 - **Keine Drittverbindungen beim Laden** – Schriften und Icons lokal, kein Tracking
 - **Sprachen:** Deutsch ist maßgeblich, Übersetzungen für `en`, `fr`, `tr`, `es`, `it`, `pl`, `pt`
 
@@ -87,7 +87,7 @@ Dieses Projekt ist unter der [MIT-Lizenz](LICENSE) veröffentlicht. Die MIT-Lize
 ### Automatische Updates
 
 - `ci.yml` – Checks, Build, Tests, Link-Check und Audits bei Push/Pull Request
-- `update-brief.yml` – täglich 00:00 UTC: Daily Brief und Wahltermine
+- `update-brief.yml` – per Cloudflare-Worker-Cron täglich um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit (Europe/Berlin): Daily Brief und Wahltermine
 - `update-brief-draft.yml` – Mo–Fr: Brief-Entwurf
 - `update-taten.yml` – montags: namentliche Abstimmungen
 
