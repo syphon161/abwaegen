@@ -36,9 +36,9 @@ export const SYSTEM_PROMPT = [
   '- Keine Zahlen erfinden.',
   '- Keine Namen erfinden.',
   '- In eigenen Worten formulieren; keine vollständigen Sätze wörtlich aus dem Quelltext übernehmen.',
-  `- 3 bis ${BRIEF_SUMMARY_MAX_SENTENCES} Sätze, insgesamt höchstens ${BRIEF_SUMMARY_MAX_CHARS} Zeichen; gib nur die Sätze aus (keine Überschrift, keine Aufzählung, keine Einleitung).`,
-  '- Nenne alle wichtigen Informationen aus dem Quelltext: wer, was, wo und wann (soweit genannt), zentrale Zahlen sowie Ziel, Hintergrund oder Folgen, sofern sie im Quelltext stehen.',
-  '- Keine Wiederholungen, keine Füllsätze und keine Nebensächlichkeiten.',
+  `- Schreibe ${BRIEF_SUMMARY_MAX_SENTENCES} vollständige Sätze mit insgesamt etwa 350 bis ${BRIEF_SUMMARY_MAX_CHARS} Zeichen; nur wenn der Quelltext deutlich weniger hergibt, genügen weniger Sätze. Gib nur die Sätze aus (keine Überschrift, keine Aufzählung, keine Einleitung).`,
+  '- Gib alle wichtigen Informationen aus dem Quelltext wieder: wer, was, wo und wann (soweit genannt), zentrale Zahlen sowie Ziel, Hintergrund, Folgen oder Reaktionen, sofern sie im Quelltext stehen.',
+  '- Jeder Satz nennt einen neuen, wichtigen Punkt; keine Wiederholungen, keine Füllsätze und keine Nebensächlichkeiten.',
   '- Deutsch.',
   '- Wenn der Quelltext zu wenig enthält: gib nur die sicher belegten Fakten aus dem Quelltext wieder und fülle nicht auf.',
 ].join('\n');
@@ -261,7 +261,7 @@ function splitSentences(text) {
   const safe = String(text || '')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\b(\d{1,2})\./g, '$1<dot>')
+    .replace(/\b(\d{1,3})\./g, '$1<dot>')
     .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art|bzw|ca|vgl)\./gi, '$1<dot>');
   return safe
     .split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"\(])/)
