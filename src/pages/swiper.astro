@@ -232,6 +232,16 @@ const totalCards = cards.length;
     }
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function safeUrl(u){
+      const s = String(u ?? '').trim();
+      if (!s) return '';
+      if (s.startsWith('/') && !s.startsWith('//')) return s;
+      if (s.startsWith('#')) return s;
+      try {
+        const p = new URL(s).protocol;
+        return (p === 'https:' || p === 'http:') ? s : '';
+      } catch { return ''; }
+    }
     function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
     function shuffle(list){
       const arr = list.slice();
@@ -319,14 +329,14 @@ const totalCards = cards.length;
       $('sw-title').textContent = c.titleSimple;
       $('sw-what').innerHTML = (c.whatChanges || []).map(s => '<p class="sw-what-p">' + esc(s) + '</p>').join('');
 
-      const srcBlock = (s) => s?.url
-        ? '<span class="sw-inline-src"><a class="inline" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || 'Quelle') + '</a>' + (s.date ? ' (' + esc(fmtDate(s.date)) + ')' : '') + '</span>'
+      const srcBlock = (s) => safeUrl(s?.url)
+        ? '<span class="sw-inline-src"><a class="inline" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || 'Quelle') + '</a>' + (s.date ? ' (' + esc(fmtDate(s.date)) + ')' : '') + '</span>'
         : '';
       $('sw-pro').innerHTML = esc(c.pro || 'nicht im Quelldatensatz ausgewiesen (siehe Quelle)') + (srcBlock(c.proSource) ? '<div class="small muted">' + srcBlock(c.proSource) + '</div>' : '');
       $('sw-contra').innerHTML = esc(c.contra || 'nicht im Quelldatensatz ausgewiesen (siehe Quelle)') + (srcBlock(c.contraSource) ? '<div class="small muted">' + srcBlock(c.contraSource) + '</div>' : '');
 
-      $('sw-source').innerHTML = c.source?.url
-        ? 'Abstimmungsquelle: <a class="inline" href="' + esc(c.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.source.label || 'Quelle') + '</a>' + (c.source.date ? ' (' + esc(fmtDate(c.source.date)) + ')' : '')
+      $('sw-source').innerHTML = safeUrl(c.source?.url)
+        ? 'Abstimmungsquelle: <a class="inline" href="' + esc(safeUrl(c.source.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(c.source.label || 'Quelle') + '</a>' + (c.source.date ? ' (' + esc(fmtDate(c.source.date)) + ')' : '')
         : '';
 
       revealed = !!answers[c.id]?.answer;
@@ -460,8 +470,8 @@ const totalCards = cards.length;
         totals.no_show ? 'Nicht beteiligt ' + totals.no_show : ''
       ].filter(Boolean).join(' · ');
       const src = c.factionsSource || c.source || null;
-      const srcHtml = src?.url
-        ? ' Quelle: <a class="inline" href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.label || 'Quelle') + '</a>' + (src.date ? ' (' + esc(fmtDate(src.date)) + ')' : '') + '.'
+      const srcHtml = safeUrl(src?.url)
+        ? ' Quelle: <a class="inline" href="' + esc(safeUrl(src.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(src.label || 'Quelle') + '</a>' + (src.date ? ' (' + esc(fmtDate(src.date)) + ')' : '') + '.'
         : '';
       $('sw-result').innerHTML = 'Abstimmungsergebnis: ' + esc(c.result || 'keine Angabe') + (totalText ? ' (' + esc(totalText) + ')' : '') + '.' + srcHtml;
     }
@@ -507,8 +517,8 @@ const totalCards = cards.length;
 
       const last = [...allCards].reverse().find(c => answers[c.id]?.answer);
       const src = last?.factionsSource || last?.source || null;
-      const srcHtml = src?.url
-        ? ' Quelle: <a class="inline" href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.label || 'Quelle') + '</a>' + (src.date ? ' (' + esc(fmtDate(src.date)) + ')' : '') + '.'
+      const srcHtml = safeUrl(src?.url)
+        ? ' Quelle: <a class="inline" href="' + esc(safeUrl(src.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(src.label || 'Quelle') + '</a>' + (src.date ? ' (' + esc(fmtDate(src.date)) + ')' : '') + '.'
         : '';
 
       summaryBody.innerHTML = '<div class="stack">' + rowsHtml + '</div>'

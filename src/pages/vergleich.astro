@@ -204,6 +204,16 @@ const payload = parties.map((p) => {
     function esc(s) {
       return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     }
+    function safeUrl(u) {
+      const s = String(u ?? '').trim();
+      if (!s) return '';
+      if (s.startsWith('/') && !s.startsWith('//')) return s;
+      if (s.startsWith('#')) return s;
+      try {
+        const p = new URL(s).protocol;
+        return (p === 'https:' || p === 'http:') ? s : '';
+      } catch { return ''; }
+    }
     function fmtPct(v) {
       return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : '–';
     }
@@ -245,7 +255,7 @@ const payload = parties.map((p) => {
       parts.push(`<div class="finance-head"><span class="badge ${hasAmount ? 'ok' : ''}">${esc(hasAmount ? f.amount : (f.status || 'nicht beziffert'))}</span>${f.timeframe ? `<span class="small muted">${esc(f.timeframe)}</span>` : ''}</div>`);
       const dl = [];
       if (cf) dl.push(`<div><dt>Gegenfinanzierung (laut Programm)</dt><dd>${esc(cf)}</dd></div>`);
-      if (f.source) dl.push(`<div><dt>Quelle</dt><dd><a class="inline" href="${esc(f.source)}" target="_blank" rel="noopener noreferrer">Programmquelle</a>${f.sourceDate ? ` <span class="small muted">(${esc(f.sourceDate)})</span>` : ''}</dd></div>`);
+      if (safeUrl(f.source)) dl.push(`<div><dt>Quelle</dt><dd><a class="inline" href="${esc(safeUrl(f.source))}" target="_blank" rel="noopener noreferrer">Programmquelle</a>${f.sourceDate ? ` <span class="small muted">(${esc(f.sourceDate)})</span>` : ''}</dd></div>`);
       if (dl.length) parts.push(`<dl class="finance-dl">${dl.join('')}</dl>`);
       if (f.note) parts.push(`<p class="small muted finance-note">${esc(f.note)}</p>`);
       return `<div class="finance-block finance-block-compact ${hasAmount ? 'finance-ok' : 'finance-no'}">${parts.join('')}</div>`;
@@ -253,15 +263,15 @@ const payload = parties.map((p) => {
 
     function machbarkeitHtml(m) {
       if (!m) return '';
-      const src = m.source
-        ? `<a class="inline" href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">${esc(m.sourceLabel || 'Quelle')}</a>`
+      const src = safeUrl(m.source)
+        ? `<a class="inline" href="${esc(safeUrl(m.source))}" target="_blank" rel="noopener noreferrer">${esc(m.sourceLabel || 'Quelle')}</a>`
         : esc(m.sourceLabel || 'Quelle');
       return `<p class="compare-text">${esc(m.text)}</p><div class="compare-cite">Quelle: ${src}${m.sourceDate ? ` (${esc(m.sourceDate)})` : ''}</div>`;
     }
 
     function assessmentHtml(a) {
       if (!a) return '';
-      const src = a.source ? `<a class="inline" href="${esc(a.source)}" target="_blank" rel="noopener noreferrer">Programmquelle</a>` : '';
+      const src = safeUrl(a.source) ? `<a class="inline" href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener noreferrer">Programmquelle</a>` : '';
       const date = a.sourceDate ? `<span class="small muted"> (${esc(a.sourceDate)})</span>` : '';
       const cite = src || date ? `<div class="compare-cite">${src}${date}</div>` : '';
       return `<p class="compare-text">${esc(a.text)}</p>${cite}`;
@@ -270,8 +280,12 @@ const payload = parties.map((p) => {
     function sourcesHtml(groups) {
       if (!groups || !groups.length) return '<span class="muted">nicht belegt</span>';
       return groups.map((g) => {
-        const pages = (g.pages || []).map((n) => `<a class="inline compare-source-page" href="${esc(g.url)}#page=${n}" target="_blank" rel="noopener noreferrer">S. ${n}</a>`).join(', ');
-        return `<div class="compare-source"><a class="inline" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.label)}</a>${pages ? ` <span class="compare-source-pages">· ${pages}</span>` : ''}${g.date ? `<div class="small muted">${esc(g.date)}</div>` : ''}</div>`;
+        const base = safeUrl(g.url);
+        const pageLinks = base ? (g.pages || []).map((n) => `<a class="inline compare-source-page" href="${esc(base)}#page=${encodeURIComponent(String(n))}" target="_blank" rel="noopener noreferrer">S. ${esc(n)}</a>`).join(', ') : (g.pages || []).map((n) => `S. ${esc(n)}`).join(', ');
+        const label = base
+          ? `<a class="inline" href="${esc(base)}" target="_blank" rel="noopener noreferrer">${esc(g.label)}</a>`
+          : esc(g.label || '');
+        return `<div class="compare-source">${label}${pageLinks ? ` <span class="compare-source-pages">· ${pageLinks}</span>` : ''}${g.date ? `<div class="small muted">${esc(g.date)}</div>` : ''}</div>`;
       }).join('');
     }
 
