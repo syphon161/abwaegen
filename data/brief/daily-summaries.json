@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T08:02:50.124Z",
+    "updatedAt": "2026-12-29T11:03:29.508Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -112,16 +112,20 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-29T08:02:50.120Z",
+      "generatedAt": "2026-12-29T11:03:29.504Z",
       "sentences": [
-        "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen.",
-        "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA.",
-        "Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht.",
-        "Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf.",
-        "Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+        "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen.",
+        "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
+        "Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten.",
+        "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
       ],
-      "dropped": [],
-      "text": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht. Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf. Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+      "dropped": [
+        {
+          "sentence": "Das Elektromobilitätsgesetz soll Vorteile für E-Auto-Nutzer verlängern, teilweise entfristen und ausweiten.",
+          "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
+        }
+      ],
+      "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
     }
   }
 }
