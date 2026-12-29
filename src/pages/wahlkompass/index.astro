@@ -324,7 +324,7 @@ const payload = {
     function pStyle(id){ return '--bar-color:' + pColor(id) + (pOutline(id) ? ';--party-outline:' + pOutline(id) : ''); }
     function pMark(id,name){
       const files = partyLogos[id] || [];
-      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map(f => '<img src="' + esc(f) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
+      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map((f) => safeUrl(f)).filter(Boolean).map(f => '<img src="' + esc(f) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
       return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(partyMonos[id] || (name||"").slice(0,4).toUpperCase()) + '</span></span>';
     }
     function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
