@@ -103,14 +103,19 @@ export function extractAiText(result) {
 }
 
 function decodeEntities(s = '') {
+  const safeCodePoint = (n) => {
+    const num = Number(n);
+    if (!Number.isFinite(num) || num < 0 || num > 0x10FFFF) return '';
+    try { return String.fromCodePoint(num); } catch { return ''; }
+  };
   return String(s || '')
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ')
     .replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö').replace(/&uuml;/g, 'ü').replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö').replace(/&Uuml;/g, 'Ü').replace(/&szlig;/g, 'ß')
     .replace(/&euro;/g, '€').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—').replace(/&hellip;/g, '…')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => safeCodePoint(n))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => safeCodePoint(parseInt(n, 16)))
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -1139,7 +1144,7 @@ function filterAndCategorizeItems(itemsBySource) {
   const otherItems = allItems.filter(i => i.category !== CATEGORY_TERMINE);
   
   // Process termine items: bundle them under "Termine der Woche"
-  const bundledTermine = bundleTermineItems(terminenItems);
+  const bundledTermine = bundleTermineItems(termineItems);
   
   // Filter other items: only those that should appear today
   const todayItems = otherItems.filter(i => i.appearanceToday);
