@@ -163,11 +163,11 @@ const PARTY_ALIASES = {
   'piraten': 'piraten', 'piratenpartei': 'piraten',
   'die heimat': 'die-heimat', 'npd': 'die-heimat',
   'dkp': 'dkp',
-  'pdh': 'pdh',
   'ssw': 'ssw', 'südschleswigscher wählerverband': 'ssw',
+  'bvb/freie wähler': 'freie-waehler',
 };
 const NON_PARTY_LABELS = new Set(['fraktionslos', 'sonstige']);
-const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'bunt.saar']);
+const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'bunt.saar', 'diebasis', 'freie sachsen', 'tierschutz hier!', 'pdh']);
 
 function partyIdFor(name) {
   const key = normalizeText(name).toLowerCase();
