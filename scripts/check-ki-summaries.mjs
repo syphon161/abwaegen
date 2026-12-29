@@ -194,7 +194,7 @@ async function checkBriefFile(file, errors, warnings, biasWords) {
 
     // Satz- und Längenrahmen (gemeinsam mit der KI-Erzeugung)
     const sentenceCount = (summary
-      .replace(/\b(\d{1,2})\./g, '$1<dot>') // dates/ordinals
+      .replace(/\b(\d{1,3})\./g, '$1<dot>') // dates/ordinals (auch 120. Sitzung), Jahreszahlen bleiben Satzende
       .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art)\./gi, '$1<dot>')
       .match(/[.!?](\s|$)/g) || []).length;
     if (sentenceCount > BRIEF_SUMMARY_MAX_SENTENCES) {

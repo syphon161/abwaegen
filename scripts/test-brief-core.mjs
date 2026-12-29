@@ -607,11 +607,11 @@ eq('summarizeItem: Titel-Status', titleOnlyResult2.entry.status, 'Ohne KI – nu
 
 // --- Erweiterte KI-Kurzfassung: mehr Inhalt, klarer Rahmen -----------------
 
-ok('SYSTEM_PROMPT: Kurzfassung verlangt 3 bis 4 Sätze und höchstens 600 Zeichen',
-  SYSTEM_PROMPT.includes(`3 bis ${BRIEF_SUMMARY_MAX_SENTENCES} Sätze`) && SYSTEM_PROMPT.includes(`höchstens ${BRIEF_SUMMARY_MAX_CHARS} Zeichen`));
+ok('SYSTEM_PROMPT: Kurzfassung verlangt 4 Sätze mit 350 bis 600 Zeichen',
+  SYSTEM_PROMPT.includes(`${BRIEF_SUMMARY_MAX_SENTENCES} vollständige Sätze`) && SYSTEM_PROMPT.includes(`350 bis ${BRIEF_SUMMARY_MAX_CHARS} Zeichen`));
 
 ok('SYSTEM_PROMPT: verlangt alle wichtigen Informationen ohne Füllsätze',
-  SYSTEM_PROMPT.includes('alle wichtigen Informationen') && SYSTEM_PROMPT.includes('Ziel, Hintergrund oder Folgen') && SYSTEM_PROMPT.includes('Keine Wiederholungen'));
+  SYSTEM_PROMPT.includes('alle wichtigen Informationen') && SYSTEM_PROMPT.includes('Ziel, Hintergrund, Folgen oder Reaktionen') && SYSTEM_PROMPT.includes('keine Wiederholungen'));
 
 const longSummaryItem = {
   title: 'Bundestag beschließt Haushalt 2027',
