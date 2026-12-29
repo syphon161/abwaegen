@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T17:03:12.699Z",
+    "updatedAt": "2026-12-29T20:03:43.053Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -112,20 +112,20 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-29T17:03:12.696Z",
+      "generatedAt": "2026-12-29T20:03:43.049Z",
       "sentences": [
-        "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen.",
-        "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz mit Informationen zu den engen Grenzen für die Zurückstellung von Reservisten.",
-        "Nach Eilanträgen der Naturschutzinitiative setzt das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst aus.",
-        "Das Theater Eisleben spielt das Musical \"Cabaret\" erneut, um das Erstarken der Nazis in der Weimarer Republik zu zeigen."
+        "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten.",
+        "Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert.",
+        "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten.",
+        "Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
       ],
       "dropped": [
         {
-          "sentence": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen.",
+          "sentence": "Dirk Wiese schlägt vor, dass die Wahl des Bundeskanzlers in Zukunft offen und namentlich stattfinden soll.",
           "reason": "Wörtliche Passage aus den Quellen"
         }
       ],
-      "text": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz mit Informationen zu den engen Grenzen für die Zurückstellung von Reservisten. Nach Eilanträgen der Naturschutzinitiative setzt das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst aus. Das Theater Eisleben spielt das Musical \"Cabaret\" erneut, um das Erstarken der Nazis in der Weimarer Republik zu zeigen."
+      "text": "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten. Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert. Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
     }
   }
 }
