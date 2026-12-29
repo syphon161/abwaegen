@@ -1,12 +1,45 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28",
-    "updatedAt": "2026-12-28T18:04:02.041Z",
-    "latest": "2026-12-28",
-    "days": 11,
+    "generatedAt": "2026-12-29",
+    "updatedAt": "2026-12-29T08:02:50.161Z",
+    "latest": "2026-12-29",
+    "days": 14,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
+    {
+      "date": "2026-12-29",
+      "count": 5,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
+        "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
+        "category": "abstimmung",
+        "what": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler derzeit in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
+        "source": {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
+          "date": "2026-12-29"
+        }
+      },
+      "summary": {
+        "date": "2026-12-29",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-29T08:02:50.120Z",
+        "sentences": [
+          "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen.",
+          "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA.",
+          "Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht.",
+          "Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf.",
+          "Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+        ],
+        "dropped": [],
+        "text": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht. Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf. Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+      }
+    },
     {
       "date": "2026-12-28",
       "count": 8,
@@ -42,16 +75,16 @@
     },
     {
       "date": "2026-12-27",
-      "count": 8,
+      "count": 7,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
-        "title": "Erneut Proteste gegen Regierung in Israel",
-        "category": "regierung",
-        "what": "Am dritten Samstag in Folge sind in Israel Regierungsgegner auf die Straße gegangen, wieder gab es Ausschreitungen und Auseinandersetzungen mit der Polizei. Ex-Premier Netanjahu hatte zuvor erneut zu den Protesten aufgerufen.",
+        "id": "auto-www-tagesschau-de-ausland-europa-serbien-praesidentschaftswa",
+        "title": "Serbien wählt nach dem Rücktritt von Vucic einen neuen Präsidenten",
+        "category": "meldung",
+        "what": "Serbien wählt einen Nachfolger für den zurückgetretenen Präsidenten Vucic. Die Studentische Liste gewann die vorherige Wahl und steht für Reformen. Ihr Kandidat gilt als klarer Favorit bei der aktuellen Abstimmung.",
         "source": {
           "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+          "url": "https://www.tagesschau.de/ausland/europa/serbien-praesidentschaftswahl-100.html",
           "date": "2026-12-27"
         }
       },
@@ -75,13 +108,13 @@
     },
     {
       "date": "2026-12-26",
-      "count": 8,
+      "count": 6,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
         "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
         "category": "gesetz",
-        "what": "Von Medikamenten bis zum Klinikaufenthalt: Wie viel müssen gesetzlich Krankenversicherte im neuen Jahr draufzahlen? Eine Übersicht über die wichtigsten Änderungen.",
+        "what": "Gesetzlich Krankenversicherte müssen ab 2027 bestimmte Ausgaben selbst tragen. Die Änderungen betreffen Bereiche wie Medikamente und Klinikaufenthalte. Eine Übersicht listet die wichtigsten Neuerungen auf.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
@@ -141,7 +174,7 @@
     },
     {
       "date": "2026-12-24",
-      "count": 3,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
@@ -174,16 +207,16 @@
     },
     {
       "date": "2026-12-23",
-      "count": 7,
+      "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zollfinanzgerechtig",
-        "title": "Zoll kann stärker gegen Finanzkriminalität vorgehen",
-        "category": "gesetz",
-        "what": "Die Bundesregierung will die Befugnisse des Zolls stärken. Ein Gesetz soll die Aufgaben im Kampf gegen Finanzkriminalität ausweiten. Damit wird ein Teil des Aktionsplans zur Bekämpfung der Organisierten Kriminalität umgesetzt.",
+        "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw52-psp-rohwer-1",
+        "title": "Lars Rohwer hilft Deutsch-Kubaner aus Willkür-Haft zurück in die Freiheit",
+        "category": "abstimmung",
+        "what": "Der Bundestagsabgeordnete Lars Rohwer setzte sich im Rahmen des PsP-Programms für den Deutsch-Kubaner Luis Frómeta Compte ein. Dieser wurde nach über fünf Jahren Haft aus Kuba entlassen und nach Deutschland zurückkehren. Rohwer bezeichnete das Vorgehen der kubanischen Behörden als Willkür und Verletzung von Menschenrechten.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/zollfinanzgerechtigkeitsgesetz-2449398",
+          "label": "Deutscher Bundestag – Aktuelle Themen",
+          "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw52-psp-rohwer-1246952",
           "date": "2026-12-23"
         }
       },
@@ -213,7 +246,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen gegen die Regelung.",
+        "what": "Das Bundesgesetz von 2020 soll Angehörige finanziell entlasten. Die Kosten für die Pflege trägt die Kommune. In Nordrhein-Westfalen klagten sieben Kommunen erfolglos gegen die Regelung.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -224,13 +257,13 @@
     },
     {
       "date": "2026-12-21",
-      "count": 8,
+      "count": 1,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Es wurden Gesetze zur inneren und äußeren Sicherheit verabschiedet sowie Sozialstaatsreformen eingeführt. Dazu zählen die Reform der Nachrichtendienste, die Senkung der Energiesteuer und die Einführung einer Widerspruchsregelung bei der Organspende.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten die Gesetzgebung im Jahr 2026. Gesetze zur inneren und äußeren Sicherheit sowie erste Sozialstaatsreformen wurden verabschiedet. Auch die Organspende und der Haushalt 2027 standen im Fokus der Parlamentsarbeit.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -275,17 +308,51 @@
     },
     {
       "date": "2026-12-16",
-      "count": 3,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
         "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
         "category": "debatte",
-        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur 38. Sitzung. Der Fokus liegt auf Bauwesen, Wohnen und Stadtentwicklung.",
+        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um eine Ergänzung zur 38. Sitzung. Das Thema umfasst Bauwesen, Wohnen und Stadtentwicklung.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
           "date": "2026-12-16"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-11",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
+        "title": "Wochenzeitung „Das Parlament“: Demokratieforscher Hans Vorländer sieht in Wahl Siegmunds zweite Zeitenwende",
+        "category": "regierung",
+        "what": "Vorab-Meldung zu einem Interview in der nächsten Ausgabe der Wochenzeitung „Das Parlament“ (Erscheinungstag: 13. Dezember 2026) -- bei Nennung der Quelle frei zur sofortigen Veröffentlichung -- Der Demokratieforscher Hans Vorländer sieht die Wahl des AfD-Politikers Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt als „zweite Zeitenwende“ nach der Vollinvasion Russlands in der Ukraine.",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
+          "date": "2026-12-11"
+        }
+      },
+      "summary": null
+    },
+    {
+      "date": "2026-12-10",
+      "count": 1,
+      "condensed": false,
+      "top": {
+        "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
+        "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
+        "category": "termine",
+        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag den ägyptischen Außenminister zu einem Gespräch. Der Termin findet am 17. Dezember im Reichstagsgebäude statt. Die Akkreditierung ist für den Zutritt erforderlich.",
+        "source": {
+          "label": "Deutscher Bundestag – Pressemitteilungen",
+          "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
+          "date": "2026-12-10"
         }
       },
       "summary": null
