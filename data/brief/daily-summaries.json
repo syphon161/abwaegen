@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T13:28:35.838Z",
+    "updatedAt": "2026-12-29T14:02:23.974Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -112,16 +112,16 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-29T13:28:35.833Z",
+      "generatedAt": "2026-12-29T14:02:23.969Z",
       "sentences": [
         "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen.",
+        "Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz.",
         "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
-        "Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz.",
-        "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie Busspuren und gebührenfreie Parkplätze.",
-        "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
+        "Die Bundesregierung plant, die Vorteile für Nutzer von E-Autos wie die Nutzung von Busspuren zu verlängern und auszuweiten.",
+        "Die britische Regierung erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen."
       ],
       "dropped": [],
-      "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung nennt Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz. Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie Busspuren und gebührenfreie Parkplätze. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
+      "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten im Reservestärkungsgesetz. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung plant, die Vorteile für Nutzer von E-Autos wie die Nutzung von Busspuren zu verlängern und auszuweiten. Die britische Regierung erklärt, den US-Militäreinsatz auf Kuba nicht zu unterstützen."
     }
   }
 }
