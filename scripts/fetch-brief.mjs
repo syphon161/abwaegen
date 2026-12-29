@@ -172,7 +172,7 @@ async function generateDailySummaryRest(items, env = process.env) {
   }
   const { system, user } = buildDailySummaryPrompt(items);
   try {
-    const text = await runWorkersAiRest(system, user, { maxTokens: 480, temperature: 0.2 }, env);
+    const text = await runWorkersAiRest(system, user, { maxTokens: 480, temperature: 0.1 }, env);
     const summary = finalizeDailySummary(text, items);
     for (const d of summary.dropped || []) {
       console.warn(`[fetch-brief] Tageszusammenfassung ${date}: Satz verworfen (${d.reason}): ${d.sentence}`);
@@ -403,7 +403,7 @@ async function writeDailySummary(date, summary) {
   const data = {
     meta: {
       updatedAt: null,
-      rule: 'KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel.',
+      rule: 'KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages, nach Wichtigkeit (Top-Meldung zuerst). Jede Zahl, jeder Name und Begriff muss in den Quellen vorkommen; Fragen, Meta-Sätze, überlange Sätze und lange wörtliche Passagen werden verworfen. Ohne KI-Schlüssel: drei Top-Titel.',
     },
     days: {},
   };
