@@ -280,10 +280,18 @@ export function dedupeFeedItems(items) {
   for (const item of items || []) {
     const urlKey = canonicalUrl(item.link || '');
     const titleKey = normalizeTitle(item.title);
-    const existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    let existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    if (!existing) {
+      existing = out.find((o) => {
+        if (item.date && o.date && item.date !== o.date) return false;
+        return titlesAreNearDuplicate(item.title, o.title);
+      }) || null;
+    }
     if (existing) {
       existing.categories = [...new Set([...(existing.categories || []), ...(item.categories || [])])];
       if (String(item.date || '') > String(existing.date || '')) existing.date = item.date;
+      if (!existing.description && item.description) existing.description = item.description;
+      if (!existing.link && item.link) existing.link = item.link;
       if (urlKey) byUrl.set(urlKey, existing);
       if (titleKey) byTitle.set(titleKey, existing);
       continue;
@@ -303,7 +311,13 @@ export function dedupeEntries(entries) {
   for (const entry of entries || []) {
     const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
     const titleKey = normalizeTitle(entry.title);
-    const existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    let existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    if (!existing) {
+      existing = out.find((o) => {
+        if (entry.date && o.date && entry.date !== o.date) return false;
+        return titlesAreNearDuplicate(entry.title, o.title);
+      }) || null;
+    }
     if (existing) {
       existing.sources = existing.sources || [];
       const seen = new Set(existing.sources.map((s) => canonicalUrl(s.url)));
@@ -403,6 +417,53 @@ function germanStem(word) {
     if (word.length - suffix.length >= 4 && word.endsWith(suffix)) return word.slice(0, -suffix.length);
   }
   return word;
+}
+
+// Signifikante Titel-Tokens (gestemmt) für Near-Duplicate-Erkennung.
+function titleSimilarityTokens(title) {
+  const out = new Set();
+  const numbers = new Set();
+  for (const m of String(title || '').matchAll(/[\p{L}\p{N}]+/gu)) {
+    const raw = String(m[0] || '');
+    if (/^\d+$/.test(raw)) {
+      numbers.add(raw);
+      continue;
+    }
+    const word = normalizeWord(raw);
+    if (!word || word.length < 3) continue;
+    if (NAME_STOPWORDS.has(word)) continue;
+    out.add(germanStem(word));
+  }
+  return { tokens: out, numbers };
+}
+
+// Nahe Duplikate erkennen: gleiche Meldung, anders formuliert/andere Quelle.
+// Konservativ: braucht entweder mehrere gemeinsame Kerntokens oder sehr hohe
+// Überlappung bei langen Kerntokens. Unterschiedliche Zahlensets (z. B. andere
+// Jahreszahl/Ergänzungsnummer) blockieren den Merge.
+export function titlesAreNearDuplicate(a, b) {
+  const aa = titleSimilarityTokens(a);
+  const bb = titleSimilarityTokens(b);
+  const ta = aa.tokens;
+  const tb = bb.tokens;
+  if (ta.size < 2 || tb.size < 2) return false;
+  if (aa.numbers.size && bb.numbers.size) {
+    const na = [...aa.numbers].sort().join(',');
+    const nb = [...bb.numbers].sort().join(',');
+    if (na !== nb) return false;
+  }
+  let shared = 0;
+  let sharedLong = 0;
+  for (const t of ta) {
+    if (!tb.has(t)) continue;
+    shared++;
+    if (t.length >= 6) sharedLong++;
+  }
+  const minSize = Math.min(ta.size, tb.size);
+  const overlap = shared / minSize;
+  const strongOverlap = shared >= 4 && sharedLong >= 2 && overlap >= 0.6;
+  const verySimilar = shared >= 3 && sharedLong >= 3 && overlap >= 0.75;
+  return strongOverlap || verySimilar;
 }
 
 // Häufige Sachbegriffe aus Politik und Verwaltung. Die KI soll in eigenen Worten

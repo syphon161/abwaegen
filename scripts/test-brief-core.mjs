@@ -18,6 +18,8 @@ import {
 
   dedupeEntries,
 
+  titlesAreNearDuplicate,
+
   classifyCategory,
 
   politicalRelevance,
@@ -223,6 +225,35 @@ const merged = dedupeEntries([
 eq('dedupeEntries: ein Eintrag', merged.length, 1);
 
 eq('dedupeEntries: Quellen zusammengeführt', merged[0].sources.length, 2);
+
+ok('titlesAreNearDuplicate: gleiche Meldung unterschiedlich formuliert', titlesAreNearDuplicate(
+  'SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen',
+  'Kanzlerwahl: SPD-Politiker fordert Ende der geheimen Wahl'
+));
+ok('titlesAreNearDuplicate: unterschiedliche Themen nicht zusammenführen', !titlesAreNearDuplicate(
+  'SPD fordert Reform der Rente',
+  'SPD fordert Reform der Migration'
+));
+
+const nearDeduped = dedupeFeedItems([
+  { title: 'SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen', link: 'https://a.example/wiese', date: '2026-12-29', categories: ['politik'] },
+  { title: 'Kanzlerwahl: SPD-Politiker fordert Ende der geheimen Wahl', link: 'https://b.example/wiese', date: '2026-12-29', categories: ['audio'] },
+]);
+eq('dedupeFeedItems: Near-Duplikat entfernt', nearDeduped.length, 1);
+eq('dedupeFeedItems: Near-Duplikat behält Kategorien', nearDeduped[0].categories.includes('audio'), true);
+
+const nearMerged = dedupeEntries([
+  { title: 'SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen', date: '2026-12-29', tags: ['tagesschau'], sources: [{ label: 'Tagesschau', url: 'https://a.example/wiese', date: '2026-12-29' }] },
+  { title: 'Kanzlerwahl: SPD-Politiker fordert Ende der geheimen Wahl', date: '2026-12-29', tags: ['ndr'], sources: [{ label: 'NDR', url: 'https://b.example/wiese', date: '2026-12-29' }] },
+]);
+eq('dedupeEntries: Near-Duplikat zusammengeführt', nearMerged.length, 1);
+eq('dedupeEntries: Near-Duplikat Quellen zusammengeführt', nearMerged[0].sources.length, 2);
+
+const differentDay = dedupeEntries([
+  { title: 'SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen', date: '2026-12-28', sources: [{ label: 'A', url: 'https://a.example/wiese', date: '2026-12-28' }] },
+  { title: 'Kanzlerwahl: SPD-Politiker fordert Ende der geheimen Wahl', date: '2026-12-29', sources: [{ label: 'B', url: 'https://b.example/wiese', date: '2026-12-29' }] },
+]);
+eq('dedupeEntries: gleicher Titel an anderem Tag bleibt getrennt', differentDay.length, 2);
 
 
 
