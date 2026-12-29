@@ -11,7 +11,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { rankEntries, topEntries, berlinToday } from '../src/lib/brief-core.mjs';
+import { rankEntries, topEntries, berlinToday, dedupeEntries } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
