@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-29",
-    "count": 5,
+    "count": 8,
     "condensed": false
   },
   "summary": {
@@ -10,22 +10,26 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-29T08:02:50.120Z",
+    "generatedAt": "2026-12-29T11:03:29.504Z",
     "sentences": [
-      "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen.",
-      "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA.",
-      "Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht.",
-      "Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf.",
-      "Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+      "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen.",
+      "Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest.",
+      "Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten.",
+      "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
     ],
-    "dropped": [],
-    "text": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Experten bezweifeln, dass von Kuba eine Gefahr für die USA ausgeht. Das BSW stellt Harald Kujat als Kandidaten für die Wahl des Bundespräsidenten auf. Kubas Präsident bricht Gespräche mit Washington nach den US-Angriffen ab."
+    "dropped": [
+      {
+        "sentence": "Das Elektromobilitätsgesetz soll Vorteile für E-Auto-Nutzer verlängern, teilweise entfristen und ausweiten.",
+        "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
+      }
+    ],
+    "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Abstimmung beim Kanzlerwahlverfahren abzuschaffen. Arbeitsminister Schweitzer hält an seinem Gesetzentwurf für eine abschlagsfreie Frührente fest. Die Bundesregierung teilt Informationen über die Zurückstellung von Reservisten mit, wobei enge Grenzen gelten. Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken."
   },
   "top": {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
     "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
     "category": "abstimmung",
-    "what": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler derzeit in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
+    "what": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
     "source": {
       "label": "Tagesschau – Inland",
       "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -37,7 +41,7 @@
       "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
       "date": "2026-12-29",
       "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-      "summary": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler derzeit in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
+      "summary": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -56,7 +60,132 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "abstimmung",
-      "what": "Der SPD-Politiker Wiese will die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler derzeit in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern."
+      "what": "SPD-Politiker Wiese möchte die geheime Abstimmung beim Kanzlerwahlverfahren abschaffen. Der Bundestag wählt den Kanzler aktuell in geheimer Abstimmung. Die Partei bereitet einen Antrag vor, um die Regeln zu ändern."
+    },
+    {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-schweitzer-rente-refor",
+      "date": "2026-12-29",
+      "title": "Arbeitsminister Schweitzer hält an abschlagsfreier Frührente fest",
+      "summary": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich der Union gegenüber kompromissbereit, allerdings nur auf Basis seines Gesetzentwurfs. Die CDU hatte ursprünglich ebenfalls eine solche Regelung angestrebt.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-29",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/schweitzer-rente-reform-100.html",
+          "date": "2026-12-29"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "gesetz",
+      "what": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich der Union gegenüber kompromissbereit, allerdings nur auf Basis seines Gesetzentwurfs. Die CDU hatte ursprünglich ebenfalls eine solche Regelung angestrebt."
+    },
+    {
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247410",
+      "date": "2026-12-29",
+      "title": "Enge Grenzen für Zurückstellung von Reservisten",
+      "summary": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz. Sie teilt Informationen über die Zurückstellung von Reservisten mit. Es gelten dabei enge Grenzen.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-29",
+      "sources": [
+        {
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247410",
+          "date": "2026-12-29"
+        }
+      ],
+      "tags": [
+        "Bundestag",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "gesetz",
+      "what": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz. Sie teilt Informationen über die Zurückstellung von Reservisten mit. Es gelten dabei enge Grenzen."
+    },
+    {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-elektromobilitaetsg",
+      "date": "2026-12-29",
+      "title": "Vorteile für E-Autos werden ausgeweitet",
+      "summary": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen. Die Bundesregierung plant, diese Möglichkeiten zu verlängern, teilweise zu entfristen und auszuweiten.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-29",
+      "sources": [
+        {
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/elektromobilitaetsgesetz-2448642",
+          "date": "2026-12-29"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "gesetz",
+      "what": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen. Die Bundesregierung plant, diese Möglichkeiten zu verlängern, teilweise zu entfristen und auszuweiten."
+    },
+    {
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247406",
+      "date": "2026-12-29",
+      "title": "Bund prüft Naturschutzmaßnahmen bei neuer Gentechnik",
+      "summary": "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken. Informationen zu den naturschutzrechtlichen Belangen sollen in einer Antwort auf eine Anfrage der Grünen vorgelegt werden.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-29",
+      "sources": [
+        {
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247406",
+          "date": "2026-12-29"
+        }
+      ],
+      "tags": [
+        "Bundestag",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die Bundesregierung prüft Naturschutzmaßnahmen im Zusammenhang mit neuen genomischen Techniken. Informationen zu den naturschutzrechtlichen Belangen sollen in einer Antwort auf eine Anfrage der Grünen vorgelegt werden."
+    },
+    {
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247412",
+      "date": "2026-12-29",
+      "title": "Bundesregierung zum Altech-Aus",
+      "summary": "Die Bundesregierung antwortet auf eine Anfrage der Linken zur geplanten Batteriefabrik der Altech Batteries GmbH im Industriepark Schwarze Pumpe.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-29",
+      "sources": [
+        {
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247412",
+          "date": "2026-12-29"
+        }
+      ],
+      "tags": [
+        "Bundestag",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die Bundesregierung antwortet auf eine Anfrage der Linken zur geplanten Batteriefabrik der Altech Batteries GmbH im Industriepark Schwarze Pumpe."
     },
     {
       "id": "auto-www-tagesschau-de-ausland-amerika-usa-angriff-kuba-einschaet",
@@ -83,77 +212,29 @@
       "what": "Die Trump-Regierung rechtfertigt die Angriffe auf Kuba mit einer unmittelbaren Bedrohung der USA. Doch Experten bezweifeln, dass von dem Inselstaat eine Gefahr ausgeht."
     },
     {
-      "id": "auto-www-tagesschau-de-ausland-europa-silvester-boellerverbote-in",
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247404",
       "date": "2026-12-29",
-      "title": "In welchen Ländern privates Böllern an Silvester verboten ist",
-      "summary": "Zuverlässig wie der Jahreswechsel kommt in Deutschland die Debatte über ein Böllerverbot in der Silvesternacht. Polizei, Ärzte und Rettungsdienste sind dafür - bislang ohne Erfolg.",
-      "status": "Quellenbasiert (Auszug)",
-      "lastChecked": "2026-12-29",
-      "sources": [
-        {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/europa/silvester-boellerverbote-international-100.html",
-          "date": "2026-12-29"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch"
-      ],
-      "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "debatte",
-      "what": "Zuverlässig wie der Jahreswechsel kommt in Deutschland die Debatte über ein Böllerverbot in der Silvesternacht. Polizei, Ärzte und Rettungsdienste sind dafür - bislang ohne Erfolg."
-    },
-    {
-      "id": "auto-www-tagesschau-de-inland-innenpolitik-bsw-kujat-bundespraesi",
-      "date": "2026-12-29",
-      "title": "Wahl des Bundespräsidenten: BSW schickt Ex-General Kujat ins Rennen",
-      "summary": "Das BSW stellt einen eigenen Kandidaten für die Wahl des Bundespräsidenten oder der Bundespräsidentin im Februar auf. Harald Kujat, Ex-Generalinspekteur der Bundeswehr, dürfte aber nur geringe Chancen haben.",
-      "status": "Quellenbasiert (Auszug)",
-      "lastChecked": "2026-12-29",
-      "sources": [
-        {
-          "label": "Tagesschau – Inland",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/bsw-kujat-bundespraesident-100.html",
-          "date": "2026-12-29"
-        }
-      ],
-      "tags": [
-        "tagesschau",
-        "Automatisch"
-      ],
-      "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "meldung",
-      "what": "Das BSW stellt einen eigenen Kandidaten für die Wahl des Bundespräsidenten oder der Bundespräsidentin im Februar auf. Harald Kujat, Ex-Generalinspekteur der Bundeswehr, dürfte aber nur geringe Chancen haben."
-    },
-    {
-      "id": "auto-www-tagesschau-de-ausland-amerika-kuba-reaktion-auf-us-angri",
-      "date": "2026-12-29",
-      "title": "Kubas Präsident schließt nach US-Angriffen Gespräche unter Zwang aus",
-      "summary": "Kubas Präsident bricht Gespräche mit Washington ab. Tausende Menschen demonstrierten in Havanna gegen US-Angriffe. In einer Rede wies der Präsident Vorwürfe zurück.",
+      "title": "Finanzierung des neuen Fischereiforschungsschiffs",
+      "summary": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Ersatzbau für das Fischereiforschungsschiff \"Walther Herwig III\". Es geht um die Finanzierung des neuen Schiffes.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
         {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/amerika/kuba-reaktion-auf-us-angriff-100.html",
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247404",
           "date": "2026-12-29"
         }
       ],
       "tags": [
-        "tagesschau",
+        "Bundestag",
         "Automatisch",
         "KI-Entwurf"
       ],
       "auto": true,
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
-      "category": "meldung",
-      "what": "Kubas Präsident bricht Gespräche mit Washington ab. Tausende Menschen demonstrierten in Havanna gegen US-Angriffe. In einer Rede wies der Präsident Vorwürfe zurück."
+      "category": "regierung",
+      "what": "Die Bundesregierung beantwortet eine Anfrage der AfD zum Ersatzbau für das Fischereiforschungsschiff \"Walther Herwig III\". Es geht um die Finanzierung des neuen Schiffes."
     }
   ]
 }
