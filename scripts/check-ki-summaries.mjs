@@ -157,7 +157,7 @@ async function checkProgramme(errors, warnings, biasWords) {
   return stats;
 }
 
-async function checkBriefFile(file, errors, biasWords) {
+async function checkBriefFile(file, errors, warnings, biasWords) {
   let data;
   try {
     data = await readJson(file);
@@ -204,7 +204,9 @@ async function checkBriefFile(file, errors, biasWords) {
     for (let i = 0; i < aiEntries.length; i++) {
       const len = lengths[i];
       const ratio = avg > 0 ? len / avg : 1;
-      if (ratio < 0.35 || ratio > 2.2) {
+      // Einzelne Meldungen sind teils legitime Ein-Satz-Zusammenfassungen;
+      // deshalb nur extreme Ausreißer nach unten melden.
+      if (ratio < 0.25 || ratio > 2.2) {
         pushErr(errors, `brief ${rel(file)} (${aiEntries[i]?.id || '?'}): Länge auffällig (${len} Zeichen, Ø ${Math.round(avg)}).`);
       }
     }
@@ -227,10 +229,10 @@ async function main() {
   for (const file of BRIEF_FILES) {
     try {
       await fs.access(file);
-      await checkBriefFile(file, errors, biasWords);
     } catch {
-      // optional file
+      continue; // optionale Datei nicht vorhanden
     }
+    await checkBriefFile(file, errors, warnings, biasWords);
   }
 
   console.log(`[check-ki-summaries] Fehler: ${errors.length}, Warnungen: ${warnings.length}`);
