@@ -954,13 +954,24 @@ document.addEventListener('click', (e) => {
     results.appendChild(frag);
   }
 
+  function safeHref(u) {
+    const s = String(u || '').trim();
+    if (!s) return '#';
+    if (s.startsWith('/') && !s.startsWith('//')) return s;
+    if (s.startsWith('#')) return s;
+    try {
+      const p = new URL(s).protocol;
+      return (p === 'https:' || p === 'http:') ? s : '#';
+    } catch { return '#'; }
+  }
+
   function renderItem(item, terms) {
     const li = document.createElement('li');
     li.className = 'search-item';
     li.setAttribute('role', 'option');
     const a = document.createElement('a');
     a.className = 'search-link search-link-rich';
-    a.href = item.u;
+    a.href = safeHref(item.u);
     a.innerHTML = '<span class="search-item-icon"></span><span class="search-item-main"><span class="search-item-title"></span><span class="search-item-desc"></span></span><span class="search-kind"></span>';
     a.querySelector('.search-item-icon').innerHTML = iconFor(item.k || 'page');
     a.querySelector('.search-item-title').innerHTML = highlight(item.t || '', terms);

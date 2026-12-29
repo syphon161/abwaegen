@@ -308,6 +308,16 @@ const payload = {
     const partyLogos = payload.partyLogos || {};
     const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function safeUrl(u){
+      const s = String(u ?? '').trim();
+      if (!s) return '';
+      if (s.startsWith('/') && !s.startsWith('//')) return s;
+      if (s.startsWith('#')) return s;
+      try {
+        const p = new URL(s).protocol;
+        return (p === 'https:' || p === 'http:') ? s : '';
+      } catch { return ''; }
+    }
     function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
     function pColor(id){ return PARTY_COLORS[id] || FALLBACK_PARTY_COLOR; }
     function pOutline(id){ return PARTY_OUTLINES[id] || ''; }
@@ -360,7 +370,7 @@ const payload = {
         (info.text ? '<p>' + esc(info.text) + '</p>' : '') +
         (info.example ? '<p><strong>Beispiel:</strong> ' + esc(info.example) + '</p>' : '') +
         (terms.length ? '<dl class="wk-info-terms">' + terms.map((t) => '<dt>' + esc(t.term) + '</dt><dd>' + esc(t.explanation) + '</dd>').join('') + '</dl>' : '') +
-        (sources.length ? '<ul class="wk-info-sources">' + sources.map((s) => '<li><a class="inline" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || s.url) + '</a></li>').join('') + '</ul>' : '') +
+        (sources.length ? '<ul class="wk-info-sources">' + sources.map((s) => safeUrl(s.url) ? '<li><a class="inline" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || s.url) + '</a></li>' : '<li>' + esc(s.label || s.url || '') + '</li>').join('') + '</ul>' : '') +
         (payload.infosStand ? '<p class="wk-info-stand small muted">Stand: ' + esc(fmtDate(payload.infosStand)) + '</p>' : '');
       infoEl.hidden = false;
       infoEl.open = false;
@@ -553,14 +563,14 @@ const payload = {
             const deviation = voteDeviationNote(v.direction, maj, d.partyLabel);
             const counts = pv.counts || null;
             const countText = counts ? ` (Ja ${counts.yes}, Nein ${counts.no}, Enthaltung ${counts.abstain}, nicht beteiligt ${counts.no_show})` : '';
-            return `<div class="wk-vote"><div class="small"><strong>So hat die Fraktion abgestimmt:</strong> ${esc(voteMajorityLabel(maj))}${esc(countText)}</div><div class="small muted">Abstimmung: ${v.sourceUrl ? `<a class="inline" href="${esc(v.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(v.title || 'Abstimmung')}</a>` : esc(v.title || 'Abstimmung')}${v.date ? ` · ${esc(fmtDate(v.date))}` : ''}${v.result ? ` · Ergebnis: ${esc(v.result)}` : ''}</div>${v.note ? `<div class="small muted">Einordnung: ${esc(v.note)}</div>` : ''}${deviation ? `<div class="small wk-vote-deviation"><strong>${esc(deviation)}</strong></div>` : ''}</div>`;
+            return `<div class="wk-vote"><div class="small"><strong>So hat die Fraktion abgestimmt:</strong> ${esc(voteMajorityLabel(maj))}${esc(countText)}</div><div class="small muted">Abstimmung: ${safeUrl(v.sourceUrl) ? `<a class="inline" href="${esc(safeUrl(v.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(v.title || 'Abstimmung')}</a>` : esc(v.title || 'Abstimmung')}${v.date ? ` · ${esc(fmtDate(v.date))}` : ''}${v.result ? ` · Ergebnis: ${esc(v.result)}` : ''}</div>${v.note ? `<div class="small muted">Einordnung: ${esc(v.note)}</div>` : ''}${deviation ? `<div class="small wk-vote-deviation"><strong>${esc(deviation)}</strong></div>` : ''}</div>`;
           }).join('');
           return `
           <li class="compass-detail-item">
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight !== 1 ? ' (' + String(d.weight).replace('.', ',') + '× gewichtet)' : ''}</div>
             <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
-            <div class="small muted">Fundstelle: ${d.sourceUrl ? `<a class="inline" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+            <div class="small muted">Fundstelle: ${safeUrl(d.sourceUrl) ? `<a class="inline" href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
             ${voteHtml}
           </li>`;
         };
