@@ -52,6 +52,12 @@ import {
 
   summarizeItem,
 
+  BRIEF_SUMMARY_MAX_CHARS,
+
+  BRIEF_SUMMARY_MAX_SENTENCES,
+
+  SYSTEM_PROMPT,
+
   fetchFeed,
 
 } from '../src/lib/brief-core.mjs';
@@ -599,7 +605,40 @@ eq('summarizeItem: ohne Beschreibung bleibt der Titel', titleOnlyResult2.entry.a
 
 eq('summarizeItem: Titel-Status', titleOnlyResult2.entry.status, 'Ohne KI – nur Titel');
 
+// --- Erweiterte KI-Kurzfassung: mehr Inhalt, klarer Rahmen -----------------
 
+ok('SYSTEM_PROMPT: Kurzfassung verlangt 3 bis 4 Sätze und höchstens 600 Zeichen',
+  SYSTEM_PROMPT.includes(`3 bis ${BRIEF_SUMMARY_MAX_SENTENCES} Sätze`) && SYSTEM_PROMPT.includes(`höchstens ${BRIEF_SUMMARY_MAX_CHARS} Zeichen`));
+
+ok('SYSTEM_PROMPT: verlangt alle wichtigen Informationen ohne Füllsätze',
+  SYSTEM_PROMPT.includes('alle wichtigen Informationen') && SYSTEM_PROMPT.includes('Ziel, Hintergrund oder Folgen') && SYSTEM_PROMPT.includes('Keine Wiederholungen'));
+
+const longSummaryItem = {
+  title: 'Bundestag beschließt Haushalt 2027',
+  link: 'https://example.org/haushalt',
+  description: 'Der Bundestag hat am Freitag den Haushalt für das Jahr 2027 beschlossen. Die Ausgaben steigen um 12 Milliarden Euro. Die Koalition begründet die Erhöhung mit Investitionen in Bahn und Schulen. Die Opposition kritisiert die neuen Schulden. Bundesfinanzminister Klingbeil sagte, die Schuldenbremse bleibe eingehalten.',
+  date: '2026-12-24',
+};
+
+const longSummaryText = 'Das Parlament verabschiedete den Haushalt für das Jahr 2027. Die Ausgaben steigen um 12 Milliarden Euro. Für die Erhöhung nennt die Koalition Investitionen in Bahn und Schulen. Die Opposition kritisiert die neuen Schulden, und Finanzminister Klingbeil sagt, die Schuldenbremse bleibe eingehalten.';
+
+const longAiResult = await summarizeItem(
+  longSummaryItem,
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  { AI: { run: async () => ({ response: longSummaryText }) } }
+);
+
+eq('summarizeItem: vier Sätze der erweiterten Kurzfassung bleiben erhalten', longAiResult.entry.summary, longSummaryText);
+
+ok('summarizeItem: erweiterte Kurzfassung ist KI-Entwurf', longAiResult.entry.aiDraft === true && longAiResult.entry.status === 'KI-Entwurf (quellenbasiert)');
+
+const trimmedAiResult = await summarizeItem(
+  longSummaryItem,
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  { AI: { run: async () => ({ response: `${longSummaryText} Die Beratung im Bundesrat folgt im Januar.` }) } }
+);
+
+eq('summarizeItem: mehr als vier Sätze werden auf vier begrenzt', trimmedAiResult.entry.summary, longSummaryText);
 
 // --- Feed-Abruf: Timeout/Retry --------------------------------------------
 

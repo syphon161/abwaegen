@@ -20,6 +20,7 @@ import {
   extractAiText,
   AI_MODEL,
   AI_REQUEST_OPTIONS,
+  BRIEF_SUMMARY_MAX_TOKENS,
   SYSTEM_PROMPT,
   berlinToday,
 } from '../src/lib/brief-core.mjs';
@@ -92,7 +93,7 @@ function describeWorkersAiError(status, bodyText) {
 const AI_TIMEOUT_MS = 30000;
 const AI_RETRIES = 2;
 
-async function runWorkersAiRest(system, user, { maxTokens = 220, temperature = 0.1 } = {}, env = process.env) {
+async function runWorkersAiRest(system, user, { maxTokens = BRIEF_SUMMARY_MAX_TOKENS, temperature = 0.1 } = {}, env = process.env) {
   const accountId = env.CLOUDFLARE_ACCOUNT_ID;
   const token = env.CLOUDFLARE_API_TOKEN || env.CF_AI_TOKEN;
   if (!accountId || !token) return null;
@@ -151,7 +152,7 @@ async function summarizeWithRestFallback(item, feed, env = process.env) {
     const rest = await runWorkersAiRest(
       SYSTEM_PROMPT,
       `Titel: ${item.title}\nQuelltext: ${sourceText}`,
-      { maxTokens: 220, temperature: 0.1 },
+      { maxTokens: BRIEF_SUMMARY_MAX_TOKENS, temperature: 0.1 },
       env
     );
     const fakeEnv = { AI: { run: async () => ({ response: rest }) }, AI_MODE: 'workers-ai-rest' };
