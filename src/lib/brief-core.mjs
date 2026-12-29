@@ -38,14 +38,17 @@ export const SYSTEM_PROMPT = [
 
 export const DAILY_SUMMARY_SENTENCES = 5;
 export const DAILY_SUMMARY_PROMPT = [
-  'Du fasst die politischen Meldungen eines Tages neutral zusammen.',
+  'Du fasst die politischen Meldungen eines Tages neutral zu einer Tageszusammenfassung zusammen.',
   'Strenge Regeln:',
-  `- Genau ${DAILY_SUMMARY_SENTENCES} kurze Sätze.`,
-  '- Nur Fakten aus den übergebenen Meldungen des Tages.',
-  '- Keine Zahlen erfinden; nenne Zahlen nur, wenn sie in den Meldungen stehen.',
-  '- Keine Namen oder Orte erfinden.',
-  '- Keine Wertung, keine Adjektive mit Bias.',
-  '- Deutsch.',
+  `- Genau ${DAILY_SUMMARY_SENTENCES} kurze, vollständige Sätze auf Deutsch; gib nur diese Sätze aus (keine Überschrift, keine Aufzählung, keine Einleitung).`,
+  '- Die Meldungen sind nach Wichtigkeit sortiert (1 = wichtigste). Beginne mit Meldung 1 und behandle die wichtigsten Meldungen zuerst; jede Meldung höchstens einmal.',
+  '- Jeder Satz nennt konkrete, in der Meldung belegte Fakten (wer, was, wo, ggf. Zahl). Keine bloßen Überschriften, Allgemeinplätze oder Füllsätze.',
+  '- Nur Fakten aus den übergebenen Meldungen. Keine Namen, Orte, Organisationen, Zahlen, Ursachen, Motive oder Zusammenhänge ergänzen, die nicht ausdrücklich in der Meldung stehen.',
+  '- Einschränkungen der Quelle beibehalten (z. B. „plant“, „soll“, „offenbar“); Spekulationen nicht als Tatsache formulieren.',
+  '- Keine Wertung, keine Adjektive mit Bias, keine Fragen und keine Aufforderungen.',
+  '- Zahlen nur nennen, wenn sie so in den Meldungen stehen; nicht runden oder umrechnen.',
+  '- In eigenen Worten, präzise und grammatisch sauber formulieren; keine langen Passagen wörtlich abschreiben, keine verschachtelten Aufzählungen.',
+  '- Keine Sätze, die nur allgemein sagen, dass etwas geplant, umstritten oder wichtig ist, ohne die konkrete Maßnahme zu nennen.',
 ].join('\n');
 
 // Text aus einer Workers-AI-Antwort ziehen. Je nach Modell kommt entweder
@@ -296,7 +299,10 @@ nach über unter vor durch für gegen ohne um bis seit trotz wegen
 beim ins ans aufs durchs übers ums
 alle allen aller alles einige einigen einiger mehrere mehreren meisten viele vielen wenige wenigen beide beiden
 erste erster erstes ersten erstem zweite zweiter zweites zweiten dritte dritter drittes dritten vierte fünfte letzte letzter letztes letzten
-nun jetzt heute gestern morgen dort hier da dann also etwa rund`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
+nun jetzt heute gestern morgen dort hier da dann also etwa rund
+januar februar märz april mai juni juli august september oktober november dezember
+montag dienstag mittwoch donnerstag freitag samstag sonntag
+mal anfang ende mitte`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
 
 function foldGerman(value) {
   return String(value || '').toLowerCase()
@@ -431,10 +437,8 @@ function sourceContains(sourceText, value) {
 }
 
 export function summaryIsGrounded(summary, sourceText) {
-  const numbers = extractNumbers(summary);
-  for (const n of numbers) {
-    if (!sourceContains(sourceText, n)) return { ok: false, reason: `Zahl nicht im Quelltext: ${n}` };
-  }
+  const numbers = numbersAreGrounded(summary, sourceText);
+  if (!numbers.ok) return { ok: false, reason: `Zahl nicht im Quelltext: ${numbers.number}` };
   const sourceWords = sourceWordSet(sourceText);
   const sourceStems = new Set([...sourceWords].map(germanStem));
   const names = extractNameCandidates(summary);
@@ -504,24 +508,50 @@ function cleanSummaryText(text) {
     .trim();
 }
 
-const META_SENTENCE = /^(hier (?:ist|sind|folgt)|zusammenfassung\b|im folgenden\b|die (?:folgende|wichtigsten) )/i;
+const META_SENTENCE = /^(hier (?:ist|sind|folgt)|zusammenfassung\b|zusammenfassend\b|im folgenden\b|die (?:folgende|folgenden|wichtigsten)\b|insgesamt\b|abschließend\b)/i;
+const QUESTION_SENTENCE = /\?\s*$/;
+const DAILY_SUMMARY_MAX_SENTENCE_CHARS = 280;
+const DAILY_SUMMARY_COPY_MIN_WORDS = 14;
 
-// 5-Satz-Zusammenfassung: Sätze mit Zahlen, die nicht in den Tagesmeldungen stehen, werden verworfen.
+// 5-Satz-Zusammenfassung: Sätze mit nicht belegten Zahlen/Namen/Begriffen,
+// Fragen, überlange Sätze oder lange wörtliche Passagen werden verworfen.
 export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES) {
   const list = items || [];
   // Das Datum gehört zum Tageskontext (z. B. "23. Dezember"), nicht zu den erfundenen Zahlen.
-  const corpus = [list[0]?.date || '', ...list.map((it) => `${it.title || ''} ${it.summary || ''}`)].join(' ');
+  const corpus = [
+    list[0]?.date || '',
+    ...list.map((it) => `${it.title || ''} ${it.summary || ''}${it.what && it.what !== it.summary ? ` ${it.what}` : ''}`),
+  ].join(' ');
   const kept = [];
   const dropped = [];
   const seen = new Set();
   for (const sentence of splitSentences(text)) {
     if (kept.length >= max) break;
     if (META_SENTENCE.test(sentence)) { dropped.push({ sentence, reason: 'Meta-Satz' }); continue; }
+    if (QUESTION_SENTENCE.test(sentence)) { dropped.push({ sentence, reason: 'Frage statt Aussage' }); continue; }
+    if (sentence.length > DAILY_SUMMARY_MAX_SENTENCE_CHARS) {
+      dropped.push({ sentence, reason: `Satz zu lang (${sentence.length} Zeichen)` });
+      continue;
+    }
     const key = sentence.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     if (seen.has(key)) { dropped.push({ sentence, reason: 'Dopplung' }); continue; }
-    const check = numbersAreGrounded(sentence, corpus);
-    if (check.ok) { kept.push(sentence); seen.add(key); }
-    else dropped.push({ sentence, reason: `Zahl nicht in den Quellen: ${check.number}` });
+    const numberCheck = numbersAreGrounded(sentence, corpus);
+    if (!numberCheck.ok) {
+      dropped.push({ sentence, reason: `Zahl nicht in den Quellen: ${numberCheck.number}` });
+      continue;
+    }
+    const groundedCheck = summaryIsGrounded(sentence, corpus);
+    if (!groundedCheck.ok) {
+      const missing = String(groundedCheck.reason || '').replace(/^.*?:\s*/, '');
+      dropped.push({ sentence, reason: `Name/Begriff nicht in den Quellen: ${missing}` });
+      continue;
+    }
+    const wordCount = sentence.trim().split(/\s+/).filter(Boolean).length;
+    if (wordCount >= DAILY_SUMMARY_COPY_MIN_WORDS && hasCopiedSpan(sentence, corpus, DAILY_SUMMARY_COPY_MIN_WORDS)) {
+      dropped.push({ sentence, reason: 'Wörtliche Passage aus den Quellen' });
+      continue;
+    }
+    kept.push(sentence); seen.add(key);
   }
   return { kept, dropped };
 }
@@ -594,16 +624,30 @@ export function summaryDatesFor(items, requested = '', { today = berlinToday(), 
   return dates;
 }
 
+const DAILY_SUMMARY_CATEGORY_LABELS = {
+  abstimmung: 'Abstimmung',
+  gesetz: 'Gesetz',
+  regierung: 'Regierung',
+  debatte: 'Debatte',
+  'kleine-anfrage': 'Kleine Anfrage',
+  meldung: 'Meldung',
+  termine: 'Termin',
+};
+
 export function buildDailySummaryPrompt(items) {
-  const date = items?.[0]?.date || 'ohne Datum';
-  const lines = (items || []).map((it, i) => {
+  // Nach Relevanz sortieren, damit Meldung 1 die wichtigste ist – unabhängig
+  // von der Reihenfolge, in der die Einträge übergeben wurden.
+  const ranked = rankEntries(items || []);
+  const date = ranked[0]?.date || items?.[0]?.date || 'ohne Datum';
+  const lines = ranked.map((it, i) => {
     const source = it.sources?.[0]?.label || it.sourceLabel || '';
     const summary = it.summary && it.summary !== it.title ? ` – ${it.summary}` : '';
-    return `${i + 1}. ${it.title || ''}${summary}${source ? ` (${source})` : ''}`;
+    const category = DAILY_SUMMARY_CATEGORY_LABELS[it.category] || 'Meldung';
+    return `${i + 1}. [${category}] ${it.title || ''}${summary}${source ? ` (Quelle: ${source})` : ''}`;
   });
   return {
     system: DAILY_SUMMARY_PROMPT,
-    user: `Meldungen des Tages (${date}):\n${lines.join('\n')}\n\nFasse ausschließlich diese Meldungen in ${DAILY_SUMMARY_SENTENCES} Sätzen zusammen.`,
+    user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\nFasse ausschließlich diese Meldungen in genau ${DAILY_SUMMARY_SENTENCES} kurzen Sätzen zusammen. Beginne mit Meldung 1 und bleibe bei den belegten Fakten.`,
   };
 }
 
@@ -647,7 +691,7 @@ export async function generateDailySummary(items, env = {}) {
   try {
     const result = await env.AI.run(AI_MODEL, {
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-      temperature: 0.2,
+      temperature: 0.1,
       max_tokens: 480,
       ...AI_REQUEST_OPTIONS,
     });

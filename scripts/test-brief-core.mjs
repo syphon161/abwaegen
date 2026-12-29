@@ -396,6 +396,34 @@ eq('validateDailySummary: ungeprüfter Satz verworfen', validated.dropped.length
 
 ok('validateDailySummary: Grund nennt die Zahl', String(validated.dropped[0].reason).includes('83'));
 
+const ungroundedDaily = validateDailySummary('Der Bundestag stimmte mit 78 Prozent zu. Der Bundesrat stimmte zu.', dayItems);
+
+eq('validateDailySummary: nicht belegter Name wird verworfen', ungroundedDaily.kept.length, 1);
+
+ok('validateDailySummary: Grund nennt den Namen', ungroundedDaily.dropped.some((d) => String(d.reason).includes('Bundesrat')));
+
+const questionDaily = validateDailySummary('Der Bundestag stimmte mit 78 Prozent zu. Wie geht es weiter?', dayItems);
+
+eq('validateDailySummary: Frage wird verworfen', questionDaily.kept.length, 1);
+
+ok('validateDailySummary: Grund nennt Frage', questionDaily.dropped.some((d) => String(d.reason).includes('Frage')));
+
+const longDailySentence = `Der Bundestag stimmte mit 78 Prozent zu und ${'beriet '.repeat(40)}über das Gesetz.`;
+
+const longDaily = validateDailySummary(longDailySentence, dayItems);
+
+eq('validateDailySummary: überlanger Satz wird verworfen', longDaily.kept.length, 0);
+
+ok('validateDailySummary: Grund nennt Länge', longDaily.dropped.some((d) => String(d.reason).includes('zu lang')));
+
+const copiedItems = [{ id: 'c', title: 'Beschluss zum Mietrecht', summary: 'Der Bundestag hat am Freitag mit großer Mehrheit ein neues Gesetz zur Begrenzung von Mieten in allen großen Städten beschlossen und zugleich Hilfen für Mieter verabschiedet.', date: '2026-12-23', category: 'gesetz', sources: [{ label: 'BT', url: 'https://example.org/c', date: '2026-12-23' }] }];
+
+const copiedDaily = validateDailySummary(copiedItems[0].summary, copiedItems);
+
+eq('validateDailySummary: lange wörtliche Passage wird verworfen', copiedDaily.kept.length, 0);
+
+ok('validateDailySummary: Grund nennt wörtliche Passage', copiedDaily.dropped.some((d) => String(d.reason).includes('Wörtliche Passage')));
+
 
 
 const fallback = finalizeDailySummary('', dayItems);
@@ -469,6 +497,19 @@ const prompt = buildDailySummaryPrompt(dayItems);
 ok('buildDailySummaryPrompt: enthält Tagesmeldungen', prompt.user.includes('Abstimmung: 78 Prozent') && prompt.user.includes('Das Gesetz wurde verabschiedet'));
 
 ok('buildDailySummaryPrompt: nennt das Datum', prompt.user.includes('2026-12-23'));
+
+const unsortedPromptItems = [
+  { id: 'low', title: 'Kleine Anfrage zu einem Thema', summary: 'Die Fraktion fragt nach Angaben der Regierung.', date: '2026-12-23', category: 'kleine-anfrage', sources: [{ label: 'BT', url: 'https://example.org/low', date: '2026-12-23' }] },
+  { id: 'high', title: 'Abstimmung: 78 Prozent Zustimmung', summary: 'Der Bundestag stimmte mit 78 Prozent zu.', date: '2026-12-23', category: 'abstimmung', sources: [{ label: 'BT', url: 'https://example.org/high', date: '2026-12-23' }] },
+];
+
+const rankedPrompt = buildDailySummaryPrompt(unsortedPromptItems);
+
+ok('buildDailySummaryPrompt: wichtigste Meldung zuerst', rankedPrompt.user.indexOf('Abstimmung: 78 Prozent Zustimmung') < rankedPrompt.user.indexOf('Kleine Anfrage zu einem Thema'));
+
+ok('buildDailySummaryPrompt: kennzeichnet Kategorie und Wichtigkeit', rankedPrompt.user.includes('1. [Abstimmung]') && rankedPrompt.user.includes('nach Wichtigkeit sortiert'));
+
+ok('buildDailySummaryPrompt: Regel für Top-Meldung im Systemprompt', rankedPrompt.system.includes('Beginne mit Meldung 1') && rankedPrompt.system.includes('Allgemeinplätze'));
 
 
 
