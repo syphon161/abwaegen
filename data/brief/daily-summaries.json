@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T20:03:43.053Z",
+    "updatedAt": "2026-12-29T23:02:55.266Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -112,20 +112,20 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-29T20:03:43.049Z",
+      "generatedAt": "2026-12-29T23:02:55.262Z",
       "sentences": [
-        "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten.",
-        "Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert.",
-        "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten.",
-        "Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
+        "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen.",
+        "Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil.",
+        "Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten.",
+        "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
       ],
       "dropped": [
         {
-          "sentence": "Dirk Wiese schlägt vor, dass die Wahl des Bundeskanzlers in Zukunft offen und namentlich stattfinden soll.",
-          "reason": "Wörtliche Passage aus den Quellen"
+          "sentence": "Die Bundesregierung plant, die Vorteile für E-Auto-Nutzer wie Busspuren und gebührenfreie Parkplätze zu verlängern.",
+          "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
         }
       ],
-      "text": "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten. Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert. Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
+      "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
     }
   }
 }

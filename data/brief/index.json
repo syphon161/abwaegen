@@ -1,21 +1,28 @@
 {
   "meta": {
     "generatedAt": "2026-12-29",
-    "updatedAt": "2026-12-29T20:03:43.104Z",
-    "latest": "2026-12-29",
-    "days": 14,
+    "updatedAt": "2026-12-29T23:02:55.303Z",
+    "latest": "2026-12-30",
+    "days": 15,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
+      "date": "2026-12-30",
+      "count": 0,
+      "condensed": false,
+      "top": null,
+      "summary": null
+    },
+    {
       "date": "2026-12-29",
-      "count": 7,
+      "count": 8,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
         "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
         "category": "abstimmung",
-        "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
+        "what": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -28,20 +35,20 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-29T20:03:43.049Z",
+        "generatedAt": "2026-12-29T23:02:55.262Z",
         "sentences": [
-          "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten.",
-          "Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert.",
-          "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten.",
-          "Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
+          "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen.",
+          "Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil.",
+          "Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten.",
+          "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
         ],
         "dropped": [
           {
-            "sentence": "Dirk Wiese schlägt vor, dass die Wahl des Bundeskanzlers in Zukunft offen und namentlich stattfinden soll.",
-            "reason": "Wörtliche Passage aus den Quellen"
+            "sentence": "Die Bundesregierung plant, die Vorteile für E-Auto-Nutzer wie Busspuren und gebührenfreie Parkplätze zu verlängern.",
+            "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
           }
         ],
-        "text": "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten. Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert. Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
+        "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
       }
     },
     {
@@ -52,7 +59,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-interview-pe",
         "title": "Sören Pellmann: Die Jugend braucht keinen Kommiss",
         "category": "gesetz",
-        "what": "Sören Pellmann kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie einen Abbau des Investitionsrückstands an den Schulen. Die Fraktion der Linken will eine planvolle Wirtschafts- und Industriepolitik mit Job- und Tarifgarantien statt Rüstungsstandorten betreiben. Pellmann setzt sich für eine Zukunftsgarantie ein, die bezahlbares Leben, Bildung und eine gerechte Besteuerung von Reichen umfasst.",
+        "what": "Sören Pellmann, Vorsitzender der Linksfraktion, kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie den Abbau des Investitionsrückstands an Schulen. Die Fraktion setze im Parlament Themen an, die andere Parteien vermeiden wollten, wie den bundesweiten Mietendeckel. Pellmann warnt davor, dass 2027 140 Milliarden Euro in die Rüstung fließen und dass dies die Wirtschaft leiden lässt.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-interview-pellmann-1239302",
@@ -79,16 +86,16 @@
     },
     {
       "date": "2026-12-27",
-      "count": 3,
+      "count": 4,
       "condensed": false,
       "top": {
-        "id": "auto-www-dw-com-de-wieder-krawalle-bei-protesten-gegen-regierung-",
-        "title": "Wieder Krawalle bei Protesten gegen Regierung in Israel",
-        "category": "gesetz",
-        "what": "Bei Kundgebungen gegen die Regierung von Premier Eisenkot kam es in Israel erneut zu Ausschreitungen. Der frühere Ministerpräsident Netanjahu sagte, die Proteste würden bis zum Sturz der Regierung fortgesetzt.",
+        "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
+        "title": "Erneut Proteste gegen Regierung in Israel",
+        "category": "regierung",
+        "what": "In Israel demonstrieren Regierungsgegner zum dritten Mal in Folge gegen die Regierung. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premier Netanjahu hatte die Proteste zuvor erneut aufgerufen.",
         "source": {
-          "label": "Deutsche Welle – Nachrichten",
-          "url": "https://www.dw.com/de/wieder-krawalle-bei-protesten-gegen-regierung-in-israel/a-80300665?maca=de-rss-de-all-1119-rdf",
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
           "date": "2026-12-27"
         }
       },
@@ -184,7 +191,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
         "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat der Minister einen verurteilten Straftäter als Büroleiter eingestellt. Dieser Schritt wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden.",
+        "what": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat dieser einen verurteilten Straftäter als Büroleiter eingestellt. Diese Entscheidung wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
@@ -250,7 +257,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben trägt die Kommune. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung. Das Bundesverfassungsgericht wies die Klagen ab.",
+        "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben werden von den Kommunen getragen. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung vor dem Bundesverfassungsgericht. Das Verfahren endete ohne Erfolg.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -267,7 +274,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden bei Cyberangriffen. Auch die Bundeswehr erhielt mit Gesetzen zur Planung und Beschaffung sowie zur Infrastruktur Unterstützung. Unter der Bezeichnung Grundsicherung umbenannt, wurde das Bürgergeld reformiert und die Pflegeversicherung neu geordnet.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden. Auch die Bundeswehr erhielt Unterstützung durch Gesetze zur Beschleunigung von Planung und Bau von Kasernen. Unter der Bezeichnung Grundsicherung wurde das Bürgergeld umbenannt und die Pflegeversicherung reformiert.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -318,7 +325,7 @@
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
         "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
         "category": "debatte",
-        "what": "Die Sitzung des Bauwesens findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung in diesem Bereich. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht.",
+        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
@@ -352,7 +359,7 @@
         "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
         "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
         "category": "termine",
-        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den Außenminister der Arabischen Republik Ägypten, Badr Abdelatty, zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Zur Nutzung der Gebäudeteile ist eine gültige Akkreditierung erforderlich.",
+        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den ägyptischen Außenminister Badr Abdelatty zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Für den Zutritt zum Gebäude ist eine gültige Akkreditierung erforderlich.",
         "source": {
           "label": "Deutscher Bundestag – Pressemitteilungen",
           "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",

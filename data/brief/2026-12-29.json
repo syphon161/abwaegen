@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-29",
-    "count": 7,
+    "count": 8,
     "condensed": false
   },
   "summary": {
@@ -10,26 +10,26 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-29T20:03:43.049Z",
+    "generatedAt": "2026-12-29T23:02:55.262Z",
     "sentences": [
-      "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten.",
-      "Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert.",
-      "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten.",
-      "Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
+      "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen.",
+      "Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil.",
+      "Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten.",
+      "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
     ],
     "dropped": [
       {
-        "sentence": "Dirk Wiese schlägt vor, dass die Wahl des Bundeskanzlers in Zukunft offen und namentlich stattfinden soll.",
-        "reason": "Wörtliche Passage aus den Quellen"
+        "sentence": "Die Bundesregierung plant, die Vorteile für E-Auto-Nutzer wie Busspuren und gebührenfreie Parkplätze zu verlängern.",
+        "reason": "Name/Begriff nicht in den Quellen: E-Auto-Nutzer"
       }
     ],
-    "text": "Der SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen und einen Antrag vorbereiten. Der Geiseltalsee im Süden von Sachsen-Anhalt wird für eine Abstimmung um den schönsten Tauchort der Welt nominiert. Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz und nennt enge Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den Abschuss des Hornisgrinde-Wolfes nach Eilanträgen der Naturschutzinitiative vorerst ausgesetzt."
+    "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
   },
   "top": {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
     "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
     "category": "abstimmung",
-    "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
+    "what": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
     "source": {
       "label": "Tagesschau – Inland",
       "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -41,7 +41,7 @@
       "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
       "date": "2026-12-29",
       "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-      "summary": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
+      "summary": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
@@ -49,24 +49,18 @@
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
           "date": "2026-12-29"
-        },
-        {
-          "label": "NDR Info",
-          "url": "https://www.ndr.de/nachrichten/info/kanzlerwahl-spd-politiker-fordert-ende-der-geheimen-wahl,audio-3683998.html",
-          "date": "2026-12-29"
         }
       ],
       "tags": [
         "tagesschau",
         "Automatisch",
-        "KI-Entwurf",
-        "ndr"
+        "KI-Entwurf"
       ],
       "auto": true,
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "abstimmung",
-      "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern."
+      "what": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern."
     },
     {
       "id": "auto-www-mdr-de-nachrichten-sachsen-anhalt-halle-saalekreis-beste",
@@ -121,8 +115,8 @@
       "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-karlsruhe-abschuss-",
       "date": "2026-12-29",
       "title": "Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus",
-      "summary": "Nach Eilanträgen der Naturschutzinitiative hat das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt. Die Entscheidung erfolgte nach Eilanträgen der Naturschutzinitiative. Die Initiative hatte gegen den Abschuss des Wolfs vorgegangen. Das Ministerium hat dem Antrag stattgegeben.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-29",
       "sources": [
         {
@@ -133,13 +127,14 @@
       ],
       "tags": [
         "swr",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Nach Eilanträgen der Naturschutzinitiative hat das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
+      "what": "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt. Die Entscheidung erfolgte nach Eilanträgen der Naturschutzinitiative. Die Initiative hatte gegen den Abschuss des Wolfs vorgegangen. Das Ministerium hat dem Antrag stattgegeben."
     },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-elektromobilitaetsg",
@@ -165,6 +160,30 @@
       "aiMode": "workers-ai-rest",
       "category": "gesetz",
       "what": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen. Die Bundesregierung plant, diese Möglichkeiten zu verlängern, teilweise zu entfristen und auszuweiten."
+    },
+    {
+      "id": "auto-www-zdfheute-de-politik-ausland-us-angriff-kuba-voelkerrecht",
+      "date": "2026-12-29",
+      "title": "Angriff auf Kuba: US-Regierung agiert \"nach Lust und Laune\"",
+      "summary": "Für Donald Trump bleibt der Kuba-Angriff völkerrechtlich folgenlos: Weder UN noch Kongress bremsen ihn. Experten befürchten eine Welt, in der nur noch das Recht des Stärkeren zählt.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-29",
+      "sources": [
+        {
+          "label": "ZDFheute – Politik",
+          "url": "https://www.zdfheute.de/politik/ausland/us-angriff-kuba-voelkerrecht-100.html",
+          "date": "2026-12-29"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Für Donald Trump bleibt der Kuba-Angriff völkerrechtlich folgenlos: Weder UN noch Kongress bremsen ihn. Experten befürchten eine Welt, in der nur noch das Recht des Stärkeren zählt."
     },
     {
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247406",

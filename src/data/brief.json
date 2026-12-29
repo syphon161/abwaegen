@@ -3,7 +3,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
     "date": "2026-12-29",
     "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-    "summary": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
+    "summary": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-29",
     "sources": [
@@ -11,24 +11,18 @@
         "label": "Tagesschau – Inland",
         "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
         "date": "2026-12-29"
-      },
-      {
-        "label": "NDR Info",
-        "url": "https://www.ndr.de/nachrichten/info/kanzlerwahl-spd-politiker-fordert-ende-der-geheimen-wahl,audio-3683998.html",
-        "date": "2026-12-29"
       }
     ],
     "tags": [
       "tagesschau",
       "Automatisch",
-      "KI-Entwurf",
-      "ndr"
+      "KI-Entwurf"
     ],
     "auto": true,
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern."
+    "what": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern."
   },
   {
     "id": "auto-www-mdr-de-nachrichten-sachsen-anhalt-halle-saalekreis-beste",
@@ -83,8 +77,8 @@
     "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-karlsruhe-abschuss-",
     "date": "2026-12-29",
     "title": "Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus",
-    "summary": "Nach Eilanträgen der Naturschutzinitiative hat das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt.",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt. Die Entscheidung erfolgte nach Eilanträgen der Naturschutzinitiative. Die Initiative hatte gegen den Abschuss des Wolfs vorgegangen. Das Ministerium hat dem Antrag stattgegeben.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-29",
     "sources": [
       {
@@ -95,13 +89,14 @@
     ],
     "tags": [
       "swr",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "Nach Eilanträgen der Naturschutzinitiative hat das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
+    "what": "Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt. Die Entscheidung erfolgte nach Eilanträgen der Naturschutzinitiative. Die Initiative hatte gegen den Abschuss des Wolfs vorgegangen. Das Ministerium hat dem Antrag stattgegeben."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-elektromobilitaetsg",
@@ -127,6 +122,30 @@
     "aiMode": "workers-ai-rest",
     "category": "gesetz",
     "what": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen. Die Bundesregierung plant, diese Möglichkeiten zu verlängern, teilweise zu entfristen und auszuweiten."
+  },
+  {
+    "id": "auto-www-zdfheute-de-politik-ausland-us-angriff-kuba-voelkerrecht",
+    "date": "2026-12-29",
+    "title": "Angriff auf Kuba: US-Regierung agiert \"nach Lust und Laune\"",
+    "summary": "Für Donald Trump bleibt der Kuba-Angriff völkerrechtlich folgenlos: Weder UN noch Kongress bremsen ihn. Experten befürchten eine Welt, in der nur noch das Recht des Stärkeren zählt.",
+    "status": "Quellenbasiert (Auszug)",
+    "lastChecked": "2026-12-29",
+    "sources": [
+      {
+        "label": "ZDFheute – Politik",
+        "url": "https://www.zdfheute.de/politik/ausland/us-angriff-kuba-voelkerrecht-100.html",
+        "date": "2026-12-29"
+      }
+    ],
+    "tags": [
+      "zdf",
+      "Automatisch"
+    ],
+    "auto": true,
+    "aiDraft": false,
+    "aiMode": "excerpt",
+    "category": "regierung",
+    "what": "Für Donald Trump bleibt der Kuba-Angriff völkerrechtlich folgenlos: Weder UN noch Kongress bremsen ihn. Experten befürchten eine Welt, in der nur noch das Recht des Stärkeren zählt."
   },
   {
     "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247406",
@@ -182,7 +201,7 @@
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-interview-pe",
     "date": "2026-12-28",
     "title": "Sören Pellmann: Die Jugend braucht keinen Kommiss",
-    "summary": "Sören Pellmann kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie einen Abbau des Investitionsrückstands an den Schulen. Die Fraktion der Linken will eine planvolle Wirtschafts- und Industriepolitik mit Job- und Tarifgarantien statt Rüstungsstandorten betreiben. Pellmann setzt sich für eine Zukunftsgarantie ein, die bezahlbares Leben, Bildung und eine gerechte Besteuerung von Reichen umfasst.",
+    "summary": "Sören Pellmann, Vorsitzender der Linksfraktion, kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie den Abbau des Investitionsrückstands an Schulen. Die Fraktion setze im Parlament Themen an, die andere Parteien vermeiden wollten, wie den bundesweiten Mietendeckel. Pellmann warnt davor, dass 2027 140 Milliarden Euro in die Rüstung fließen und dass dies die Wirtschaft leiden lässt.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-28",
     "sources": [
@@ -201,7 +220,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "Sören Pellmann kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie einen Abbau des Investitionsrückstands an den Schulen. Die Fraktion der Linken will eine planvolle Wirtschafts- und Industriepolitik mit Job- und Tarifgarantien statt Rüstungsstandorten betreiben. Pellmann setzt sich für eine Zukunftsgarantie ein, die bezahlbares Leben, Bildung und eine gerechte Besteuerung von Reichen umfasst."
+    "what": "Sören Pellmann, Vorsitzender der Linksfraktion, kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie den Abbau des Investitionsrückstands an Schulen. Die Fraktion setze im Parlament Themen an, die andere Parteien vermeiden wollten, wie den bundesweiten Mietendeckel. Pellmann warnt davor, dass 2027 140 Milliarden Euro in die Rüstung fließen und dass dies die Wirtschaft leiden lässt."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-interview-fr",
@@ -278,30 +297,6 @@
     "what": "Die Bundesregierung hält den US-Angriff auf Kuba für einen potenziellen Völkerrechtsverstoß. Sie stützt ihre Einschätzung auf das Gewaltverbot der UN-Charta. Vizekanzler äußern sich kritisch zu der Situation."
   },
   {
-    "id": "auto-www-zdfheute-de-politik-deutschland-ruestungsexporte-deutsch",
-    "date": "2026-12-28",
-    "title": "Rekordwert: Deutsche Rüstungsexporte über 20 Milliarden Euro",
-    "summary": "Die Bundesregierung hat 2026 Rüstungsexporte von über 20 Milliarden Euro genehmigt - ein neuer Rekordwert. Der größte Anteil ging in die Ukraine, aber einiges auch nach Israel.",
-    "status": "Quellenbasiert (Auszug)",
-    "lastChecked": "2026-12-28",
-    "sources": [
-      {
-        "label": "ZDFheute – Politik",
-        "url": "https://www.zdfheute.de/politik/deutschland/ruestungsexporte-deutschland-rekordwert-100.html",
-        "date": "2026-12-28"
-      }
-    ],
-    "tags": [
-      "zdf",
-      "Automatisch"
-    ],
-    "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
-    "category": "regierung",
-    "what": "Die Bundesregierung hat 2026 Rüstungsexporte von über 20 Milliarden Euro genehmigt - ein neuer Rekordwert. Der größte Anteil ging in die Ukraine, aber einiges auch nach Israel."
-  },
-  {
     "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247390",
     "date": "2026-12-28",
     "title": "Angriffe auf diplomatische Vertretungen in Deutschland",
@@ -353,7 +348,7 @@
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-zu-dem-luftschlag-d",
     "date": "2026-12-28",
     "title": "Zu dem Luftschlag der USA gegen Kuba",
-    "summary": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt mit, dass die USA einen Luftschlag gegen Kuba durchgeführt haben.",
+    "summary": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt mit, dass die USA Luftschläge gegen Kuba geführt haben.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-28",
     "sources": [
@@ -372,21 +367,40 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt mit, dass die USA einen Luftschlag gegen Kuba durchgeführt haben."
+    "what": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt mit, dass die USA Luftschläge gegen Kuba geführt haben."
   },
   {
-    "id": "auto-www-dw-com-de-wieder-krawalle-bei-protesten-gegen-regierung-",
+    "id": "auto-www-zdfheute-de-politik-deutschland-rueckkehrer-sachsen-anha",
+    "date": "2026-12-28",
+    "title": "Fachkräfte fehlen: Warum Rückkehrer allein nicht reichen",
+    "summary": "Die neue AfD-Landesregierung in Sachsen-Anhalt will beim Fachkräftemangel unter anderem auf Rückkehrer setzen. Unternehmer aus der Altmark sagen: Das allein reicht nicht.",
+    "status": "Quellenbasiert (Auszug)",
+    "lastChecked": "2026-12-28",
+    "sources": [
+      {
+        "label": "ZDFheute – Politik",
+        "url": "https://www.zdfheute.de/politik/deutschland/rueckkehrer-sachsen-anhalt-fachkraeftemangel-100.html",
+        "date": "2026-12-28"
+      }
+    ],
+    "tags": [
+      "zdf",
+      "Automatisch"
+    ],
+    "auto": true,
+    "aiDraft": false,
+    "aiMode": "excerpt",
+    "category": "regierung",
+    "what": "Die neue AfD-Landesregierung in Sachsen-Anhalt will beim Fachkräftemangel unter anderem auf Rückkehrer setzen. Unternehmer aus der Altmark sagen: Das allein reicht nicht."
+  },
+  {
+    "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
     "date": "2026-12-27",
-    "title": "Wieder Krawalle bei Protesten gegen Regierung in Israel",
-    "summary": "Bei Kundgebungen gegen die Regierung von Premier Eisenkot kam es in Israel erneut zu Ausschreitungen. Der frühere Ministerpräsident Netanjahu sagte, die Proteste würden bis zum Sturz der Regierung fortgesetzt.",
+    "title": "Erneut Proteste gegen Regierung in Israel",
+    "summary": "In Israel demonstrieren Regierungsgegner zum dritten Mal in Folge gegen die Regierung. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premier Netanjahu hatte die Proteste zuvor erneut aufgerufen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-27",
     "sources": [
-      {
-        "label": "Deutsche Welle – Nachrichten",
-        "url": "https://www.dw.com/de/wieder-krawalle-bei-protesten-gegen-regierung-in-israel/a-80300665?maca=de-rss-de-all-1119-rdf",
-        "date": "2026-12-27"
-      },
       {
         "label": "Tagesschau – Ausland",
         "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
@@ -394,16 +408,15 @@
       }
     ],
     "tags": [
-      "dw",
+      "tagesschau",
       "Automatisch",
-      "KI-Entwurf",
-      "tagesschau"
+      "KI-Entwurf"
     ],
     "auto": true,
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
-    "category": "gesetz",
-    "what": "Bei Kundgebungen gegen die Regierung von Premier Eisenkot kam es in Israel erneut zu Ausschreitungen. Der frühere Ministerpräsident Netanjahu sagte, die Proteste würden bis zum Sturz der Regierung fortgesetzt."
+    "category": "regierung",
+    "what": "In Israel demonstrieren Regierungsgegner zum dritten Mal in Folge gegen die Regierung. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premier Netanjahu hatte die Proteste zuvor erneut aufgerufen."
   },
   {
     "id": "auto-www-deutschlandfunk-de-kommentar-klimawandel-erderwaermung-p",
@@ -429,6 +442,30 @@
     "aiMode": "workers-ai-rest",
     "category": "regierung",
     "what": "Die Erderwärmung setzt sich fort, unabhängig von politischen Entscheidungen. Inselstaaten drohen unterzugehen, während Regierungen in Washington, Moskau und Riad dies als irrelevant einstufen. Die EU und Deutschland schwenken auf diesen Kurs der Gleichgültigkeit ein."
+  },
+  {
+    "id": "auto-www-dw-com-de-golfstaaten-immer-mehr-frauen-in-f-hrungsposit",
+    "date": "2026-12-27",
+    "title": "Golfstaaten: Immer mehr Frauen in Führungspositionen",
+    "summary": "Trotz monatelanger Spannungen in der Region und der wirtschaftlichen Folgen des Iran-Krieges können Unternehmerinnen in den Golfstaaten auf ein erfolgreiches Jahr zurückblicken. Was treibt ihren Erfolg an?",
+    "status": "Quellenbasiert (Auszug)",
+    "lastChecked": "2026-12-27",
+    "sources": [
+      {
+        "label": "Deutsche Welle – Nachrichten",
+        "url": "https://www.dw.com/de/golfstaaten-immer-mehr-frauen-in-führungspositionen/a-80088657?maca=de-rss-de-all-1119-rdf",
+        "date": "2026-12-27"
+      }
+    ],
+    "tags": [
+      "dw",
+      "Automatisch"
+    ],
+    "auto": true,
+    "aiDraft": false,
+    "aiMode": "excerpt",
+    "category": "meldung",
+    "what": "Trotz monatelanger Spannungen in der Region und der wirtschaftlichen Folgen des Iran-Krieges können Unternehmerinnen in den Golfstaaten auf ein erfolgreiches Jahr zurückblicken. Was treibt ihren Erfolg an?"
   },
   {
     "id": "auto-www1-wdr-de-nrw-sprengstoff-boeller-silvester-explosion-schw",
@@ -531,8 +568,8 @@
     "id": "auto-www-deutschlandfunk-de-interview-tobias-bilz-bischof-ev-luth",
     "date": "2026-12-26",
     "title": "Bischof Bilz in Sorge - \"DDR-Zeiten unter anderen Vorzeichen\"",
-    "summary": "Die AfD benachteiligt schon jetzt alle, die andere Überzeugungen vertreten, sagt der stellvertretende EKD-Ratsvorsitzende Tobias Bilz. \"Das riecht wie DDR\".",
-    "status": "Quellenbasiert (Auszug)",
+    "summary": "Der stellvertretende EKD-Ratsvorsitzende Tobias Bilz kritisiert die AfD und vergleicht deren Vorgehen mit der DDR. Er warnt davor, dass die Partei Menschen mit anderen Überzeugungen benachteiligt. Bilz äußerte diese Gedanken am Tag der Wahl in Sachsen-Anhalt. Er beschrieb die Situation als einen Flashback auf die Vergangenheit.",
+    "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-26",
     "sources": [
       {
@@ -543,13 +580,14 @@
     ],
     "tags": [
       "dlf",
-      "Automatisch"
+      "Automatisch",
+      "KI-Entwurf"
     ],
     "auto": true,
-    "aiDraft": false,
-    "aiMode": "excerpt",
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Die AfD benachteiligt schon jetzt alle, die andere Überzeugungen vertreten, sagt der stellvertretende EKD-Ratsvorsitzende Tobias Bilz. \"Das riecht wie DDR\"."
+    "what": "Der stellvertretende EKD-Ratsvorsitzende Tobias Bilz kritisiert die AfD und vergleicht deren Vorgehen mit der DDR. Er warnt davor, dass die Partei Menschen mit anderen Überzeugungen benachteiligt. Bilz äußerte diese Gedanken am Tag der Wahl in Sachsen-Anhalt. Er beschrieb die Situation als einen Flashback auf die Vergangenheit."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-schwarz-rot-reformen-b",
@@ -579,7 +617,7 @@
     "id": "auto-www-dw-com-de-afd-in-sachsen-anhalt-widerstand-gegen-den-rec",
     "date": "2026-12-25",
     "title": "AfD in Sachsen-Anhalt: Widerstand gegen den Rechtsruck",
-    "summary": "Die AfD übernimmt in Sachsen-Anhalt erstmals die Regierung eines deutschen Bundeslandes. Die Partei gilt als rechtsextrem. Medien, Kirchen und lokale Initiativen suchen nach Möglichkeiten, einer autoritären Politik entgegenzuwirken.",
+    "summary": "Die AfD übernimmt in Sachsen-Anhalt erstmals die Regierung eines deutschen Bundeslandes. Die Partei gilt als rechtsextrem. Die Frage wird gestellt, wie freie Medien, Kirchen und lokale Initiativen einer autoritären Politik entgegentreten können.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-25",
     "sources": [
@@ -598,13 +636,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die AfD übernimmt in Sachsen-Anhalt erstmals die Regierung eines deutschen Bundeslandes. Die Partei gilt als rechtsextrem. Medien, Kirchen und lokale Initiativen suchen nach Möglichkeiten, einer autoritären Politik entgegenzuwirken."
+    "what": "Die AfD übernimmt in Sachsen-Anhalt erstmals die Regierung eines deutschen Bundeslandes. Die Partei gilt als rechtsextrem. Die Frage wird gestellt, wie freie Medien, Kirchen und lokale Initiativen einer autoritären Politik entgegentreten können."
   },
   {
     "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
     "date": "2026-12-24",
     "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
-    "summary": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat der Minister einen verurteilten Straftäter als Büroleiter eingestellt. Dieser Schritt wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden.",
+    "summary": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat dieser einen verurteilten Straftäter als Büroleiter eingestellt. Diese Entscheidung wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-24",
     "sources": [
@@ -623,7 +661,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat der Minister einen verurteilten Straftäter als Büroleiter eingestellt. Dieser Schritt wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden."
+    "what": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat dieser einen verurteilten Straftäter als Büroleiter eingestellt. Diese Entscheidung wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden."
   },
   {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-statement-by-the-pr",
@@ -899,7 +937,7 @@
     "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
     "date": "2026-12-22",
     "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
-    "summary": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben trägt die Kommune. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung. Das Bundesverfassungsgericht wies die Klagen ab.",
+    "summary": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben werden von den Kommunen getragen. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung vor dem Bundesverfassungsgericht. Das Verfahren endete ohne Erfolg.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
@@ -918,7 +956,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "gesetz",
-    "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben trägt die Kommune. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung. Das Bundesverfassungsgericht wies die Klagen ab."
+    "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben werden von den Kommunen getragen. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung vor dem Bundesverfassungsgericht. Das Verfahren endete ohne Erfolg."
   },
   {
     "id": "auto-www-destatis-de-de-presse-pressemitteilungen-2026-12-pd26-45-50ad4c1a",
@@ -948,7 +986,7 @@
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-ausbau-stromnetze-2",
     "date": "2026-12-22",
     "title": "Für schnelleren und kosteneffizienten Stromnetz-Ausbau",
-    "summary": "Die Bundesregierung plant den Ausbau der Stromnetze, um eine sichere und bezahlbare Energieversorgung zu gewährleisten. Für die großen Stromleitungen wurden wichtige Vorhaben in die Planung aufgenommen. Wo es möglich ist, sollen Freileitungen errichtet werden.",
+    "summary": "Die Bundesregierung plant den Ausbau großer Stromleitungen, um leistungsfähige Netze für eine sichere Energieversorgung zu schaffen. Wo möglich sollen dabei Freileitungen errichtet werden. Die Vorhaben wurden in die Planung aufgenommen.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
@@ -967,7 +1005,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "regierung",
-    "what": "Die Bundesregierung plant den Ausbau der Stromnetze, um eine sichere und bezahlbare Energieversorgung zu gewährleisten. Für die großen Stromleitungen wurden wichtige Vorhaben in die Planung aufgenommen. Wo es möglich ist, sollen Freileitungen errichtet werden."
+    "what": "Die Bundesregierung plant den Ausbau großer Stromleitungen, um leistungsfähige Netze für eine sichere Energieversorgung zu schaffen. Wo möglich sollen dabei Freileitungen errichtet werden. Die Vorhaben wurden in die Planung aufgenommen."
   },
   {
     "id": "auto-www1-wdr-de-politik-pflegekosten-angehoerige-bundesverfassun",
@@ -997,7 +1035,7 @@
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-faq-fuehrerschein-u",
     "date": "2026-12-22",
     "title": "Diese Führerscheine müssen umgetauscht werden",
-    "summary": "Führerscheine, die vor dem Jahr 2013 ausgestellt wurden, müssen bis zum Jahr 2033 gegen den neuen EU-Führerschein ausgetauscht werden. Der nächste Stichtag für diesen Umtausch liegt am 19. Januar 2027. Informationen zu den benötigten Unterlagen und den Folgen einer verspäteten Umtauschhandlung sind verfügbar.",
+    "summary": "Führerscheine, die vor dem Jahr 2013 ausgestellt wurden, müssen bis zum Jahr 2033 gegen den neuen EU-Führerschein ausgetauscht werden. Der nächste Stichtag für diesen Umtausch liegt am 19. Januar 2027. Informationen zu den benötigten Unterlagen und den Folgen einer verspäteten Umtauschung sind verfügbar.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-22",
     "sources": [
@@ -1016,13 +1054,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Führerscheine, die vor dem Jahr 2013 ausgestellt wurden, müssen bis zum Jahr 2033 gegen den neuen EU-Führerschein ausgetauscht werden. Der nächste Stichtag für diesen Umtausch liegt am 19. Januar 2027. Informationen zu den benötigten Unterlagen und den Folgen einer verspäteten Umtauschhandlung sind verfügbar."
+    "what": "Führerscheine, die vor dem Jahr 2013 ausgestellt wurden, müssen bis zum Jahr 2033 gegen den neuen EU-Führerschein ausgetauscht werden. Der nächste Stichtag für diesen Umtausch liegt am 19. Januar 2027. Informationen zu den benötigten Unterlagen und den Folgen einer verspäteten Umtauschung sind verfügbar."
   },
   {
     "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
     "date": "2026-12-21",
     "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
-    "summary": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden bei Cyberangriffen. Auch die Bundeswehr erhielt mit Gesetzen zur Planung und Beschaffung sowie zur Infrastruktur Unterstützung. Unter der Bezeichnung Grundsicherung umbenannt, wurde das Bürgergeld reformiert und die Pflegeversicherung neu geordnet.",
+    "summary": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden. Auch die Bundeswehr erhielt Unterstützung durch Gesetze zur Beschleunigung von Planung und Bau von Kasernen. Unter der Bezeichnung Grundsicherung wurde das Bürgergeld umbenannt und die Pflegeversicherung reformiert.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-21",
     "sources": [
@@ -1041,7 +1079,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "abstimmung",
-    "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden bei Cyberangriffen. Auch die Bundeswehr erhielt mit Gesetzen zur Planung und Beschaffung sowie zur Infrastruktur Unterstützung. Unter der Bezeichnung Grundsicherung umbenannt, wurde das Bürgergeld reformiert und die Pflegeversicherung neu geordnet."
+    "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden. Auch die Bundeswehr erhielt Unterstützung durch Gesetze zur Beschleunigung von Planung und Bau von Kasernen. Unter der Bezeichnung Grundsicherung wurde das Bürgergeld umbenannt und die Pflegeversicherung reformiert."
   },
   {
     "id": "auto-www-bundestag-de-resource-blob-473454-ablaufplan-kommende-wo",
@@ -1097,7 +1135,7 @@
     "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261217-ak",
     "date": "2026-12-17",
     "title": "Akkreditierungsstelle vom 24. bis 31. Dezember 2026 geschlossen – Informationen zur Jahresakkreditierung 2027 und zur 18. Bundesversammlung",
-    "summary": "Die Akkreditierungsstelle des Deutschen Bundestages bleibt vom 24. bis 31. Dezember 2026 geschlossen. Ab dem 4. Januar 2027 öffnet das Büro in der Wilhelmstraße 65 wieder unter bestimmten Zeiten. Medienvertreter erhalten die Jahresakkreditierung 2027 ab dem 1. Februar 2027, sofern sie eine gültige von 2026 besitzen. Für die 18. Bundesversammlung am 30. Januar 2027 wird ein gesondertes Verfahren ab dem 4. Januar 2027 bekannt gegeben.",
+    "summary": "Die Akkreditierungsstelle des Deutschen Bundestages bleibt vom 24. bis 31. Dezember 2026 geschlossen. Ab dem 4. Januar 2027 öffnet das Büro in der Wilhelmstraße 65 wieder unter bestimmten Zeiten. Medienvertreter erhalten die Jahresakkreditierung 2027 ab dem 1. Februar 2027, sofern sie eine gültige von 2026 besitzen. Für die 18. Bundesversammlung am 30. Januar 2027 wird ein gesondertes Verfahren ab dem 4. Januar 2027 bekanntgegeben.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-17",
     "sources": [
@@ -1116,13 +1154,13 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "meldung",
-    "what": "Die Akkreditierungsstelle des Deutschen Bundestages bleibt vom 24. bis 31. Dezember 2026 geschlossen. Ab dem 4. Januar 2027 öffnet das Büro in der Wilhelmstraße 65 wieder unter bestimmten Zeiten. Medienvertreter erhalten die Jahresakkreditierung 2027 ab dem 1. Februar 2027, sofern sie eine gültige von 2026 besitzen. Für die 18. Bundesversammlung am 30. Januar 2027 wird ein gesondertes Verfahren ab dem 4. Januar 2027 bekannt gegeben."
+    "what": "Die Akkreditierungsstelle des Deutschen Bundestages bleibt vom 24. bis 31. Dezember 2026 geschlossen. Ab dem 4. Januar 2027 öffnet das Büro in der Wilhelmstraße 65 wieder unter bestimmten Zeiten. Medienvertreter erhalten die Jahresakkreditierung 2027 ab dem 1. Februar 2027, sofern sie eine gültige von 2026 besitzen. Für die 18. Bundesversammlung am 30. Januar 2027 wird ein gesondertes Verfahren ab dem 4. Januar 2027 bekanntgegeben."
   },
   {
     "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
     "date": "2026-12-16",
     "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
-    "summary": "Die Sitzung des Bauwesens findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung in diesem Bereich. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht.",
+    "summary": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-16",
     "sources": [
@@ -1130,12 +1168,52 @@
         "label": "Deutscher Bundestag – Tagesordnungen",
         "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
         "date": "2026-12-16"
-      },
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "debatte",
+    "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht."
+  },
+  {
+    "id": "auto-www-bundestag-de-resource-blob-1245060-38-sitzung-16-12-2026",
+    "date": "2026-12-16",
+    "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 2. Ergänzungsmitteilung",
+    "summary": "Die Sitzung des Ausschusses für Bauwesen findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung des Gremiums. Die Einladung betrifft das Thema Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Eine zweite Ergänzungsmitteilung liegt vor.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-16",
+    "sources": [
       {
         "label": "Deutscher Bundestag – Tagesordnungen",
         "url": "https://www.bundestag.de/resource/blob/1245060/38-Sitzung-16-12-2026-TO-2-E.pdf",
         "date": "2026-12-16"
-      },
+      }
+    ],
+    "tags": [
+      "Bundestag",
+      "Automatisch",
+      "KI-Entwurf"
+    ],
+    "auto": true,
+    "aiDraft": true,
+    "aiMode": "workers-ai-rest",
+    "category": "debatte",
+    "what": "Die Sitzung des Ausschusses für Bauwesen findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung des Gremiums. Die Einladung betrifft das Thema Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Eine zweite Ergänzungsmitteilung liegt vor."
+  },
+  {
+    "id": "auto-www-bundestag-de-resource-blob-1245206-38-sitzung-16-12-2026",
+    "date": "2026-12-16",
+    "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 3. Ergänzungsmitteilung",
+    "summary": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Die Einladung bezieht sich auf die 3. Ergänzungsmitteilung.",
+    "status": "KI-Entwurf (quellenbasiert)",
+    "lastChecked": "2026-12-16",
+    "sources": [
       {
         "label": "Deutscher Bundestag – Tagesordnungen",
         "url": "https://www.bundestag.de/resource/blob/1245206/38-Sitzung-16-12-2026-TO-3-E.pdf",
@@ -1151,7 +1229,7 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "debatte",
-    "what": "Die Sitzung des Bauwesens findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung in diesem Bereich. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht."
+    "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Die Einladung bezieht sich auf die 3. Ergänzungsmitteilung."
   },
   {
     "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
@@ -1182,7 +1260,7 @@
     "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
     "date": "2026-12-10",
     "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
-    "summary": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den Außenminister der Arabischen Republik Ägypten, Badr Abdelatty, zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Zur Nutzung der Gebäudeteile ist eine gültige Akkreditierung erforderlich.",
+    "summary": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den ägyptischen Außenminister Badr Abdelatty zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Für den Zutritt zum Gebäude ist eine gültige Akkreditierung erforderlich.",
     "status": "KI-Entwurf (quellenbasiert)",
     "lastChecked": "2026-12-10",
     "sources": [
@@ -1201,6 +1279,6 @@
     "aiDraft": true,
     "aiMode": "workers-ai-rest",
     "category": "termine",
-    "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den Außenminister der Arabischen Republik Ägypten, Badr Abdelatty, zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Zur Nutzung der Gebäudeteile ist eine gültige Akkreditierung erforderlich."
+    "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den ägyptischen Außenminister Badr Abdelatty zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Für den Zutritt zum Gebäude ist eine gültige Akkreditierung erforderlich."
   }
 ]
