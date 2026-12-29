@@ -160,14 +160,13 @@ const PARTY_ALIASES = {
   'tierschutzpartei': 'tierschutzpartei', 'partei mensch umwelt tierschutz': 'tierschutzpartei',
   'die partei': 'die-partei',
   'ödp': 'oedp',
-  'piraten': 'piraten', 'piratenpartei': 'piraten',
   'die heimat': 'die-heimat', 'npd': 'die-heimat',
   'dkp': 'dkp',
   'ssw': 'ssw', 'südschleswigscher wählerverband': 'ssw',
   'bvb/freie wähler': 'freie-waehler',
 };
 const NON_PARTY_LABELS = new Set(['fraktionslos', 'sonstige']);
-const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'bunt.saar', 'diebasis', 'freie sachsen', 'tierschutz hier!', 'pdh']);
+const REGIONAL_PARTY_LABELS = new Set(['ssw', 'bürger in wut', 'bunt.saar', 'diebasis', 'freie sachsen', 'tierschutz hier!', 'pdh', 'piraten', 'piratenpartei']);
 
 function partyIdFor(name) {
   const key = normalizeText(name).toLowerCase();
