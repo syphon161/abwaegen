@@ -1,7 +1,7 @@
 {
   "meta": {
     "generatedAt": "2026-12-29",
-    "updatedAt": "2026-12-29T16:38:53.789Z",
+    "updatedAt": "2026-12-29T17:03:12.741Z",
     "latest": "2026-12-29",
     "days": 14,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
@@ -15,7 +15,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
         "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
         "category": "abstimmung",
-        "what": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
+        "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl abschaffen. Der Bundestag wählt den Kanzler bisher in geheimer Abstimmung. Bei der Wahl von Friedrich Merz im vergangenen Jahr sorgte dies für eine Überraschung. Die Partei bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -24,29 +24,24 @@
       },
       "summary": {
         "date": "2026-12-29",
-        "kind": "top-titles",
-        "ai": false,
-        "label": "Ohne KI – Top-Meldungen",
-        "sentences": [],
-        "dropped": [],
-        "top": [
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-29T17:03:12.696Z",
+        "sentences": [
+          "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen.",
+          "Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz mit Informationen zu den engen Grenzen für die Zurückstellung von Reservisten.",
+          "Nach Eilanträgen der Naturschutzinitiative setzt das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst aus.",
+          "Das Theater Eisleben spielt das Musical \"Cabaret\" erneut, um das Erstarken der Nazis in der Weimarer Republik zu zeigen."
+        ],
+        "dropped": [
           {
-            "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
-            "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
-            "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html"
-          },
-          {
-            "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247410",
-            "title": "Enge Grenzen für Zurückstellung von Reservisten",
-            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247410"
-          },
-          {
-            "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-karlsruhe-abschuss-",
-            "title": "Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus",
-            "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/karlsruhe/abschuss-von-hornisgrinde-wolf-vorerst-ausgesetzt-100.html"
+            "sentence": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen.",
+            "reason": "Wörtliche Passage aus den Quellen"
           }
         ],
-        "text": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen · Enge Grenzen für Zurückstellung von Reservisten · Ministerium setzt Abschuss von Hornisgrinde-Wolf vorerst aus"
+        "text": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz mit Informationen zu den engen Grenzen für die Zurückstellung von Reservisten. Nach Eilanträgen der Naturschutzinitiative setzt das Landwirtschaftsministerium den Abschuss des Hornisgrinde-Wolfes vorerst aus. Das Theater Eisleben spielt das Musical \"Cabaret\" erneut, um das Erstarken der Nazis in der Weimarer Republik zu zeigen."
       }
     },
     {
@@ -90,7 +85,7 @@
         "id": "auto-www-dw-com-de-wieder-krawalle-bei-protesten-gegen-regierung-",
         "title": "Wieder Krawalle bei Protesten gegen Regierung in Israel",
         "category": "gesetz",
-        "what": "In Israel ist es bei Kundgebungen gegen die Regierung von Premier Eisenkot erneut zu Ausschreitungen gekommen. Ex-Ministerpräsident Netanjahu bekräftigte, die Proteste würden bis zum Sturz der Regierung fortgesetzt.",
+        "what": "Bei Kundgebungen gegen die Regierung von Premier Eisenkot kam es in Israel erneut zu Ausschreitungen. Der frühere Ministerpräsident Netanjahu kündigte an, die Proteste fortzusetzen, bis die Regierung gestürzt wird.",
         "source": {
           "label": "Deutsche Welle – Nachrichten",
           "url": "https://www.dw.com/de/wieder-krawalle-bei-protesten-gegen-regierung-in-israel/a-80300665?maca=de-rss-de-all-1119-rdf",
@@ -123,7 +118,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-gesundheit-was-aendert",
         "title": "Diese Änderungen kommen 2027 auf Versicherte zu",
         "category": "gesetz",
-        "what": "Gesetzlich Krankenversicherte müssen ab 2027 bestimmte Ausgaben selbst tragen. Die Änderungen betreffen Bereiche wie Medikamente und Klinikaufenthalte. Eine Übersicht listet die wichtigsten Neuerungen auf.",
+        "what": "Gesetzlich Krankenversicherte müssen ab dem Jahr 2027 bestimmte Ausgaben selbst tragen. Die Änderungen betreffen Bereiche von der Medikamentenversorgung bis hin zu Klinikaufenthalten. Eine Übersicht listet die wichtigsten Neuerungen auf.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/gesundheit-was-aendert-sich-2027-100.html",
@@ -189,7 +184,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-richterbund-kritik-per",
         "title": "Richterbund kritisiert Personalie von AfD-Justizminister in Sachsen-Anhalt",
         "category": "regierung",
-        "what": "Der Richterbund warnt vor der Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat der Minister einen verurteilten Straftäter als Büroleiter eingestellt. Diese Entscheidung wird vom Richterbund als Alarmsignal betrachtet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden.",
+        "what": "Der Richterbund warnt vor einer Personalie des sächsisch-anhaltinischen Justizministers Brämer von der AfD. Nach MDR-Informationen hat der Minister einen verurteilten Straftäter als Büroleiter eingestellt. Dieser Schritt wird vom Richterbund als Alarmsignal gewertet. Notfalls könnten daraufhin Schritte der Bundesregierung erforderlich werden.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
@@ -249,13 +244,13 @@
     },
     {
       "date": "2026-12-22",
-      "count": 8,
+      "count": 6,
       "condensed": false,
       "top": {
         "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
         "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
         "category": "gesetz",
-        "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Angehörigen. Die Kosten für die Umsetzung trägt die Kommune. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung. Das Bundesverfassungsgericht wies die Klage ab.",
+        "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben trägt die Kommune. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung. Das Bundesverfassungsgericht wies die Klagen ab.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
@@ -272,7 +267,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken. Dazu zählten Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden bei Cyberangriffen. Auch die Bundeswehr erhielt Gesetze zur schnelleren Planung und Beschaffung sowie zur Kaserneninfrastruktur.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden bei Cyberangriffen. Auch die Bundeswehr erhielt Unterstützung durch Gesetze zur beschleunigten Planung und Kasernenbau. Unter der Bezeichnung Grundsicherung wurde das Bürgergeld umbenannt und die Pflegeversicherung reformiert, um die Eigenanteile der Versicherten zu begrenzen.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -283,16 +278,16 @@
     },
     {
       "date": "2026-12-18",
-      "count": 2,
+      "count": 1,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
-        "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
-        "category": "gesetz",
-        "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "id": "auto-www-bundestag-de-resource-blob-473454-ablaufplan-kommende-wo",
+        "title": "Parlament: Geplanter Ablauf der Plenarsitzung (120. - 122. Sitzung)",
+        "category": "debatte",
+        "what": "Das Parlament plant Sitzungen für die 120. bis 122. Sitzung. Der genaue Ablauf ist noch nicht bekannt. Es liegen keine weiteren Details vor.",
         "source": {
-          "label": "Bundesrat – Plenum kompakt",
-          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
+          "label": "Deutscher Bundestag – Tagesordnungen",
+          "url": "https://www.bundestag.de/resource/blob/473454/Ablaufplan-kommende-Woche.pdf",
           "date": "2026-12-18"
         }
       },
@@ -340,7 +335,7 @@
         "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261211-pa",
         "title": "Wochenzeitung „Das Parlament“: Demokratieforscher Hans Vorländer sieht in Wahl Siegmunds zweite Zeitenwende",
         "category": "regierung",
-        "what": "Vorab-Meldung zu einem Interview in der nächsten Ausgabe der Wochenzeitung „Das Parlament“ (Erscheinungstag: 13. Dezember 2026) -- bei Nennung der Quelle frei zur sofortigen Veröffentlichung -- Der Demokratieforscher Hans Vorländer sieht die Wahl des AfD-Politikers Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt als „zweite Zeitenwende“ nach der Vollinvasion Russlands in der Ukraine.",
+        "what": "Der Demokratieforscher Hans Vorländer bezeichnet die Wahl des AfD-Politikers Ulrich Siegmund zum Ministerpräsidenten von Sachsen-Anhalt als eine zweite Zeitenwende nach der Invasion Russlands in der Ukraine. Er warnt davor, dass die AfD in autoritärer Weise eine einseitig rechtsextreme Agenda durchsetzen und die demokratische Infrastruktur beeinflussen werde. Die Regierungschefs anderer Bundesländer sehen eine besondere Herausforderung in der Vertraulichkeit des gegenseitigen Austauschs und der Kooperation mit Sachsen-Anhalt.",
         "source": {
           "label": "Deutscher Bundestag – Pressemitteilungen",
           "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261211-parlament-vorlaender-1244700",
@@ -357,7 +352,7 @@
         "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
         "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
         "category": "termine",
-        "what": "Stand: 10.12.2026 – Änderungen vorbehalten Donnerstag, 17. Dezember 2026 Bundestagspräsidentin Julia Klöckner empfängt den Außenminister der Arabischen Republik Ägypten, Badr Abdelatty, zu einem Gespräch Zeit: 11.30 Uhr (Bildtermin) Ort: Reichstagsgebäude, Präsidialebene, Saal 2 N 037 Hinweis: Zutritt zur Präsidialebene ab 11.20 Uhr Hinweis: Zum Betreten der Gebäude des Deutschen Bundestages ist eine gültige Akkredi.",
+        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den Außenminister der Arabischen Republik Ägypten, Badr Abdelatty, zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Zur Nutzung der Gebäudeteile ist eine gültige Akkreditierung erforderlich.",
         "source": {
           "label": "Deutscher Bundestag – Pressemitteilungen",
           "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
