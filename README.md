@@ -135,3 +135,6 @@ Ohne KI-Key laufen die Brief-Jobs rein extraktiv (Titel und Quelltext-Auszug aus
 Seite `/argument-check/` und API `POST /api/argument-check` im Worker, aktiv nur mit `ARGUMENT_CHECK_ENABLED=1`. Antworten kommen ausschließlich aus dem eigenen Datenbestand; ohne Treffer: „Dazu habe ich keine belegten Quellen.“ Eingaben werden nicht gespeichert; Prompt-Injection und Wahlempfehlungen werden abgelehnt.
 
 </details>
+
+
+dankeschön @silasnetwin du bist so ein guter kollege der viele issues sendet! dankeschön du machst abwaegen zu einer besseren website ._.
