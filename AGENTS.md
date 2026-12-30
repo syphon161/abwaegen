@@ -11,8 +11,9 @@
 7. **Arbeitsweise:** Arbeite jede Aufgabe selbstständig bis zum Ende, stelle keine Rückfragen, behebe gefundene Probleme sofort selbst, teste lokal, committe am Ende und pushe sichere, geforderte Commits direkt per Git.
 8. **Commit-Gate:** Vor jedem Commit müssen `npm run build` und `npm test` mit Exit-Code 0 durchlaufen. Schlägt einer der beiden fehl, wird nicht committet, sondern zuerst repariert.
 9. **Löschregel:** Dateien nie löschen, ohne per Suche (z. B. `rg <name>`) zu belegen, dass nichts sie mehr verwendet. Den Beleg im Commit dokumentieren.
-10. **Ein Commit, eine Aufgabe:** Pro Commit genau eine abgeschlossene Aufgabe – keine Vermischung unabhängiger Änderungen.
+10. **Ein Commit, eine Aufgabe:** Pro Commit genau eine abgeschlossene Aufgabe, keine Vermischung unabhängiger Änderungen.
 11. **Git-Identität:** Commits und Pushes werden ausschließlich vom Account `syphon161` ausgeführt. Niemals von OpenCode oder von Apruzzese Francesco committen oder pushen.
+12. **Keine Em Dashes:** Das Zeichen Em Dash (U+2014) ist verboten, ebenso der En Dash (U+2013). Stattdessen normale Bindestriche (-) oder passende Satzzeichen verwenden. Gilt für Antworten, Texte, Code-Hinweise, Kommentare und Dokumentation.
 
 ## Projekt: Build, Start, Test
 
