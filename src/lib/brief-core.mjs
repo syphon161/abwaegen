@@ -293,7 +293,13 @@ export function dedupeFeedItems(items) {
   for (const item of items || []) {
     const urlKey = canonicalUrl(item.link || '');
     const titleKey = normalizeTitle(item.title);
-    let existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    const urlMatch = (urlKey && byUrl.get(urlKey)) || null;
+    const titleMatch = titleKey ? byTitle.get(titleKey) : null;
+    // Exakte Titel nur am selben Tag oder bei fehlendem Datum zusammenführen.
+    // Wiederkehrende Formate mit gleichem bereinigtem Titel an verschiedenen
+    // Tagen sind eigene Ausgaben. Die URL-Zuordnung bleibt davon unberührt.
+    const titleCompatible = Boolean(titleMatch) && !(item.date && titleMatch.date && item.date !== titleMatch.date);
+    let existing = urlMatch || (titleCompatible ? titleMatch : null);
     if (!existing) {
       existing = out.find((o) => {
         if (item.date && o.date && item.date !== o.date) return false;
@@ -342,7 +348,12 @@ export function dedupeEntries(entries) {
     if (!entry) continue;
     const urlKeys = (entry.sources || []).map((s) => canonicalUrl(s?.url || '')).filter(Boolean);
     const titleKey = normalizeTitle(entry.title);
-    let existing = (urlKeys.length && urlKeys.map((key) => byUrl.get(key)).find(Boolean)) || (titleKey && byTitle.get(titleKey));
+    const urlMatch = (urlKeys.length && urlKeys.map((key) => byUrl.get(key)).find(Boolean)) || null;
+    const titleMatch = titleKey ? byTitle.get(titleKey) : null;
+    // Wie bei dedupeFeedItems: gleiche Titel an verschiedenen Tagen nicht über
+    // die Titel-Map verschmelzen, damit Archiv-Ausgaben erhalten bleiben.
+    const titleCompatible = Boolean(titleMatch) && !(entry.date && titleMatch.date && entry.date !== titleMatch.date);
+    let existing = urlMatch || (titleCompatible ? titleMatch : null);
     if (!existing) {
       existing = out.find((o) => {
         if (entry.date && o.date && entry.date !== o.date) return false;
