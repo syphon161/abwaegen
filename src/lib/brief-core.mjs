@@ -407,6 +407,17 @@ function clampToSentences(text, max = BRIEF_SUMMARY_MAX_SENTENCES, maxChars = BR
   return out.trim();
 }
 
+// Sichere Begrenzung für Zahlen aus Umgebungsvariablen oder Konfiguration.
+// Ungültige Werte fallen auf den Standard zurück. So erzeugt ein fehlerhafter
+// Wert keine leere Auswahl (NaN als Obergrenze) und keine unbegrenzten Mengen.
+export function parseBoundedInt(value, fallback, { min = 1, max = 500 } = {}) {
+  const parsed = Number.parseInt(String(value ?? '').trim(), 10);
+  if (!Number.isFinite(parsed)) return fallback;
+  const lower = Math.min(min, max);
+  const upper = Math.max(min, max);
+  return Math.min(upper, Math.max(lower, parsed));
+}
+
 function normalizeForMatch(s) {
   return String(s || '').replace(/\s+/g, ' ').trim();
 }

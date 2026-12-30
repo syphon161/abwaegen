@@ -46,6 +46,8 @@ import {
 
   limitEntriesPerDay,
 
+  parseBoundedInt,
+
   numbersAreGrounded,
 
   validateDailySummary,
@@ -1102,6 +1104,29 @@ const freshnessItems = [
 const freshCut = filterFreshItems(freshnessItems, 7, '2026-12-30');
 eq('filterFreshItems: globale Altersgrenze (Referenzdatum)', freshCut.length, 1);
 ok('filterFreshItems: globale Altersgrenze (Referenzdatum): neuer Eintrag bleibt', freshCut.some((i) => i.date === '2026-12-30'));
+
+// Ungültige Referenzdaten dürfen keinen RangeError oder leeren Filter auslösen.
+let invalidRefCut = null;
+let invalidRefThrew = false;
+try {
+  invalidRefCut = filterFreshItems(freshnessItems, 7, 'kein-datum');
+} catch {
+  invalidRefThrew = true;
+}
+ok('filterFreshItems: ungültiges Referenzdatum wirft nicht', invalidRefThrew === false);
+eq('filterFreshItems: ungültiges Referenzdatum fällt auf neuesten Eintrag zurück', invalidRefCut && invalidRefCut.length, 1);
+ok('filterFreshItems: ungültiges Referenzdatum behält neuen Eintrag', invalidRefCut && invalidRefCut.some((i) => i.date === '2026-12-30'));
+let invalidAgeCut = null;
+try { invalidAgeCut = filterFreshItems(freshnessItems, Number.NaN, '2026-12-30'); } catch { invalidAgeCut = 'throw'; }
+ok('filterFreshItems: ungültiges Alter fällt auf Standard zurück', Array.isArray(invalidAgeCut) && invalidAgeCut.length === 1);
+
+eq('parseBoundedInt: gültiger Wert wird übernommen', parseBoundedInt('12', 8, { min: 1, max: 50 }), 12);
+eq('parseBoundedInt: Zahl ohne String wird akzeptiert', parseBoundedInt(5, 8, { min: 1, max: 50 }), 5);
+eq('parseBoundedInt: Müll fällt auf Standard', parseBoundedInt('abc', 8, { min: 1, max: 50 }), 8);
+eq('parseBoundedInt: undefined fällt auf Standard', parseBoundedInt(undefined, 64, { min: 1, max: 200 }), 64);
+eq('parseBoundedInt: zu kleiner Wert wird geklemmt', parseBoundedInt('0', 8, { min: 1, max: 50 }), 1);
+eq('parseBoundedInt: zu großer Wert wird geklemmt', parseBoundedInt('999', 8, { min: 1, max: 50 }), 50);
+eq('parseBoundedInt: negative Werte werden geklemmt', parseBoundedInt('-4', 8, { min: 1, max: 50 }), 1);
 
 const reuseItem = { title: 'Bundestag beschließt Haushalt', link: 'https://example.org/a', description: 'Der Bundestag hat den Haushalt beschlossen.' };
 const prevAi = { id: 'a', title: reuseItem.title, summary: 'Der Bundestag hat den Haushalt beschlossen.', aiMode: 'workers-ai-rest', aiDraft: true, status: 'KI-Entwurf (quellenbasiert)', sources: [{ url: reuseItem.link, label: 'BT' }], tags: ['KI-Entwurf'] };

@@ -26,6 +26,17 @@ function readJson(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }
 function writeJson(p,v){ fs.mkdirSync(path.dirname(p),{recursive:true}); fs.writeFileSync(p, JSON.stringify(v,null,2) + '\n', 'utf8'); }
 function isIsoDate(s){ return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
 
+// Bei verdichteten älteren Tagen enthält die Tagesdatei nur noch die
+// Top-Meldung. meta.count und Index zählen weiterhin alle Meldungen des Tags.
+// Ist aus dem vorherigen Index ein größerer echter Stand bekannt, bleibt er
+// erhalten, statt nach dem Verdichten und erneutem Lauf auf 1 zu fallen.
+export function resolveStoredCount({ condensed = false, itemCount = 0, previousCount = null } = {}) {
+  const current = Number.isFinite(itemCount) ? itemCount : 0;
+  if (!condensed) return current;
+  const previous = Number(previousCount);
+  return Number.isFinite(previous) && previous > current ? previous : current;
+}
+
 function condensedEntry(item){
   if(!item) return null;
   return {
@@ -60,11 +71,13 @@ export function loadExistingDayFiles(dir = DAY_DIR){
   const summaries = {};
   if(!fs.existsSync(dir)) return { items, summaries };
   for(const name of fs.readdirSync(dir)){
-    if(!/^\d{4}-\d{2}-\d{2}\.json$/.test(name)) continue;
+    const fileDate = name.replace(/\.json$/, '');
+    if(!isIsoDate(fileDate)) continue;
     try {
       const day = readJson(path.join(dir,name));
-      const date = day?.meta?.date;
-      if(!isIsoDate(date)) continue;
+      // Das Dateidatum ist die verlässliche Klammer. meta.date kann in
+      // älteren oder handerzeugten Dateien fehlen oder abweichen.
+      const date = isIsoDate(day?.meta?.date) ? day.meta.date : fileDate;
       if(Array.isArray(day.items)) {
         for(const item of day.items) {
           if(!item || !isIsoDate(item.date)) continue;
@@ -139,6 +152,11 @@ async function main(){
   const prev = fs.existsSync(INDEX_PATH) ? JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8')) : null;
   const nowIso = new Date().toISOString();
   const prevUpdated = prev?.meta?.updatedAt || null;
+  const prevCount = new Map(
+    (Array.isArray(prev?.days) ? prev.days : [])
+      .filter((d) => isIsoDate(d?.date) && Number.isFinite(d?.count))
+      .map((d) => [d.date, d.count])
+  );
   // Preserve real last-update timestamp unless explicitly refreshed (fetch job) or missing.
   const updatedAt = (process.env.BRIEF_UPDATED_NOW === '1') ? nowIso : (prevUpdated || (latest ? (latest + 'T18:00:00Z') : nowIso));
   const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
@@ -158,9 +176,10 @@ async function main(){
     const dayTime = new Date(date+'T00:00:00Z').getTime();
     const full = dayTime >= cutoff;
     const storedItems = full ? dayItems : (top ? [condensedEntry(top)] : []);
+    const count = resolveStoredCount({ condensed: !full, itemCount: dayItems.length, previousCount: prevCount.get(date) });
     const summary = summaries[date] || null;
     const dayObj = {
-      meta: { date, count: dayItems.length, condensed: !full },
+      meta: { date, count, condensed: !full },
       summary,
       top: top ? { id: top.id, title: top.title, category: top.category || 'meldung', what: top.what || top.summary || '', source: top.sources?.[0] ? {label: top.sources[0].label, url: top.sources[0].url, date: top.sources[0].date} : null } : null,
       items: storedItems
@@ -169,7 +188,7 @@ async function main(){
     // Der Index trägt nur noch Metadaten, Top-Meldung und Verdichtungsstatus.
     // Vollständige Tageszusammenfassungen bleiben in den Tagesdateien
     // (und in daily-summaries.json) erhalten.
-    index.days.push({ date, count: dayItems.length, condensed: !full, top: dayObj.top });
+    index.days.push({ date, count, condensed: !full, top: dayObj.top });
     compat.push(...storedItems);
   }
 

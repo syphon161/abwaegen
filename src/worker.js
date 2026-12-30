@@ -12,7 +12,7 @@
  * - ARGUMENT_CHECK_ENABLED: "1" to enable /api/argument-check (default: off)
  */
 
-import { FEEDS, fetchFeed, summarizeItem, dedupeFeedItems, rankEntries, isSelectableEntry, limitEntriesPerDay, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
+import { FEEDS, fetchFeed, summarizeItem, dedupeFeedItems, rankEntries, isSelectableEntry, limitEntriesPerDay, parseBoundedInt, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
 import { isBriefUpdateSlot, berlinClock } from './lib/brief-schedule.mjs';
 import { sanitizeInput, detectAbuse, findRelevantSources, buildPrompt, postValidateAnswer, refusalForAbuse, MAX_INPUT } from './lib/argument-check.mjs';
 import argumentTopicsData from './data/argument-themen.json';
@@ -202,8 +202,10 @@ async function runBriefPipelineWithAI(env) {
 
   const unique = dedupeFeedItems(rawItems).filter((it) => isSelectableEntry(it));
   const ranked = rankEntries(unique);
-  const maxItems = Number(env.BRIEF_MAX_ITEMS || 64);
-  const maxPerDay = Number(env.BRIEF_MAX_PER_DAY || 8);
+  // Fehlkonfigurierte Grenzen (z. B. nicht numerische Umgebungsvariablen)
+  // dürfen nicht zu einer leeren Auswahl oder unbegrenzten Mengen führen.
+  const maxItems = parseBoundedInt(env.BRIEF_MAX_ITEMS, 64, { min: 1, max: 200 });
+  const maxPerDay = parseBoundedInt(env.BRIEF_MAX_PER_DAY, 8, { min: 1, max: 50 });
   const selected = limitEntriesPerDay(ranked, maxPerDay).slice(0, maxItems);
 
   for (const item of selected) {

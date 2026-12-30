@@ -17,6 +17,13 @@ const { day } = Astro.props;
 const { date } = Astro.params;
 const items = Array.isArray(day?.items) ? day.items : [];
 const topId = day?.top?.id;
+// Verworfene Sätze robust aufbereiten: Alte oder handerzeugte Dateien können
+// auch reine Strings oder Objekte ohne Grund/Feld enthalten.
+const droppedItems = (Array.isArray(day?.summary?.dropped) ? day.summary.dropped : [])
+  .map((d) => (typeof d === 'string'
+    ? { sentence: d, reason: '' }
+    : { sentence: String(d?.sentence || ''), reason: String(d?.reason || '') }))
+  .filter((d) => d.sentence.trim());
 const fmt = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
 const catLabel = (c) => ({gesetz:"Gesetz", abstimmung:"Abstimmung", regierung:"Regierung", debatte:"Debatte", "kleine-anfrage":"Anfragen"}[c] || "Meldung");
 const catIcon = (c) => {
@@ -49,13 +56,13 @@ const catIcon = (c) => {
       {day.summary.ai ? (
         <>
           <p>{day.summary.text}</p>
-          <p class="small muted">Automatisch erzeugt von Workers AI, ausschließlich aus den Meldungen dieses Tages. Jede Zahl, jeder Name, jeder Begriff, jede Passage, jede Frage und jedes Metasatz wurde gegen die Quellen geprüft; nicht belegte Sätze entfallen.</p>
-          {day.summary.dropped?.length ? (
+          <p class="small muted">Automatisch erzeugt von Workers AI, ausschließlich aus den Meldungen dieses Tages. Jede Zahl, jeder Name, jeder Begriff, jede Passage, jede Frage und jeder Metasatz wurden gegen die Quellen geprüft; nicht belegte Sätze entfallen.</p>
+          {droppedItems.length ? (
             <div>
-              <p class="small muted">{day.summary.dropped.length} {day.summary.dropped.length === 1 ? 'Satz wurde' : 'Sätze wurden'}, weil sie nicht aus den Quellen belegt waren (Zahlen, Namen, Begriffe, Passagen, Fragen oder Metasätze).</p>
+              <p class="small muted">{droppedItems.length} {droppedItems.length === 1 ? 'Satz wurde' : 'Sätze wurden'}, weil sie nicht aus den Quellen belegt waren (Zahlen, Namen, Begriffe, Passagen, Fragen oder Metasätze).</p>
               <ul class="small muted">
-                {day.summary.dropped.map((d, i) => (
-                  <li key={i}>{d.sentence}: {d.reason}</li>
+                {droppedItems.map((d, i) => (
+                  <li key={i}>{d.sentence}{d.reason ? ` (${d.reason})` : ''}</li>
                 ))}
               </ul>
             </div>
