@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { dedupeEntries } from '../src/lib/brief-core.mjs';
-import { loadFlat, loadExistingDayFiles } from './build-brief-storage.mjs';
+import { loadFlat, loadExistingDayFiles, resolveStoredCount } from './build-brief-storage.mjs';
 
 let failed = 0;
 
@@ -89,6 +89,33 @@ ok('Archiv: Titel bereinigt (Datumspräfix entfernt)', archSynth.items.length ==
 const merged = dedupeEntries([...flat, ...archSynth.items]);
 ok('Archiv-Merge: Eintrag aus Tagesdatei bleibt erhalten', merged.some((e) => e.id === 'synth-eintrag'));
 ok('Archiv-Merge: keine Duplikate über title', merged.filter((e) => e.id === 'synth-eintrag').length <= 1);
+
+// Dateiname als verlässliches Datum, wenn meta.date fehlt.
+const noMetaItem = {
+  id: 'ohne-meta-eintrag',
+  date: '2026-02-02',
+  title: '02.02.2026 | Eintrag ohne Meta-Datum',
+  summary: 'Eintrag ohne Meta-Datum',
+  category: 'meldung',
+  sources: [{ label: 'Synth', url: 'https://example.org/ohne-meta', date: '2026-02-02' }],
+  tags: ['Bundestag'],
+  auto: true,
+};
+fs.writeFileSync(path.join(tmpDayDir, '2026-02-02.json'), JSON.stringify({
+  summary: { ai: false, kind: 'titles', text: 'Eintrag ohne Meta-Datum', sentences: [] },
+  top: null,
+  items: [noMetaItem],
+}));
+const archNoMeta = loadExistingDayFiles(tmpDayDir);
+ok('Archiv: Datei ohne meta.date wird per Dateiname gelesen', archNoMeta.items.some((e) => e.id === 'ohne-meta-eintrag'));
+ok('Archiv: Summary ohne meta.date wird nach Dateiname zugeordnet', Boolean(archNoMeta.summaries['2026-02-02']));
+
+// Count-Stabilisierung für verdichtete Tage.
+eq('resolveStoredCount: voller Tag nutzt aktuelle Anzahl', resolveStoredCount({ condensed: false, itemCount: 7, previousCount: 9 }), 7);
+eq('resolveStoredCount: verdichtet ohne Vorwert nutzt aktuelle Anzahl', resolveStoredCount({ condensed: true, itemCount: 1, previousCount: null }), 1);
+eq('resolveStoredCount: verdichtet mit größerem Vorwert behält diesen', resolveStoredCount({ condensed: true, itemCount: 1, previousCount: 8 }), 8);
+eq('resolveStoredCount: verdichtet mit kleinerem Vorwert nutzt aktuelle Anzahl', resolveStoredCount({ condensed: true, itemCount: 3, previousCount: 2 }), 3);
+eq('resolveStoredCount: ungültiger Vorwert wird ignoriert', resolveStoredCount({ condensed: true, itemCount: 1, previousCount: 'viel' }), 1);
 
 if (failed) {
   console.error(`brief-storage tests failed: ${failed}`);

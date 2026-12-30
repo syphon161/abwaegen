@@ -337,14 +337,29 @@ function latestDateOf(items) {
   return dates[dates.length - 1] || berlinToday();
 }
 
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidIsoDate(value) {
+  if (typeof value !== 'string' || !ISO_DATE_RE.test(value)) return false;
+  return !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime());
+}
+
 export function filterFreshItems(items, maxAgeDays = MAX_AGE_DAYS, referenceDate = '') {
   if (!items.length) return items;
-  // Globale Altersgrenze: Bezug ist der übergeordnete ReferenzDatum (default:
+  // Globale Altersgrenze: Bezug ist das übergeordnete Referenzdatum (Standard:
   // heute), nicht der neueste Eintrag einzelner Feeds. So verfallen alte
   // Einträge langsamer Feeds, die noch keine neuen Meldungen liefern.
-  const latest = referenceDate || latestDateOf(items) || berlinToday();
+  // Ungültige Referenzdaten werden verworfen, damit die Datumsberechnung
+  // keinen ungültigen Grenzwert und damit einen leeren Filter erzeugt.
+  const newest = latestDateOf(items);
+  const latest = isValidIsoDate(referenceDate)
+    ? referenceDate
+    : isValidIsoDate(newest)
+      ? newest
+      : berlinToday();
+  const ageDays = Number.isFinite(maxAgeDays) ? Math.max(0, maxAgeDays) : MAX_AGE_DAYS;
   const cutoff = new Date(`${latest}T00:00:00Z`);
-  cutoff.setUTCDate(cutoff.getUTCDate() - Math.max(0, maxAgeDays));
+  cutoff.setUTCDate(cutoff.getUTCDate() - ageDays);
   const cutoffIso = cutoff.toISOString().slice(0, 10);
   const kept = items.filter((i) => !i.date || i.date >= cutoffIso);
   const dropped = items.length - kept.length;
