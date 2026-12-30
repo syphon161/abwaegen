@@ -23,14 +23,21 @@ const readDay = (date) => {
   try { return JSON.parse(fs.readFileSync(path.resolve(`data/brief/${date}.json`), "utf8")); } catch { return null; }
 };
 const latestDayData = latestDay ? readDay(latestDay.date) : null;
+// Fallbackkette: vollständige Tageseinträge, dann die Top-Liste der
+// Tageszusammenfassung, dann das einzelne Top-Objekt aus Tagesdatei/Index.
+// Der Index trägt keine Zusammenfassungen mehr; diese liegen in der Tagesdatei.
+const fallbackTops = []
+  .concat(Array.isArray(latestDayData?.summary?.top) ? latestDayData.summary.top : [])
+  .concat(latestDayData?.top ? [latestDayData.top] : [])
+  .concat(latestDay?.top ? [latestDay.top] : []);
 const topItems = (latestDayData?.items?.length
   ? topEntries(latestDayData.items, 3)
-  : (latestDay?.summary?.top || []).slice(0, 3)
+  : fallbackTops.slice(0, 3)
 ).map((it) => ({
   id: it.id,
   title: it.title,
   category: catLabel(it.category || latestDayData?.items?.find((x) => x.id === it.id)?.category),
-  source: it.sources?.[0]?.label || hostOf(it.url),
+  source: it.sources?.[0]?.label || it.source?.label || hostOf(it.sources?.[0]?.url || it.source?.url || it.url),
 })).slice(0, 3);
 
 // --- Mini-Vorschau Wahlen: nächste Landtagswahl je Bundesland ---

@@ -11,7 +11,8 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { rankEntries, topEntries, berlinToday, dedupeEntries, effectiveCategory, isSelectableEntry } from '../src/lib/brief-core.mjs';
+import { fileURLToPath } from 'node:url';
+import { rankEntries, topEntries, berlinToday, dedupeEntries, effectiveCategory, isSelectableEntry, cleanEntryTitle } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
@@ -39,7 +40,7 @@ function condensedEntry(item){
   };
 }
 
-function loadFlat(){
+export function loadFlat(){
   // prefer src/data/brief.json as source of truth currently
   const p = fs.existsSync(SRC_FLAT) ? SRC_FLAT : DATA_FLAT;
   const raw = readJson(p);
@@ -50,6 +51,32 @@ function loadFlat(){
     .filter(x => x && isIsoDate(x.date))
     .map(x => ({ ...x, category: effectiveCategory(x) }))
     .filter(x => isSelectableEntry(x));
+}
+
+// Vorhandene Tagesdateien als Archivbasis laden (z. B. wenn das flache
+// Datenbestand die Einträge nicht mehr trägt).
+export function loadExistingDayFiles(dir = DAY_DIR){
+  const items = [];
+  const summaries = {};
+  if(!fs.existsSync(dir)) return { items, summaries };
+  for(const name of fs.readdirSync(dir)){
+    if(!/^\d{4}-\d{2}-\d{2}\.json$/.test(name)) continue;
+    try {
+      const day = readJson(path.join(dir,name));
+      const date = day?.meta?.date;
+      if(!isIsoDate(date)) continue;
+      if(Array.isArray(day.items)) {
+        for(const item of day.items) {
+          if(!item || !isIsoDate(item.date)) continue;
+          items.push({ ...item, title: cleanEntryTitle(item.title || '') });
+        }
+      }
+      if(day.summary && typeof day.summary === 'object') summaries[date] = day.summary;
+    } catch (e) {
+      console.warn(`[brief-storage] Tagesdatei ${name} nicht lesbar:`, e?.message || e);
+    }
+  }
+  return { items, summaries };
 }
 
 // KI-Tageszusammenfassungen (erzeugt von fetch-brief.mjs); ältere Tage bleiben erhalten.
@@ -75,11 +102,25 @@ async function main(){
   // Vorsorglich: Einträge nach dem heutigen Tag (deutsche Ortszeit) gehören
   // noch nicht in die Tagesablage/das Frontend.
   const rawItems = loadFlat();
-  const items = rawItems.filter((it) => it.date <= today);
-  if (items.length !== rawItems.length) {
-    console.warn(`[brief-storage] ${rawItems.length - items.length} Eintrag/Einträge mit Datum nach ${today} übersprungen`);
+  const archive = loadExistingDayFiles();
+  const archiveItems = archive.items.filter((it) => isSelectableEntry(it));
+  // Vorhandene Tagesdateien als Archivbasis: Einträge, die das flache
+  // Datenbestand nicht mehr enthält, bleiben erhalten.
+  const mergedRaw = dedupeEntries([...rawItems, ...archiveItems]);
+  for (const it of mergedRaw) {
+    if (!it) continue;
+    if (it.title) it.title = cleanEntryTitle(it.title);
+    if (it.summary) it.summary = cleanEntryTitle(it.summary);
+    if (it.what) it.what = cleanEntryTitle(it.what);
   }
-  const summaries = loadDailySummaries();
+  const items = mergedRaw.filter((it) => it && isIsoDate(it.date) && it.date <= today);
+  if (items.length !== mergedRaw.length) {
+    console.warn(`[brief-storage] ${mergedRaw.length - items.length} Eintrag/Einträge mit Datum nach ${today} übersprungen`);
+  }
+  let summaries = loadDailySummaries();
+  for (const [date, summary] of Object.entries(archive.summaries)) {
+    if (!summaries[date]) summaries[date] = summary;
+  }
   const byDate = new Map();
   for(const it of items){
     if(!byDate.has(it.date)) byDate.set(it.date, []);
@@ -125,7 +166,10 @@ async function main(){
       items: storedItems
     };
     writeJson(path.join(DAY_DIR, `${date}.json`), dayObj);
-    index.days.push({ date, count: dayItems.length, condensed: !full, top: dayObj.top, summary });
+    // Der Index trägt nur noch Metadaten, Top-Meldung und Verdichtungsstatus.
+    // Vollständige Tageszusammenfassungen bleiben in den Tagesdateien
+    // (und in daily-summaries.json) erhalten.
+    index.days.push({ date, count: dayItems.length, condensed: !full, top: dayObj.top });
     compat.push(...storedItems);
   }
 
@@ -145,7 +189,10 @@ async function main(){
   console.log(`[brief-storage] days=${dates.length} latest=${latest} compatItems=${compat.length}`);
 }
 
-main().catch((e) => {
-  console.error('[brief-storage] Fehler:', e?.message || e);
-  process.exit(1);
-});
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  main().catch((e) => {
+    console.error('[brief-storage] Fehler:', e?.message || e);
+    process.exit(1);
+  });
+}
