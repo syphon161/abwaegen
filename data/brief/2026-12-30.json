@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 6,
+    "count": 10,
     "condensed": false
   },
   "summary": {
@@ -10,20 +10,22 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-30T14:02:37.877Z",
+    "generatedAt": "2026-12-30T17:02:09.195Z",
+    "repairedAt": "2026-12-30T17:02:09.749Z",
     "sentences": [
       "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen.",
       "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
-      "In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu, was das LKA vor schweren Verletzungen warnt.",
-      "Die private Altersvorsorge wird reformiert und soll die Riester-Rente abgelöst werden."
+      "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab.",
+      "Die Bundesregierung plant einen Rückzahlungsmechanismus für hohe Strommarkterlöse.",
+      "Die Bundesregierung plant keine Angaben dazu zu machen, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist."
     ],
     "dropped": [
       {
-        "sentence": "US-Außenminister Rubio versichert, dass die USA keine Vorherrschaft über Kuba anstreben.",
-        "reason": "Name/Begriff nicht in den Quellen: USA"
+        "sentence": "Die Bundesregierung macht keine Angaben zum Umfang des militärischen Personals für die Bundeswehr-Logistik.",
+        "reason": "Name/Begriff nicht in den Quellen: Umfang"
       }
     ],
-    "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu, was das LKA vor schweren Verletzungen warnt. Die private Altersvorsorge wird reformiert und soll die Riester-Rente abgelöst werden."
+    "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Bundesregierung plant einen Rückzahlungsmechanismus für hohe Strommarkterlöse. Die Bundesregierung plant keine Angaben dazu zu machen, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist."
   },
   "top": {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
@@ -111,6 +113,30 @@
       "what": "In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu. Das LKA warnt vor selbst gebastelten Sprengkörpern und schweren Verletzungen."
     },
     {
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247566",
+      "date": "2026-12-30",
+      "title": "Keine Auskunft über Personal für Militärlogistik",
+      "summary": "Die Bundesregierung macht keine Angaben dazu, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist; zu einem potentiellen Personaldefizit in der Zukunft gibt sie keine Auskunft.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247566",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "Bundestag",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Die Bundesregierung macht keine Angaben dazu, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist; zu einem potentiellen Personaldefizit in der Zukunft gibt sie keine Auskunft."
+    },
+    {
       "id": "auto-www-tagesschau-de-newsticker-liveblog-usa-angriff-kuba-102-h",
       "date": "2026-12-30",
       "title": "Liveblog zu US-Angriff: ++ Bundesregierung: Angriff nicht im Einklang mit Völkerrecht ++",
@@ -136,6 +162,31 @@
       "what": "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Der Papst mahnt nach den Angriffen Gespräche zwischen den beiden Ländern an. Die Bundesregierung äußert sich deutlicher als zuvor zur Situation."
     },
     {
+      "id": "auto-www-tagesschau-de-inland-innenpolitik-agrarpolitik-herausfor",
+      "date": "2026-12-30",
+      "title": "Daran muss die Agrarpolitik 2027 arbeiten",
+      "summary": "Bundesagrarminister Rainer nimmt ungelöste Probleme mit in das Jahr 2027. Die Agrarpolitik hat an diesen Themen seit Jahrzehnten gearbeitet. Zudem sind uneingelöste Versprechen aus dem Koalitionsvertrag enthalten.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/agrarpolitik-herausforderungen-2027-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Bundesagrarminister Rainer nimmt ungelöste Probleme mit in das Jahr 2027. Die Agrarpolitik hat an diesen Themen seit Jahrzehnten gearbeitet. Zudem sind uneingelöste Versprechen aus dem Koalitionsvertrag enthalten."
+    },
+    {
       "id": "auto-www-tagesschau-de-ausland-amerika-usa-kuba-gespraeche-104-ht",
       "date": "2026-12-30",
       "title": "Nach US-Militärschlag in Kuba: Machtwechsel - aber \"keine Vorherrschaft\"?",
@@ -158,6 +209,54 @@
       "aiMode": "excerpt",
       "category": "regierung",
       "what": "Trump hat wiederholt klar gemacht, dass er den Sturz der kubanischen Führung will. Nun versichert US-Außenminister Rubio: \"Wir wollen keine Vorherrschaft.\" Offenbar gibt es Gespräche mit Kuba - doch wer könnte an die Spitze rücken?"
+    },
+    {
+      "id": "auto-www1-wdr-de-politik-politik-in-nrw-debatte-kanzlerwahl-gehei",
+      "date": "2026-12-30",
+      "title": "Debatte über die geheime Wahl in Bundestag und Landtag",
+      "summary": "Die SPD will weg von der geheimen Kanzlerwahl. In NRW schreibt die Verfassung vor, dass der Ministerpräsident geheim gewählt wird.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "WDR – Nachrichten",
+          "url": "https://www1.wdr.de/politik/politik-in-nrw/debatte-kanzlerwahl-geheime-wahl-ministerpraesident-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "wdr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "debatte",
+      "what": "Die SPD will weg von der geheimen Kanzlerwahl. In NRW schreibt die Verfassung vor, dass der Ministerpräsident geheim gewählt wird."
+    },
+    {
+      "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247564",
+      "date": "2026-12-30",
+      "title": "Rückzahlungsmechanismus für hohe Strommarkterlöse",
+      "summary": "Große Stromerzeuger können nach Einschätzung der Bundesregierung ihre Marktmacht zu bestimmten Zeiten ausnutzen.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247564",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "Bundestag",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Große Stromerzeuger können nach Einschätzung der Bundesregierung ihre Marktmacht zu bestimmten Zeiten ausnutzen."
     },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-reform-private-alte",
