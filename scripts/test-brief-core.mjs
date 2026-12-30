@@ -116,6 +116,12 @@ import {
 
   formatBriefDateTimeBerlin,
 
+  briefUpdateHistory,
+
+  groupBriefUpdates,
+
+  briefDayLabel,
+
 } from '../src/lib/brief-view.mjs';
 
 import {
@@ -1170,6 +1176,37 @@ eq('countBriefNew: zählt nur neue Einträge', countBriefNew([
 eq('formatBriefTimeBerlin: UTC wird deutsche Ortszeit', formatBriefTimeBerlin('2026-12-30T17:02:09.877Z'), '18:02 Uhr');
 eq('formatBriefDateTimeBerlin: Datum und Uhrzeit', formatBriefDateTimeBerlin('2026-12-30T17:02:09.877Z'), '30.12.2026, 18:02 Uhr');
 eq('formatBriefTimeBerlin: ungültiger Wert ist leer', formatBriefTimeBerlin('nope'), '');
+
+// --- Update-Verlauf und Tagesgruppen --------------------------------------
+
+const historyMeta = {
+  updatedAt: '2026-12-30T17:02:09.877Z',
+  previousUpdatedAt: '2026-12-30T14:02:37.959Z',
+  updateHistory: [
+    '2026-12-30T17:02:09.877Z',
+    '2026-12-30T14:02:37.959Z',
+    '2026-12-30T11:02:10.000Z',
+    '2026-12-29T20:02:00.000Z',
+  ],
+};
+const history = briefUpdateHistory(historyMeta);
+eq('briefUpdateHistory: neueste zuerst', history[0], '2026-12-30T17:02:09.877Z');
+eq('briefUpdateHistory: Reihenfolge und Anzahl', history.length, 4);
+eq('briefUpdateHistory: Duplikate werden entfernt', briefUpdateHistory({ updateHistory: ['2026-12-30T17:02:09.877Z', '2026-12-30T17:02:09.877Z'] }).length, 1);
+eq('briefUpdateHistory: Fallback auf Einzelstände', briefUpdateHistory({ updatedAt: '2026-12-30T17:02:09.877Z', previousUpdatedAt: '2026-12-30T14:02:37.959Z' }).length, 2);
+eq('briefUpdateHistory: ungültige Werte raus', briefUpdateHistory({ updateHistory: ['kaputt', '2026-12-30T17:02:09.877Z'] }).length, 1);
+
+eq('briefDayLabel: heute', briefDayLabel('2026-12-30', '2026-12-30'), 'Heute');
+eq('briefDayLabel: gestern', briefDayLabel('2026-12-29', '2026-12-30'), 'Gestern');
+ok('briefDayLabel: älter mit Wochentag', /^\w{2}, \d{2}\.\d{2}\.$/.test(briefDayLabel('2026-12-28', '2026-12-30')));
+
+const groups = groupBriefUpdates(history, { today: '2026-12-30', latestIso: '2026-12-30T17:02:09.877Z' });
+eq('groupBriefUpdates: zwei Tage', groups.length, 2);
+eq('groupBriefUpdates: neueste Gruppe zuerst (heute)', groups[0].label, 'Heute');
+eq('groupBriefUpdates: drei Einträge heute', groups[0].entries.length, 3);
+eq('groupBriefUpdates: Zeiten innerhalb eines Tages aufsteigend', groups[0].entries.map((e) => e.time).join(','), '12:02,15:02,18:02');
+ok('groupBriefUpdates: letzter Lauf als latest markiert', groups[0].entries.some((e) => e.latest && e.time === '18:02'));
+eq('groupBriefUpdates: gestrige Gruppe', groups[1].label, 'Gestern');
 
 if (failed) {
 

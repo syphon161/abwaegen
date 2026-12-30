@@ -253,3 +253,79 @@ export function formatBriefDateTimeBerlin(iso) {
   const p = berlinDateTimeParts(iso);
   return p ? `${p.day}.${p.month}.${p.year}, ${p.hour}:${p.minute} Uhr` : '';
 }
+
+const BERLIN_WEEKDAY_FMT = new Intl.DateTimeFormat('de-DE', {
+  timeZone: 'Europe/Berlin',
+  weekday: 'short',
+});
+
+function berlinDayKey(iso) {
+  const p = berlinDateTimeParts(iso);
+  return p ? `${p.year}-${p.month}-${p.day}` : '';
+}
+
+function shiftDateKey(dateKey, deltaDays) {
+  const date = new Date(`${dateKey}T12:00:00Z`);
+  if (Number.isNaN(date.getTime())) return '';
+  date.setUTCDate(date.getUTCDate() + deltaDays);
+  return date.toISOString().slice(0, 10);
+}
+
+// Lesbares Tageslabel für die Update-Gruppen: Heute, Gestern oder Wochentag plus Datum.
+export function briefDayLabel(dateKey, todayKey = '') {
+  if (dateKey && dateKey === todayKey) return 'Heute';
+  if (dateKey && todayKey && dateKey === shiftDateKey(todayKey, -1)) return 'Gestern';
+  const noon = new Date(`${dateKey}T12:00:00Z`);
+  if (Number.isNaN(noon.getTime())) return String(dateKey || '');
+  const weekday = String(BERLIN_WEEKDAY_FMT.format(noon)).replace(/\.$/, '');
+  const [, month, day] = String(dateKey).split('-');
+  return `${weekday}, ${day}.${month}.`;
+}
+
+// Bereinigte, neueste zuerst sortierte Liste der echten Update-Zeitstempel.
+// Fällt der Verlauf im Index weg, werden die beiden bekannten Einzelstände genutzt.
+export function briefUpdateHistory(meta = {}, { limit = 12 } = {}) {
+  const source = Array.isArray(meta.updateHistory) && meta.updateHistory.length
+    ? meta.updateHistory
+    : [meta.updatedAt, meta.previousUpdatedAt];
+  const seen = new Set();
+  const out = [];
+  for (const value of source) {
+    const time = Date.parse(String(value || ''));
+    if (!Number.isFinite(time)) continue;
+    const iso = new Date(time).toISOString();
+    if (seen.has(iso)) continue;
+    seen.add(iso);
+    out.push(iso);
+  }
+  out.sort((a, b) => b.localeCompare(a));
+  const max = Math.min(Math.max(Number(limit) || 12, 1), 30);
+  return out.slice(0, max);
+}
+
+// Update-Zeitstempel nach deutschen Kalendertagen gruppieren. Die Gruppen sind
+// neueste zuerst, die Uhrzeiten innerhalb eines Tages chronologisch aufsteigend.
+export function groupBriefUpdates(history = [], { today = '', latestIso = '', maxGroups = 4 } = {}) {
+  const groups = [];
+  const byKey = new Map();
+  const latestTime = Date.parse(String(latestIso || ''));
+  for (const iso of Array.isArray(history) ? history : []) {
+    const key = berlinDayKey(iso);
+    const parts = berlinDateTimeParts(iso);
+    if (!key || !parts) continue;
+    let group = byKey.get(key);
+    if (!group) {
+      group = { date: key, label: briefDayLabel(key, today), entries: [] };
+      byKey.set(key, group);
+      groups.push(group);
+    }
+    group.entries.push({
+      iso,
+      time: `${parts.hour}:${parts.minute}`,
+      latest: Number.isFinite(latestTime) && Date.parse(iso) === latestTime,
+    });
+  }
+  for (const group of groups) group.entries.sort((a, b) => a.time.localeCompare(b.time));
+  const max = Math.min(Math.max(Number(maxGroups) || 4, 1), 10);
+  return groups.slice(0, max);
+}
