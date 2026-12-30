@@ -1,0 +1,112 @@
+﻿---
+interface CrumbItem {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  items: CrumbItem[];
+  lang?: string;
+}
+
+const { items, lang = "de" } = Astro.props;
+
+const ariaLabel: Record<string, string> = {
+  de: "Pfadnavigation",
+  en: "Breadcrumb",
+  fr: "Fil d’Ariane",
+  tr: "Gezinti yolu",
+  es: "Migas de pan",
+  it: "Percorso di navigazione",
+  pl: "Okruszki nawigacyjne",
+  pt: "Trilho de navegação",
+};
+
+const expandLabel: Record<string, string> = {
+  de: "Zwischenebenen einblenden",
+  en: "Show intermediate levels",
+  fr: "Afficher les niveaux intermédiaires",
+  tr: "Ara düzeyleri göster",
+  es: "Mostrar niveles intermedios",
+  it: "Mostra livelli intermedi",
+  pl: "Pokaż poziomy pośrednie",
+  pt: "Mostrar níveis intermédios",
+};
+
+const label = ariaLabel[lang] || ariaLabel.en;
+const expand = expandLabel[lang] || expandLabel.en;
+const collapseMiddle = items.length > 3;
+---
+{items.length > 1 && (
+  <nav class="breadcrumbs" aria-label={label} data-breadcrumbs>
+    <ol class="breadcrumbs-list">
+      {items.map((item, i) => {
+        const isFirst = i === 0;
+        const isLast = i === items.length - 1;
+        const isMiddle = !isFirst && !isLast;
+        const hiddenMiddle = collapseMiddle && isMiddle;
+        return (
+          <>
+            {collapseMiddle && i === 1 && (
+              <li class="breadcrumbs-item breadcrumbs-ellipsis" data-bc-ellipsis hidden>
+                <span class="breadcrumbs-sep" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 4 4 4-4 4"/></svg>
+                </span>
+                <button type="button" class="breadcrumbs-ellipsis-btn" data-bc-expand aria-label={expand} aria-expanded="false" title={expand}>
+                  <span aria-hidden="true">…</span>
+                </button>
+              </li>
+            )}
+            <li class:list={["breadcrumbs-item", { "breadcrumbs-middle": hiddenMiddle }]} data-bc-middle={hiddenMiddle ? "" : undefined}>
+              {isLast ? (
+                <span class="breadcrumbs-current" aria-current="page" title={item.name}>
+                  <span class="breadcrumbs-label">{item.name}</span>
+                </span>
+              ) : (
+                <a class="breadcrumbs-link" href={item.href}>
+                  {isFirst && (
+                    <svg class="breadcrumb-home-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M2.5 6.5 8 2l5.5 4.5"/>
+                      <path d="M4.5 6.75V13h7V6.75"/>
+                    </svg>
+                  )}
+                  <span class:list={["breadcrumbs-label", { "breadcrumbs-label-home": isFirst }]}>{item.name}</span>
+                </a>
+              )}
+              {!isLast && (
+                <span class="breadcrumbs-sep" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 4 4 4-4 4"/></svg>
+                </span>
+              )}
+            </li>
+          </>
+        );
+      })}
+    </ol>
+  </nav>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-breadcrumbs]').forEach((nav) => {
+    const ellipsis = nav.querySelector<HTMLElement>('[data-bc-ellipsis]');
+    const btn = nav.querySelector<HTMLButtonElement>('[data-bc-expand]');
+    const middle = Array.from(nav.querySelectorAll<HTMLElement>('[data-bc-middle]'));
+    if (!ellipsis || !btn || middle.length === 0) return;
+    const mql = window.matchMedia('(max-width: 720px)');
+    const apply = () => {
+      const collapse = mql.matches;
+      ellipsis.hidden = !collapse;
+      nav.toggleAttribute('data-collapsed', collapse);
+      btn.setAttribute('aria-expanded', 'false');
+      middle.forEach((el) => el.removeAttribute('data-bc-show'));
+    };
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      middle.forEach((el) => el.toggleAttribute('data-bc-show', !expanded));
+      nav.toggleAttribute('data-collapsed', expanded);
+    });
+    apply();
+    mql.addEventListener('change', apply);
+  });
+</script>

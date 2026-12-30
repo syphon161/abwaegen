@@ -191,7 +191,7 @@ const majLabel = (m) => ({yes:'Zugestimmt (Mehrheit)', no:'Abgelehnt (Mehrheit)'
 const partyPromises = (versprechenData?.items || []).filter((it) => (it.parties||[]).some((name) => name === p.name || (p.id==='cdu-csu' && (name==='CDU/CSU'||name==='CDU'||name==='CSU')) || (p.id==='gruene' && /Gr(ü|u)ne/i.test(name))));
 const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] = (acc[it.status]||0)+1; return acc; }, {});
 ---
-<Base title={`${p.name} - Abwägen`} description={`Parteiprofil ${p.name}: Überblick, Programmauszug nach Themen, Wahlergebnisse und Bilanz.`} active="parteien">
+<Base title={`${p.name} - Abwägen`} description={`Parteiprofil ${p.name}: Überblick, Programmauszug nach Themen, Wahlergebnisse und Bilanz.`} active="parteien" crumbLabel={p.short || p.name}>
   <section class="page-hero">
     <p class="kicker"><a class="inline" href="/parteien/">Parteien</a> / Profil</p>
     <div class="party-profile-head">

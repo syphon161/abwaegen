@@ -31,7 +31,7 @@ const catIcon = (c) => {
   return icons[c] || icons.meldung;
 };
 ---
-<Base title={`Brief vom ${fmt(date)} - Abwägen`} description={`Alle Brief-Einträge vom ${fmt(date)}.`} active="brief">
+<Base title={`Brief vom ${fmt(date)} - Abwägen`} description={`Alle Brief-Einträge vom ${fmt(date)}.`} active="brief" crumbLabel={fmt(date)}>
   <section class="page-hero">
     <p class="kicker"><a class="inline" href="/brief/">Brief</a> · Tag</p>
     <h1>{fmt(date)}</h1>
@@ -49,14 +49,21 @@ const catIcon = (c) => {
       {day.summary.ai ? (
         <>
           <p>{day.summary.text}</p>
-          <p class="small muted">Automatisch erzeugt von Workers AI – ausschließlich aus den Meldungen dieses Tages. Jede Zahl wurde gegen die Quellen geprüft; Sätze mit nicht belegten Zahlen entfallen.</p>
+          <p class="small muted">Automatisch erzeugt von Workers AI – ausschließlich aus den Meldungen dieses Tages. Jede Zahl, jeder Name, jeder Begriff, jede Passage, jede Frage und jedes Metasatz wurde gegen die Quellen geprüft; nicht belegte Sätze entfallen.</p>
           {day.summary.dropped?.length ? (
-            <p class="small muted">{day.summary.dropped.length} {day.summary.dropped.length === 1 ? 'Satz wurde' : 'Sätze wurden'} wegen nicht belegter Zahlen verworfen.</p>
+            <div>
+              <p class="small muted">{day.summary.dropped.length} {day.summary.dropped.length === 1 ? 'Satz wurde' : 'Sätze wurden'}, weil sie nicht aus den Quellen belegt waren (Zahlen, Namen, Begriffe, Passagen, Fragen oder Metasätze).</p>
+              <ul class="small muted">
+                {day.summary.dropped.map((d, i) => (
+                  <li key={i}>{d.sentence} – {d.reason}</li>
+                ))}
+              </ul>
+            </div>
           ) : null}
         </>
       ) : (
         <>
-          <p class="small muted">Kein Workers-AI-Schlüssel verfügbar – hier stehen die drei Top-Titel:</p>
+          <p class="small muted">Kein Workers-AI-Schlüssel verfügbar – hier stehen die Top-Titel des Tages:</p>
           <ol>
             {(day.summary.top || []).map((t) => (
               <li>{t.url ? <a class="inline" href={t.url}>{t.title}</a> : t.title}</li>
