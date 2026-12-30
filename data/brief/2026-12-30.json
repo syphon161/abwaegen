@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 10,
+    "count": 11,
     "condensed": false
   },
   "summary": {
@@ -10,22 +10,24 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-30T17:02:09.195Z",
-    "repairedAt": "2026-12-30T17:02:09.749Z",
+    "generatedAt": "2026-12-30T20:02:14.614Z",
     "sentences": [
-      "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen.",
+      "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
+      "Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen.",
       "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
-      "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab.",
-      "Die Bundesregierung plant einen Rückzahlungsmechanismus für hohe Strommarkterlöse.",
-      "Die Bundesregierung plant keine Angaben dazu zu machen, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist."
+      "Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
     ],
     "dropped": [
       {
-        "sentence": "Die Bundesregierung macht keine Angaben zum Umfang des militärischen Personals für die Bundeswehr-Logistik.",
-        "reason": "Name/Begriff nicht in den Quellen: Umfang"
+        "sentence": "Die neuen Dokumentationspflichten wirken sich auch auf Unternehmer in Baden-Württemberg aus.",
+        "reason": "Name/Begriff nicht in den Quellen: Baden"
+      },
+      {
+        "sentence": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
+        "reason": "Dopplung"
       }
     ],
-    "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Bundesregierung plant einen Rückzahlungsmechanismus für hohe Strommarkterlöse. Die Bundesregierung plant keine Angaben dazu zu machen, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist."
+    "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten. Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
   },
   "top": {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
@@ -63,6 +65,31 @@
       "aiMode": "workers-ai-rest",
       "category": "gesetz",
       "what": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden."
+    },
+    {
+      "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-eudr-eu-entwaldungs",
+      "date": "2026-12-30",
+      "title": "EU-Entwaldungsverordnung tritt in Kraft: Was das für Waldbesitzer und Unternehmer im Land bedeutet",
+      "summary": "Die neue EU-Entwaldungsverordnung soll Wälder weltweit vor Abholzung schützen. Die neuen Dokumentationspflichten wirken sich auch auf Unternehmer in BW aus.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "SWR Aktuell",
+          "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/eudr-eu-entwaldungsverordnung-tritt-in-kraft-108.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "swr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "Die neue EU-Entwaldungsverordnung soll Wälder weltweit vor Abholzung schützen. Die neuen Dokumentationspflichten wirken sich auch auf Unternehmer in BW aus.",
+      "firstSeenAt": "2026-12-30T20:02:15.132Z"
     },
     {
       "id": "auto-www-br-de-nachrichten-deutschland-welt-heizen-gasspeicher-so",
@@ -121,7 +148,7 @@
       "lastChecked": "2026-12-30",
       "sources": [
         {
-          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "label": "Deutscher Bundestag: heute im Bundestag (hib)",
           "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247566",
           "date": "2026-12-30"
         }
@@ -171,7 +198,7 @@
       "lastChecked": "2026-12-30",
       "sources": [
         {
-          "label": "Tagesschau – Inland",
+          "label": "Tagesschau: Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/agrarpolitik-herausforderungen-2027-100.html",
           "date": "2026-12-30"
         }
@@ -238,6 +265,31 @@
       "firstSeenAt": "2026-12-30T17:02:09.877Z"
     },
     {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-reform-private-alte",
+      "date": "2026-12-30",
+      "title": "Private Altersvorsorge wird attraktiver",
+      "summary": "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Reform bietet höhere Flexibilität sowie bessere Renditechancen. Die Änderungen betreffen die Möglichkeiten für Sparerinnen und Sparer. Ein Überblick über die Fragen und Antworten folgt.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "Bundesregierung: kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Reform bietet höhere Flexibilität sowie bessere Renditechancen. Die Änderungen betreffen die Möglichkeiten für Sparerinnen und Sparer. Ein Überblick über die Fragen und Antworten folgt."
+    },
+    {
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247564",
       "date": "2026-12-30",
       "title": "Rückzahlungsmechanismus für hohe Strommarkterlöse",
@@ -246,7 +298,7 @@
       "lastChecked": "2026-12-30",
       "sources": [
         {
-          "label": "Deutscher Bundestag – heute im Bundestag (hib)",
+          "label": "Deutscher Bundestag: heute im Bundestag (hib)",
           "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1247564",
           "date": "2026-12-30"
         }
@@ -261,30 +313,6 @@
       "category": "meldung",
       "what": "Große Stromerzeuger können nach Einschätzung der Bundesregierung ihre Marktmacht zu bestimmten Zeiten ausnutzen.",
       "firstSeenAt": "2026-12-30T17:02:09.877Z"
-    },
-    {
-      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-reform-private-alte",
-      "date": "2026-12-30",
-      "title": "Private Altersvorsorge wird attraktiver",
-      "summary": "Die private Altersvorsorge wird grundlegend reformiert. Sie bietet höhere Flexibilität und bessere Renditechancen. Sie löst die Riester-Rente ab.",
-      "status": "Quellenbasiert (Auszug)",
-      "lastChecked": "2026-12-30",
-      "sources": [
-        {
-          "label": "Bundesregierung: kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072",
-          "date": "2026-12-30"
-        }
-      ],
-      "tags": [
-        "Bundesregierung",
-        "Automatisch"
-      ],
-      "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "meldung",
-      "what": "Die private Altersvorsorge wird grundlegend reformiert. Sie bietet höhere Flexibilität und bessere Renditechancen. Sie löst die Riester-Rente ab."
     }
   ]
 }
