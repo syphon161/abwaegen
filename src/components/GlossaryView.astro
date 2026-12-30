@@ -8,9 +8,9 @@ interface Props {
 const { lang } = Astro.props as Props;
 
 const CATEGORY_IDS: Record<string, string[]> = {
-  wahlen: ["bundeswahlleiterin","sperrklausel","überhangmandat","grundmandat","wahlkreismandat","parteiliste","zweitstimme","ausgleichsmandat","listenmandat","kandidat","partei","kleinpartei","wahlrecht","erstestimme","fünf-prozent-hürde","zweitstimmendeckung","wahlen-system","stimmzettel","wahlbenachrichtigung","briefing","wahlkampf","wahlwerbung","wahltermin","wahlberechtigt","stimmrecht","wahlpflicht","stimmabgabe","stimmberechtigt","zusammensetzung","mandat-verteilung","wahlrecht-reform","wahlrecht-informationen","landeswahlleiter","wahlergebnis","wähler","wahlbeteiligung","stimmverteilung","wahlkreiseinteilung","stimmzähler","stimmabfrage-online"],
-  parlament: ["bundestag","fraktion","namentliche-abstimmung","koalition","oppositionsparteien","gesetzesinitiative","legislaturperiode","fraktionsdisziplin","enthaltung"],
-  recht: ["oberlandesgericht","verfassungsgericht","bundesverfassungsgericht","primaerquelle"],
+  wahlen: ["bundeswahlleiterin","sperrklausel","überhangmandat","grundmandat","wahlkreismandat","parteiliste","zweitstimme","ausgleichsmandat","listenmandat","kandidat","partei","kleinpartei","wahlrecht","erstestimme","fünf-prozent-hürde","zweitstimmendeckung","wahlen-system","stimmzettel","wahlbenachrichtigung","briefing","wahlkampf","wahlwerbung","wahltermin","wahlberechtigt","stimmrecht","wahlpflicht","stimmabgabe","stimmberechtigt","zusammensetzung","mandat-verteilung","wahlrecht-reform","wahlrecht-informationen","landeswahlleiter","wahlergebnis","wähler","wahlbeteiligung","stimmverteilung","wahlkreiseinteilung","stimmzähler","stimmabfrage-online","briefwahl","landesliste","waehlerverzeichnis","wahlgeheimnis","wahlrechtsgrundsaetze","wahlpruefung"],
+  parlament: ["bundestag","fraktion","namentliche-abstimmung","koalition","oppositionsparteien","gesetzesinitiative","legislaturperiode","fraktionsdisziplin","enthaltung","bundesrat","bundesregierung","bundeskanzler","bundespraesident","konstruktives-misstrauensvotum","vertrauensfrage","vermittlungsausschuss"],
+  recht: ["oberlandesgericht","verfassungsgericht","bundesverfassungsgericht","primaerquelle","grundgesetz","gewaltenteilung","foederalismus"],
   finanzen: ["schuldenbremse","sondervermoegen","haushalt","parteienfinanzierung","beitragsbemessungsgrenze","co2-preis"],
   migration: ["asylverfahren","duldung","abschiebung","frontex"],
 };
@@ -42,6 +42,11 @@ const INDEX_TITLE: Record<string, string> = {
   de: "Index", en: "Index", fr: "Index", es: "Índice", it: "Indice", pl: "Indeks", pt: "Índice", tr: "Dizin",
 };
 const indexTitle = INDEX_TITLE[lang] || "Index";
+const SURPRISE_LABEL: Record<string, string> = {
+  de: "Zufälliger Begriff", en: "Surprise me", fr: "Terme au hasard", es: "Término al azar",
+  it: "Termine a caso", pl: "Losowe pojęcie", pt: "Termo aleatório", tr: "Rastgele terim",
+};
+const surpriseLabel = SURPRISE_LABEL[lang] || SURPRISE_LABEL.en;
 const countNoun: Record<string, string> = { de: "Begriffen" };
 const termsWordCount = countNoun[lang] || t.termsWord;
 const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -139,7 +144,13 @@ const total = entries.length;
     <div class="glossar-index-card" id="glossar-index">
       <div class="glossar-index-head">
         <h2 class="glossar-index-title">{indexTitle}<span class="glossar-index-title-sub">{t.jumpToLetter}</span></h2>
-        <button type="button" class="glossar-reset" id="glossar-reset" hidden>{t.reset}</button>
+        <div class="glossar-index-actions">
+          <button type="button" class="glossar-surprise" id="glossar-surprise">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+            <span>{surpriseLabel}</span>
+          </button>
+          <button type="button" class="glossar-reset" id="glossar-reset" hidden>{t.reset}</button>
+        </div>
       </div>
       <nav class="glossar-letter-nav glossar-letter-nav--full" aria-label={t.jumpToLetter}>
         {alphabet.map((letter) => {
@@ -253,10 +264,22 @@ const total = entries.length;
       <p class="glossar-sources-lead">{t.sourcesLead1}</p>
       <p class="glossar-sources-lead">{t.sourcesLead2}</p>
       <ul class="glossar-source-list">
-        <li class="glossar-source-item"><a href="https://www.bundestag.de/services/glossar" target="_blank" rel="noopener noreferrer">{t.source1}</a><span>{t.source1Desc}</span></li>
-        <li class="glossar-source-item"><a href="https://www.bundeswahlleiterin.de/service/glossar.html" target="_blank" rel="noopener noreferrer">{t.source2}</a><span>{t.source2Desc}</span></li>
-        <li class="glossar-source-item"><a href="https://www.bpb.de/kurz-knapp/lexika/" target="_blank" rel="noopener noreferrer">{t.source3}</a><span>{t.source3Desc}</span></li>
-        <li class="glossar-source-item"><a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer">{t.source4}</a><span>{t.source4Desc}</span></li>
+        <li class="glossar-source-item">
+          <span class="glossar-source-mark" aria-hidden="true">BT</span>
+          <div class="glossar-source-body"><a href="https://www.bundestag.de/services/glossar" target="_blank" rel="noopener noreferrer">{t.source1}</a><span>{t.source1Desc}</span></div>
+        </li>
+        <li class="glossar-source-item">
+          <span class="glossar-source-mark" aria-hidden="true">BW</span>
+          <div class="glossar-source-body"><a href="https://www.bundeswahlleiterin.de/service/glossar.html" target="_blank" rel="noopener noreferrer">{t.source2}</a><span>{t.source2Desc}</span></div>
+        </li>
+        <li class="glossar-source-item">
+          <span class="glossar-source-mark" aria-hidden="true">BPB</span>
+          <div class="glossar-source-body"><a href="https://www.bpb.de/kurz-knapp/lexika/" target="_blank" rel="noopener noreferrer">{t.source3}</a><span>{t.source3Desc}</span></div>
+        </li>
+        <li class="glossar-source-item">
+          <span class="glossar-source-mark" aria-hidden="true">GG</span>
+          <div class="glossar-source-body"><a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer">{t.source4}</a><span>{t.source4Desc}</span></div>
+        </li>
       </ul>
       <p class="glossar-sources-note">{t.note} <a href={lang === "de" ? "/korrekturen/" : `/${lang}/corrections/`}>{t.corrections}</a> · <a href={lang === "de" ? "/quellen/" : `/${lang}/sources/`}>{t.allSources}</a></p>
     </aside>
@@ -465,6 +488,27 @@ const total = entries.length;
       syncFilterUI();
       filter(activeQuery());
     });
+
+    const surpriseBtn = document.getElementById('glossar-surprise');
+    function surpriseTerm() {
+      activeFilter = 'all';
+      if (input) input.value = '';
+      if (dockInput) dockInput.value = '';
+      syncFilterUI();
+      filter('');
+      const pool = terms.filter((term) => !term.hidden);
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      if (!target) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dockOffset = dock && dock.classList.contains('is-visible') ? dock.offsetHeight + 14 : 96;
+      const top = target.getBoundingClientRect().top + window.scrollY - (headerHeight() + dockOffset);
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+      target.classList.remove('is-flash');
+      void target.offsetWidth;
+      target.classList.add('is-flash');
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + target.id);
+    }
+    surpriseBtn?.addEventListener('click', surpriseTerm);
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -881,6 +925,36 @@ const total = entries.length;
   .glossar-reset:hover { color: var(--color-text); }
   .glossar-reset:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 5px; }
 
+  .glossar-index-actions { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .glossar-surprise {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+    border-radius: 999px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .glossar-surprise svg { width: 15px; height: 15px; flex: none; }
+  .glossar-surprise:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); background: color-mix(in srgb, var(--color-primary) 14%, var(--color-primary-soft)); }
+  .glossar-surprise:active { transform: translateY(0); }
+  .glossar-surprise:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  @keyframes glossar-flash {
+    0% { border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-border)); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 40%, transparent); }
+    30% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-primary) 15%, transparent), var(--shadow-md); }
+    100% { border-color: var(--color-border); box-shadow: var(--shadow-sm); }
+  }
+  .glossar-term.is-flash { animation: glossar-flash 1.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
   .glossar-letter-nav { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
   .glossar-letter {
     display: inline-flex;
@@ -1274,11 +1348,31 @@ const total = entries.length;
   }
   .glossar-source-item {
     display: grid;
-    grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
-    gap: 7px 26px;
-    align-items: baseline;
-    padding: 17px 0;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 18px 0;
     border-bottom: 1px solid var(--color-border);
+  }
+  .glossar-source-item:last-child { border-bottom: 0; }
+  .glossar-source-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 48px; height: 48px;
+    border-radius: 15px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+    background: linear-gradient(155deg, var(--color-primary-soft), color-mix(in srgb, var(--color-primary-soft) 40%, var(--color-surface)));
+    color: var(--color-primary);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .glossar-source-body {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(190px, 330px) minmax(0, 1fr);
+    gap: 6px 26px;
+    align-items: baseline;
   }
   .glossar-source-item a {
     color: var(--color-text);
@@ -1336,6 +1430,9 @@ const total = entries.length;
     .glossar-chip-row::-webkit-scrollbar { display: none; }
     .glossar-chip { flex: 0 0 auto; }
     .glossar-index-card { padding: 16px 14px; border-radius: 19px; }
+    .glossar-index-head { flex-wrap: wrap; gap: 10px; }
+    .glossar-index-actions { flex-wrap: wrap; gap: 8px; }
+    .glossar-surprise { min-height: 38px; padding: 7px 13px; font-size: 0.78rem; }
     .glossar-index-title-sub { display: none; }
     .glossar-letter-nav--full { gap: 7px; }
     .glossar-letter-nav--full .glossar-letter { width: 39px; height: 39px; border-radius: 12px; }
@@ -1348,7 +1445,9 @@ const total = entries.length;
     .glossar-term-link-text { font-size: 1.22rem; }
     .glossar-term-arrow { opacity: 0.6; transform: none; }
     .glossar-term-no { display: none; }
-    .glossar-source-item { grid-template-columns: 1fr; gap: 4px; padding: 15px 0; }
+    .glossar-source-item { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 15px 0; }
+    .glossar-source-mark { width: 40px; height: 40px; border-radius: 13px; font-size: 0.68rem; }
+    .glossar-source-body { grid-template-columns: 1fr; gap: 4px; }
     .glossar-sources { padding: 22px 18px; border-radius: 22px; }
   }
   @media (max-width: 400px) {
