@@ -660,7 +660,7 @@ const structuredData = {
             return (
               <li class="breadcrumbs-item">
                 {isLast ? <span aria-current="page">{item.name}</span> : <a href={href}>{i === 0 && <Icon name="house" size={14} stroke={1.75} class="breadcrumb-icon" />}{item.name}</a>}
-                {!isLast && <span class="breadcrumbs-sep" aria-hidden="true">/</span>}
+                {!isLast && <span class="breadcrumbs-sep" aria-hidden="true">›</span>}
               </li>
             );
           })}
