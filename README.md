@@ -81,6 +81,12 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen. V
 - Neue Partei aufnehmen: [`docs/NEW_PARTY.md`](docs/NEW_PARTY.md)
 - Arbeitsregeln für Beiträge (auch für KI-Agenten): [`AGENTS.md`](AGENTS.md)
 
+## Danksagung
+
+Ein herzlicher Dank geht an [@silasnetwin](https://github.com/silasnetwin) für die zahlreichen [Issues](https://github.com/syphon161/abwaegen/issues/created_by/silasnetwin) und [Pull Requests](https://github.com/syphon161/abwaegen/pulls?q=author%3Asilasnetwin). Die sorgfältigen Fehlermeldungen, Verbesserungsvorschläge und Codebeiträge sind eine wertvolle Unterstützung für das Projekt.
+
+Weitere Beiträge sind jederzeit willkommen. Der Ablauf ist im Abschnitt [Mitmachen](#mitmachen) beschrieben.
+
 ## Zitieren
 
 Wenn du das Projekt als Quelle nutzt, zitiere es bitte über [`CITATION.cff`](CITATION.cff).
