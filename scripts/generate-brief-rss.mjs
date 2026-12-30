@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { briefDetailPath } from '../src/lib/brief-view.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
@@ -34,7 +35,7 @@ const lastBuild = items.length ? toRfc822(items[0].date) : new Date().toUTCStrin
 
 const itemXml = items.map((item) => {
   const title = norm(item.title || item.id);
-  const link = `${site}/brief/`;
+  const link = `${site}${briefDetailPath(item.date, item.id)}`;
   const guid = `${site}/brief/#${encodeURIComponent(item.id || item.date || title)}`;
   const pubDate = toRfc822(item.date || new Date().toISOString().slice(0,10));
   const desc = clip(item.summary || item.why || '');
