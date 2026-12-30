@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T11:02:38.758Z",
+    "updatedAt": "2026-12-30T14:02:37.890Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -132,14 +132,20 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-30T11:02:38.752Z",
+      "generatedAt": "2026-12-30T14:02:37.877Z",
       "sentences": [
-        "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\".",
-        "US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig.",
-        "Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
+        "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen.",
+        "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
+        "In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu, was das LKA vor schweren Verletzungen warnt.",
+        "Die private Altersvorsorge wird reformiert und soll die Riester-Rente abgelöst werden."
       ],
-      "dropped": [],
-      "text": "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
+      "dropped": [
+        {
+          "sentence": "US-Außenminister Rubio versichert, dass die USA keine Vorherrschaft über Kuba anstreben.",
+          "reason": "Name/Begriff nicht in den Quellen: USA"
+        }
+      ],
+      "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu, was das LKA vor schweren Verletzungen warnt. Die private Altersvorsorge wird reformiert und soll die Riester-Rente abgelöst werden."
     }
   }
 }
