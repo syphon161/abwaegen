@@ -1102,6 +1102,8 @@ document.addEventListener('click', (e) => {
     }
     if (key === 'escape' && dialog.open) { closeDialog(); return; }
     if (key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      // Seiten mit eigener Suchlogik (z. B. das Glossar) behandeln die Taste bereits.
+      if (e.defaultPrevented) return;
       const tag = ((e.target && e.target.tagName) || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
       e.preventDefault();
