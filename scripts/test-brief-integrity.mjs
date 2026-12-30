@@ -73,6 +73,7 @@ for (const date of fileDates) {
 }
 
 let totalItems = 0;
+const idsByDate = new Map();
 for (const fileName of fileNames.sort()) {
   const date = fileName.replace('.json', '');
   const filePath = path.join(DAY_DIR, fileName);
@@ -112,6 +113,8 @@ for (const fileName of fileNames.sort()) {
       && item.sources.some((s) => s && /^https?:\/\//.test(String(s.url || '')));
     ok(`${fileName}: ${item.id || i} hat eine HTTP-Quelle`, hasHttpSource);
   }
+
+  idsByDate.set(date, ids);
 
   if (typeof day?.meta?.count === 'number') {
     if (day.meta.condensed === false) {
@@ -160,6 +163,13 @@ for (const rel of [path.join('data', 'brief.json'), path.join('src', 'data', 'br
   try {
     const flat = readJson(file);
     ok(`${rel} ist Array`, Array.isArray(flat));
+    // Die vom Suchindex und RSS genutzten Flat-Einträge müssen auf eine
+    // tatsächlich gebaute Detailseite zeigen: dieselbe ID in der Tagesdatei.
+    if (Array.isArray(flat) && rel.endsWith(path.join('src', 'data', 'brief.json'))) {
+      const orphan = flat.filter((it) => it?.id && isIsoDate(it.date) && !idsByDate.get(it.date)?.has(it.id));
+      ok('src/data/brief.json: jeder referenzierbare Eintrag liegt in seiner Tagesdatei', orphan.length === 0);
+      if (orphan.length) console.log('  verwaiste IDs:', orphan.slice(0, 5).map((it) => `${it.date}/${it.id}`).join(', '));
+    }
   } catch (e) {
     ok(`${rel} gültiges JSON (${e.message})`, false);
   }
