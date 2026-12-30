@@ -1,10 +1,138 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 0,
+    "count": 4,
     "condensed": false
   },
-  "summary": null,
-  "top": null,
-  "items": []
+  "summary": {
+    "date": "2026-12-30",
+    "kind": "ai",
+    "ai": true,
+    "label": "KI-Zusammenfassung",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "generatedAt": "2026-12-30T08:02:45.452Z",
+    "sentences": [
+      "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf.",
+      "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik.",
+      "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden.",
+      "RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+    ],
+    "dropped": [
+      {
+        "sentence": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten befassen soll.",
+        "reason": "Wörtliche Passage aus den Quellen"
+      }
+    ],
+    "text": "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik. Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden. RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+  },
+  "top": {
+    "id": "auto-www-br-de-nachrichten-deutschland-welt-usa-israel-iran-krieg",
+    "title": "Nahost-Ticker: Eisenkot setzt Arbeitsgruppe gegen Gewalt ein",
+    "category": "regierung",
+    "what": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf.",
+    "source": {
+      "label": "BR24 – Nachrichten",
+      "url": "https://www.br.de/nachrichten/deutschland-welt/usa-israel-iran-krieg-im-news-ticker-vom-28-dezember-bis-3-januar,Vf5sRxd",
+      "date": "2026-12-30"
+    }
+  },
+  "items": [
+    {
+      "id": "auto-www-br-de-nachrichten-deutschland-welt-usa-israel-iran-krieg",
+      "date": "2026-12-30",
+      "title": "Nahost-Ticker: Eisenkot setzt Arbeitsgruppe gegen Gewalt ein",
+      "summary": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "BR24 – Nachrichten",
+          "url": "https://www.br.de/nachrichten/deutschland-welt/usa-israel-iran-krieg-im-news-ticker-vom-28-dezember-bis-3-januar,Vf5sRxd",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "br24",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf."
+    },
+    {
+      "id": "auto-www-zdfheute-de-politik-deutschland-umwelt-negativpreis-ener",
+      "date": "2026-12-30",
+      "title": "Umwelt-Negativpreis für Energiepolitik der Bundesregierung",
+      "summary": "Der Naturschutzbund Deutschland verleiht der Energiepolitik der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". Die Organisation kritisiert, dass die aktuelle Politik die Klimaziele gefährde. Die Bundesregierung erhält die Auszeichnung für ihre Energiepolitik.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "ZDFheute – Politik",
+          "url": "https://www.zdfheute.de/politik/deutschland/umwelt-negativpreis-energiepolitik-bundesregierung-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Der Naturschutzbund Deutschland verleiht der Energiepolitik der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". Die Organisation kritisiert, dass die aktuelle Politik die Klimaziele gefährde. Die Bundesregierung erhält die Auszeichnung für ihre Energiepolitik."
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-amerika-usa-kuba-rubio-100-html",
+      "date": "2026-12-30",
+      "title": "Warum Rubio in der Kuba-Krise viel zu verlieren hat",
+      "summary": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "Tagesschau – Ausland",
+          "url": "https://www.tagesschau.de/ausland/amerika/usa-kuba-rubio-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig."
+    },
+    {
+      "id": "auto-www-swr-de-swraktuell-rheinland-pfalz-rlp-newsticker-2026-12",
+      "date": "2026-12-30",
+      "title": "++ Hauseinsturz Leverkusen: Achter Toter gefunden ++ Vorschau auf Neujahrsansprache von RLP-MP Schnieder ++ Motorrad-Brand nach Feuerwerk ++",
+      "summary": "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden, Helfer aus Trier sind vor Ort. RLP-Ministerpräsident Schnieder ruft in Neujahrsansprache zu Zusammenhalt auf.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "SWR Aktuell",
+          "url": "https://www.swr.de/swraktuell/rheinland-pfalz/-rlp-newsticker-2026-12-30-achtes-opfer-hauseinsturz-leverkusen-neujahrsansprache-schnieder-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "swr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden, Helfer aus Trier sind vor Ort. RLP-Ministerpräsident Schnieder ruft in Neujahrsansprache zu Zusammenhalt auf."
+    }
+  ]
 }
