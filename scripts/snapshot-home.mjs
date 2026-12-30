@@ -30,6 +30,9 @@ async function main() {
     console.error('[snapshot-home] Missing snapshot. Run: node scripts/snapshot-home.mjs --update');
     process.exit(1);
   }
+  // Dieselbe Normalisierung wie fuer die frisch gebaute Seite anwenden, damit
+  // CRLF-Checkouts auf Windows keinen kuenstlichen Unterschied erzeugen.
+  expected = normalize(expected);
   if (expected !== html) {
     const out = path.join(ROOT, 'tests/snapshots/home.actual.html');
     await fs.mkdir(path.dirname(out), { recursive: true });
