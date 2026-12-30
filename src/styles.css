@@ -292,7 +292,7 @@ h1 em{
 
 /* === Primary nav: pills, two dropdown panels, mobile sheet === */
 .primary-nav{display:flex !important;align-items:center;gap:10px;min-height:0;padding:0 !important;border-bottom:0;overflow:visible;white-space:normal}
-.nav-primary{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;min-width:0}
+.nav-primary{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-width:0;row-gap:4px}
 .mobile-nav-sheet{display:none}
 .nav-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--color-text-muted);font:inherit;font-size:.9rem;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .nav-pill:hover{background:var(--color-bg-muted);color:var(--color-text);text-decoration:none}
@@ -305,7 +305,7 @@ h1 em{
 .nav-menu-btn[aria-expanded="true"] .nav-caret{transform:rotate(180deg)}
 
 /* Zwei kompakte Aufklappfelder direkt unter ihren Kn├Âpfen */
-.nav-dropdown{position:relative;display:inline-flex;min-width:0}
+.nav-dropdown{position:relative;display:inline-flex;min-width:max-content;flex:0 0 auto}
 .nav-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:1300;width:min(360px, calc(100vw - 32px));max-height:min(70vh, 560px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);box-shadow:var(--shadow-md, 0 8px 24px rgba(20,23,31,.14))}
 .nav-panel[hidden]{display:none !important}
 .nav-panel-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -472,6 +472,8 @@ h1 em{
 .text-size-slider::-moz-range-thumb{width:var(--thumb-size);height:var(--thumb-size);border-radius:50%;background:var(--color-primary);border:3px solid var(--color-surface);box-shadow:0 1px 4px rgba(20,23,31,.25)}
 .text-size-ticks{position:relative;display:block;height:1.2em;margin:0 calc(var(--thumb-size) / 2);color:var(--color-text-muted);font-size:.68rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow:visible;max-width:100%}
 .text-size-ticks span{position:absolute;top:0;left:0;transform:translateX(-50%);white-space:nowrap}
+.text-size-ticks span:first-child{transform:translateX(0)}
+.text-size-ticks span:last-child{transform:translateX(-100%)}
 @media (max-width:420px){
   .text-size-ticks span:nth-child(3){display:none}
 }
@@ -852,7 +854,8 @@ img,svg{border-radius:0}
 .party-card{display:flex;flex-direction:column;min-width:0;min-height:100%;padding:18px;border:1px solid var(--color-line);border-radius:16px;background:var(--color-surface);text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
 .party-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);border-color:color-mix(in srgb, var(--color-primary) 28%, var(--color-line));text-decoration:none}
 .party-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
-.party-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.party-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;min-width:0}
+.party-card-top > .party-logo{flex-shrink:1;min-width:0}
 /* Logo-Kachel: bewusst immer hell, damit auch Logos mit dunkler Schrift
    in allen Themes lesbar bleiben. H├Âhe fest, Breite folgt dem Logo-Seitenverh├ñltnis. */
 .party-logo{--logo-height:56px;--logo-pad:8px;--logo-max:160px;height:var(--logo-height);min-width:var(--logo-height);max-width:var(--logo-max);border-radius:14px;border:1px solid rgba(20,23,31,.18);background:#FCFCFA;box-shadow:0 1px 2px rgba(20,23,31,.10);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;padding:var(--logo-pad);box-sizing:border-box}
@@ -871,7 +874,7 @@ img,svg{border-radius:0}
 .party-card-chips .badge{font-size:.72rem;padding:4px 8px}
 .party-card-result{margin:12px 0 0 0;font-size:.88rem;color:var(--color-ink);margin-top:auto;padding-top:12px}
 .party-card-result .muted{color:var(--color-muted);font-weight:400}
-.party-card-arrow{color:var(--color-muted);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px}
+.party-card-arrow{color:var(--color-muted);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;flex:0 0 28px}
 .party-card:hover .party-card-arrow{color:var(--color-primary);background:var(--color-primary-soft)}
 @media (max-width: 1100px){.party-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width: 760px){
