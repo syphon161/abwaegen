@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T20:02:15.073Z",
+    "updatedAt": "2026-12-30T23:02:11.518Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -132,12 +132,12 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-30T20:02:14.614Z",
+      "generatedAt": "2026-12-30T23:02:10.321Z",
       "sentences": [
         "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
         "Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen.",
-        "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
-        "Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
+        "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab.",
+        "Die Bundesregierung macht keine Angaben zum Personal für die Bundeswehr-Logistik."
       ],
       "dropped": [
         {
@@ -145,11 +145,28 @@
           "reason": "Name/Begriff nicht in den Quellen: Baden"
         },
         {
-          "sentence": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
-          "reason": "Dopplung"
+          "sentence": "Die Bundesregierung sieht bei großen Stromerzeugern ein Potenzial zur Ausnutzung der Marktmacht zu bestimmten Zeiten.",
+          "reason": "Name/Begriff nicht in den Quellen: Potenzial"
         }
       ],
-      "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten. Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
+      "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten. Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen. Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Bundesregierung macht keine Angaben zum Personal für die Bundeswehr-Logistik."
+    },
+    "2026-12-31": {
+      "date": "2026-12-31",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-30T23:02:11.504Z",
+      "sentences": [
+        "Ein Bündnis linker Gruppen ruft zum Protest auf Silvester in Hamburg auf.",
+        "Ein Teil der Initiative „Gen Z regelt“ stellt sich gegen diese Demo.",
+        "KI-Agenten übernehmen Aufgaben in der Wirtschaft des Jahres 2026.",
+        "Kriege erschüttern die Weltwirtschaft dieses Jahr.",
+        "Gewissheiten kippen im Jahr 2026 sehr schnell."
+      ],
+      "dropped": [],
+      "text": "Ein Bündnis linker Gruppen ruft zum Protest auf Silvester in Hamburg auf. Ein Teil der Initiative „Gen Z regelt“ stellt sich gegen diese Demo. KI-Agenten übernehmen Aufgaben in der Wirtschaft des Jahres 2026. Kriege erschüttern die Weltwirtschaft dieses Jahr. Gewissheiten kippen im Jahr 2026 sehr schnell."
     }
   }
 }
