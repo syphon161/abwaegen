@@ -12,7 +12,7 @@
  * - ARGUMENT_CHECK_ENABLED: "1" to enable /api/argument-check (default: off)
  */
 
-import { FEEDS, fetchFeed, summarizeItem, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
+import { FEEDS, fetchFeed, summarizeItem, dedupeFeedItems, rankEntries, isSelectableEntry, limitEntriesPerDay, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
 import { isBriefUpdateSlot, berlinClock } from './lib/brief-schedule.mjs';
 import { sanitizeInput, detectAbuse, findRelevantSources, buildPrompt, postValidateAnswer, refusalForAbuse, MAX_INPUT } from './lib/argument-check.mjs';
 import argumentTopicsData from './data/argument-themen.json';
@@ -183,29 +183,36 @@ async function runBriefPipelineWithAI(env) {
 
   let auto = [];
   let rejected = 0;
+
+  // Zentrale Auswahl: alle Feeds zusammenführen, Duplikate entfernen,
+  // Routine-/Nicht-politische Einträge herausfiltern, nach Relevanz sortieren
+  // und pro Tag begrenzen – dann KI-Aufrufe nur für die gewählten Einträge.
+  const rawItems = [];
   for (const feed of FEEDS) {
     try {
       const { items } = await fetchFeed(feed);
       for (const item of items) {
         if (!item.link || !item.title) continue;
-        const result = await summarizeItem(item, feed, env);
-        if (result.ok) auto.push(result.entry);
-        else rejected++;
+        rawItems.push({ ...item, feed });
       }
     } catch (e) {
       console.warn('[brief-ai] feed failed', feed.url, e?.message || e);
     }
   }
 
-  const seen = new Set();
-  auto = auto.filter((e) => {
-    const key = e.sources?.[0]?.url || e.id;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  const unique = dedupeFeedItems(rawItems).filter((it) => isSelectableEntry(it));
+  const ranked = rankEntries(unique);
+  const maxItems = Number(env.BRIEF_MAX_ITEMS || 64);
+  const maxPerDay = Number(env.BRIEF_MAX_PER_DAY || 8);
+  const selected = limitEntriesPerDay(ranked, maxPerDay).slice(0, maxItems);
+
+  for (const item of selected) {
+    const result = await summarizeItem(item, item.feed, env);
+    if (result.ok) auto.push(result.entry);
+    else rejected++;
+  }
+
   auto.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
-  auto = auto.slice(0, 24);
   const merged = [...auto, ...manual].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const json = JSON.stringify(merged, null, 2) + '\n';
 

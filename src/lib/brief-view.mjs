@@ -17,12 +17,13 @@ export { relevanceScore, rankEntries, isAppointmentEntry, isRoutineEntry, isSele
 export const BRIEF_GROUPS = [
   { id: 'bundestag', label: 'Bundestag' },
   { id: 'regierung', label: 'Regierung' },
+  { id: 'bundesrat', label: 'Bundesrat' },
   { id: 'weitere', label: 'Weitere' },
 ];
 
 export const BRIEF_MIN_ENTRIES = 8;
 export const BRIEF_MAX_ENTRIES = 15;
-const BRIEF_GROUP_CAPS = { bundestag: 6, regierung: 5, weitere: 6 };
+const BRIEF_GROUP_CAPS = { bundestag: 6, regierung: 5, bundesrat: 4, weitere: 6 };
 
 function splitSentences(text) {
   const safe = String(text || '')
@@ -38,11 +39,17 @@ function splitSentences(text) {
     .filter(Boolean);
 }
 
-// Zuordnung nur über die Quelle, nicht über Parteien oder politische Linie.
+// Zuordnung über die Quelle (Institutions-Tags oder feed.institution), nicht
+// über Parteien oder politische Linie.
 export function institutionGroup(entry = {}) {
   const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
   if (tags.includes('bundestag')) return 'bundestag';
   if (tags.includes('bundesregierung')) return 'regierung';
+  if (tags.includes('bundesrat')) return 'bundesrat';
+  const institution = String(entry.feed?.institution || '').toLowerCase();
+  if (institution === 'bundestag') return 'bundestag';
+  if (institution === 'bundesregierung') return 'regierung';
+  if (institution === 'bundesrat') return 'bundesrat';
   return 'weitere';
 }
 
@@ -52,14 +59,21 @@ export function isRelevantEntry(entry = {}) {
   return isPoliticalEntry(entry);
 }
 
-// 8–15 Meldungen: Routine/Termine raus, nach Relevanz, je Gruppe gedeckelt.
+// 8–15 Meldungen: Routine/Termine raus, nach Relevanz, global bis zum
+// Höchstbegrenzung max, aber mit je Gruppe gedeckelten Caps.
 export function selectBriefEntries(items, { caps = BRIEF_GROUP_CAPS, max = BRIEF_MAX_ENTRIES } = {}) {
   const candidates = (items || []).filter((e) => e && isSelectableEntry(e) && isRelevantEntry(e));
-  const byGroup = new Map(BRIEF_GROUPS.map((g) => [g.id, []]));
-  for (const e of rankEntries(candidates)) byGroup.get(institutionGroup(e)).push(e);
+  const ranked = rankEntries(candidates);
   const picked = [];
-  for (const g of BRIEF_GROUPS) picked.push(...byGroup.get(g.id).slice(0, caps[g.id] ?? max));
-  return rankEntries(picked).slice(0, max);
+  const counts = new Map(BRIEF_GROUPS.map((g) => [g.id, 0]));
+  for (const e of ranked) {
+    if (picked.length >= max) break;
+    const g = institutionGroup(e);
+    if ((counts.get(g) || 0) >= (caps[g] ?? max)) continue;
+    picked.push(e);
+    counts.set(g, (counts.get(g) || 0) + 1);
+  }
+  return picked;
 }
 
 // Globale Top-Meldung oben anzeigen: unabhängig von der Quellgruppe zuerst,
@@ -160,7 +174,7 @@ export function briefSummary(entry = {}) {
   for (const raw of [entry.what, entry.summary]) {
     let text = clean(raw);
     if (!text) continue;
-    if (titleLower && text.toLowerCase() === titleLower) continue;
+    if (titleLower && normalizeTitle(text) === normalizeTitle(title)) continue;
     if (titleLower && text.toLowerCase().startsWith(titleLower)) {
       text = text.slice(title.length).replace(/^[\s.!?:–—-]+/, '').trim();
       if (!text) continue;

@@ -47,7 +47,7 @@ const fmtShort = (d) => {
 };
 const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
 ---
-<Base title="Der Brief - Abwägen" description="Der Brief: die wichtigsten Meldungen des Tages, gegliedert nach Bundestag, Regierung und weiteren Quellen, jeweils mit Quellenlink." active="brief">
+<Base title="Der Brief - Abwägen" description="Der Brief: die wichtigsten Meldungen des Tages, gegliedert nach Bundestag, Regierung, Bundesrat und weiteren Quellen, jeweils mit Quellenlink." active="brief">
   <section class="page-hero brief-hero">
     <h1>Der Brief</h1>
     {latestDate && <p class="brief-date">{fmtLong(latestDate)}</p>}

@@ -100,11 +100,21 @@ import {
 
   briefCategoryLabel,
 
+  institutionGroup,
+
   selectBriefEntries,
 
   splitBriefLead,
 
 } from '../src/lib/brief-view.mjs';
+
+import {
+  filterFreshItems,
+  findPreviousEntry,
+  isAiEntry,
+  previousSummaryStillValid,
+  reusePreviousSummary,
+} from './fetch-brief.mjs';
 
 
 
@@ -835,6 +845,13 @@ eq('briefSummary: Titelpräfix wird entfernt', briefSummary({ title: 'Nur Titel'
 
 eq('briefSummary: title-only ergibt leeren String', briefSummary({ title: 'Nur Titel', summary: 'Nur Titel', what: 'Nur Titel' }), '');
 
+eq('briefSummary: Datumspräfix in summary wird entfernt', briefSummary({ title: 'Bundestag bringt Gesetz zu', summary: '18.12.2026 | Bundestag bringt Gesetz zu' }), '');
+
+ok('institutionGroup: Bundestag erkannt', institutionGroup({ tags: ['Bundestag'] }) === 'bundestag');
+ok('institutionGroup: Bundesregierung erkannt', institutionGroup({ tags: ['Bundesregierung'] }) === 'regierung');
+ok('institutionGroup: Bundesrat erkannt', institutionGroup({ tags: ['Bundesrat'] }) === 'bundesrat');
+ok('institutionGroup: feed.institution erkannt', institutionGroup({ feed: { institution: 'bundesrat' } }) === 'bundesrat');
+
 
 
 const teaserSource = { title: 'Titel', summary: 'Erster Satz. Zweiter Satz. Dritter Satz.' };
@@ -853,6 +870,15 @@ const leadCandidates = [
   { id: 'bt', title: 'Kleine Anfrage aus dem Bundestag', summary: 'Die Fraktion fragt nach Mitteln.', category: 'kleine-anfrage', date: '2026-12-27', tags: ['Bundestag'], sources: [{ label: 'BT', url: 'https://example.org/bt', date: '2026-12-27' }] },
   { id: 'top', title: 'Serbien wählt ein neues Staatsoberhaupt', summary: 'In Serbien findet eine Präsidentschaftswahl statt.', category: 'meldung', date: '2026-12-27', tags: ['tagesschau'], sources: [{ label: 'Tagesschau', url: 'https://example.org/top', date: '2026-12-27' }] },
 ];
+const groupCapItems = [
+  ...Array.from({ length: 8 }, (_, i) => ({ id: `bt${i}`, title: `Bundestag beschließt Gesetz ${i}`, category: 'gesetz', tags: ['Bundestag'], date: '2026-12-30' })),
+  ...Array.from({ length: 4 }, (_, i) => ({ id: `r${i}`, title: `Regierung beschließt Gesetz ${i}`, category: 'gesetz', tags: ['Bundesregierung'], date: '2026-12-30' })),
+];
+const cappedByGlobalMax = selectBriefEntries(groupCapItems, { max: 10 });
+ok('selectBriefEntries: globales max 10 erreicht', cappedByGlobalMax.length, 10);
+ok('selectBriefEntries: Bundestag-Cap 6 eingehalten', cappedByGlobalMax.filter((e) => institutionGroup(e) === 'bundestag').length <= 6);
+ok('selectBriefEntries: Regierung bis Cap sinnvoll begrenzt', cappedByGlobalMax.filter((e) => institutionGroup(e) === 'regierung').length <= 5);
+
 const leadSplit = splitBriefLead(selectBriefEntries(leadCandidates));
 eq('splitBriefLead: globale Top-Meldung zuerst', leadSplit.lead?.id, 'top');
 ok('splitBriefLead: Top-Meldung nicht zusätzlich in den Gruppen', leadSplit.rest.every((entry) => entry.id !== 'top'));
@@ -1066,6 +1092,30 @@ const summarizedWithPrefix = await summarizeItem(
   {}
 );
 eq('summarizeItem: Datumspräfix wird aus dem Anzeigetitel entfernt', summarizedWithPrefix.entry.title, 'Führerscheinreform: Bundesrat stimmt zu');
+
+// --- Fetch-Pipeline: globale Altersgrenze und KI-Wiederverwendung ----
+
+const freshnessItems = [
+  { date: '2026-12-20', title: 'Alt', link: 'https://example.org/alt' },
+  { date: '2026-12-30', title: 'Neu', link: 'https://example.org/neu' },
+];
+const freshCut = filterFreshItems(freshnessItems, 7, '2026-12-30');
+eq('filterFreshItems: globale Altersgrenze (Referenzdatum)', freshCut.length, 1);
+ok('filterFreshItems: globale Altersgrenze (Referenzdatum): neuer Eintrag bleibt', freshCut.some((i) => i.date === '2026-12-30'));
+
+const reuseItem = { title: 'Bundestag beschließt Haushalt', link: 'https://example.org/a', description: 'Der Bundestag hat den Haushalt beschlossen.' };
+const prevAi = { id: 'a', title: reuseItem.title, summary: 'Der Bundestag hat den Haushalt beschlossen.', aiMode: 'workers-ai-rest', aiDraft: true, status: 'KI-Entwurf (quellenbasiert)', sources: [{ url: reuseItem.link, label: 'BT' }], tags: ['KI-Entwurf'] };
+const prevMap = new Map();
+prevMap.set(canonicalUrl(reuseItem.link), prevAi);
+prevMap.set(normalizeTitle(cleanEntryTitle(reuseItem.title)), prevAi);
+ok('findPreviousEntry: findet vorherige KI-Eintrag', findPreviousEntry({ sources: [{ url: reuseItem.link }], title: reuseItem.title }, prevMap) === prevAi);
+ok('isAiEntry: erkennt KI-Entwurf', isAiEntry(prevAi) && !isAiEntry({ title: 'x' }));
+ok('previousSummaryStillValid: gültige KI-Zusammenfassung wird akzeptiert', previousSummaryStillValid(reuseItem, prevAi));
+const invalidPrev = { ...prevAi, summary: 'Der Bundestag hat den Haushalt beschlossen. Erfundene 99 Milliarden.' };
+ok('previousSummaryStillValid: erfundene Zahl verwirft Wiederverwendung', !previousSummaryStillValid(reuseItem, invalidPrev));
+const baseReuseEntry = { id: 'new', title: reuseItem.title, summary: reuseItem.title, status: 'Ohne KI – nur Titel', sources: [{ url: reuseItem.link, label: 'BT' }], tags: ['Automatisch'] };
+const reusedEntry = reusePreviousSummary(baseReuseEntry, prevMap, { requireAi: true, item: reuseItem });
+ok('reusePreviousSummary: gültige KI-Zusammenfassung wird übernommen', reusedEntry.summary === prevAi.summary && reusedEntry.aiDraft === true);
 
 if (failed) {
 
