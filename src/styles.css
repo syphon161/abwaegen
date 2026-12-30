@@ -10,22 +10,43 @@
   .nav a, .tab-item, .lang-menu a, .footer a { display: inline-flex; align-items: center; }
 }
 
-/* Lange W├Ârter und Komposita in Textbereichen sauber umbrechen */
-@media (hover: hover) {
-  .content *,
-  .prose *,
-  .brief *,
-  .card *,
-  .brief-day-card *,
-  .brief-month *,
-  .brief-month-title,
-  .brief-day-grid *,
-  .brief-cat-badge,
-  .brief-cat-icon {
-    word-break: break-word;
-    overflow-wrap: break-word;
-  }
+/* Lange Wörter und Komposita in Textbereichen sauber umbrechen */
+.content *,
+.prose *,
+.brief *,
+.card *,
+.brief-day-card *,
+.brief-month *,
+.brief-month-title *,
+.brief-day-grid *,
+.brief-cat-badge,
+.brief-cat-icon,
+.area-card *,
+.hero-brief *,
+.faq-a *,
+.notfound-card *,
+.metric-card *,
+.stale-notice *,
+.source-list *,
+.page-hero *,
+.home-hero *,
+.site-footer *,
+.modules-section *,
+.proof *,
+.honesty *,
+.notfound *,
+.teaser-strip *,
+.how-it-works *,
+.manifesto *,
+.hero-side-card *,
+.module-row *,
+.process-step *,
+.teaser-card *,
+.faq-item * {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
+
 
 .party-dot{display:inline-block;width:10px;height:10px;border-radius:999px;background:var(--party-color,#6b7280);margin-right:8px;vertical-align:middle;flex:none;border:1px solid var(--party-outline,color-mix(in srgb,var(--color-text) 18%,transparent))}
 .result-bar-label{display:inline-flex;align-items:center;gap:0}
