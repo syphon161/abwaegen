@@ -18,11 +18,19 @@ import {
   limitEntriesPerDay,
   selectDiverseDayItems,
   buildDailySummaryPrompt,
+  buildDailySummaryRepairPrompt,
   finalizeDailySummary,
+  extendDailySummary,
+  summaryIsGrounded,
+  hasCopiedSpan,
+  cleanEntryTitle,
   summaryDatesFor,
   extractAiText,
   AI_MODEL,
   AI_REQUEST_OPTIONS,
+  DAILY_SUMMARY_SENTENCES,
+  BRIEF_SUMMARY_MAX_SENTENCES,
+  BRIEF_SUMMARY_MAX_CHARS,
   BRIEF_SUMMARY_MAX_TOKENS,
   SYSTEM_PROMPT,
   berlinToday,
@@ -150,11 +158,12 @@ async function runWorkersAiRest(system, user, { maxTokens = BRIEF_SUMMARY_MAX_TO
 
 async function summarizeWithRestFallback(item, feed, env = process.env) {
   if (!hasWorkersAiRest(env)) return summarizeItem(item, feed, {});
-  const sourceText = `${item.title || ''}. ${item.description || ''}`.replace(/\s+/g, ' ').trim();
+  const title = cleanEntryTitle(item.title || '');
+  const sourceText = `${title}. ${item.description || ''}`.replace(/\s+/g, ' ').trim();
   try {
     const rest = await runWorkersAiRest(
       SYSTEM_PROMPT,
-      `Titel: ${item.title}\nQuelltext: ${sourceText}`,
+      `Titel: ${title}\nQuelltext: ${sourceText}`,
       { maxTokens: BRIEF_SUMMARY_MAX_TOKENS, temperature: 0.1 },
       env
     );
@@ -175,32 +184,82 @@ async function generateDailySummaryRest(items, env = process.env) {
     return finalizeDailySummary('', items);
   }
   const { system, user } = buildDailySummaryPrompt(items);
+  let summary;
   try {
     const text = await runWorkersAiRest(system, user, { maxTokens: 480, temperature: 0.1 }, env);
-    const summary = finalizeDailySummary(text, items);
-    for (const d of summary.dropped || []) {
-      console.warn(`[fetch-brief] Tageszusammenfassung ${date}: Satz verworfen (${d.reason}): ${d.sentence}`);
-    }
-    if (!summary.ai) {
-      warnAiFailure(`Tageszusammenfassung ${date}: KI-Antwort enthielt keinen gültigen Satz (Modell ${AI_MODEL}).`);
-    }
-    return summary;
+    summary = finalizeDailySummary(text, items);
   } catch (e) {
     warnAiFailure(`Tageszusammenfassung ${date} fehlgeschlagen: ${e?.message || e}`);
     return finalizeDailySummary('', items);
   }
+
+  // Wenn die strenge Prüfung Sätze verworfen hat, einmal gezielt die noch
+  // fehlenden Sätze nachfordern; bereits akzeptierte Sätze bleiben erhalten.
+  const initialSentences = Array.isArray(summary.sentences) ? summary.sentences.length : 0;
+  if (initialSentences < DAILY_SUMMARY_SENTENCES) {
+    const missing = DAILY_SUMMARY_SENTENCES - initialSentences;
+    const repairPrompt = buildDailySummaryRepairPrompt(items, {
+      kept: summary.sentences || [],
+      dropped: summary.dropped || [],
+      missing,
+    });
+    try {
+      const repairText = await runWorkersAiRest(repairPrompt.system, repairPrompt.user, { maxTokens: 480, temperature: 0.1 }, env);
+      summary = extendDailySummary(summary, repairText, items);
+    } catch (e) {
+      warnAiFailure(`Tageszusammenfassung ${date}: Nacharbeit fehlgeschlagen: ${e?.message || e}`);
+    }
+  }
+
+  for (const d of summary.dropped || []) {
+    console.warn(`[fetch-brief] Tageszusammenfassung ${date}: Satz verworfen (${d.reason}): ${d.sentence}`);
+  }
+  if (!summary.ai) {
+    warnAiFailure(`Tageszusammenfassung ${date}: KI-Antwort enthielt keinen gültigen Satz (Modell ${AI_MODEL}).`);
+  } else if ((summary.sentences || []).length < DAILY_SUMMARY_SENTENCES) {
+    console.warn(`[fetch-brief] Tageszusammenfassung ${date}: nur ${summary.sentences.length}/${DAILY_SUMMARY_SENTENCES} belegte Sätze nach Prüfung und Nacharbeit.`);
+  }
+  return summary;
 }
 
 // Ohne Workers-AI-Zugang vorhandene Kurzfassungen derselben Meldung behalten,
 // statt sie bei einer Neuerzeugung durch bloße Titel zu ersetzen.
-function reusePreviousSummary(entry, previousByKey) {
+export function findPreviousEntry(entry, previousByKey) {
+  if (!entry || !previousByKey) return null;
+  const urlKey = canonicalUrl(entry.link || entry.sources?.[0]?.url || '');
+  const titleKey = normalizeTitle(cleanEntryTitle(entry.title || ''));
+  return (urlKey && previousByKey.get(urlKey)) || (titleKey && previousByKey.get(titleKey)) || null;
+}
+
+export function isAiEntry(entry) {
+  return !!entry && (entry.aiDraft === true || /^workers-ai/.test(String(entry.aiMode || '')));
+}
+
+// Prüft, dass eine zuvor gespeicherte KI-Zusammenfassung für die aktuelle
+// Meldung (Titel, Beschreibung, Quellen) weiterhin gültig ist.
+export function previousSummaryStillValid(item, prev) {
+  if (!item || !prev) return false;
+  const title = cleanEntryTitle(item.title || '');
+  const summary = String(prev.summary || '').trim();
+  if (!summary || normalizeTitle(summary) === normalizeTitle(title)) return false;
+  if (summary.length > BRIEF_SUMMARY_MAX_CHARS) return false;
+  const sentenceCount = summary.split(/(?<=[.!?])\s+/).filter(Boolean).length;
+  if (sentenceCount > BRIEF_SUMMARY_MAX_SENTENCES) return false;
+  const sourceText = `${title}. ${item.description || ''}`.replace(/\s+/g, ' ').trim();
+  if (!sourceText) return false;
+  if (!summaryIsGrounded(summary, sourceText).ok) return false;
+  if (hasCopiedSpan(summary, sourceText)) return false;
+  return true;
+}
+
+export function reusePreviousSummary(entry, previousByKey, { requireAi = false, item = null } = {}) {
   if (!entry || entry.aiDraft) return entry;
-  const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
-  const titleKey = normalizeTitle(entry.title);
-  const prev = (urlKey && previousByKey.get(urlKey)) || (titleKey && previousByKey.get(titleKey));
+  const prev = findPreviousEntry(entry, previousByKey);
   if (!prev) return entry;
   const summary = String(prev.summary || '').trim();
-  if (!summary || normalizeTitle(summary) === normalizeTitle(entry.title)) return entry;
+  if (!summary || normalizeTitle(summary) === normalizeTitle(cleanEntryTitle(entry.title || ''))) return entry;
+  if (requireAi && !isAiEntry(prev)) return entry;
+  if (item && requireAi && !previousSummaryStillValid(item, prev)) return entry;
   const tags = new Set(entry.tags || []);
   for (const tag of prev.tags || []) if (tag === 'KI-Entwurf') tags.add(tag);
   return {
@@ -208,7 +267,7 @@ function reusePreviousSummary(entry, previousByKey) {
     summary,
     status: prev.status || entry.status,
     aiMode: prev.aiMode || entry.aiMode,
-    aiDraft: /^workers-ai/.test(String(prev.aiMode || '')),
+    aiDraft: isAiEntry(prev),
     tags: [...tags],
   };
 }
@@ -218,7 +277,7 @@ function previousSummaryMap(entries) {
   for (const entry of entries || []) {
     if (!entry || !entry.summary) continue;
     const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
-    const titleKey = normalizeTitle(entry.title);
+    const titleKey = normalizeTitle(cleanEntryTitle(entry.title || ''));
     if (urlKey && !map.has(urlKey)) map.set(urlKey, entry);
     if (titleKey && !map.has(titleKey)) map.set(titleKey, entry);
   }
@@ -227,6 +286,8 @@ function previousSummaryMap(entries) {
 
 function normalizeExistingEntry(e) {
   const out = { ...e };
+  // Datumspräfixe im Titel gehören nicht in den Anzeigetitel.
+  out.title = cleanEntryTitle(out.title || '');
   const aiUsed = /^workers-ai/.test(String(out.aiMode || ''));
   out.aiDraft = !!aiUsed;
   if (!aiUsed) {
@@ -276,9 +337,12 @@ function latestDateOf(items) {
   return dates[dates.length - 1] || berlinToday();
 }
 
-function filterFreshItems(items, maxAgeDays = MAX_AGE_DAYS) {
+export function filterFreshItems(items, maxAgeDays = MAX_AGE_DAYS, referenceDate = '') {
   if (!items.length) return items;
-  const latest = latestDateOf(items);
+  // Globale Altersgrenze: Bezug ist der übergeordnete ReferenzDatum (default:
+  // heute), nicht der neueste Eintrag einzelner Feeds. So verfallen alte
+  // Einträge langsamer Feeds, die noch keine neuen Meldungen liefern.
+  const latest = referenceDate || latestDateOf(items) || berlinToday();
   const cutoff = new Date(`${latest}T00:00:00Z`);
   cutoff.setUTCDate(cutoff.getUTCDate() - Math.max(0, maxAgeDays));
   const cutoffIso = cutoff.toISOString().slice(0, 10);
@@ -288,7 +352,7 @@ function filterFreshItems(items, maxAgeDays = MAX_AGE_DAYS) {
   return kept;
 }
 
-export async function buildBrief({ env = process.env, existing = null } = {}) {
+export async function buildBrief({ env = process.env, existing = null, today = berlinToday() } = {}) {
   let previous = existing;
   if (!previous) {
     try { previous = JSON.parse(await fs.readFile(OUT_SRC, 'utf8')); } catch { previous = []; }
@@ -301,29 +365,33 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   const feedErrors = [];
   for (const feed of FEEDS) {
     try {
-      const { items } = await fetchFeed(feed);
+      const { items } = await fetchFeed(feed, { today });
       const sorted = items.slice()
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
         .slice(0, MAX_PER_FEED);
-      // Aktualität je Quelle: eine langsamere Quelle wird nicht durch eine schnellere verdrängt.
-      const fresh = filterFreshItems(sorted, MAX_AGE_DAYS);
-      for (const item of fresh) {
+      for (const item of sorted) {
         if (!item.link || !item.title) continue;
         rawItems.push({ ...item, feed });
       }
-      console.log(`[fetch-brief] ok ${feed.sourceLabel}: ${items.length} Einträge, ${fresh.length} übernommen`);
+      console.log(`[fetch-brief] ok ${feed.sourceLabel}: ${items.length} Einträge`);
     } catch (e) {
       feedErrors.push({ url: feed.url, error: e?.message || String(e) });
       console.error(`[fetch-brief] FEHLER ${feed.url}: ${e?.message || e}`);
     }
   }
-  if (!rawItems.length) {
-    console.warn(`[fetch-brief] Keine Meldungen aus ${FEEDS.length} Quellen erhalten (${feedErrors.length} Fehler) - bestehende Daten bleiben erhalten.`);
+  // Globale Altersgrenze statt relativer Filterung pro Feed: alte Einträge
+  // langsamer Quellen verfallen auch dann, wenn andere Feeds neue Meldungen liefern.
+  const freshRawItems = filterFreshItems(rawItems, MAX_AGE_DAYS, today);
+  if (!freshRawItems.length) {
+    const reason = rawItems.length
+      ? `alle ${rawItems.length} Einträge liegen älter als ${MAX_AGE_DAYS} Tage vor ${today}`
+      : 'keine';
+    console.warn(`[fetch-brief] ${reason} - bestehende Daten bleiben erhalten.`);
     return { merged: previousList.map(normalizeExistingEntry), autoCount: 0, manualCount: manual.length, rejected: 0, dailySummaries: [], feedErrors, noNewItems: true };
   }
 
   // Deduplizieren und Relevanz bewerten – erst danach KI einsetzen.
-  const unique = dedupeFeedItems(rawItems);
+  const unique = dedupeFeedItems(freshRawItems);
   const provisional = unique.map((it) => ({ ...it, category: classifyCategory(it.title, it.description || '') }));
   // Neueste Tage zuerst auswählen: Sonst verdrängen ältere, formal höher
   // bewertete Meldungen (z. B. Gesetze vom Vortag) die Meldungen des heutigen
@@ -344,10 +412,29 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   const summarized = [];
   let rejected = 0;
   for (const item of toSummarize) {
+    // Vor dem API-Aufruf: gültige KI-Zusammenfassung aus dem bisherigen
+    // Datenbestand wiederverwenden, statt sie erneut anzufordern.
+    const prev = findPreviousEntry(item, previousByKey);
+    const prevUsable = prev ? isAiEntry(prev) && previousSummaryStillValid(item, prev) : false;
+    if (prevUsable) {
+      const baseResult = await summarizeItem(item, item.feed, {});
+      if (baseResult.ok) {
+        const reused = reusePreviousSummary(baseResult.entry, previousByKey, { requireAi: true, item });
+        if (reused !== baseResult.entry) {
+          summarized.push(reused);
+          continue;
+        }
+      }
+    }
     const result = await summarizeWithRestFallback(item, item.feed, env);
     if (result.ok) {
       if (result.aiRejectReason) console.warn(`[fetch-brief] KI-Kurzfassung verworfen (${item.title}): ${result.aiRejectReason}`);
-      summarized.push(reusePreviousSummary(result.entry, previousByKey));
+      const prevForReuse = findPreviousEntry(result.entry, previousByKey);
+      const requireAiReuse = prevForReuse ? isAiEntry(prevForReuse) : false;
+      summarized.push(reusePreviousSummary(result.entry, previousByKey, {
+        requireAi: requireAiReuse,
+        item: requireAiReuse ? item : null,
+      }));
     } else {
       rejected++;
       console.warn(`[fetch-brief] Verworfen: ${item.title || item.link} (${result.reason})`);
