@@ -36,6 +36,7 @@
   /* Kompatibilität zu bestehendem CSS */
   --paper:var(--color-bg);
   --paper-2:var(--color-bg-muted);
+  --font-features: "kern" 1, "liga" 1, "calt" 1, "ss01" 1, "ss02" 1;
   --ink:var(--color-text);
   --muted:var(--color-text-muted);
   --rule:var(--color-border);
@@ -55,6 +56,7 @@
   --leading-tight:1.08;
   --leading-snug:1.35;
   --leading-relaxed:1.75;
+  --font-smoothing:antialiased;
 
   /* Abstände */
   --space-1:4px;
@@ -86,6 +88,19 @@
   --transition-base:.22s ease;
   --focus-ring:2px solid var(--color-focus);
   --focus-offset:3px;
+}
+
+/* Font rendering optimizations */
+html {
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Improve text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: always;
 }
 
 html{font-size:18px;}

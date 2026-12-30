@@ -91,7 +91,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
     <div class="hero-brief">
       <div class="hero-brief-head">
         <p class="kicker">Daily Brief</p>
-        <h1 class="hero-title" id="home-title">Der Brief.</h1>
+        <h1 class="hero-title" id="home-title" fetchpriority="high">Der Brief.</h1>
         <p class="dek">Was heute politisch wichtig ist – kurz eingeordnet und mit Quelle.</p>
         <p class="hero-brief-date">
           <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
@@ -121,7 +121,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
     </div>
 
     <div class="hero-side">
-      <a class="hero-side-card" href="/wahlkompass/">
+      <a class="hero-side-card" href="/wahlkompass/" fetchpriority="high">
         <span class="hero-side-icon"><Icon name="compass" size={22} /></span>
         <span class="hero-side-body">
           <span class="hero-side-kicker">Wahlkompass</span>
@@ -130,7 +130,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
         </span>
         <Icon name="arrow-right" size={18} class="hero-side-arrow" />
       </a>
-      <a class="hero-side-card" href="/swiper/">
+      <a class="hero-side-card" href="/swiper/" fetchpriority="medium">
         <span class="hero-side-icon"><Icon name="layers" size={22} /></span>
         <span class="hero-side-body">
           <span class="hero-side-kicker">Swiper</span>
@@ -156,7 +156,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
         <h3>Wahlen</h3>
         <p>Termine, Ergebnisse und amtliche Quellen auf einen Blick.</p>
         <div class="area-preview area-preview-map">
-          <svg viewBox={deMap.viewBox} role="img" aria-label="Vorschau: Deutschlandkarte, Farbe zeigt die Zeit bis zur nächsten Landtagswahl" preserveAspectRatio="xMidYMid meet">
+          <svg viewBox={deMap.viewBox} role="img" aria-label="Vorschau: Deutschlandkarte, Farbe zeigt die Zeit bis zur nächsten Landtagswahl" preserveAspectRatio="xMidYMid meet" loading="lazy" fetchpriority="high">
             {mapStates.map((s) => <path d={s.d} fill={s.color}><title>{s.name}</title></path>)}
           </svg>
           <span class="area-map-legend" aria-hidden="true">
@@ -175,7 +175,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
         <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
         <div class="area-preview area-preview-logos">
           <span class="area-logos" role="img" aria-label={`Vorschau: Logos von ${previewParties.length} Parteien, ${restPartyCount} weitere`}>
-            {previewParties.map((p) => <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" />)}
+            {previewParties.map((p) => <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />)}
             {restPartyCount > 0 ? <span class="area-logo-more">+{restPartyCount}</span> : null}
           </span>
           <span class="area-preview-note">{parties.length} Parteien im Überblick</span>

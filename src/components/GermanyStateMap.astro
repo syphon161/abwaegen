@@ -79,7 +79,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
     <div class="map-card card">
       <div class="map-frame" id="map-frame">
         <div class="map-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
-        <svg id="de-map" class="de-map" viewBox={viewBox} role="img" aria-labelledby="map-svg-title map-svg-desc" preserveAspectRatio="xMidYMid meet">
+        <svg id="de-map" class="de-map" viewBox={viewBox} role="img" aria-labelledby="map-svg-title map-svg-desc" preserveAspectRatio="xMidYMid meet" fetchpriority="high">
           <title id="map-svg-title">Deutschlandkarte: 16 Bundesländer</title>
           <desc id="map-svg-desc">Interaktive Karte der 16 Bundesländer. Farbe zeigt die stärkste Partei der letzten Landtagswahl oder der Bundestagswahl 2025. Klick oder Enter öffnet die Ergebnisse rechts.</desc>
           <rect x={viewBox.split(' ')[0]} y={viewBox.split(' ')[1]} width={viewBox.split(' ')[2]} height={viewBox.split(' ')[3]} class="map-bg" aria-hidden="true"></rect>
