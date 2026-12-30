@@ -11,33 +11,33 @@ const fmt = (n) => Number(n).toFixed(1);
   <section class="page-hero">
     <p class="kicker">Sources</p>
     <h1>Profili delle fonti e verifica.</h1>
-    <p class="dek">Which sources we use most often, how we rate them, and what that means.</p>
+    <p class="dek">Quali fonti usiamo più spesso, come le valutiamo e cosa significa.</p>
   </section>
 
   <section class="content">
     <div class="notice" style="max-width:920px;">
-      <strong>Rule:</strong> Sources with a score below <strong>3.5</strong> are not used as normal evidence. Exception only when a specific claim is supported by other solid sources - then a visible warning remains on the source.
+      <strong>Regola:</strong> Le fonti con punteggio inferiore a <strong>3,5</strong> non vengono usate come prova normale. Eccezione solo quando un'affermazione specifica è supportata da altre fonti solide; in tal caso resta un avviso visibile sulla fonte.
     </div>
 
     <div class="grid-2" style="margin-top:22px;">
       <div class="card">
-        <h2>Audit status</h2>
+        <h2>Stato della verifica</h2>
         <ul class="list-clean">
-          <li><strong>Profiled source domains (5+ uses):</strong> {frequent.length}</li>
-          <li><strong>Sources below 3.5:</strong> {below.length}</li>
-          <li><strong>Consequence:</strong> {below.length ? "Sources below 3.5 are kept only as self-position evidence with a warning; never as sole factual evidence." : "No source below 3.5 in normal evidence use."}</li>
-          <li><strong>No tabloid sources as evidence:</strong> yes (e.g. Bild excluded).</li>
+          <li><strong>Domini di fonti profilati (5+ utilizzi):</strong> {frequent.length}</li>
+          <li><strong>Fonti sotto 3,5:</strong> {below.length}</li>
+          <li><strong>Conseguenza:</strong> {below.length ? "Le fonti sotto 3,5 sono mantenute solo come prova della propria posizione con avviso; mai come unica prova fattuale." : "Nessuna fonte sotto 3,5 nell'uso normale come prova."}</li>
+          <li><strong>Nessuna fonte tabloid come prova:</strong> sì (ad es. Bild esclusa).</li>
         </ul>
       </div>
       <div class="card">
-        <h2>Rating (1-5)</h2>
+        <h2>Valutazione (1-5)</h2>
         <ul class="list-clean">
-          <li><strong>5.0-4.5:</strong> official/primary, highly reliable.</li>
-          <li><strong>4.4-3.8:</strong> reputable, but with framing/context limits (government/party/institute).</li>
-          <li><strong>3.5-3.8:</strong> usable with caution/context.</li>
-          <li><strong>&lt; 3.5:</strong> not normal evidence; only exception with corroboration + warning.</li>
+          <li><strong>5,0-4,5:</strong> ufficiale/primaria, molto affidabile.</li>
+          <li><strong>4,4-3,8:</strong> seria, ma con limiti di contesto/inquadramento (governo/partito/istituto).</li>
+          <li><strong>3,5-3,8:</strong> utilizzabile con cautela/contesto.</li>
+          <li><strong>&lt; 3,5:</strong> non è una prova normale; eccezione solo con conferma + avviso.</li>
         </ul>
-        <p class="small muted" style="margin-top:10px;">The score rates suitability as evidence in Abwägen (verifiability, primary nature, transparency of framing). A party website can be reliable for <em>its own positions</em>, but not a neutral factual source.</p>
+        <p class="small muted" style="margin-top:10px;">Il punteggio valuta l'idoneità come prova nel contesto di Abwägen (verificabilità, carattere primario, trasparenza dell'inquadramento). Il sito di un partito può essere affidabile per <em>le proprie posizioni</em>, ma non come fonte fattuale neutrale.</p>
       </div>
     </div>
 
@@ -46,25 +46,25 @@ const fmt = (n) => Number(n).toFixed(1);
         <article class="card" id={p.domain.replace(/[^a-z0-9]/g,'-')}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class={`badge ${p.score < 3.5 ? 'warn' : 'ok'}`}>Score {fmt(p.score)} / 5</span>
-            <span class="badge">{p.uses}× used</span>
+            <span class="badge">{p.uses}× usato</span>
             <span class="badge">{p.status}</span>
           </div>
           <h2>{p.name}</h2>
-          <p class="small muted"><strong>Domain:</strong> {p.domain} · <strong>Operator/context:</strong> {p.operator} · <strong>Type:</strong> {p.type}</p>
+          <p class="small muted"><strong>Dominio:</strong> {p.domain} · <strong>Gestore/contesto:</strong> {p.operator} · <strong>Tipo:</strong> {p.type}</p>
           <dl class="kv" style="margin-top:14px;">
-            <dt>Assessment</dt><dd>{p.reason}</dd>
-            <dt>Limits / note</dt><dd>{p.limits}</dd>
-            <dt>Evidence/links</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
+            <dt>Valutazione</dt><dd>{p.reason}</dd>
+            <dt>Limiti / nota</dt><dd>{p.limits}</dd>
+            <dt>Prove/link</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
           </dl>
-          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Below 3.5: This source is not used as normal factual evidence. If it appears, only as self-position evidence and with a visible warning.</p>}
+          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Sotto 3,5: questa fonte non viene usata come prova fattuale normale. Se compare, solo come prova della propria posizione e con un avviso visibile.</p>}
         </article>
       ))}
     </div>
 
     <div class="notice" style="margin-top:18px;max-width:920px;">
-      <strong>Nota sulle fonti:</strong> Abwägen links to and cites external sources for information. Despite careful selection and sample checks, we cannot independently confirm every external source in full, at all times, or in every detail. Linked content may change; the original source is authoritative. A link does not imply endorsement of all content or views on the linked site.
-      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ verificato</span> = reviewed and mapped in the Abwägen process. <span class="badge warn">Basato su fonti</span> = based on a primary source but not yet fully editorially reviewed. Please report issues via <a class="inline" href="/it/corrections/">Corrections</a>.</p>
+      <strong>Nota sulle fonti:</strong> Abwägen rimanda a fonti esterne e le cita a scopo informativo. Nonostante una selezione attenta e controlli a campione, non possiamo confermare in modo indipendente ogni fonte esterna in ogni momento, in modo completo o in ogni dettaglio. Il contenuto collegato può cambiare; fa fede la fonte originale. Un link non implica approvazione di tutti i contenuti o di tutte le posizioni del sito collegato.
+      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ verificato</span> = esaminata e collegata a un'affermazione nel processo di Abwägen. <span class="badge warn">Basato su fonti</span> = basata su una fonte primaria, ma non ancora completamente verificata dal punto di vista redazionale. Segnala errori tramite <a class="inline" href="/it/corrections/">Correzioni</a>.</p>
     </div>
-    <p class="footer-note">Profiles cover sources used 5+ times in the current data set. Full link list: <a href="/it/sources/">Sources</a>. Excluded sources: <a href="/it/source-blacklist/">Lista nera delle fonti</a>.</p>
+    <p class="footer-note">Profili per le fonti usate 5 o più volte nel set di dati attuale. Elenco completo dei link: <a href="/it/sources/">Fonti</a>. Fonti escluse: <a href="/it/source-blacklist/">Lista nera delle fonti</a>.</p>
   </section>
 </Base>

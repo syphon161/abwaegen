@@ -47,7 +47,7 @@
   --ok:var(--color-ok);
 
   /* Aliase für ältere Komponenten (waren nie definiert und fielen auf
-     Vererbung/currentColor zurück – dadurch z. B. harte Rahmen und
+     Vererbung/currentColor zurück. Dadurch entstehen sonst z. B. harte Rahmen und
      ungemutete Fließtexte). */
   --color-ink:var(--color-text);
   --color-ink-soft:var(--color-text-soft);

@@ -22,7 +22,7 @@ export const CRITERION_SOURCE = {
 };
 
 export const FINANCING_SOURCE = {
-  label: 'Deutscher Bundestag – Festsetzung der staatlichen Mittel für 2025 (PDF)',
+  label: 'Deutscher Bundestag: Festsetzung der staatlichen Mittel für 2025 (PDF)',
   url: 'https://www.bundestag.de/resource/blob/1149698/finanz_25.pdf',
   date: '2026-12-23',
 };

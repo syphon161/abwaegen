@@ -36,7 +36,7 @@ ok('loadFlat: alle Einträge haben gültiges Datum', flat.every((e) => /^\d{4}-\
 
 const archive = loadExistingDayFiles();
 ok('loadExistingDayFiles: Tagesdateien gelesen', archive.items.length > 0);
-ok('loadExistingDayFiles: Titel ohne Datumspräfix', archive.items.every((e) => !/^\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]/.test(String(e.title || ''))));
+ok('loadExistingDayFiles: Titel ohne Datumspräfix', archive.items.every((e) => !/^\d{1,2}\.\d{1,2}\.\d{4}\s*[|\u2013-]/.test(String(e.title || ''))));
 
 // --- Index: keine summary pro Tageseintrag -----------------------------------
 

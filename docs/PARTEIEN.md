@@ -13,7 +13,7 @@ Rechtsquelle: [§ 18 PartG](https://www.gesetze-im-internet.de/partg/__18.html) 
 
 Für die Prüfung wurden die amtlichen Ergebnisse der [Bundestagswahl 2025](https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html), der [Europawahl 2024](https://www.bundeswahlleiterin.de/europawahlen/2024/ergebnisse/bund-99.html) und die im Repo hinterlegten letzten Landtagswahlergebnisse (`src/data/landtagswahlen.json`, Quellen je Zeile) herangezogen. Zusätzlich wurde die [Festsetzung der staatlichen Mittel für das Jahr 2025](https://www.bundestag.de/resource/blob/1149698/finanz_25.pdf) des Deutschen Bundestags (Stichtag 31.12.2025) geprüft.
 
-**Grenzen der Prüfung:** Die amtliche Festsetzung ist ein Jahresstand (2025). Mandatswechsel, Parteifusionen oder Abspaltungen nach diesem Stichtag – etwa in Bremen – können den Anspruch verändern. Die nächste Festsetzung (für 2026) wird erst 2027 veröffentlicht. Die Übersicht wird bei Vorliegen neuer amtlicher Daten nachgeführt.
+**Grenzen der Prüfung:** Die amtliche Festsetzung ist ein Jahresstand (2025). Mandatswechsel, Parteifusionen oder Abspaltungen nach diesem Stichtag (etwa in Bremen) können den Anspruch verändern. Die nächste Festsetzung (für 2026) wird erst 2027 veröffentlicht. Die Übersicht wird bei Vorliegen neuer amtlicher Daten nachgeführt.
 
 ## Ergebnis: Parteien mit Anspruch
 
@@ -26,7 +26,7 @@ Die amtliche Festsetzung für 2025 nennt 21 anspruchsberechtigte Parteien. CDU u
 | SPD | BTW 2025 16,4 %, EU 2024 13,9 %, Bundestagssitze | ja (`spd`) |
 | Bündnis 90/Die Grünen | BTW 2025 11,6 %, EU 2024 11,9 %, Bundestagssitze | ja (`gruene`) |
 | Die Linke | BTW 2025 8,8 %, EU 2024 2,7 %, Bundestagssitze | ja (`linke`) |
-| SSW | 1 Sitz im Bundestag; 5,7 % und 4 Sitze im Landtag Schleswig-Holstein 2022; als Minderheitenpartei von der Sperrklausel ausgenommen | **war nicht erfasst – ergänzt** (`ssw`) |
+| SSW | 1 Sitz im Bundestag; 5,7 % und 4 Sitze im Landtag Schleswig-Holstein 2022; als Minderheitenpartei von der Sperrklausel ausgenommen | **war nicht erfasst, wurde ergänzt** (`ssw`) |
 | FDP | BTW 2025 4,3 %, EU 2024 5,2 %, Landtagssitze | ja (`fdp`) |
 | BSW | BTW 2025 5,0 %, EU 2024 6,2 %, Landtagssitze | ja (`bsw`) |
 | FREIE WÄHLER | BTW 2025 1,5 %, EU 2024 2,7 %, Landtagssitze | ja (`freie-waehler`) |
@@ -54,7 +54,7 @@ Diese Parteien erfüllen das Kriterium nach der geprüften Datenlage nicht. DKP 
 
 ### Weitere geprüfte Fälle ohne Aufnahme
 
-- **Bürger in Wut (BiW):** Nach dem Stichtag der Festsetzung 2025 wieder eigenständig und seit August 2026 mit Sitzen in der Bremischen Bürgerschaft vertreten. Die amtliche Festsetzung 2025 führt stattdessen Bündnis Deutschland. Der Fall wird erst mit der Festsetzung 2026 abschließend bewertet; bis dahin keine Aufnahme. Quellen: [Bremische Bürgerschaft – Fraktionen](https://www.bremische-buergerschaft.de/index.php?id=73), [Festsetzung 2025](https://www.bundestag.de/resource/blob/1149698/finanz_25.pdf).
+- **Bürger in Wut (BiW):** Nach dem Stichtag der Festsetzung 2025 wieder eigenständig und seit August 2026 mit Sitzen in der Bremischen Bürgerschaft vertreten. Die amtliche Festsetzung 2025 führt stattdessen Bündnis Deutschland. Der Fall wird erst mit der Festsetzung 2026 abschließend bewertet; bis dahin keine Aufnahme. Quellen: [Bremische Bürgerschaft: Fraktionen](https://www.bremische-buergerschaft.de/index.php?id=73), [Festsetzung 2025](https://www.bundestag.de/resource/blob/1149698/finanz_25.pdf).
 - **bunt.saar:** 1,4 % bei der Landtagswahl Saarland 2022, aber laut vorliegenden Quellen eine Wählervereinigung und keine Partei im Sinne des PartG. Deshalb nicht nach dem Parteien-Kriterium aufgenommen. Quelle: [Wahlergebnis Saarland 2022](https://wahlergebnis.saarland.de/LTW).
 
 ## Was wurde ergänzt

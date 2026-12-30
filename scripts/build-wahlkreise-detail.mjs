@@ -15,7 +15,7 @@ function get(nr, name, landNr){
 
 function num(v){ if(v===undefined||v===null||v==='') return null; const n=Number(String(v).replace(/\./g,'').replace(',','.')); return Number.isFinite(n)?n:null; }
 function pct(v){ if(v===undefined||v===null||v==='') return null; const n=Number(String(v).replace(',','.')); return Number.isFinite(n)?n:null; }
-function normGew(v){ const s=String(v||'').trim(); return (!s || s==='-' || s==='–' || s==='—') ? '' : s; }
+function normGew(v){ const s=String(v||'').trim(); return (!s || s==='-' || s==='\u2013' || s==='\u2014') ? '' : s; }
 const nameMap = {
   'GRÜNE':'Bündnis 90/Die Grünen',
   'Die Linke':'Die Linke',
@@ -100,7 +100,7 @@ const out = [...byNr.values()]
       winnerHasMandate: hasMandate,
       erstLeader: leader ? { party: leader.party, pct: leader.pct!=null ? +leader.pct.toFixed(1) : null, votes: leader.votes } : null,
       zweit: zweitTop,
-      source: { label: 'Bundeswahlleiterin, Bundestagswahl 2025 – Endergebnis (kerg2.csv)', url: 'https://bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata/btw25/csv/kerg2.csv', date: '2025-03-14' },
+      source: { label: 'Bundeswahlleiterin, Bundestagswahl 2025: Endergebnis (kerg2.csv)', url: 'https://bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata/btw25/csv/kerg2.csv', date: '2025-03-14' },
       sourcePage: `https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99/land-${Number(r.landNr)}/wahlkreis-${Number(r.nr)}.html`
     };
   });

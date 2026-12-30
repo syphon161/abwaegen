@@ -96,10 +96,10 @@ const items = data.items || [];
       const revealed = !!a;
       $('as-reveal').hidden = !revealed;
       if(revealed){
-        $('as-speaker').textContent = [it.speaker?.name, it.speaker?.party].filter(Boolean).join(' · ') || '–';
+        $('as-speaker').textContent = [it.speaker?.name, it.speaker?.party].filter(Boolean).join(' · ') || 'keine Angabe';
         $('as-context').textContent = (it.context?.where||'') + ' · ' + (it.context?.what||'');
         $('as-when').textContent = fmtDate(it.context?.when || it.date);
-        $('as-full').textContent = it.fullText || '–';
+        $('as-full').textContent = it.fullText || 'keine Angabe';
         $('as-fact').innerHTML = (it.factcheck?.status ? '<span class="badge '+factBadge(it.factcheck.status)+'">'+esc(it.factcheck.status)+'</span> ' : '') + '<span class="small muted">'+esc(it.factcheck?.note||'')+'</span>';
         $('as-fact-sources').innerHTML = (it.factcheck?.sources||[]).map(s=>'<div>Quelle: <a class="inline" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label||s.url)+'</a>'+(s.date?' ('+esc(fmtDate(s.date))+')':'')+'</div>').join('') || '';
         $('as-counter').innerHTML = (it.counterPositions||[]).map(c=>'<div class="card" style="background:var(--color-bg-muted);"><div class="small muted" style="margin-bottom:6px;"><strong>'+esc(c.party)+'</strong>'+(c.speaker?' · '+esc(c.speaker):'')+'</div><p style="margin:0 0 6px 0;">„'+esc(c.quote)+'“</p><p class="small muted" style="margin:0;">'+esc(c.summary||'')+' <a class="inline" href="'+esc(c.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></p></div>').join('') || '<p class="small muted">Keine Gegenposition im Datensatz hinterlegt.</p>';
@@ -119,7 +119,7 @@ const items = data.items || [];
       if(!seen.length){ $('as-summary-body').innerHTML=''; return; }
       $('as-summary-body').innerHTML = '<ul class="list-clean">'+seen.map(it=>{
         const a=answers[it.id]?.answer;
-        return '<li class="compass-detail-item"><div><strong>'+esc(it.topic)+'</strong> <span class="small muted">('+esc(fmtDate(it.date))+')</span></div><div class="small muted">Deine Antwort: '+esc(label(a))+'</div><div class="small muted">Sprecher/Partei: '+esc([it.speaker?.name, it.speaker?.party].filter(Boolean).join(' · ') || '–')+'</div><div style="margin-top:4px;">„'+esc(it.quote)+'“</div><div class="small muted" style="margin-top:4px;">'+(it.factcheck?.status ? 'Faktencheck: '+esc(it.factcheck.status)+' · ' : '') + '<a class="inline" href="'+esc(it.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></div></li>';
+        return '<li class="compass-detail-item"><div><strong>'+esc(it.topic)+'</strong> <span class="small muted">('+esc(fmtDate(it.date))+')</span></div><div class="small muted">Deine Antwort: '+esc(label(a))+'</div><div class="small muted">Sprecher/Partei: '+esc([it.speaker?.name, it.speaker?.party].filter(Boolean).join(' · ') || ': ')+'</div><div style="margin-top:4px;">„'+esc(it.quote)+'“</div><div class="small muted" style="margin-top:4px;">'+(it.factcheck?.status ? 'Faktencheck: '+esc(it.factcheck.status)+' · ' : '') + '<a class="inline" href="'+esc(it.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></div></li>';
       }).join('')+'</ul>';
     }
 

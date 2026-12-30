@@ -72,7 +72,7 @@ const fmtDate = (d) => d || '';
           <tbody>
             {broken.map((b) => (
               <tr>
-                <td>{b.name || "–"}</td>
+                <td>{b.name || ": "}</td>
                 <td>{b.httpStatus || b.error || "Fehler"}</td>
                 <td><code>{b.url}</code></td>
               </tr>

@@ -343,7 +343,7 @@ const nonPolitical = [
 
 ];
 
-for (const item of nonPolitical) ok(`Politikfilter: raus – ${item.title}`, !isPoliticalItem(item));
+for (const item of nonPolitical) ok(`Politikfilter: raus (${item.title})`, !isPoliticalItem(item));
 
 ok('Politikfilter: Barber Angels ist kein Politikthema', !politicalRelevance('"Barber Angels" arbeiten kostenlos: Ein Haarschnitt für mehr Selbstvertrauen', 'Rocker-Look').relevant);
 
@@ -369,7 +369,7 @@ const political = [
 
 ];
 
-for (const item of political) ok(`Politikfilter: bleibt – ${item.title}`, isPoliticalItem(item));
+for (const item of political) ok(`Politikfilter: bleibt (${item.title})`, isPoliticalItem(item));
 
 ok('Politikfilter: institutionelle Quelle bleibt ungefiltert', isPoliticalItem({ title: 'Personal, Finanzierung und Tätigkeit des DEval', description: '' }, { institution: 'bundestag' }));
 
@@ -668,7 +668,7 @@ const titleOnlyResult2 = await summarizeItem(
 
 eq('summarizeItem: ohne Beschreibung bleibt der Titel', titleOnlyResult2.entry.aiMode, 'title-only');
 
-eq('summarizeItem: Titel-Status', titleOnlyResult2.entry.status, 'Ohne KI – nur Titel');
+eq('summarizeItem: Titel-Status', titleOnlyResult2.entry.status, 'Ohne KI (nur Titel)');
 
 // --- Erweiterte KI-Kurzfassung: mehr Inhalt, klarer Rahmen -----------------
 
@@ -931,7 +931,7 @@ for (const title of [
   'MDR aktuell live: Ukrainekrieg - Der Job als Kriegsreporter',
   'NDR Info 21:45 | 28.12.2026',
 ]) {
-  ok(`Politikfilter: Programmhinweis fällt raus – ${title}`, !isPoliticalItem({ title, description: 'Bundestag, Regierung und Gesetz' }, { institution: 'medien' }));
+  ok(`Politikfilter: Programmhinweis fällt raus (${title})`, !isPoliticalItem({ title, description: 'Bundestag, Regierung und Gesetz' }, { institution: 'medien' }));
 }
 ok('isProgramListingTitle: erkennt Programmhinweis', isProgramListingTitle('Politbarometer vom 10. Dezember 2026') && !isProgramListingTitle('Politbarometer zeigt Umfragewerte'));
 
@@ -1113,7 +1113,7 @@ ok('isAiEntry: erkennt KI-Entwurf', isAiEntry(prevAi) && !isAiEntry({ title: 'x'
 ok('previousSummaryStillValid: gültige KI-Zusammenfassung wird akzeptiert', previousSummaryStillValid(reuseItem, prevAi));
 const invalidPrev = { ...prevAi, summary: 'Der Bundestag hat den Haushalt beschlossen. Erfundene 99 Milliarden.' };
 ok('previousSummaryStillValid: erfundene Zahl verwirft Wiederverwendung', !previousSummaryStillValid(reuseItem, invalidPrev));
-const baseReuseEntry = { id: 'new', title: reuseItem.title, summary: reuseItem.title, status: 'Ohne KI – nur Titel', sources: [{ url: reuseItem.link, label: 'BT' }], tags: ['Automatisch'] };
+const baseReuseEntry = { id: 'new', title: reuseItem.title, summary: reuseItem.title, status: 'Ohne KI (nur Titel)', sources: [{ url: reuseItem.link, label: 'BT' }], tags: ['Automatisch'] };
 const reusedEntry = reusePreviousSummary(baseReuseEntry, prevMap, { requireAi: true, item: reuseItem });
 ok('reusePreviousSummary: gültige KI-Zusammenfassung wird übernommen', reusedEntry.summary === prevAi.summary && reusedEntry.aiDraft === true);
 

@@ -58,7 +58,7 @@ const isTop = item.id === topId;
 const isAiDraft = Boolean(item.aiDraft || String(item.status || "").includes("KI-Entwurf"));
 const sources = (Array.isArray(item.sources) ? item.sources : []).filter((s) => s && s.url);
 const itemDate = item.date || date;
-const metaText = summary || `${item.title} – Meldung im Brief vom ${fmt(date)} mit Originalquelle.`;
+const metaText = summary || `${item.title}: Meldung im Brief vom ${fmt(date)} mit Originalquelle.`;
 const description = metaText.length > 160 ? metaText.slice(0, 159).trimEnd() + "…" : metaText;
 const voteText = item.category === "abstimmung"
   ? (Array.isArray(item.vote?.byFaction) && item.vote.byFaction.length

@@ -67,14 +67,14 @@ for (const [url, label] of [
 const officialLinks = [...linkMap].map(([url, label]) => ({ url, label }));
 
 const title = `Wahl in ${state} - Abwägen`;
-const description = `Amtliche Informationen zur Wahl in ${state}: Termin, letztes Ergebnis und Landesregierung – nur mit belegter Quelle.`;
+const description = `Amtliche Informationen zur Wahl in ${state}: Termin, letztes Ergebnis und Landesregierung, nur mit belegter Quelle.`;
 ---
 
 <Base title={title} description={description} active="wahlen" crumbLabel={state}>
   <section class="page-hero">
     <p class="kicker">Wahlen · {state}</p>
     <h1>Wahl in {state}.</h1>
-    <p class="dek">Termine, Ergebnisse und Regierung – ausschließlich aus amtlichen Quellen. Fehlt eine belegte Angabe, wird sie nicht angezeigt.</p>
+    <p class="dek">Termine, Ergebnisse und Regierung, ausschließlich aus amtlichen Quellen. Fehlt eine belegte Angabe, wird sie nicht angezeigt.</p>
     <div class="page-meta">
       <a class="badge" href="/wahlen/">Alle Wahlen</a>
     </div>
@@ -126,7 +126,7 @@ const description = `Amtliche Informationen zur Wahl in ${state}: Termin, letzte
                     <tr>
                       <th scope="row">{p.name}</th>
                       <td>{typeof p.sharePct === "number" ? `${fmtNumber(p.sharePct)} %` : "keine Angabe"}</td>
-                      <td>{typeof p.seats === "number" ? p.seats : "–"}</td>
+                      <td>{typeof p.seats === "number" ? p.seats : ": "}</td>
                     </tr>
                   ))}
                 </tbody>

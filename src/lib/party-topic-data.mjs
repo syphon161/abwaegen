@@ -3,7 +3,7 @@
  *
  * Bevorzugt werden die geprüften Programmauszüge mit Seitenangabe
  * (`programme-zusammenfassung.json`). Fehlt für eine Partei ein solcher
- * Auszug, wird das Parteiprofil (`parties.json`) verwendet – mit klarer
+ * Auszug, wird das Parteiprofil (`parties.json`) verwendet, mit klarer
  * Kennzeichnung, dass es sich um eine Zusammenfassung ohne Seitenangabe
  * handelt. Nichts wird dabei erfunden: fehlende Angaben bleiben als Lücke
  * sichtbar.

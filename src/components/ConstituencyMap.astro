@@ -66,7 +66,7 @@ const zweitLegend = zweitParties.map((name) => ({
   outline: PARTY_OUTLINES[name] || '',
 }));
 
-const hintText = "Bei der Bundestagswahl zählt die Erststimme für die Person im Wahlkreis. Seit 2025 bekommt diese Person den Sitz aber nur, wenn ihre Partei im Bundesland genug Zweitstimmen für diese Sitze hat (Zweitstimmendeckung). Fehlt diese Deckung, bleibt der Wahlkreis ohne direkt zugewiesenes Mandat. Beispiel: Eine Person hat im Wahlkreis die meisten Erststimmen, aber ihre Partei hat im Bundesland zu wenige Zweitstimmen – dann wird dieser Wahlkreis nicht direkt vergeben.";
+const hintText = "Bei der Bundestagswahl zählt die Erststimme für die Person im Wahlkreis. Seit 2025 bekommt diese Person den Sitz aber nur, wenn ihre Partei im Bundesland genug Zweitstimmen für diese Sitze hat (Zweitstimmendeckung). Fehlt diese Deckung, bleibt der Wahlkreis ohne direkt zugewiesenes Mandat. Beispiel: Eine Person hat im Wahlkreis die meisten Erststimmen, aber ihre Partei hat im Bundesland zu wenige Zweitstimmen. Dann wird dieser Wahlkreis nicht direkt vergeben.";
 const hintSourceUrl = "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/informationen-waehler/wahlsystem.html";
 const hintSourceLabel = "Bundeswahlleiterin, Wahlsystem BTW 2025";
 const hintSourceDate = "abgerufen 2026-12-19";
@@ -211,7 +211,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
     let mode = 'erst';
 
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
-    function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : '–'; }
+    function fmtPct(v){ return (typeof v === 'number' && Number.isFinite(v)) ? String(v.toFixed(1)).replace('.', ',') + ' %' : 'keine Angabe'; }
     function color(w){ return partyColors[w] || neutralColors[w] || fallbackColor; }
     function outline(w){ return partyOutlines[w] || ''; }
     function shownParty(p){ return mode === 'zweit' ? (p.dataset.zweitParty || '') : (p.dataset.winner || ''); }
@@ -449,7 +449,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
         const mandate = d.winnerHasMandate ? 'Wahlkreismandat: zugewiesen.' : 'Wahlkreismandat: nicht zugewiesen (Zweitstimmendeckung).';
         note.textContent = who + ' ' + mandate;
         const page = d && d.sourcePage ? d.sourcePage : sourceUrl;
-        if (personEl) personEl.innerHTML = 'Gewählte Person (Name): <a class="inline" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">amtliche Wahlkreis-Seite (Bundeswahlleiterin)</a> <span class="muted">– Name nicht im eingebundenen Datensatz.</span>';
+        if (personEl) personEl.innerHTML = 'Gewählte Person (Name): <a class="inline" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">amtliche Wahlkreis-Seite (Bundeswahlleiterin)</a> <span class="muted">:  Name nicht im eingebundenen Datensatz.</span>';
       } else {
         note.textContent = 'Keine Detaildaten im Datensatz.';
         if (personEl) personEl.textContent = '';

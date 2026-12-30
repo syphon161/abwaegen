@@ -235,7 +235,7 @@ const aboutSentences = [
 
       // Cite
       function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
-      function plainText(b){ return b.claim + ' — Quelle: ' + (b.source||'') + (b.url ? ', ' + b.url : '') + (b.date ? ' ('+fmtDate(b.date)+')' : '') + '.'; }
+      function plainText(b){ return b.claim + ': Quelle: ' + (b.source||'') + (b.url ? ', ' + b.url : '') + (b.date ? ' ('+fmtDate(b.date)+')' : '') + '.'; }
       function apaText(b){ const y=(b.date||'').slice(0,4) || 'o. J.'; return (b.source||'Quelle') + ' ('+y+'). ' + b.claim + (b.url ? ' ' + b.url : ''); }
       function bibText(b){ const y=(b.date||'').slice(0,4) || 'nodate'; const key='abwaegen_' + y + '_' + Math.random().toString(36).slice(2,7); return '@misc{'+key+',\n  title = {'+b.claim.replace(/[{}]/g,'')+'},\n  author = {'+(b.source||'Abwägen')+'},\n  year = {'+y+'},\n  url = {'+(b.url||'')+'},\n  note = {Abgerufen: '+new Date().toISOString().slice(0,10)+'}\n}'; }
       document.querySelectorAll('.arg-cite-btn').forEach((btn) => {

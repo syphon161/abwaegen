@@ -192,7 +192,7 @@ function checkPages() {
   console.log('\n=== Seitenchecks (dist/) ===\n');
   const buildDir = path.join(PROJECT_DIR, 'dist');
   if (!fs.existsSync(buildDir)) {
-    console.log('dist/ existiert nicht – übersprungen.');
+    console.log('dist/ existiert nicht, Prüfung wird übersprungen.');
     return;
   }
 

@@ -86,7 +86,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
             {leadTeaser ? (
               <p class="brief-item-lead">{leadTeaser}</p>
             ) : (
-              <p class="brief-item-lead is-missing">Keine Kurzfassung verfügbar – Details und Originalquelle öffnen.</p>
+              <p class="brief-item-lead is-missing">Keine Kurzfassung verfügbar. Details und Originalquelle öffnen.</p>
             )}
             <div class="brief-item-foot">
               {leadSource?.url ? (
@@ -122,7 +122,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
                   {teaser ? (
                     <p class="brief-item-lead">{teaser}</p>
                   ) : (
-                    <p class="brief-item-lead is-missing">Keine Kurzfassung verfügbar – Details und Originalquelle öffnen.</p>
+                    <p class="brief-item-lead is-missing">Keine Kurzfassung verfügbar. Details und Originalquelle öffnen.</p>
                   )}
                   <div class="brief-item-foot">
                     {source?.url ? (
@@ -444,7 +444,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     .brief-summary { padding: 18px; }
     .brief-item-top { padding: 18px; }
     /* Spalte: baseline würde die Zeile auf Max-Content-Breite ziehen und aus dem
-       Container laufen lassen – stretch hält sie in der Karte. */
+       Container laufen lassen. stretch hält sie in der Karte. */
     .brief-earlier-list a { flex-direction: column; gap: 2px; align-items: stretch; }
     .brief-earlier-top { max-width: 100%; }
   }

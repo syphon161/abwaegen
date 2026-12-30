@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-// Nur Textdateien scannen – Binärdateien können keine lesbaren Secrets enthalten
+// Nur Textdateien scannen. Binärdateien können keine lesbaren Secrets enthalten
 // und erzeugen sonst Fehlalarme (z. B. in .exe/.toc).
 const BINARY_EXTENSIONS = new Set([
   '.exe', '.dll', '.pyd', '.pyc', '.so', '.dylib', '.bin', '.toc', '.dat',

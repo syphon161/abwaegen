@@ -12,7 +12,7 @@
 - Light/Dark folgt dem System. Ein manuell gewähltes Theme wird ausschließlich lokal im Browser gespeichert.
 - Pflichtseiten bleiben explizite Entwürfe. Fakten und Rechtsangaben werden nicht erfunden.
 
-## 2026-12-20 – Prüfstand-Lücken (Quelle/Abrufdatum)
+## 2026-12-20: Prüfstand-Lücken (Quelle/Abrufdatum)
 
 - **Prüfstand vor Lauf:** 90 sichtbar markierte Lücken (alle Typ `party-topic`, Feld `sourceDate` fehlend) in 15 Parteien × 6 Themen.
 - **Geprüft:** Die 15 eindeutigen Programm-Quell-URLs der betroffenen Partei-Themen wurden am 2026-12-20 per HTTP abgerufen (Status 200):  

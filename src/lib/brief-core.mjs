@@ -1,40 +1,40 @@
 // RSS-/Atom-Quellen des Daily Brief. URLs am 2026-12-29 abgerufen und auf gültige Feeds geprüft.
 // Institutionelle Feeds (Bundestag, Bundesregierung, Bundesrat) sind per Definition politisch;
 // alle übrigen Quellen (Medien, Statistik) müssen den Politikfilter bestehen.
-// Es werden nur Titel, Link und eine eigene Kurzfassung übernommen – keine Quelltexte.
+// Es werden nur Titel, Link und eine eigene Kurzfassung übernommen. Es wurden keine Quelltexte verwendet.
 export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
 
 export const FEEDS = [
   // Bundestag inkl. Tagesordnungen
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – heute im Bundestag (hib)' },
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/aktuellethemen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – Aktuelle Themen' },
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/pressemitteilungen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – Pressemitteilungen' },
-  { url: 'https://www.bundestag.de/static/appdata/includes/rss/tagesordnungen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag – Tagesordnungen' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag: heute im Bundestag (hib)' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/aktuellethemen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag: Aktuelle Themen' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/pressemitteilungen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag: Pressemitteilungen' },
+  { url: 'https://www.bundestag.de/static/appdata/includes/rss/tagesordnungen.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag: Tagesordnungen' },
   // Bundesregierung
-  { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151242/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung – kompakt' },
-  { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung – Pressemitteilungen' },
+  { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151242/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung: kompakt' },
+  { url: 'https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml', tag: 'Bundesregierung', institution: 'bundesregierung', sourceLabel: 'Bundesregierung: Pressemitteilungen' },
   // Bundesrat
-  { url: 'https://www.bundesrat.de/SiteGlobals/Functions/RSSFeed/RSSGenerator_top_plenumkompakt.xml', tag: 'Bundesrat', institution: 'bundesrat', sourceLabel: 'Bundesrat – Plenum kompakt' },
+  { url: 'https://www.bundesrat.de/SiteGlobals/Functions/RSSFeed/RSSGenerator_top_plenumkompakt.xml', tag: 'Bundesrat', institution: 'bundesrat', sourceLabel: 'Bundesrat: Plenum kompakt' },
   // tagesschau: nur Inland und Ausland (keine Kultur-, Sport- oder Boulevard-Feeds)
-  { url: 'https://www.tagesschau.de/inland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Inland' },
-  { url: 'https://www.tagesschau.de/ausland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau – Ausland' },
+  { url: 'https://www.tagesschau.de/inland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau: Inland' },
+  { url: 'https://www.tagesschau.de/ausland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau: Ausland' },
   // Öffentlich-rechtliche Medien: nur Politik- bzw. Nachrichtenfeeds ohne Boulevard/Paywall,
   // alle mit Politikfilter (siehe isPoliticalItem).
-  { url: 'https://www.zdfheute.de/rss/zdf/nachrichten/politik', tag: 'zdf', institution: 'medien', sourceLabel: 'ZDFheute – Politik' },
-  { url: 'https://www.deutschlandfunk.de/politikportal-100.rss', tag: 'dlf', institution: 'medien', sourceLabel: 'Deutschlandfunk – Politik' },
-  { url: 'https://feeds.br24.de/rss/nachrichten', tag: 'br24', institution: 'medien', sourceLabel: 'BR24 – Nachrichten' },
-  { url: 'https://www.rbb24.de/politik/index.xml/feed=rss.xml', tag: 'rbb24', institution: 'medien', sourceLabel: 'rbb24 – Politik' },
+  { url: 'https://www.zdfheute.de/rss/zdf/nachrichten/politik', tag: 'zdf', institution: 'medien', sourceLabel: 'ZDFheute: Politik' },
+  { url: 'https://www.deutschlandfunk.de/politikportal-100.rss', tag: 'dlf', institution: 'medien', sourceLabel: 'Deutschlandfunk: Politik' },
+  { url: 'https://feeds.br24.de/rss/nachrichten', tag: 'br24', institution: 'medien', sourceLabel: 'BR24: Nachrichten' },
+  { url: 'https://www.rbb24.de/politik/index.xml/feed=rss.xml', tag: 'rbb24', institution: 'medien', sourceLabel: 'rbb24: Politik' },
   { url: 'https://www.ndr.de/nachrichten/info/index~rss2.xml', tag: 'ndr', institution: 'medien', sourceLabel: 'NDR Info' },
-  { url: 'https://www.mdr.de/nachrichten/index-rss.xml', tag: 'mdr', institution: 'medien', sourceLabel: 'MDR – Nachrichten' },
+  { url: 'https://www.mdr.de/nachrichten/index-rss.xml', tag: 'mdr', institution: 'medien', sourceLabel: 'MDR: Nachrichten' },
   { url: 'https://www.swr.de/~rss/swraktuell/index.xml', tag: 'swr', institution: 'medien', sourceLabel: 'SWR Aktuell' },
   // WDR liefert Atom (<entry>) statt RSS (<item>).
-  { url: 'https://www1.wdr.de/uebersicht-100.feed', tag: 'wdr', institution: 'medien', sourceLabel: 'WDR – Nachrichten' },
-  { url: 'https://www.hessenschau.de/politik/index.rss', tag: 'hessenschau', institution: 'medien', sourceLabel: 'hessenschau – Politik' },
-  // Deutsche Welle: allgemeiner Feed – Lifestyle-/Hobbyeinträge müssen über
+  { url: 'https://www1.wdr.de/uebersicht-100.feed', tag: 'wdr', institution: 'medien', sourceLabel: 'WDR: Nachrichten' },
+  { url: 'https://www.hessenschau.de/politik/index.rss', tag: 'hessenschau', institution: 'medien', sourceLabel: 'hessenschau: Politik' },
+  // Deutsche Welle: allgemeiner Feed :  Lifestyle-/Hobbyeinträge müssen über
   // politischeRelevance herausfallen.
-  { url: 'https://rss.dw.com/rdf/rss-de-all', tag: 'dw', institution: 'medien', sourceLabel: 'Deutsche Welle – Nachrichten' },
+  { url: 'https://rss.dw.com/rdf/rss-de-all', tag: 'dw', institution: 'medien', sourceLabel: 'Deutsche Welle: Nachrichten' },
   // Amtliche Statistik: durchläuft den Politikfilter.
-  { url: 'https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml', tag: 'destatis', institution: 'destatis', sourceLabel: 'Destatis – Aktuell' },
+  { url: 'https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml', tag: 'destatis', institution: 'destatis', sourceLabel: 'Destatis: Aktuell' },
 ];
 
 // EU-Kommission-Presscorner bewusst nicht in FEEDS: der Feed trägt überwiegend
@@ -113,7 +113,7 @@ function decodeEntities(s = '') {
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ')
     .replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö').replace(/&uuml;/g, 'ü').replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö').replace(/&Uuml;/g, 'Ü').replace(/&szlig;/g, 'ß')
-    .replace(/&euro;/g, '€').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—').replace(/&hellip;/g, '…')
+    .replace(/&euro;/g, '€').replace(/&ndash;/g, ': ').replace(/&mdash;/g, ': ').replace(/&hellip;/g, '…')
     .replace(/&#(\d+);/g, (_, n) => safeCodePoint(n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => safeCodePoint(parseInt(n, 16)))
     .replace(/<[^>]+>/g, ' ')
@@ -262,7 +262,7 @@ export function canonicalUrl(url) {
   }
 }
 
-const LEADING_DATE_RE = /^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]\s*/;
+const LEADING_DATE_RE = /^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|: -]\s*/;
 
 export function stripDatePrefix(title) {
   return String(title || '').replace(LEADING_DATE_RE, '');
@@ -623,7 +623,7 @@ export function summaryIsGrounded(summary, sourceText) {
   for (const name of names) {
     // Bindestrich-Komposita (E-Auto-Nutzer, US-Präsident) getrennt prüfen:
     // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
-    const parts = name.split(/[-–—/]/).map((part) => part.trim()).filter(Boolean);
+    const parts = name.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
     const checkParts = parts.length > 1 ? parts : [name];
     for (const part of checkParts) {
       if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
@@ -686,7 +686,7 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
 function cleanSummaryText(text) {
   return String(text || '')
     .split(/\r?\n/)
-    .map((line) => line.replace(/^\s*(?:[-–•*]|\d{1,2}[.)])\s+/, ''))
+    .map((line) => line.replace(/^\s*(?:[-: •*]|\d{1,2}[.)])\s+/, ''))
     .join(' ')
     .replace(/^\s*(?:hier (?:ist|sind)[^:]*:|zusammenfassung[^:]*:)\s*/i, '')
     .replace(/\*\*|__|`/g, '')
@@ -920,13 +920,13 @@ const DAILY_SUMMARY_CATEGORY_LABELS = {
 };
 
 function dailySummaryLines(items) {
-  // Nach Relevanz sortieren, damit Meldung 1 die wichtigste ist – unabhängig
+  // Nach Relevanz sortieren, damit Meldung 1 die wichtigste ist :  unabhängig
   // von der Reihenfolge, in der die Einträge übergeben wurden.
   const ranked = rankEntries(items || []);
   const date = ranked[0]?.date || items?.[0]?.date || 'ohne Datum';
   const lines = ranked.map((it, i) => {
     const source = it.sources?.[0]?.label || it.sourceLabel || '';
-    const summary = it.summary && normalizeTitle(it.summary) !== normalizeTitle(it.title) ? ` – ${it.summary}` : '';
+    const summary = it.summary && normalizeTitle(it.summary) !== normalizeTitle(it.title) ? ` :  ${it.summary}` : '';
     const category = DAILY_SUMMARY_CATEGORY_LABELS[effectiveCategory(it)] || 'Meldung';
     return `${i + 1}. [${category}] ${it.title || ''}${summary}${source ? ` (Quelle: ${source})` : ''}`;
   });
@@ -967,7 +967,7 @@ export function finalizeDailySummary(text, items) {
     date,
     kind: 'top-titles',
     ai: false,
-    label: 'Ohne KI – Top-Meldungen',
+    label: 'Ohne KI :  Top-Meldungen',
     sentences: [],
     dropped: [],
     top,
@@ -1209,7 +1209,7 @@ function classifyCategoryDetailed(title, description) {
   if (KLEINE_ANFRAGE_RE.test(t)) return { category: 'kleine-anfrage', matched: true };
 
   // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur bei tatsächlicher
-  // Entscheidung und politischem Kontext – nicht bei Anträgen, Gewinnspielen,
+  // Entscheidung und politischem Kontext :  nicht bei Anträgen, Gewinnspielen,
   // Leserwahlen oder Ortswettbewerben.
   if (hasPoliticalVoteContext(t) && VOTE_DECISION_RE.test(t)) return { category: 'abstimmung', matched: true };
 
@@ -1684,7 +1684,7 @@ export async function summarizeItem(item, feed, env = {}) {
     date,
     title,
     summary,
-    status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : (mode === 'excerpt' ? 'Quellenbasiert (Auszug)' : 'Ohne KI – nur Titel'),
+    status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : (mode === 'excerpt' ? 'Quellenbasiert (Auszug)' : 'Ohne KI (nur Titel)'),
     lastChecked: date,
     sources: [{ label: feed.sourceLabel, url: item.link, date }],
     tags: [feed.tag, 'Automatisch', ...(aiDraft ? ['KI-Entwurf'] : [])],
@@ -1739,7 +1739,7 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
       // erneut versucht; endgültige 4xx (z. B. umgezogene Feed-URL) nicht.
       const retryable = err?.retryable !== false;
       if (attempt >= FEED_RETRIES || !retryable) break;
-      if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} – neuer Versuch`);
+      if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} :  neuer Versuch`);
       await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
     }
   }

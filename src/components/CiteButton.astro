@@ -20,7 +20,7 @@ const labels = {
   pt: ["Citar", "Copiado", "acedido em"],
 } as const;
 const [label, copiedLabel, accessedLabel] = labels[lang] ?? labels.de;
-const citation = `Abwägen: „${title}“. ${url} – ${accessedLabel} ${accessed}.`;
+const citation = `Abwägen: „${title}“. ${url} (${accessedLabel}: ${accessed}).`;
 ---
 <button
   class="cite-btn"

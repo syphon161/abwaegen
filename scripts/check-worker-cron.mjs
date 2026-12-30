@@ -162,8 +162,8 @@ if (!workflowName || !workflowPath || !fs.existsSync(workflowPath)) {
   errors.push(`GitHub-Workflow "${workflowName || 'unbekannt'}" nicht gefunden.`);
 } else {
   const wf = fs.readFileSync(workflowPath, 'utf8');
-  if (!/workflow_dispatch\s*:/.test(wf)) errors.push(`${workflowName}: workflow_dispatch fehlt – der Worker kann ihn nicht auslösen.`);
-  if (/^\s*schedule\s*:/m.test(wf)) errors.push(`${workflowName}: eigener GitHub-Zeitplan vorhanden – Doppellauf mit Worker-Cron. Bitte entfernen.`);
+  if (!/workflow_dispatch\s*:/.test(wf)) errors.push(`${workflowName}: workflow_dispatch fehlt. Der Worker kann ihn ohne diesen Eintrag nicht auslösen.`);
+  if (/^\s*schedule\s*:/m.test(wf)) errors.push(`${workflowName}: eigener GitHub-Zeitplan vorhanden. Das würde einen Doppellauf mit dem Worker-Cron verursachen, bitte entfernen.`);
   notes.push(`${workflowName}: workflow_dispatch vorhanden, kein eigener Zeitplan.`);
 }
 
@@ -173,7 +173,7 @@ if (fs.existsSync(wfDir)) {
   for (const file of fs.readdirSync(wfDir).filter((f) => /^update-brief.*\.ya?ml$/i.test(f))) {
     const wf = fs.readFileSync(path.join(wfDir, file), 'utf8');
     const cronLines = [...wf.matchAll(/^\s*-\s*cron\s*:\s*["']([^"']+)["']/gm)].map((m) => m[1]);
-    for (const cron of cronLines) errors.push(`${file}: GitHub-Zeitplan "${cron}" – Doppellauf mit Worker-Cron vermeiden.`);
+    for (const cron of cronLines) errors.push(`${file}: GitHub-Zeitplan "${cron}" gefunden. Doppellauf mit Worker-Cron vermeiden.`);
   }
 }
 
