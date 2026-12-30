@@ -16,14 +16,14 @@ const CATEGORY_IDS: Record<string, string[]> = {
 };
 
 const copy: Record<string, Record<string, string>> = {
-  de: { kicker: "Nachschlagen", h1: "Politisches Glossar", dek: "Wichtige Begriffe aus Politik und Wahlen – kurz, verständlich und neutral erklärt.", badgeAZ: "A–Z", badgeSources: "Mit Quellen", termsWord: "Begriffe", termWord: "Begriff", searchEyebrow: "Suche & Index", searchLabel: "Finde einen Begriff", searchPlaceholder: "z. B. Koalition, Haushalt, Fraktion …", clearSearch: "Suche leeren", of: "von", reset: "Suche zurücksetzen", jumpToLetter: "Nach Anfangsbuchstaben springen", letterLabel: "Buchstabe", toIndex: "Zum Index", noResultTitle: "Kein passender Begriff gefunden", noResultText: "Probiere einen anderen Suchbegriff oder setze Filter und Suche zurück.", sourcesKicker: "Einordnung", sourcesTitle: "Quellen und Hinweise", sourcesLead1: "Die Begriffe sind redaktionelle Kurzerklärungen in einfacher Sprache. Sie ersetzen keine Rechtsberatung und keine amtlichen Definitionen im Einzelfall.", sourcesLead2: "Zum Nachprüfen und Vertiefen eignen sich diese öffentlichen Nachschlagewerke (abgerufen am 25.12.2026):", source1: "Deutscher Bundestag – Parlamentsbegriffe A–Z", source1Desc: "Begriffe rund um Parlament, Gesetzgebung und Abgeordnete", source2: "Die Bundeswahlleiterin – Wahl-Lexikon", source2Desc: "Begriffe zu Wahlen, Wahlsystem und amtlichen Ergebnissen", source3: "Bundeszentrale für politische Bildung – Lexika", source3Desc: "Politische Grundbegriffe und Einordnungen", source4: "Grundgesetz für die Bundesrepublik Deutschland", source4Desc: "Verfassungstext, bereitgestellt vom Bundesministerium der Justiz", note: "Fehler gefunden?", corrections: "Korrektur melden", allSources: "Quellenübersicht", noDef: "Keine Angabe.", filterLabel: "Themenfilter", all: "Alle", cat_wahlen: "Wahlen", cat_parlament: "Parlament", cat_recht: "Recht", cat_finanzen: "Finanzen", cat_migration: "Migration" },
-  en: { kicker: "Reference", h1: "Political glossary", dek: "Important terms from politics and elections — short, clear, and neutral.", badgeAZ: "A–Z", badgeSources: "With sources", termsWord: "terms", termWord: "term", searchEyebrow: "Search & index", searchLabel: "Find a term", searchPlaceholder: "e.g. coalition, budget, parliamentary group …", clearSearch: "Clear search", of: "of", reset: "Reset search", jumpToLetter: "Jump to letter", letterLabel: "Letter", toIndex: "To index", noResultTitle: "No matching term found", noResultText: "Try a different search term or reset filters and search.", sourcesKicker: "Context", sourcesTitle: "Sources and notes", sourcesLead1: "These entries are editorial short explanations in plain language. They do not replace legal advice or official definitions in individual cases.", sourcesLead2: "For verification and further reading, these public reference works are useful (accessed 25 Dec 2026):", source1: "German Bundestag – Parliamentary terms A–Z", source1Desc: "Terms about parliament, legislation, and members", source2: "Federal Returning Officer – Election glossary", source2Desc: "Terms about elections, the electoral system, and official results", source3: "Federal Agency for Civic Education – Glossaries", source3Desc: "Basic political terms and background", source4: "Basic Law for the Federal Republic of Germany", source4Desc: "Constitutional text, provided by the Federal Ministry of Justice", note: "Found an error?", corrections: "Report a correction", allSources: "All sources", noDef: "No information available.", filterLabel: "Topic filter", all: "All", cat_wahlen: "Elections", cat_parlament: "Parliament", cat_recht: "Law", cat_finanzen: "Finance", cat_migration: "Migration" },
-  fr: { kicker: "Référence", h1: "Glossaire politique", dek: "Des termes importants de la politique et des élections — courts, clairs et neutres.", badgeAZ: "A–Z", badgeSources: "Avec sources", termsWord: "termes", termWord: "terme", searchEyebrow: "Recherche & index", searchLabel: "Trouver un terme", searchPlaceholder: "p. ex. coalition, budget, groupe parlementaire …", clearSearch: "Effacer la recherche", of: "sur", reset: "Réinitialiser", jumpToLetter: "Aller à la lettre", letterLabel: "Lettre", toIndex: "Vers l’index", noResultTitle: "Aucun terme correspondant", noResultText: "Essayez un autre terme ou réinitialisez les filtres et la recherche.", sourcesKicker: "Contexte", sourcesTitle: "Sources et remarques", sourcesLead1: "Ces entrées sont de courtes explications rédactionnelles en langage simple. Elles ne remplacent pas un avis juridique ni des définitions officielles.", sourcesLead2: "Pour vérifier et approfondir, ces ouvrages de référence publics sont utiles (consultés le 25.12.2026) :", source1: "Bundestag allemand – Termes parlementaires A–Z", source1Desc: "Termes sur le parlement, la législation et les députés", source2: "Directrice fédérale des élections – Lexique électoral", source2Desc: "Termes sur les élections, le système électoral et les résultats officiels", source3: "Bundeszentrale für politische Bildung – Lexiques", source3Desc: "Notions politiques de base et mises en contexte", source4: "Loi fondamentale pour la République fédérale d’Allemagne", source4Desc: "Texte constitutionnel, fourni par le ministère fédéral de la Justice", note: "Une erreur ?", corrections: "Signaler une correction", allSources: "Toutes les sources", noDef: "Aucune information.", filterLabel: "Filtre thématique", all: "Tous", cat_wahlen: "Élections", cat_parlament: "Parlement", cat_recht: "Droit", cat_finanzen: "Finances", cat_migration: "Migration" },
-  es: { kicker: "Consulta", h1: "Glosario político", dek: "Términos importantes de la política y las elecciones — breves, claros y neutrales.", badgeAZ: "A–Z", badgeSources: "Con fuentes", termsWord: "términos", termWord: "término", searchEyebrow: "Búsqueda e índice", searchLabel: "Buscar un término", searchPlaceholder: "p. ej. coalición, presupuesto, grupo parlamentario …", clearSearch: "Borrar búsqueda", of: "de", reset: "Restablecer", jumpToLetter: "Ir a la letra", letterLabel: "Letra", toIndex: "Al índice", noResultTitle: "No se encontró ningún término", noResultText: "Prueba con otro término o restablece los filtros y la búsqueda.", sourcesKicker: "Contexto", sourcesTitle: "Fuentes y notas", sourcesLead1: "Estas entradas son explicaciones editoriales breves en lenguaje sencillo. No sustituyen el asesoramiento legal ni las definiciones oficiales.", sourcesLead2: "Para comprobar y profundizar, sirven estas obras de referencia públicas (consultadas el 25.12.2026):", source1: "Bundestag alemán – Términos parlamentarios A–Z", source1Desc: "Términos sobre el parlamento, la legislación y los diputados", source2: "Directora Federal Electoral – Glosario electoral", source2Desc: "Términos sobre elecciones, sistema electoral y resultados oficiales", source3: "Bundeszentrale für politische Bildung – Léxicos", source3Desc: "Conceptos políticos básicos y contexto", source4: "Ley Fundamental de la República Federal de Alemania", source4Desc: "Texto constitucional, proporcionado por el Ministerio Federal de Justicia", note: "¿Has encontrado un error?", corrections: "Informar de una corrección", allSources: "Todas las fuentes", noDef: "Sin información.", filterLabel: "Filtro temático", all: "Todos", cat_wahlen: "Elecciones", cat_parlament: "Parlamento", cat_recht: "Derecho", cat_finanzen: "Finanzas", cat_migration: "Migración" },
-  it: { kicker: "Consultazione", h1: "Glossario politico", dek: "Termini importanti della politica e delle elezioni — brevi, chiari e neutrali.", badgeAZ: "A–Z", badgeSources: "Con fonti", termsWord: "termini", termWord: "termine", searchEyebrow: "Ricerca e indice", searchLabel: "Trova un termine", searchPlaceholder: "es. coalizione, bilancio, gruppo parlamentare …", clearSearch: "Cancella ricerca", of: "di", reset: "Reimposta", jumpToLetter: "Vai alla lettera", letterLabel: "Lettera", toIndex: "All’indice", noResultTitle: "Nessun termine trovato", noResultText: "Prova con un altro termine o reimposta filtri e ricerca.", sourcesKicker: "Contesto", sourcesTitle: "Fonti e note", sourcesLead1: "Queste voci sono brevi spiegazioni editoriali in linguaggio semplice. Non sostituiscono consulenza legale né definizioni ufficiali.", sourcesLead2: "Per verificare e approfondire sono utili queste opere di riferimento pubbliche (consultate il 25.12.2026):", source1: "Bundestag tedesco – Termini parlamentari A–Z", source1Desc: "Termini su parlamento, legislazione e deputati", source2: "Direttrice federale delle elezioni – Glossario elettorale", source2Desc: "Termini su elezioni, sistema elettorale e risultati ufficiali", source3: "Bundeszentrale für politische Bildung – Lessici", source3Desc: "Concetti politici di base e contesto", source4: "Legge fondamentale della Repubblica Federale di Germania", source4Desc: "Testo costituzionale, fornito dal Ministero federale della Giustizia", note: "Hai trovato un errore?", corrections: "Segnala una correzione", allSources: "Tutte le fonti", noDef: "Nessuna informazione.", filterLabel: "Filtro tematico", all: "Tutti", cat_wahlen: "Elezioni", cat_parlament: "Parlamento", cat_recht: "Diritto", cat_finanzen: "Finanze", cat_migration: "Migrazione" },
-  pl: { kicker: "Słownik", h1: "Słownik polityczny", dek: "Ważne pojęcia z polityki i wyborów — krótko, jasno i neutralnie.", badgeAZ: "A–Z", badgeSources: "Ze źródłami", termsWord: "pojęć", termWord: "pojęcie", searchEyebrow: "Szukaj i indeks", searchLabel: "Znajdź pojęcie", searchPlaceholder: "np. koalicja, budżet, frakcja …", clearSearch: "Wyczyść wyszukiwanie", of: "z", reset: "Resetuj", jumpToLetter: "Przejdź do litery", letterLabel: "Litera", toIndex: "Do indeksu", noResultTitle: "Nie znaleziono pasującego pojęcia", noResultText: "Spróbuj innego hasła lub zresetuj filtry i wyszukiwanie.", sourcesKicker: "Kontekst", sourcesTitle: "Źródła i uwagi", sourcesLead1: "Te hasła to redakcyjne, krótkie wyjaśnienia w prostym języku. Nie zastępują porady prawnej ani oficjalnych definicji.", sourcesLead2: "Do sprawdzenia i pogłębienia przydatne są te publiczne źródła referencyjne (dostęp: 25.12.2026):", source1: "Bundestag niemiecki – Pojęcia parlamentarne A–Z", source1Desc: "Pojęcia dotyczące parlamentu, legislacji i posłów", source2: "Federalna Komisarz Wyborcza – Leksykon wyborczy", source2Desc: "Pojęcia dotyczące wyborów, systemu wyborczego i oficjalnych wyników", source3: "Bundeszentrale für politische Bildung – Leksykony", source3Desc: "Podstawowe pojęcia polityczne i kontekst", source4: "Ustawa Zasadnicza Republiki Federalnej Niemiec", source4Desc: "Tekst konstytucji, udostępniony przez Federalne Ministerstwo Sprawiedliwości", note: "Znalazłeś błąd?", corrections: "Zgłoś poprawkę", allSources: "Wszystkie źródła", noDef: "Brak informacji.", filterLabel: "Filtr tematu", all: "Wszystkie", cat_wahlen: "Wybory", cat_parlament: "Parlament", cat_recht: "Prawo", cat_finanzen: "Finanse", cat_migration: "Migracja" },
-  pt: { kicker: "Consulta", h1: "Glossário político", dek: "Termos importantes da política e das eleições — curtos, claros e neutros.", badgeAZ: "A–Z", badgeSources: "Com fontes", termsWord: "termos", termWord: "termo", searchEyebrow: "Pesquisa e índice", searchLabel: "Encontrar um termo", searchPlaceholder: "p. ex. coligação, orçamento, grupo parlamentar …", clearSearch: "Limpar pesquisa", of: "de", reset: "Repor", jumpToLetter: "Ir para a letra", letterLabel: "Letra", toIndex: "Para o índice", noResultTitle: "Nenhum termo encontrado", noResultText: "Tente outro termo ou reponha os filtros e a pesquisa.", sourcesKicker: "Contexto", sourcesTitle: "Fontes e notas", sourcesLead1: "Estas entradas são explicações editoriais curtas em linguagem simples. Não substituem aconselhamento jurídico nem definições oficiais.", sourcesLead2: "Para verificar e aprofundar, estas obras de referência públicas são úteis (consultadas em 25.12.2026):", source1: "Bundestag alemão – Termos parlamentares A–Z", source1Desc: "Termos sobre parlamento, legislação e deputados", source2: "Diretora Federal Eleitoral – Glossário eleitoral", source2Desc: "Termos sobre eleições, sistema eleitoral e resultados oficiais", source3: "Bundeszentrale für politische Bildung – Léxicos", source3Desc: "Conceitos políticos básicos e enquadramento", source4: "Lei Fundamental da República Federal da Alemanha", source4Desc: "Texto constitucional, disponibilizado pelo Ministério Federal da Justiça", note: "Encontrou um erro?", corrections: "Reportar correção", allSources: "Todas as fontes", noDef: "Sem informação.", filterLabel: "Filtro de tema", all: "Todos", cat_wahlen: "Eleições", cat_parlament: "Parlamento", cat_recht: "Direito", cat_finanzen: "Finanças", cat_migration: "Migração" },
-  tr: { kicker: "Başvuru", h1: "Siyasi sözlük", dek: "Siyaset ve seçimlerle ilgili önemli terimler — kısa, anlaşılır ve tarafsız.", badgeAZ: "A–Z", badgeSources: "Kaynaklı", termsWord: "terim", termWord: "terim", searchEyebrow: "Arama ve dizin", searchLabel: "Terim bul", searchPlaceholder: "ör. koalisyon, bütçe, parlamento grubu …", clearSearch: "Aramayı temizle", of: "/", reset: "Sıfırla", jumpToLetter: "Harfe git", letterLabel: "Harf", toIndex: "Dizine dön", noResultTitle: "Eşleşen terim bulunamadı", noResultText: "Başka bir terim deneyin veya filtreleri ve aramayı sıfırlayın.", sourcesKicker: "Bağlam", sourcesTitle: "Kaynaklar ve notlar", sourcesLead1: "Bu maddeler sade dilde yazılmış kısa editoryal açıklamalardır. Hukuki danışmanlığın veya resmi tanımların yerini tutmaz.", sourcesLead2: "Doğrulama ve daha fazla bilgi için şu kamuya açık başvuru kaynakları yararlıdır (erişim: 25.12.2026):", source1: "Alman Federal Meclisi – Parlamento terimleri A–Z", source1Desc: "Parlamento, yasama ve milletvekilleriyle ilgili terimler", source2: "Federal Seçim İdaresi – Seçim sözlüğü", source2Desc: "Seçimler, seçim sistemi ve resmi sonuçlarla ilgili terimler", source3: "Bundeszentrale für politische Bildung – Sözlükler", source3Desc: "Temel siyasi kavramlar ve bağlam", source4: "Almanya Federal Cumhuriyeti Temel Yasası", source4Desc: "Anayasa metni, Federal Adalet Bakanlığı tarafından sunulur", note: "Bir hata mı buldunuz?", corrections: "Düzeltme bildirin", allSources: "Tüm kaynaklar", noDef: "Bilgi yok.", filterLabel: "Konu filtresi", all: "Tümü", cat_wahlen: "Seçimler", cat_parlament: "Parlamento", cat_recht: "Hukuk", cat_finanzen: "Finans", cat_migration: "Göç" },
+  de: { kicker: "Nachschlagen", h1: "Politisches Glossar", dek: "Wichtige Begriffe aus Politik und Wahlen – kurz, verständlich und neutral erklärt.", badgeAZ: "A–Z", badgeSources: "Mit Quellen", termsWord: "Begriffe", termWord: "Begriff", searchEyebrow: "Suche & Index", searchLabel: "Finde einen Begriff", searchPlaceholder: "z. B. Koalition, Haushalt, Fraktion …", searchShort: "Begriff suchen", clearSearch: "Suche leeren", of: "von", reset: "Suche zurücksetzen", jumpToLetter: "Nach Anfangsbuchstaben springen", letterLabel: "Buchstabe", toIndex: "Zum Index", noResultTitle: "Kein passender Begriff gefunden", noResultText: "Probiere einen anderen Suchbegriff oder setze Filter und Suche zurück.", sourcesKicker: "Einordnung", sourcesTitle: "Quellen und Hinweise", sourcesLead1: "Die Begriffe sind redaktionelle Kurzerklärungen in einfacher Sprache. Sie ersetzen keine Rechtsberatung und keine amtlichen Definitionen im Einzelfall.", sourcesLead2: "Zum Nachprüfen und Vertiefen eignen sich diese öffentlichen Nachschlagewerke (abgerufen am 25.12.2026):", source1: "Deutscher Bundestag – Parlamentsbegriffe A–Z", source1Desc: "Begriffe rund um Parlament, Gesetzgebung und Abgeordnete", source2: "Die Bundeswahlleiterin – Wahl-Lexikon", source2Desc: "Begriffe zu Wahlen, Wahlsystem und amtlichen Ergebnissen", source3: "Bundeszentrale für politische Bildung – Lexika", source3Desc: "Politische Grundbegriffe und Einordnungen", source4: "Grundgesetz für die Bundesrepublik Deutschland", source4Desc: "Verfassungstext, bereitgestellt vom Bundesministerium der Justiz", note: "Fehler gefunden?", corrections: "Korrektur melden", allSources: "Quellenübersicht", noDef: "Keine Angabe.", filterLabel: "Themenfilter", all: "Alle", cat_wahlen: "Wahlen", cat_parlament: "Parlament", cat_recht: "Recht", cat_finanzen: "Finanzen", cat_migration: "Migration" },
+  en: { kicker: "Reference", h1: "Political glossary", dek: "Important terms from politics and elections — short, clear, and neutral.", badgeAZ: "A–Z", badgeSources: "With sources", termsWord: "terms", termWord: "term", searchEyebrow: "Search & index", searchLabel: "Find a term", searchPlaceholder: "e.g. coalition, budget, parliamentary group …", searchShort: "Search terms", clearSearch: "Clear search", of: "of", reset: "Reset search", jumpToLetter: "Jump to letter", letterLabel: "Letter", toIndex: "To index", noResultTitle: "No matching term found", noResultText: "Try a different search term or reset filters and search.", sourcesKicker: "Context", sourcesTitle: "Sources and notes", sourcesLead1: "These entries are editorial short explanations in plain language. They do not replace legal advice or official definitions in individual cases.", sourcesLead2: "For verification and further reading, these public reference works are useful (accessed 25 Dec 2026):", source1: "German Bundestag – Parliamentary terms A–Z", source1Desc: "Terms about parliament, legislation, and members", source2: "Federal Returning Officer – Election glossary", source2Desc: "Terms about elections, the electoral system, and official results", source3: "Federal Agency for Civic Education – Glossaries", source3Desc: "Basic political terms and background", source4: "Basic Law for the Federal Republic of Germany", source4Desc: "Constitutional text, provided by the Federal Ministry of Justice", note: "Found an error?", corrections: "Report a correction", allSources: "All sources", noDef: "No information available.", filterLabel: "Topic filter", all: "All", cat_wahlen: "Elections", cat_parlament: "Parliament", cat_recht: "Law", cat_finanzen: "Finance", cat_migration: "Migration" },
+  fr: { kicker: "Référence", h1: "Glossaire politique", dek: "Des termes importants de la politique et des élections — courts, clairs et neutres.", badgeAZ: "A–Z", badgeSources: "Avec sources", termsWord: "termes", termWord: "terme", searchEyebrow: "Recherche & index", searchLabel: "Trouver un terme", searchPlaceholder: "p. ex. coalition, budget, groupe parlementaire …", searchShort: "Rechercher un terme", clearSearch: "Effacer la recherche", of: "sur", reset: "Réinitialiser", jumpToLetter: "Aller à la lettre", letterLabel: "Lettre", toIndex: "Vers l’index", noResultTitle: "Aucun terme correspondant", noResultText: "Essayez un autre terme ou réinitialisez les filtres et la recherche.", sourcesKicker: "Contexte", sourcesTitle: "Sources et remarques", sourcesLead1: "Ces entrées sont de courtes explications rédactionnelles en langage simple. Elles ne remplacent pas un avis juridique ni des définitions officielles.", sourcesLead2: "Pour vérifier et approfondir, ces ouvrages de référence publics sont utiles (consultés le 25.12.2026) :", source1: "Bundestag allemand – Termes parlementaires A–Z", source1Desc: "Termes sur le parlement, la législation et les députés", source2: "Directrice fédérale des élections – Lexique électoral", source2Desc: "Termes sur les élections, le système électoral et les résultats officiels", source3: "Bundeszentrale für politische Bildung – Lexiques", source3Desc: "Notions politiques de base et mises en contexte", source4: "Loi fondamentale pour la République fédérale d’Allemagne", source4Desc: "Texte constitutionnel, fourni par le ministère fédéral de la Justice", note: "Une erreur ?", corrections: "Signaler une correction", allSources: "Toutes les sources", noDef: "Aucune information.", filterLabel: "Filtre thématique", all: "Tous", cat_wahlen: "Élections", cat_parlament: "Parlement", cat_recht: "Droit", cat_finanzen: "Finances", cat_migration: "Migration" },
+  es: { kicker: "Consulta", h1: "Glosario político", dek: "Términos importantes de la política y las elecciones — breves, claros y neutrales.", badgeAZ: "A–Z", badgeSources: "Con fuentes", termsWord: "términos", termWord: "término", searchEyebrow: "Búsqueda e índice", searchLabel: "Buscar un término", searchPlaceholder: "p. ej. coalición, presupuesto, grupo parlamentario …", searchShort: "Buscar término", clearSearch: "Borrar búsqueda", of: "de", reset: "Restablecer", jumpToLetter: "Ir a la letra", letterLabel: "Letra", toIndex: "Al índice", noResultTitle: "No se encontró ningún término", noResultText: "Prueba con otro término o restablece los filtros y la búsqueda.", sourcesKicker: "Contexto", sourcesTitle: "Fuentes y notas", sourcesLead1: "Estas entradas son explicaciones editoriales breves en lenguaje sencillo. No sustituyen el asesoramiento legal ni las definiciones oficiales.", sourcesLead2: "Para comprobar y profundizar, sirven estas obras de referencia públicas (consultadas el 25.12.2026):", source1: "Bundestag alemán – Términos parlamentarios A–Z", source1Desc: "Términos sobre el parlamento, la legislación y los diputados", source2: "Directora Federal Electoral – Glosario electoral", source2Desc: "Términos sobre elecciones, sistema electoral y resultados oficiales", source3: "Bundeszentrale für politische Bildung – Léxicos", source3Desc: "Conceptos políticos básicos y contexto", source4: "Ley Fundamental de la República Federal de Alemania", source4Desc: "Texto constitucional, proporcionado por el Ministerio Federal de Justicia", note: "¿Has encontrado un error?", corrections: "Informar de una corrección", allSources: "Todas las fuentes", noDef: "Sin información.", filterLabel: "Filtro temático", all: "Todos", cat_wahlen: "Elecciones", cat_parlament: "Parlamento", cat_recht: "Derecho", cat_finanzen: "Finanzas", cat_migration: "Migración" },
+  it: { kicker: "Consultazione", h1: "Glossario politico", dek: "Termini importanti della politica e delle elezioni — brevi, chiari e neutrali.", badgeAZ: "A–Z", badgeSources: "Con fonti", termsWord: "termini", termWord: "termine", searchEyebrow: "Ricerca e indice", searchLabel: "Trova un termine", searchPlaceholder: "es. coalizione, bilancio, gruppo parlamentare …", searchShort: "Cerca termine", clearSearch: "Cancella ricerca", of: "di", reset: "Reimposta", jumpToLetter: "Vai alla lettera", letterLabel: "Lettera", toIndex: "All’indice", noResultTitle: "Nessun termine trovato", noResultText: "Prova con un altro termine o reimposta filtri e ricerca.", sourcesKicker: "Contesto", sourcesTitle: "Fonti e note", sourcesLead1: "Queste voci sono brevi spiegazioni editoriali in linguaggio semplice. Non sostituiscono consulenza legale né definizioni ufficiali.", sourcesLead2: "Per verificare e approfondire sono utili queste opere di riferimento pubbliche (consultate il 25.12.2026):", source1: "Bundestag tedesco – Termini parlamentari A–Z", source1Desc: "Termini su parlamento, legislazione e deputati", source2: "Direttrice federale delle elezioni – Glossario elettorale", source2Desc: "Termini su elezioni, sistema elettorale e risultati ufficiali", source3: "Bundeszentrale für politische Bildung – Lessici", source3Desc: "Concetti politici di base e contesto", source4: "Legge fondamentale della Repubblica Federale di Germania", source4Desc: "Testo costituzionale, fornito dal Ministero federale della Giustizia", note: "Hai trovato un errore?", corrections: "Segnala una correzione", allSources: "Tutte le fonti", noDef: "Nessuna informazione.", filterLabel: "Filtro tematico", all: "Tutti", cat_wahlen: "Elezioni", cat_parlament: "Parlamento", cat_recht: "Diritto", cat_finanzen: "Finanze", cat_migration: "Migrazione" },
+  pl: { kicker: "Słownik", h1: "Słownik polityczny", dek: "Ważne pojęcia z polityki i wyborów — krótko, jasno i neutralnie.", badgeAZ: "A–Z", badgeSources: "Ze źródłami", termsWord: "pojęć", termWord: "pojęcie", searchEyebrow: "Szukaj i indeks", searchLabel: "Znajdź pojęcie", searchPlaceholder: "np. koalicja, budżet, frakcja …", searchShort: "Szukaj pojęcia", clearSearch: "Wyczyść wyszukiwanie", of: "z", reset: "Resetuj", jumpToLetter: "Przejdź do litery", letterLabel: "Litera", toIndex: "Do indeksu", noResultTitle: "Nie znaleziono pasującego pojęcia", noResultText: "Spróbuj innego hasła lub zresetuj filtry i wyszukiwanie.", sourcesKicker: "Kontekst", sourcesTitle: "Źródła i uwagi", sourcesLead1: "Te hasła to redakcyjne, krótkie wyjaśnienia w prostym języku. Nie zastępują porady prawnej ani oficjalnych definicji.", sourcesLead2: "Do sprawdzenia i pogłębienia przydatne są te publiczne źródła referencyjne (dostęp: 25.12.2026):", source1: "Bundestag niemiecki – Pojęcia parlamentarne A–Z", source1Desc: "Pojęcia dotyczące parlamentu, legislacji i posłów", source2: "Federalna Komisarz Wyborcza – Leksykon wyborczy", source2Desc: "Pojęcia dotyczące wyborów, systemu wyborczego i oficjalnych wyników", source3: "Bundeszentrale für politische Bildung – Leksykony", source3Desc: "Podstawowe pojęcia polityczne i kontekst", source4: "Ustawa Zasadnicza Republiki Federalnej Niemiec", source4Desc: "Tekst konstytucji, udostępniony przez Federalne Ministerstwo Sprawiedliwości", note: "Znalazłeś błąd?", corrections: "Zgłoś poprawkę", allSources: "Wszystkie źródła", noDef: "Brak informacji.", filterLabel: "Filtr tematu", all: "Wszystkie", cat_wahlen: "Wybory", cat_parlament: "Parlament", cat_recht: "Prawo", cat_finanzen: "Finanse", cat_migration: "Migracja" },
+  pt: { kicker: "Consulta", h1: "Glossário político", dek: "Termos importantes da política e das eleições — curtos, claros e neutros.", badgeAZ: "A–Z", badgeSources: "Com fontes", termsWord: "termos", termWord: "termo", searchEyebrow: "Pesquisa e índice", searchLabel: "Encontrar um termo", searchPlaceholder: "p. ex. coligação, orçamento, grupo parlamentar …", searchShort: "Pesquisar termo", clearSearch: "Limpar pesquisa", of: "de", reset: "Repor", jumpToLetter: "Ir para a letra", letterLabel: "Letra", toIndex: "Para o índice", noResultTitle: "Nenhum termo encontrado", noResultText: "Tente outro termo ou reponha os filtros e a pesquisa.", sourcesKicker: "Contexto", sourcesTitle: "Fontes e notas", sourcesLead1: "Estas entradas são explicações editoriais curtas em linguagem simples. Não substituem aconselhamento jurídico nem definições oficiais.", sourcesLead2: "Para verificar e aprofundar, estas obras de referência públicas são úteis (consultadas em 25.12.2026):", source1: "Bundestag alemão – Termos parlamentares A–Z", source1Desc: "Termos sobre parlamento, legislação e deputados", source2: "Diretora Federal Eleitoral – Glossário eleitoral", source2Desc: "Termos sobre eleições, sistema eleitoral e resultados oficiais", source3: "Bundeszentrale für politische Bildung – Léxicos", source3Desc: "Conceitos políticos básicos e enquadramento", source4: "Lei Fundamental da República Federal da Alemanha", source4Desc: "Texto constitucional, disponibilizado pelo Ministério Federal da Justiça", note: "Encontrou um erro?", corrections: "Reportar correção", allSources: "Todas as fontes", noDef: "Sem informação.", filterLabel: "Filtro de tema", all: "Todos", cat_wahlen: "Eleições", cat_parlament: "Parlamento", cat_recht: "Direito", cat_finanzen: "Finanças", cat_migration: "Migração" },
+  tr: { kicker: "Başvuru", h1: "Siyasi sözlük", dek: "Siyaset ve seçimlerle ilgili önemli terimler — kısa, anlaşılır ve tarafsız.", badgeAZ: "A–Z", badgeSources: "Kaynaklı", termsWord: "terim", termWord: "terim", searchEyebrow: "Arama ve dizin", searchLabel: "Terim bul", searchPlaceholder: "ör. koalisyon, bütçe, parlamento grubu …", searchShort: "Terim ara", clearSearch: "Aramayı temizle", of: "/", reset: "Sıfırla", jumpToLetter: "Harfe git", letterLabel: "Harf", toIndex: "Dizine dön", noResultTitle: "Eşleşen terim bulunamadı", noResultText: "Başka bir terim deneyin veya filtreleri ve aramayı sıfırlayın.", sourcesKicker: "Bağlam", sourcesTitle: "Kaynaklar ve notlar", sourcesLead1: "Bu maddeler sade dilde yazılmış kısa editoryal açıklamalardır. Hukuki danışmanlığın veya resmi tanımların yerini tutmaz.", sourcesLead2: "Doğrulama ve daha fazla bilgi için şu kamuya açık başvuru kaynakları yararlıdır (erişim: 25.12.2026):", source1: "Alman Federal Meclisi – Parlamento terimleri A–Z", source1Desc: "Parlamento, yasama ve milletvekilleriyle ilgili terimler", source2: "Federal Seçim İdaresi – Seçim sözlüğü", source2Desc: "Seçimler, seçim sistemi ve resmi sonuçlarla ilgili terimler", source3: "Bundeszentrale für politische Bildung – Sözlükler", source3Desc: "Temel siyasi kavramlar ve bağlam", source4: "Almanya Federal Cumhuriyeti Temel Yasası", source4Desc: "Anayasa metni, Federal Adalet Bakanlığı tarafından sunulur", note: "Bir hata mı buldunuz?", corrections: "Düzeltme bildirin", allSources: "Tüm kaynaklar", noDef: "Bilgi yok.", filterLabel: "Konu filtresi", all: "Tümü", cat_wahlen: "Seçimler", cat_parlament: "Parlamento", cat_recht: "Hukuk", cat_finanzen: "Finans", cat_migration: "Göç" },
 };
 
 const t = copy[lang] || copy.de;
@@ -70,10 +70,9 @@ const total = entries.length;
   </section>
 
   <section class="content glossar-content">
-    <div class="glossar-sticky-sentinel" id="glossar-sticky-sentinel" aria-hidden="true"></div>
-    <div class="glossar-toolbar card" id="glossar-index">
-      <div class="glossar-toolbar-top">
-        <div class="glossar-toolbar-title">
+    <div class="glossar-panel" id="glossar-controls">
+      <div class="glossar-panel-head">
+        <div class="glossar-panel-title">
           <p class="glossar-toolbar-eyebrow">{t.searchEyebrow}</p>
           <label class="glossar-search-label" for="glossar-search">{t.searchLabel}</label>
         </div>
@@ -92,25 +91,53 @@ const total = entries.length;
       </div>
 
       <div class="glossar-filters" aria-label={t.filterLabel}>
-        <span class="glossar-filters-label">{t.filterLabel}</span>
-        <div class="glossar-chip-row">
+        <span class="glossar-filters-label" id="glossar-filters-label">{t.filterLabel}</span>
+        <div class="glossar-chip-row" role="group" aria-labelledby="glossar-filters-label">
           <button type="button" class="glossar-chip is-active" data-filter="all" aria-pressed="true">{t.all}</button>
           {categories.map((cat) => (
             <button type="button" class="glossar-chip" data-filter={cat} aria-pressed="false">{t[`cat_${cat}`]}</button>
           ))}
         </div>
       </div>
+    </div>
 
-      <div class="glossar-toolbar-bottom">
-        <nav class="glossar-letter-nav" aria-label={t.jumpToLetter}>
-          {groups.map((group) => (
-            <a class="glossar-letter" href={`#glossar-${group.letter}`} data-letter-link={group.letter} aria-label={`${t.letterLabel} ${group.letter}`}>
-              <span class="glossar-letter-char">{group.letter}</span>
-            </a>
-          ))}
-        </nav>
+    <div class="glossar-index-card" id="glossar-index">
+      <div class="glossar-index-head">
+        <h2 class="glossar-index-title">{t.jumpToLetter}</h2>
         <button type="button" class="glossar-reset" id="glossar-reset" hidden>{t.reset}</button>
       </div>
+      <nav class="glossar-letter-nav glossar-letter-nav--full" aria-label={t.jumpToLetter}>
+        {groups.map((group) => (
+          <a class="glossar-letter" href={`#glossar-${group.letter}`} data-letter-link={group.letter} aria-label={`${t.letterLabel} ${group.letter}`}>
+            <span class="glossar-letter-char">{group.letter}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="glossar-dock" id="glossar-dock" role="region" aria-label={t.searchEyebrow}>
+      <div class="glossar-dock-main">
+        <div class="glossar-search-wrap glossar-dock-search">
+          <svg class="glossar-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="glossar-search-dock" class="glossar-search-input glossar-dock-input" placeholder={t.searchShort || t.searchLabel} aria-label={t.searchLabel} autocomplete="off" spellcheck="false" />
+          <button type="button" class="glossar-input-clear glossar-dock-clear" id="glossar-dock-clear" aria-label={t.clearSearch} hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <select id="glossar-dock-filter" class="glossar-dock-select" aria-label={t.filterLabel}>
+          <option value="all">{t.all}</option>
+          {categories.map((cat) => (
+            <option value={cat}>{t[`cat_${cat}`]}</option>
+          ))}
+        </select>
+      </div>
+      <nav class="glossar-letter-nav glossar-letter-nav--dock" aria-label={t.jumpToLetter}>
+        {groups.map((group) => (
+          <a class="glossar-letter" href={`#glossar-${group.letter}`} data-letter-link={group.letter} aria-label={`${t.letterLabel} ${group.letter}`}>
+            <span class="glossar-letter-char">{group.letter}</span>
+          </a>
+        ))}
+      </nav>
     </div>
 
     <div class="glossar-groups" id="glossar-groups">
@@ -178,9 +205,14 @@ const total = entries.length;
     const emptyReset = document.getElementById('glossar-empty-reset');
     const inputClear = document.getElementById('glossar-input-clear');
     const kbd = document.getElementById('glossar-kbd');
-    const toolbar = document.getElementById('glossar-index');
-    const sentinel = document.getElementById('glossar-sticky-sentinel');
+    const indexCard = document.getElementById('glossar-index');
+    const dock = document.getElementById('glossar-dock');
+    const dockInput = document.getElementById('glossar-search-dock');
+    const dockClear = document.getElementById('glossar-dock-clear');
+    const dockFilter = document.getElementById('glossar-dock-filter');
     let activeFilter = 'all';
+    let dockVisible = false;
+    let scrollTicking = false;
 
     function normalize(value) { return String(value || '').toLocaleLowerCase(lang || 'de').trim(); }
     function escapeRegExp(value) { return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -218,13 +250,13 @@ const total = entries.length;
     }
 
     function currentLetter() {
+      const offset = headerHeight() + (dock ? dock.offsetHeight : 0) + 14;
       let current = '';
-      const offset = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--glossar-sticky-top'), 10) || 76) + (toolbar ? toolbar.offsetHeight : 120) + 24;
-      sections.forEach((section) => {
-        if (section.hidden) return;
+      for (const section of sections) {
+        if (section.hidden) continue;
         const rect = section.getBoundingClientRect();
-        if (rect.top <= offset && rect.bottom > offset) current = section.getAttribute('data-letter-section') || '';
-      });
+        if (rect.top <= offset + 28) current = section.getAttribute('data-letter-section') || '';
+      }
       if (!current) {
         const first = sections.find((s) => !s.hidden);
         if (first) current = first.getAttribute('data-letter-section') || '';
@@ -244,8 +276,15 @@ const total = entries.length;
           link.setAttribute('aria-current', 'true');
           const nav = link.parentElement;
           if (nav && nav.scrollWidth > nav.clientWidth) {
-            const left = link.offsetLeft - nav.clientWidth / 2 + link.clientWidth / 2;
-            nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+            const linkLeft = link.offsetLeft;
+            const linkRight = linkLeft + link.offsetWidth;
+            const viewLeft = nav.scrollLeft;
+            const viewRight = viewLeft + nav.clientWidth;
+            if (linkLeft < viewLeft + 8 || linkRight > viewRight - 8) {
+              const left = linkLeft - nav.clientWidth / 2 + link.offsetWidth / 2;
+              const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              nav.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
           }
         } else {
           link.removeAttribute('aria-current');
@@ -300,33 +339,63 @@ const total = entries.length;
       syncCurrentLetter();
     }
 
-    function clearAll() {
-      if (input) input.value = '';
-      activeFilter = 'all';
+    function syncFilterUI() {
       chips.forEach((chip) => {
-        const on = chip.getAttribute('data-filter') === 'all';
+        const on = chip.getAttribute('data-filter') === activeFilter;
         chip.classList.toggle('is-active', on);
         chip.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      filter('');
-      input?.focus();
+      if (dockFilter && dockFilter.value !== activeFilter) dockFilter.value = activeFilter;
     }
 
-    input?.addEventListener('input', () => filter(input.value));
+    function clearAll(focusTarget) {
+      activeFilter = 'all';
+      if (input) input.value = '';
+      if (dockInput) dockInput.value = '';
+      if (inputClear) inputClear.hidden = true;
+      if (dockClear) dockClear.hidden = true;
+      syncFilterUI();
+      filter('');
+      (focusTarget || input)?.focus();
+    }
+
+    function activeQuery() {
+      return (input && input.value) || (dockInput && dockInput.value) || '';
+    }
+
+    function syncQuery(value, source) {
+      if (input && source !== input && input.value !== value) input.value = value;
+      if (dockInput && source !== dockInput && dockInput.value !== value) dockInput.value = value;
+      const has = value.length > 0;
+      if (inputClear) inputClear.hidden = !has;
+      if (dockClear) dockClear.hidden = !has;
+      if (kbd) kbd.hidden = has || document.activeElement === input;
+    }
+
+    function onSearchInput(el) {
+      const value = el.value;
+      syncQuery(value, el);
+      filter(value);
+    }
+
+    input?.addEventListener('input', () => onSearchInput(input));
+    dockInput?.addEventListener('input', () => onSearchInput(dockInput));
     input?.addEventListener('focus', () => { if (kbd) kbd.hidden = true; });
     input?.addEventListener('blur', () => { if (kbd && !input.value) kbd.hidden = false; });
-    reset?.addEventListener('click', clearAll);
-    emptyReset?.addEventListener('click', clearAll);
-    inputClear?.addEventListener('click', () => { if (input) { input.value = ''; filter(''); input.focus(); } });
+    reset?.addEventListener('click', () => clearAll(input));
+    emptyReset?.addEventListener('click', () => clearAll(input));
+    inputClear?.addEventListener('click', () => clearAll(input));
+    dockClear?.addEventListener('click', () => clearAll(dockInput));
     chips.forEach((chip) => chip.addEventListener('click', () => {
       activeFilter = chip.getAttribute('data-filter') || 'all';
-      chips.forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      filter(input ? input.value : '');
+      syncFilterUI();
+      filter(activeQuery());
     }));
+    dockFilter?.addEventListener('change', () => {
+      activeFilter = dockFilter.value || 'all';
+      syncFilterUI();
+      filter(activeQuery());
+    });
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -334,65 +403,154 @@ const total = entries.length;
       const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
       event.preventDefault();
-      input?.focus();
+      (dockVisible && dockInput ? dockInput : input)?.focus();
     });
 
-    function setStickyOffset() {
-      const top = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--glossar-sticky-top'), 10) || 76;
-      const h = toolbar ? toolbar.offsetHeight : 120;
-      document.documentElement.style.setProperty('--glossar-sticky-offset', (top + h + 16) + 'px');
-    }
-    function setStickyTop() {
+    function headerHeight() {
       const siteTop = document.querySelector('.site-top');
-      const h = siteTop ? Math.ceil(siteTop.getBoundingClientRect().height) : 0;
+      return siteTop ? Math.ceil(siteTop.getBoundingClientRect().height) : 76;
+    }
+
+    function updateDockGeometry() {
+      const h = headerHeight();
       document.documentElement.style.setProperty('--glossar-sticky-top', h + 'px');
-      setStickyOffset();
+      const content = document.querySelector('.glossar-content');
+      if (content) {
+        const rect = content.getBoundingClientRect();
+        document.documentElement.style.setProperty('--glossar-dock-left', Math.round(rect.left) + 'px');
+        document.documentElement.style.setProperty('--glossar-dock-width', Math.round(rect.width) + 'px');
+      }
+      const dockHeight = dock ? dock.offsetHeight : 0;
+      document.documentElement.style.setProperty('--glossar-dock-h', dockHeight + 'px');
     }
-    setStickyTop();
-    window.addEventListener('resize', () => { setStickyTop(); syncCurrentLetter(); });
-    window.addEventListener('scroll', syncCurrentLetter, { passive: true });
-    if (sentinel && toolbar && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          toolbar.classList.toggle('is-stuck', !entry.isIntersecting);
-          window.requestAnimationFrame(setStickyOffset);
-        });
-      }, { rootMargin: '-1px 0px 0px 0px', threshold: 0 });
-      io.observe(sentinel);
+
+    function glossarHashTarget(hash) {
+      if (!hash || hash.length < 2 || hash.charAt(0) !== '#') return null;
+      try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return null; }
     }
+
+    function scrollToGlossarHash(hash, behavior) {
+      const target = glossarHashTarget(hash);
+      if (!target) return false;
+      const isIndex = hash === '#glossar-index';
+      const reserveDock = !isIndex && dock ? dock.offsetHeight + 12 : 0;
+      const gap = headerHeight() + reserveDock + 14;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - gap);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : (behavior || 'smooth') });
+      return true;
+    }
+
+    document.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      if (!link.closest('.glossar-content, .glossar-dock')) return;
+      const hash = link.getAttribute('href');
+      const target = glossarHashTarget(hash);
+      if (!target) return;
+      event.preventDefault();
+      if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+      scrollToGlossarHash(hash);
+      window.requestAnimationFrame(() => { updateDockVisibility(); syncCurrentLetter(); });
+    });
+
+    if (window.location.hash && glossarHashTarget(window.location.hash)) {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => scrollToGlossarHash(window.location.hash, 'auto')));
+      window.addEventListener('load', () => scrollToGlossarHash(window.location.hash, 'auto'));
+    }
+
+    function updateDockVisibility() {
+      if (!dock || !indexCard) return;
+      const show = indexCard.getBoundingClientRect().bottom <= headerHeight() + 12;
+      if (show === dockVisible) return;
+      dockVisible = show;
+      dock.classList.toggle('is-visible', show);
+    }
+
+    function onScrollFrame() {
+      scrollTicking = false;
+      syncCurrentLetter();
+      updateDockVisibility();
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateDockGeometry();
+      updateDockVisibility();
+      syncCurrentLetter();
+    });
+
+    if (dock && dock.parentElement !== document.body) document.body.appendChild(dock);
+    updateDockGeometry();
+    requestAnimationFrame(() => {
+      updateDockGeometry();
+      updateDockVisibility();
+    });
+    window.addEventListener('load', updateDockGeometry);
     filter('');
-    setStickyOffset();
+    updateDockVisibility();
   </script>
 
 <style>
   .glossar-hero { padding-bottom: 10px; }
   .glossar-content { padding-top: 24px; }
-  .glossar-sticky-sentinel { height: 1px; margin-top: -1px; }
 
-  .glossar-toolbar {
-    position: sticky;
-    top: var(--glossar-sticky-top, 76px);
-    z-index: 30;
-    padding: 20px 22px;
-    margin-bottom: 24px;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 3%, var(--color-surface)) 0%, var(--color-surface) 100%);
-    transition: padding 0.18s ease, box-shadow 0.18s ease;
+  /* ---- Control panel (in normal flow) ---- */
+  .glossar-panel {
+    padding: 22px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 4%, var(--color-surface)) 0%, var(--color-surface) 68%);
+    box-shadow: var(--shadow-sm);
   }
-  .glossar-toolbar.is-stuck { padding: 14px 18px; box-shadow: var(--shadow-md); }
-  .glossar-toolbar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-  .glossar-toolbar.is-stuck .glossar-toolbar-top { margin-bottom: 10px; }
+  .glossar-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
   .glossar-toolbar-eyebrow { margin: 0 0 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
-  .glossar-toolbar.is-stuck .glossar-toolbar-eyebrow { display: none; }
-  .glossar-search-label { display: block; font-size: 1.1rem; font-weight: 650; color: var(--color-text); line-height: 1.25; }
-  .glossar-toolbar.is-stuck .glossar-search-label { font-size: 0.96rem; }
+  .glossar-search-label { display: block; font-size: 1.15rem; font-weight: 650; color: var(--color-text); line-height: 1.25; }
   .glossar-count { margin: 2px 0 0; font-size: 0.84rem; color: var(--color-text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .glossar-count-num { font-weight: 700; color: var(--color-text); }
 
+  /* ---- A–Z index card (in normal flow) ---- */
+  .glossar-index-card {
+    padding: 18px 20px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 12px;
+  }
+  .glossar-index-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .glossar-index-title { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); }
+
   .glossar-search-wrap { position: relative; }
   .glossar-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
-  .glossar-search-input { width: 100%; min-height: 50px !important; padding-left: 48px !important; padding-right: 86px !important; font-size: 1rem !important; border-radius: 14px !important; }
+  .glossar-search-input {
+    width: 100%;
+    min-height: 52px !important;
+    padding: 0 88px 0 48px !important;
+    font-size: 1rem !important;
+    color: var(--color-text) !important;
+    background: var(--color-bg) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: 15px !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .glossar-search-input::placeholder { color: var(--color-text-muted); opacity: 0.85; }
+  .glossar-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+  .glossar-search-input:focus {
+    outline: none !important;
+    border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-border)) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent);
+  }
   .glossar-toolbar.is-stuck .glossar-search-input { min-height: 44px !important; }
   .glossar-input-clear { position: absolute; right: 46px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; background: transparent; color: var(--color-text-muted); cursor: pointer; }
+  .glossar-input-clear[hidden] { display: none; }
   .glossar-input-clear:hover { background: var(--color-bg-muted); color: var(--color-text); }
   .glossar-input-clear:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .glossar-kbd { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); min-width: 24px; height: 24px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 6px; background: var(--color-bg-muted); color: var(--color-text-muted); font-size: 0.72rem; font-family: inherit; }
@@ -405,7 +563,6 @@ const total = entries.length;
   .glossar-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .glossar-chip.is-active { border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border)); background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface)); color: var(--color-primary); }
 
-  .glossar-toolbar-bottom { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-border); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
   .glossar-letter-nav { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
   .glossar-letter { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 8px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text-soft); text-decoration: none; font-size: 0.82rem; font-weight: 700; line-height: 1; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
   .glossar-letter:hover { transform: translateY(-1px); background: var(--color-bg-muted); border-color: var(--color-border-strong); color: var(--color-text); text-decoration: none; }
@@ -418,17 +575,17 @@ const total = entries.length;
   .glossar-reset:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
 
   .glossar-groups { display: grid; gap: 28px; }
-  .glossar-section { scroll-margin-top: var(--glossar-sticky-offset, calc(var(--glossar-sticky-top, 76px) + 170px)); }
+  .glossar-section { scroll-margin-top: 120px; }
   .glossar-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border); }
   .glossar-section-title { margin: 0; display: inline-flex; align-items: baseline; gap: 14px; min-width: 0; }
   .glossar-section-letter { display: block; font-family: var(--font-serif); font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 0.95; font-weight: 400; color: var(--color-text); letter-spacing: -0.03em; }
-  .glossar-section-count { font-size: 0.82rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; line-height: 1.5; }
+  .glossar-section-count { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.35em; font-size: 0.82rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; line-height: 1.5; }
   .glossar-back-index { font-size: 0.8rem; color: var(--color-text-muted); text-decoration: none; border-bottom: 1px solid transparent; white-space: nowrap; flex: 0 0 auto; }
   .glossar-back-index:hover { color: var(--color-text); border-bottom-color: currentColor; }
   .glossar-back-index:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
 
   .glossar-term-list { margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .glossar-term { margin: 0; padding: 20px 22px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-surface); box-shadow: 0 1px 2px rgba(0,0,0,0.02); scroll-margin-top: var(--glossar-sticky-offset, calc(var(--glossar-sticky-top, 76px) + 170px)); min-width: 0; }
+  .glossar-term { margin: 0; padding: 20px 22px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-surface); box-shadow: 0 1px 2px rgba(0,0,0,0.02); scroll-margin-top: 120px; min-width: 0; }
   .glossar-term-name { margin: 0 0 8px; font-size: 1.06rem; font-weight: 680; line-height: 1.35; color: var(--color-text); }
   .glossar-term-link { color: inherit; text-decoration: none; text-underline-offset: 3px; }
   .glossar-term-link:hover { color: var(--color-primary); text-decoration: underline; }
@@ -452,28 +609,130 @@ const total = entries.length;
   .glossar-sources-note { margin: 16px 0 0; font-size: 0.84rem; color: var(--color-text-muted); line-height: 1.7; }
   .glossar-sources-note a { color: inherit; }
 
+  /* ---- Compact sticky dock (appears after the index card) ---- */
+  .glossar-dock {
+    position: fixed;
+    top: calc(var(--glossar-sticky-top, 76px) + 8px);
+    left: var(--glossar-dock-left, 16px);
+    width: var(--glossar-dock-width, calc(100vw - 32px));
+    max-width: calc(100vw - 24px);
+    margin: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--color-border-strong) 22%, var(--color-border));
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px) scale(0.99);
+    transform-origin: top center;
+    transition:
+      opacity 0.2s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.32s;
+  }
+  .glossar-dock.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition:
+      opacity 0.18s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s;
+  }
+  .glossar-dock-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .glossar-dock-search { flex: 1 1 auto; min-width: 0; }
+  .glossar-dock-search .glossar-search-icon { left: 13px; width: 16px; height: 16px; }
+  .glossar-dock-input {
+    min-height: 42px !important;
+    padding-left: 40px !important;
+    padding-right: 38px !important;
+    border-radius: 12px !important;
+    font-size: 0.92rem !important;
+  }
+  .glossar-dock-clear { right: 6px; width: 28px; height: 28px; }
+  .glossar-dock-select {
+    flex: 0 0 auto;
+    min-height: 42px;
+    max-width: 132px;
+    padding: 0 28px 0 12px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .glossar-dock-select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .glossar-letter-nav--dock {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 2px 2px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .glossar-letter-nav--dock::-webkit-scrollbar { display: none; }
+  .glossar-letter-nav--dock .glossar-letter {
+    flex: 0 0 auto;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0 7px;
+    border-radius: 9px;
+    font-size: 0.78rem;
+  }
+
+  @media (min-width: 1024px) {
+    .glossar-dock { flex-direction: row; align-items: center; gap: 16px; padding: 10px 14px; }
+    .glossar-dock-main { flex: 0 0 auto; gap: 10px; }
+    .glossar-dock-search { flex: 0 0 230px; width: 230px; }
+    .glossar-dock-select { max-width: 150px; }
+    .glossar-letter-nav--dock { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+  }
+
   @media (min-width: 900px) {
     .glossar-term-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   }
   @media (max-width: 700px) {
-    .glossar-toolbar { padding: 14px 14px; }
-    .glossar-toolbar.is-stuck { padding: 10px 12px; }
-    .glossar-toolbar-top { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 10px; }
-    .glossar-toolbar-eyebrow { display: none; }
-    .glossar-search-label { font-size: 1rem; }
+    .glossar-panel { padding: 18px 16px; border-radius: 18px; }
+    .glossar-panel-head { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 12px; }
+    .glossar-search-label { font-size: 1.02rem; }
     .glossar-kbd { display: none; }
-    .glossar-search-input { min-height: 46px !important; padding-right: 52px !important; }
+    .glossar-search-input { min-height: 48px !important; padding-right: 52px !important; }
     .glossar-input-clear { right: 12px; }
-    .glossar-filters { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .glossar-filters { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; }
     .glossar-filters-label { padding-top: 0; }
-    .glossar-chip-row { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .glossar-chip-row { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .glossar-chip-row::-webkit-scrollbar { display: none; }
     .glossar-chip { flex: 0 0 auto; }
-    .glossar-toolbar-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .glossar-letter-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-    .glossar-letter { flex: 0 0 auto; }
+    .glossar-index-card { padding: 16px 14px; border-radius: 18px; }
+    .glossar-letter-nav--full { gap: 7px; }
+    .glossar-letter-nav--full .glossar-letter { min-width: 34px; min-height: 34px; }
     .glossar-section-head { align-items: flex-start; }
     .glossar-term { padding: 18px; }
     .glossar-source-item { grid-template-columns: 1fr; gap: 4px; }
     .glossar-sources { padding: 20px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glossar-dock,
+    .glossar-dock.is-visible { transition: opacity 0.15s ease; transform: none; }
+    .glossar-letter,
+    .glossar-chip,
+    .glossar-search-input { transition: none; }
+  }
+
+  @media print {
+    .glossar-dock { display: none !important; }
   }
 </style>
