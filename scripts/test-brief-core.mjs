@@ -22,6 +22,14 @@ import {
 
   classifyCategory,
 
+  effectiveCategory,
+
+  isSelectableEntry,
+
+  isRoutineEntry,
+
+  isAppointmentEntry,
+
   politicalRelevance,
 
   isPoliticalItem,
@@ -966,6 +974,52 @@ ok('selectBriefEntries: unpolitische Wettbewerbsmeldung wird nicht ausgewählt',
 const diverseGeo = selectDiverseDayItems([geiseltalseeEntry, realVoteEntry], 8);
 
 ok('selectDiverseDayItems: unpolitische Wettbewerbsmeldung wird nicht ausgewählt', diverseGeo.every((e) => e.id !== 'geo'));
+
+// --- Regression: Klassifikation, Kategorie-Normalisierung und Routinefilter ---
+
+eq('classifyCategory: hochgesetzte Zahlen sind kein Gesetz', classifyCategory('Tempo 80 statt Tempo 30', 'Unbekannte haben die Zahlen hochgesetzt.'), 'meldung');
+
+eq('classifyCategory: eingesetzte Stoffe sind kein Gesetz', classifyCategory('Treibhauseffekt sinkt', 'Die eingesetzten Gase gingen zurück.'), 'meldung');
+
+eq('classifyCategory: gesetzlich Versicherte sind kein Gesetz', classifyCategory('Änderungen 2027', 'Gesetzlich Krankenversicherte müssen mehr tragen.'), 'meldung');
+
+eq('classifyCategory: Gesetzeskompositum wird erkannt', classifyCategory('Vorteile für E-Autos', 'Das Elektromobilitätsgesetz gewährt Vorteile.'), 'gesetz');
+
+eq('classifyCategory: Verordnungskompositum wird erkannt', classifyCategory('Umsetzung der EU-Entwaldungsverordnung', 'Die Verordnung ist in Kraft.'), 'gesetz');
+
+eq('classifyCategory: Bundesrat stimmt Reform zu', classifyCategory('18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung mit Maßgaben zu', ''), 'abstimmung');
+
+eq('classifyCategory: Kritik an der Regierung ist keine Regierungshandlung', classifyCategory('Umwelt-Negativpreis für Energiepolitik der Bundesregierung', 'Der Naturschutzbund verleiht der Bundesregierung den Negativpreis. Die Organisation kritisiert die Politik.'), 'meldung');
+
+eq('classifyCategory: Richterbund-Kritik ist keine Regierungshandlung', classifyCategory('Richterbund kritisiert Personalie von AfD-Justizminister', 'Der Richterbund warnt vor der Personalie des Ministers.'), 'meldung');
+
+const staleCategoryEntry = { title: 'Tempo 80 statt Tempo 30', summary: 'Unbekannte haben die Zahlen hochgesetzt.', category: 'gesetz', tags: ['mdr'] };
+
+eq('effectiveCategory: überschreibt veraltete gespeicherte Kategorie', effectiveCategory(staleCategoryEntry), 'meldung');
+
+eq('effectiveCategory: behält gespeicherte Kategorie ohne Textsignale', effectiveCategory({ title: 'A1', category: 'abstimmung' }), 'abstimmung');
+
+const anfrageMitGesetz = { title: 'Enge Grenzen für Zurückstellung von Reservisten', summary: 'Die Bundesregierung beantwortet eine Anfrage der AfD zum Reservestärkungsgesetz.', category: 'gesetz', tags: ['bundestag'], date: '2026-12-29' };
+
+eq('effectiveCategory: Antwort auf Anfrage wird Kleine Anfrage', effectiveCategory(anfrageMitGesetz), 'kleine-anfrage');
+
+ok('relevanceScore: Kleine Anfrage bleibt niedrig', relevanceScore(anfrageMitGesetz) <= 20);
+
+const unweltPreis = { title: 'Umwelt-Negativpreis für Energiepolitik der Bundesregierung', summary: 'Der Naturschutzbund verleiht der Bundesregierung den Negativpreis. Die Organisation kritisiert die Energiepolitik. Die Bundesregierung erhält die Auszeichnung für ihre Energiepolitik.', category: 'regierung', tags: ['tagesschau'], date: '2026-12-30' };
+
+ok('Politikfilter: Auszeichnung ist kein Wettbewerbssignal', !politicalRelevance(unweltPreis.title, unweltPreis.summary).topics.includes('wettbewerb'));
+
+ok('relevanceScore: Negativpreis-Kritik rankt nicht als Regierungsentscheidung', relevanceScore(unweltPreis) < 100);
+
+ok('isSelectableEntry: Termin/Tagesordnung wird ausgeschlossen', !isSelectableEntry({ title: 'Parlament: Tagesordnung komplett (120. - 122. Sitzung)', category: 'debatte', tags: ['bundestag'] }));
+
+ok('isSelectableEntry: Akkreditierungsstelle wird ausgeschlossen', !isSelectableEntry({ title: 'Akkreditierungsstelle vom 24. bis 31. Dezember 2026 geschlossen', category: 'meldung', tags: ['bundestag'] }));
+
+ok('isSelectableEntry: Wochenzeitung ohne Routinewort bleibt auswählbar', isSelectableEntry({ title: 'Wochenzeitung „Das Parlament“: Demokratieforscher sieht zweite Zeitenwende', summary: 'Der Forscher sieht in der Wahl des Ministerpräsidenten eine Zeitenwende.', category: 'meldung', tags: ['bundestag'] }));
+
+ok('isAppointmentEntry: Datumspräfix allein ist kein Termin', !isAppointmentEntry({ title: '18.12.2026 | Bundesrat bringt Gesetzentwurf auf den Weg', category: 'gesetz' }));
+
+ok('isRoutineEntry: Wochenzeitung ist keine Routine', !isRoutineEntry({ title: 'Wochenzeitung „Das Parlament“: Interview mit Demokratieforscher', category: 'meldung' }));
 
 if (failed) {
 

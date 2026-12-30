@@ -262,10 +262,15 @@ export function canonicalUrl(url) {
   }
 }
 
+const LEADING_DATE_RE = /^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]\s*/;
+
+export function stripDatePrefix(title) {
+  return String(title || '').replace(LEADING_DATE_RE, '');
+}
+
 // Vergleichbarer Titel: Datumspräfixe (z. B. "18.12.2026 | ") und Satzzeichen entfernt.
 export function normalizeTitle(title) {
-  return String(title || '')
-    .replace(/^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]\s*/, '')
+  return stripDatePrefix(title)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .replace(/\s+/g, ' ')
@@ -699,14 +704,15 @@ export function rankEntries(entries) {
   );
 }
 
-// Top-Auswahl: höchstens eine Kleine Anfrage unter den ersten drei Plätzen.
+// Top-Auswahl: nur auswählbare Einträge, höchstens eine Kleine Anfrage unter
+// den ersten drei Plätzen.
 export function topEntries(entries, n = 3) {
   const out = [];
   let anfragenInTop3 = 0;
   for (const entry of rankEntries(entries)) {
     if (out.length >= n) break;
-    if (isClearlyNonPoliticalEntry(entry)) continue;
-    if (entry.category === 'kleine-anfrage' && out.length < 3) {
+    if (!isSelectableEntry(entry)) continue;
+    if (effectiveCategory(entry) === 'kleine-anfrage' && out.length < 3) {
       if (anfragenInTop3 >= 1) continue;
       anfragenInTop3++;
     }
@@ -720,7 +726,7 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
   const counts = new Map();
   const out = [];
   for (const entry of rankEntries(entries)) {
-    if (isClearlyNonPoliticalEntry(entry)) continue;
+    if (!isSelectableEntry(entry)) continue;
     const day = entry.date || '';
     const n = counts.get(day) || 0;
     if (n >= maxPerDay) continue;
@@ -762,7 +768,7 @@ function daySourceInfo(item = {}) {
 }
 
 export function selectDiverseDayItems(items, maxPerDay = 8) {
-  const ranked = rankEntries(Array.isArray(items) ? items : []).filter((item) => !isClearlyNonPoliticalEntry(item));
+  const ranked = rankEntries(Array.isArray(items) ? items : []).filter((item) => isSelectableEntry(item));
   if (maxPerDay <= 0 || !ranked.length) return [];
   const mediaCap = Math.min(DAY_MEDIA_MAX, Math.max(1, maxPerDay - 1));
   const mediaMin = maxPerDay >= 4 ? Math.min(DAY_MEDIA_MIN, mediaCap) : 0;
@@ -875,7 +881,7 @@ export function buildDailySummaryPrompt(items) {
   const lines = ranked.map((it, i) => {
     const source = it.sources?.[0]?.label || it.sourceLabel || '';
     const summary = it.summary && it.summary !== it.title ? ` – ${it.summary}` : '';
-    const category = DAILY_SUMMARY_CATEGORY_LABELS[it.category] || 'Meldung';
+    const category = DAILY_SUMMARY_CATEGORY_LABELS[effectiveCategory(it)] || 'Meldung';
     return `${i + 1}. [${category}] ${it.title || ''}${summary}${source ? ` (Quelle: ${source})` : ''}`;
   });
   return {
@@ -1021,39 +1027,112 @@ function shouldAppearToday(category, title, description) {
 // Politischer Kontext für Abstimmungen und Beschlüsse: parlamentarische,
 // gesetzgeberische oder regierungsamtliche Bezüge. "Abstimmung" allein kann
 // auch eine Online-Abstimmung, Leserwahl oder einen Ortswettbewerb meinen.
-const VOTE_CONTEXT_RE = /\b(?:bundestag|bundesrat|landtag|abgeordnetenhaus|parlament\w*|ausschuss|ausschüsse|abgeordnet\w*|fraktion\w*|\w*gesetz(?!geber)\w*|antrag\w*|anträge|beschluss\w*|beschlüsse|vorlage\w*|verordnung\w*|reform\w*|haushalt\w*|etat\w*|(?:bundes|landes)?regierung\w*|kabinett\w*|(?:bundes|landes)?minister\w*|(?:bundes)?kanzler\w*|koalition\w*|opposition\w*|partei\w*|volksabstimmung\w*|referendum\w*|bürgerentscheid\w*|gemeinderat\w*|stadtrat\w*|kreistag\w*|wahlkreis\w*|wahlprogramm\w*|koalitionsvertrag\w*)\b/i;
+const VOTE_CONTEXT_RE = /\b(?:bundestag|bundesrat|landtag|abgeordnetenhaus|parlament\w*|ausschuss\w*|abgeordnet\w*|fraktion\w*|\w*gesetz(?!geber)\w*|antrag\w*|anträge|beschluss\w*|beschlüsse|vorlage\w*|verordnung\w*|reform\w*|haushalt\w*|etat\w*|(?:bundes|landes)?regierung\w*|kabinett\w*|(?:bundes|landes)?minister\w*|(?:bundes)?kanzler\w*|koalition\w*|opposition\w*|partei\w*|volksabstimmung\w*|referendum\w*|bürgerentscheid\w*|gemeinderat\w*|stadtrat\w*|kreistag\w*|wahlkreis\w*|wahlprogramm\w*|koalitionsvertrag\w*)\b/i;
 
 function hasPoliticalVoteContext(text) {
   return VOTE_CONTEXT_RE.test(String(text || ''));
 }
 
+// Tatsächliche Abstimmungs-/Beschlusshandlung, nicht bloß das Nennen des
+// Begriffs "Abstimmung" (z. B. Beschreibung einer bestehenden Wahlordnung).
+const VOTE_DECISION_RE = /(?<![\p{L}])(?:abgestimmt|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}])|zustimmung|angenommen|abgelehnt|beschl(?:ie(?:ß|ss)t|oss(?:en)?|ießen)|beschluss(?:empfehlung|vorlage|fassung)?|namentliche?[\p{L}]*\s+abstimmung|abstimmung\s+(?:über|zum|zur|findet|fand|erfolgt)\b)(?![\p{L}])/iu;
+
+// Nur ausdrückliche Abstimmungs-/Zustimmungssignale rechtfertigen die höchste
+// Relevanzstufe vor einem bloßen Beschluss.
+const VOTE_STRONG_RE = /(?<![\p{L}])(?:abstimm[\p{L}]*|abgestimmt|namentlich[\p{L}]*|angenommen|abgelehnt|zustimmung|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}]))(?![\p{L}])/iu;
+
+// Gesetzliche Regelung; erkennt auch Komposita wie "Elektromobilitätsgesetz"
+// oder "Entwaldungsverordnung", aber nicht "hochgesetzt", "eingesetzten",
+// "gesetzlich", "Gesetzgeber" oder "Gesetzgebung".
+const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|verabschied[\p{L}]*)(?![\p{L}])/iu;
+
+// Regierungsbezug nur bei erkennbarer Regierungshandlung im selben Satz, nicht
+// bei bloßer Nennung von Regierung/Minister als Objekt der Kritik (z. B.
+// Umwelt-Negativpreis, Richterbund-Kritik, Kommentar über US-Außenminister).
+const GOVERNMENT_ACTOR_RE = /(?<![\p{L}])(?:(?:bundes|landes)?regierung(?:en)?|bundeskabinett|kabinett(?:e|en)?|(?:bundes|vize)?kanzler(?:in)?|chancellor|[\p{L}]*minister(?!präsident)[\p{L}]*|ministerium[\p{L}]*|staatssekretär(?:in)?[\p{L}]*)(?![\p{L}])/iu;
+const GOVERNMENT_ACTION_RE = /(?<![\p{L}])(?:plant|beschließt|beschloss|entscheidet|entschied|will|prüft|setzt|setzte|legt|legte|teilt\s+mit|teilte\s+mit|erklärt|erklärte|fordert|forderte|fördert|förderte|kündigt|kündigte|verhängt|verhängte|beantwortet|antwortet|antwortete|stellt|stellte|startet|startete|initiiert|initiierte|einigt|einigte|verabschiedet|verabschiedete|warnt|warnte|kritisiert|kritisierte|sagt|sagte|bestätigt|bestätigte|dementiert|dementierte|weist|wies|nimmt|nahm|gibt|gab|macht|machte|sieht|sah|empfängt|empfing|berät|beriet|beschäftigt|beschäftigte|äußert|äußerte|bezieht|bezog|hält|hielt|bringt|brachte|übernimmt|übernahm|spricht|sprach|trifft|traf|führt|führte|bezweifelt|bezweifeln|bestreitet|bestreiten|erwägt|erwägen|unterstützt|unterstützte|lehnt|lehnte|genehmigt|genehmigte|untersagt|untersagte|lässt|ließ|sichert|sicherte|finanziert|finanzierte|ermöglicht|ermöglichte|welcome|welcomes|welcomed|announces?|announced|warns?|warned|says?|said|condemns?|condemned|calls?|called|urges?|urged|agrees?|agreed|rejects?|rejected|supports?|supported|opposes?|opposed)(?![\p{L}])/iu;
+const GOVERNMENT_STATEMENT_RE = /(?<![\p{L}])(?:statement|erklärung|pressemitteilung|mitteilung)(?![\p{L}])/iu;
+
+const TERMINE_TITLE_RE = /\b(?:termin(?:e|hinweis)?|bildtermine?|medienöffentlicher?\s+termin(?:e)?)\b/i;
+const KLEINE_ANFRAGE_RE = /kleine[-\s]?anfrage|\bfragt (?:nach|zu)\b|\banfrage (?:der|zur|von|des|den)\b|\b(?:beantwortet|antwortet|antwortete|antwort)\b[^.!?]{0,80}\banfrage\b/i;
+const DEBATTE_TITLE_RE = /(?<![\p{L}])(?:debatte[\p{L}]*|debattier[\p{L}]*|plenum|plenar[\p{L}]*|(?:erste|zweite|dritte)\s+lesung|tagesordnung[\p{L}]*|sitzung[\p{L}]*)(?![\p{L}])/iu;
+const DEBATTE_SUMMARY_RE = /(?<![\p{L}])(?:bundestagsdebatte[\p{L}]*|landtagsdebatte[\p{L}]*|plenardebatte[\p{L}]*|plenarsitzung[\p{L}]*|tagesordnung[\p{L}]*|(?:erste|zweite|dritte)\s+lesung|(?:debatte|debatten)\s+(?:im|in\s+der|in\s+dem)\s+(?:bundestag|landtag|parlament)|im\s+(?:bundestag|landtag|parlament)\s+debattiert)(?![\p{L}])/iu;
+
+const VALID_CATEGORIES = new Set(['abstimmung', 'gesetz', 'regierung', 'debatte', 'kleine-anfrage', 'meldung', 'termine']);
+
+// Kategorie wird aus Titel und den ersten beiden Sätzen der Kurzfassung
+// bestimmt. Spätere Nebensätze (z. B. Rückblick auf verabschiedete Gesetze in
+// einem Interview) sollen die Einordnung nicht dominieren.
+function firstSentences(text, count = 2) {
+  const s = stripDatePrefix(String(text || '').replace(/\s+/g, ' ').trim());
+  if (!s) return '';
+  const parts = s.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"„(])/);
+  return parts.slice(0, count).join(' ').trim();
+}
+
+function hasGovernmentAction(titleText, lead) {
+  const chunks = [
+    titleText,
+    ...String(lead || '').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean),
+  ];
+  for (const chunk of chunks) {
+    const actor = chunk.match(GOVERNMENT_ACTOR_RE);
+    if (!actor) continue;
+    // Handlung muss nach dem Regierungsakteur im selben Satz folgen; so werden
+    // Kritik-Objekte ("Kritik an der Bundesregierung") nicht als Regierungshandlung gewertet.
+    const rest = chunk.slice(actor.index);
+    if (GOVERNMENT_ACTION_RE.test(rest)) return true;
+  }
+  if (GOVERNMENT_ACTOR_RE.test(titleText) && GOVERNMENT_STATEMENT_RE.test(titleText)) return true;
+  return false;
+}
+
+function classifyCategoryDetailed(title, description) {
+  const titleText = stripDatePrefix(String(title || '')).replace(/\s+/g, ' ').trim();
+  const lead = firstSentences(description, 2);
+  const t = `${titleText} ${lead}`.toLowerCase();
+
+  // Termine nur anhand des Titels erkennen, nicht wegen beiläufiger Nennung.
+  if (TERMINE_TITLE_RE.test(titleText)) return { category: CATEGORY_TERMINE, matched: true };
+
+  // Kleine Anfrage (auch hib-Titel wie "AfD fragt nach ..." und Antworten).
+  if (KLEINE_ANFRAGE_RE.test(t)) return { category: 'kleine-anfrage', matched: true };
+
+  // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur bei tatsächlicher
+  // Entscheidung und politischem Kontext – nicht bei Anträgen, Gewinnspielen,
+  // Leserwahlen oder Ortswettbewerben.
+  if (hasPoliticalVoteContext(t) && VOTE_DECISION_RE.test(t)) return { category: 'abstimmung', matched: true };
+
+  // Gesetz/Verordnung
+  if (LAW_RE.test(t)) return { category: 'gesetz', matched: true };
+
+  // Regierung mit Handlungsbezug
+  if (hasGovernmentAction(titleText, lead)) return { category: 'regierung', matched: true };
+
+  // Debatte (inkl. Tagesordnung/Plenarsitzung)
+  if (DEBATTE_TITLE_RE.test(titleText) || DEBATTE_SUMMARY_RE.test(lead)) return { category: 'debatte', matched: true };
+
+  return { category: 'meldung', matched: false };
+}
+
 // Classification function: determines the category of a feed item
 function classifyCategory(title, description) {
-  const t = `${title} ${description}`.toLowerCase();
+  return classifyCategoryDetailed(title, description).category;
+}
 
-  // Check for termine first
-  if (/termin|terminanhalt|bildtermine?/i.test(t)) {
-    return CATEGORY_TERMINE;
-  }
-
-  // Check for Kleine Anfrage (auch hib-Titel wie "AfD fragt nach ...")
-  if (/kleine anfrage|\bfragt (nach|zu)\b|\banfrage (der|zur|von)\b/i.test(t)) return 'kleine-anfrage';
-
-  // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur im politischen
-  // Kontext – nicht bei Gewinnspielen, Leserwahlen oder Ortswettbewerben.
-  if (hasPoliticalVoteContext(t) && /abstimm|namentlich|angenommen|abgelehnt|beschlossen|beschluss/.test(t)) return 'abstimmung';
-
-  // Check for gesetz
-  if (/gesetz|gesetzentwurf|verabschied/.test(t)) return 'gesetz';
-
-  // Check for regierung
-  if (/regierung|bundeskabinett|minister|bundesregierung/.test(t)) return 'regierung';
-
-  // Check for debatte (inkl. Tagesordnung/Plenarsitzung)
-  if (/debatte|plenum|plenar|beratung|erste lesung|zweite lesung|dritte lesung|tagesordnung|sitzung/.test(t)) return 'debatte';
-
-  // Default to meldung
-  return 'meldung';
+// Wirksame Kategorie: aus dem aktuellen Text abgeleitet, damit veraltete
+// gespeicherte Kategorien das Ranking nicht verfälschen. Sehr knappe Einträge
+// ohne eigenständige Kurzfassung (z. B. manuell/synthetisch angelegte Tests)
+// behalten ihre gespeicherte Kategorie, wenn der Text keine Kategorie vorgibt.
+export function effectiveCategory(entry = {}) {
+  const title = String(entry?.title || '');
+  const text = entryText(entry);
+  const result = classifyCategoryDetailed(title, text);
+  if (result.matched) return result.category;
+  const stored = String(entry?.category || '');
+  const hasOwnSummary = text && normalizeTitle(text) !== normalizeTitle(title);
+  if (!hasOwnSummary && VALID_CATEGORIES.has(stored)) return stored;
+  return result.category;
 }
 
 // Politische Themenfelder: Gesetz, Regierung, Parlament, Parteien, Wirtschaft,
@@ -1062,13 +1141,17 @@ function classifyCategory(title, description) {
 const POLITICAL_SIGNALS = [
   { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
   { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekretär)/i },
-  { topic: 'gesetz', points: 3, re: /\b(gesetz(?!geber)|verordnung|beschluss|beschlossen|verabschiedet|reform|novelle)/i },
+  { topic: 'gesetz', points: 3, re: LAW_RE },
+  { topic: 'gesetz', points: 2, re: /\b(beschluss|beschlossen|verabschiedet|reform|novelle)\b/i },
   { topic: 'gesetz', points: 3, re: /\b(?:abstimmung|abgestimmt)/i, needsVoteContext: true },
   { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
   { topic: 'parteien', points: 2, re: /\bGrüne[n]?\b/ },
   { topic: 'wirtschaft', points: 2, re: /\b(wirtschaft|konjunktur|inflation|haushalt|steuer|zoll|arbeitsmarkt|unternehmen|industrie|gewerkschaft|tarif|preise|energiepolitik)/i },
   { topic: 'soziales', points: 2, re: /\b(rente|pflege|gesundheit|kranken|krankschreibung|kassenärzt|grippe|corona|infektion|rki\b|robert koch|bürgergeld|sozial|bildung|schule|miete|mieter|mietpreis|wohnung|wohnungen|wohnungsmarkt|wohnungsnot|wohnraum|wohnen|wohngeld|wohnkosten|armut)/i },
-  { topic: 'sicherheit', points: 2, re: /\b(sicherheit|polizei|bundeswehr|verteidigung|krieg|angriff|raketen|einschläge|terror|spionage|kriminalität|justiz|gericht|verfassungsschutz|asyl|abschieb|migration|grenz|fahndung)/i },
+  { topic: 'sicherheit', points: 2, re: /\b(sicherheit|bundeswehr|verteidigung|krieg|angriff|raketen|einschläge|terror|spionage|kriminalität|justiz|gericht|verfassungsschutz|asyl|abschieb|migration|grenz|fahndung)/i },
+  // "Polizei" allein (z. B. lokale Polizeimeldung/Verkehrsschilder-Streich)
+  // ist noch kein Politiksignal; es zählt nur mit weiterem Politikbezug.
+  { topic: 'sicherheit', points: 2, re: /\bpolizei\w*\b/i, needsOtherPolitical: true },
   { topic: 'eu', points: 2, re: /\b(eu\b|europäische union|europäisches parlament|europäische kommission|kommission|brüssel|europäer|nato)/i },
   { topic: 'international', points: 2, re: /\b(usa|trump|russland|ukraine|israel|iran|china|serbien|türkei|syrien|außenpolitik|diplomatie|vereinte nationen|uno|kongress)/i },
 ];
@@ -1083,7 +1166,7 @@ const NON_POLITICAL_SIGNALS = [
   { topic: 'medien', points: 2, re: /\b(tagesschau24|fernsehprogramm|programmhinweis|marktbericht|dax|börse|aktie)/i },
   { topic: 'ziviles engagement', points: 2, re: /\b(spende|spenden|hilfsorganisation|ehrenamt|guten zweck|bedürftige)/i },
   { topic: 'tourismus', points: 4, re: /\b(tauchort|tauchsee|tauchgebiet|tauchschule|tauchurlaub|tauchen|taucher|schnorcheln|strand|strände|wanderweg|wanderung|ausflugsziel|ausflugsziele|freizeitpark|sehenswürdigkeit|sehenswürdigkeiten)\b/i },
-  { topic: 'wettbewerb', points: 4, re: /\b(wettbewerb|wettkampf)\b(?=[^.]*\b(?:schönst\w*|besten?|preis|titel|auszeichnung|sieger|gewinner|teilnehmer|nominiert|abstimmung|stimmen)\b)|\b(leserwahl|publikumspreis|publikumswahl|online-?abstimmung|schönst(?:e|er|es|en)|beliebtest(?:e|er|es|en)|preisverleihung)\b|\bauszeichnung\s+(?:als|für)\b/i },
+  { topic: 'wettbewerb', points: 4, re: /\b(wettbewerb|wettkampf)\b(?=[^.]*\b(?:schönst\w*|besten?|preis|titel|auszeichnung|sieger|gewinner|teilnehmer|nominiert|abstimmung|stimmen)\b)|\b(leserwahl|publikumspreis|publikumswahl|online-?abstimmung|schönst(?:e|er|es|en)|beliebtest(?:e|er|es|en)|preisverleihung)\b/i },
 ];
 
 // Programmhinweise und Sendungsseiten (z. B. "Politbarometer vom …") sind
@@ -1111,11 +1194,21 @@ export function politicalRelevance(title, description = '') {
   const topics = new Set();
   let political = 0;
   let nonPolitical = 0;
+  const weakSignals = [];
   for (const signal of POLITICAL_SIGNALS) {
     if (!signal.re.test(text)) continue;
     if (signal.needsVoteContext && !hasPoliticalVoteContext(text)) continue;
+    if (signal.needsOtherPolitical) { weakSignals.push(signal); continue; }
     political += signal.points;
     topics.add(signal.topic);
+  }
+  // Schwache Signale wie "Polizei" zählen nur, wenn bereits ein anderes
+  // politisches Thema getroffen wurde.
+  if (political >= 2) {
+    for (const signal of weakSignals) {
+      political += signal.points;
+      topics.add(signal.topic);
+    }
   }
   for (const signal of NON_POLITICAL_SIGNALS) {
     if (!signal.re.test(text)) continue;
@@ -1158,7 +1251,68 @@ export function isPoliticalEntry(entry = {}) {
 // ferngehalten, auch wenn sie aus älteren Daten noch eine politische Kategorie tragen.
 export function isClearlyNonPoliticalEntry(entry = {}) {
   const relevance = politicalRelevance(entry?.title, entryText(entry));
-  return !relevance.relevant && relevance.nonPolitical > 0;
+  if (relevance.relevant) return false;
+  if (relevance.nonPolitical > 0) return true;
+  // Meldungen aus nicht-institutionellen Quellen ohne jedes Politiksignal
+  // (z. B. lokale Polizei-/Verkehrsmeldung) sind ebenfalls unpolitisch.
+  const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
+  if (!tags.length) return false;
+  if (tags.some((t) => POLITICAL_INSTITUTIONS.includes(t))) return false;
+  return true;
+}
+
+// Termine, Sitzungs- und Verfahrenshinweise: nur am Titel erkennen, damit
+// inhaltliche Interviews/Meldungen mit beiläufigen Datums- oder Terminworten
+// nicht ausgeschlossen werden.
+const APPOINTMENT_TITLE_PATTERNS = [
+  /\b(?:am|vom|für den)\s+(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i,
+  /\b\w*sitzung(?:en)?\b/i,
+  /\banhörung(?:en)?\b/i,
+  /\btagesordnung(?:en)?\b/i,
+  /\bsitzungswoche\b/i,
+  /\btermin(?:e|en|hinweis)?\b/i,
+  /\bbildtermine?\b/i,
+];
+
+const ROUTINE_TITLE_PATTERNS = [
+  /medienöffentliche? termine?/i,
+  /bildtermine?/i,
+  /terminhinweis/i,
+  /presstermin/i,
+  /öffentliche anhörung/i,
+  /sitzungswoche/i,
+  /tagesordnungen?/i,
+  /ergänzungsmitteilung/i,
+  /akkreditierungsstelle/i,
+  /marktbericht/i,
+  /\bdax\b/i,
+  /börsenbericht/i,
+  /lotterie/i,
+  /el gordo/i,
+  /wetter(bericht|vorhersage)?/i,
+  /unwetterwarnung/i,
+  /tagesschau24/i,
+  /fernsehprogramm/i,
+  /programmhinweis/i,
+];
+
+export function isAppointmentEntry(entry = {}) {
+  if ((entry.category || '') === 'termine') return true;
+  const title = stripDatePrefix(entry.title);
+  return APPOINTMENT_TITLE_PATTERNS.some((re) => re.test(title));
+}
+
+export function isRoutineEntry(entry = {}) {
+  if (isAppointmentEntry(entry)) return true;
+  const title = stripDatePrefix(entry.title);
+  return ROUTINE_TITLE_PATTERNS.some((re) => re.test(title));
+}
+
+// Zentraler Auswahlfilter für Top-Listen, Tagesauswahl und Briefinhalt.
+export function isSelectableEntry(entry = {}) {
+  if (!entry || !String(entry.title || '').trim()) return false;
+  if (isRoutineEntry(entry)) return false;
+  return !isClearlyNonPoliticalEntry(entry);
 }
 
 // Wie viele Menschen betreffen die Themen? Breite Politikfelder zählen mehr
@@ -1176,12 +1330,14 @@ const BROAD_SCOPE = /\b(millionen?|milliarden?|bundesweit|deutschlandweit|fläch
 
 export function impactScore(entry = {}) {
   const text = `${entry.title || ''} ${entryText(entry)}`;
+  const category = effectiveCategory(entry);
   let score = 0;
   for (const signal of IMPACT_SIGNALS) if (signal.re.test(text)) score += signal.points;
   if (BROAD_SCOPE.test(text)) score += 8;
   if (/\b\d{1,3}(?:\.\d{3})+(?:,\d+)?\b/.test(text)) score += 4; // große Zahlen wie 800.000
-  if (entry.category === 'kleine-anfrage') score = Math.min(score, 10);
-  if (entry.category === 'termine') score = 0;
+  if (category === 'kleine-anfrage') score = Math.min(score, 10);
+  if (category === 'termine') score = 0;
+  if (isClearlyNonPoliticalEntry(entry)) score = Math.min(score, 10);
   return Math.min(score, 40);
 }
 
@@ -1191,16 +1347,26 @@ const CATEGORY_BASE = { abstimmung: 100, gesetz: 90, regierung: 80, debatte: 60,
 
 export function relevanceScore(entry = {}) {
   const text = `${entry.title || ''} ${entryText(entry)}`;
-  let score = (CATEGORY_BASE[entry.category] ?? 40) + impactScore(entry);
+  const category = effectiveCategory(entry);
+  const nonPolitical = isClearlyNonPoliticalEntry(entry);
+  let score = (CATEGORY_BASE[category] ?? 40) + impactScore(entry);
   // Ausdrückliche Signale für Entscheidungen vor bloßen Meldungen. "Abstimmung"
-  // zählt nur mit politischem Kontext, nicht in Wettbewerben oder Leserwahlen.
-  const voteWords = /\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i.test(text);
-  if (voteWords && hasPoliticalVoteContext(text)) score = Math.max(score, 120);
-  else if (/\bbeschluss|\bbeschlossen\b|\bverabschiedet\b/i.test(text)) score = Math.max(score, 110);
-  else if (/\bgesetz|\bgesetzentwurf/i.test(text)) score = Math.max(score, 100);
+  // zählt nur bei tatsächlicher Entscheidung mit politischem Kontext, nicht in
+  // Anträgen, Wettbewerben oder Leserwahlen. Kleine Anfragen bleiben bewusst
+  // niedrig, auch wenn in ihrer Antwort ein Gesetz genannt wird.
+  if (!nonPolitical) {
+    if (category === 'abstimmung') {
+      if (hasPoliticalVoteContext(text) && VOTE_STRONG_RE.test(text)) score = Math.max(score, 120);
+      else score = Math.max(score, 110);
+    } else if (category === 'gesetz') {
+      score = Math.max(score, 100);
+    }
+  }
+  if (category === 'kleine-anfrage') score = Math.min(score, 20);
+  if (category === 'termine') score = Math.min(score, 5);
   // Klar unpolitische Themen dürfen trotz gespeicherter Kategorie nicht wie
   // politische Entscheidungen ranken.
-  if (isClearlyNonPoliticalEntry(entry)) return Math.min(score, 10);
+  if (nonPolitical) return Math.min(score, 10);
   return score;
 }
 
@@ -1333,6 +1499,8 @@ export {
   bundleTermineItems,
   generateTermineSummary,
   extractiveFallbackSummary,
+  CATEGORY_TERMINE,
+  VALID_CATEGORIES,
 };
 
 // Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
@@ -1398,23 +1566,25 @@ export async function summarizeItem(item, feed, env = {}) {
   }
 
   const date = item.date || berlinToday();
+  const entry = {
+    id: `auto-${slug(item.link || title).slice(0, 60)}`,
+    date,
+    title,
+    summary,
+    status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : (mode === 'excerpt' ? 'Quellenbasiert (Auszug)' : 'Ohne KI – nur Titel'),
+    lastChecked: date,
+    sources: [{ label: feed.sourceLabel, url: item.link, date }],
+    tags: [feed.tag, 'Automatisch', ...(aiDraft ? ['KI-Entwurf'] : [])],
+    auto: true,
+    aiDraft,
+    aiMode: mode,
+    category: classifyCategory(title, item.description || ''),
+  };
+  entry.category = effectiveCategory(entry);
   return {
     ok: true,
     aiRejectReason: aiRejectReason || undefined,
-    entry: {
-      id: `auto-${slug(item.link || title).slice(0, 60)}`,
-      date,
-      title,
-      summary,
-      status: aiDraft ? 'KI-Entwurf (quellenbasiert)' : (mode === 'excerpt' ? 'Quellenbasiert (Auszug)' : 'Ohne KI – nur Titel'),
-      lastChecked: date,
-      sources: [{ label: feed.sourceLabel, url: item.link, date }],
-      tags: [feed.tag, 'Automatisch', ...(aiDraft ? ['KI-Entwurf'] : [])],
-      auto: true,
-      aiDraft,
-      aiMode: mode,
-      category: classifyCategory(title, item.description || ''),
-    },
+    entry,
   };
 }
 
