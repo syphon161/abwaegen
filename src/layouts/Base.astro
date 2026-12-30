@@ -4,6 +4,7 @@ import Icon from "../components/Icon.astro";
 import SettingsPanel from "../components/SettingsPanel.astro";
 import BrandLockup from "../components/BrandLockup.astro";
 import BalanceMark from "../components/BalanceMark.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState, normalizeLocalePath } from "../lib/locale-routes.mjs";
 import i18nStatus from "../data/i18n-status.json";
 
@@ -528,7 +529,6 @@ const structuredData = {
   <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/tokens.css" />
   <link rel="stylesheet" href="/feinschliff.css" />
@@ -680,22 +680,7 @@ const structuredData = {
   </div>
   </div>
   <main id="main" tabindex="-1">
-    {breadcrumbItems.length > 1 && (
-      <nav class="breadcrumbs" aria-label={lang==='de' ? 'Brotkrumen' : lang==='fr' ? "Fil d'Ariane" : lang==='tr' ? 'Gezinti yolu' : lang==='es' ? 'Migas de pan' : lang==='it' ? 'Percorso' : lang==='pl' ? 'Okruszki' : lang==='pt' ? 'Navegação estrutural' : 'Breadcrumb'}>
-        <ol class="breadcrumbs-list">
-          {breadcrumbItems.map((item, i) => {
-            const href = new URL(item.item).pathname;
-            const isLast = i === breadcrumbItems.length - 1;
-            return (
-              <li class="breadcrumbs-item">
-                {isLast ? <span aria-current="page">{item.name}</span> : <a href={href}>{i === 0 && <Icon name="house" size={14} stroke={1.75} class="breadcrumb-icon" />}{item.name}</a>}
-                {!isLast && <span class="breadcrumbs-sep" aria-hidden="true">›</span>}
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
-    )}
+    <Breadcrumbs lang={lang} items={breadcrumbItems.map((item) => ({ name: item.name, href: new URL(item.item).pathname }))} />
     {showStaleNotice && (
       <div class="stale-notice-wrap">
         <div class="notice stale-notice" role="note">

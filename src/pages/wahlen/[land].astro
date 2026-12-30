@@ -70,7 +70,7 @@ const title = `Wahl in ${state} - Abwägen`;
 const description = `Amtliche Informationen zur Wahl in ${state}: Termin, letztes Ergebnis und Landesregierung – nur mit belegter Quelle.`;
 ---
 
-<Base title={title} description={description} active="wahlen">
+<Base title={title} description={description} active="wahlen" crumbLabel={state}>
   <section class="page-hero">
     <p class="kicker">Wahlen · {state}</p>
     <h1>Wahl in {state}.</h1>
