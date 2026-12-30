@@ -28,6 +28,8 @@ import {
 
   isPoliticalEntry,
 
+  isClearlyNonPoliticalEntry,
+
   impactScore,
 
   relevanceScore,
@@ -918,6 +920,52 @@ const mediaOutlets = diverse.filter((e) => ['medien', 'tagesschau'].includes(e.f
 eq('selectDiverseDayItems: keine doppelte Medienquelle am selben Tag', new Set(mediaOutlets).size, mediaOutlets.length);
 ok('selectDiverseDayItems: Top-Meldung bleibt erhalten', diverse.some((e) => e.id === 'bt0'));
 ok('selectDiverseDayItems: ZDF nur einmal am selben Tag', diverse.filter((e) => e.feed.tag === 'zdf').length <= 1);
+
+// --- Regression: Nicht-politische Wettbewerbs-/Tourismusmeldungen ----------
+
+const geiseltalseeTitle = 'Geiseltalsee als schönster Tauchort der Welt nominiert';
+
+const geiseltalseeText = 'Der Geiseltalsee im Süden von Sachsen-Anhalt könnte bald der schönste Tauchort der Welt sein. Das Gewässer muss sich in einer Abstimmung mit Orten in Dänemark und Mikronesien messen.';
+
+const geiseltalseeRel = politicalRelevance(geiseltalseeTitle, geiseltalseeText);
+
+ok('Politikfilter: Tauchort-Wettbewerb ist kein Politikthema', !geiseltalseeRel.relevant);
+
+ok('Politikfilter: Tauchort-Wettbewerb wird als Tourismus/Wettbewerb erkannt', geiseltalseeRel.topics.includes('tourismus') && geiseltalseeRel.topics.includes('wettbewerb'));
+
+ok('Politikfilter: Tauchort-Wettbewerb fällt im Medien-Feed raus', !isPoliticalItem({ title: geiseltalseeTitle, description: geiseltalseeText }, { institution: 'medien' }));
+
+ok('Politikfilter: Tauchort-Wettbewerb ist kein relevanter Brief-Eintrag', !isPoliticalEntry({ title: geiseltalseeTitle, summary: geiseltalseeText, tags: ['mdr', 'Automatisch'] }));
+
+eq('classifyCategory: Tauchort-Wettbewerb ist keine Abstimmung', classifyCategory(geiseltalseeTitle, geiseltalseeText), 'meldung');
+
+eq('classifyCategory: Online-Abstimmung zum schönsten Ort ist keine Abstimmung', classifyCategory('Online-Abstimmung: schönster Tauchort gesucht', 'Stimmen Sie für Ihren Favoriten ab.'), 'meldung');
+
+eq('classifyCategory: Abstimmung über Gesetzentwurf bleibt Abstimmung', classifyCategory('Abstimmung über den Gesetzentwurf', 'Der Bundestag stimmt ab.'), 'abstimmung');
+
+ok('Politikfilter: Abstimmung im Bundestag bleibt politisch', politicalRelevance('Bundestag stimmt über Gesetzentwurf ab', 'Die Abstimmung fand namentlich statt.').relevant);
+
+ok('Politikfilter: Leserwahl zum schönsten Ort fällt raus', !isPoliticalItem({ title: 'Leserwahl: Das ist der schönste Ort Deutschlands', description: 'Stimmen Sie ab und gewinnen Sie.' }, { institution: 'medien' }));
+
+const geiseltalseeEntry = { id: 'geo', title: geiseltalseeTitle, summary: geiseltalseeText, what: geiseltalseeText, category: 'abstimmung', date: '2026-12-29', tags: ['mdr', 'Automatisch'], sources: [{ label: 'MDR', url: 'https://example.org/geo', date: '2026-12-29' }] };
+
+const realVoteEntry = { id: 'vote', title: 'Bundestag beschließt Gesetzentwurf', summary: 'Der Bundestag hat den Gesetzentwurf beschlossen.', category: 'abstimmung', date: '2026-12-29', tags: ['bundestag'], sources: [{ label: 'BT', url: 'https://example.org/vote', date: '2026-12-29' }] };
+
+ok('relevanceScore: unpolitische Wettbewerbsmeldung wird herabgestuft', relevanceScore(geiseltalseeEntry) < relevanceScore(realVoteEntry));
+
+ok('relevanceScore: unpolitische Wettbewerbsmeldung erhält keine Top-Bewertung', relevanceScore(geiseltalseeEntry) <= 10);
+
+ok('topEntries: unpolitische Wettbewerbsmeldung wird nicht Top-Meldung', topEntries([geiseltalseeEntry, realVoteEntry], 3).every((e) => e.id !== 'geo'));
+
+ok('isClearlyNonPoliticalEntry: erkennt Tauchort-Wettbewerb', isClearlyNonPoliticalEntry(geiseltalseeEntry));
+
+const geoSelected = selectBriefEntries([geiseltalseeEntry, realVoteEntry]);
+
+ok('selectBriefEntries: unpolitische Wettbewerbsmeldung wird nicht ausgewählt', geoSelected.every((e) => e.id !== 'geo'));
+
+const diverseGeo = selectDiverseDayItems([geiseltalseeEntry, realVoteEntry], 8);
+
+ok('selectDiverseDayItems: unpolitische Wettbewerbsmeldung wird nicht ausgewählt', diverseGeo.every((e) => e.id !== 'geo'));
 
 if (failed) {
 

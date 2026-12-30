@@ -705,6 +705,7 @@ export function topEntries(entries, n = 3) {
   let anfragenInTop3 = 0;
   for (const entry of rankEntries(entries)) {
     if (out.length >= n) break;
+    if (isClearlyNonPoliticalEntry(entry)) continue;
     if (entry.category === 'kleine-anfrage' && out.length < 3) {
       if (anfragenInTop3 >= 1) continue;
       anfragenInTop3++;
@@ -719,6 +720,7 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
   const counts = new Map();
   const out = [];
   for (const entry of rankEntries(entries)) {
+    if (isClearlyNonPoliticalEntry(entry)) continue;
     const day = entry.date || '';
     const n = counts.get(day) || 0;
     if (n >= maxPerDay) continue;
@@ -760,7 +762,7 @@ function daySourceInfo(item = {}) {
 }
 
 export function selectDiverseDayItems(items, maxPerDay = 8) {
-  const ranked = rankEntries(Array.isArray(items) ? items : []);
+  const ranked = rankEntries(Array.isArray(items) ? items : []).filter((item) => !isClearlyNonPoliticalEntry(item));
   if (maxPerDay <= 0 || !ranked.length) return [];
   const mediaCap = Math.min(DAY_MEDIA_MAX, Math.max(1, maxPerDay - 1));
   const mediaMin = maxPerDay >= 4 ? Math.min(DAY_MEDIA_MIN, mediaCap) : 0;
@@ -1016,6 +1018,15 @@ function shouldAppearToday(category, title, description) {
   return true;
 }
 
+// Politischer Kontext für Abstimmungen und Beschlüsse: parlamentarische,
+// gesetzgeberische oder regierungsamtliche Bezüge. "Abstimmung" allein kann
+// auch eine Online-Abstimmung, Leserwahl oder einen Ortswettbewerb meinen.
+const VOTE_CONTEXT_RE = /\b(?:bundestag|bundesrat|landtag|abgeordnetenhaus|parlament\w*|ausschuss|ausschüsse|abgeordnet\w*|fraktion\w*|\w*gesetz(?!geber)\w*|antrag\w*|anträge|beschluss\w*|beschlüsse|vorlage\w*|verordnung\w*|reform\w*|haushalt\w*|etat\w*|(?:bundes|landes)?regierung\w*|kabinett\w*|(?:bundes|landes)?minister\w*|(?:bundes)?kanzler\w*|koalition\w*|opposition\w*|partei\w*|volksabstimmung\w*|referendum\w*|bürgerentscheid\w*|gemeinderat\w*|stadtrat\w*|kreistag\w*|wahlkreis\w*|wahlprogramm\w*|koalitionsvertrag\w*)\b/i;
+
+function hasPoliticalVoteContext(text) {
+  return VOTE_CONTEXT_RE.test(String(text || ''));
+}
+
 // Classification function: determines the category of a feed item
 function classifyCategory(title, description) {
   const t = `${title} ${description}`.toLowerCase();
@@ -1028,8 +1039,9 @@ function classifyCategory(title, description) {
   // Check for Kleine Anfrage (auch hib-Titel wie "AfD fragt nach ...")
   if (/kleine anfrage|\bfragt (nach|zu)\b|\banfrage (der|zur|von)\b/i.test(t)) return 'kleine-anfrage';
 
-  // Abstimmung und Beschluss zuerst (vor Gesetz)
-  if (/abstimm|namentlich|angenommen|abgelehnt|beschlossen|beschluss/.test(t)) return 'abstimmung';
+  // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur im politischen
+  // Kontext – nicht bei Gewinnspielen, Leserwahlen oder Ortswettbewerben.
+  if (hasPoliticalVoteContext(t) && /abstimm|namentlich|angenommen|abgelehnt|beschlossen|beschluss/.test(t)) return 'abstimmung';
 
   // Check for gesetz
   if (/gesetz|gesetzentwurf|verabschied/.test(t)) return 'gesetz';
@@ -1050,7 +1062,8 @@ function classifyCategory(title, description) {
 const POLITICAL_SIGNALS = [
   { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
   { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekretär)/i },
-  { topic: 'gesetz', points: 3, re: /\b(gesetz(?!geber)|verordnung|beschluss|beschlossen|abstimmung|abgestimmt|verabschiedet|reform|novelle)/i },
+  { topic: 'gesetz', points: 3, re: /\b(gesetz(?!geber)|verordnung|beschluss|beschlossen|verabschiedet|reform|novelle)/i },
+  { topic: 'gesetz', points: 3, re: /\b(?:abstimmung|abgestimmt)/i, needsVoteContext: true },
   { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
   { topic: 'parteien', points: 2, re: /\bGrüne[n]?\b/ },
   { topic: 'wirtschaft', points: 2, re: /\b(wirtschaft|konjunktur|inflation|haushalt|steuer|zoll|arbeitsmarkt|unternehmen|industrie|gewerkschaft|tarif|preise|energiepolitik)/i },
@@ -1069,6 +1082,8 @@ const NON_POLITICAL_SIGNALS = [
   { topic: 'buntes', points: 3, re: /\b(jubiläum|jahrestag|geburtstag|jährig|jahre alt|gestorben|verstorben|lotterie|el gordo|kurios\w*)/i },
   { topic: 'medien', points: 2, re: /\b(tagesschau24|fernsehprogramm|programmhinweis|marktbericht|dax|börse|aktie)/i },
   { topic: 'ziviles engagement', points: 2, re: /\b(spende|spenden|hilfsorganisation|ehrenamt|guten zweck|bedürftige)/i },
+  { topic: 'tourismus', points: 4, re: /\b(tauchort|tauchsee|tauchgebiet|tauchschule|tauchurlaub|tauchen|taucher|schnorcheln|strand|strände|wanderweg|wanderung|ausflugsziel|ausflugsziele|freizeitpark|sehenswürdigkeit|sehenswürdigkeiten)\b/i },
+  { topic: 'wettbewerb', points: 4, re: /\b(wettbewerb|wettkampf)\b(?=[^.]*\b(?:schönst\w*|besten?|preis|titel|auszeichnung|sieger|gewinner|teilnehmer|nominiert|abstimmung|stimmen)\b)|\b(leserwahl|publikumspreis|publikumswahl|online-?abstimmung|schönst(?:e|er|es|en)|beliebtest(?:e|er|es|en)|preisverleihung)\b|\bauszeichnung\s+(?:als|für)\b/i },
 ];
 
 // Programmhinweise und Sendungsseiten (z. B. "Politbarometer vom …") sind
@@ -1098,6 +1113,7 @@ export function politicalRelevance(title, description = '') {
   let nonPolitical = 0;
   for (const signal of POLITICAL_SIGNALS) {
     if (!signal.re.test(text)) continue;
+    if (signal.needsVoteContext && !hasPoliticalVoteContext(text)) continue;
     political += signal.points;
     topics.add(signal.topic);
   }
@@ -1126,11 +1142,23 @@ export function isPoliticalItem(item = {}, feed = {}) {
   return politicalRelevance(item.title, item.description || '').relevant;
 }
 
+function entryText(entry = {}) {
+  return entry?.summary || entry?.what || entry?.description || '';
+}
+
 // Fertiger Brief-Eintrag: gleiche Prüfung, Quelle über die Tags erkennbar.
 export function isPoliticalEntry(entry = {}) {
   const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
   if (tags.includes('bundestag') || tags.includes('bundesregierung') || tags.includes('bundesrat')) return true;
-  return politicalRelevance(entry.title, entry.summary || entry.what || entry.description || '').relevant;
+  return politicalRelevance(entry?.title, entryText(entry)).relevant;
+}
+
+// Klar unpolitische Themen (z. B. Wettbewerbe, Leserwahlen, Tourismus) mit
+// erkennbarem Nicht-Politik-Signal. Sie werden aus Auswahl und Top-Listen
+// ferngehalten, auch wenn sie aus älteren Daten noch eine politische Kategorie tragen.
+export function isClearlyNonPoliticalEntry(entry = {}) {
+  const relevance = politicalRelevance(entry?.title, entryText(entry));
+  return !relevance.relevant && relevance.nonPolitical > 0;
 }
 
 // Wie viele Menschen betreffen die Themen? Breite Politikfelder zählen mehr
@@ -1147,7 +1175,7 @@ const IMPACT_SIGNALS = [
 const BROAD_SCOPE = /\b(millionen?|milliarden?|bundesweit|deutschlandweit|flächendeckend|alle (?:bürger|verbraucher|rentner|patienten|schüler|mieter|familien|unternehmen|beschäftigten))\b/i;
 
 export function impactScore(entry = {}) {
-  const text = `${entry.title || ''} ${entry.summary || ''}`;
+  const text = `${entry.title || ''} ${entryText(entry)}`;
   let score = 0;
   for (const signal of IMPACT_SIGNALS) if (signal.re.test(text)) score += signal.points;
   if (BROAD_SCOPE.test(text)) score += 8;
@@ -1162,12 +1190,17 @@ export function impactScore(entry = {}) {
 const CATEGORY_BASE = { abstimmung: 100, gesetz: 90, regierung: 80, debatte: 60, meldung: 40, 'kleine-anfrage': 10, termine: 5 };
 
 export function relevanceScore(entry = {}) {
-  const text = `${entry.title || ''} ${entry.summary || ''}`;
+  const text = `${entry.title || ''} ${entryText(entry)}`;
   let score = (CATEGORY_BASE[entry.category] ?? 40) + impactScore(entry);
-  // Ausdrückliche Signale für Entscheidungen vor bloßen Meldungen.
-  if (/\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i.test(text)) score = Math.max(score, 120);
+  // Ausdrückliche Signale für Entscheidungen vor bloßen Meldungen. "Abstimmung"
+  // zählt nur mit politischem Kontext, nicht in Wettbewerben oder Leserwahlen.
+  const voteWords = /\babstimm|\bnamentlich|\bangenommen\b|\babgelehnt\b/i.test(text);
+  if (voteWords && hasPoliticalVoteContext(text)) score = Math.max(score, 120);
   else if (/\bbeschluss|\bbeschlossen\b|\bverabschiedet\b/i.test(text)) score = Math.max(score, 110);
   else if (/\bgesetz|\bgesetzentwurf/i.test(text)) score = Math.max(score, 100);
+  // Klar unpolitische Themen dürfen trotz gespeicherter Kategorie nicht wie
+  // politische Entscheidungen ranken.
+  if (isClearlyNonPoliticalEntry(entry)) return Math.min(score, 10);
   return score;
 }
 
