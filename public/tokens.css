@@ -59,9 +59,10 @@
   --shadow:var(--shadow-md);
   --shadow-soft:var(--shadow-sm);
 
-  /* Typografie */
+  /* Typografie: redaktionelle Paarung aus Source Serif 4 (Display) und
+     IBM Plex Sans (Text und UI). Beide Schriften liegen lokal in /fonts. */
   --font-serif:"Source Serif 4","Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
-  --font-sans:"Inter","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --font-sans:"IBM Plex Sans","Inter","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --serif:var(--font-serif);
   --sans:var(--font-sans);
   --text-base-size:18px;
@@ -82,16 +83,18 @@
   --space-9:80px;
   --space-10:96px;
 
-  /* Radien */
-  --radius-sm:10px;
-  --radius-md:16px; /* Karten */
-  --radius-lg:24px;
-  --radius-pill:999px; /* Buttons, Chips */
+  /* Radien: bewusst knapp und redaktionell, damit Container nicht wie
+     generische Dashboard-Kacheln wirken. Chips und Badges bleiben pillenförmig. */
+  --radius-sm:4px;
+  --radius-md:8px; /* Karten, Panels, Eingaben */
+  --radius-lg:12px;
+  --radius-pill:999px; /* Chips, Badges, Segmente */
 
-  /* Schatten */
-  --shadow-sm:0 1px 2px rgba(20,23,31,0.04), 0 4px 10px rgba(20,23,31,0.03);
-  --shadow-md:0 8px 24px rgba(20,23,31,0.08), 0 2px 6px rgba(20,23,31,0.04);
-  --shadow-lg:0 18px 40px rgba(20,23,31,0.10);
+  /* Schatten: nur noch ein feiner Hauch von Tiefe. Die Struktur tragen
+     Haarlinien und Flächenkontrast, nicht schwebende Karten. */
+  --shadow-sm:0 1px 2px rgba(20,23,31,0.05);
+  --shadow-md:0 2px 6px rgba(20,23,31,0.05), 0 14px 30px -16px rgba(20,23,31,0.16);
+  --shadow-lg:0 28px 56px -24px rgba(20,23,31,0.28);
 
   /* Layout / Motion */
   --max:1240px;
