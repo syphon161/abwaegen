@@ -26,6 +26,11 @@ async function main() {
   let warnings = 0;
   const cardIssues = [];
 
+  // Alle Begriffe werden gegen den kleingeschriebenen Text geprüft, daher
+  // nur kleingeschriebene Formen. Deklinierte Formen wie "Grünen" oder
+  // "Linken" sind über die Teilstrings "grüne" bzw. "linke" abgedeckt.
+  const FORBIDDEN = ['cdu/csu', 'cdu-csu', 'cdu', 'csu', 'spd', 'grüne', 'gruene', 'linke', 'afd'];
+
   // Check each card for faction/party references in whatChanges and title
   for (let i = 0; i < totalCards; i++) {
     const c = cards[i];
@@ -35,8 +40,7 @@ async function main() {
     if (c.whatChanges && Array.isArray(c.whatChanges)) {
       for (const change of c.whatChanges) {
         const changeLower = String(change).toLowerCase();
-        const forbidden = ['cdu-csu', 'spd', 'gruene', 'linke', 'afd', 'CDU', 'SPD', 'GRÜNE', 'LINKE', 'AfD'];
-        for (const term of forbidden) {
+        for (const term of FORBIDDEN) {
           if (changeLower.includes(term)) {
             warnings++;
             cardIssues.push(`Karte ${i}: Begriff "${term}" in whatChanges gefunden`);
@@ -49,8 +53,7 @@ async function main() {
     // Check titleSimple
     if (c.titleSimple) {
       const titleLower = c.titleSimple.toLowerCase();
-      const forbidden = ['cdu-csu', 'spd', 'gruene', 'linke', 'afd', 'CDU', 'SPD', 'GRÜNE', 'LINKE', 'AfD'];
-      for (const term of forbidden) {
+      for (const term of FORBIDDEN) {
         if (titleLower.includes(term)) {
           warnings++;
           cardIssues.push(`Karte ${i}: Begriff "${term}" in titleSimple gefunden`);
@@ -63,9 +66,14 @@ async function main() {
   console.log(`Warnungen: ${warnings}`);
   console.log('Karten mit möglichen Namenshinweisen:', cardIssues.length > 0 ? cardIssues.slice(0, 5).join(', ') + '...' : 'Keine');
 
-  console.log('\n✓ Test abgeschlossen.');
-  console.log('  Beachte: Begriffe, die nach der Antwort im Hintergrund erscheinen,');
-  console.log('  sind vorgesehen. Die eigentliche Prüfung obliegt der visuellen Kontrolle.');
+  console.log('  Hinweis: Fraktionsdaten nach der Antwort (factions, pro, contra) sind vorgesehen.');
+
+  if (warnings > 0) {
+    console.error(`\n✗ ${warnings} mögliche(r) Fraktions- oder Parteiname(n) in den Vorab-Feldern titleSimple/whatChanges.`);
+    process.exit(1);
+  }
+
+  console.log(`\n✓ Test bestanden: keine Namenshinweise in titleSimple/whatChanges (${totalCards} Karten).`);
   process.exit(0);
 }
 

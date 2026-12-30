@@ -70,6 +70,8 @@ function cleanFactionNames(s) {
     .replace(/Bündnis 90\/Die Grünen/gi, 'eine Fraktion')
     .replace(/BÜNDNIS 90\/DIE GRÜNEN/gi, 'eine Fraktion')
     .replace(/\bGrüne\b/g, 'eine Fraktion')
+    .replace(/\bGrünen\b/g, 'einer Fraktion')
+    .replace(/\bLinken\b/g, 'einer Fraktion')
     .replace(/\bAfD\b/g, 'eine Fraktion')
     .replace(/\bCDU\/CSU\b/g, 'eine Fraktion')
     .replace(/\bSPD\b/g, 'eine Fraktion')
