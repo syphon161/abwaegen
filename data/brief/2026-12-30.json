@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 11,
+    "count": 12,
     "condensed": false
   },
   "summary": {
@@ -10,12 +10,12 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-30T20:02:14.614Z",
+    "generatedAt": "2026-12-30T23:02:10.321Z",
     "sentences": [
       "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
       "Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen.",
-      "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
-      "Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
+      "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab.",
+      "Die Bundesregierung macht keine Angaben zum Personal für die Bundeswehr-Logistik."
     ],
     "dropped": [
       {
@@ -23,11 +23,11 @@
         "reason": "Name/Begriff nicht in den Quellen: Baden"
       },
       {
-        "sentence": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
-        "reason": "Dopplung"
+        "sentence": "Die Bundesregierung sieht bei großen Stromerzeugern ein Potenzial zur Ausnutzung der Marktmacht zu bestimmten Zeiten.",
+        "reason": "Name/Begriff nicht in den Quellen: Potenzial"
       }
     ],
-    "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten. Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
+    "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten. Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen. Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Bundesregierung macht keine Angaben zum Personal für die Bundeswehr-Logistik."
   },
   "top": {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
@@ -138,6 +138,31 @@
       "aiMode": "excerpt",
       "category": "gesetz",
       "what": "In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu. Das LKA warnt vor selbst gebastelten Sprengkörpern und schweren Verletzungen."
+    },
+    {
+      "id": "auto-www-ndr-de-ratgeber-verbraucher-was-aendert-sich-2027-neue-g",
+      "date": "2026-12-30",
+      "title": "Was ändert sich 2027? Neue Gesetze und Verordnungen",
+      "summary": "Altervorsorgedepot, Spritpreisdeckel, Führerschein: Das neue Jahr bringt viele Neuerungen. Wichtige Änderungen im Überblick.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "NDR Info",
+          "url": "https://www.ndr.de/ratgeber/verbraucher/was-aendert-sich-2027-neue-gesetze-und-verordnungen,jahreswechsel-150.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "ndr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "Altervorsorgedepot, Spritpreisdeckel, Führerschein: Das neue Jahr bringt viele Neuerungen. Wichtige Änderungen im Überblick.",
+      "firstSeenAt": "2026-12-30T23:02:11.592Z"
     },
     {
       "id": "auto-www-bundestag-de-presse-hib-kurzmeldungen-1247566",
