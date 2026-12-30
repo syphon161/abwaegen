@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { dedupeEntries } from '../src/lib/brief-core.mjs';
-import { loadFlat, loadExistingDayFiles, resolveStoredCount, applyFirstSeenAt, resolvePreviousUpdatedAt } from './build-brief-storage.mjs';
+import { loadFlat, loadExistingDayFiles, resolveStoredCount, applyFirstSeenAt, resolvePreviousUpdatedAt, retainedDayDates, writeJson } from './build-brief-storage.mjs';
 
 let failed = 0;
 
@@ -148,6 +148,32 @@ eq('previousUpdatedAt: Refresh übernimmt alten updatedAt', resolvePreviousUpdat
 eq('previousUpdatedAt: Refresh ohne Vorgänger ist null', resolvePreviousUpdatedAt(null, '2026-12-29T10:00:00.000Z', true), null);
 eq('previousUpdatedAt: ohne Refresh bleibt dokumentierter Vorgänger', resolvePreviousUpdatedAt('2026-12-30T17:02:09.877Z', '2026-12-30T14:02:37.959Z', false), '2026-12-30T14:02:37.959Z');
 eq('previousUpdatedAt: ungültige Werte werden null', resolvePreviousUpdatedAt('kaputt', 'ebenfalls kaputt', true), null);
+
+// --- Löschschutz für Tagesdateien -----------------------------------------
+
+const retain = retainedDayDates({
+  activeDates: ['2026-12-30', '2026-12-29'],
+  summaryDates: ['2026-12-01', '2026-11-15'],
+  today: '2026-12-30',
+});
+ok('retainedDayDates: aktive Tage bleiben', retain.has('2026-12-30') && retain.has('2026-12-29'));
+ok('retainedDayDates: Summary-only-Tage bleiben', retain.has('2026-12-01') && retain.has('2026-11-15'));
+ok('retainedDayDates: heute bleibt auch ohne Einträge', retainedDayDates({ activeDates: [], summaryDates: [], today: '2026-12-30' }).has('2026-12-30'));
+ok('retainedDayDates: alte Tage ohne Summary fallen nicht in die Menge', !retain.has('2020-01-01'));
+ok('retainedDayDates: ungültige Datumswerte werden ignoriert', !retain.has('kaputt') && !retain.has(''));
+
+// --- Atomarer JSON-Schreiber ----------------------------------------------
+
+const atomicDir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-atomic-'));
+const atomicFile = path.join(atomicDir, 'unterverzeichnis', 'tag.json');
+const payload = { meta: { date: '2026-12-30' }, items: [{ id: 'a' }] };
+writeJson(atomicFile, payload);
+ok('writeJson: Datei wird inklusive neuem Verzeichnis geschrieben', fs.existsSync(atomicFile));
+eq('writeJson: Inhalt ist identisch und lesbar', JSON.stringify(JSON.parse(fs.readFileSync(atomicFile, 'utf8'))), JSON.stringify(payload));
+writeJson(atomicFile, { changed: true });
+eq('writeJson: Überschreiben funktioniert', JSON.parse(fs.readFileSync(atomicFile, 'utf8')).changed, true);
+const leftovers = fs.readdirSync(path.dirname(atomicFile)).filter((n) => n.endsWith('.tmp'));
+eq('writeJson: keine Temp-Dateien bleiben zurück', leftovers.length, 0);
 
 if (failed) {
   console.error(`brief-storage tests failed: ${failed}`);
