@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T08:02:45.456Z",
+    "updatedAt": "2026-12-30T11:02:38.758Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -133,20 +133,16 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-30T08:02:45.452Z",
+      "generatedAt": "2026-12-30T11:02:38.752Z",
       "sentences": [
-        "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf.",
-        "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik.",
-        "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden.",
-        "RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+        "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden.",
+        "Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert.",
+        "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\".",
+        "US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig.",
+        "Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
       ],
-      "dropped": [
-        {
-          "sentence": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten befassen soll.",
-          "reason": "Wörtliche Passage aus den Quellen"
-        }
-      ],
-      "text": "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik. Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden. RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+      "dropped": [],
+      "text": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
     }
   }
 }

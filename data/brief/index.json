@@ -1,7 +1,7 @@
 {
   "meta": {
     "generatedAt": "2026-12-30",
-    "updatedAt": "2026-12-30T08:02:45.510Z",
+    "updatedAt": "2026-12-30T11:02:38.795Z",
     "latest": "2026-12-30",
     "days": 15,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
@@ -9,16 +9,16 @@
   "days": [
     {
       "date": "2026-12-30",
-      "count": 4,
+      "count": 5,
       "condensed": false,
       "top": {
-        "id": "auto-www-br-de-nachrichten-deutschland-welt-usa-israel-iran-krieg",
-        "title": "Nahost-Ticker: Eisenkot setzt Arbeitsgruppe gegen Gewalt ein",
-        "category": "regierung",
-        "what": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf.",
+        "id": "auto-www-mdr-de-nachrichten-sachsen-anhalt-halle-saalekreis-updat",
+        "title": "Geiseltalsee: Abstimmung über besten Tauchort der Welt",
+        "category": "abstimmung",
+        "what": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Was den Unterwasserwald besonders macht und wie die Abstimmung läuft.",
         "source": {
-          "label": "BR24 – Nachrichten",
-          "url": "https://www.br.de/nachrichten/deutschland-welt/usa-israel-iran-krieg-im-news-ticker-vom-28-dezember-bis-3-januar,Vf5sRxd",
+          "label": "MDR – Nachrichten",
+          "url": "https://www.mdr.de/nachrichten/sachsen-anhalt/halle/saalekreis/update-bester-tauchort-der-welt,geiseltalsee-nominierung-100.html",
           "date": "2026-12-30"
         }
       },
@@ -28,20 +28,16 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-30T08:02:45.452Z",
+        "generatedAt": "2026-12-30T11:02:38.752Z",
         "sentences": [
-          "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf.",
-          "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik.",
-          "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden.",
-          "RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+          "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden.",
+          "Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert.",
+          "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\".",
+          "US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig.",
+          "Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
         ],
-        "dropped": [
-          {
-            "sentence": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten befassen soll.",
-            "reason": "Wörtliche Passage aus den Quellen"
-          }
-        ],
-        "text": "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik. Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden. RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+        "dropped": [],
+        "text": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
       }
     },
     {
@@ -89,7 +85,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-interview-pe",
         "title": "Sören Pellmann: Die Jugend braucht keinen Kommiss",
         "category": "gesetz",
-        "what": "Sören Pellmann, Vorsitzender der Linksfraktion, kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie den Abbau des Investitionsrückstands an Schulen. Die Fraktion setze im Parlament Themen an, die andere Parteien vermeiden wollten, wie den bundesweiten Mietendeckel. Pellmann warnt davor, dass 2027 140 Milliarden Euro in die Rüstung fließen und dass dies die Wirtschaft leiden lässt.",
+        "what": "Der Vorsitzende der Fraktion Die Linke, Sören Pellmann, kritisiert die geplanten Rüstungsausgaben und eine Umverteilung von unten nach oben. Er fordert 25 Milliarden Euro jährlich für den sozialen Wohnungsbau sowie den Abbau des Investitionsrückstands an den Schulen. Pellmann warnt vor negativen Auswirkungen auf die Wirtschaft und verhindert, dass Werke zu Rüstungsstandorten umgebaut werden. Die Fraktion will mit Themen wie einem bundesweiten Mietendeckel und einer gerechten Besteuerung Reiche und Vermögende stärker belasten.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-interview-pellmann-1239302",
@@ -281,13 +277,13 @@
     },
     {
       "date": "2026-12-22",
-      "count": 3,
+      "count": 2,
       "condensed": false,
       "top": {
         "id": "auto-www-destatis-de-de-presse-pressemitteilungen-2026-12-pd26-45-50ad4c1a",
         "title": "Potenzieller Treibhauseffekt verwendeter fluorierter Treibhausgase sinkt 2025 um 8,4 %",
         "category": "gesetz",
-        "what": "Die von der deutschen Wirtschaft im Jahr 2025 eingesetzte Menge an fluorierten Treibhausgasen entsprach 5,7 Millionen Tonnen CO2-Äquivalenten. Damit sank der potenzielle Treibhauseffekt dieser Gase gegenüber dem Vorjahr um 8,4 % (2024: 6,3 Millionen Tonnen CO2-Äquivalente).",
+        "what": "Die eingesetzten fluorierten Treibhausgase der deutschen Wirtschaft erreichten im Jahr 2025 eine Menge von 5,7 Millionen Tonnen CO2-Äquivalenten. Der potenzielle Treibhauseffekt dieser Gase verringerte sich im Vergleich zum Vorjahr um 8,4 %. Besonders starke Rückgänge verzeichneten die Bereiche Herstellung von elektronischen Erzeugnissen, Maschinenbau sowie die Herstellung von Kraftwagen und Kraftwagenteilen.",
         "source": {
           "label": "Destatis – Aktuell",
           "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_453_32421.html",
@@ -304,7 +300,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren Sicherheit umfassten das Kritis-Dachgesetz, das Cybersicherheitsgesetz und die IP-Adressspeicherung. Zur äußeren Sicherheit wurden Gesetze zur Beschleunigung der Planung und Beschaffung für die Bundeswehr verabschiedet. Sozialstaatliche Reformen umfassten die Umbenennung des Bürgergeldes in Grundsicherung und eine Reform der Pflegeversicherung.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken. Dazu zählten Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden bei Cyberangriffen. Auch die Bundeswehr erhielt Gesetze zur schnelleren Planung und Beschaffung sowie zur Infrastrukturbeschleunigung.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -315,16 +311,16 @@
     },
     {
       "date": "2026-12-18",
-      "count": 1,
+      "count": 2,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundestag-de-resource-blob-473454-ablaufplan-kommende-wo",
-        "title": "Parlament: Geplanter Ablauf der Plenarsitzung (120. - 122. Sitzung)",
-        "category": "debatte",
-        "what": "Das Parlament plant Sitzungen für die 120. bis 122. Sitzung. Der genaue Ablauf ist noch nicht bekannt. Es liegen keine weiteren Details vor.",
+        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
+        "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
+        "category": "gesetz",
+        "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
         "source": {
-          "label": "Deutscher Bundestag – Tagesordnungen",
-          "url": "https://www.bundestag.de/resource/blob/473454/Ablaufplan-kommende-Woche.pdf",
+          "label": "Bundesrat – Plenum kompakt",
+          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
           "date": "2026-12-18"
         }
       },
@@ -338,7 +334,7 @@
         "id": "auto-www-bundestag-de-resource-blob-473450-tagesordnung-komplett-",
         "title": "Parlament: Tagesordnung komplett (120. - 122. Sitzung)",
         "category": "debatte",
-        "what": "Das Parlament hat die Tagesordnung für die 120. bis 122. Sitzung festgelegt. Die Sitzungen finden im laufenden Sitzungsperiode statt. Die genauen Themen und Tagesordnungspunkte sind in der Bekanntmachung enthalten. Die Öffentlichkeit kann die Sitzungen verfolgen.",
+        "what": "Die Tagesordnung für die 120. bis 122. Sitzung des Parlaments ist vollständig veröffentlicht. Die Sitzungen finden im laufenden Sitzungszeitraum statt. Die genauen Tagesordnungspunkte sind in der Veröffentlichung enthalten. Es liegen keine weiteren Details zu den Themen vor.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/473450/Tagesordnung-komplett-kommende-Woche.pdf",
@@ -355,7 +351,7 @@
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
         "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
         "category": "debatte",
-        "what": "Die Sitzung des Bauwesens findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Städtebau und Stadtentwicklung. Die Einladung wurde als 1. Ergänzungsmitteilung veröffentlicht.",
+        "what": "Die Sitzung des Bauwesens findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung unter dem Thema Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Eine Ergänzung zur Sitzung wurde veröffentlicht.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",

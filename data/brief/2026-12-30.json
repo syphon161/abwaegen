@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 4,
+    "count": 5,
     "condensed": false
   },
   "summary": {
@@ -10,56 +10,76 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-30T08:02:45.452Z",
+    "generatedAt": "2026-12-30T11:02:38.752Z",
     "sentences": [
-      "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf.",
-      "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik.",
-      "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden.",
-      "RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+      "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden.",
+      "Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert.",
+      "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\".",
+      "US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig.",
+      "Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
     ],
-    "dropped": [
-      {
-        "sentence": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten befassen soll.",
-        "reason": "Wörtliche Passage aus den Quellen"
-      }
-    ],
-    "text": "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik. Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden. RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+    "dropped": [],
+    "text": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
   },
   "top": {
-    "id": "auto-www-br-de-nachrichten-deutschland-welt-usa-israel-iran-krieg",
-    "title": "Nahost-Ticker: Eisenkot setzt Arbeitsgruppe gegen Gewalt ein",
-    "category": "regierung",
-    "what": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf.",
+    "id": "auto-www-mdr-de-nachrichten-sachsen-anhalt-halle-saalekreis-updat",
+    "title": "Geiseltalsee: Abstimmung über besten Tauchort der Welt",
+    "category": "abstimmung",
+    "what": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Was den Unterwasserwald besonders macht und wie die Abstimmung läuft.",
     "source": {
-      "label": "BR24 – Nachrichten",
-      "url": "https://www.br.de/nachrichten/deutschland-welt/usa-israel-iran-krieg-im-news-ticker-vom-28-dezember-bis-3-januar,Vf5sRxd",
+      "label": "MDR – Nachrichten",
+      "url": "https://www.mdr.de/nachrichten/sachsen-anhalt/halle/saalekreis/update-bester-tauchort-der-welt,geiseltalsee-nominierung-100.html",
       "date": "2026-12-30"
     }
   },
   "items": [
     {
-      "id": "auto-www-br-de-nachrichten-deutschland-welt-usa-israel-iran-krieg",
+      "id": "auto-www-mdr-de-nachrichten-sachsen-anhalt-halle-saalekreis-updat",
       "date": "2026-12-30",
-      "title": "Nahost-Ticker: Eisenkot setzt Arbeitsgruppe gegen Gewalt ein",
-      "summary": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf.",
+      "title": "Geiseltalsee: Abstimmung über besten Tauchort der Welt",
+      "summary": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Was den Unterwasserwald besonders macht und wie die Abstimmung läuft.",
       "status": "Quellenbasiert (Auszug)",
       "lastChecked": "2026-12-30",
       "sources": [
         {
-          "label": "BR24 – Nachrichten",
-          "url": "https://www.br.de/nachrichten/deutschland-welt/usa-israel-iran-krieg-im-news-ticker-vom-28-dezember-bis-3-januar,Vf5sRxd",
+          "label": "MDR – Nachrichten",
+          "url": "https://www.mdr.de/nachrichten/sachsen-anhalt/halle/saalekreis/update-bester-tauchort-der-welt,geiseltalsee-nominierung-100.html",
           "date": "2026-12-30"
         }
       ],
       "tags": [
-        "br24",
+        "mdr",
         "Automatisch"
       ],
       "auto": true,
       "aiDraft": false,
       "aiMode": "excerpt",
-      "category": "regierung",
-      "what": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf."
+      "category": "abstimmung",
+      "what": "Der Geiseltalsee in Sachsen-Anhalt könnte zum besten Tauchort der Welt gekürt werden. Was den Unterwasserwald besonders macht und wie die Abstimmung läuft."
+    },
+    {
+      "id": "auto-www-swr-de-swraktuell-rheinland-pfalz-ludwigshafen-limburger",
+      "date": "2026-12-30",
+      "title": "Tempo 80 statt Tempo 30: Unbekannte malen Verkehrsschilder um",
+      "summary": "So schnell wird aus einer 30-er Zone eine Rennstrecke: Im Rhein-Pfalz-Kreis haben Unbekannte mit Farbe an mehreren Verkehrsschildern die Zahlen hochgesetzt. Die Polizei ist not amused.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "SWR Aktuell",
+          "url": "https://www.swr.de/swraktuell/rheinland-pfalz/ludwigshafen/limburgerhof-tempolimit-mit-farbe-eigenmaechtig-hochgesetzt-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "swr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "So schnell wird aus einer 30-er Zone eine Rennstrecke: Im Rhein-Pfalz-Kreis haben Unbekannte mit Farbe an mehreren Verkehrsschildern die Zahlen hochgesetzt. Die Polizei ist not amused."
     },
     {
       "id": "auto-www-zdfheute-de-politik-deutschland-umwelt-negativpreis-ener",
@@ -111,28 +131,29 @@
       "what": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig."
     },
     {
-      "id": "auto-www-swr-de-swraktuell-rheinland-pfalz-rlp-newsticker-2026-12",
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
       "date": "2026-12-30",
-      "title": "++ Hauseinsturz Leverkusen: Achter Toter gefunden ++ Vorschau auf Neujahrsansprache von RLP-MP Schnieder ++ Motorrad-Brand nach Feuerwerk ++",
-      "summary": "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden, Helfer aus Trier sind vor Ort. RLP-Ministerpräsident Schnieder ruft in Neujahrsansprache zu Zusammenhalt auf.",
-      "status": "Quellenbasiert (Auszug)",
+      "title": "Umsetzung der EU-Entwaldungsverordnung",
+      "summary": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-30",
       "sources": [
         {
-          "label": "SWR Aktuell",
-          "url": "https://www.swr.de/swraktuell/rheinland-pfalz/-rlp-newsticker-2026-12-30-achtes-opfer-hauseinsturz-leverkusen-neujahrsansprache-schnieder-100.html",
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/eu-entwaldungsverordnung-2449430",
           "date": "2026-12-30"
         }
       ],
       "tags": [
-        "swr",
-        "Automatisch"
+        "Bundesregierung",
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "regierung",
-      "what": "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden, Helfer aus Trier sind vor Ort. RLP-Ministerpräsident Schnieder ruft in Neujahrsansprache zu Zusammenhalt auf."
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden."
     }
   ]
 }
