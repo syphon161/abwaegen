@@ -12,7 +12,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
-import { rankEntries, topEntries, berlinToday, dedupeEntries, effectiveCategory, isSelectableEntry, cleanEntryTitle } from '../src/lib/brief-core.mjs';
+import { rankEntries, topEntries, berlinToday, dedupeEntries, effectiveCategory, isSelectableEntry, cleanEntryTitle, canonicalUrl, normalizeTitle } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
@@ -37,8 +37,74 @@ export function resolveStoredCount({ condensed = false, itemCount = 0, previousC
   return Number.isFinite(previous) && previous > current ? previous : current;
 }
 
+// Ein gültiger UTC-Zeitstempel (ISO 8601). Nur echte Werte übernehmen, damit
+// keine kaputten oder erfundenen Zeiten in die Daten gelangen.
+function validTimestamp(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? new Date(time).toISOString() : null;
+}
+
+// Index des bereits gespeicherten Archivs: stabile Schlüssel sind zuerst die
+// ID, dann die kanonische Quellen-URL und der normalisierte Titel. So bleibt
+// der Erfassungszeitpunkt auch bei leicht abweichenden IDs erhalten.
+export function buildArchiveLookup(archiveItems = []) {
+  const byId = new Map();
+  const byUrl = new Map();
+  const byTitle = new Map();
+  for (const item of archiveItems || []) {
+    if (!item) continue;
+    if (item.id && !byId.has(item.id)) byId.set(item.id, item);
+    const url = canonicalUrl(item.sources?.[0]?.url || '');
+    if (url && !byUrl.has(url)) byUrl.set(url, item);
+    const title = normalizeTitle(item.title || '');
+    if (title && !byTitle.has(title)) byTitle.set(title, item);
+  }
+  return { byId, byUrl, byTitle };
+}
+
+function findInArchive(item, lookup) {
+  if (!item || !lookup) return null;
+  if (item.id && lookup.byId.has(item.id)) return lookup.byId.get(item.id);
+  const url = canonicalUrl(item.sources?.[0]?.url || '');
+  if (url && lookup.byUrl.has(url)) return lookup.byUrl.get(url);
+  const title = normalizeTitle(item.title || '');
+  if (title && lookup.byTitle.has(title)) return lookup.byTitle.get(title);
+  return null;
+}
+
+// Vergibt firstSeenAt für den aktuellen Merge-Bestand:
+// - vorhandene gültige Zeitstempel bleiben unverändert,
+// - Archiv-Einträge behalten ihren dort gespeicherten Zeitstempel,
+// - völlig neue Einträge erhalten den Zeitpunkt dieses Laufs,
+// - Archiv-Altbestand ohne Zeitstempel bleibt ohne Angabe (nichts erfinden).
+export function applyFirstSeenAt(items, archiveItems, nowIso) {
+  const lookup = buildArchiveLookup(archiveItems);
+  const stamp = validTimestamp(nowIso) || new Date().toISOString();
+  return (Array.isArray(items) ? items : []).map((item) => {
+    if (!item) return item;
+    const own = validTimestamp(item.firstSeenAt);
+    if (own) return { ...item, firstSeenAt: own };
+    const previous = findInArchive(item, lookup);
+    const previousStamp = validTimestamp(previous?.firstSeenAt);
+    if (previousStamp) return { ...item, firstSeenAt: previousStamp };
+    if (previous) return { ...item };
+    return { ...item, firstSeenAt: stamp };
+  });
+}
+
+// Vorgänger-Zeit für den Index: Bei einem echten Aktualisierungslauf ist der
+// bisherige updatedAt-Wert der Stand davor. Ohne neuen Lauf wird der bereits
+// dokumentierte Vorgänger beibehalten, damit lokale/archivierende Läufe die
+// Markierung nicht verschieben.
+export function resolvePreviousUpdatedAt(prevUpdatedAt, prevPreviousUpdatedAt, isRefresh) {
+  if (isRefresh) return validTimestamp(prevUpdatedAt);
+  return validTimestamp(prevPreviousUpdatedAt);
+}
+
 function condensedEntry(item){
   if(!item) return null;
+  const firstSeenAt = validTimestamp(item.firstSeenAt);
   return {
     id: item.id,
     date: item.date,
@@ -47,6 +113,7 @@ function condensedEntry(item){
     category: item.category || 'meldung',
     status: item.status || '',
     sources: Array.isArray(item.sources) ? item.sources.filter(s=>s&&s.url).slice(0,1).map(s=>({label:s.label,url:s.url,date:s.date})) : [],
+    ...(firstSeenAt ? { firstSeenAt } : {}),
     condensed: true
   };
 }
@@ -126,10 +193,14 @@ async function main(){
     if (it.summary) it.summary = cleanEntryTitle(it.summary);
     if (it.what) it.what = cleanEntryTitle(it.what);
   }
-  const items = mergedRaw.filter((it) => it && isIsoDate(it.date) && it.date <= today);
-  if (items.length !== mergedRaw.length) {
-    console.warn(`[brief-storage] ${mergedRaw.length - items.length} Eintrag/Einträge mit Datum nach ${today} übersprungen`);
+  const datedItems = mergedRaw.filter((it) => it && isIsoDate(it.date) && it.date <= today);
+  if (datedItems.length !== mergedRaw.length) {
+    console.warn(`[brief-storage] ${mergedRaw.length - datedItems.length} Eintrag/Einträge mit Datum nach ${today} übersprungen`);
   }
+  // Erfassungszeitpunkte aus dem Archiv übernehmen oder für neue Einträge
+  // setzen. Die Tagesdateien bleiben dadurch die verlässliche Quelle für
+  // "neu seit dem letzten Update".
+  const items = applyFirstSeenAt(datedItems, archive.items, new Date().toISOString());
   let summaries = loadDailySummaries();
   for (const [date, summary] of Object.entries(archive.summaries)) {
     if (!summaries[date]) summaries[date] = summary;
@@ -151,15 +222,19 @@ async function main(){
 
   const prev = fs.existsSync(INDEX_PATH) ? JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8')) : null;
   const nowIso = new Date().toISOString();
-  const prevUpdated = prev?.meta?.updatedAt || null;
+  const prevMeta = prev?.meta || {};
+  const prevUpdated = validTimestamp(prevMeta.updatedAt);
   const prevCount = new Map(
     (Array.isArray(prev?.days) ? prev.days : [])
       .filter((d) => isIsoDate(d?.date) && Number.isFinite(d?.count))
       .map((d) => [d.date, d.count])
   );
+  const isRefresh = process.env.BRIEF_UPDATED_NOW === '1';
   // Preserve real last-update timestamp unless explicitly refreshed (fetch job) or missing.
-  const updatedAt = (process.env.BRIEF_UPDATED_NOW === '1') ? nowIso : (prevUpdated || (latest ? (latest + 'T18:00:00Z') : nowIso));
-  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
+  const updatedAt = isRefresh ? nowIso : (prevUpdated || (latest ? (latest + 'T18:00:00Z') : nowIso));
+  // Vergleichsstand für die "Neu seit letztem Update"-Markierung.
+  const previousUpdatedAt = resolvePreviousUpdatedAt(prevMeta.updatedAt, prevMeta.previousUpdatedAt, isRefresh);
+  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, previousUpdatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
   const compat = [];
 
   fs.mkdirSync(DAY_DIR, {recursive:true});

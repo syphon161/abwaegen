@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import BriefNewBadge from "../components/BriefNewBadge.astro";
 import indexData from "../../data/brief/index.json";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,10 @@ import {
   sourceHost,
   briefDetailPath,
   briefTeaser,
+  isBriefItemNew,
+  countBriefNew,
+  formatBriefTimeBerlin,
+  formatBriefDateTimeBerlin,
 } from "../lib/brief-view.mjs";
 
 const days = (indexData.days || [])
@@ -34,6 +39,18 @@ const leadTeaser = lead ? briefTeaser(lead) : "";
 const leadHref = lead ? briefDetailPath(lead.date || latestDate, lead.id) : "";
 const leadSource = lead?.sources?.[0] || null;
 
+// Aktualitätsmarkierung: Der Index führt den Zeitpunkt des vorherigen Laufs.
+// Fehlt er (Altbestand), werden keine "Neu"-Labels geraten.
+const indexMeta = indexData?.meta || {};
+const updatedAt = indexMeta.updatedAt || null;
+const previousUpdatedAt = indexMeta.previousUpdatedAt || null;
+const updatedLabel = formatBriefDateTimeBerlin(updatedAt);
+const previousTimeLabel = formatBriefTimeBerlin(previousUpdatedAt);
+const hasComparison = Boolean(previousUpdatedAt && !Number.isNaN(Date.parse(previousUpdatedAt)));
+const leadIsNew = lead ? isBriefItemNew(lead, previousUpdatedAt) : false;
+const newCount = countBriefNew(selected, previousUpdatedAt);
+const totalCount = selected.length;
+
 const highlights = composeBriefSummary(items, { daySummary: day?.summary });
 const isAiSummary = Boolean(day?.summary?.ai && highlights.length > 0);
 
@@ -51,6 +68,12 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
   <section class="page-hero brief-hero">
     <h1>Der Brief</h1>
     {latestDate && <p class="brief-date">{fmtLong(latestDate)}</p>}
+    {updatedLabel && (
+      <p class="brief-updated">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Stand der Daten: {updatedLabel}</span>
+      </p>
+    )}
   </section>
 
   {day && items.length > 0 && (
@@ -73,13 +96,45 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
         )}
       </div>
 
+      {hasComparison && (
+        <div class="brief-freshbar">
+          {newCount > 0 ? (
+            <p class="brief-freshnote">
+              <BriefNewBadge />
+              <span>
+                {newCount === 1
+                  ? `1 Meldung ist seit dem letzten Update${previousTimeLabel ? ` um ${previousTimeLabel}` : ""} neu hinzugekommen.`
+                  : `${newCount} Meldungen sind seit dem letzten Update${previousTimeLabel ? ` um ${previousTimeLabel}` : ""} neu hinzugekommen.`}
+              </span>
+            </p>
+          ) : (
+            <p class="brief-freshnote is-quiet">
+              <span class="brief-fresh-dot" aria-hidden="true"></span>
+              <span>Im aktuellen Brief sind keine Meldungen gegenüber dem letzten Update{previousTimeLabel ? ` um ${previousTimeLabel}` : ""} neu.</span>
+            </p>
+          )}
+          {newCount > 0 && (
+            <div class="brief-filters" id="brief-filters" role="group" aria-label="Meldungen nach Aktualität filtern" hidden>
+              <button type="button" class="brief-filter-btn is-active" data-brief-filter="all" aria-pressed="true">
+                Alle<span class="brief-filter-n">{totalCount}</span>
+              </button>
+              <button type="button" class="brief-filter-btn" data-brief-filter="new" aria-pressed="false">
+                Nur neue<span class="brief-filter-n">{newCount}</span>
+              </button>
+            </div>
+          )}
+          <p class="sr-only" id="brief-filter-status" aria-live="polite"></p>
+        </div>
+      )}
+
       {lead && (
-        <section class="brief-group brief-group-top" aria-labelledby="brief-top">
+        <section class="brief-group brief-group-top" aria-labelledby="brief-top" data-brief-section="top">
           <div class="brief-lead-head">
             <h2 class="brief-group-title" id="brief-top">Top-Meldung</h2>
             <span class="badge">Wichtigste Meldung des Tages</span>
+            {leadIsNew && <BriefNewBadge title="Diese Meldung ist seit dem letzten Update neu hinzugekommen." />}
           </div>
-          <article class="brief-item brief-item-top">
+          <article class="brief-item brief-item-top" data-brief-new={leadIsNew ? "true" : "false"}>
             <h3 class="brief-item-title brief-item-title-top">
               <a class="brief-item-link" href={leadHref}>{lead.title}</a>
             </h3>
@@ -107,15 +162,21 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
       )}
 
       {groups.map((g) => (
-        <div class="brief-group">
+        <div class="brief-group" data-brief-section={g.id}>
           <h2 class="brief-group-title">{g.label}</h2>
           <div class="brief-list">
             {g.entries.map((entry) => {
               const teaser = briefTeaser(entry);
               const detailHref = briefDetailPath(entry.date || latestDate, entry.id);
               const source = entry.sources?.[0];
+              const entryIsNew = isBriefItemNew(entry, previousUpdatedAt);
               return (
-                <article class="brief-item">
+                <article class="brief-item" data-brief-new={entryIsNew ? "true" : "false"}>
+                  {entryIsNew && (
+                    <div class="brief-item-flags">
+                      <BriefNewBadge title="Diese Meldung ist seit dem letzten Update neu hinzugekommen." />
+                    </div>
+                  )}
                   <h3 class="brief-item-title">
                     <a class="brief-item-link" href={detailHref}>{entry.title}</a>
                   </h3>
@@ -149,7 +210,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
         <p class="brief-gap muted">
           {selected.length === 0
             ? "Für diesen Tag liegen keine relevanten Meldungen vor."
-            : `Nur ${selected.length} relevante Meldungen an diesem Tag - weitere Einträge waren Termine oder Routine.`}
+            : `Nur ${selected.length} relevante Meldungen an diesem Tag. Weitere Einträge waren Termine oder Routine.`}
         </p>
       )}
     </section>
@@ -176,6 +237,76 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
       </ul>
     </section>
   )}
+
+  <script>
+    // Optionaler Filter "Nur neue Meldungen". Die Neu-Markierung kommt serverseitig
+    // aus firstSeenAt und dem vorherigen Update-Stand. Ohne JS bleiben alle
+    // Karten und die Badges sichtbar; nur die Filtersteuerung blendet sich ein.
+    function initBriefFreshFilter() {
+      const filters = document.getElementById("brief-filters");
+      const root = document.querySelector<HTMLElement>(".brief-today");
+      if (!filters || !root) return;
+
+      const buttons = Array.from(filters.querySelectorAll<HTMLButtonElement>("[data-brief-filter]"));
+      const status = document.getElementById("brief-filter-status");
+      const sections = Array.from(root.querySelectorAll<HTMLElement>(".brief-group"));
+      const items = Array.from(root.querySelectorAll<HTMLElement>(".brief-item"));
+      if (!buttons.length || !items.length) return;
+
+      const total = items.length;
+      const newItems = items.filter((el) => el.dataset.briefNew === "true");
+      let mode: "all" | "new" = "all";
+
+      filters.hidden = false;
+
+      function apply() {
+        let visibleCount = 0;
+        let visibleNew = 0;
+        for (const item of items) {
+          const isNew = item.dataset.briefNew === "true";
+          const show = mode === "all" || isNew;
+          item.hidden = !show;
+          if (show) {
+            visibleCount += 1;
+            if (isNew) visibleNew += 1;
+          }
+        }
+        // Gruppenüberschriften und die Top-Meldung-Sektion mit ausblenden,
+        // wenn keine ihrer Karten mehr sichtbar ist.
+        for (const section of sections) {
+          const hasVisible = Array.from(section.querySelectorAll<HTMLElement>(".brief-item"))
+            .some((card) => !card.hidden);
+          section.hidden = !hasVisible;
+        }
+        for (const button of buttons) {
+          const active = button.dataset.briefFilter === mode;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        if (status) {
+          status.textContent = mode === "new"
+            ? `${visibleNew} ${visibleNew === 1 ? "neue Meldung" : "neue Meldungen"} angezeigt.`
+            : `Alle ${total} Meldungen angezeigt, davon ${newItems.length} als neu markiert.`;
+        }
+      }
+
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          const next = button.dataset.briefFilter;
+          mode = next === "new" ? "new" : "all";
+          apply();
+        });
+      }
+
+      apply();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initBriefFreshFilter);
+    } else {
+      initBriefFreshFilter();
+    }
+  </script>
 </Base>
 
 <style>
@@ -190,11 +321,118 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     font-size: 0.95rem;
     font-variant-numeric: tabular-nums;
   }
+  .brief-updated {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 2px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .brief-updated svg {
+    flex: 0 0 auto;
+    color: var(--color-text-muted);
+  }
 
   .brief-today {
     display: flex;
     flex-direction: column;
     gap: 26px;
+  }
+
+  /* Leiste mit Erklärung der Neu-Markierung und optionalem Filter. */
+  .brief-freshbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding: 14px 18px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+    border-radius: var(--radius-lg, 18px);
+    background: var(--color-primary-soft);
+  }
+  .brief-freshnote {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0;
+    min-width: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+  .brief-freshnote.is-quiet {
+    color: var(--color-text-muted);
+  }
+  .brief-fresh-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+  }
+  .brief-filters {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .brief-filter-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text-soft);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .brief-filter-btn:hover {
+    color: var(--color-text);
+    border-color: color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+    background: var(--color-bg-muted);
+  }
+  .brief-filter-btn.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-bg);
+  }
+  .brief-filter-btn:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .brief-filter-n {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.82;
+  }
+  .brief-item-flags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  /* Das hidden-Attribut muss die auf Flex/Grid gesetzten Karten und Gruppen
+     zuverlässig ausblenden, sonst gewinnt die Autoren-Display-Angabe. */
+  .brief-item[hidden],
+  .brief-group[hidden],
+  .brief-filters[hidden] {
+    display: none !important;
   }
   .brief-summary {
     padding: 22px 24px;
@@ -443,6 +681,9 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
   @media (max-width: 640px) {
     .brief-summary { padding: 18px; }
     .brief-item-top { padding: 18px; }
+    .brief-freshbar { padding: 13px 15px; align-items: stretch; }
+    .brief-filters { width: 100%; margin-left: 0; }
+    .brief-filter-btn { flex: 1 1 auto; min-height: 44px; }
     /* Spalte: baseline würde die Zeile auf Max-Content-Breite ziehen und aus dem
        Container laufen lassen. stretch hält sie in der Karte. */
     .brief-earlier-list a { flex-direction: column; gap: 2px; align-items: stretch; }

@@ -108,6 +108,14 @@ import {
 
   splitBriefLead,
 
+  isBriefItemNew,
+
+  countBriefNew,
+
+  formatBriefTimeBerlin,
+
+  formatBriefDateTimeBerlin,
+
 } from '../src/lib/brief-view.mjs';
 
 import {
@@ -1141,6 +1149,27 @@ ok('previousSummaryStillValid: erfundene Zahl verwirft Wiederverwendung', !previ
 const baseReuseEntry = { id: 'new', title: reuseItem.title, summary: reuseItem.title, status: 'Ohne KI (nur Titel)', sources: [{ url: reuseItem.link, label: 'BT' }], tags: ['Automatisch'] };
 const reusedEntry = reusePreviousSummary(baseReuseEntry, prevMap, { requireAi: true, item: reuseItem });
 ok('reusePreviousSummary: gültige KI-Zusammenfassung wird übernommen', reusedEntry.summary === prevAi.summary && reusedEntry.aiDraft === true);
+
+// --- Aktualitätsmarkierung: firstSeenAt und Vergleichsstand --------------
+
+const prevUpdate = '2026-12-30T14:02:37.959Z';
+const latestSeen = '2026-12-30T17:02:09.877Z';
+const earlierSeen = '2026-12-30T12:00:00.000Z';
+
+eq('isBriefItemNew: späterer Zeitstempel ist neu', isBriefItemNew({ firstSeenAt: latestSeen }, prevUpdate), true);
+eq('isBriefItemNew: gleicher Zeitpunkt ist nicht neu', isBriefItemNew({ firstSeenAt: prevUpdate }, prevUpdate), false);
+eq('isBriefItemNew: älterer Zeitstempel ist alt', isBriefItemNew({ firstSeenAt: earlierSeen }, prevUpdate), false);
+eq('isBriefItemNew: ohne firstSeenAt keine Markierung', isBriefItemNew({}, prevUpdate), false);
+eq('isBriefItemNew: ohne Vergleichsstand keine Markierung', isBriefItemNew({ firstSeenAt: latestSeen }, null), false);
+eq('isBriefItemNew: ungültiger Vergleichsstand keine Markierung', isBriefItemNew({ firstSeenAt: latestSeen }, 'kein Datum'), false);
+eq('countBriefNew: zählt nur neue Einträge', countBriefNew([
+  { id: 'a', firstSeenAt: latestSeen },
+  { id: 'b', firstSeenAt: earlierSeen },
+  { id: 'c' },
+], prevUpdate), 1);
+eq('formatBriefTimeBerlin: UTC wird deutsche Ortszeit', formatBriefTimeBerlin('2026-12-30T17:02:09.877Z'), '18:02 Uhr');
+eq('formatBriefDateTimeBerlin: Datum und Uhrzeit', formatBriefDateTimeBerlin('2026-12-30T17:02:09.877Z'), '30.12.2026, 18:02 Uhr');
+eq('formatBriefTimeBerlin: ungültiger Wert ist leer', formatBriefTimeBerlin('nope'), '');
 
 if (failed) {
 
