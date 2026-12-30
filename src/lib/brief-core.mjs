@@ -268,6 +268,14 @@ export function stripDatePrefix(title) {
   return String(title || '').replace(LEADING_DATE_RE, '');
 }
 
+// Anzeigetitel ohne redundantes Datumspräfix (z. B. "18.12.2026 | "). Das
+// Datum wird im Brief separat geführt; der Titel bleibt sonst unverändert.
+export function cleanEntryTitle(title) {
+  const raw = String(title || '').replace(/\s+/g, ' ').trim();
+  const stripped = stripDatePrefix(raw).trim();
+  return stripped || raw;
+}
+
 // Vergleichbarer Titel: Datumspräfixe (z. B. "18.12.2026 | ") und Satzzeichen entfernt.
 export function normalizeTitle(title) {
   return stripDatePrefix(title)
@@ -308,15 +316,33 @@ export function dedupeFeedItems(items) {
   return out;
 }
 
+function entrySummaryQuality(entry = {}) {
+  const summary = String(entry.summary || '').trim();
+  if (!summary || normalizeTitle(summary) === normalizeTitle(entry.title)) return 0;
+  if (/^workers-ai/.test(String(entry.aiMode || '')) || entry.aiDraft === true) return 2;
+  return 1;
+}
+
 // Fertige Brief-Einträge deduplizieren: gleiche URL oder gleicher Titel; Quellen werden zusammengeführt.
 export function dedupeEntries(entries) {
   const byUrl = new Map();
   const byTitle = new Map();
   const out = [];
-  for (const entry of entries || []) {
+  const indexEntry = (entry) => {
+    for (const source of entry.sources || []) {
+      const key = canonicalUrl(source?.url || '');
+      if (key && !byUrl.has(key)) byUrl.set(key, entry);
+    }
     const urlKey = canonicalUrl(entry.sources?.[0]?.url || '');
+    if (urlKey) byUrl.set(urlKey, entry);
     const titleKey = normalizeTitle(entry.title);
-    let existing = (urlKey && byUrl.get(urlKey)) || (titleKey && byTitle.get(titleKey));
+    if (titleKey) byTitle.set(titleKey, entry);
+  };
+  for (const entry of entries || []) {
+    if (!entry) continue;
+    const urlKeys = (entry.sources || []).map((s) => canonicalUrl(s?.url || '')).filter(Boolean);
+    const titleKey = normalizeTitle(entry.title);
+    let existing = (urlKeys.length && urlKeys.map((key) => byUrl.get(key)).find(Boolean)) || (titleKey && byTitle.get(titleKey));
     if (!existing) {
       existing = out.find((o) => {
         if (entry.date && o.date && entry.date !== o.date) return false;
@@ -332,13 +358,24 @@ export function dedupeEntries(entries) {
       }
       existing.tags = [...new Set([...(existing.tags || []), ...(entry.tags || [])])];
       if (String(entry.date || '') > String(existing.date || '')) existing.date = entry.date;
-      if (urlKey) byUrl.set(urlKey, existing);
-      if (titleKey) byTitle.set(titleKey, existing);
+      // Beim Zusammenführen die aussagekräftigere Kurzfassung behalten
+      // (KI-Fassung vor Auszug, Auszug vor reiner Titelwiederholung).
+      if (entrySummaryQuality(entry) > entrySummaryQuality(existing)) {
+        if (entry.summary) existing.summary = entry.summary;
+        if (entry.what) existing.what = entry.what;
+        if (entry.status) existing.status = entry.status;
+        if (entry.aiMode) existing.aiMode = entry.aiMode;
+        if (entry.aiDraft !== undefined) existing.aiDraft = entry.aiDraft;
+        if (entry.category) existing.category = entry.category;
+        if (entry.why && !existing.why) existing.why = entry.why;
+      } else if (entry.why && !existing.why) {
+        existing.why = entry.why;
+      }
+      indexEntry(existing);
       continue;
     }
     out.push(entry);
-    if (urlKey) byUrl.set(urlKey, entry);
-    if (titleKey) byTitle.set(titleKey, entry);
+    indexEntry(entry);
   }
   return out;
 }
@@ -481,6 +518,7 @@ milliarde million vorjahr jahr monat tag land stadt gemeinde burger mensch unter
 energie sicherheit verteidigung bildung gesundheit pflege rente steuer haushalt miete wohnung asyl
 migration umwelt klima verkehr digitalisierung forschung beschluss abstimmung debatte meldung quelle
 recht export abfall sache thema themen punkt punkte frage fragen angabe angaben kabinett bürgermeister
+plan plane pläne plaene vorhaben
 ministerpräsident präsident präsidentin kommunen gemeinden länder`;
 const GENERIC_TERMS = new Set(GENERIC_TERMS_RAW.split(/\s+/).filter(Boolean).flatMap((w) => {
   const norm = normalizeWord(w);
@@ -583,7 +621,15 @@ export function summaryIsGrounded(summary, sourceText) {
   const sourceStems = new Set([...sourceWords].map(germanStem));
   const names = extractNameCandidates(summary);
   for (const name of names) {
-    if (!nameTokenIsGrounded(name, sourceWords, sourceStems)) return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${name}` };
+    // Bindestrich-Komposita (E-Auto-Nutzer, US-Präsident) getrennt prüfen:
+    // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
+    const parts = name.split(/[-–—/]/).map((part) => part.trim()).filter(Boolean);
+    const checkParts = parts.length > 1 ? parts : [name];
+    for (const part of checkParts) {
+      if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
+        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${part}` };
+      }
+    }
   }
   return { ok: true };
 }
@@ -873,20 +919,42 @@ const DAILY_SUMMARY_CATEGORY_LABELS = {
   termine: 'Termin',
 };
 
-export function buildDailySummaryPrompt(items) {
+function dailySummaryLines(items) {
   // Nach Relevanz sortieren, damit Meldung 1 die wichtigste ist – unabhängig
   // von der Reihenfolge, in der die Einträge übergeben wurden.
   const ranked = rankEntries(items || []);
   const date = ranked[0]?.date || items?.[0]?.date || 'ohne Datum';
   const lines = ranked.map((it, i) => {
     const source = it.sources?.[0]?.label || it.sourceLabel || '';
-    const summary = it.summary && it.summary !== it.title ? ` – ${it.summary}` : '';
+    const summary = it.summary && normalizeTitle(it.summary) !== normalizeTitle(it.title) ? ` – ${it.summary}` : '';
     const category = DAILY_SUMMARY_CATEGORY_LABELS[effectiveCategory(it)] || 'Meldung';
     return `${i + 1}. [${category}] ${it.title || ''}${summary}${source ? ` (Quelle: ${source})` : ''}`;
   });
+  return { ranked, date, lines };
+}
+
+export function buildDailySummaryPrompt(items) {
+  const { date, lines } = dailySummaryLines(items);
   return {
     system: DAILY_SUMMARY_PROMPT,
     user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\nFasse ausschließlich diese Meldungen in genau ${DAILY_SUMMARY_SENTENCES} kurzen Sätzen zusammen. Beginne mit Meldung 1 und bleibe bei den belegten Fakten.`,
+  };
+}
+
+// Nacharbeit, wenn die Prüfung Sätze verworfen hat: nennt bereits akzeptierte
+// und verworfene Sätze mit Grund und fordert nur die noch fehlenden Sätze an.
+export function buildDailySummaryRepairPrompt(items, { kept = [], dropped = [], missing = DAILY_SUMMARY_SENTENCES } = {}) {
+  const { date, lines } = dailySummaryLines(items);
+  const need = Math.max(1, Math.min(Number(missing) || DAILY_SUMMARY_SENTENCES, DAILY_SUMMARY_SENTENCES));
+  const accepted = (kept || []).length
+    ? `Bereits akzeptierte Sätze (nicht wiederholen):\n${kept.map((sentence) => `- ${sentence}`).join('\n')}`
+    : 'Noch kein Satz wurde akzeptiert.';
+  const rejected = (dropped || []).length
+    ? `Verworfene Sätze (nicht erneut verwenden, Ursache beheben):\n${dropped.map((item) => `- ${item.sentence} (Grund: ${item.reason || 'nicht belegt'})`).join('\n')}`
+    : '';
+  return {
+    system: DAILY_SUMMARY_PROMPT,
+    user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\n${accepted}${rejected ? `\n\n${rejected}` : ''}\n\nSchreibe genau ${need} neue, kurze, vollständige Sätze auf Deutsch, die ausschließlich durch die obigen Meldungen belegt sind. Wiederhole keine bereits akzeptierten Sätze und verwende keine verworfenen Formulierungen. Gib nur die ${need} Sätze aus.`,
   };
 }
 
@@ -919,6 +987,48 @@ export function finalizeDailySummary(text, items) {
     sentences: kept,
     dropped,
     text: kept.join(' '),
+  };
+}
+
+// Ergänzt eine Tageszusammenfassung um geprüfte Sätze aus einem Nacharbeits-Lauf.
+// Bereits akzeptierte Sätze bleiben erhalten; neue Sätze werden genauso streng
+// validiert und gegen Dopplungen abgeglichen.
+export function extendDailySummary(summary, repairText, items, max = DAILY_SUMMARY_SENTENCES) {
+  const list = items || [];
+  const prior = summary || {};
+  const base = prior.ai && Array.isArray(prior.sentences) ? prior.sentences.slice(0, max) : [];
+  const seen = new Set(base.map((sentence) => normalizeTitle(sentence)));
+  const remaining = Math.max(0, max - base.length);
+  const repairDropped = [];
+  const added = [];
+  if (remaining > 0) {
+    const { kept, dropped } = validateDailySummary(cleanSummaryText(repairText), list, remaining);
+    repairDropped.push(...dropped);
+    for (const sentence of kept) {
+      const key = normalizeTitle(sentence);
+      if (!key || seen.has(key)) {
+        repairDropped.push({ sentence, reason: 'Dopplung' });
+        continue;
+      }
+      seen.add(key);
+      added.push(sentence);
+      if (base.length + added.length >= max) break;
+    }
+  }
+  const dropped = [...(prior.dropped || []), ...repairDropped];
+  if (!added.length) return { ...prior, dropped };
+  const sentences = [...base, ...added];
+  return {
+    date: prior.date || list[0]?.date || berlinToday(),
+    kind: 'ai',
+    ai: true,
+    label: 'KI-Zusammenfassung',
+    model: prior.model || AI_MODEL,
+    generatedAt: prior.generatedAt || new Date().toISOString(),
+    repairedAt: new Date().toISOString(),
+    sentences,
+    dropped,
+    text: sentences.join(' '),
   };
 }
 
@@ -1519,7 +1629,10 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
 }
 
 export async function summarizeItem(item, feed, env = {}) {
-  const title = normalizeForMatch(item.title || '');
+  // Datumspräfixe wie "18.12.2026 | " gehören nicht in den Anzeigetitel; das
+  // Datum steht separat am Eintrag. Für die Quellbindung bleibt der übrige
+  // Titel zusammen mit der Quellenbeschreibung maßgeblich.
+  const title = normalizeForMatch(cleanEntryTitle(item.title || ''));
   const sourceText = normalizeForMatch(`${title}. ${item.description || ''}`);
   if (!title) return { ok: false, reason: 'Titel fehlt' };
 
