@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 238,
-    "sourcedItems": 238,
+    "totalItems": 217,
+    "sourcedItems": 217,
     "brief": {
-      "total": 64,
-      "sourced": 64
+      "total": 43,
+      "sourced": 43
     },
     "arguments": {
       "total": 84,
@@ -19,7 +19,7 @@
   },
   "partyCount": 15,
   "programCount": 15,
-  "briefCount": 64,
+  "briefCount": 43,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -65,33 +65,33 @@
     }
   ],
   "briefSourceMix": {
-    "amtlich": 38,
+    "amtlich": 17,
     "partei": 0,
     "sonstige": 26
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 64,
-    "noFactionRefCount": 53,
-    "noFactionRefShare": 0.8281,
+    "totalBriefs": 43,
+    "noFactionRefCount": 30,
+    "noFactionRefShare": 0.6977,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
         "count": 2,
-        "share": 0.0313
+        "share": 0.0465
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
-        "count": 1,
-        "share": 0.0156
+        "count": 3,
+        "share": 0.0698
       },
       {
         "id": "gruene",
         "label": "Bündnis 90/Die Grünen",
-        "count": 2,
-        "share": 0.0313
+        "count": 0,
+        "share": 0
       },
       {
         "id": "fdp",
@@ -102,14 +102,14 @@
       {
         "id": "afd",
         "label": "AfD",
-        "count": 5,
-        "share": 0.0781
+        "count": 6,
+        "share": 0.1395
       },
       {
         "id": "linke",
         "label": "Die Linke",
-        "count": 1,
-        "share": 0.0156
+        "count": 2,
+        "share": 0.0465
       },
       {
         "id": "bsw",
