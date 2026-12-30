@@ -504,6 +504,23 @@ export async function buildBrief({ env = process.env, existing = null, today = b
   };
 }
 
+let atomicWriteSeq = 0;
+// Atomar schreiben: erst eine Temp-Datei im selben Verzeichnis vollständig
+// schreiben, dann per rename ersetzen. Nachgelagerte Schritte wie Storage und
+// Build lesen so nie eine halb geschriebene JSON-Datei.
+export async function writeTextAtomic(file, content) {
+  const dir = path.dirname(file);
+  await fs.mkdir(dir, { recursive: true });
+  const tmp = path.join(dir, `.${path.basename(file)}.${process.pid}.${Date.now()}.${atomicWriteSeq++}.tmp`);
+  try {
+    await fs.writeFile(tmp, content, 'utf8');
+    await fs.rename(tmp, file);
+  } catch (e) {
+    try { await fs.rm(tmp, { force: true }); } catch { /* Temp-Datei aufräumen ist Best-Effort. */ }
+    throw e;
+  }
+}
+
 async function writeDailySummary(date, summary) {
   await fs.mkdir(path.dirname(SUMMARY_FILE), { recursive: true });
   const data = {
@@ -524,7 +541,7 @@ async function writeDailySummary(date, summary) {
   }
   data.days[date] = summary;
   data.meta.updatedAt = new Date().toISOString();
-  await fs.writeFile(SUMMARY_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  await writeTextAtomic(SUMMARY_FILE, JSON.stringify(data, null, 2) + '\n');
   const dropped = summary.dropped?.length ? `, ${summary.dropped.length} Satz/Sätze verworfen` : '';
   console.log(`[fetch-brief] Tageszusammenfassung ${date}: ${summary.kind}${summary.ai ? ' (KI, geprüft)' : ' (ohne KI: Top-Titel)'}${dropped}`);
 }
@@ -553,11 +570,9 @@ async function main() {
   const { merged, autoCount, manualCount, rejected, dailySummaries, feedErrors, noNewItems } = await buildBrief({ env: process.env });
 
   if (!noNewItems) {
-    await fs.mkdir(path.dirname(OUT_SRC), { recursive: true });
-    await fs.mkdir(path.dirname(OUT_DATA), { recursive: true });
     const json = JSON.stringify(merged, null, 2) + '\n';
-    await fs.writeFile(OUT_SRC, json, 'utf8');
-    await fs.writeFile(OUT_DATA, json, 'utf8');
+    await writeTextAtomic(OUT_SRC, json);
+    await writeTextAtomic(OUT_DATA, json);
   } else {
     console.warn('[fetch-brief] Keine neuen Meldungen - bestehende brief.json bleibt unverändert.');
   }
