@@ -1,5 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import BriefNewBadge from "../../../components/BriefNewBadge.astro";
+import indexData from "../../../../data/brief/index.json";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -7,7 +9,11 @@ import {
   briefDetailPath,
   briefSummary,
   sourceHost,
+  isBriefItemNew,
+  formatBriefDateTimeBerlin,
 } from "../../../lib/brief-view.mjs";
+
+const previousUpdatedAt = indexData?.meta?.previousUpdatedAt || null;
 
 export function getStaticPaths() {
   const dir = path.resolve("data/brief");
@@ -37,6 +43,8 @@ export function getStaticPaths() {
 }
 
 const { date, item, topId, otherItems } = Astro.props;
+const itemIsNew = isBriefItemNew(item, previousUpdatedAt);
+const firstSeenLabel = formatBriefDateTimeBerlin(item.firstSeenAt);
 const fmt = (d) => {
   try {
     return new Date(`${d}T00:00:00`).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -80,12 +88,19 @@ const why = item.why && item.why !== summary ? item.why : "";
     <div class="page-meta">
       <span class="badge">{category}</span>
       {isTop && <span class="badge">Top-Meldung</span>}
+      {itemIsNew && <BriefNewBadge title="Diese Meldung ist seit dem letzten Update neu hinzugekommen." />}
       {item.faction && <span class="badge">{item.faction}</span>}
       {isAiDraft && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
       <time class="badge" datetime={itemDate}>{fmt(itemDate)}</time>
       <span class="small muted">{fmtLong(date)}</span>
       <span class="small muted">Status: {item.status || "keine Angabe"}</span>
     </div>
+    {firstSeenLabel && (
+      <p class="brief-detail-seen">
+        <span class="brief-detail-seen-dot" aria-hidden="true"></span>
+        <span>Erstmals im Brief erfasst: {firstSeenLabel} (deutsche Ortszeit).</span>
+      </p>
+    )}
   </section>
 
   <section class="content brief-detail-body" aria-labelledby="kurzfassung">
@@ -182,6 +197,24 @@ const why = item.why && item.why !== summary ? item.why : "";
   }
   .brief-detail-hero .page-meta {
     align-items: center;
+  }
+  .brief-detail-seen {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .brief-detail-seen-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-primary);
   }
   .brief-detail-body .section-heading,
   .brief-detail-sources .section-heading,

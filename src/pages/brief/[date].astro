@@ -1,7 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
+import BriefNewBadge from "../../components/BriefNewBadge.astro";
+import indexData from "../../../data/brief/index.json";
 import fs from "node:fs";
 import path from "node:path";
+import { isBriefItemNew } from "../../lib/brief-view.mjs";
+
+const previousUpdatedAt = indexData?.meta?.previousUpdatedAt || null;
 
 export function getStaticPaths() {
   const dir = path.resolve("data/brief");
@@ -91,6 +96,9 @@ const catIcon = (c) => {
           <div class="brief-card-top">
             <span class="badge brief-cat-badge"><span class="brief-cat-icon" set:html={catIcon(item.category)}></span>{catLabel(item.category)}</span>
             {item.id === topId ? <span class="badge">Top-Meldung</span> : null}
+            {isBriefItemNew(item, previousUpdatedAt) && (
+              <BriefNewBadge title="Diese Meldung ist seit dem letzten Update neu hinzugekommen." />
+            )}
             {item.faction ? <span class="badge">{item.faction}</span> : null}
             {(item.aiDraft || String(item.status||'').includes('KI-Entwurf')) && <a class="badge warn" href="/ki-transparenz/">KI-Entwurf</a>}
             <span class="small muted">{fmt(item.date)}</span>

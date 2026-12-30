@@ -1,0 +1,42 @@
+---
+// Kleines, neutrales Label für Meldungen, die seit dem letzten Brief-Update
+// neu hinzugekommen sind. Die Farbe ist die Website-eigene Akzentfarbe,
+// keine Parteifarbe.
+const { label = "Neu", title = "" } = Astro.props;
+---
+<span class="brief-new-badge" title={title || undefined}>
+  <span class="brief-new-dot" aria-hidden="true"></span>
+  {label}
+</span>
+
+<style>
+  .brief-new-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 32%, var(--color-border));
+    border-radius: var(--radius-pill, 999px);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .brief-new-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brief-new-badge,
+    .brief-new-dot {
+      transition: none;
+    }
+  }
+</style>

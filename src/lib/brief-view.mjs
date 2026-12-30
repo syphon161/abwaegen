@@ -193,3 +193,63 @@ export function briefTeaser(entry = {}, { maxSentences = 2 } = {}) {
   const limit = Math.max(1, Number(maxSentences) || 2);
   return sentences.slice(0, limit).join(' ');
 }
+
+// Zeitpunkt, ab dem eine Meldung erstmals im Brief-Archiv lag (UTC-ISO).
+// Fehlt das Feld (Altbestand vor der Einführung), wird nichts erfunden.
+export function briefFirstSeenDate(entry = {}) {
+  const raw = String(entry?.firstSeenAt || '').trim();
+  if (!raw) return null;
+  const time = Date.parse(raw);
+  return Number.isFinite(time) ? new Date(time) : null;
+}
+
+// "Neu seit dem letzten Update": Der Erfassungszeitpunkt der Meldung muss
+// nach dem vorherigen Index-Stand liegen. Ohne belastbaren Vergleich oder
+// ohne eigenen Zeitstempel immer false, damit keine Altmeldung als neu gilt.
+export function isBriefItemNew(entry = {}, previousUpdatedAt = null) {
+  const firstSeen = briefFirstSeenDate(entry);
+  const since = Date.parse(String(previousUpdatedAt || ''));
+  if (!firstSeen || !Number.isFinite(since)) return false;
+  return firstSeen.getTime() > since;
+}
+
+// Anzahl der als neu geltenden Meldungen einer Auswahl.
+export function countBriefNew(entries = [], previousUpdatedAt = null) {
+  return (Array.isArray(entries) ? entries : []).filter((entry) => isBriefItemNew(entry, previousUpdatedAt)).length;
+}
+
+const BERLIN_DATE_TIME_PARTS = new Intl.DateTimeFormat('de-DE', {
+  timeZone: 'Europe/Berlin',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
+function berlinDateTimeParts(iso) {
+  const date = new Date(iso);
+  if (!iso || Number.isNaN(date.getTime())) return null;
+  const parts = BERLIN_DATE_TIME_PARTS.formatToParts(date);
+  const get = (type) => parts.find((part) => part.type === type)?.value || '';
+  const day = get('day');
+  const month = get('month');
+  const year = get('year');
+  const hour = get('hour');
+  const minute = get('minute');
+  if (!day || !month || !year || !hour || !minute) return null;
+  return { day, month, year, hour, minute };
+}
+
+// Uhrzeit in deutscher Ortszeit, z. B. "18:02 Uhr". Leer bei ungültigem Wert.
+export function formatBriefTimeBerlin(iso) {
+  const p = berlinDateTimeParts(iso);
+  return p ? `${p.hour}:${p.minute} Uhr` : '';
+}
+
+// Datum und Uhrzeit in deutscher Ortszeit, z. B. "30.12.2026, 18:02 Uhr".
+export function formatBriefDateTimeBerlin(iso) {
+  const p = berlinDateTimeParts(iso);
+  return p ? `${p.day}.${p.month}.${p.year}, ${p.hour}:${p.minute} Uhr` : '';
+}

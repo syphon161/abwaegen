@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { dedupeEntries } from '../src/lib/brief-core.mjs';
-import { loadFlat, loadExistingDayFiles, resolveStoredCount } from './build-brief-storage.mjs';
+import { loadFlat, loadExistingDayFiles, resolveStoredCount, applyFirstSeenAt, resolvePreviousUpdatedAt } from './build-brief-storage.mjs';
 
 let failed = 0;
 
@@ -116,6 +116,38 @@ eq('resolveStoredCount: verdichtet ohne Vorwert nutzt aktuelle Anzahl', resolveS
 eq('resolveStoredCount: verdichtet mit größerem Vorwert behält diesen', resolveStoredCount({ condensed: true, itemCount: 1, previousCount: 8 }), 8);
 eq('resolveStoredCount: verdichtet mit kleinerem Vorwert nutzt aktuelle Anzahl', resolveStoredCount({ condensed: true, itemCount: 3, previousCount: 2 }), 3);
 eq('resolveStoredCount: ungültiger Vorwert wird ignoriert', resolveStoredCount({ condensed: true, itemCount: 1, previousCount: 'viel' }), 1);
+
+// --- firstSeenAt: Übernahme, Neustempelung und ehrliche Lücken ------------
+
+const runStamp = '2026-12-30T17:02:09.877Z';
+const archiveForSeen = [
+  { id: 'bekannt', title: 'Bekannt', sources: [{ url: 'https://example.org/bekannt' }], firstSeenAt: '2026-12-30T12:00:00.000Z' },
+  { id: 'legacy', title: 'Legacy ohne Stempel', sources: [{ url: 'https://example.org/legacy' }] },
+  { id: 'alt-id', title: 'Umbenannt', sources: [{ url: 'https://example.org/stabil' }], firstSeenAt: '2026-12-29T08:30:00.000Z' },
+];
+const seenInput = [
+  { id: 'bekannt', title: 'Bekannt', sources: [{ url: 'https://example.org/bekannt' }] },
+  { id: 'legacy', title: 'Legacy ohne Stempel', sources: [{ url: 'https://example.org/legacy' }] },
+  { id: 'neu', title: 'Ganz neu', sources: [{ url: 'https://example.org/neu' }] },
+  { id: 'neue-id', title: 'Umbenannt', sources: [{ url: 'https://example.org/stabil' }] },
+  { id: 'eigener', title: 'Eigener Stempel', sources: [{ url: 'https://example.org/eigener' }], firstSeenAt: '2026-12-01T00:00:00.000Z' },
+];
+const seenResult = applyFirstSeenAt(seenInput, archiveForSeen, runStamp);
+
+eq('firstSeenAt: aus Archiv nach ID übernommen', seenResult[0].firstSeenAt, '2026-12-30T12:00:00.000Z');
+ok('firstSeenAt: Legacy-Eintrag ohne Stempel bleibt ohne Angabe', !('firstSeenAt' in seenResult[1]));
+eq('firstSeenAt: neuer Eintrag erhält Laufzeitpunkt', seenResult[2].firstSeenAt, runStamp);
+eq('firstSeenAt: Zuordnung über stabile URL bei neuer ID', seenResult[3].firstSeenAt, '2026-12-29T08:30:00.000Z');
+eq('firstSeenAt: vorhandener Stempel bleibt erhalten', seenResult[4].firstSeenAt, '2026-12-01T00:00:00.000Z');
+
+const mutationProbe = { id: 'mutation-test', title: 'Unverändert', sources: [] };
+applyFirstSeenAt([mutationProbe], [], runStamp);
+ok('firstSeenAt: Eingabeobjekte werden nicht mutiert', !('firstSeenAt' in mutationProbe));
+
+eq('previousUpdatedAt: Refresh übernimmt alten updatedAt', resolvePreviousUpdatedAt('2026-12-30T14:02:37.959Z', null, true), '2026-12-30T14:02:37.959Z');
+eq('previousUpdatedAt: Refresh ohne Vorgänger ist null', resolvePreviousUpdatedAt(null, '2026-12-29T10:00:00.000Z', true), null);
+eq('previousUpdatedAt: ohne Refresh bleibt dokumentierter Vorgänger', resolvePreviousUpdatedAt('2026-12-30T17:02:09.877Z', '2026-12-30T14:02:37.959Z', false), '2026-12-30T14:02:37.959Z');
+eq('previousUpdatedAt: ungültige Werte werden null', resolvePreviousUpdatedAt('kaputt', 'ebenfalls kaputt', true), null);
 
 if (failed) {
   console.error(`brief-storage tests failed: ${failed}`);
