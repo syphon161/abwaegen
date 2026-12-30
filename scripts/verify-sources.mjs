@@ -145,5 +145,5 @@ console.log(`[verify-sources] Fehler: ${result.fails.length}, nicht prüfbar: ${
 console.log('[verify-sources] Report: reports/unbelegt.md');
 if (!fix && result.fails.length) {
   console.log('[verify-sources] Mit --fix werden die fehlgeschlagenen Einträge entfernt.');
+  process.exitCode = 1;
 }
-if (fix) process.exitCode = 0;
