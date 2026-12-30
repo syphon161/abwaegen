@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-29T23:02:55.266Z",
+    "updatedAt": "2026-12-30T08:02:45.456Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -126,6 +126,27 @@
         }
       ],
       "text": "SPD-Politiker Wiese plant einen Antrag, um die geheime Kanzlerwahl im Bundestag abzuschaffen. Der Geiseltalsee in Sachsen-Anhalt nimmt an einer Abstimmung um den schönsten Tauchort der Welt teil. Die Bundesregierung beantwortet eine Anfrage der AfD zu den engen Grenzen für die Zurückstellung von Reservisten. Das Landwirtschaftsministerium hat den geplanten Abschuss des Hornisgrinde-Wolfes vorerst ausgesetzt."
+    },
+    "2026-12-30": {
+      "date": "2026-12-30",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2026-12-30T08:02:45.452Z",
+      "sentences": [
+        "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf.",
+        "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik.",
+        "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden.",
+        "RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+      ],
+      "dropped": [
+        {
+          "sentence": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten befassen soll.",
+          "reason": "Wörtliche Passage aus den Quellen"
+        }
+      ],
+      "text": "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik. Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden. RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
     }
   }
 }

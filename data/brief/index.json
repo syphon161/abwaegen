@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29",
-    "updatedAt": "2026-12-29T23:02:55.303Z",
+    "generatedAt": "2026-12-30",
+    "updatedAt": "2026-12-30T08:02:45.510Z",
     "latest": "2026-12-30",
     "days": 15,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
@@ -9,10 +9,40 @@
   "days": [
     {
       "date": "2026-12-30",
-      "count": 0,
+      "count": 4,
       "condensed": false,
-      "top": null,
-      "summary": null
+      "top": {
+        "id": "auto-www-br-de-nachrichten-deutschland-welt-usa-israel-iran-krieg",
+        "title": "Nahost-Ticker: Eisenkot setzt Arbeitsgruppe gegen Gewalt ein",
+        "category": "regierung",
+        "what": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten gegen seine Regierung befassen soll. Unterdessen ruft sein Amtsvorgänger Netanjahu zu neuen Protesten auf.",
+        "source": {
+          "label": "BR24 – Nachrichten",
+          "url": "https://www.br.de/nachrichten/deutschland-welt/usa-israel-iran-krieg-im-news-ticker-vom-28-dezember-bis-3-januar,Vf5sRxd",
+          "date": "2026-12-30"
+        }
+      },
+      "summary": {
+        "date": "2026-12-30",
+        "kind": "ai",
+        "ai": true,
+        "label": "KI-Zusammenfassung",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "generatedAt": "2026-12-30T08:02:45.452Z",
+        "sentences": [
+          "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf.",
+          "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik.",
+          "Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden.",
+          "RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+        ],
+        "dropped": [
+          {
+            "sentence": "Israels Ministerpräsident Eisenkot hat die Einrichtung einer Kommission angeordnet, die sich mit der Gewalt bei Protesten befassen soll.",
+            "reason": "Wörtliche Passage aus den Quellen"
+          }
+        ],
+        "text": "Sein Amtsvorgänger Netanjahu ruft zu neuen Protesten auf. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\" für ihre Energiepolitik. Nach dem Hauseinsturz in Leverkusen ist ein achter Toter gefunden worden. RLP-Ministerpräsident Schnieder ruft in seiner Neujahrsansprache zu Zusammenhalt auf."
+      }
     },
     {
       "date": "2026-12-29",
@@ -22,7 +52,7 @@
         "id": "auto-www-tagesschau-de-inland-innenpolitik-spd-wiese-geheime-kanz",
         "title": "SPD-Politiker Wiese will geheime Kanzlerwahl abschaffen",
         "category": "abstimmung",
-        "what": "SPD-Politiker Wiese möchte die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
+        "what": "SPD-Politiker Wiese will die geheime Kanzlerwahl im Bundestag abschaffen. Der Kanzler wird bisher in geheimer Abstimmung gewählt. Bei der Wahl von Friedrich Merz im vergangenen Jahr gab es eine Überraschung. Die SPD bereitet offenbar einen Antrag vor, um die Regeln zu ändern.",
         "source": {
           "label": "Tagesschau – Inland",
           "url": "https://www.tagesschau.de/inland/innenpolitik/spd-wiese-geheime-kanzlerwahl-100.html",
@@ -92,7 +122,7 @@
         "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
         "title": "Erneut Proteste gegen Regierung in Israel",
         "category": "regierung",
-        "what": "In Israel demonstrieren Regierungsgegner zum dritten Mal in Folge gegen die Regierung. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premier Netanjahu hatte die Proteste zuvor erneut aufgerufen.",
+        "what": "Regierungsgegner demonstrieren zum dritten Mal in Folge in Israel. Die Demonstranten traten auf die Straße, um gegen die Regierung zu opponieren. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premier Netanjahu hatte die Proteste zuvor erneut aufgerufen.",
         "source": {
           "label": "Tagesschau – Ausland",
           "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
@@ -251,16 +281,16 @@
     },
     {
       "date": "2026-12-22",
-      "count": 5,
+      "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-inland-innenpolitik-bundesverfassungsgeric",
-        "title": "Kosten für Pflege: Kommunen müssen weiter einspringen",
+        "id": "auto-www-destatis-de-de-presse-pressemitteilungen-2026-12-pd26-45-50ad4c1a",
+        "title": "Potenzieller Treibhauseffekt verwendeter fluorierter Treibhausgase sinkt 2025 um 8,4 %",
         "category": "gesetz",
-        "what": "Der Bund beschloss 2020 ein Gesetz zur finanziellen Entlastung von Pflegebedürftigen. Die Kosten für dieses Vorhaben werden von den Kommunen getragen. Aus Nordrhein-Westfalen klagten sieben Kommunen gegen diese Regelung vor dem Bundesverfassungsgericht. Das Verfahren endete ohne Erfolg.",
+        "what": "Die von der deutschen Wirtschaft im Jahr 2025 eingesetzte Menge an fluorierten Treibhausgasen entsprach 5,7 Millionen Tonnen CO2-Äquivalenten. Damit sank der potenzielle Treibhauseffekt dieser Gase gegenüber dem Vorjahr um 8,4 % (2024: 6,3 Millionen Tonnen CO2-Äquivalente).",
         "source": {
-          "label": "Tagesschau – Inland",
-          "url": "https://www.tagesschau.de/inland/innenpolitik/bundesverfassungsgericht-elternunterhalt-100.html",
+          "label": "Destatis – Aktuell",
+          "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_453_32421.html",
           "date": "2026-12-22"
         }
       },
@@ -274,7 +304,7 @@
         "id": "auto-www-bundestag-de-dokumente-textarchiv-2026-kw53-jahresrueckb",
         "title": "Stärkung der inneren und äußeren Sicherheit und erste Sozialstaatsreformen",
         "category": "abstimmung",
-        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Mehrere Gesetze sollten die innere und äußere Sicherheit stärken, darunter Regelungen zum Schutz kritischer Infrastrukturen und eine Erweiterung der Befugnisse von Behörden. Auch die Bundeswehr erhielt Unterstützung durch Gesetze zur Beschleunigung von Planung und Bau von Kasernen. Unter der Bezeichnung Grundsicherung wurde das Bürgergeld umbenannt und die Pflegeversicherung reformiert.",
+        "what": "Der Krieg in der Ukraine und die Energiepreise bestimmten das Parlamentsjahr 2026. Gesetze zur inneren Sicherheit umfassten das Kritis-Dachgesetz, das Cybersicherheitsgesetz und die IP-Adressspeicherung. Zur äußeren Sicherheit wurden Gesetze zur Beschleunigung der Planung und Beschaffung für die Bundeswehr verabschiedet. Sozialstaatliche Reformen umfassten die Umbenennung des Bürgergeldes in Grundsicherung und eine Reform der Pflegeversicherung.",
         "source": {
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
@@ -325,7 +355,7 @@
         "id": "auto-www-bundestag-de-resource-blob-1245020-38-sitzung-16-12-2026",
         "title": "Bauwesen, Bau, Wohnen, Kommunen, Städtebau, Stadtentwicklung: 38. Sitzung am Mittwoch, 16. Dezember 2026, 11:30 Uhr - 1. Ergänzungsmitteilung",
         "category": "debatte",
-        "what": "Die Sitzung findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Bauwesen, Bau, Wohnen, Kommunen, Städtebau und Stadtentwicklung. Die Einladung ist als 1. Ergänzungsmitteilung veröffentlicht.",
+        "what": "Die Sitzung des Bauwesens findet am Mittwoch, den 16. Dezember 2026, um 11:30 Uhr statt. Es handelt sich um die 38. Sitzung im Bereich Städtebau und Stadtentwicklung. Die Einladung wurde als 1. Ergänzungsmitteilung veröffentlicht.",
         "source": {
           "label": "Deutscher Bundestag – Tagesordnungen",
           "url": "https://www.bundestag.de/resource/blob/1245020/38-Sitzung-16-12-2026-TO-1-E.pdf",
@@ -359,7 +389,7 @@
         "id": "auto-www-bundestag-de-presse-pressemitteilungen-2026-pm-261210-te",
         "title": "Medienöffentlicher Termin von Bundestagspräsidentin Julia Klöckner in der Sitzungswoche vom 14. bis 18. Dezember 2026",
         "category": "termine",
-        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den ägyptischen Außenminister Badr Abdelatty zu einem Gespräch. Der Termin findet um 11.30 Uhr im Reichstagsgebäude, Präsidialebene, Saal 2 N 037 statt. Die Zutrittsschleuse für die Präsidialebene öffnet um 11.20 Uhr. Für den Zutritt zum Gebäude ist eine gültige Akkreditierung erforderlich.",
+        "what": "Bundestagspräsidentin Julia Klöckner empfängt am Donnerstag, dem 17. Dezember 2026, den Außenminister Ägyptens, Badr Abdelatty. Das Gespräch findet im Reichstagsgebäude auf der Präsidialebene in Saal 2 N 037 statt. Der offizielle Bildtermin beginnt um 11.30 Uhr. Die Zutrittsschleuse für die Präsidialebene öffnet bereits um 11.20 Uhr.",
         "source": {
           "label": "Deutscher Bundestag – Pressemitteilungen",
           "url": "https://www.bundestag.de/presse/pressemitteilungen/2026/pm-261210-termine-bundestagspraesidentin-1244420",
