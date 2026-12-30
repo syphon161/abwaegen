@@ -7,6 +7,8 @@ import {
   fetchFeed,
   summarizeItem,
   classifyCategory,
+  effectiveCategory,
+  isSelectableEntry,
   relevanceScore,
   rankEntries,
   dedupeFeedItems,
@@ -332,9 +334,9 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
   const toSummarize = [];
   for (const day of datesDesc) {
     if (toSummarize.length >= MAX_ITEMS) break;
-    const dayItems = rankedProvisional.filter((it) => (it.date || '') === day);
-    const nonKA = dayItems.filter((it) => it.category !== 'kleine-anfrage');
-    const ka = selectBalancedKleineAnfragen(dayItems.filter((it) => it.category === 'kleine-anfrage'), 3);
+    const dayItems = rankedProvisional.filter((it) => (it.date || '') === day && isSelectableEntry(it));
+    const nonKA = dayItems.filter((it) => effectiveCategory(it) !== 'kleine-anfrage');
+    const ka = selectBalancedKleineAnfragen(dayItems.filter((it) => effectiveCategory(it) === 'kleine-anfrage'), 3);
     const room = Math.min(MAX_PER_DAY, MAX_ITEMS - toSummarize.length);
     toSummarize.push(...selectDiverseDayItems([...nonKA, ...ka], room));
   }
@@ -352,8 +354,8 @@ export async function buildBrief({ env = process.env, existing = null } = {}) {
     }
   }
 
-  const nonKA = summarized.filter((e) => e.category !== 'kleine-anfrage');
-  const ka = selectBalancedKleineAnfragen(summarized.filter((e) => e.category === 'kleine-anfrage'), 3);
+  const nonKA = summarized.filter((e) => effectiveCategory(e) !== 'kleine-anfrage');
+  const ka = selectBalancedKleineAnfragen(summarized.filter((e) => effectiveCategory(e) === 'kleine-anfrage'), 3);
   const selected = dedupeEntries(limitEntriesPerDay([...nonKA, ...ka], MAX_PER_DAY)).slice(0, MAX_ITEMS);
 
   // Tageszusammenfassung ausschließlich aus den Meldungen eines Tages.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 4,
+    "count": 3,
     "condensed": false
   },
   "summary": {
@@ -12,49 +12,49 @@
     "model": "@cf/zai-org/glm-4.7-flash",
     "generatedAt": "2026-12-30T11:02:38.752Z",
     "sentences": [
-      "Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert.",
       "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\".",
       "US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig.",
       "Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
     ],
     "dropped": [],
-    "text": "Unbekannte haben im Rhein-Pfalz-Kreis mehrere Verkehrsschilder mit Farbe umgeändert. Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
+    "text": "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
   },
   "top": {
-    "id": "auto-www-swr-de-swraktuell-rheinland-pfalz-ludwigshafen-limburger",
-    "title": "Tempo 80 statt Tempo 30: Unbekannte malen Verkehrsschilder um",
+    "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
+    "title": "Umsetzung der EU-Entwaldungsverordnung",
     "category": "gesetz",
-    "what": "So schnell wird aus einer 30-er Zone eine Rennstrecke: Im Rhein-Pfalz-Kreis haben Unbekannte mit Farbe an mehreren Verkehrsschildern die Zahlen hochgesetzt. Die Polizei ist not amused.",
+    "what": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden.",
     "source": {
-      "label": "SWR Aktuell",
-      "url": "https://www.swr.de/swraktuell/rheinland-pfalz/ludwigshafen/limburgerhof-tempolimit-mit-farbe-eigenmaechtig-hochgesetzt-100.html",
+      "label": "Bundesregierung – kompakt",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/eu-entwaldungsverordnung-2449430",
       "date": "2026-12-30"
     }
   },
   "items": [
     {
-      "id": "auto-www-swr-de-swraktuell-rheinland-pfalz-ludwigshafen-limburger",
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
       "date": "2026-12-30",
-      "title": "Tempo 80 statt Tempo 30: Unbekannte malen Verkehrsschilder um",
-      "summary": "So schnell wird aus einer 30-er Zone eine Rennstrecke: Im Rhein-Pfalz-Kreis haben Unbekannte mit Farbe an mehreren Verkehrsschildern die Zahlen hochgesetzt. Die Polizei ist not amused.",
-      "status": "Quellenbasiert (Auszug)",
+      "title": "Umsetzung der EU-Entwaldungsverordnung",
+      "summary": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-30",
       "sources": [
         {
-          "label": "SWR Aktuell",
-          "url": "https://www.swr.de/swraktuell/rheinland-pfalz/ludwigshafen/limburgerhof-tempolimit-mit-farbe-eigenmaechtig-hochgesetzt-100.html",
+          "label": "Bundesregierung – kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/eu-entwaldungsverordnung-2449430",
           "date": "2026-12-30"
         }
       ],
       "tags": [
-        "swr",
-        "Automatisch"
+        "Bundesregierung",
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "So schnell wird aus einer 30-er Zone eine Rennstrecke: Im Rhein-Pfalz-Kreis haben Unbekannte mit Farbe an mehreren Verkehrsschildern die Zahlen hochgesetzt. Die Polizei ist not amused."
+      "what": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden."
     },
     {
       "id": "auto-www-zdfheute-de-politik-deutschland-umwelt-negativpreis-ener",
@@ -78,7 +78,7 @@
       "auto": true,
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
-      "category": "regierung",
+      "category": "meldung",
       "what": "Der Naturschutzbund Deutschland verleiht der Energiepolitik der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". Die Organisation kritisiert, dass die aktuelle Politik die Klimaziele gefährde. Die Bundesregierung erhält die Auszeichnung für ihre Energiepolitik."
     },
     {
@@ -102,33 +102,8 @@
       "auto": true,
       "aiDraft": false,
       "aiMode": "excerpt",
-      "category": "regierung",
-      "what": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig."
-    },
-    {
-      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
-      "date": "2026-12-30",
-      "title": "Umsetzung der EU-Entwaldungsverordnung",
-      "summary": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden.",
-      "status": "KI-Entwurf (quellenbasiert)",
-      "lastChecked": "2026-12-30",
-      "sources": [
-        {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/eu-entwaldungsverordnung-2449430",
-          "date": "2026-12-30"
-        }
-      ],
-      "tags": [
-        "Bundesregierung",
-        "Automatisch",
-        "KI-Entwurf"
-      ],
-      "auto": true,
-      "aiDraft": true,
-      "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Die EU-Entwaldungsverordnung soll Rodungen für die Landwirtschaft bekämpfen. Weltweit gehen bis zu 90 Prozent der Entwaldung auf diese zurück. Die nationale Umsetzung der Verordnung ist nun in Kraft getreten. Damit soll die Entwaldung gestoppt werden."
+      "what": "US-Außenminister Rubio ist der bekannteste Politiker des Landes mit kubanischen Wurzeln. Allerdings gilt er in Sachen Kuba als eher vorsichtig."
     }
   ]
 }

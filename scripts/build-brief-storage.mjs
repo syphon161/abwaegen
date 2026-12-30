@@ -11,7 +11,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { rankEntries, topEntries, berlinToday, dedupeEntries } from '../src/lib/brief-core.mjs';
+import { rankEntries, topEntries, berlinToday, dedupeEntries, effectiveCategory, isSelectableEntry } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
 const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
@@ -44,7 +44,12 @@ function loadFlat(){
   const p = fs.existsSync(SRC_FLAT) ? SRC_FLAT : DATA_FLAT;
   const raw = readJson(p);
   const items = Array.isArray(raw) ? raw : (raw.items || []);
-  return items.filter(x => x && isIsoDate(x.date));
+  // Kategorien anhand des aktuellen Textes vereinheitlichen; Routinemeldungen
+  // und klar unpolitische Einträge gehören nicht in Tagesablage oder Brief.
+  return items
+    .filter(x => x && isIsoDate(x.date))
+    .map(x => ({ ...x, category: effectiveCategory(x) }))
+    .filter(x => isSelectableEntry(x));
 }
 
 // KI-Tageszusammenfassungen (erzeugt von fetch-brief.mjs); ältere Tage bleiben erhalten.

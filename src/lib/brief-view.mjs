@@ -1,10 +1,18 @@
 // Anzeige-Logik für die Brief-Seite: Gruppierung, Relevanzauswahl und Tagesüberblick.
 // Reine Lese-Helfer für vorhandene Brief-Einträge – sie erfassen nichts und ändern keine Daten.
-import { relevanceScore, rankEntries, isPoliticalEntry } from './brief-core.mjs';
+import {
+  relevanceScore,
+  rankEntries,
+  isPoliticalEntry,
+  isAppointmentEntry,
+  isRoutineEntry,
+  isSelectableEntry,
+  normalizeTitle,
+} from './brief-core.mjs';
 
-// Relevanz und Rangfolge kommen aus brief-core.mjs, damit Startseite und Brief
-// dieselbe Funktion nutzen.
-export { relevanceScore, rankEntries };
+// Relevanz, Rangfolge und Routinefilter kommen aus brief-core.mjs, damit
+// Startseite, Brief und Archiv dieselbe Logik nutzen.
+export { relevanceScore, rankEntries, isAppointmentEntry, isRoutineEntry, isSelectableEntry };
 
 export const BRIEF_GROUPS = [
   { id: 'bundestag', label: 'Bundestag' },
@@ -15,15 +23,6 @@ export const BRIEF_GROUPS = [
 export const BRIEF_MIN_ENTRIES = 8;
 export const BRIEF_MAX_ENTRIES = 15;
 const BRIEF_GROUP_CAPS = { bundestag: 6, regierung: 5, weitere: 6 };
-
-function normalizeTitle(title) {
-  return String(title || '')
-    .replace(/^\s*\d{1,2}\.\d{1,2}\.\d{4}\s*[|–-]\s*/, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function splitSentences(text) {
   const safe = String(text || '')
@@ -47,51 +46,6 @@ export function institutionGroup(entry = {}) {
   return 'weitere';
 }
 
-const APPOINTMENT_TITLE_PATTERNS = [
-  /\b(am|vom|für den)\s+(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i,
-  /\b\d{1,2}\.\s*\d{1,2}\.\s*\d{4}\b/,
-  /\bsitzung(en)?\b/i,
-  /\banhörung\b/i,
-  /\btagesordnung\b/i,
-  /\bsitzungswoche\b/i,
-  /\btermin(e|hinweis)?\b/i,
-  /\bbildtermine?\b/i,
-];
-
-export function isAppointmentEntry(entry = {}) {
-  if ((entry.category || '') === 'termine') return true;
-  const title = String(entry.title || '');
-  return APPOINTMENT_TITLE_PATTERNS.some((re) => re.test(title));
-}
-
-// Routinemeldungen (Markt, Wetter, Programmhinweise ...) gehören nicht in die Tagesliste.
-const ROUTINE_TITLE_PATTERNS = [
-  /medienöffentliche? termine?/i,
-  /bildtermine?/i,
-  /terminhinweis/i,
-  /presstermin/i,
-  /öffentliche anhörung/i,
-  /sitzungswoche/i,
-  /tagesordnungen?/i,
-  /wochenzeitung/i,
-  /marktbericht/i,
-  /\bdax\b/i,
-  /börsenbericht/i,
-  /lotterie/i,
-  /el gordo/i,
-  /wetter(bericht|vorhersage)?/i,
-  /unwetterwarnung/i,
-  /tagesschau24/i,
-  /fernsehprogramm/i,
-  /programmhinweis/i,
-];
-
-export function isRoutineEntry(entry = {}) {
-  if (isAppointmentEntry(entry)) return true;
-  const text = `${entry.title || ''} ${entry.summary || ''}`;
-  return ROUTINE_TITLE_PATTERNS.some((re) => re.test(text));
-}
-
 // Politikfilter aus brief-core.mjs: für Quellen außerhalb von Bundestag/Regierung nötig.
 export function isRelevantEntry(entry = {}) {
   if (institutionGroup(entry) !== 'weitere') return true;
@@ -100,7 +54,7 @@ export function isRelevantEntry(entry = {}) {
 
 // 8–15 Meldungen: Routine/Termine raus, nach Relevanz, je Gruppe gedeckelt.
 export function selectBriefEntries(items, { caps = BRIEF_GROUP_CAPS, max = BRIEF_MAX_ENTRIES } = {}) {
-  const candidates = (items || []).filter((e) => e && e.title && !isRoutineEntry(e) && isRelevantEntry(e));
+  const candidates = (items || []).filter((e) => e && isSelectableEntry(e) && isRelevantEntry(e));
   const byGroup = new Map(BRIEF_GROUPS.map((g) => [g.id, []]));
   for (const e of rankEntries(candidates)) byGroup.get(institutionGroup(e)).push(e);
   const picked = [];
@@ -153,7 +107,7 @@ export function composeBriefSummary(items, { daySummary = null, max = 5 } = {}) 
 
   const top = Array.isArray(daySummary?.top) && daySummary.top.length
     ? daySummary.top
-    : rankEntries(all.filter((e) => e && !isRoutineEntry(e) && isRelevantEntry(e)));
+    : rankEntries(all.filter((e) => e && isSelectableEntry(e) && isRelevantEntry(e)));
   const titles = [];
   const seen = new Set();
   for (const item of top) {
