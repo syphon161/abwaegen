@@ -33,7 +33,7 @@
 - ⚖️ **Argumente** – Pro und Contra zu Streitfragen, jeweils mit Belegen
 - 🧭 **Wahlkompass & Swiper** – interaktive Orientierung ohne Wahlempfehlung
 - ✅ **Aussagen-Check & Versprechen-Tracker** – was Parteien gesagt und umgesetzt haben
-- 📰 **Glossar & Daily Brief** – Begriffe einfach erklärt, täglich das Wichtigste
+- 📰 **Glossar & Daily Brief** – Begriffe einfach erklärt, täglich das Wichtigste aus offiziellen Quellen
 
 ## Schnellstart
 
@@ -51,9 +51,24 @@ Für einen lokalen Build ohne externen Link-Check: `SKIP_LINK_CHECK=1` setzen. V
 ## Technik
 
 - **Astro 7** mit statischem HTML, **Tailwind CSS 4**, TypeScript und Zod
-- **Cloudflare Worker** liefert `dist/` aus (`wrangler.toml`), inklusive Cron für Daily-Brief-Updates um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit
+- **Cloudflare Worker** liefert `dist/` aus (`wrangler.toml`) und löst die Daily-Brief-Aktualisierung per Cron aus
 - **Keine Drittverbindungen beim Laden** – Schriften und Icons lokal, kein Tracking
 - **Sprachen:** Deutsch ist maßgeblich, Übersetzungen für `en`, `fr`, `tr`, `es`, `it`, `pl`, `pt`
+
+## Aktualisierung
+
+Der **Daily Brief** wird automatisch aktualisiert, ausgelöst durch den Cloudflare-Worker-Cron (`wrangler.toml`) und ausgeführt als GitHub-Actions-Workflow (`update-brief.yml`).
+
+- **Zeiten (Daily Brief):** täglich um **00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr** deutscher Zeit (Europe/Berlin, inkl. Sommer-/Winterzeit)
+- **Was dabei aktualisiert wird:** Daily Brief (offizielle RSS-Quellen, Zusammenfassung per Workers AI oder extraktiv ohne KI-Key), Wahltermine sowie DAWUM-Umfragedaten
+- **Manuell:** Der Workflow `Update data (Daily Brief + elections)` kann jederzeit per `workflow_dispatch` gestartet werden (optional mit Zieltag `summary_date`)
+- **Bei Fehlern:** Schlägt das automatische Update fehl, wird ein GitHub-Issue angelegt oder aktualisiert
+
+Weitere automatische Läufe:
+
+- **Abstimmungen (`update-taten.yml`):** wöchentlich montags um 00:00 Uhr UTC (namentliche Abstimmungen)
+- **Brief-Entwurf (`update-brief-draft.yml`):** nur manuell (`workflow_dispatch`), erzeugt ein Draft-Artefakt
+- **CI (`ci.yml`):** bei Push, Pull Request und manuell
 
 ## Mitmachen
 
@@ -84,12 +99,12 @@ Dieses Projekt ist unter der [MIT-Lizenz](LICENSE) veröffentlicht. Die MIT-Lize
 - **Daten pflegen:** `update:wahlen` · `fetch:brief` · `update:taten` · `summarize:programme` · `clean:programme` · `check:sources` · `check:elections` · `report:neutrality` · `screenshots`
 - **Setup:** `hooks:install`
 
-### Automatische Updates
+### Automatische Updates (Details)
 
 - `ci.yml` – Checks, Build, Tests, Link-Check und Audits bei Push/Pull Request
-- `update-brief.yml` – per Cloudflare-Worker-Cron täglich um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr deutscher Zeit (Europe/Berlin): Daily Brief und Wahltermine
-- `update-brief-draft.yml` – Mo–Fr: Brief-Entwurf
-- `update-taten.yml` – montags: namentliche Abstimmungen
+- `update-brief.yml` – Daily Brief + Wahltermine + DAWUM-Umfragen; Auslösung per Cloudflare-Worker-Cron (stündlicher UTC-Lauf, im Worker auf die deutschen Slots gefiltert). Zielzeiten: täglich 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr (Europe/Berlin). Zusätzlich manuell per `workflow_dispatch` (optional `summary_date`)
+- `update-brief-draft.yml` – nur manuell: erzeugt einen Brief-Draft als Artefakt (kein eigener Zeitplan, um Doppelläufe mit dem Worker-Cron zu vermeiden)
+- `update-taten.yml` – montags 00:00 Uhr UTC: namentliche Abstimmungen
 
 Alle Workflows lassen sich auch manuell starten. Schlägt das Brief-Update fehl, wird automatisch ein Issue angelegt oder aktualisiert.
 
