@@ -186,7 +186,7 @@ async function runBriefPipelineWithAI(env) {
 
   // Zentrale Auswahl: alle Feeds zusammenführen, Duplikate entfernen,
   // Routine-/Nicht-politische Einträge herausfiltern, nach Relevanz sortieren
-  // und pro Tag begrenzen – dann KI-Aufrufe nur für die gewählten Einträge.
+  // und pro Tag begrenzen. Danach folgen KI-Aufrufe nur für die gewählten Einträge.
   const rawItems = [];
   for (const feed of FEEDS) {
     try {
@@ -446,17 +446,17 @@ export default {
   async scheduled(event, env, ctx) {
     const cron = event?.cron || "";
     if (cron && !EXPECTED_CRONS.includes(cron)) {
-      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')}) – GitHub-Workflow wird nicht ausgelöst.`);
+      console.error(`[cron] Unerwarteter Zeitplan "${cron}" (erwartet ${EXPECTED_CRONS.join(', ')}). GitHub-Workflow wird nicht ausgelöst.`);
       return;
     }
     const scheduledTime = Number(event?.scheduledTime);
     if (!Number.isFinite(scheduledTime)) {
-      console.error("[cron] scheduledTime fehlt oder ist ungültig – GitHub-Workflow wird nicht ausgelöst.");
+      console.error("[cron] scheduledTime fehlt oder ist ungültig. GitHub-Workflow wird nicht ausgelöst.");
       return;
     }
     const clock = berlinClock(scheduledTime);
     if (!clock || !isBriefUpdateSlot(scheduledTime)) {
-      console.log(`[cron] Kein Brief-Update-Slot (${clock ? `${clock.label} Uhr Berlin` : 'unbekannte Zeit'}) – übersprungen.`);
+      console.log(`[cron] Kein Brief-Update-Slot (${clock ? `${clock.label} Uhr Berlin` : 'unbekannte Zeit'}), daher übersprungen.`);
       return;
     }
     ctx.waitUntil((async () => {

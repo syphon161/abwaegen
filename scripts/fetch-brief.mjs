@@ -61,7 +61,7 @@ function hasWorkersAiRest(env = process.env) {
   return keys.account && keys.token;
 }
 
-// Meldet nur, ob die Secrets gesetzt sind – niemals ihre Werte.
+// Meldet nur, ob die Secrets gesetzt sind, niemals ihre Werte.
 function logAiConfig(env = process.env) {
   const keys = aiKeyState(env);
   console.log(
@@ -91,13 +91,13 @@ function describeWorkersAiError(status, bodyText) {
   }
   const hints = [];
   if (status === 410 || /deprecated|5028|no such model|model[^.]*not found/i.test(detail)) {
-    hints.push('Das Modell existiert nicht mehr oder wurde abgeschaltet – AI_MODEL prüfen (https://developers.cloudflare.com/workers-ai/models/).');
+    hints.push('Das Modell existiert nicht mehr oder wurde abgeschaltet. Bitte AI_MODEL prüfen (https://developers.cloudflare.com/workers-ai/models/).');
   } else if (status === 401 || status === 403) {
     hints.push('Account-ID/API-Token prüfen (Workers-AI-Berechtigung).');
   } else if (status === 429) {
-    hints.push('Rate-Limit – später erneut versuchen.');
+    hints.push('Rate-Limit erreicht. Bitte später erneut versuchen.');
   }
-  return `HTTP ${status} (Modell ${AI_MODEL}): ${detail || 'ohne Fehlermeldung'}${hints.length ? ` – ${hints.join(' ')}` : ''}`;
+  return `HTTP ${status} (Modell ${AI_MODEL}): ${detail || 'ohne Fehlermeldung'}${hints.length ? `. ${hints.join(' ')}` : ''}`;
 }
 
 // Workers AI über die Cloudflare-REST-API (GitHub Actions hat kein AI-Binding).
@@ -149,7 +149,7 @@ async function runWorkersAiRest(system, user, { maxTokens = BRIEF_SUMMARY_MAX_TO
         if (!aiStats.firstError) aiStats.firstError = e?.message || String(e);
         throw e;
       }
-      console.warn(`[fetch-brief] Workers AI: ${e?.message || e} – neuer Versuch (${attempt + 1}/${AI_RETRIES})`);
+      console.warn(`[fetch-brief] Workers AI: ${e?.message || e}. Neuer Versuch (${attempt + 1}/${AI_RETRIES})`);
       await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
     }
   }
@@ -180,7 +180,7 @@ async function generateDailySummaryRest(items, env = process.env) {
   if (!items.length) return null;
   const date = items[0]?.date || '';
   if (!hasWorkersAiRest(env)) {
-    console.log(`[fetch-brief] Tageszusammenfassung ${date}: kein Workers-AI-Key – Top-Titel statt KI.`);
+    console.log(`[fetch-brief] Tageszusammenfassung ${date}: kein Workers-AI-Key, deshalb werden Top-Titel statt KI verwendet.`);
     return finalizeDailySummary('', items);
   }
   const { system, user } = buildDailySummaryPrompt(items);
@@ -390,7 +390,7 @@ export async function buildBrief({ env = process.env, existing = null, today = b
     return { merged: previousList.map(normalizeExistingEntry), autoCount: 0, manualCount: manual.length, rejected: 0, dailySummaries: [], feedErrors, noNewItems: true };
   }
 
-  // Deduplizieren und Relevanz bewerten – erst danach KI einsetzen.
+  // Deduplizieren und Relevanz bewerten. Erst danach KI einsetzen.
   const unique = dedupeFeedItems(freshRawItems);
   const provisional = unique.map((it) => ({ ...it, category: classifyCategory(it.title, it.description || '') }));
   // Neueste Tage zuerst auswählen: Sonst verdrängen ältere, formal höher
@@ -452,7 +452,7 @@ export async function buildBrief({ env = process.env, existing = null, today = b
   for (const date of summaryDatesFor(selected, env.BRIEF_SUMMARY_DATE)) {
     const dayItems = selected.filter((e) => e.date === date);
     if (!dayItems.length) {
-      console.log(`[fetch-brief] Tageszusammenfassung ${date}: keine Meldungen – vorhandene Zusammenfassung bleibt unverändert.`);
+      console.log(`[fetch-brief] Tageszusammenfassung ${date}: keine Meldungen. Die vorhandene Zusammenfassung bleibt unverändert.`);
       continue;
     }
     const summary = await generateDailySummaryRest(dayItems, env);
@@ -532,7 +532,7 @@ async function main() {
     }
   }
   if (force && !hasAi) {
-    console.warn('[fetch-brief] WARNUNG: BRIEF_FORCE=1 ohne Workers-AI-Zugang – KI-Kurzfassungen werden durch Titel ersetzt.');
+    console.warn('[fetch-brief] WARNUNG: BRIEF_FORCE=1 ohne Workers-AI-Zugang. KI-Kurzfassungen werden durch Titel ersetzt.');
   }
 
   const { merged, autoCount, manualCount, rejected, dailySummaries, feedErrors, noNewItems } = await buildBrief({ env: process.env });

@@ -176,7 +176,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
         const leaderText = r && r.leader && r.leader.name !== 'offen' ? r.leader.name + ' ' + fmtPct(r.leader.value) : 'keine Angabe';
         p.setAttribute('aria-label', s.name + '. ' + (mode === 'landtag' ? 'Letzte Landtagswahl' : 'Bundestagswahl 2025') + ': ' + leaderText + '. Enter öffnet Details.');
         const t = p.querySelector('title');
-        if (t) t.textContent = s.name + ' – ' + leaderText;
+        if (t) t.textContent = s.name + ': ' + leaderText;
       });
       legendItems.forEach((el) => { el.hidden = el.getAttribute('data-legend') !== mode; });
       if (note) note.textContent = mode === 'btw'

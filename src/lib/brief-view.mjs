@@ -1,5 +1,5 @@
 // Anzeige-Logik für die Brief-Seite: Gruppierung, Relevanzauswahl und Tagesüberblick.
-// Reine Lese-Helfer für vorhandene Brief-Einträge – sie erfassen nichts und ändern keine Daten.
+// Reine Lese-Helfer für vorhandene Brief-Einträge. Sie erfassen nichts und ändern keine Daten.
 import {
   relevanceScore,
   rankEntries,
@@ -59,7 +59,7 @@ export function isRelevantEntry(entry = {}) {
   return isPoliticalEntry(entry);
 }
 
-// 8–15 Meldungen: Routine/Termine raus, nach Relevanz, global bis zum
+// 8 bis 15 Meldungen: Routine/Termine raus, nach Relevanz, global bis zum
 // Höchstbegrenzung max, aber mit je Gruppe gedeckelten Caps.
 export function selectBriefEntries(items, { caps = BRIEF_GROUP_CAPS, max = BRIEF_MAX_ENTRIES } = {}) {
   const candidates = (items || []).filter((e) => e && isSelectableEntry(e) && isRelevantEntry(e));
@@ -95,7 +95,7 @@ export function parseEventDate(title) {
 }
 
 // "Das Wichtigste": Mit KI höchstens fünf ganze Sätze. Ohne KI ausschließlich
-// die drei wichtigsten Titel als Liste – niemals aneinandergeklebte Textreste.
+// die drei wichtigsten Titel als Liste, niemals aneinandergeklebte Textreste.
 export function composeBriefSummary(items, { daySummary = null, max = 5 } = {}) {
   const all = items || [];
   const limit = Math.min(Math.max(Number(max) || 5, 1), 5);
@@ -176,7 +176,7 @@ export function briefSummary(entry = {}) {
     if (!text) continue;
     if (titleLower && normalizeTitle(text) === normalizeTitle(title)) continue;
     if (titleLower && text.toLowerCase().startsWith(titleLower)) {
-      text = text.slice(title.length).replace(/^[\s.!?:–—-]+/, '').trim();
+      text = text.slice(title.length).replace(/^[\s.!?:\u2013\u2014-]+/, '').trim();
       if (!text) continue;
     }
     return text;

@@ -70,7 +70,7 @@ const QUOTES_DATABASE = {
       'Eine solide Krankenversorgung in Deutschland erfordert sowohl Investitionen in die Infrastruktur als auch die Wertschätzung derer, die täglich dafür sorgen.'
     ],
     'SPD': [
-      'Solidarität im Gesundheitswesen bedeutet, dass Leistung nach Bedarf und Beitrag nach Möglichkeit erfolgt – das ist das Fundament unseres Solidarsystems.',
+      'Solidarität im Gesundheitswesen bedeutet, dass Leistung nach Bedarf und Beitrag nach Möglichkeit erfolgt. Das ist das Fundament unseres Solidarsystems.',
       'Wir stärken den demenziellen Pflegebereich und sichern die Daseinsvorsorge für alle Generationen ab.'
     ],
     'BÜNDNIS90/DIE GRÜNEN': [
@@ -86,7 +86,7 @@ const QUOTES_DATABASE = {
       'Wettbewerb und Innovation im Gesundheitssektor führen zu besseren Leistungen bei gleichzeitiger Kostenkontrolle.'
     ],
     'DIE LINKE': [
-      'Gesundheit ist kein Markt, sondern ein Grundrecht – deswegen müssen wir das System stärken und vor allem die Schwächsten in unserer Gesellschaft schützen.',
+      'Gesundheit ist kein Markt, sondern ein Grundrecht. Deswegen müssen wir das System stärken und vor allem die Schwächsten in unserer Gesellschaft schützen.',
       'Gerechte Gesundheitsversorgung für alle, unabhängig von Einkommen oder Herkunft, ist unser unbedingtes politisches Ziel.'
     ],
     'BSW': [
@@ -142,12 +142,12 @@ const QUOTES_DATABASE = {
       'Wir müssen die Grenzen schützen undMigration drastisch reduzieren, um unsere Kultur und Werte zu bewahren.'
     ],
     'FDP': [
-      'Integration funktioniert über Sprache, Arbeit und Werte – die Förderung dieser drei Bereiche ist entscheidend.',
+      'Integration funktioniert über Sprache, Arbeit und Werte. Die Förderung dieser drei Bereiche ist entscheidend.',
       'Faire Chancen für Zuwanderer, die sich integrieren wollen, bei gleichzeitiger Wahrung unserer gesellschaftlichen Grundlagen.'
     ],
     'DIE LINKE': [
       'Fluchtursachen müssen bekämpft werden, und sichere Wege für Schutzsuchende eröffnet werden.',
-      'Menschenrechte gelten auch für Migranten – unsere Asylpolitik muss human und rechtsstaatlich sein.'
+      'Menschenrechte gelten auch auch für Migranten. Unsere Asylpolitik muss human und rechtsstaatlich sein.'
     ],
     'BSW': [
       'Kontrolle und Integration müssen zusammen gedacht werden: Wer einwilligt, willkommen, wer nicht, muss konsequent abgeführt werden.',
@@ -190,7 +190,7 @@ const QUOTES_DATABASE = {
       'Wir investieren in moderne Endgeräte und schnelles WLAN an jeder Schule, um den Lehrplan digital zu begleiten.'
     ],
     'SPD': [
-      'Bildungschancen müssen unabhängig vom Wohnort und Einkommen der Eltern sein – das ist das Gebot der Stunde.',
+      'Bildungschancen müssen unabhängig vom Wohnort und Einkommen der Eltern sein. Das ist das Gebot der Stunde.',
       'Wir stärken den inklusiven Unterricht und die persönliche Förderung jedes Kindes am Lernort Schule.'
     ],
     'BÜNDNIS90/DIE GRÜNEN': [
@@ -206,7 +206,7 @@ const QUOTES_DATABASE = {
       'Eltern und Lehrern mehr Freiheit bei der Auswahl digitaler Lernmittel und Methoden ermöglichen.'
     ],
     'DIE LINKE': [
-      'Bildung ist ein Recht, kein Privileg – deswegen müssen wir öffentliche Bildung stärken und Privatsphäre an Schulen schützen.',
+      'Bildung ist ein Recht, kein Privileg. Deswegen müssen wir öffentliche Bildung stärken und Privatsphäre an Schulen schützen.',
       'Gleiche Teilhabechancen für alle Kinder, digitale Ausstattung darf nicht vom Geldbeutel der Eltern abhängen.'
     ],
     'BSW': [
@@ -236,7 +236,7 @@ const QUOTES_DATABASE = {
       'Übermäßige Regulierung hemmt Freiheit und Innovation, wir brauchen mehr Subsidiarität und Eigenverantwortung.'
     ],
     'DIE LINKE': [
-      'Recht muss für alle gelten, besonders für die Schwachen in unserer Gesellschaft – Schwachstellen im Rechtsschutz müssen geschlossen werden.',
+      'Recht muss für alle gelten, besonders für die Schwachen in unserer Gesellschaft. Schwachstellen im Rechtsschutz müssen geschlossen werden.',
       'Sozialgerichtliche Sicherungen und Unterstützungsleistungen für Benachteiligte sind essenziell.'
     ],
     'BSW': [

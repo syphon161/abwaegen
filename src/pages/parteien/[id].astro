@@ -20,7 +20,7 @@ export function getStaticPaths() {
 
 const { party: p } = Astro.props;
 const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"],"ssw":["SSW"]};
-const noData = "–";
+const noData = ": ";
 function btwFor(id) {
   if (id === "cdu-csu") {
     const v = btw.national?.["CDU/CSU"];
@@ -436,7 +436,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
             <h2>Bundestagswahl 2025 (Zweitstimme)</h2>
             <div class="btw-hero-stat">
               <div class="btw-hero-number">
-                <span class="btw-hero-value">{typeof r.national === 'number' ? r.national.toFixed(1).replace('.', ',') + ' %' : '–'}</span>
+                <span class="btw-hero-value">{typeof r.national === 'number' ? r.national.toFixed(1).replace('.', ',') + ' %' : ': '}</span>
                 <span class="btw-hero-label">Zweitstimme bundesweit</span>
               </div>
               <div class="btw-hero-meta">
@@ -453,7 +453,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                 <select id="btw-state-sort" class="map-select">
                   <option value="value-desc">Ergebnis (hoch → niedrig)</option>
                   <option value="value-asc">Ergebnis (niedrig → hoch)</option>
-                  <option value="state">Bundesland (A–Z)</option>
+                  <option value="state">Bundesland (A: Z)</option>
                 </select>
               </label>
             </div>
@@ -485,9 +485,9 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                   {landtagRows.map((row) => (
                     <tr>
                       <td>{row.state}</td>
-                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : '–'}</td>
+                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : ': '}</td>
                       <td>{typeof row.share === "number" ? (row.share.toFixed(1).replace(".", ",") + " %" + (typeof row.seats === "number" ? " (" + row.seats + " Sitze)" : "")) : (row.hasResult ? "nicht angetreten / unter 1 % / nicht ausgewiesen" : "Noch keine Daten")}</td>
-                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">–</span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
+                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">: </span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -515,7 +515,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         <strong>{g.body || 'Gremium'}</strong>
                         <span class="badge">{g.level || 'Ebene offen'}</span>
                       </div>
-                      <p class="small" style="margin:4px 0 0 0;">{[g.role, (g.periodStart || 'Beginn offen') + ' – ' + (g.periodEnd || 'heute')].filter(Boolean).join(' · ')}</p>
+                      <p class="small" style="margin:4px 0 0 0;">{[g.role, (g.periodStart || 'Beginn offen') + ': ' + (g.periodEnd || 'heute')].filter(Boolean).join(' · ')}</p>
                       <p class="small muted" style="margin:4px 0 0 0;">
                         Quelle: {g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">Noch keine Daten</span>}
                         {g.source?.date ? <span> ({g.source.date})</span> : ''}
@@ -526,13 +526,13 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
               </div>
             ) : (
               <div class="notice" style="margin-top:8px;">
-                <p style="margin:0;"><strong>Opposition – keine Regierungsverantwortung</strong></p>
-                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || '–'}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'Noch keine Daten'}.</p>
+                <p style="margin:0;"><strong>Opposition, keine Regierungsverantwortung</strong></p>
+                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || ': '}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'Noch keine Daten'}.</p>
               </div>
             )}
 
             <h3 style="margin-top:18px;">Eingebrachte Gesetze / Anträge</h3>
-            <p class="small muted">{govItems.length === 0 ? 'Opposition – eingebrachte Anträge/Gesetzentwürfe: Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).' : 'Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).'}</p>
+            <p class="small muted">{govItems.length === 0 ? 'Opposition, eingebrachte Anträge/Gesetzentwürfe: Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).' : 'Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).'}</p>
 
             <h3 style="margin-top:18px;">Versprechen-Tracker (Zusammenfassung)</h3>
             {partyPromises.length > 0 ? (
@@ -557,7 +557,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
 
             <h3 style="margin-top:18px;">Abstimmverhalten bei großen Abstimmungen (21. Bundestag)</h3>
             {!fraction ? (
-              <p class="small muted">Keine Fraktionszuordnung im Abstimmungsdatensatz (Partei derzeit nicht als Fraktion im 21. Bundestag hinterlegt) – Noch keine Daten.</p>
+              <p class="small muted">Keine Fraktionszuordnung im Abstimmungsdatensatz (Partei derzeit nicht als Fraktion im 21. Bundestag hinterlegt): Noch keine Daten.</p>
             ) : topVotes.length === 0 ? (
               <p class="small muted">Noch keine Daten.</p>
             ) : (
@@ -571,7 +571,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
                         <div>
                           <strong>{v.title}</strong>
-                          <div class="small muted">{v.date ? new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE') : '–'} · Ergebnis: {v.result || '–'}</div>
+                          <div class="small muted">{v.date ? new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE') : ': '} · Ergebnis: {v.result || ': '}</div>
                         </div>
                         <span class="badge">{majLabel(v.majority)}</span>
                       </div>

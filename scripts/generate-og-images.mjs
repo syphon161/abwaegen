@@ -38,7 +38,7 @@ function wrapTitle(text, maxChars=28, maxLines=3) {
 
 function pageTitle(html, file) {
   const t = (html.match(/<title>([^<]*)<\/title>/i)||[])[1] || '';
-  return t.replace(/\s*[–-]\s*Abwägen\s*$/,'').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').trim() || 'Abwägen';
+  return t.replace(/\s*[\u2013-]\s*Abwägen\s*$/,'').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').trim() || 'Abwägen';
 }
 
 function pageLabel(pathname) {
@@ -68,7 +68,7 @@ function slugFor(pathname) {
 
 function svgFor({ title, kicker, pathname }) {
   // The wordmark already says "Abwägen"; do not repeat it in the headline.
-  const cleanTitle = String(title).replace(/^Abwägen\s*[-–]\s*/, '');
+  const cleanTitle = String(title).replace(/^Abwägen\s*[-\u2013]\s*/, '');
   const lines = wrapTitle(cleanTitle, 26, 3);
   const lineHeight = 60;
   const titleSize = 52;

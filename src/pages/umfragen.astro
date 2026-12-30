@@ -13,7 +13,7 @@ function fmtDate(value) {
   return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
 }
 function fmtPct(value) {
-  return typeof value === "number" && !Number.isNaN(value) ? value.toFixed(1).replace(".", ",") + " %" : "–";
+  return typeof value === "number" && !Number.isNaN(value) ? value.toFixed(1).replace(".", ",") + " %" : ": ";
 }
 
 // Kompakter SVG-Verlauf (eine Linie pro Partei und Institut), bewusst ohne Parteifarben.
@@ -47,7 +47,7 @@ function maxValue(institute) {
 
 const retrieved = fmtDate(meta.retrieved);
 const surveyCount = meta.surveyCount ?? institutes.reduce((n, i) => n + (i.series || []).length, 0);
-const title = "Umfragen – Sonntagsfrage zum Bundestag";
+const title = "Umfragen: Sonntagsfrage zum Bundestag";
 const description =
   "Sonntagsfrage zum Bundestag: neueste Umfrage je Institut, Vier-Wochen-Durchschnitt und Zwölf-Monats-Verlauf. Quelle DAWUM, Lizenz ODbL. Umfragen sind keine Prognosen.";
 ---
@@ -115,7 +115,7 @@ const description =
                       <path d={spark.d} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
                     </svg>
                   ) : (
-                    <span class="small muted">–</span>
+                    <span class="small muted">: </span>
                   )}
                 </span>
               </div>

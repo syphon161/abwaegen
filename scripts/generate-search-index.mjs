@@ -112,7 +112,7 @@ for (const p of readJson('src/data/parties.json')) {
     if (slug) {
       const detailUrl = `/parteien/${slug}/`;
       entries.push({
-        t: short ? `${short} – Profil` : `${name} – Profil`,
+        t: short ? `${short}: Profil` : `${name}: Profil`,
         d: overview || (lang==='de' ? `Profil, Programm und Bilanz von ${name}.` : `Profile and program overview for ${name}.`),
         u: detailUrl,
         k: 'party',

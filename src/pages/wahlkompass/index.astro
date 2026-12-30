@@ -215,7 +215,7 @@ const payload = {
           <button type="button" class="wk-weight-btn" data-weight="2" aria-pressed="false">2×</button>
         </div>
       </div>
-      <p class="small muted wk-hint">Tasten 1–5 wählen eine Antwort. Antworten bleiben nur lokal in diesem Browser.</p>
+      <p class="small muted wk-hint">Tasten 1: 5 wählen eine Antwort. Antworten bleiben nur lokal in diesem Browser.</p>
     </div>
 
     <div id="wk-done" class="card" hidden>
@@ -569,7 +569,7 @@ const payload = {
           <li class="compass-detail-item">
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight !== 1 ? ' (' + String(d.weight).replace('.', ',') + '× gewichtet)' : ''}</div>
-            <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ' – ' + esc(d.rationale) : ''}</div>
+            <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ': ' + esc(d.rationale) : ''}</div>
             <div class="small muted">Fundstelle: ${safeUrl(d.sourceUrl) ? `<a class="inline" href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
             ${voteHtml}
           </li>`;
@@ -621,7 +621,7 @@ const payload = {
       const { answeredCount, scores } = lastResult;
       const importantTopics = Object.keys(topicWeights || {}).filter((t) => Number(topicWeights[t]) > 1).map((t) => topicLabels[t] || t);
       const lines = [
-        'Wahlkompass (Abwägen) – Ergebnis (keine Wahlempfehlung)',
+        'Wahlkompass (Abwägen): Ergebnis (keine Wahlempfehlung)',
         'Beantwortete Thesen: ' + answeredCount,
         ...(importantTopics.length ? ['Wichtige Themen (doppelt gewichtet): ' + importantTopics.join(', ')] : []),
         '',

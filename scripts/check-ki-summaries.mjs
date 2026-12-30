@@ -109,7 +109,7 @@ async function checkProgramme(errors, warnings, biasWords) {
         // cleaned statement + max length guard
         if (text.length > 220) pushErr(errors, `${loc}: Aussage zu lang (${text.length} Zeichen, max 220).`);
         if (/…|\.{3,}/.test(text)) pushErr(errors, `${loc}: abgeschnittene Aussage (Auslassungszeichen) gefunden.`);
-        if (/^(?:[-–—•·]\s*)?\d{1,4}\s*[-–—]/.test(text)) pushErr(errors, `${loc}: führender Seitenmarker im Text gefunden.`);
+        if (/^(?:[-\\u2013\\u2014•·]\s*)?\d{1,4}\s*[-\\u2013\\u2014]/.test(text)) pushErr(errors, `${loc}: führender Seitenmarker im Text gefunden.`);
         if (!/^[„“»"'(]?[\p{Lu}]/u.test(text) || !/[.!?]["“”')\]]?$/u.test(text)) {
           pushErr(errors, `${loc}: Satz beginnt/endet nicht an einer Satzgrenze.`);
         }

@@ -262,7 +262,7 @@ const totalCards = cards.length;
     function updateTopicNote(){
       if (!topicNote) return;
       const n = topicChecks.filter(cb => cb.checked).length;
-      if (n === 0) topicNote.textContent = 'Keine Auswahl – es werden alle Themenfelder verwendet.';
+      if (n === 0) topicNote.textContent = 'Keine Auswahl, es werden alle Themenfelder verwendet.';
       else if (n === topicFields.length) topicNote.textContent = 'Alle ' + topicFields.length + ' Themenfelder ausgewählt.';
       else topicNote.textContent = n + ' von ' + topicFields.length + ' Themenfeldern ausgewählt.';
     }

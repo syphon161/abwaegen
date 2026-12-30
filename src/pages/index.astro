@@ -65,7 +65,7 @@ const mapStates = deMap.states.map((s) => {
 });
 const mapLegend = [
   { key: "soon", label: "bald", color: mapTone.soon },
-  { key: "mid", label: "6–18 Monate", color: mapTone.mid },
+  { key: "mid", label: "6 bis 18 Monate", color: mapTone.mid },
   { key: "later", label: "später", color: mapTone.later },
   { key: "unknown", label: "Termin offen", color: mapTone.unknown },
 ];
@@ -93,13 +93,13 @@ const moreAreas = [
 
 const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
 ---
-<Base title="Abwägen – Der Brief, Wahlen, Parteien und Argumente" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Ohne Wahlempfehlung." active="">
+<Base title="Abwägen: Der Brief, Wahlen, Parteien und Argumente" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Ohne Wahlempfehlung." active="">
   <section class="home-hero home-hero-brief" aria-labelledby="home-title">
     <div class="hero-brief">
       <div class="hero-brief-head">
         <p class="kicker">Daily Brief</p>
         <h1 class="hero-title" id="home-title" fetchpriority="high">Der Brief.</h1>
-        <p class="dek">Was heute politisch wichtig ist – kurz eingeordnet und mit Quelle.</p>
+        <p class="dek">Was heute politisch wichtig ist, kurz eingeordnet und mit Quelle.</p>
         <p class="hero-brief-date">
           <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
           {latestDay ? <span>· {latestDay.count} {latestDay.count === 1 ? "Meldung" : "Meldungen"}</span> : null}
@@ -142,7 +142,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
         <span class="hero-side-body">
           <span class="hero-side-kicker">Swiper</span>
           <span class="hero-side-title">Abstimmungen als Karten</span>
-          <span class="hero-side-desc">Zustimmen, ablehnen oder überspringen – dann auswerten.</span>
+          <span class="hero-side-desc">Zustimmen, ablehnen oder überspringen. Danach kannst du auswerten.</span>
         </span>
         <Icon name="arrow-right" size={18} class="hero-side-arrow" />
       </a>

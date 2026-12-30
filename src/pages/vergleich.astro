@@ -111,7 +111,7 @@ const payload = parties.map((p) => {
   };
 });
 ---
-<Base title="Vergleich - Abwägen" description="Parteien im gleichen Raster vergleichen: Kernposition, Lösungsvorschläge, Finanzierung, Machbarkeit und Quellen – Thema für Thema." active="vergleich">
+<Base title="Vergleich - Abwägen" description="Parteien im gleichen Raster vergleichen: Kernposition, Lösungsvorschläge, Finanzierung, Machbarkeit und Quellen: Thema für Thema." active="vergleich">
   <section class="page-hero">
     <p class="kicker">VERGLEICH</p>
     <h1>Parteien vergleichen. Gleiches Raster.</h1>
@@ -131,7 +131,7 @@ const payload = parties.map((p) => {
           <span class="compare-step-no" aria-hidden="true">1</span>
           <div class="compare-step-copy">
             <h2 class="compare-step-title" id="compare-step-1">Parteien wählen</h2>
-            <p class="compare-step-desc small muted">Zwei bis drei Parteien auswählen – jede erscheint als Spalte im Vergleich.</p>
+            <p class="compare-step-desc small muted">Zwei bis drei Parteien auswählen, jede erscheint als Spalte im Vergleich.</p>
           </div>
           <span class="compare-step-meta small muted" id="compare-count" aria-live="polite">0 ausgewählt (max. 3)</span>
         </div>
@@ -155,7 +155,7 @@ const payload = parties.map((p) => {
           <span class="compare-step-no" aria-hidden="true">2</span>
           <div class="compare-step-copy">
             <h2 class="compare-step-title" id="compare-step-2">Themen wählen</h2>
-            <p class="compare-step-desc small muted">Mehrfachauswahl möglich – bis zu 5 Themen. Jedes Thema bekommt einen eigenen Block.</p>
+            <p class="compare-step-desc small muted">Mehrfachauswahl möglich, bis zu 5 Themen. Jedes Thema bekommt einen eigenen Block.</p>
           </div>
           <span class="compare-step-meta small muted" id="topic-count" aria-live="polite">0 ausgewählt (max. 5)</span>
         </div>
@@ -173,7 +173,7 @@ const payload = parties.map((p) => {
             <h2 class="compare-step-title" id="compare-step-3">Vergleich</h2>
             <p class="compare-step-desc small muted">Pro Thema ein Block, pro Partei eine Spalte. Leere Einordnungen entfallen.</p>
           </div>
-          <span class="badge compare-step-meta" id="compare-summary">–</span>
+          <span class="badge compare-step-meta" id="compare-summary">: </span>
         </div>
         <div class="compare-results" id="compare-results"></div>
         <div class="compare-empty card" id="compare-empty">
@@ -183,7 +183,7 @@ const payload = parties.map((p) => {
       </section>
     </div>
 
-    <p class="compare-note small muted">Hinweis: „Machbarkeit“ ist eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit und Finanzierung – allgemein, keine Bewertung einzelner Parteivorschläge. „Kritik“ und „Faktencheck“ erscheinen nur, wenn sie als Datensätze vorliegen; leere Zeilen werden ausgeblendet. Quellen verlinken direkt auf die Programmseite.</p>
+    <p class="compare-note small muted">Hinweis: „Machbarkeit“ ist eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit und Finanzierung, allgemein, keine Bewertung einzelner Parteivorschläge. „Kritik“ und „Faktencheck“ erscheinen nur, wenn sie als Datensätze vorliegen; leere Zeilen werden ausgeblendet. Quellen verlinken direkt auf die Programmseite.</p>
   </section>
 
   <script define:vars={{ payload, topics }}>
@@ -215,7 +215,7 @@ const payload = parties.map((p) => {
       } catch { return ''; }
     }
     function fmtPct(v) {
-      return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : '–';
+      return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : ': ';
     }
 
     function getPartiesFromUrl() {
@@ -316,7 +316,7 @@ const payload = parties.map((p) => {
 
       const optional = (label, fn) => {
         const cells = cols.map((p) => fn(get(p)));
-        if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">–</span>') });
+        if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">: </span>') });
       };
       optional('Machbarkeit', (t) => machbarkeitHtml(t.machbarkeit));
       optional('Kritik', (t) => assessmentHtml(t.kritik));
@@ -372,15 +372,15 @@ const payload = parties.map((p) => {
       if (cols.length < 2) {
         results.innerHTML = '';
         empty.hidden = false;
-        empty.innerHTML = '<p><strong>Wähle mindestens 2 Parteien aus.</strong></p><p class="small muted">Dann erscheint hier der Vergleich – pro Thema ein eigener Block.</p>';
-        summary.textContent = '–';
+        empty.innerHTML = '<p><strong>Wähle mindestens 2 Parteien aus.</strong></p><p class="small muted">Dann erscheint hier der Vergleich, pro Thema ein eigener Block.</p>';
+        summary.textContent = ': ';
         return;
       }
       if (!selectedTopics.length) {
         results.innerHTML = '';
         empty.hidden = false;
-        empty.innerHTML = '<p><strong>Wähle mindestens ein Thema aus.</strong></p><p class="small muted">Mehrfachauswahl ist möglich – bis zu 5 Themen.</p>';
-        summary.textContent = '–';
+        empty.innerHTML = '<p><strong>Wähle mindestens ein Thema aus.</strong></p><p class="small muted">Mehrfachauswahl ist möglich, bis zu 5 Themen.</p>';
+        summary.textContent = ': ';
         return;
       }
       empty.hidden = true;

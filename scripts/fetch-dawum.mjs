@@ -164,7 +164,7 @@ async function main() {
       const existing = JSON.parse(fs.readFileSync(target, 'utf8'));
       if (JSON.stringify(existing.institutes) === JSON.stringify(output.institutes)) {
         output.meta.retrieved = existing.meta?.retrieved || output.meta.retrieved;
-        console.log('[fetch-dawum] Keine neuen Umfragen – Zeitstempel bleibt unverändert.');
+        console.log('[fetch-dawum] Keine neuen Umfragen. Der Zeitstempel bleibt unverändert.');
       }
     } catch { /* rewrite below */ }
   }

@@ -11,33 +11,33 @@ const fmt = (n) => Number(n).toFixed(1);
   <section class="page-hero">
     <p class="kicker">Sources</p>
     <h1>Kaynak profilleri ve kontrolü.</h1>
-    <p class="dek">Which sources we use most often, how we rate them, and what that means.</p>
+    <p class="dek">En sık hangi kaynakları kullandığımızı, onları nasıl değerlendirdiğimizi ve bunun ne anlama geldiğini açıklar.</p>
   </section>
 
   <section class="content">
     <div class="notice" style="max-width:920px;">
-      <strong>Rule:</strong> Sources with a score below <strong>3.5</strong> are not used as normal evidence. Exception only when a specific claim is supported by other solid sources - then a visible warning remains on the source.
+      <strong>Kural:</strong> Puanı <strong>3,5</strong> altındaki kaynaklar normal kanıt olarak kullanılmaz. İstisna yalnızca belirli bir iddia başka sağlam kaynaklarla desteklendiğinde geçerlidir; bu durumda kaynakta görünür bir uyarı kalır.
     </div>
 
     <div class="grid-2" style="margin-top:22px;">
       <div class="card">
-        <h2>Audit status</h2>
+        <h2>Denetim durumu</h2>
         <ul class="list-clean">
-          <li><strong>Profiled source domains (5+ uses):</strong> {frequent.length}</li>
-          <li><strong>Sources below 3.5:</strong> {below.length}</li>
-          <li><strong>Consequence:</strong> {below.length ? "Sources below 3.5 are kept only as self-position evidence with a warning; never as sole factual evidence." : "No source below 3.5 in normal evidence use."}</li>
-          <li><strong>No tabloid sources as evidence:</strong> yes (e.g. Bild excluded).</li>
+          <li><strong>Profili çıkarılan kaynak alan adları (5+ kullanım):</strong> {frequent.length}</li>
+          <li><strong>3,5 altındaki kaynaklar:</strong> {below.length}</li>
+          <li><strong>Sonuç:</strong> {below.length ? "3,5 altındaki kaynaklar yalnızca uyarıyla birlikte kendi pozisyon kanıtı olarak tutulur; asla tek olgusal kanıt olarak değil." : "Normal kanıt kullanımında 3,5 altı kaynak yok."}</li>
+          <li><strong>Kanıt olarak bulvar kaynağı yok:</strong> evet (ör. Bild hariç).</li>
         </ul>
       </div>
       <div class="card">
-        <h2>Rating (1-5)</h2>
+        <h2>Değerlendirme (1-5)</h2>
         <ul class="list-clean">
-          <li><strong>5.0-4.5:</strong> official/primary, highly reliable.</li>
-          <li><strong>4.4-3.8:</strong> reputable, but with framing/context limits (government/party/institute).</li>
-          <li><strong>3.5-3.8:</strong> usable with caution/context.</li>
-          <li><strong>&lt; 3.5:</strong> not normal evidence; only exception with corroboration + warning.</li>
+          <li><strong>5,0-4,5:</strong> resmi/birincil, çok güvenilir.</li>
+          <li><strong>4,4-3,8:</strong> saygın, ancak çerçeve/bağlam sınırı var (hükümet/parti/enstitü).</li>
+          <li><strong>3,5-3,8:</strong> dikkat/bağlam ile kullanılabilir.</li>
+          <li><strong>&lt; 3,5:</strong> normal kanıt değil; yalnızca destekleme + uyarı ile istisna.</li>
         </ul>
-        <p class="small muted" style="margin-top:10px;">The score rates suitability as evidence in Abwägen (verifiability, primary nature, transparency of framing). A party website can be reliable for <em>its own positions</em>, but not a neutral factual source.</p>
+        <p class="small muted" style="margin-top:10px;">Puan, Abwägen bağlamında kanıt olarak uygunluğu değerlendirir (doğrulanabilirlik, birincil nitelik, çerçeveleme şeffaflığı). Bir parti web sitesi <em>kendi pozisyonları</em> için güvenilir olabilir, ancak tarafsız bir olgusal kaynak değildir.</p>
       </div>
     </div>
 
@@ -46,25 +46,25 @@ const fmt = (n) => Number(n).toFixed(1);
         <article class="card" id={p.domain.replace(/[^a-z0-9]/g,'-')}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class={`badge ${p.score < 3.5 ? 'warn' : 'ok'}`}>Score {fmt(p.score)} / 5</span>
-            <span class="badge">{p.uses}× used</span>
+            <span class="badge">{p.uses}× kullanım</span>
             <span class="badge">{p.status}</span>
           </div>
           <h2>{p.name}</h2>
-          <p class="small muted"><strong>Domain:</strong> {p.domain} · <strong>Operator/context:</strong> {p.operator} · <strong>Type:</strong> {p.type}</p>
+          <p class="small muted"><strong>Alan adı:</strong> {p.domain} · <strong>İşleten/bağlam:</strong> {p.operator} · <strong>Tür:</strong> {p.type}</p>
           <dl class="kv" style="margin-top:14px;">
-            <dt>Assessment</dt><dd>{p.reason}</dd>
-            <dt>Sınırs / note</dt><dd>{p.limits}</dd>
-            <dt>Kanıt/links</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
+            <dt>Değerlendirme</dt><dd>{p.reason}</dd>
+            <dt>Sınırlar / not</dt><dd>{p.limits}</dd>
+            <dt>Kanıtlar/bağlantılar</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
           </dl>
-          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Below 3.5: This source is not used as normal factual evidence. If it appears, only as self-position evidence and with a visible warning.</p>}
+          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">3,5 altı: Bu kaynak normal olgusal kanıt olarak kullanılmaz. Görünürse yalnızca kendi pozisyon kanıtı olarak ve görünür bir uyarıyla kullanılır.</p>}
         </article>
       ))}
     </div>
 
     <div class="notice" style="margin-top:18px;max-width:920px;">
-      <strong>Kaynak notu:</strong> Abwägen links to and cites external sources for information. Despite careful selection and sample checks, we cannot independently confirm every external source in full, at all times, or in every detail. Linked content may change; the original source is authoritative. A link does not imply endorsement of all content or views on the linked site.
-      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ kontrol edildi</span> = reviewed and mapped in the Abwägen process. <span class="badge warn">Kaynak temelli</span> = based on a primary source but not yet fully editorially reviewed. Please report issues via <a class="inline" href="/tr/corrections/">Corrections</a>.</p>
+      <strong>Kaynak notu:</strong> Abwägen bilgilendirme amacıyla dış kaynaklara bağlantı verir ve alıntılar. Dikkatli seçime ve örnek kontrole rağmen, her dış kaynağı her zaman, tam olarak ve her ayrıntısıyla bağımsız biçimde doğrulayamayız. Bağlantı verilen içerik değişebilir; esas olan özgün kaynaktır. Bir bağlantı, bağlı sitedeki tüm içeriklerin veya görüşlerin onaylandığı anlamına gelmez.
+      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ kontrol edildi</span> = Abwägen sürecinde incelendi ve bir ifadeyle ilişkilendirildi. <span class="badge warn">Kaynak temelli</span> = birincil bir kaynağa dayanıyor, ancak henüz tamamen redaksiyonel olarak gözden geçirilmedi. Hataları <a class="inline" href="/tr/corrections/">Düzeltmeler</a> üzerinden bildirin.</p>
     </div>
-    <p class="footer-note">Profiles cover sources used 5+ times in the current data set. Full link list: <a href="/tr/sources/">Sources</a>. Excluded sources: <a href="/tr/source-blacklist/">Kaynak kara listesi</a>.</p>
+    <p class="footer-note">Mevcut veri setinde 5 veya daha fazla kez kullanılan kaynaklar için profiller. Tam bağlantı listesi: <a href="/tr/sources/">Kaynaklar</a>. Hariç tutulan kaynaklar: <a href="/tr/source-blacklist/">Kaynak kara listesi</a>.</p>
   </section>
 </Base>

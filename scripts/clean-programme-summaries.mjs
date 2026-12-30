@@ -106,7 +106,7 @@ function stripLeadingPageMarkers(text) {
   let prev;
   do {
     prev = s;
-    s = s.replace(/^(?:[-–—•·]\s*)?(?:Seite\s*)?\d{1,4}\s*[-–—]\s*/i, '').trim();
+    s = s.replace(/^(?:[-\\u2013\\u2014•·]\s*)?(?:Seite\s*)?\d{1,4}\s*[-\\u2013\\u2014]\s*/i, '').trim();
   } while (s !== prev);
   s = s.replace(/^Seite\s+\d{1,4}\s+/i, '').trim();
   s = s.replace(/^\d{1,4}(?:\s+\d{1,4})?\s+(?=\S)/, '').trim();
