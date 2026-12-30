@@ -1,15 +1,15 @@
 {
   "meta": {
     "generatedAt": "2026-12-30",
-    "updatedAt": "2026-12-30T11:02:38.795Z",
+    "updatedAt": "2026-12-30T14:02:37.959Z",
     "latest": "2026-12-30",
-    "days": 12,
+    "days": 10,
     "rule": "Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle)."
   },
   "days": [
     {
       "date": "2026-12-30",
-      "count": 3,
+      "count": 6,
       "condensed": false,
       "top": {
         "id": "auto-www-bundesregierung-de-breg-de-aktuelles-eu-entwaldungsveror",
@@ -28,28 +28,34 @@
         "ai": true,
         "label": "KI-Zusammenfassung",
         "model": "@cf/zai-org/glm-4.7-flash",
-        "generatedAt": "2026-12-30T11:02:38.752Z",
+        "generatedAt": "2026-12-30T14:02:37.877Z",
         "sentences": [
-          "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\".",
-          "US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig.",
-          "Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
+          "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen.",
+          "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
+          "In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu, was das LKA vor schweren Verletzungen warnt.",
+          "Die private Altersvorsorge wird reformiert und soll die Riester-Rente abgelöst werden."
         ],
-        "dropped": [],
-        "text": "Der Naturschutzbund Deutschland verleiht der Bundesregierung den Negativpreis \"Dinosaurier des Jahres\". US-Außenminister Rubio gilt in Sachen Kuba als eher vorsichtig. Die nationale Umsetzung der EU-Entwaldungsverordnung ist nun in Kraft getreten."
+        "dropped": [
+          {
+            "sentence": "US-Außenminister Rubio versichert, dass die USA keine Vorherrschaft über Kuba anstreben.",
+            "reason": "Name/Begriff nicht in den Quellen: USA"
+          }
+        ],
+        "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. In Sachsen-Anhalt nehmen Verstöße gegen das Sprengstoffgesetz zu, was das LKA vor schweren Verletzungen warnt. Die private Altersvorsorge wird reformiert und soll die Riester-Rente abgelöst werden."
       }
     },
     {
       "date": "2026-12-29",
-      "count": 8,
+      "count": 7,
       "condensed": false,
       "top": {
-        "id": "auto-www-bundesregierung-de-breg-de-aktuelles-elektromobilitaetsg",
-        "title": "Vorteile für E-Autos werden ausgeweitet",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-schweitzer-rente-refor",
+        "title": "Arbeitsminister Schweitzer hält an abschlagsfreier Frührente fest",
         "category": "gesetz",
-        "what": "Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie die Nutzung von Busspuren und gebührenfreien Parkplätzen. Die Bundesregierung plant, diese Möglichkeiten zu verlängern, teilweise zu entfristen und auszuweiten.",
+        "what": "Arbeitsminister Schweitzer will an der abschlagsfreien Frührente festhalten. Er zeigte sich der CDU gegenüber kompromissbereit, allerdings nur auf Basis seines eigenen Gesetzentwurfs. Die Union hatte ursprünglich ebenfalls eine solche Regelung angestrebt. Schweitzer betont, dass die CDU dies ebenfalls wollte.",
         "source": {
-          "label": "Bundesregierung – kompakt",
-          "url": "https://www.bundesregierung.de/breg-de/aktuelles/elektromobilitaetsgesetz-2448642",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/schweitzer-rente-reform-100.html",
           "date": "2026-12-29"
         }
       },
@@ -112,13 +118,13 @@
       "count": 3,
       "condensed": false,
       "top": {
-        "id": "auto-www-tagesschau-de-ausland-asien-israel-proteste-210-html",
-        "title": "Erneut Proteste gegen Regierung in Israel",
-        "category": "meldung",
-        "what": "Regierungsgegner demonstrieren zum dritten Mal in Folge in Israel. Die Demonstranten traten auf die Straße, um gegen die Regierung zu opponieren. Dabei kam es zu Ausschreitungen und Konflikten mit der Polizei. Der frühere Premier Netanjahu hatte die Proteste zuvor erneut aufgerufen.",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-facharzt-termin-debatt",
+        "title": "Krankenkassen halten Garantie für Facharzttermine für unzureichend",
+        "category": "regierung",
+        "what": "Gesundheitsminister Linnemann will, dass Kassenpatienten schneller an Facharzttermine kommen - in dringenden Fällen innerhalb von sieben Werktagen. Dem Spitzenverband der gesetzlichen Krankenkassen reicht das nicht: Er macht neue Vorschläge.",
         "source": {
-          "label": "Tagesschau – Ausland",
-          "url": "https://www.tagesschau.de/ausland/asien/israel-proteste-210.html",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/facharzt-termin-debatte-100.html",
           "date": "2026-12-27"
         }
       },
@@ -145,13 +151,13 @@
       "count": 4,
       "condensed": false,
       "top": {
-        "id": "auto-www-hessenschau-de-politik-kommunalparlament-und-buergermeis",
-        "title": "Kommunalparlament und Bürgermeisterin zerstritten: Krise in Gemeindevertretung von Bad Endbach",
-        "category": "meldung",
-        "what": "Kein Haushalt, ein Akteneinsichtsausschuss und ein mögliches Abwahlverfahren gegen die Bürgermeisterin: In Bad Endbach machen sich Gemeindevertreter und Rathauschefin gegenseitig schwere Vorwürfe. Wie handlungsfähig ist die Gemeinde in dieser Situation noch?",
+        "id": "auto-www-tagesschau-de-inland-innenpolitik-wildberger-ki-regulier",
+        "title": "Künstliche Intelligenz: Wildberger warnt vor Abhängigkeit von USA und China",
+        "category": "regierung",
+        "what": "Bei KI-Entwicklung legen die USA und China ein hohes Tempo vor. Digitalminister Wildberger warnte aber davor, durch zu viel Regulierung die Entwicklung in Europa auszubremsen.",
         "source": {
-          "label": "hessenschau – Politik",
-          "url": "https://www.hessenschau.de/politik/kommunalparlament-und-buergermeisterin-zerstritten-krise-in-gemeindevertretung-von-bad-endbach-v1,krise-bad-endbach-100.html",
+          "label": "Tagesschau – Inland",
+          "url": "https://www.tagesschau.de/inland/innenpolitik/wildberger-ki-regulierung-100.html",
           "date": "2026-12-26"
         }
       },
@@ -273,23 +279,6 @@
       }
     },
     {
-      "date": "2026-12-22",
-      "count": 2,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-42-html",
-        "title": "18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung der Fahrschulausbildung mit Maßgaben zu",
-        "category": "abstimmung",
-        "what": "18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung der Fahrschulausbildung mit Maßgaben zu",
-        "source": {
-          "label": "Bundesrat – Plenum kompakt",
-          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/42.html#top-42",
-          "date": "2026-12-22"
-        }
-      },
-      "summary": null
-    },
-    {
       "date": "2026-12-21",
       "count": 1,
       "condensed": false,
@@ -302,23 +291,6 @@
           "label": "Deutscher Bundestag – Aktuelle Themen",
           "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw53-jahresrueckblick-1239258",
           "date": "2026-12-21"
-        }
-      },
-      "summary": null
-    },
-    {
-      "date": "2026-12-18",
-      "count": 1,
-      "condensed": false,
-      "top": {
-        "id": "auto-www-bundesrat-de-de-plenum-bundesrat-kompakt-26-1071-20-html",
-        "title": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
-        "category": "gesetz",
-        "what": "18.12.2026 | Bundesrat bringt Gesetzentwurf zu Vertrauenspersonen in familienrechtlichen Verfahren auf den Weg",
-        "source": {
-          "label": "Bundesrat – Plenum kompakt",
-          "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/20.html#top-20",
-          "date": "2026-12-18"
         }
       },
       "summary": null
