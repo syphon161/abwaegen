@@ -129,6 +129,19 @@ export function resolvePreviousUpdatedAt(prevUpdatedAt, prevPreviousUpdatedAt, i
   return validTimestamp(prevPreviousUpdatedAt);
 }
 
+// Echte Update-Zeitstempel des Index fortschreiben. Nur ein Aktualisierungslauf
+// (BRIEF_UPDATED_NOW=1) fügt den neuen Stand hinzu; archivierende Läufe lassen
+// den Verlauf unverändert. Ungültige Werte und Duplikate werden entfernt.
+export function nextUpdateHistory(prevHistory = [], updatedAt = null, isRefresh = false, { limit = 24 } = {}) {
+  const list = (Array.isArray(prevHistory) ? prevHistory : [])
+    .map((value) => validTimestamp(value))
+    .filter(Boolean);
+  const stamp = validTimestamp(updatedAt);
+  if (isRefresh && stamp) list.unshift(stamp);
+  const max = Math.min(Math.max(Number(limit) || 24, 1), 60);
+  return [...new Set(list)].sort((a, b) => b.localeCompare(a)).slice(0, max);
+}
+
 function condensedEntry(item){
   if(!item) return null;
   const firstSeenAt = validTimestamp(item.firstSeenAt);
@@ -261,7 +274,9 @@ async function main(){
   const updatedAt = isRefresh ? nowIso : (prevUpdated || (latest ? (latest + 'T18:00:00Z') : nowIso));
   // Vergleichsstand für die "Neu seit letztem Update"-Markierung.
   const previousUpdatedAt = resolvePreviousUpdatedAt(prevMeta.updatedAt, prevMeta.previousUpdatedAt, isRefresh);
-  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, previousUpdatedAt, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
+  // Verlauf der echten Update-Zeitpunkte für die Anzeige "Letzte Updates".
+  const updateHistory = nextUpdateHistory(prevMeta.updateHistory, updatedAt, isRefresh);
+  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, previousUpdatedAt, updateHistory, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
   const compat = [];
 
   fs.mkdirSync(DAY_DIR, {recursive:true});

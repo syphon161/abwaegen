@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { dedupeEntries } from '../src/lib/brief-core.mjs';
-import { loadFlat, loadExistingDayFiles, resolveStoredCount, applyFirstSeenAt, resolvePreviousUpdatedAt, retainedDayDates, writeJson } from './build-brief-storage.mjs';
+import { loadFlat, loadExistingDayFiles, resolveStoredCount, applyFirstSeenAt, resolvePreviousUpdatedAt, nextUpdateHistory, retainedDayDates, writeJson } from './build-brief-storage.mjs';
 
 let failed = 0;
 
@@ -174,6 +174,16 @@ writeJson(atomicFile, { changed: true });
 eq('writeJson: Überschreiben funktioniert', JSON.parse(fs.readFileSync(atomicFile, 'utf8')).changed, true);
 const leftovers = fs.readdirSync(path.dirname(atomicFile)).filter((n) => n.endsWith('.tmp'));
 eq('writeJson: keine Temp-Dateien bleiben zurück', leftovers.length, 0);
+
+// --- Update-Verlauf -------------------------------------------------------
+
+const historyPrev = ['2026-12-30T14:02:37.959Z', '2026-12-30T11:02:10.000Z'];
+const historyRefreshed = nextUpdateHistory(historyPrev, '2026-12-30T17:02:09.877Z', true);
+eq('updateHistory: Refresh stellt neuen Zeitstempel voran', historyRefreshed[0], '2026-12-30T17:02:09.877Z');
+eq('updateHistory: Refresh behält Vorgänger', historyRefreshed.length, 3);
+eq('updateHistory: ohne Refresh keine neuen Werte', nextUpdateHistory(historyPrev, '2026-12-30T17:02:09.877Z', false).length, 2);
+eq('updateHistory: Duplikate und ungültige Werte raus', nextUpdateHistory(['kaputt', historyPrev[0], historyPrev[0]], '2026-12-30T17:02:09.877Z', true).length, 2);
+ok('updateHistory: neueste zuerst', nextUpdateHistory(historyPrev, '2026-12-30T17:02:09.877Z', true)[0] > nextUpdateHistory(historyPrev, '2026-12-30T17:02:09.877Z', true)[1]);
 
 if (failed) {
   console.error(`brief-storage tests failed: ${failed}`);
