@@ -26,6 +26,16 @@ function walk(dir){
       for(const [name,re] of checks){
         if(re.test(line)) bad.push({file:p.replace(/\\/g,'/'), line:i+1, name, text:line.trim().slice(0,180)});
       }
+      // Gezielter Schutz für CSS/Pseudo-Element-Inhalte: Dort führte
+      // CP850/CP437-Mojibake zu sichtbaren Zeichen wie einem verstümmelten
+      // Häkchen. Die Signaturen sind absichtlich auf content-Zeilen begrenzt,
+      // damit beschädigte Kommentare nicht diesen Inhalts-Check auslösen.
+      if (/content\s*:/.test(line) && /\.(css|astro)$/i.test(p)) {
+        const contentMojibake = /\u00D4[\u00A3\u00C7\u00EA]|\u252C\u00C0|\u251C[\u255D\u00F1\u00A4]/;
+        if (contentMojibake.test(line)) {
+          bad.push({file:p.replace(/\\/g,'/'), line:i+1, name:'css-content-mojibake', text:line.trim().slice(0,180)});
+        }
+      }
     });
   }
 }
