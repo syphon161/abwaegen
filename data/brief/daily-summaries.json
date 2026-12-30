@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T17:02:09.770Z",
+    "updatedAt": "2026-12-30T20:02:15.073Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -132,22 +132,24 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-30T17:02:09.195Z",
-      "repairedAt": "2026-12-30T17:02:09.749Z",
+      "generatedAt": "2026-12-30T20:02:14.614Z",
       "sentences": [
-        "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen.",
+        "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
+        "Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen.",
         "Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.",
-        "Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab.",
-        "Die Bundesregierung plant einen Rückzahlungsmechanismus für hohe Strommarkterlöse.",
-        "Die Bundesregierung plant keine Angaben dazu zu machen, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist."
+        "Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
       ],
       "dropped": [
         {
-          "sentence": "Die Bundesregierung macht keine Angaben zum Umfang des militärischen Personals für die Bundeswehr-Logistik.",
-          "reason": "Name/Begriff nicht in den Quellen: Umfang"
+          "sentence": "Die neuen Dokumentationspflichten wirken sich auch auf Unternehmer in Baden-Württemberg aus.",
+          "reason": "Name/Begriff nicht in den Quellen: Baden"
+        },
+        {
+          "sentence": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten.",
+          "reason": "Dopplung"
         }
       ],
-      "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten, um Rodungen für die Landwirtschaft zu bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die private Altersvorsorge wird grundlegend reformiert und löst die Riester-Rente ab. Die Bundesregierung plant einen Rückzahlungsmechanismus für hohe Strommarkterlöse. Die Bundesregierung plant keine Angaben dazu zu machen, wie viel militärisches Personal für die Bundeswehr-Logistik eingeplant ist."
+      "text": "Die nationale Umsetzung der EU-Entwaldungsverordnung ist in Kraft getreten. Die neue Verordnung soll Rodungen für die Landwirtschaft bekämpfen. Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage. Die Bundesregierung macht keine Angaben zum militärischen Personal für die Bundeswehr-Logistik."
     }
   }
 }
