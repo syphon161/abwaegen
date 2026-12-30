@@ -50,7 +50,7 @@ const aboutSentences = [
   "Jedes Argument nennt eine Quelle."
 ].filter(Boolean);
 ---
-<Base title={pageTitle} description={pageDesc} active="argumente">
+<Base title={pageTitle} description={pageDesc} active="argumente" crumbLabel={topic.question}>
   <section class="page-hero">
     <p class="kicker"><a class="inline" href="/argumente/">Argumente</a> · {topic.topic}</p>
     <h1>{topic.question}</h1>

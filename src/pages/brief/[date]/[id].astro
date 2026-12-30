@@ -67,7 +67,7 @@ const voteText = item.category === "abstimmung"
   : "";
 const why = item.why && item.why !== summary ? item.why : "";
 ---
-<Base title={`${item.title} - Brief vom ${fmt(date)} - Abwägen`} description={description} active="brief">
+<Base title={`${item.title} - Brief vom ${fmt(date)} - Abwägen`} description={description} active="brief" crumbLabel={item.title}>
   <section class="page-hero brief-detail-hero">
     <p class="kicker">
       <a class="inline" href="/brief/">Brief</a>
