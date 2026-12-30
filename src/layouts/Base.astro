@@ -23,6 +23,8 @@ interface Props {
   canonical?: string;
   noindex?: boolean;
   image?: string;
+  crumbLabel?: string;
+  crumbs?: Array<{ label: string; href: string }>;
 }
 const {
   title,
@@ -40,6 +42,8 @@ const {
   canonical,
   noindex = false,
   image = "/og.png",
+  crumbLabel,
+  crumbs,
 } = Astro.props;
 
 
@@ -419,8 +423,33 @@ const breadcrumbItems = [
 if (pathParts.length > 0) {
   const sectionKey = active || (Object.entries(t.paths).find(([,v]) => v === current)?.[0]) || '';
   const sectionLabel = (sectionKey && navLabels[lang]?.[sectionKey]) || title.replace(/\s*[–-]\s*Abwägen\s*$/, '').trim() || pathParts[0];
-  const sectionUrl = absolute(current.endsWith('/') ? current : current + '/');
-  breadcrumbItems.push({ "@type":"ListItem", position: 2, name: sectionLabel, item: sectionUrl });
+  const localePrefix = lang === 'de' ? '' : `/${lang}`;
+  const sectionPath = (sectionKey && (t.paths as Record<string, string>)?.[sectionKey]) || `${localePrefix}/${pathParts[0]}/`;
+  const sectionUrl = absolute(sectionPath.endsWith('/') ? sectionPath : sectionPath + '/');
+  const currentUrl = absolute(current.endsWith('/') ? current : current + '/');
+  const pageLabel = (crumbLabel || title.replace(/\s*[–-]\s*Abwägen\s*$/, '').trim() || pathParts[pathParts.length - 1]).trim();
+  const isSectionIndex = pathParts.length === 1 || normalizeLocalePath(current) === normalizeLocalePath(sectionPath);
+
+  if (isSectionIndex) {
+    breadcrumbItems.push({ "@type":"ListItem", position: 2, name: sectionLabel, item: currentUrl });
+  } else {
+    breadcrumbItems.push({ "@type":"ListItem", position: 2, name: sectionLabel, item: sectionUrl });
+    const middle = Array.isArray(crumbs) ? crumbs : [];
+    for (const c of middle) {
+      if (c?.label && c?.href) breadcrumbItems.push({ "@type":"ListItem", position: breadcrumbItems.length + 1, name: String(c.label), item: absolute(c.href) });
+    }
+    if (middle.length === 0 && pathParts.length > 2) {
+      for (let i = 1; i < pathParts.length - 1; i++) {
+        const seg = decodeURIComponent(pathParts[i]);
+        const href = absolute(`${localePrefix}/${pathParts.slice(0, i + 1).join('/')}/`);
+        const label = /^\d{4}-\d{2}-\d{2}$/.test(seg)
+          ? seg.split('-').reverse().join('.')
+          : seg.replace(/[-_]+/g, ' ').replace(/\b\p{L}/gu, (m) => m.toUpperCase());
+        breadcrumbItems.push({ "@type":"ListItem", position: breadcrumbItems.length + 1, name: label, item: href });
+      }
+    }
+    breadcrumbItems.push({ "@type":"ListItem", position: breadcrumbItems.length + 1, name: pageLabel, item: currentUrl });
+  }
 }
 const structuredData = {
   "@context": "https://schema.org",
