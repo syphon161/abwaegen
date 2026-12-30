@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { briefDetailPath } from '../src/lib/brief-view.mjs';
 
 const root = process.cwd();
 // Zielverzeichnis: standardmäßig dist/ (Produktionsbuild).
@@ -53,11 +54,15 @@ if (fs.existsSync(briefJson)) {
     const desc = clip(item.summary || item.why || '');
     const date = norm(item.date || '');
     const tags = Array.isArray(item.tags) ? item.tags.join(' ') : norm(item.tags || '');
+    // Jeder Eintrag besitzt eine deutsche Detailseite. Sie ist für alle
+    // Sprachindizes das passende Ziel, solange es keine übersetzten Detailseiten gibt.
+    const hasDetail = Boolean(item.id) && /^\d{4}-\d{2}-\d{2}$/.test(String(item.date || ''));
+    const detailUrl = hasDetail ? briefDetailPath(item.date, item.id) : '';
     for (const lang of langs) {
       entries.push({
         t: title,
         d: desc || date,
-        u: sectionPath.brief[lang],
+        u: detailUrl || sectionPath.brief[lang],
         k: 'brief',
         kl: kindLabel.brief[lang],
         l: lang,
