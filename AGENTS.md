@@ -13,7 +13,7 @@
 9. **Löschregel:** Dateien nie löschen, ohne per Suche (z. B. `rg <name>`) zu belegen, dass nichts sie mehr verwendet. Den Beleg im Commit dokumentieren.
 10. **Ein Commit, eine Aufgabe:** Pro Commit genau eine abgeschlossene Aufgabe, keine Vermischung unabhängiger Änderungen.
 11. **Git-Identität:** Commits und Pushes werden ausschließlich vom Account `syphon161` ausgeführt. Niemals von OpenCode oder von Apruzzese Francesco committen oder pushen.
-12. **Keine Em Dashes:** Das Zeichen Em Dash (U+2014) ist verboten, ebenso der En Dash (U+2013). Sätze so umformulieren, dass kein Gedankenstrich nötig ist. Keine Bindestriche als Ersatz verwenden. Stattdessen Komma, Doppelpunkt, Punkt oder Klammern nutzen. Gilt für Antworten, Texte, Codehinweise, Kommentare und Dokumentation.
+12. **Keine Em Dashes:** Das Zeichen Em Dash (U+2014) ist verboten, ebenso der En Dash (U+2013). Sätze so umformulieren, dass kein Gedankenstrich nötig ist. Keine Bindestriche als Ersatz verwenden. Stattdessen Komma, Doppelpunkt, Punkt oder Klammern nutzen. Gilt für Antworten, Texte, Codehinweise, Kommentare und Dokumentation. Ausnahme: In wörtlichen Zitaten aus externen Quellen und in deren Originaltiteln sind diese Zeichen erlaubt, wenn die Quelle sie enthält.
 
 ## Projekt: Build, Start, Test
 
