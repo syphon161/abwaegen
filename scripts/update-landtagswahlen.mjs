@@ -460,9 +460,35 @@ function updateLandsdgeswahlenData() {
     newData[stateKey] = entry;
   }
   
-  // Write updated data
-  fs.writeFileSync(DATA_FILE, JSON.stringify(newData, null, 2));
-  console.log(`Updated ${Object.keys(newData).length} states in landtagswahlen.json`);
+  // Schreibschutz: Die eingelieferte Datei liegt als Array mit dem aktuellen
+  // Schema (id/state/date/lastElection/...) vor. Dieses Skript erzeugt ein
+  // zustands-keyed Objekt mit altem Schema. Ein direkter Write wuerde die
+  // vorhandenen 16 Eintraege stillschweigend ersetzen. Bei abweichender
+  // Top-Level-Form wird deshalb abgebrochen, bevor etwas geschrieben wird.
+  const existing = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+  const existingIsArray = Array.isArray(existing);
+  const producedIsArray = Array.isArray(newData);
+  if (existingIsArray !== producedIsArray) {
+    const existingCount = existingIsArray ? existing.length : Object.keys(existing).length;
+    const producedCount = producedIsArray ? newData.length : Object.keys(newData).length;
+    console.error('[update-landtagswahlen] Abbruch: erzeugtes Schema passt nicht zur bestehenden Datei.');
+    console.error(`  bestehende Datei: ${existingIsArray ? 'Array' : 'Objekt'} (${existingCount} Eintraege/Schluessel)`);
+    console.error(`  erzeugte Daten:  ${producedIsArray ? 'Array' : 'Objekt'} (${producedCount} Eintraege/Schluessel)`);
+    console.error('  Bitte das Skript zuerst auf das aktuelle Array-Schema anpassen. Es wurde nichts geschrieben.');
+    process.exit(1);
+  }
+
+  // Write updated data (und den sync-gespiegelten src/data-Bestand mitfuehren)
+  const json = JSON.stringify(newData, null, 2);
+  fs.writeFileSync(DATA_FILE, json);
+  const mirrorFile = path.join(ROOT, 'src', 'data', 'landtagswahlen.json');
+  let mirrorWritten = false;
+  if (fs.existsSync(mirrorFile)) {
+    fs.writeFileSync(mirrorFile, json);
+    mirrorWritten = true;
+  }
+  const count = producedIsArray ? newData.length : Object.keys(newData).length;
+  console.log(`Updated ${count} states in landtagswahlen.json${mirrorWritten ? ' (inkl. src/data-Spiegel)' : ''}`);
   
   // Print summary
   console.log('\\nState data summary:');
