@@ -193,7 +193,7 @@ function checkPages() {
   const buildDir = path.join(PROJECT_DIR, 'dist');
   if (!fs.existsSync(buildDir)) {
     console.log('dist/ existiert nicht, Prüfung wird übersprungen.');
-    return;
+    return 0;
   }
 
   const files = walkHtml(buildDir);
@@ -253,6 +253,20 @@ function checkPages() {
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   fs.writeFileSync(PAGE_RESULTS_FILE, JSON.stringify({ timestamp: new Date().toISOString(), ...summary }, null, 2), 'utf8');
   console.log(`Ergebnisse gespeichert: ${path.relative(PROJECT_DIR, PAGE_RESULTS_FILE)}`);
+
+  // Die Seitenpruefungen sind Teil des Test-Gates: Befunde muessen den
+  // Exit-Code beeinflussen, sonst faellt ein A11y-Regression nicht auf.
+  const problemCount =
+    summary.multipleH1.length +
+    summary.missingAlt.length +
+    summary.missingLabel.length +
+    summary.missingSkipLink.length +
+    summary.langMismatch.length +
+    summary.animationWithoutReducedMotion.length;
+  if (problemCount > 0) {
+    console.error(`Seitencheck: ${problemCount} Befund(e) in ${summary.pagesChecked} Seiten.`);
+  }
+  return problemCount;
 }
 
 /* ==========================================
@@ -260,5 +274,5 @@ function checkPages() {
    ========================================== */
 
 const contrastOk = checkContrast();
-checkPages();
-process.exit(contrastOk ? 0 : 1);
+const pageProblems = checkPages();
+process.exit(contrastOk && pageProblems === 0 ? 0 : 1);
