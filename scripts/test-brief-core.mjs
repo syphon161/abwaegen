@@ -54,6 +54,12 @@ import {
 
   buildDailySummaryPrompt,
 
+  buildDailySummaryRepairPrompt,
+
+  extendDailySummary,
+
+  cleanEntryTitle,
+
   hasCopiedSpan,
 
   extractAiText,
@@ -1020,6 +1026,46 @@ ok('isSelectableEntry: Wochenzeitung ohne Routinewort bleibt auswählbar', isSel
 ok('isAppointmentEntry: Datumspräfix allein ist kein Termin', !isAppointmentEntry({ title: '18.12.2026 | Bundesrat bringt Gesetzentwurf auf den Weg', category: 'gesetz' }));
 
 ok('isRoutineEntry: Wochenzeitung ist keine Routine', !isRoutineEntry({ title: 'Wochenzeitung „Das Parlament“: Interview mit Demokratieforscher', category: 'meldung' }));
+
+// --- Optimierungen: Titelbereinigung, Quellbindung, Dedupe, Nacharbeit ----
+
+eq('cleanEntryTitle: Datumspräfix wird entfernt', cleanEntryTitle('18.12.2026 | Führerscheinreform: Bundesrat stimmt zu'), 'Führerscheinreform: Bundesrat stimmt zu');
+
+eq('cleanEntryTitle: Titel ohne Präfix bleibt unverändert', cleanEntryTitle('Bundestag beschließt Haushalt'), 'Bundestag beschließt Haushalt');
+
+const hyphenGrounded = summaryIsGrounded('Die Bundesregierung plant Vorteile für E-Auto-Nutzer.', 'Das Elektromobilitätsgesetz gewährt Nutzern von E-Autos Vorteile wie Busspuren.');
+ok('summaryIsGrounded: Bindestrich-Kompositum aus belegten Bestandteilen', hyphenGrounded.ok);
+
+const hyphenBad = summaryIsGrounded('Die Bundesregierung plant Vorteile für E-Auto-Nutzer.', 'Das Elektromobilitätsgesetz gewährt Vorteile.');
+ok('summaryIsGrounded: erfundener Bindestrich-Bestandteil bleibt auffällig', !hyphenBad.ok && /: E$/.test(hyphenBad.reason));
+
+const dedupeRicher = dedupeEntries([
+  { id: 'a', title: 'Bundestag beschließt Haushalt', date: '2026-12-23', summary: 'Bundestag beschließt Haushalt', aiMode: 'title-only', sources: [{ label: 'BT', url: 'https://example.org/a?utm_source=x', date: '2026-12-23' }], tags: ['Bundestag'] },
+  { id: 'b', title: 'Bundestag beschließt Haushalt', date: '2026-12-23', summary: 'Der Bundestag hat den Haushalt beschlossen.', aiMode: 'workers-ai-rest', aiDraft: true, status: 'KI-Entwurf (quellenbasiert)', sources: [{ label: 'Agentur', url: 'https://example.org/b', date: '2026-12-23' }], tags: ['Automatisch'] },
+]);
+eq('dedupeEntries: Quellen werden über alle URLs zusammengeführt', dedupeRicher[0].sources.length, 2);
+ok('dedupeEntries: aussagekräftigere Kurzfassung bleibt erhalten', dedupeRicher[0].summary === 'Der Bundestag hat den Haushalt beschlossen.' && dedupeRicher[0].aiDraft === true);
+
+const repairSummaryItems = [
+  { id: 's1', title: 'Bundestag beschließt Haushalt', summary: 'Der Bundestag hat den Haushalt beschlossen.', date: '2026-12-23', category: 'gesetz', tags: ['Bundestag'], sources: [{ label: 'BT', url: 'https://example.org/s1', date: '2026-12-23' }] },
+  { id: 's2', title: 'Bundesrat stimmt Reform zu', summary: 'Der Bundesrat hat der Reform zugestimmt.', date: '2026-12-23', category: 'abstimmung', tags: ['Bundesrat'], sources: [{ label: 'BR', url: 'https://example.org/s2', date: '2026-12-23' }] },
+];
+const repairPrompt = buildDailySummaryRepairPrompt(repairSummaryItems, { kept: ['Der Bundestag hat den Haushalt beschlossen.'], dropped: [{ sentence: 'Falsch 99.', reason: 'Zahl nicht in den Quellen: 99' }], missing: 4 });
+ok('buildDailySummaryRepairPrompt: fordert genau fehlende Sätze', repairPrompt.user.includes('genau 4 neue') && repairPrompt.user.includes('Der Bundestag hat den Haushalt beschlossen.'));
+ok('buildDailySummaryRepairPrompt: nennt verworfene Sätze mit Grund', repairPrompt.user.includes('Zahl nicht in den Quellen: 99'));
+
+const baseDaily = finalizeDailySummary('Der Bundestag hat den Haushalt beschlossen.', repairSummaryItems);
+const extendedDaily = extendDailySummary(baseDaily, 'Der Bundesrat hat der Reform zugestimmt. Der Bundesrat hat der Reform zugestimmt. Erfundene 123 Milliarden.', repairSummaryItems);
+ok('extendDailySummary: gültiger neuer Satz wird ergänzt', extendedDaily.sentences.includes('Der Bundesrat hat der Reform zugestimmt.'));
+ok('extendDailySummary: Dopplung und erfundene Zahl werden verworfen', extendedDaily.dropped.some((d) => d.reason === 'Dopplung') && extendedDaily.dropped.some((d) => /Zahl/.test(d.reason)));
+eq('extendDailySummary: Text entspricht den akzeptierten Sätzen', extendedDaily.text, extendedDaily.sentences.join(' '));
+
+const summarizedWithPrefix = await summarizeItem(
+  { title: '18.12.2026 | Führerscheinreform: Bundesrat stimmt zu', link: 'https://example.org/prefix', description: 'Der Bundesrat hat der Reform zugestimmt.', date: '2026-12-18' },
+  { sourceLabel: 'Testquelle', tag: 'Bundestag' },
+  {}
+);
+eq('summarizeItem: Datumspräfix wird aus dem Anzeigetitel entfernt', summarizedWithPrefix.entry.title, 'Führerscheinreform: Bundesrat stimmt zu');
 
 if (failed) {
 
