@@ -23,8 +23,35 @@ const COMPAT_SRC = path.join(ROOT, 'src/data/brief.json');
 const SUMMARY_PATH = path.join(DAY_DIR, 'daily-summaries.json');
 
 function readJson(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }
-function writeJson(p,v){ fs.mkdirSync(path.dirname(p),{recursive:true}); fs.writeFileSync(p, JSON.stringify(v,null,2) + '\n', 'utf8'); }
+let writeJsonSeq = 0;
+// Atomar schreiben: erst eine vollständige Temp-Datei im selben Verzeichnis
+// erzeugen, dann per rename ersetzen. Leser sehen so nie eine halb geschriebene
+// JSON-Datei, selbst wenn der Lauf mitten im Schreiben abbricht.
+export function writeJson(p, v) {
+  const dir = path.dirname(p);
+  fs.mkdirSync(dir, { recursive: true });
+  const tmp = path.join(dir, `.${path.basename(p)}.${process.pid}.${Date.now()}.${writeJsonSeq++}.tmp`);
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(v, null, 2) + '\n', 'utf8');
+    fs.renameSync(tmp, p);
+  } catch (e) {
+    try { fs.rmSync(tmp, { force: true }); } catch { /* Temp-Datei aufräumen ist Best-Effort. */ }
+    throw e;
+  }
+}
 function isIsoDate(s){ return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+
+// Welche Tagesdateien dürfen beim Aufräumen nicht gelöscht werden? Aktiv sind
+// alle Tage mit Einträgen plus der heutige Platzhalter. Tage mit einer
+// vorhandenen Zusammenfassung bleiben ebenfalls erhalten, selbst wenn sie
+// aktuell keine auswählbaren Items tragen (z. B. nach strengerer Filterung).
+export function retainedDayDates({ activeDates = [], summaryDates = [], today = '' } = {}) {
+  const retain = new Set();
+  for (const d of activeDates) if (isIsoDate(d)) retain.add(d);
+  if (isIsoDate(today)) retain.add(today);
+  for (const d of summaryDates) if (isIsoDate(d)) retain.add(d);
+  return retain;
+}
 
 // Bei verdichteten älteren Tagen enthält die Tagesdatei nur noch die
 // Top-Meldung. meta.count und Index zählen weiterhin alle Meldungen des Tags.
@@ -239,8 +266,10 @@ async function main(){
 
   fs.mkdirSync(DAY_DIR, {recursive:true});
 
-  // remove old day files not in set
-  const keep = new Set(dates.map(d=>d+'.json'));
+  // Alte Tagesdateien nur entfernen, wenn sie weder aktiv sind noch eine
+  // Zusammenfassung tragen. Summary-only-Tage bleiben als Archiv erhalten.
+  const retainDates = retainedDayDates({ activeDates: dates, summaryDates: Object.keys(summaries), today });
+  const keep = new Set([...retainDates].map((d) => d + '.json'));
   for(const name of fs.readdirSync(DAY_DIR)){
     if(/^\d{4}-\d{2}-\d{2}\.json$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(DAY_DIR,name));
   }
