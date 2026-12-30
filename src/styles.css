@@ -1618,8 +1618,9 @@ html{scroll-padding-top:88px}
 
 /* Breadcrumbs */
 .breadcrumbs{margin:2px 0 14px;font-size:.8rem;line-height:1.4;color:var(--color-muted)}
-.breadcrumbs-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem}
-.breadcrumbs-item{display:inline-flex;align-items:center;gap:.45rem;min-width:0;max-width:100%}
+.breadcrumbs-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap;align-items:center;gap:.25rem .45rem;overflow:hidden}
+.breadcrumbs-item{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto}
+.breadcrumbs-item:last-child{min-width:0;flex:0 1 auto;overflow:hidden}
 .breadcrumbs a{display:inline-flex;align-items:center;gap:.35rem;color:inherit;text-decoration:none}
 .breadcrumbs a:hover{color:var(--color-text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 40%, transparent)}
 .breadcrumbs [aria-current="page"]{color:var(--color-text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
