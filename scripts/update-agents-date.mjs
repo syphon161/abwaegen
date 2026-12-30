@@ -10,19 +10,18 @@ const today = new Intl.DateTimeFormat("de-DE", {
   year: "numeric",
 }).format(new Date());
 
-const next = text.replace(
-  /(Heutiges Datum ist der )\d{2}\.\d{2}\.\d{4}(\.)/,
-  `$1${today}$2`
-);
+const datePattern = /(Heutiges Datum ist der )\d{2}\.\d{2}\.\d{4}(\.)/;
+
+if (!datePattern.test(text)) {
+  console.error("[update-agents-date] date pattern not found in AGENTS.md");
+  process.exit(1);
+}
+
+const next = text.replace(datePattern, `$1${today}$2`);
 
 if (next === text) {
   console.log(`[update-agents-date] already current: ${today}`);
   process.exit(0);
-}
-
-if (!/Heutiges Datum ist der \d{2}\.\d{2}\.\d{4}\./.test(next)) {
-  console.error("[update-agents-date] date pattern not found in AGENTS.md");
-  process.exit(1);
 }
 
 fs.writeFileSync(file, next, "utf8");
