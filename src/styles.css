@@ -760,7 +760,7 @@ img,svg{border-radius:0}
 
 /* Aktive Ansicht mit Haekchen markieren */
 .map-seg{position:relative}
-.map-seg[aria-checked="true"]::after{content:"Ô£ô";position:absolute;top:10px;right:12px;color:var(--color-primary);font-size:.8rem;font-weight:700;line-height:1}
+.map-seg[aria-checked="true"]::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--color-primary);font-size:.8rem;font-weight:700;line-height:1}
 
 /* Kartenflaeche: sanfter Lichtkegel hinter der Karte */
 .state-map .map-frame,.const-map .map-frame{background-image:radial-gradient(120% 90% at 50% 42%, color-mix(in srgb, var(--color-surface) 80%, transparent) 0%, transparent 70%)}
@@ -1021,7 +1021,7 @@ html,body{overflow-x:clip}
 .wk-info summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 0;font-size:.86rem;font-weight:600;color:var(--color-text);list-style:none}
 .wk-info summary::-webkit-details-marker{display:none}
 .wk-info summary::after{content:'+';margin-left:auto;font-weight:700;color:var(--color-text-muted)}
-.wk-info[open] summary::after{content:'ÔêÆ'}
+.wk-info[open] summary::after{content:'−'}
 .wk-info[open] summary{border-bottom:1px solid var(--color-border)}
 .wk-info-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;font-size:.68rem;font-weight:700;flex:none;line-height:1}
 .wk-info-body{padding:12px 0 14px}
@@ -1153,7 +1153,7 @@ html,body{overflow-x:clip}
 .arg-source-link.is-missing{color:var(--color-muted);text-decoration:none;font-weight:500}
 .arg-source-prefix{color:var(--color-muted);font-weight:600}
 .arg-source-meta{color:var(--color-muted)}
-.arg-source-meta::before{content:"┬À ";color:var(--color-border-strong)}
+.arg-source-meta::before{content:"• ";color:var(--color-border-strong)}
 
 .arg-contested{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-start;margin-top:10px}
 .arg-badge-contested{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fff6df;border:1px solid #e6c97a;color:#6a4a00;font-size:.8rem;font-weight:800;letter-spacing:.01em;white-space:nowrap}
@@ -1371,7 +1371,7 @@ html,body{overflow-x:clip}
 .brief-details summary{cursor:pointer;font-weight:600;color:var(--color-primary);list-style:none}
 .brief-details summary::-webkit-details-marker{display:none}
 .brief-details summary::before{content:'+ ';color:var(--color-muted)}
-.brief-details[open] summary::before{content:'ÔêÆ '}
+.brief-details[open] summary::before{content:'− '}
 .brief-details-body{margin-top:10px}
 .brief-details-body p{margin:0 0 10px 0}
 .brief-toolbar{padding:16px}
