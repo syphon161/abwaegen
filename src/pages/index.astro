@@ -203,7 +203,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
         )}
         <p class="lp-map-info" id="lp-map-info" aria-live="polite">
           <span class="lp-map-info-name">Bundesland wählen</span>
-          <span class="lp-map-info-date">Nächster Wahltermin: keine Angabe</span>
+          <span class="lp-map-info-date">Nächster Wahltermin: {nextElection ? fmtDate(nextElection.date) : 'keine Angabe'}</span>
         </p>
       </div>
     </div>
@@ -531,7 +531,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
     const clear = () => {
       states.forEach((s) => s.classList.remove('is-active'));
       if (nameEl) nameEl.textContent = 'Bundesland wählen';
-      if (dateEl) dateEl.textContent = 'Nächster Wahltermin: keine Angabe';
+      if (dateEl) dateEl.textContent = 'Nächster Wahltermin: ' + (nextElection ? fmt(nextElection.date) : 'keine Angabe');
     };
     states.forEach((el) => {
       el.addEventListener('mouseenter', () => show(el));
