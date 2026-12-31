@@ -225,7 +225,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
         <div class="stack">
           <div class="card">
             <h2>Überblick</h2>
-            <p>{p.overview || ": "}</p>
+            
 
             {steckbrief.length > 0 && (
               <div class="steckbrief" aria-label="Steckbrief">
@@ -278,14 +278,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
               </div>
             )}
 
-            {p.programUrl && (
-              <div style="margin-top:16px;">
-                <a class="action-primary" href={p.programUrl} target="_blank" rel="noopener noreferrer">
-                  Zum Wahlprogramm
-                  <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                </a>
-              </div>
-            )}
+
           </div>
 
           {coreTopics.length > 0 && (
