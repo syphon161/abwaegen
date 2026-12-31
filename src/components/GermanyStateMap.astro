@@ -167,12 +167,21 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
     const resultFor = (s) => (s ? s[mode] : null);
 
     function applyColors() {
+      const isDark = document.documentElement.classList.contains('dark');
       paths.forEach((p) => {
         const s = bySlug[p.getAttribute('data-state')];
         if (!s) return;
         const r = resultFor(s);
-        p.style.fill = (r && r.leader && r.leader.color) || neutralColors.offen;
-        p.classList.toggle('is-outlined', Boolean(r && r.leader && partyOutlines[r.leader.name]));
+        // Parteifarbe aus dem Datenmodell holen
+        const fillColor = (r && r.leader && r.leader.color) || neutralColors.offen;
+        // Kontur sicherstellen: immer dann, wenn die Führerfarbe existiert und
+        // entweder (a) die partyOutlines-Kontur definiert ist, ODER
+        // (b) es sich um CDU/CSU handelt (schwarz auf Dunkeltheme würde sonst untergehen).
+        // Auch bei 'offen' keine Kontur hinzufügen, da dort neutralColors.offen verwendet wird.
+        const hasPartyOutline = Boolean(r && r.leader && partyOutlines[r.leader.name]);
+        const isCduCsu = r && r.leader && /cdu|csu/i.test(r.leader.name);
+        p.classList.toggle('is-outlined', hasPartyOutline || isCduCsu);
+        p.style.fill = fillColor;
         const on = active === s.slug;
         p.classList.toggle('is-active', on);
         p.setAttribute('aria-pressed', String(on));
@@ -227,9 +236,11 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       const shown = parties.slice(0, 8);
       const max = Math.max(1, ...shown.map((p) => p.sharePct || 0));
       barsEl.innerHTML = shown.map((p) => {
-        const width = Math.max(2, ((p.sharePct || 0) / max) * 100);
-        const c = p.color || fallbackColor;
-        const o = partyOutlines[p.name] || '';
+        // Use centralized party colors from party-colors.mjs, fall back to data color if not found
+        const partyName = Object.keys(PARTY_COLORS).find(k => k.toLowerCase() === String(p.name || '').toLowerCase()) || p.name;
+        const width = ((p.sharePct || 0) / max) * 100;
+        const c = PARTY_COLORS[partyName] || p.color || fallbackColor;
+        const o = partyOutlines[partyName] || partyOutlines[p.name] || '';
         return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(p.name) + '</span><div class="mini-bar-track"><i style="width:' + width.toFixed(1) + '%;background:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + '"></i></div><span class="mini-bar-val">' + fmtPct(p.sharePct) + '</span></div>';
       }).join('') + (parties.length > shown.length ? '<p class="small muted" style="margin:6px 0 0 0;">Weitere Parteien: siehe Quelle.</p>' : '');
       if (r.sourceUrl) {
