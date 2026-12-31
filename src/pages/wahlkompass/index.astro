@@ -235,7 +235,7 @@ const payload = {
     </div>
   </section>
 
-  <section class="content" aria-live="polite" aria-label="Ergebnis">
+  <section class="content" aria-live="polite" aria-label="Ergebnis" id="wk-results-section" hidden style="display:none !important;">
     <div class="wk-results-shell">
       <div class="section-index"><span>Ergebnis</span><span>Keine Wahlempfehlung</span></div>
       <h2 class="section-title" style="margin-top:0;">Dein Ergebnis (Näherung)</h2>
@@ -271,6 +271,7 @@ const payload = {
     import { PARTY_COLORS, PARTY_OUTLINES, FALLBACK_PARTY_COLOR } from "../../lib/party-colors.mjs";
     const payload = JSON.parse(document.getElementById('wk-payload').textContent);
     const results = document.getElementById('results');
+    const resultsSection = document.getElementById('wk-results-section');
     const startEl = document.getElementById('wk-start');
     const quizEl = document.getElementById('wk-quiz');
     const doneEl = document.getElementById('wk-done');
@@ -613,6 +614,7 @@ const payload = {
     function compute(){
       lastResult = computeScore();
       renderResult(lastResult);
+      if (resultsSection) { resultsSection.hidden = false; resultsSection.style.display = ""; }
       saveState();
       results?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -650,6 +652,7 @@ const payload = {
       startEl.hidden = false;
       quizEl.hidden = true;
       doneEl.hidden = true;
+      if (resultsSection) { resultsSection.hidden = true; resultsSection.style.display = "none"; }
       results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>';
       if (copyStatus) copyStatus.textContent = '';
       window.scrollTo({ top: startEl.offsetTop - 20, behavior: 'smooth' });
