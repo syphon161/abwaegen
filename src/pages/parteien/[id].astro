@@ -225,7 +225,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
         <div class="stack">
           <div class="card">
             <h2>Überblick</h2>
-            <p>{p.overview || ""}</p>
+            <p>{p.overview || ": "}</p>
 
             {steckbrief.length > 0 && (
               <div class="steckbrief" aria-label="Steckbrief">
@@ -551,7 +551,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                 <p class="small" style="margin-top:8px;"><a class="inline" href="/versprechen/">Alle Einträge im Versprechen-Tracker</a></p>
               </div>
             ) : (
-              <p class="small muted">Noch keine Daten im Versprechen-Tracker für diese Partei. <a class="inline" href="/versprechen/">Zum Tracker</a></p>
+              <p class="small muted">Noch keine Einträge im Versprechen-Tracker für diese Partei. <a class="inline" href="/versprechen/">Zum Tracker</a></p>
             )}
 
             <h3 style="margin-top:18px;">Abstimmverhalten bei großen Abstimmungen (21. Bundestag)</h3>
