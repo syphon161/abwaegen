@@ -75,13 +75,13 @@ const fmtDate = (d) => d || '';
     ) : (
       <div class="table-wrap" tabindex="0" role="region" aria-label="Kaputte Links">
         <table>
-          <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">URL (nicht verlinkt)</th></tr></thead>
+          <thead><tr><th scope="col" style="width: 40%;">Name</th><th scope="col" style="width: 20%;">Status</th><th scope="col" style="width: 40%;">URL (nicht verlinkt)</th></tr></thead>
           <tbody>
             {broken.map((b) => (
               <tr>
                 <td>{b.name || ": "}</td>
                 <td>{b.httpStatus || b.error || "Fehler"}</td>
-                <td><code>{b.url}</code></td>
+                <td><code style="word-break: break-all; font-size: 0.75rem;">{b.url}</code></td>
               </tr>
             ))}
           </tbody>
