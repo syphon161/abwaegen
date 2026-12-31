@@ -184,24 +184,6 @@ const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sor
     <GermanyStateMap states={resultStates} />
   </section>
 
-  <section class="content section-divider-top" aria-labelledby="ergebnisse-title">
-    <div class="section-index"><span>03 / Ergebnisse</span><span>Amtliche Endergebnisse</span></div>
-    <h2 class="section-heading" id="ergebnisse-title">Ergebnisse</h2>
-    <p class="section-lead">Eine Karte, zwei Ansichten: letzte Landtagswahl je Bundesland oder Bundestagswahl 2025. Klick auf ein Bundesland zeigt Datum, Wahlbeteiligung, Ergebnis und Quelle.</p>
-    <ConstituencyMap
-      id="wk"
-      features={wkFeatures}
-      details={wkDetails}
-      states={wkStates}
-      viewBox={wkMap.viewBox}
-      mapSource={wkMap.source}
-      mapSourceUrl={wkMap.sourceUrl}
-      sourceLabel={btw.meta.sourceLabel + ', Bundestagswahl 2025: Endergebnis'}
-      sourceUrl={btw.meta.sourceUrl}
-      sourceDate="14.03.2025"
-    />
-  </section>
-
   <section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">
     <div class="section-index"><span>Quellen</span><span>Amtlich</span></div>
     <h2 class="section-heading" id="wahlen-quellen-title">Quellen zu dieser Seite</h2>
