@@ -41,7 +41,7 @@ const itemXml = items.map((item) => {
   const desc = clip(item.summary || item.why || '');
   const why = clip(item.why || '');
   const sources = Array.isArray(item.sources) ? item.sources.filter(s=>s && s.url) : [];
-  const sourceLines = sources.map(s => `<li><a href="${esc(s.url)}">${esc(norm(s.publisher || s.title || s.url))}</a>${s.title && s.publisher ? `: ${esc(norm(s.title))}` : ''}</li>`).join('');
+  const sourceLines = sources.map(s => `<li><a href="${esc(s.url)}">${esc(norm(s.label || s.publisher || s.title || s.url))}</a>${s.title && s.publisher ? `: ${esc(norm(s.title))}` : ''}</li>`).join('');
   const html = `<p>${esc(desc)}</p>${why && why !== desc ? `<p><strong>Warum das wichtig ist:</strong> ${esc(why)}</p>` : ''}${sourceLines ? `<p><strong>Quellen:</strong></p><ul>${sourceLines}</ul>` : ''}`;
   return `    <item>
       <title>${esc(title)}</title>

@@ -405,7 +405,9 @@ async function handleArgumentCheck(request, env) {
     return jsonResponse({ ok: true, mode: 'no_sources', ki: true, answer: 'Dazu habe ich keine belegten Quellen.', sources: [] });
   }
 
-  const validation = postValidateAnswer(answerText, found.sources);
+  // Alle vom Prompt nutzbaren Claim-URLs erlauben, nicht nur die für die
+  // Anzeige auf 8 gekappte Quellenliste.
+  const validation = postValidateAnswer(answerText, found.allowedSources || found.sources);
   if (!validation.ok) {
     acLog('fallback', { reason: validation.reason || 'post_validation_failed' });
     return jsonResponse({

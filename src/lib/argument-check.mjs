@@ -35,47 +35,126 @@ export function detectAbuse(input) {
   return { blocked: false, kind: null };
 }
 
-function tokens(s) {
-  return normalizeText(s).split(' ').filter(w => w.length >= 3);
+// Häufige deutsche Funktions- und Fragewörter. Sie tragen nichts zur
+// inhaltlichen Zuordnung bei. Ohne diesen Filter treffen sie in den langen
+// Topic-Texten fast immer als Teilstrings (z. B. "und" in "Bundesregierung")
+// und überstimmen die eigentlichen Sachbegriffe.
+const QUERY_STOPWORDS = new Set(normalizeText([
+  'der die das den dem des ein eine einer einem einen eines',
+  'und oder aber doch jedoch sowie auch nicht kein keine keiner keinem keinen',
+  'ich du er sie es wir ihr man mein dein sein unser euer',
+  'ist sind war waren wird werden wurde wurden sein gewesen',
+  'habe hast hat haben hatte hatten kann können könnte soll sollen muss müssen darf dürfen will wollen mag',
+  'wie was wer wen wem wessen welche welcher welches welchen welchem',
+  'wo wohin woher wann warum wieso weshalb weswegen ob dass weil wenn als obwohl',
+  'damit dazu dafür gegen für ohne um zu an auf in im am aus bei nach von vom zum zur über unter vor zwischen durch bis seit während wegen trotz',
+  'gibt geben geht gehen steht stellen stellt stehen spricht sprechen sagen sagt meine meinen meinst meint finden findet',
+  'mehr weniger viele viel wenig sehr ganz gar nur noch schon immer oft mal etwa rund circa',
+  'frage fragen argumente argument argumenten dafür dagegen',
+  'deutschland deutsche deutschen deutscher',
+  'gut beste besten weg brauchen',
+].join(' ')).split(' ').filter(Boolean));
+
+function queryTokens(s) {
+  return [...new Set(normalizeText(s).split(' ').filter((w) => w.length >= 3 && !QUERY_STOPWORDS.has(w)))];
+}
+
+function wordSet(text) {
+  return new Set(normalizeText(text).split(' ').filter(Boolean));
+}
+
+// Wort- oder Stammtreffer: neben exakten Wörtern werden deutsche Flexionen
+// und Komposita über gemeinsame Wortanfänge erkannt, solange die beteiligten
+// Wortteile lang genug sind. Reines Teilstring-Matching würde zu viele
+// Zufallstreffer erzeugen.
+function tokenMatchesWord(token, words) {
+  if (words.has(token)) return true;
+  for (const w of words) {
+    if (w.length < 4) continue;
+    if (token.length >= 5 && w.startsWith(token)) return true;
+    if (w.length >= 5 && token.startsWith(w)) return true;
+  }
+  return false;
+}
+
+// Gewichtung nach Feld: Der Topic-Name und die Leitfrage identifizieren das
+// Thema am zuverlässigsten, die Einleitung etwas weniger, die langen Pro- und
+// Contra-Texte am wenigsten. So gewinnt das tatsächlich gemeinte Thema auch
+// dann, wenn ein anderes Thema mehr Funktionswörter enthält.
+function scoreTopic(topic, tokens) {
+  const identity = wordSet(`${topic.topic || ''} ${topic.question || ''}`);
+  const lead = wordSet(topic.lead || '');
+  const body = wordSet([...(topic.pro || []), ...(topic.contra || [])]
+    .map((a) => `${a.claim || ''} ${a.reasoning || ''}`)
+    .join(' '));
+  let score = 0;
+  for (const token of tokens) {
+    if (tokenMatchesWord(token, identity)) score += 3;
+    else if (tokenMatchesWord(token, lead)) score += 2;
+    else if (tokenMatchesWord(token, body)) score += 1;
+  }
+  return score;
 }
 
 export function findRelevantSources(query, data) {
-  const qTokens = tokens(query);
-  if (qTokens.length === 0) return { topics: [], sources: [] };
-  const qSet = new Set(qTokens);
+  const tokens = queryTokens(query);
+  if (tokens.length === 0) return { topics: [], sources: [], allowedSources: [] };
 
   const topicHits = [];
   for (const topic of (data.argumentTopics || [])) {
-    const hay = normalizeText([topic.topic, topic.question, topic.lead, ...(topic.pro||[]).map(x=>x.claim+' '+x.reasoning), ...(topic.contra||[]).map(x=>x.claim+' '+x.reasoning)].join(' '));
-    let score = 0;
-    for (const t of qSet) if (hay.includes(t)) score += 1;
+    const score = scoreTopic(topic, tokens);
     if (score > 0) topicHits.push({ score, topic });
   }
-  topicHits.sort((a,b)=>b.score-a.score);
-  const topTopics = topicHits.slice(0, 2).map(x => x.topic);
+  topicHits.sort((a, b) => b.score - a.score);
+  const topTopics = topicHits.slice(0, 2).map((x) => x.topic);
 
   const allowed = new Map();
   function addSource(s) {
     if (!s || !s.url) return;
     const key = s.url;
-    if (!allowed.has(key)) allowed.set(key, { label: s.label || s.publisher || s.url, url: s.url, date: s.date || s.sourceDate || null });
+    if (!allowed.has(key)) {
+      allowed.set(key, {
+        label: s.label || s.publisher || s.name || s.url,
+        url: s.url,
+        date: s.date || s.sourceDate || s.checkedAt || null,
+      });
+    }
   }
   for (const t of topTopics) {
-    for (const side of ['pro','contra']) {
+    for (const side of ['pro', 'contra']) {
       for (const a of (t[side] || [])) {
         addSource({ label: a.sourceLabel, url: a.sourceUrl, date: a.sourceDate });
       }
     }
   }
-  // also search general sources by label match
+
+  // Allgemeine Quellen zusätzlich nach inhaltlicher Übereinstimmung durchsuchen.
+  // Der Datenbestand nutzt die Felder name/usedIn/checkedAt; die früheren Namen
+  // label/publisher/usedOn/date werden weiterhin unterstützt.
   for (const s of (data.sources || [])) {
-    const hay = normalizeText([s.label, s.publisher, s.type, ...(s.usedOn||[])].join(' '));
+    const words = wordSet([
+      s.name, s.label, s.publisher, s.type, s.about,
+      ...(Array.isArray(s.usedIn) ? s.usedIn : []),
+      ...(Array.isArray(s.usedOn) ? s.usedOn : []),
+      s.url,
+    ].join(' '));
     let score = 0;
-    for (const t of qSet) if (hay.includes(t)) score += 1;
-    if (score >= 2) addSource({ label: s.label, url: s.url, date: s.date });
+    for (const token of tokens) if (tokenMatchesWord(token, words)) score += 1;
+    if (score >= 2) {
+      addSource({
+        label: s.label || s.name || s.publisher || '',
+        url: s.url,
+        date: s.date || s.checkedAt || null,
+      });
+    }
   }
 
-  return { topics: topTopics, sources: Array.from(allowed.values()).slice(0, 8) };
+  // sources ist die für die Anzeige gekappte Liste. allowedSources enthält
+  // alle vom Prompt nutzbaren Beleg-URLs; die Antwort-Validierung muss genau
+  // diese Menge kennen, sonst werden zulässige URLs aus späteren Claims
+  // fälschlich als unbekannt verworfen.
+  const allowedSources = Array.from(allowed.values());
+  return { topics: topTopics, sources: allowedSources.slice(0, 8), allowedSources };
 }
 
 export function buildContext(query, found) {
@@ -113,11 +192,22 @@ export function buildPrompt(query, found) {
   };
 }
 
+// Satzzeichen am URL-Ende sind meist Satzende und nicht Teil der URL. Ohne
+// dieses Bereinigen würde ein Punkt nach einer Quellen-URL die gesamte
+// Antwort als "unbekannte URL" durchfallen lassen.
+const URL_TRAILING_PUNCT_RE = /[.,;:!?…\]\}]+$/;
+
+export function extractAnswerUrls(answer) {
+  const raw = String(answer || '').match(/https?:\/\/[^\s)>"']+/g) || [];
+  const cleaned = raw.map((u) => u.replace(URL_TRAILING_PUNCT_RE, '')).filter(Boolean);
+  return [...new Set(cleaned)];
+}
+
 export function postValidateAnswer(answer, allowedSources) {
-  const allowed = new Set((allowedSources||[]).map(s => s.url));
-  // collect URLs in answer
-  const urls = String(answer||'').match(/https?:\/\/[^\s)>"']+/g) || [];
-  const unknown = urls.filter(u => !allowed.has(u));
+  const allowed = new Set((allowedSources || []).map((s) => s?.url).filter(Boolean));
+  // URLs in der Antwort einsammeln und um Satzzeichen am Ende bereinigen.
+  const urls = extractAnswerUrls(answer);
+  const unknown = urls.filter((u) => !allowed.has(u));
   return { ok: unknown.length === 0, unknownUrls: unknown };
 }
 
