@@ -1888,3 +1888,63 @@ input[type=text],input[type=search],input[type=email],input[type=url],input[type
 @media (prefers-reduced-motion:reduce){
   .nav-pill::after{transition:none}
 }
+
+/* === Kleine Bildschirme: Zusätzliche Overflow-Fixes === */
+@media (max-width: 480px) {
+  .map-select-block { min-width: 0; flex: 1 1 auto; }
+  .map-field { min-width: 0; flex: 1 1 auto; max-width: 100%; }
+  .const-controls-row .map-select { min-width: 0; max-width: 100%; }
+  .results-filter { min-width: 0; }
+  .results-filter .map-select { min-width: 0; max-width: 100%; }
+  .party-count-line { width: 100%; min-width: 0; }
+  .sw-start-btn { min-width: 0; width: 100%; }
+  .sw-reveal-actions .btn { min-width: 0; }
+  .wk-weight-btn { min-width: 44px; }
+  .wk-overview-btn { min-width: 44px; }
+  .arg-cite-summary { min-height: 44px; }
+  .arg-source-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .arg-more-btn { min-height: 44px; display: inline-flex; align-items: center; }
+  .compare-mobile-prev, .compare-mobile-next { min-width: 44px; min-height: 44px; }
+  .wk-tab, .arg-tab { min-height: 44px; }
+}
+
+
+/* === Kleine Bildschirme: Scrollen, Texte, Klickziele === */
+@media (max-width: 480px) {
+  html, body { overflow-x: clip; }
+  .content, .page-hero, .container, .masthead, .main { max-width: 100%; box-sizing: border-box; }
+  img, svg, iframe, video { max-width: 100%; height: auto; }
+  .wk-weight-btn { min-height: 44px; min-width: 44px; }
+  .term-hint-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .arg-tab { min-height: 44px; }
+  .wk-answer-btn { min-height: 54px; }
+  .wk-overview-btn { min-height: 44px; }
+  .sw-btn { min-height: 44px; }
+  .sw-overview-btn { min-height: 44px; }
+  .compare-mobile-prev, .compare-mobile-next { min-width: 44px; min-height: 44px; }
+  .arg-cite-btn { min-height: 44px; }
+  .arg-more-btn { min-height: 44px; }
+  .wk-weight-btn { padding: 6px 14px; }
+  h1, h2, h3, p, span { word-wrap: break-word; overflow-wrap: break-word; }
+  .wk-thesis { font-size: clamp(1.2rem, 5vw, 1.6rem); }
+  .sw-title { font-size: clamp(1.2rem, 5vw, 1.8rem); }
+  .arg-claim { font-size: 1rem; }
+}
+
+@media (max-width: 375px) {
+  .wk-answer-grid { grid-template-columns: 1fr; }
+  .wk-answer-btn { min-height: 48px; }
+  .sw-actions { grid-template-columns: 1fr; }
+  .sw-btn { width: 100%; min-height: 48px; }
+  .wk-topic-row { grid-template-columns: 1fr; gap: 4px; }
+  .wk-topic-val { text-align: left; }
+}
+
+@media (max-width: 320px) {
+  .container, .content, .page-hero { padding-left: 10px; padding-right: 10px; }
+  .wk-quiz { padding: 12px; }
+  .sw-card-inner { padding: 14px 12px; }
+  .sw-arg { padding: 12px; }
+  .arg-card { padding: 12px; }
+  .wk-answer-btn { min-height: 44px; padding: 10px 12px; }
+}
