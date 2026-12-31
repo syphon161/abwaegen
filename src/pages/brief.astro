@@ -122,56 +122,8 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     )}
     <p class="sr-only" id="brief-filter-status" aria-live="polite"></p>
     <div class="brief-hero-meta">
-      {updateGroups.length > 0 && (
-        <div class="brief-updates">
-          <p class="brief-updates-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
-            <span>Letzte Aktualisierungen</span>
-          </p>
-          {updateGroups[0] && (
-            <div class="brief-update-groups">
-              <div class="brief-update-group">
-                <span class="brief-update-day">{updateGroups[0].label}</span>
-                <ol class="brief-update-times">
-                  {updateGroups[0].entries.map((entry) => (
-                    <li>
-                      <time class:list={["brief-update-chip", { "is-latest": entry.latest }]} datetime={entry.iso}>
-                        {entry.time}
-                      </time>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          )}
-          {updateGroups.length > 1 && (
-            <details class="brief-updates-older">
-              <summary>
-                <span>Ältere Update-Zeiten ({updateGroups.slice(1).map((g) => g.label).join(", ")})</span>
-                <svg class="brief-updates-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              </summary>
-              <div class="brief-update-groups brief-update-groups-older">
-                {updateGroups.slice(1).map((group) => (
-                  <div class="brief-update-group">
-                    <span class="brief-update-day">{group.label}</span>
-                    <ol class="brief-update-times">
-                      {group.entries.map((entry) => (
-                        <li>
-                          <time class:list={["brief-update-chip", { "is-latest": entry.latest }]} datetime={entry.iso}>
-                            {entry.time}
-                          </time>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                ))}
-              </div>
-            </details>
-          )}
-          <p class="brief-updates-schedule">
-            Automatische Updates täglich um 00:00, 09:00, 12:00, 15:00, 18:00 und 21:00 Uhr (Europe/Berlin). Die Läufe liegen wenige Minuten danach, zusätzliche manuelle Aktualisierungen sind möglich.
-          </p>
-        </div>
+      {updatedLabel && (
+        <p class="brief-stand">Stand: {updatedLabel}</p>
       )}
     </div>
   </section>
