@@ -9,6 +9,7 @@ import {
   isSelectableEntry,
   normalizeTitle,
   matchSummarySentenceEntry,
+  summaryContentWords,
 } from './brief-core.mjs';
 
 // Relevanz, Rangfolge und Routinefilter kommen aus brief-core.mjs, damit
