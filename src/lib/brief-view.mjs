@@ -9,7 +9,7 @@ import {
   isSelectableEntry,
   normalizeTitle,
   matchSummarySentenceEntry,
-  summaryContentWords,
+  summaryIsGrounded,
 } from './brief-core.mjs';
 
 // Relevanz, Rangfolge und Routinefilter kommen aus brief-core.mjs, damit
@@ -164,6 +164,11 @@ export function composeBriefKeyPoints(items, { daySummary = null, max = 5 } = {}
       const match = matchSummarySentenceEntry(sentence, top);
       const entry = match?.entry;
       if (!entry || sentenceForEntry.has(entry.id) || usedSentences.has(sentence)) continue;
+      // Zusätzliche Prüfung: Der KI-Satz muss gegen den Quelltext der
+      // zugeordneten Meldung belegbar sein. Bei fehlender Belegbarkeit wird
+      // der Satz verworfen und stattdessen der Originaltitel verwendet.
+      const sourceText = `${entry.title || ''} ${entry.summary || entry.what || entry.description || ''}`;
+      if (!summaryIsGrounded(sentence, sourceText)) continue;
       sentenceForEntry.set(entry.id, sentence);
       usedSentences.add(sentence);
     }
@@ -171,11 +176,9 @@ export function composeBriefKeyPoints(items, { daySummary = null, max = 5 } = {}
 
   return top.map((entry) => {
     const aiSentence = sentenceForEntry.get(entry.id) || '';
-    // Nutze das 'what'-Feld als belegten Satz, wenn keine KI-Satz-Zuordnung
-    // vorhanden ist. Falls auch nicht, den Titel als Fallback nutzen.
-    const text = aiSentence
-      ? aiSentence
-      : String(entry.what || entry.summary || entry.title || '').replace(/\s+/g, ' ').trim();
+    // KI-Satz bevorzugen; sonst die Originalüberschrift als sicherer Fallback.
+    // Im Zweifel nur die Originalüberschrift anzeigen (keine KI-Umdichtung).
+    const text = aiSentence || String(entry.title || '').replace(/\s+/g, ' ').trim();
     return {
       id: entry.id,
       text,
