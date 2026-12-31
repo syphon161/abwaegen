@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-31",
-    "count": 2,
+    "count": 6,
     "condensed": false
   },
   "summary": {
@@ -10,29 +10,136 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-30T23:02:11.504Z",
+    "generatedAt": "2026-12-31T08:07:38.253Z",
+    "repairedAt": "2026-12-31T08:07:38.703Z",
     "sentences": [
-      "Ein Bündnis linker Gruppen ruft zum Protest auf Silvester in Hamburg auf.",
-      "Ein Teil der Initiative „Gen Z regelt“ stellt sich gegen diese Demo.",
-      "KI-Agenten übernehmen Aufgaben in der Wirtschaft des Jahres 2026.",
-      "Kriege erschüttern die Weltwirtschaft dieses Jahr.",
-      "Gewissheiten kippen im Jahr 2026 sehr schnell."
+      "Erika Gemeinhardt arbeitet seit über 25 Jahren auf Duisburger Wochenmärkten und beendet ihre Tätigkeit hinter der Fleischtheke.",
+      "Kanzler Merz steht im Jahr 2026 vor großen Herausforderungen, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt.",
+      "Die Koalition mit der SPD wird auch im Folgejahr weiterhin von Streitigkeiten geprägt sein.",
+      "Manuel Hagel plant die Entwicklung eigener Drohnentechnik für die Polizei in Baden-Württemberg, um von ausländischer Technik unabhängiger zu werden.",
+      "Die AfD überholt Merz' Partei und stellt erstmals einen Ministerpräsidenten."
     ],
-    "dropped": [],
-    "text": "Ein Bündnis linker Gruppen ruft zum Protest auf Silvester in Hamburg auf. Ein Teil der Initiative „Gen Z regelt“ stellt sich gegen diese Demo. KI-Agenten übernehmen Aufgaben in der Wirtschaft des Jahres 2026. Kriege erschüttern die Weltwirtschaft dieses Jahr. Gewissheiten kippen im Jahr 2026 sehr schnell."
+    "dropped": [
+      {
+        "sentence": "Donald Trump und seine Sicherheitsberater beraten über das weitere Vorgehen der USA im Iran, wobei auch neue Militärschläge im Raum stehen.",
+        "reason": "Name/Begriff nicht in den Quellen: Raum"
+      }
+    ],
+    "text": "Erika Gemeinhardt arbeitet seit über 25 Jahren auf Duisburger Wochenmärkten und beendet ihre Tätigkeit hinter der Fleischtheke. Kanzler Merz steht im Jahr 2026 vor großen Herausforderungen, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt. Die Koalition mit der SPD wird auch im Folgejahr weiterhin von Streitigkeiten geprägt sein. Manuel Hagel plant die Entwicklung eigener Drohnentechnik für die Polizei in Baden-Württemberg, um von ausländischer Technik unabhängiger zu werden. Die AfD überholt Merz' Partei und stellt erstmals einen Ministerpräsidenten."
   },
   "top": {
-    "id": "auto-www-ndr-de-nachrichten-hamburg-letzte-gen-z-regelt-demo-dies",
-    "title": "Letzte \"Gen-Z-regelt\"-Demo dieses Jahr an Silvester in Hamburg",
-    "category": "meldung",
-    "what": "Ein Bündnis aus verschiedenen linken Gruppen hat zum Protest aufgerufen. Ein Teil der Initiative \"Gen Z regelt\" stellt sich gegen die heutige Demo.",
+    "id": "auto-www1-wdr-de-nrw-ruhrgebiet-duisburg-wurst-erika-rente-kult-1",
+    "title": "Erika Gemeinhardt verabschiedet sich vom Wochenmarkt",
+    "category": "gesetz",
+    "what": "Über 25 Jahre hat Erika Gemeinhardt hinter der Fleischtheke auf Duisburger Märkten gearbeitet. Jetzt ist Schluss mit der Wurst.",
     "source": {
-      "label": "NDR Info",
-      "url": "https://www.ndr.de/nachrichten/hamburg/letzte-gen-z-regelt-demo-dieses-jahr-an-silvester-in-hamburg,genz-324.html",
+      "label": "WDR: Nachrichten",
+      "url": "https://www1.wdr.de/nrw/ruhrgebiet/duisburg/wurst-erika-rente-kult-100.html",
       "date": "2026-12-31"
     }
   },
   "items": [
+    {
+      "id": "auto-www1-wdr-de-nrw-ruhrgebiet-duisburg-wurst-erika-rente-kult-1",
+      "date": "2026-12-31",
+      "title": "Erika Gemeinhardt verabschiedet sich vom Wochenmarkt",
+      "summary": "Über 25 Jahre hat Erika Gemeinhardt hinter der Fleischtheke auf Duisburger Märkten gearbeitet. Jetzt ist Schluss mit der Wurst.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "WDR: Nachrichten",
+          "url": "https://www1.wdr.de/nrw/ruhrgebiet/duisburg/wurst-erika-rente-kult-100.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "wdr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "Über 25 Jahre hat Erika Gemeinhardt hinter der Fleischtheke auf Duisburger Märkten gearbeitet. Jetzt ist Schluss mit der Wurst.",
+      "firstSeenAt": "2026-12-31T08:07:38.816Z"
+    },
+    {
+      "id": "auto-www-dw-com-de-koalitionsstreit-wahlen-afd-2027-schicksalsjah",
+      "date": "2026-12-31",
+      "title": "Koalitionsstreit, Wahlen, AfD - 2027 Schicksalsjahr für Kanzler Merz?",
+      "summary": "2026 gilt als schwieriges Jahr für Kanzler Merz, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt. 2027 steht erneut eine Wahl an, die das politische Geschehen prägen wird. Die Koalition mit der SPD wird weiterhin von Streitigkeiten geprägt sein. Merz steht vor einem Jahr mit großen Herausforderungen.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "Deutsche Welle: Nachrichten",
+          "url": "https://www.dw.com/de/koalitionsstreit-wahlen-afd-2027-schicksalsjahr-für-kanzler-merz/a-80186909?maca=de-rss-de-all-1119-rdf",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "dw",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "2026 gilt als schwieriges Jahr für Kanzler Merz, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt. 2027 steht erneut eine Wahl an, die das politische Geschehen prägen wird. Die Koalition mit der SPD wird weiterhin von Streitigkeiten geprägt sein. Merz steht vor einem Jahr mit großen Herausforderungen.",
+      "firstSeenAt": "2026-12-31T08:07:38.816Z"
+    },
+    {
+      "id": "auto-www-zdfheute-de-politik-ausland-berichte-usa-trump-regierung",
+      "date": "2026-12-31",
+      "title": "Berichte: Trump-Regierung berät über Vorgehen in Iran",
+      "summary": "Donald Trump und seine Sicherheitsberater haben Berichten zufolge über das weitere Vorgehen der USA im Iran beraten. Dabei ging es offenbar auch um mögliche neue Militärschläge.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "ZDFheute: Politik",
+          "url": "https://www.zdfheute.de/politik/ausland/berichte-usa-trump-regierung-vorgehen-iran-100.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Donald Trump und seine Sicherheitsberater haben Berichten zufolge über das weitere Vorgehen der USA im Iran beraten. Dabei ging es offenbar auch um mögliche neue Militärschläge.",
+      "firstSeenAt": "2026-12-31T08:07:38.816Z"
+    },
+    {
+      "id": "auto-www-swr-de-swraktuell-baden-wuerttemberg-drohne-made-by-poli",
+      "date": "2026-12-31",
+      "title": "Polizei in Baden-Württemberg bekommt eigene Drohne",
+      "summary": "Innenminister Manuel Hagel (CDU) will die heimische Polizei von ausländischer Drohnentechnik unabhängiger machen. Nun soll die Entwicklung losgehen.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "SWR Aktuell",
+          "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/drohne-made-by-polizei-bw-100.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "swr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "regierung",
+      "what": "Innenminister Manuel Hagel (CDU) will die heimische Polizei von ausländischer Drohnentechnik unabhängiger machen. Nun soll die Entwicklung losgehen.",
+      "firstSeenAt": "2026-12-31T08:07:38.816Z"
+    },
     {
       "id": "auto-www-ndr-de-nachrichten-hamburg-letzte-gen-z-regelt-demo-dies",
       "date": "2026-12-31",

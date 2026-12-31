@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-30T23:02:11.518Z",
+    "updatedAt": "2026-12-31T08:07:38.719Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -157,16 +157,22 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-30T23:02:11.504Z",
+      "generatedAt": "2026-12-31T08:07:38.253Z",
+      "repairedAt": "2026-12-31T08:07:38.703Z",
       "sentences": [
-        "Ein Bündnis linker Gruppen ruft zum Protest auf Silvester in Hamburg auf.",
-        "Ein Teil der Initiative „Gen Z regelt“ stellt sich gegen diese Demo.",
-        "KI-Agenten übernehmen Aufgaben in der Wirtschaft des Jahres 2026.",
-        "Kriege erschüttern die Weltwirtschaft dieses Jahr.",
-        "Gewissheiten kippen im Jahr 2026 sehr schnell."
+        "Erika Gemeinhardt arbeitet seit über 25 Jahren auf Duisburger Wochenmärkten und beendet ihre Tätigkeit hinter der Fleischtheke.",
+        "Kanzler Merz steht im Jahr 2026 vor großen Herausforderungen, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt.",
+        "Die Koalition mit der SPD wird auch im Folgejahr weiterhin von Streitigkeiten geprägt sein.",
+        "Manuel Hagel plant die Entwicklung eigener Drohnentechnik für die Polizei in Baden-Württemberg, um von ausländischer Technik unabhängiger zu werden.",
+        "Die AfD überholt Merz' Partei und stellt erstmals einen Ministerpräsidenten."
       ],
-      "dropped": [],
-      "text": "Ein Bündnis linker Gruppen ruft zum Protest auf Silvester in Hamburg auf. Ein Teil der Initiative „Gen Z regelt“ stellt sich gegen diese Demo. KI-Agenten übernehmen Aufgaben in der Wirtschaft des Jahres 2026. Kriege erschüttern die Weltwirtschaft dieses Jahr. Gewissheiten kippen im Jahr 2026 sehr schnell."
+      "dropped": [
+        {
+          "sentence": "Donald Trump und seine Sicherheitsberater beraten über das weitere Vorgehen der USA im Iran, wobei auch neue Militärschläge im Raum stehen.",
+          "reason": "Name/Begriff nicht in den Quellen: Raum"
+        }
+      ],
+      "text": "Erika Gemeinhardt arbeitet seit über 25 Jahren auf Duisburger Wochenmärkten und beendet ihre Tätigkeit hinter der Fleischtheke. Kanzler Merz steht im Jahr 2026 vor großen Herausforderungen, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt. Die Koalition mit der SPD wird auch im Folgejahr weiterhin von Streitigkeiten geprägt sein. Manuel Hagel plant die Entwicklung eigener Drohnentechnik für die Polizei in Baden-Württemberg, um von ausländischer Technik unabhängiger zu werden. Die AfD überholt Merz' Partei und stellt erstmals einen Ministerpräsidenten."
     }
   }
 }
