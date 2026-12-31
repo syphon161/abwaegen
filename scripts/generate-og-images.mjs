@@ -79,8 +79,8 @@ function svgFor({ title, kicker, pathname }) {
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${esc(title)}">
   <defs>
     <style>
-      .serif { font-family: Georgia, "Times New Roman", serif; }
-      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: "Source Serif 4", serif; }
+      .sans { font-family: "IBM Plex Sans", sans-serif; }
     </style>
   </defs>
   <rect width="1200" height="630" fill="#F6F5F1"/>
@@ -141,7 +141,14 @@ for (const file of files) {
   const svg = svgFor({ title, kicker, pathname });
   const png = new Resvg(svg, {
     fitTo: { mode: 'width', value: 1200 },
-    font: { loadSystemFonts: true },
+    font: { loadSystemFonts: false, fontFiles: [
+      path.join('fonts', 'source-serif-4-regular.ttf'),
+      path.join('fonts', 'source-serif-4-bold.ttf'),
+      path.join('fonts', 'source-serif-4-semibold.ttf'),
+      path.join('fonts', 'ibm-plex-sans-regular.ttf'),
+      path.join('fonts', 'ibm-plex-sans-bold.ttf'),
+      path.join('fonts', 'ibm-plex-sans-semibold.ttf'),
+    ] },
   }).render().asPng();
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, slug + '.png'), png);
