@@ -175,6 +175,12 @@ const payload = parties.map((p) => {
           </div>
           <span class="badge compare-step-meta" id="compare-summary">: </span>
         </div>
+        <div class="compare-mobile-nav" id="compare-mobile-nav" hidden>
+          <button type="button" class="compare-mobile-prev" id="compare-mobile-prev" aria-label="Vorheriges Thema">&#8592;</button>
+          <span class="compare-mobile-title" id="compare-mobile-title"></span>
+          <span class="compare-mobile-count" id="compare-mobile-count"></span>
+          <button type="button" class="compare-mobile-next" id="compare-mobile-next" aria-label="Nächstes Thema">&#8594;</button>
+        </div>
         <div class="compare-results" id="compare-results"></div>
         <div class="compare-empty card" id="compare-empty">
           <p><strong>Wähle 2 bis 3 Parteien aus.</strong></p>
@@ -200,6 +206,7 @@ const payload = parties.map((p) => {
     const maxTopics = 5;
     let selectedParties = [];
     let selectedTopics = [];
+    let mobileTopicIndex = 0;
 
     function esc(s) {
       return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -297,9 +304,12 @@ const payload = parties.map((p) => {
         label: 'Kernposition',
         cells: cols.map((p) => {
           const t = get(p);
-          if (t.kernposition) return `<p class="compare-text">${esc(t.kernposition)}</p>`;
-          if (t.status === 'Nicht behandelt') return '<p class="compare-text muted">Nicht behandelt im extrahierten Programmtext.</p>';
-          return '<p class="compare-text muted">nicht belegt</p>';
+          let html = '';
+          if (t.kernposition) html = `<p class="compare-text">${esc(t.kernposition)}</p>`;
+          else if (t.status === 'Nicht behandelt') html = '<p class="compare-text muted">Nicht behandelt im extrahierten Programmtext.</p>';
+          else html = '<p class="compare-text muted">nicht belegt</p>';
+          if (t.sources && t.sources.length) html += `<div class="compare-cite" style="margin-top:6px;">${sourcesHtml(t.sources)}</div>`;
+          return html;
         }),
       });
 
@@ -307,8 +317,11 @@ const payload = parties.map((p) => {
         label: 'Lösungsvorschläge',
         cells: cols.map((p) => {
           const t = get(p);
-          if (!t.solutions.length) return '<p class="compare-text muted">nicht belegt</p>';
-          return `<ul class="compare-list">${t.solutions.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+          let html = '';
+          if (!t.solutions.length) html = '<p class="compare-text muted">nicht belegt</p>';
+          else html = `<ul class="compare-list">${t.solutions.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+          if (t.sources && t.sources.length) html += `<div class="compare-cite" style="margin-top:6px;">${sourcesHtml(t.sources)}</div>`;
+          return html;
         }),
       });
 
@@ -386,7 +399,43 @@ const payload = parties.map((p) => {
       empty.hidden = true;
       summary.textContent = `${selectedTopics.length} ${selectedTopics.length === 1 ? 'Thema' : 'Themen'} · ${cols.length} Parteien`;
       results.innerHTML = selectedTopics.map((id) => topicBlock(topicById[id], cols)).join('');
+      mobileTopicIndex = 0;
+      updateMobileNav();
     }
+
+    function updateMobileNav() {
+      const nav = document.getElementById('compare-mobile-nav');
+      const title = document.getElementById('compare-mobile-title');
+      const count = document.getElementById('compare-mobile-count');
+      const prev = document.getElementById('compare-mobile-prev');
+      const next = document.getElementById('compare-mobile-next');
+      if (!nav) return;
+      if (selectedTopics.length <= 1 || window.innerWidth > 800) {
+        nav.hidden = true;
+        // Show all topics on desktop
+        Array.from(results.querySelectorAll('.compare-topic-block')).forEach((b) => { b.style.display = ''; });
+        return;
+      }
+      nav.hidden = false;
+      const topic = topicById[selectedTopics[mobileTopicIndex]];
+      if (title) title.textContent = topic ? topic.label : '';
+      if (count) count.textContent = `${mobileTopicIndex + 1} / ${selectedTopics.length}`;
+      if (prev) prev.disabled = mobileTopicIndex === 0;
+      if (next) next.disabled = mobileTopicIndex === selectedTopics.length - 1;
+      // Show only current topic
+      Array.from(results.querySelectorAll('.compare-topic-block')).forEach((b, i) => {
+        b.style.display = i === mobileTopicIndex ? '' : 'none';
+      });
+    }
+
+    const mobilePrev = document.getElementById('compare-mobile-prev');
+    const mobileNext = document.getElementById('compare-mobile-next');
+    if (mobilePrev) mobilePrev.addEventListener('click', () => {
+      if (mobileTopicIndex > 0) { mobileTopicIndex--; updateMobileNav(); }
+    });
+    if (mobileNext) mobileNext.addEventListener('click', () => {
+      if (mobileTopicIndex < selectedTopics.length - 1) { mobileTopicIndex++; updateMobileNav(); }
+    });
 
     partyChips.forEach((btn) => btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-party');
@@ -411,6 +460,7 @@ const payload = parties.map((p) => {
     }
     syncTopOffset();
     window.addEventListener('resize', syncTopOffset);
+    window.addEventListener('resize', updateMobileNav);
 
     selectedParties = getPartiesFromUrl();
     selectedTopics = getTopicsFromUrl();
