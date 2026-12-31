@@ -337,7 +337,25 @@ const payload = parties.map((p) => {
 
       rows.push({ label: 'Quellen', cells: cols.map((p) => sourcesHtml(get(p).sources)) });
 
-      const table = `<div class="compare-wrap compare-desktop" tabindex="0" role="region" aria-label="Vergleich: ${esc(topic.label)}">
+      // Check if same optional content in all columns and show once above table
+      const optionalLabels = ['Machbarkeit', 'Kritik', 'Faktencheck'];
+      let optionalSummary = '';
+      for (const label of optionalLabels) {
+        const cells = cols.map((p) => get(p));
+        const texts = cells.map((c) => {
+          const t = c[label.toLowerCase().replace('ä', 'a').replace('ö', 'o').replace('ü', 'u') || {}];
+          if (label === 'Machbarkeit') return t.machbarkeit ? t.machbarkeit.text || '' : '';
+          if (label === 'Kritik') return t.kritik ? t.kritik.text || '' : '';
+          if (label === 'Faktencheck') return t.faktencheck ? t.faktencheck.text || '' : '';
+          return '';
+        });
+        if (texts.length > 0 && texts.every((t) => t === texts[0]) && texts[0]) {
+          optionalSummary += '<div class="compare-optional-summary"><strong>' + esc(label) + ':</strong> ' + esc(texts[0]) + '</div>';
+        }
+      }
+
+
+      const table = (optionalSummary ? `<div class="compare-optional-block">${optionalSummary}</div>` : "") + `<div class="compare-wrap compare-desktop" tabindex="0" role="region" aria-label="Vergleich: ${esc(topic.label)}">
         <table class="compare-table">
           <thead><tr><th scope="col" class="compare-rowhead">Merkmal</th>${cols.map((p) => `<th scope="col">${partyHead(p)}</th>`).join('')}</tr></thead>
           <tbody>${rows.map((r) => `<tr><th scope="row" class="compare-rowhead">${esc(r.label)}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>

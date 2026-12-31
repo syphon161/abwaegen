@@ -909,3 +909,20 @@ h1 em{
   font-size: 1.02rem;
   line-height: 1.75;
 }
+
+/* Optional summary block */
+.compare-optional-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.compare-optional-summary {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.compare-optional-summary strong {
+  font-weight: 600;
+}
