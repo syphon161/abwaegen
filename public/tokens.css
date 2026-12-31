@@ -683,7 +683,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .compare-table thead th.compare-rowhead{width:180px}
 .compare-rowhead{width:180px;min-width:160px;font-weight:600;color:var(--color-text);background:color-mix(in srgb,var(--color-bg-muted) 55%, var(--color-surface));hyphens:auto;overflow-wrap:break-word}
 .compare-table thead .compare-rowhead{z-index:3}
-.compare-colhead{display:flex;gap:10px;align-items:flex-start}
+.compare-colhead{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
 .compare-row-highlight td,.compare-row-highlight th{background:color-mix(in srgb,var(--color-primary-soft) 45%, var(--color-surface))}
 .finance-cell{min-width:260px}
 /* Finance block */
@@ -751,7 +751,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 @media (min-width: 801px){.compare-mobile-nav{display:none}}
 .compare-party-panel{border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface);box-shadow:var(--shadow-soft)}
 .compare-party-sticky{position:static;top:auto;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-surface);border-bottom:1px solid var(--color-border);border-radius:var(--radius-card) var(--radius-card) 0 0;box-shadow:0 1px 0 var(--color-border)}
-.compare-party-name{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.compare-party-name{display:flex;flex-direction:column;min-width:0;line-height:1.25;white-space:nowrap}
 .compare-party-rows{margin:0;padding:0 14px 6px;display:flex;flex-direction:column}
 .compare-field{min-width:0;padding:12px 0;border-bottom:1px solid var(--color-border)}
 .compare-field:last-child{border-bottom:0}
