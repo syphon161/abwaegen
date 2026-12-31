@@ -92,18 +92,29 @@ const fmtDate = (d) => d || '';
   </section>
 
   <script>
+    //<![CDATA[
     const search = document.getElementById('source-search');
     const cards = Array.from(document.querySelectorAll('.source-card'));
     const buttons = Array.from(document.querySelectorAll('[data-source-filter]'));
     const count = document.getElementById('source-count');
     let active = 'all';
+    // Group cards by type, show first 25 per group
+    const typeGroups = {};
+    cards.forEach(card => {
+      const type = card.getAttribute('data-type');
+      if (!typeGroups[type]) typeGroups[type] = [];
+      typeGroups[type].push(card);
+    });
     function apply() {
       const q = (search?.value || '').toLowerCase().trim();
       let n = 0;
       for (const card of cards) {
         const type = card.getAttribute('data-type') || '';
         const hay = card.getAttribute('data-search') || '';
-        const ok = (active === 'all' || type === active) && (!q || hay.includes(q));
+        // Show only if within first 25 of its group AND matches filter
+        const group = typeGroups[type] || [];
+        const inFirst25 = group.indexOf(card) < 25;
+        const ok = (active === 'all' || type === active) && (!q || hay.includes(q)) && inFirst25;
         card.hidden = !ok;
         if (ok) n++;
       }
@@ -117,5 +128,31 @@ const fmtDate = (d) => d || '';
       apply();
     }));
     search?.addEventListener('input', apply);
+    // Show show-more buttons after initial render
+    setTimeout(() => {
+      Object.values(typeGroups).forEach((group, groupIdx) => {
+        if (group.length > 25) {
+          const lastCard = group[24];
+          const parent = lastCard.parentNode;
+          if (parent && !lastCard.nextSibling) {
+            const showMore = document.createElement('button');
+            showMore.type = 'button';
+            showMore.className = 'source-show-more';
+            showMore.textContent = 'Mehr anzeigen (' + (group.length - 25) + ')';
+            showMore.dataset.group = groupIdx;
+            showMore.addEventListener('click', () => {
+              group.forEach((card, cardIdx) => {
+                if (cardIdx >= 25) {
+                  card.hidden = false;
+                }
+              });
+              showMore.style.display = 'none';
+            });
+            parent.appendChild(showMore);
+          }
+        }
+      });
+    }, 100);
+    //]]>
   </script>
 </Base>
