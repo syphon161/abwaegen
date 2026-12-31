@@ -170,7 +170,11 @@ export function composeBriefKeyPoints(items, { daySummary = null, max = 5 } = {}
 
   return top.map((entry) => {
     const aiSentence = sentenceForEntry.get(entry.id) || '';
-    const text = aiSentence || String(entry.title || '').replace(/\s+/g, ' ').trim();
+    // Nutze das 'what'-Feld als belegten Satz, wenn keine KI-Satz-Zuordnung
+    // vorhanden ist. Falls auch nicht, den Titel als Fallback nutzen.
+    const text = aiSentence
+      ? aiSentence
+      : String(entry.what || entry.summary || entry.title || '').replace(/\s+/g, ' ').trim();
     return {
       id: entry.id,
       text,

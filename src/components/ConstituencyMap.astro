@@ -1,5 +1,4 @@
 ---
-import TermHint from "./TermHint.astro";
 import { PARTY_COLORS, PARTY_OUTLINES, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
 
 interface Feature { nr: string; name: string; land: string; winner: string; zweitParty?: string; zweitPct?: number | null; cx?: number | null; cy?: number | null; d: string; }
@@ -132,11 +131,13 @@ const hintSourceDate = "abgerufen 2026-12-19";
         </svg>
       </div>
       <div class="map-legend" aria-label="Legende Wahlkreiskarte">
-        {legendItems.map((item) => (
-          <span class="legend-item" data-legend-mode="erst"><i class="dot" style={`background:${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}`}></i>{item.name === 'Kein Wahlkreismandat (Zweitstimmendeckung)' ? <TermHint term={item.name} label="Begriff erklären: Zweitstimmendeckung" text={hintText} sourceUrl={hintSourceUrl} sourceLabel={hintSourceLabel} sourceDate={hintSourceDate} /> : item.name}</span>
-        ))}
+        {legendItems.map((item) => {
+          const isNoMandat = item.name === 'Kein Wahlkreismandat (Zweitstimmendeckung)';
+          const hintSpan = isNoMandat ? ' <span class="legend-hint">(erkläre: Zweitstimmendeckung)</span>' : '';
+          return `<span class="legend-item" data-legend-mode="erst"><i class="dot" style="${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}"></i>${item.name}${hintSpan}</span>`;
+        })}
         {zweitLegend.map((item) => (
-          <span class="legend-item" data-legend-mode="zweit" hidden><i class="dot" style={`background:${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}`}></i>{item.name}</span>
+          <span class="legend-item" data-legend-mode="zweit" hidden><i class="dot" style="${item.color}${item.outline ? `;--party-outline:${item.outline}` : ''}"></i>${item.name}</span>
         ))}
       </div>
       <p class="small muted" style="margin-top:10px;">Kartenquelle: {mapSource}. <a class="inline" href={mapSourceUrl} target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a>. Ergebnisquelle: <a class="inline" href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceLabel}</a>{sourceDate ? ` (${sourceDate})` : ''}.</p>

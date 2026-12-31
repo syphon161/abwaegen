@@ -34,6 +34,12 @@
   --color-overlay:rgba(247,246,242,0.92);
   color-scheme:light;
 
+  /* --- Ergänzende Farben nach Design-Vorgabe --- */
+  --color-nachtblau:#0F5C5C; /* Hauptblau, z. B. für Links (decken --color-primary) */
+  --color-flaechen-ton-1:#FCFBF8; /* Flächenton 1 -- entspricht --color-surface */
+  --color-flaechen-ton-2:#F3F1EC; /* Flächenton 2 -- entspricht --color-surface-alt */
+  --color-warmes-weis:#F7F6F2; /* Warmes Weiß -- entspricht --color-bg */
+
   /* Kompatibilität zu bestehendem CSS */
   --paper:var(--color-bg);
   --paper-2:var(--color-bg-muted);
@@ -54,7 +60,7 @@
   --color-muted:var(--color-text-muted);
   --color-line:var(--color-border);
   --color-bg-soft:var(--color-bg-muted);
-  --color-primary-hover:color-mix(in srgb, var(--color-primary) 82%, #000);
+  --color-primary-hover:color-mix(in srgb, var(--color-primary) 82%, var(--color-text));
   --font-body:var(--font-sans);
   --shadow:var(--shadow-md);
   --shadow-soft:var(--shadow-sm);
@@ -70,6 +76,14 @@
   --leading-tight:1.08;
   --leading-snug:1.35;
   --leading-relaxed:1.75;
+
+  /* Schriftgrößen-Skala: sechs fest definierte Größen */
+  --font-size-1:.67rem; /* 12px - Caption, Kleintext */
+  --font-size-2:.75rem; /* 13px - Small text */
+  --font-size-3:.875rem; /* 14px - Body regular */
+  --font-size-4:1.125rem; /* 18px - Large, Überschriften */
+  --font-size-5:1.5rem; /* 24px - X-Large */
+  --font-size-6:2rem; /* 32px - XX-Large, starke Überschriften */
 
   /* Abstände */
   --space-1:4px;

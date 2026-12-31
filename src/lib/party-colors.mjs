@@ -44,9 +44,9 @@ const DEFINITIONS = [
   },
   {
     id: 'csu',
-    color: '#008AC5',
+    color: '#0055A4',
     aliases: ['CSU', 'Christlich-Soziale Union in Bayern'],
-    source: 'https://www.csu.de/ (Bayerisch-Blau, wenn CSU separat ausgewiesen wird)',
+    source: 'https://www.csu.de/ (Bayerisch-Blau, wenn CSU separat ausgewiesen wird; nun stärker abgehoben von AfD-Blau)',
   },
   {
     id: 'spd',

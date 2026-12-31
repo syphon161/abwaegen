@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 217,
-    "sourcedItems": 217,
+    "totalItems": 240,
+    "sourcedItems": 240,
     "brief": {
-      "total": 43,
-      "sourced": 43
+      "total": 66,
+      "sourced": 66
     },
     "arguments": {
       "total": 84,
@@ -19,7 +19,7 @@
   },
   "partyCount": 15,
   "programCount": 15,
-  "briefCount": 43,
+  "briefCount": 66,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -65,33 +65,33 @@
     }
   ],
   "briefSourceMix": {
-    "amtlich": 17,
+    "amtlich": 24,
     "partei": 0,
-    "sonstige": 26
+    "sonstige": 42
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 43,
-    "noFactionRefCount": 30,
-    "noFactionRefShare": 0.6977,
+    "totalBriefs": 66,
+    "noFactionRefCount": 48,
+    "noFactionRefShare": 0.7273,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
-        "count": 2,
-        "share": 0.0465
+        "count": 4,
+        "share": 0.0606
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
-        "count": 3,
-        "share": 0.0698
+        "count": 5,
+        "share": 0.0758
       },
       {
         "id": "gruene",
         "label": "Bündnis 90/Die Grünen",
-        "count": 0,
-        "share": 0
+        "count": 1,
+        "share": 0.0152
       },
       {
         "id": "fdp",
@@ -102,14 +102,14 @@
       {
         "id": "afd",
         "label": "AfD",
-        "count": 6,
-        "share": 0.1395
+        "count": 8,
+        "share": 0.1212
       },
       {
         "id": "linke",
         "label": "Die Linke",
         "count": 2,
-        "share": 0.0465
+        "share": 0.0303
       },
       {
         "id": "bsw",

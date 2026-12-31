@@ -31,14 +31,14 @@ const fallbackTops = []
   .concat(latestDayData?.top ? [latestDayData.top] : [])
   .concat(latestDay?.top ? [latestDay.top] : []);
 const topItems = (latestDayData?.items?.length
-  ? topEntries(latestDayData.items, 3)
-  : fallbackTops.slice(0, 3)
+  ? topEntries(latestDayData.items, 5)
+  : fallbackTops.slice(0, 5)
 ).map((it) => ({
   id: it.id,
   title: it.title,
   category: catLabel(it.category || latestDayData?.items?.find((x) => x.id === it.id)?.category),
   source: it.sources?.[0]?.label || it.source?.label || hostOf(it.sources?.[0]?.url || it.source?.url || it.url),
-})).slice(0, 3);
+})).slice(0, 5);
 
 // --- Mini-Vorschau Wahlen: nächste Landtagswahl je Bundesland ---
 const todayIso = new Date().toISOString().slice(0, 10);
@@ -99,37 +99,23 @@ const sampleContra = sampleArgument?.contra?.length || 0;
 const sampleTotal = Math.max(1, samplePro + sampleContra);
 const proShare = Math.round((samplePro / sampleTotal) * 100);
 
-// --- Kompakte Liste der übrigen Bereiche ---
-const moreAreas = [
-  { href: "/wahlkompass/", icon: "compass", name: "Wahlkompass", desc: "Eigene Positionen mit Parteien vergleichen." },
-  { href: "/swiper/", icon: "layers", name: "Swiper", desc: "Abstimmungen als Karten durchgehen." },
-  { href: "/politik-check/", icon: "clipboard-check", name: "Politik-Check", desc: "Schwerpunkte einordnen, Themen entdecken." },
-  { href: "/aussagen/", icon: "quote", name: "Aussagen", desc: "Behauptungen im Wortlaut, mit Kontext." },
-  { href: "/versprechen/", icon: "handshake", name: "Versprechen", desc: "Zusagen und ihr Status, mit Fundstelle." },
-  { href: "/umfragen/", icon: "chart-line", name: "Umfragen", desc: "Sonntagsfrage und Umfragen mit Quelle und Datum." },
-];
-
 const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
 const pad2 = (n) => String(n).padStart(2, "0");
 ---
 <Base title="Abwägen: Politik verstehen, selbst entscheiden" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Quellen und Datum bei jeder Aussage, ohne Wahlempfehlung." active="">
   <section class="lp-hero" aria-labelledby="home-title">
     <div class="lp-hero-copy">
-      <p class="lp-eyebrow"><span class="lp-tick" aria-hidden="true"></span>Unabhängig · Ohne Werbung · Ohne Tracking</p>
+      <p class="lp-eyebrow"><span class="lp-tick" aria-hidden="true"></span>Ohne Werbung, ohne Tracking, keine Wahlempfehlung</p>
       <h1 class="lp-title" id="home-title">
         <span>Politik verstehen.</span>
         <span class="lp-title-accent">Selbst entscheiden.</span>
       </h1>
-      <p class="lp-dek">Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Jede Aussage mit Quelle und Datum, ohne Wahlempfehlung.</p>
+      <p class="lp-dek">Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Jede Aussage mit Quelle und Datum.</p>
       <div class="lp-actions">
         <a class="action-main lp-btn" href="/brief/">Heute im Brief lesen <Icon name="arrow-right" size={18} /></a>
         <a class="lp-textlink" href="/wahlkompass/">Wahlkompass starten <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
       </div>
-      <ul class="lp-points">
-        <li><Icon name="check" size={15} class="lp-point-icon" />Quellen und Datum bei jeder Aussage</li>
-        <li><Icon name="check" size={15} class="lp-point-icon" />Antworten bleiben im Browser</li>
-        <li><Icon name="check" size={15} class="lp-point-icon" />Lücken werden markiert, nicht versteckt</li>
-      </ul>
+      <p class="lp-calm-line">Unabhängige politische Orientierung ohne Werbung und Tracking</p>
     </div>
 
     <aside class="lp-brief" aria-labelledby="brief-title">
@@ -141,23 +127,14 @@ const pad2 = (n) => String(n).padStart(2, "0");
         </p>
       </div>
       {topItems.length ? (
-        <ol class="lp-stories">
+        <div class="lp-brief-sentences">
           {topItems.map((it, i) => (
-            <li>
-              <a class="lp-story" href={`/brief/${latestDay.date}/#${it.id}`}>
-                <span class="lp-story-no" aria-hidden="true">{pad2(i + 1)}</span>
-                <span class="lp-story-body">
-                  <span class="lp-story-title">{it.title}</span>
-                  <span class="lp-story-meta">
-                    <span class="lp-story-cat">{it.category}</span>
-                    {it.source ? <span class="lp-story-src">{it.source}</span> : null}
-                  </span>
-                </span>
-                <Icon name="arrow-right" size={16} class="lp-story-arrow" />
-              </a>
-            </li>
+            <div class="lp-brief-sentence">
+              <span class="lp-brief-sentence-text">{it.title}</span>
+              {it.source && <span class="lp-brief-sentence-src">· {it.source}</span>}
+            </div>
           ))}
-        </ol>
+        </div>
       ) : (
         <p class="lp-brief-empty">Keine Angabe: für heute liegt noch kein Brief vor.</p>
       )}
@@ -252,29 +229,13 @@ const pad2 = (n) => String(n).padStart(2, "0");
       </div>
     </div>
 
-    <h3 class="lp-subhead">Außerdem</h3>
-    <ul class="lp-more">
-      {moreAreas.map((a, i) => (
-        <li>
-          <a class="lp-more-row" href={a.href}>
-            <span class="lp-more-no" aria-hidden="true">{pad2(i + 1)}</span>
-            <Icon name={a.icon} size={18} class="lp-more-icon" />
-            <span class="lp-more-text">
-              <span class="lp-more-name">{a.name}</span>
-              <span class="lp-more-desc">{a.desc}</span>
-            </span>
-            <Icon name="chevron-right" size={16} class="lp-more-arrow" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+      </section>
 
   <section class="lp-neutral" aria-labelledby="neutralitaet-title">
     <div class="lp-neutral-copy">
       <p class="lp-tag">Neutralität</p>
       <h2 class="lp-neutral-title" id="neutralitaet-title">Neutralität, die man prüfen kann.</h2>
-      <p>Abwägen zeigt offen, wie Quellen ausgewählt werden, wo Lücken sind und was korrigiert wurde. Keine Werbung, kein Tracking, keine Wahlempfehlung.</p>
+      <p>Abwägen zeigt offen, wie Quellen ausgewählt werden, wo Lücken sind und was korrigiert wurde. Ohne Werbung, ohne Tracking, keine Wahlempfehlung.</p>
       <a class="lp-textlink" href="/neutralitaet/">Zum Prüfstand <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
     </div>
     <div>
@@ -360,14 +321,15 @@ const pad2 = (n) => String(n).padStart(2, "0");
   .lp-textlink:hover,.lp-textlink:focus-visible{text-decoration:underline;text-underline-offset:4px}
   .lp-arrow{transition:transform .16s ease}
   .lp-textlink:hover .lp-arrow,.lp-textlink:focus-visible .lp-arrow{transform:translateX(4px)}
-  .lp-points{list-style:none;margin:30px 0 0;padding:20px 0 0;border-top:1px solid var(--color-border);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .lp-points li{display:flex;gap:9px;align-items:flex-start;font-size:.85rem;line-height:1.5;color:var(--color-text-muted)}
-  .lp-point-icon{color:var(--color-primary);flex:none;margin-top:3px}
+  .lp-calm-line{margin:20px 0;font-size:.95rem;color:var(--color-text-muted);line-height:1.6}
+.lp-brief-sentences{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.lp-brief-sentence{display:flex;align-items:center;gap:4px;font-size:.9rem;color:var(--color-text)}
+.lp-brief-sentence .lp-brief-sentence-src{color:var(--color-text-muted);font-size:.8rem}
 
   /* Brief-Panel */
   .lp-brief{min-width:0;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);box-shadow:var(--shadow-sm);padding:26px 28px 22px}
   .lp-brief-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--color-text)}
-  .lp-brief-title{margin:0;font-family:var(--font-serif);font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+  .lp-brief-title{margin:0;font-family:var(--font-serif);font-size:1rem;font-weight:600;letter-spacing:-.01em}
   .lp-brief-date{margin:0;font-size:.82rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
   .lp-brief-date time{color:var(--color-text);font-weight:700}
   .lp-stories{list-style:none;margin:0;padding:0}
