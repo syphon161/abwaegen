@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T08:07:38.719Z",
+    "updatedAt": "2026-12-31T11:02:07.613Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -157,22 +157,22 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2026-12-31T08:07:38.253Z",
-      "repairedAt": "2026-12-31T08:07:38.703Z",
+      "generatedAt": "2026-12-31T11:02:07.127Z",
+      "repairedAt": "2026-12-31T11:02:07.601Z",
       "sentences": [
-        "Erika Gemeinhardt arbeitet seit über 25 Jahren auf Duisburger Wochenmärkten und beendet ihre Tätigkeit hinter der Fleischtheke.",
-        "Kanzler Merz steht im Jahr 2026 vor großen Herausforderungen, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt.",
-        "Die Koalition mit der SPD wird auch im Folgejahr weiterhin von Streitigkeiten geprägt sein.",
-        "Manuel Hagel plant die Entwicklung eigener Drohnentechnik für die Polizei in Baden-Württemberg, um von ausländischer Technik unabhängiger zu werden.",
-        "Die AfD überholt Merz' Partei und stellt erstmals einen Ministerpräsidenten."
+        "Die Bundesregierung setzt die EU-Vorgaben für Energieeffizienz mit einem neuen Gesetz um, um unnötige Auflagen zu beseitigen.",
+        "Die AfD überholt die Partei von Kanzler Merz, und Merz stellt erstmals einen Ministerpräsidenten.",
+        "Die Trump-Regierung berät über mögliche neue Militärschläge in Iran, nachdem Donald Trump und seine Sicherheitsberater gesprochen haben.",
+        "Das Gesundheitsministerium will das riskante Trinkverhalten verringern, da jeder dritte Erwachsene in Deutschland gesundheitliche Folgen fürchten muss.",
+        "Die Bundesregierung plant für das Jahr 2027 eine Wahl, die das politische Geschehen prägen wird."
       ],
       "dropped": [
         {
-          "sentence": "Donald Trump und seine Sicherheitsberater beraten über das weitere Vorgehen der USA im Iran, wobei auch neue Militärschläge im Raum stehen.",
-          "reason": "Name/Begriff nicht in den Quellen: Raum"
+          "sentence": "Der Bundestag hat die erste Stufe der Pflegereform beschlossen, die ab 2027 in Kraft tritt.",
+          "reason": "Name/Begriff nicht in den Quellen: Kraft"
         }
       ],
-      "text": "Erika Gemeinhardt arbeitet seit über 25 Jahren auf Duisburger Wochenmärkten und beendet ihre Tätigkeit hinter der Fleischtheke. Kanzler Merz steht im Jahr 2026 vor großen Herausforderungen, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt. Die Koalition mit der SPD wird auch im Folgejahr weiterhin von Streitigkeiten geprägt sein. Manuel Hagel plant die Entwicklung eigener Drohnentechnik für die Polizei in Baden-Württemberg, um von ausländischer Technik unabhängiger zu werden. Die AfD überholt Merz' Partei und stellt erstmals einen Ministerpräsidenten."
+      "text": "Die Bundesregierung setzt die EU-Vorgaben für Energieeffizienz mit einem neuen Gesetz um, um unnötige Auflagen zu beseitigen. Die AfD überholt die Partei von Kanzler Merz, und Merz stellt erstmals einen Ministerpräsidenten. Die Trump-Regierung berät über mögliche neue Militärschläge in Iran, nachdem Donald Trump und seine Sicherheitsberater gesprochen haben. Das Gesundheitsministerium will das riskante Trinkverhalten verringern, da jeder dritte Erwachsene in Deutschland gesundheitliche Folgen fürchten muss. Die Bundesregierung plant für das Jahr 2027 eine Wahl, die das politische Geschehen prägen wird."
     }
   }
 }
