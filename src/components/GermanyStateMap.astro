@@ -135,7 +135,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
   </div>
 </div>
 
-<script define:vars={{ states, partyOutlines: PARTY_OUTLINES, neutralColors: NEUTRAL_COLORS, fallbackColor: FALLBACK_PARTY_COLOR }}>
+<script define:vars={{ states, partyColors: PARTY_COLORS, partyOutlines: PARTY_OUTLINES, neutralColors: NEUTRAL_COLORS, fallbackColor: FALLBACK_PARTY_COLOR }}>
   (() => {
     const all = states || [];
     const bySlug = Object.fromEntries(all.map((s) => [s.slug, s]));
