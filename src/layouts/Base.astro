@@ -7,6 +7,7 @@ import BalanceMark from "../components/BalanceMark.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState, normalizeLocalePath } from "../lib/locale-routes.mjs";
 import i18nStatus from "../data/i18n-status.json";
+import briefIndex from "../../data/brief/index.json";
 
 interface Props {
   title: string;
@@ -337,6 +338,21 @@ const footerColumns = [
   },
 ];
 const footerYear = new Date().getFullYear();
+// Echter Datenstand für den Footer: der jüngste Brief-Tag (täglich gepflegt).
+// Fehlt der Index, wird nichts erfunden; die Zeile entfällt dann.
+const footerDataIso = String(briefIndex?.meta?.latest || briefIndex?.days?.[0]?.date || "").trim();
+const footerDataDate = /^\d{4}-\d{2}-\d{2}$/.test(footerDataIso)
+  ? new Date(`${footerDataIso}T12:00:00`).toLocaleDateString(lang === "de" ? "de-DE" : lang, { day: "2-digit", month: "2-digit", year: "numeric" })
+  : "";
+const footerDataLabel = lang === "de"
+  ? "Datenstand"
+  : lang === "fr" ? "Données au"
+  : lang === "tr" ? "Veri durumu"
+  : lang === "es" ? "Datos al"
+  : lang === "it" ? "Dati al"
+  : lang === "pt" ? "Dados de"
+  : lang === "pl" ? "Stan danych"
+  : "Data as of";
 
 const pageUrl = canonical || Astro.url.pathname;
 const current = normalizeLocalePath(pageUrl.split(/[?#]/)[0]);
@@ -709,8 +725,12 @@ const structuredData = {
       <div class="footer-brand">
         <BrandLockup href={t.home} label={brandLabel[lang]} variant="footer" lazy />
         <p class="footer-mission">{t.footer.mission}</p>
-        <p class="footer-tagline">{t.tagline}</p>
-        <p class="footer-status"><span class="footer-status-dot" aria-hidden="true"></span>{t.status}</p>
+        {footerDataDate && (
+          <p class="footer-data">
+            <span class="footer-data-label">{footerDataLabel}:</span>
+            <time datetime={footerDataIso}>{footerDataDate}</time>
+          </p>
+        )}
       </div>
       <nav class="footer-cols" aria-label={t.info}>
         {footerColumns.map((column) => (

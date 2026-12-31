@@ -88,6 +88,10 @@ import {
 
   isProgramListingTitle,
 
+  politicalWeight,
+
+  matchSummarySentenceEntry,
+
 } from '../src/lib/brief-core.mjs';
 
 import {
@@ -121,6 +125,8 @@ import {
   groupBriefUpdates,
 
   briefDayLabel,
+
+  composeBriefKeyPoints,
 
 } from '../src/lib/brief-view.mjs';
 
@@ -1207,6 +1213,63 @@ eq('groupBriefUpdates: drei Einträge heute', groups[0].entries.length, 3);
 eq('groupBriefUpdates: Zeiten innerhalb eines Tages aufsteigend', groups[0].entries.map((e) => e.time).join(','), '12:02,15:02,18:02');
 ok('groupBriefUpdates: letzter Lauf als latest markiert', groups[0].entries.some((e) => e.latest && e.time === '18:02'));
 eq('groupBriefUpdates: gestrige Gruppe', groups[1].label, 'Gestern');
+
+// --- Politische Tragweite: Krieg/Außenpolitik vor Routinegesetzen -----------
+
+const kriegsMeldung = {
+  id: 'krieg',
+  title: 'Liveblog zu US-Angriff: Bundesregierung nennt Angriff nicht mit dem Völkerrecht vereinbar',
+  summary: 'Die Bundesregierung stellt die völkerrechtliche Legitimität des US-Angriffs auf Kuba infrage.',
+  category: 'regierung',
+  tags: ['ndr'],
+  date: '2026-12-30',
+  sources: [{ label: 'NDR', url: 'https://example.org/krieg', date: '2026-12-30' }],
+};
+const routineGesetz = {
+  id: 'gesetz',
+  title: 'Umsetzung der EU-Entwaldungsverordnung',
+  summary: 'Die nationale Umsetzung der Verordnung ist in Kraft getreten.',
+  category: 'gesetz',
+  tags: ['Bundesregierung'],
+  date: '2026-12-30',
+  sources: [{ label: 'BReg', url: 'https://example.org/gesetz', date: '2026-12-30' }],
+};
+
+ok('politicalWeight: Kriegs- und Außenpolitik trägt hohe Zusatzpunkte', politicalWeight(kriegsMeldung) >= 28);
+ok('politicalWeight: reine Gesetzesmeldung ohne Konflikt hat keinen Kriegsbonus', politicalWeight(routineGesetz) < 10);
+ok('relevanceScore: Krieg/Außenpolitik schlägt Routinegesetz', relevanceScore(kriegsMeldung) > relevanceScore(routineGesetz));
+
+const gewichteteSpitze = topEntries([routineGesetz, kriegsMeldung], 2);
+eq('topEntries: Kriegs-/Außenpolitik-Meldung ist Top-Meldung', gewichteteSpitze[0].id, 'krieg');
+
+// --- Satz-zu-Meldung-Abgleich für "Das Wichtigste" -------------------------
+
+const zuordnung = matchSummarySentenceEntry(
+  'Die Bundesregierung hält den US-Angriff auf Kuba für nicht mit dem Völkerrecht vereinbar.',
+  [routineGesetz, kriegsMeldung]
+);
+ok('matchSummarySentenceEntry: findet die passende Meldung', zuordnung && zuordnung.entry.id === 'krieg');
+
+const keyPointItems = [
+  kriegsMeldung,
+  routineGesetz,
+  { id: 'rente', title: 'Private Altersvorsorge wird attraktiver', summary: 'Die Reform löst die Riester-Rente ab.', category: 'gesetz', tags: ['Bundesregierung'], date: '2026-12-30', sources: [{ label: 'BReg', url: 'https://example.org/rente', date: '2026-12-30' }] },
+];
+const keyPointSummary = {
+  ai: true,
+  sentences: [
+    'Die Bundesregierung hält den US-Angriff auf Kuba für nicht mit dem Völkerrecht vereinbar.',
+    'Die EU-Entwaldungsverordnung ist in Kraft.',
+    'Die private Altersvorsorge wird reformiert.',
+  ],
+};
+const keyPoints = composeBriefKeyPoints(keyPointItems, { daySummary: keyPointSummary });
+ok('composeBriefKeyPoints: 3 bis 5 Punkte', keyPoints.length >= 3 && keyPoints.length <= 5);
+ok('composeBriefKeyPoints: jeder Punkt verlinkt auf eine Meldung', keyPoints.every((p) => /^\/brief\/\d{4}-\d{2}-\d{2}\//.test(p.href)));
+eq('composeBriefKeyPoints: wichtigster Punkt zuerst', keyPoints[0].id, 'krieg');
+
+const keyPointsOhneAi = composeBriefKeyPoints(keyPointItems, { daySummary: null });
+ok('composeBriefKeyPoints: ohne KI werden Titel zu verlinkten Punkten', keyPointsOhneAi.length >= 3 && keyPointsOhneAi.every((p) => p.text && p.href));
 
 if (failed) {
 

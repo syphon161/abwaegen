@@ -304,7 +304,7 @@ h1 em{
 .nav-caret{margin-left:2px;opacity:.7;transition:transform .16s ease}
 .nav-menu-btn[aria-expanded="true"] .nav-caret{transform:rotate(180deg)}
 
-/* Zwei kompakte Aufklappfelder direkt unter ihren Kn├Âpfen */
+/* Zwei kompakte Aufklappfelder direkt unter ihren Knöpfen */
 .nav-dropdown{position:relative;display:inline-flex;min-width:max-content;flex:0 0 auto}
 .nav-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:1300;width:min(360px, calc(100vw - 32px));max-height:min(70vh, 560px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--color-border);border-radius:16px;background:var(--color-surface);box-shadow:var(--shadow-md, 0 8px 24px rgba(20,23,31,.14))}
 .nav-panel[hidden]{display:none !important}
@@ -394,7 +394,7 @@ h1 em{
   .nav-pill{padding:8px 9px;gap:6px;font-size:.84rem}
   .nav-pill .nav-icon{display:none}
 }
-/* Kopf auf Mobil: Logo und Werkzeuge in einer Zeile; Men├╝ ├Âffnet vollfl├ñchig */
+/* Kopf auf Mobil: Logo und Werkzeuge in einer Zeile; Menü öffnet vollflächig */
 @media (max-width: 900px){
   .masthead{grid-template-columns:minmax(0,1fr) auto !important}
   .mobile-tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -486,7 +486,7 @@ h1 em{
 .switch{position:relative;display:inline-flex;flex:0 0 auto;width:48px;height:28px;box-sizing:border-box;margin-top:0}
 .switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;cursor:pointer;z-index:3;pointer-events:auto !important;appearance:none;-webkit-appearance:none}
 .switch-ui{position:absolute;inset:0;box-sizing:border-box;border-radius:999px;background:color-mix(in srgb, var(--color-text-muted) 22%, var(--color-bg-subtle));border:1px solid var(--color-border);transition:background-color .18s ease,border-color .18s ease;pointer-events:none}
-/* left:2px ab Padding-Box + 1px Border = exakt 3px Abstand zur Track-Au├ƒenkante */
+/* left:2px ab Padding-Box + 1px Border = exakt 3px Abstand zur Track-Außenkante */
 .switch-ui::after{content:"";position:absolute;top:50%;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transform:translateY(-50%);transition:transform .18s ease,background-color .18s ease}
 .switch input:checked + .switch-ui{background:var(--color-primary);border-color:var(--color-primary)}
 .switch input:checked + .switch-ui::after{transform:translate(20px,-50%);background:#fff}
@@ -604,7 +604,7 @@ img,svg{border-radius:0}
 .compass-result-details{margin-top:10px}
 .compass-result-body{margin-top:10px}
 
-/* Wahlen/aenderungen utility replacements */
+/* Wahlen/Änderungen utility replacements */
 .map-toolbar-label{font-weight:600}
 .map-select{max-width:320px;min-height:44px}
 .map-source-note{margin-top:10px}
@@ -692,7 +692,7 @@ img,svg{border-radius:0}
 .const-map .map-state{stroke:var(--color-bg);stroke-width:.45;cursor:pointer;transition:opacity .12s ease,stroke-width .12s ease}
 .const-map .map-state:hover,.const-map .map-state:focus-visible{opacity:.88;stroke:var(--color-ink,#14171F);stroke-width:1.2;outline:none}
 .const-map .map-state.is-active{opacity:1;stroke:var(--color-ink,#14171F);stroke-width:1.8;filter:drop-shadow(0 1px 2px rgba(20,23,31,.35));paint-order:stroke fill}
-/* Feine Kontur f├╝r sehr dunkle/sehr helle Parteifarben (Schwarz und Gelb eingeschlossen) */
+/* Feine Kontur für sehr dunkle/sehr helle Parteifarben (Schwarz und Gelb eingeschlossen) */
 .map-state.is-outlined:not(:hover):not(:focus-visible):not(.is-active){stroke:var(--color-border-strong);stroke-width:1}
 @media (max-width: 700px){
   .zoom-controls{margin-left:0;width:100%}
@@ -700,7 +700,7 @@ img,svg{border-radius:0}
   .wk-map-svg{height:min(58vh,560px)}
 }
 
-/* === Karten-Polish: gemeinsame Optik fuer Bundeslaender- und Wahlkreiskarte === */
+/* === Karten-Polish: gemeinsame Optik für Bundesländer- und Wahlkreiskarte === */
 .map-field{display:flex;flex-direction:column;gap:6px;min-width:190px;max-width:320px;flex:0 1 260px}
 .map-field .map-toolbar-label{margin:0}
 .map-field .map-select{width:100%;max-width:none;min-width:0;flex:0 0 auto}
@@ -821,7 +821,7 @@ img,svg{border-radius:0}
 @media (max-width: 720px){.results-filter{min-width:0;flex:1 1 160px}.results-count{width:100%;margin-left:0}}
 
 
-/* --- Parteien-├£bersicht --- */
+/* --- Parteien-Übersicht --- */
 .party-hero{padding-top:44px !important;padding-bottom:26px !important}
 .party-hero-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px}
 .party-hero-title{margin:0;font-size:clamp(2rem,3.8vw,3rem);line-height:1.1}
@@ -857,7 +857,7 @@ img,svg{border-radius:0}
 .party-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;min-width:0}
 .party-card-top > .party-logo{flex-shrink:1;min-width:0}
 /* Logo-Kachel: bewusst immer hell, damit auch Logos mit dunkler Schrift
-   in allen Themes lesbar bleiben. H├Âhe fest, Breite folgt dem Logo-Seitenverh├ñltnis. */
+   in allen Themes lesbar bleiben. Höhe fest, Breite folgt dem Logo-Seitenverhältnis. */
 .party-logo{--logo-height:56px;--logo-pad:8px;--logo-max:160px;height:var(--logo-height);min-width:var(--logo-height);max-width:var(--logo-max);border-radius:14px;border:1px solid rgba(20,23,31,.18);background:#FCFCFA;box-shadow:0 1px 2px rgba(20,23,31,.10);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;padding:var(--logo-pad);box-sizing:border-box}
 .party-logo--sm{--logo-height:40px;--logo-pad:6px;--logo-max:96px;border-radius:10px}
 .party-logo--lg{--logo-height:72px;--logo-pad:10px;--logo-max:216px;border-radius:16px}
@@ -1256,7 +1256,7 @@ html,body{overflow-x:clip}
 .sw-inline-src{display:block;margin-top:8px}
 .sw-inline-src[hidden]{display:none !important}
 
-/* Aufl├Âsung */
+/* Auflösung */
 .sw-reveal{margin-top:18px;padding-top:16px;border-top:1px solid var(--color-border)}
 .sw-reveal[hidden]{display:none !important}
 .sw-reveal-show{animation:swReveal .28s ease-out}
@@ -1450,38 +1450,23 @@ html.dark .footer-mark{opacity:.055}
   line-height:1.4;
   text-wrap:balance;
 }
-.footer-tagline{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
+/* Echter, ruhiger Datenstand unter dem Marken-Satz. Kein Statuspunkt. */
+.footer-data{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px;
   margin:0;
   color:var(--color-text-muted);
-  font-size:.64rem;
-  font-weight:700;
-  letter-spacing:.14em;
+  font-size:.8rem;
   line-height:1.6;
-  text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
 }
-.footer-tagline::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--color-primary)}
-.footer-status{
-  display:flex;
-  align-items:flex-start;
-  gap:9px;
-  margin:4px 0 0;
+.footer-data-label{
   color:var(--color-text-muted);
-  font-size:.66rem;
-  letter-spacing:.06em;
-  line-height:1.7;
+  font-weight:500;
 }
-.footer-status-dot{
-  flex:0 0 auto;
-  width:7px;
-  height:7px;
-  margin-top:.42em;
-  border-radius:50%;
-  background:var(--color-ok);
-  box-shadow:0 0 0 3px color-mix(in srgb, var(--color-ok) 15%, transparent);
-}
+.footer-data time{color:var(--color-text-soft);font-weight:600}
 .footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px, 2.6vw, 32px);align-items:start}
 .footer-col{min-width:0;margin:0;padding:0;border:0}
 .footer-head{
@@ -1492,9 +1477,9 @@ html.dark .footer-mark{opacity:.055}
   gap:12px;
   width:100%;
   margin:0;
-  padding:0 0 10px;
+  padding:0;
   color:var(--color-text);
-  font-size:.66rem;
+  font-size:.68rem;
   font-weight:700;
   letter-spacing:.16em;
   line-height:1.4;
@@ -1505,12 +1490,11 @@ html.dark .footer-mark{opacity:.055}
 .footer-head::-webkit-details-marker{display:none}
 .footer-head::marker{content:""}
 .footer-head-label{position:relative;padding-bottom:0}
-.footer-head::after{content:"";position:absolute;left:0;bottom:0;width:20px;height:1px;background:var(--color-primary);opacity:.45}
 .footer-head-chevron{flex:0 0 auto;color:var(--color-text-muted);opacity:.75;transition:transform .2s ease, opacity .16s ease}
 .footer-col[open] .footer-head-chevron{transform:rotate(180deg)}
 .footer-head:hover .footer-head-chevron,.footer-head:focus-visible .footer-head-chevron{opacity:1;color:var(--color-text)}
 .footer-head:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px;border-radius:4px}
-.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding-top:10px}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding-top:12px}
 .footer-col a{
   display:inline-flex;
   align-items:center;
@@ -1539,6 +1523,17 @@ html.dark .footer-mark{opacity:.055}
 }
 .footer-copyright{margin:0;color:var(--color-text-muted);font-size:.72rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .footer-signoff{margin:0;color:var(--color-text-muted);font-family:var(--font-serif);font-style:italic;font-size:.95rem;line-height:1.5}
+/* Das alte Basis-CSS erzeugt ein generisches Plus/Minus-Pseudoelement an
+   allen details-Zusammenfassungen. Im Footer übernimmt der Chevron diese
+   Funktion mobil; auf dem Desktop entfällt sie ganz. */
+details.footer-col > .footer-head::after{content:none !important}
+/* Desktop: keine Klapp-Pfeile und keine Akkordeon-Logik, die Spalten sind
+   ruhige, dauerhaft sichtbare Linklisten. */
+@media (min-width:901px){
+  .footer-head{cursor:default}
+  .footer-head-chevron{display:none}
+  .footer-col .footer-links{display:flex !important}
+}
 @media (max-width:1100px){
   .footer-top{grid-template-columns:1fr;gap:32px}
   .footer-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 28px}
@@ -1562,24 +1557,24 @@ html.dark .footer-mark{opacity:.055}
 }
 
 /* === Mobile Feinschliff: Touch, Safe Areas, Lesbarkeit ===
-   Erg├ñnzt die bestehenden Breakpoints, ohne das Desktop-Layout zu ver├ñndern. */
+   Ergänzt die bestehenden Breakpoints, ohne das Desktop-Layout zu verändern. */
 html{
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
 }
-/* Dynamische Viewport-H├Âhe: Browserleisten ein-/ausblenden nicht mit 100vh kollidieren */
+/* Dynamische Viewport-Höhe: Browserleisten ein-/ausblenden nicht mit 100vh kollidieren */
 .term-hint-pop{max-height:calc(100dvh - 24px)}
 .map-panel{max-height:calc(100dvh - 100px)}
-/* Pr├ñzise Taps ohne 300ms-Verz├Âgerung und ohne Doppeltipp-Zoom (Pinch bleibt) */
+/* Präzise Taps ohne 300ms-Verzögerung und ohne Doppeltipp-Zoom (Pinch bleibt) */
 a,button,summary,label,[role="button"]{touch-action:manipulation}
-/* Offene Men├╝s/Dialoge scrollen nicht die Seite dahinter mit */
+/* Offene Menüs/Dialoge scrollen nicht die Seite dahinter mit */
 .primary-nav,.more-menu,.lang-menu,.search-results{overscroll-behavior:contain}
 
 /* Anchor offset for sticky header */
 html{scroll-padding-top:88px}
 
 @media (max-width:900px){
-  /* Anker-Spr├╝nge landen nicht unter dem klebenden Header */
+  /* Anker-Sprünge landen nicht unter dem klebenden Header */
   html{scroll-padding-top:84px}
 
   /* Safe Areas: Notch im Querformat, Home-Indikator unten */
@@ -1613,14 +1608,14 @@ html{scroll-padding-top:88px}
   .table-wrap,.compare-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
   .table-wrap th,.table-wrap td{padding:10px 12px}
 
-  /* Suchtreffer: kompakte Zeile statt gestapelter Spalte; Titel l├ñuft nicht aus dem Dialog */
+  /* Suchtreffer: kompakte Zeile statt gestapelter Spalte; Titel läuft nicht aus dem Dialog */
   .search-link{flex-direction:row;align-items:center;width:100%}
   .search-item-main{min-width:0}
   .search-item-title,.search-item-desc{max-width:100%}
 }
 
 @media (max-width:560px){
-  /* Suche bildschirmf├╝llend statt schwebender Kasten */
+  /* Suche bildschirmfüllend statt schwebender Kasten */
   .search-dialog{
     width:100%;max-width:none;
     height:100dvh;max-height:100dvh;
@@ -1678,8 +1673,8 @@ html{scroll-padding-top:88px}
   .footer-cite{display:inline-flex;align-items:center;min-height:44px}
 }
 
-/* === Mobile Feinschliff Runde 2: Gef├╝hl wie eine App === */
-/* Sanftes Scrollen zu Ankern und weicher Seitenwechsel ÔÇô nur ohne reduzierte Bewegung */
+/* === Mobile Feinschliff Runde 2: Gefühl wie eine App === */
+/* Sanftes Scrollen zu Ankern und weicher Seitenwechsel, nur ohne reduzierte Bewegung */
 @media (prefers-reduced-motion: no-preference){
   html{scroll-behavior:smooth}
   @view-transition{navigation:auto}
@@ -1687,9 +1682,9 @@ html{scroll-padding-top:88px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
 }
-/* ├£berschriften gleichm├ñ├ƒiger umbrechen */
+/* Überschriften gleichmäßiger umbrechen */
 h1,h2,.hero-title{text-wrap:balance}
-/* Touch: sofortige Press-R├╝ckmeldung statt ÔÇ×h├ñngender" Hover-Effekte */
+/* Touch: sofortige Press-Rückmeldung statt „hängender" Hover-Effekte */
 @media (hover:none){
   a,button,summary,[role="button"]{-webkit-tap-highlight-color:transparent}
   a:active,button:active,summary:active,[role="button"]:active{opacity:.62}
@@ -1699,11 +1694,11 @@ h1,h2,.hero-title{text-wrap:balance}
 
 /* === Mobile Feinschliff Runde 3: Scroll-Performance und App-Gesten === */
 @media (max-width:900px){
-  /* Backdrop-Blur kostet beim Scrollen auf Mittelklasse-Ger├ñten sp├╝rbar FPS.
-     Fast deckende Fl├ñche sieht praktisch identisch aus ÔÇô ohne Blur. */
+  /* Backdrop-Blur kostet beim Scrollen auf Mittelklasse-Geräten spürbar FPS.
+     Fast deckende Fläche sieht praktisch identisch aus, ohne Blur. */
   .site-top{background:color-mix(in srgb,var(--color-bg) 94%, transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
   .mobile-tabbar{background:color-mix(in srgb,var(--color-bg) 96%, transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
-  /* Ziehbereich des Mehr-Sheets: vertikale Geste geh├Ârt uns */
+  /* Ziehbereich des Mehr-Sheets: vertikale Geste gehört uns */
   .more-menu-head{touch-action:none}
 }
 @media (prefers-reduced-transparency: reduce){

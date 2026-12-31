@@ -789,6 +789,47 @@ export function topEntries(entries, n = 3) {
   return out;
 }
 
+// Inhaltswörter eines Satzes für den Abgleich mit seiner Meldung: normalisiert,
+// gestemmt und ohne Funktionswörter.
+function summaryContentWords(text) {
+  const set = new Set();
+  for (const m of String(text || '').matchAll(/[\p{L}\p{N}]+/gu)) {
+    const word = normalizeWord(m[0]);
+    if (!word || word.length < 4) continue;
+    if (NAME_STOPWORDS.has(word)) continue;
+    set.add(germanStem(word));
+  }
+  return set;
+}
+
+// Ordnet einen Zusammenfassungssatz der wahrscheinlichsten Meldung zu.
+// Genutzt, damit jeder Punkt in "Das Wichtigste" auf seine Meldung verlinkt.
+// Die Überlappung läuft über gestemmte Inhaltswörter aus Titel und Kurzfassung.
+// Rückgabe: { entry, ratio, titleHits, score } oder null unter der Schwelle.
+export function matchSummarySentenceEntry(sentence, entries, { minRatio = 0.45 } = {}) {
+  const sentenceWords = summaryContentWords(sentence);
+  const list = Array.isArray(entries) ? entries.filter(Boolean) : [];
+  if (!sentenceWords.size || !list.length) return null;
+  let best = null;
+  for (const entry of list) {
+    const titleWords = summaryContentWords(entry.title);
+    const bodyWords = summaryContentWords(`${entry.title || ''} ${entryText(entry)}`);
+    let hits = 0;
+    let titleHits = 0;
+    for (const word of sentenceWords) {
+      if (bodyWords.has(word)) hits += 1;
+      if (titleWords.has(word)) titleHits += 1;
+    }
+    const ratio = hits / sentenceWords.size;
+    // Titeltreffer geben einen kleinen Bonus, damit bei gleichem Anteil die
+    // Meldung mit dem passenden Titel gewinnt.
+    const score = ratio + Math.min(titleHits, 4) * 0.03;
+    if (!best || score > best.score) best = { entry, ratio, titleHits, score };
+  }
+  if (!best || best.ratio < minRatio) return null;
+  return best;
+}
+
 // Pro Tag höchstens maxPerDay Einträge (nach Relevanz), damit ein Tag die Auswahl nicht dominiert.
 export function limitEntriesPerDay(entries, maxPerDay = 8) {
   const counts = new Map();
@@ -1176,7 +1217,7 @@ const VOTE_STRONG_RE = /(?<![\p{L}])(?:abstimm[\p{L}]*|abgestimmt|namentlich[\p{
 // Gesetzliche Regelung; erkennt auch Komposita wie "Elektromobilitätsgesetz"
 // oder "Entwaldungsverordnung", aber nicht "hochgesetzt", "eingesetzten",
 // "gesetzlich", "Gesetzgeber" oder "Gesetzgebung".
-const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|verabschied[\p{L}]*)(?![\p{L}])/iu;
+const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|reform[\p{L}]*|verabschied[\p{L}]*(?!\s+sich\b))(?![\p{L}])/iu;
 
 // Regierungsbezug nur bei erkennbarer Regierungshandlung im selben Satz, nicht
 // bei bloßer Nennung von Regierung/Minister als Objekt der Kritik (z. B.
@@ -1473,15 +1514,50 @@ export function impactScore(entry = {}) {
   return Math.min(score, 40);
 }
 
-// Relevanz: Kategorie-Basis + Reichweite. Entscheidungen stehen damit vor
-// Kleinen Anfragen, breite Themen vor Einzelfällen.
+// Relevanz: Kategorie-Basis + Reichweite + politische Tragweite. Entscheidungen
+// stehen damit vor Kleinen Anfragen, breite Themen vor Einzelfällen, und
+// Krieg, Frieden und Außenpolitik stehen an der Spitze.
 const CATEGORY_BASE = { abstimmung: 100, gesetz: 90, regierung: 80, debatte: 60, meldung: 40, 'kleine-anfrage': 10, termine: 5 };
+
+// Politische Tragweite: Kriege, bewaffnete Konflikte und Außenpolitik betreffen
+// das Land insgesamt und stehen deshalb über Routine-Meldungen aus dem
+// Regierungsbetrieb. Die Muster sind eng gefasst, damit nicht jede beiläufige
+// Erwähnung von "Angriff" oder einem Land den Rang verändert.
+const HARD_CONFLICT_RE = /\b(?:krieg(?:s|e|en)?|militärschl[aä]g\w*|militäreinsatz|militärintervention|luftschlag|luftangriff|raketenangriff|bodenoffensive|invasion|besatzung|gefecht(?:e)?|kriegshandlung(?:en)?|waffenstillstand|friedensverhandlung(?:en)?|friedensgespräch(?:e)?|bündnisfall|verteidigungsfall|truppen|soldaten)\b/i;
+const ARMED_ATTACK_RE = /\b(?:angriff|angriffe|angriffen|angegriffen|rakete(?:n)?|bombe(?:n)?|beschuss|beschossen)\b/i;
+const FOREIGN_POLICY_RE = /\b(?:außenpolitik|außenminister(?:in)?|auswärtige[rs]?\s+(?:politik|amt|minister(?:in)?)|völkerrecht(?:lich)?|diplomatie|diplomatisch\w*|botschafter(?:in)?|sanktion(?:en)?|nato|vereinte[n]?\s+nationen|sicherheitsrat|uno|eu-gipfel|gipfeltreffen|staatsbesuch)\b/i;
+const FOREIGN_ACTOR_RE = /\b(?:usa|us|vereinigte[n]?\s+staaten|russland|ukraine|kuba|israel|iran|china|taiwan|nordkorea|südkorea|syrien|irak|afghanistan|pakistan|serbien|kosovo|bosnien|kroatien|belarus|moldau|georgien|armenien|aserbaidschan|türkei|ägypten|saudi-arabien|jemen|libyen|sudan|somalia|kongo|polen|frankreich|grossbritannien|großbritannien|italien|spanien|niederlande|belgien|ungarn|slowakei|tschechien|österreich|schweiz|schweden|norwegen|finnland|dänemark|griechenland|portugal|brasilien|argentinien|venezuela|kolumbien|mexiko|kanada|indien|japan|australien)\b/i;
+// Sicherheits- und Krisenkontext für Außenpolitik-Meldungen, die keine
+// ausdrückliche Angriffsformulierung im kurzen Text tragen.
+const FOREIGN_SECURITY_RE = /\b(?:militär|krieg|angriff|schlag|rakete|bombe|truppen|soldaten|sicherheitsberater|verteidigung|nuklear|atomwaffen|sanktion|diplomatie|außenpolitik|völkerrecht|konflikt|krise|einsatz|frieden|gipfel)\b/i;
+// Breite Wirkung von Gesetzen: große Vorhaben mit Millionen-, Flächen- oder
+// Alle-Bürger-Bezug. Fachbegriffe wie "Rente" zählen bereits über impactScore.
+const BROAD_LEGAL_IMPACT_RE = /\b(?:million(?:en)?|milliarde(?:n)?|bundesweit|deutschlandweit|flächendeckend|landesweit|hunderttausende?|millionenfach|alle\s+(?:bürger|verbraucher|rentner|patienten|familien|unternehmen|beschäftigten|mieter|autofahrer|steuerzahler))\b/i;
+
+// Zusatzpunkte für politische Tragweite. Wird in relevanceScore und damit in
+// allen Ranglisten (Startseite, Brief, Archiv) verwendet.
+export function politicalWeight(entry = {}, textArg = '', categoryArg = '') {
+  const text = textArg || `${entry.title || ''} ${entryText(entry)}`;
+  const category = categoryArg || effectiveCategory(entry);
+  let weight = 0;
+  // Höchste Stufe: direkte Kriegshandlung oder militärische Intervention.
+  if (HARD_CONFLICT_RE.test(text)) weight += 34;
+  // Bewaffneter Angriff im außen- oder sicherheitspolitischen Kontext.
+  if (ARMED_ATTACK_RE.test(text) && (FOREIGN_POLICY_RE.test(text) || FOREIGN_ACTOR_RE.test(text))) weight += 28;
+  // Außenpolitische oder völkerrechtliche Einordnung ohne aktiven Angriff.
+  else if (FOREIGN_POLICY_RE.test(text)) weight += 8;
+  // Ausländischer Akteur im Sicherheits- oder Krisenkontext.
+  else if (FOREIGN_ACTOR_RE.test(text) && FOREIGN_SECURITY_RE.test(text)) weight += 16;
+  // Gesetze und Beschlüsse mit nachweislich breiter Wirkung.
+  if ((category === 'gesetz' || category === 'abstimmung') && BROAD_LEGAL_IMPACT_RE.test(text)) weight += 6;
+  return weight;
+}
 
 export function relevanceScore(entry = {}) {
   const text = `${entry.title || ''} ${entryText(entry)}`;
   const category = effectiveCategory(entry);
   const nonPolitical = isClearlyNonPoliticalEntry(entry);
-  let score = (CATEGORY_BASE[category] ?? 40) + impactScore(entry);
+  let score = (CATEGORY_BASE[category] ?? 40) + impactScore(entry) + politicalWeight(entry, text, category);
   // Ausdrückliche Signale für Entscheidungen vor bloßen Meldungen. "Abstimmung"
   // zählt nur bei tatsächlicher Entscheidung mit politischem Kontext, nicht in
   // Anträgen, Wettbewerben oder Leserwahlen. Kleine Anfragen bleiben bewusst

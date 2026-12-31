@@ -1334,7 +1334,39 @@ if ('ontouchstart' in window) {
   const cols = Array.from(document.querySelectorAll('details.footer-col'));
   if (!cols.length) return;
   const mq = window.matchMedia('(max-width: 900px)');
-  const sync = () => { if (mq.matches) cols.forEach((d) => { d.open = false; }); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync, { once: true });
-  else sync();
+  const heads = cols.map((d) => d.querySelector('.footer-head')).filter(Boolean);
+
+  // Desktop: Spalten sind dauerhaft offen, die Überschrift ist kein
+  // Bedienelement. Mobil: klassisches Akkordeon, initial zugeklappt.
+  const apply = () => {
+    const mobile = mq.matches;
+    cols.forEach((d) => {
+      const head = d.querySelector('.footer-head');
+      if (mobile) {
+        d.open = false;
+        if (head) {
+          head.removeAttribute('tabindex');
+          head.setAttribute('aria-disabled', 'false');
+        }
+      } else {
+        d.open = true;
+        if (head) {
+          head.setAttribute('tabindex', '-1');
+          head.setAttribute('aria-disabled', 'true');
+        }
+      }
+    });
+  };
+
+  // Auf dem Desktop darf ein Klick das details-Element nicht zuklappen.
+  heads.forEach((head) => {
+    head.addEventListener('click', (event) => {
+      if (!mq.matches) event.preventDefault();
+    });
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
+  else apply();
+  if (typeof mq.addEventListener === 'function') mq.addEventListener('change', apply);
+  else if (typeof mq.addListener === 'function') mq.addListener(apply);
 })();

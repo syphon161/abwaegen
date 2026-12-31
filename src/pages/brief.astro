@@ -10,7 +10,7 @@ import {
   institutionGroup,
   selectBriefEntries,
   splitBriefLead,
-  composeBriefSummary,
+  composeBriefKeyPoints,
   sourceHost,
   briefDetailPath,
   briefTeaser,
@@ -55,8 +55,12 @@ const totalCount = selected.length;
 const updateHistory = briefUpdateHistory(indexMeta, { limit: 24 });
 const updateGroups = groupBriefUpdates(updateHistory, { today: latestDate, latestIso: updatedAt, maxGroups: 7 });
 
-const highlights = composeBriefSummary(items, { daySummary: day?.summary });
-const isAiSummary = Boolean(day?.summary?.ai && highlights.length > 0);
+// "Das Wichtigste": 3 bis 5 kurze, verlinkte Punkte. Die KI-Sätze werden über
+// den Wortabgleich ihren Meldungen zugeordnet; die Reihenfolge folgt der
+// politischen Rangfolge. Ohne belastbare Zuordnung treten die Top-Titel an die
+// Stelle, damit jeder Punkt auf eine echte Meldung zeigt.
+const keyPoints = composeBriefKeyPoints(items, { daySummary: day?.summary });
+const hasAiPoints = keyPoints.some((point) => point.isAi);
 
 const fmtLong = (d) => {
   try { return new Date(`${d}T12:00:00`).toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long", year: "numeric" }); }
@@ -70,15 +74,54 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
 ---
 <Base title="Der Brief - Abwägen" description="Der Brief: die wichtigsten Meldungen des Tages, gegliedert nach Bundestag, Regierung, Bundesrat und weiteren Quellen, jeweils mit Quellenlink." active="brief">
   <section class="page-hero brief-hero">
-    <h1>Der Brief</h1>
-    {latestDate && <p class="brief-date">{fmtLong(latestDate)}</p>}
-    <div class="brief-hero-meta">
-      {updatedLabel && (
-        <p class="brief-updated">
-          <span class="brief-live-dot" aria-hidden="true"></span>
-          <span>Zuletzt aktualisiert: <time datetime={updatedAt || undefined}>{updatedLabel}</time></span>
+    <div class="brief-hero-row">
+      <div class="brief-hero-heading">
+        <h1>Der Brief</h1>
+        <p class="brief-meta-line">
+          {latestDate && (
+            <time class="brief-date" datetime={latestDate}>{fmtLong(latestDate)}</time>
+          )}
+          {updatedLabel && (
+            <span class="brief-updated">
+              <span class="brief-meta-sep" aria-hidden="true">·</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Stand {updatedLabel}</span>
+            </span>
+          )}
         </p>
+      </div>
+      {hasComparison && newCount > 0 && (
+        <div class="brief-filters brief-filters--hero" id="brief-filters" role="group" aria-label="Meldungen nach Aktualität filtern" hidden>
+          <button type="button" class="brief-filter-btn is-active" data-brief-filter="all" aria-pressed="true">
+            Alle<span class="brief-filter-n">{totalCount}</span>
+          </button>
+          <button type="button" class="brief-filter-btn" data-brief-filter="new" aria-pressed="false">
+            Neu<span class="brief-filter-n">{newCount}</span>
+          </button>
+        </div>
       )}
+    </div>
+    {hasComparison && (
+      <p class:list={["brief-freshline", { "is-quiet": newCount === 0 }]}>
+        {newCount > 0 ? (
+          <>
+            <BriefNewBadge title="Diese Meldungen sind seit dem letzten Update neu hinzugekommen." />
+            <span>
+              {newCount === 1
+                ? `1 Meldung ist seit dem letzten Update${previousTimeLabel ? ` um ${previousTimeLabel}` : ""} neu.`
+                : `${newCount} Meldungen sind seit dem letzten Update${previousTimeLabel ? ` um ${previousTimeLabel}` : ""} neu.`}
+            </span>
+          </>
+        ) : (
+          <>
+            <span class="brief-fresh-dot" aria-hidden="true"></span>
+            <span>Keine neuen Meldungen gegenüber dem letzten Update{previousTimeLabel ? ` um ${previousTimeLabel}` : ""}.</span>
+          </>
+        )}
+      </p>
+    )}
+    <p class="sr-only" id="brief-filter-status" aria-live="polite"></p>
+    <div class="brief-hero-meta">
       {updateGroups.length > 0 && (
         <div class="brief-updates">
           <p class="brief-updates-title">
@@ -138,56 +181,24 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
       <div class="brief-summary no-glossary">
         <div class="brief-summary-head">
           <h2 id="brief-wichtigste">Das Wichtigste</h2>
-          {isAiSummary && <span class="badge">KI-Zusammenfassung</span>}
+          {hasAiPoints && <span class="badge">KI-Zusammenfassung</span>}
         </div>
-        {highlights.length > 0 ? (
-          isAiSummary ? (
-            <p>{highlights.join(" ")}</p>
-          ) : (
-            <ol class="brief-summary-titles">
-              {highlights.map((title) => <li>{title}</li>)}
-            </ol>
-          )
+        {keyPoints.length > 0 ? (
+          <ul class="brief-key-points">
+            {keyPoints.map((point) => (
+              <li class="brief-key-point">
+                <a class="brief-key-link" href={point.href}>
+                  <span class="brief-key-marker" aria-hidden="true"></span>
+                  <span class="brief-key-text">{point.text}</span>
+                  <svg class="brief-key-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         ) : (
           <p class="muted">Für diesen Tag liegt keine Zusammenfassung vor.</p>
         )}
       </div>
-
-      {hasComparison && (
-        <div class="brief-freshbar">
-          <div class="brief-fresh-info">
-            <span class="brief-fresh-icon" aria-hidden="true">
-              {newCount > 0 ? (
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18.3 9.3 13.7 11 12 15.6 10.3 11 5.7 9.3l4.6-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
-              ) : (
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              )}
-            </span>
-            {newCount > 0 ? (
-              <p class="brief-freshnote">
-                <strong>{newCount} neue {newCount === 1 ? "Meldung" : "Meldungen"}</strong>
-                <span class="brief-fresh-when">seit dem letzten Update{previousTimeLabel ? ` um ${previousTimeLabel}` : ""}</span>
-              </p>
-            ) : (
-              <p class="brief-freshnote is-quiet">
-                <strong>Alles bekannt</strong>
-                <span class="brief-fresh-when">keine neuen Meldungen seit dem Update{previousTimeLabel ? ` um ${previousTimeLabel}` : ""}</span>
-              </p>
-            )}
-          </div>
-          {newCount > 0 && (
-            <div class="brief-filters" id="brief-filters" role="group" aria-label="Meldungen nach Aktualität filtern" hidden>
-              <button type="button" class="brief-filter-btn is-active" data-brief-filter="all" aria-pressed="true">
-                Alle<span class="brief-filter-n">{totalCount}</span>
-              </button>
-              <button type="button" class="brief-filter-btn" data-brief-filter="new" aria-pressed="false">
-                Neu<span class="brief-filter-n">{newCount}</span>
-              </button>
-            </div>
-          )}
-          <p class="sr-only" id="brief-filter-status" aria-live="polite"></p>
-        </div>
-      )}
 
       {lead && (
         <section class="brief-group brief-group-top" aria-labelledby="brief-top" data-brief-section="top">
@@ -372,38 +383,91 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
 </Base>
 
 <style>
-  .brief-hero {
+  section.page-hero.brief-hero {
+    gap: 12px;
+    padding-top: clamp(26px, 3.4vw, 40px) !important;
+    padding-bottom: 18px !important;
+  }
+  .brief-hero-row {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px 22px;
+    flex-wrap: wrap;
+  }
+  .brief-hero-heading { min-width: 0; }
+  .brief-hero h1 {
+    margin: 0 0 9px;
+    font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.024em;
+  }
+  .brief-meta-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px 9px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
   }
   .brief-date {
     margin: 0;
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
+    color: var(--color-text-soft);
+    font-size: inherit;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
+  }
+  .brief-meta-sep {
+    flex: 0 0 auto;
+    margin-right: 1px;
+    color: var(--color-text-muted);
+    opacity: 0.6;
   }
   .brief-hero-meta {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-top: 4px;
+    margin-top: 2px;
     max-width: 760px;
   }
   .brief-updated {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     margin: 0;
-    color: var(--color-text-soft);
-    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
   }
+  .brief-updated svg { flex: 0 0 auto; color: var(--color-text-muted); }
   .brief-updated time {
     color: var(--color-text);
     font-weight: 600;
   }
+  /* Ruhige, kleine Hinweiszeile zu neuen Meldungen statt großer Leiste. */
+  .brief-freshline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+  .brief-freshline.is-quiet { color: var(--color-text-muted); }
+  .brief-fresh-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+  }
+  .brief-filters--hero { flex: 0 0 auto; padding-bottom: 1px; }
   .brief-live-dot {
     position: relative;
     flex: 0 0 auto;
@@ -715,6 +779,62 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
   .brief-summary-titles li::marker {
     color: var(--color-text-muted);
   }
+  /* Kurze, verlinkte Punkte statt eines zusammenhängenden Textblocks. */
+  .brief-key-points {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .brief-key-point + .brief-key-point {
+    border-top: 1px solid var(--color-border);
+  }
+  .brief-key-link {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 2px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-sm, 8px);
+  }
+  .brief-key-marker {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    margin-top: 0.52em;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-primary) 62%, var(--color-border-strong));
+  }
+  .brief-key-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--color-text-soft);
+    font-size: 0.98rem;
+    line-height: 1.58;
+    transition: color 0.15s ease;
+  }
+  .brief-key-arrow {
+    flex: 0 0 auto;
+    margin-top: 0.28em;
+    color: var(--color-text-muted);
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+  .brief-key-link:hover .brief-key-text,
+  .brief-key-link:focus-visible .brief-key-text {
+    color: var(--color-text);
+  }
+  .brief-key-link:hover .brief-key-arrow,
+  .brief-key-link:focus-visible .brief-key-arrow {
+    color: var(--color-primary);
+    transform: translateX(3px);
+  }
+  .brief-key-link:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
 
   .brief-group {
     display: flex;
@@ -919,19 +1039,22 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
     .brief-list { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .brief-summary { padding: 18px; }
+    section.page-hero.brief-hero { padding-top: 24px !important; }
+    .brief-hero-row { align-items: stretch; gap: 12px; }
+    .brief-summary { padding: 16px 18px; }
+    .brief-key-link { padding: 11px 0; gap: 10px; }
+    .brief-key-text { font-size: 0.94rem; }
     .brief-item-top { padding: 18px; }
+    .brief-meta-line { font-size: 0.82rem; gap: 6px 8px; }
     .brief-hero-meta { max-width: 100%; }
     .brief-updates { padding: 13px 14px 11px; }
     .brief-update-group { flex-direction: column; align-items: flex-start; gap: 6px; }
     .brief-update-day { flex-basis: auto; }
-    .brief-freshbar { padding: 13px 15px; align-items: stretch; }
-    .brief-fresh-info { flex-basis: 100%; }
     .brief-filters { width: 100%; margin-left: 0; }
-    .brief-filter-btn { flex: 1 1 auto; min-height: 44px; }
+    .brief-filter-btn { flex: 1 1 auto; min-height: 42px; }
     /* Spalte: baseline würde die Zeile auf Max-Content-Breite ziehen und aus dem
        Container laufen lassen. stretch hält sie in der Karte. */
     .brief-earlier-list a { flex-direction: column; gap: 2px; align-items: stretch; }
-    .brief-earlier-top { max-width: 100%; }
+    .brief-earlier-top { max-width: 100%; white-space: normal; }
   }
 </style>

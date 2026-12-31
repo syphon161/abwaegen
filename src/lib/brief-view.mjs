@@ -8,6 +8,7 @@ import {
   isRoutineEntry,
   isSelectableEntry,
   normalizeTitle,
+  matchSummarySentenceEntry,
 } from './brief-core.mjs';
 
 // Relevanz, Rangfolge und Routinefilter kommen aus brief-core.mjs, damit
@@ -134,6 +135,49 @@ export function composeBriefSummary(items, { daySummary = null, max = 5 } = {}) 
     if (titles.length >= 3) break;
   }
   return titles;
+}
+
+// "Das Wichtigste" als 3 bis 5 kurze, verlinkte Punkte. Grundlage ist die
+// politische Rangfolge der ausgewählten Meldungen: Die wichtigsten Einträge
+// stehen zuerst. Zu jedem Eintrag wird ein belegter KI-Satz per Wortabgleich
+// zugeordnet; fehlt ein solcher Satz (oder wurde er verworfen), tritt der
+// eigene Titel als kurzer, sicherer Punkt an die Stelle. So deckt die Liste
+// auch Top-Meldungen ab, die die KI-Zusammenfassung ausgelassen hat, und
+// jeder Punkt verlinkt zuverlässig auf seine Meldung.
+export function composeBriefKeyPoints(items, { daySummary = null, max = 5 } = {}) {
+  const all = Array.isArray(items) ? items : [];
+  const selected = selectBriefEntries(all);
+  const ranked = selected.length ? selected : rankEntries(all.filter((e) => e && isSelectableEntry(e)));
+  if (!ranked.length) return [];
+
+  const wanted = Math.min(Math.max(Number(max) || 5, 3), 5);
+  const count = Math.min(wanted, ranked.length);
+  const top = ranked.slice(0, count);
+
+  // KI-Sätze einmalig ihren jeweils besten Einträgen zuordnen.
+  const sentenceForEntry = new Map();
+  if (daySummary?.ai) {
+    const sentences = composeBriefSummary(all, { daySummary, max: 5 });
+    const usedSentences = new Set();
+    for (const sentence of sentences) {
+      const match = matchSummarySentenceEntry(sentence, top);
+      const entry = match?.entry;
+      if (!entry || sentenceForEntry.has(entry.id) || usedSentences.has(sentence)) continue;
+      sentenceForEntry.set(entry.id, sentence);
+      usedSentences.add(sentence);
+    }
+  }
+
+  return top.map((entry) => {
+    const aiSentence = sentenceForEntry.get(entry.id) || '';
+    const text = aiSentence || String(entry.title || '').replace(/\s+/g, ' ').trim();
+    return {
+      id: entry.id,
+      text,
+      href: briefDetailPath(entry.date, entry.id),
+      isAi: Boolean(aiSentence),
+    };
+  }).filter((point) => point.text);
 }
 
 export function sourceHost(url) {

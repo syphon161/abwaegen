@@ -6,8 +6,9 @@
  * - src/data/brief.json (compat flattened list for existing scripts)
  *
  * Rule: last 90 days full; older days condensed to top message + source link.
- * Top message rule: Abstimmung/Gesetz before Regierung before Debatte before Anfrage/Meldung,
- * within same priority: newest/original order (stable by date desc then as-is).
+ * Top message rule: war, armed conflict and foreign policy, plus broad-impact
+ * laws first; then votes/resolutions, government decisions and debates; small
+ * queries and routine items last. Feed order does not decide the ranking.
  */
 import fs from 'fs';
 import path from 'path';
@@ -276,7 +277,7 @@ async function main(){
   const previousUpdatedAt = resolvePreviousUpdatedAt(prevMeta.updatedAt, prevMeta.previousUpdatedAt, isRefresh);
   // Verlauf der echten Update-Zeitpunkte für die Anzeige "Letzte Updates".
   const updateHistory = nextUpdateHistory(prevMeta.updateHistory, updatedAt, isRefresh);
-  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, previousUpdatedAt, updateHistory, latest: latest || null, days: dates.length, rule: 'Top-Meldung über dieselbe Relevanzfunktion wie die Startseite (brief-core): Beschlüsse und Regierungsentscheidungen vor Kleinen Anfragen, breite Themen vor Einzelfällen. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
+  const index = { meta: { generatedAt: nowIso.slice(0,10), updatedAt, previousUpdatedAt, updateHistory, latest: latest || null, days: dates.length, rule: 'Top-Meldung und Auswahl über die gemeinsame Relevanzfunktion (brief-core): Krieg, bewaffnete Konflikte und Außenpolitik sowie Gesetze mit breiter Wirkung stehen zuerst, danach Beschlüsse, Regierungsentscheidungen und Debatten, Kleine Anfragen und Routinemeldungen zuletzt; die Feed-Reihenfolge zählt nicht. Letzte 90 Tage vollständig, ältere Tage verdichtet (Top + Quelle).' }, days: [] };
   const compat = [];
 
   fs.mkdirSync(DAY_DIR, {recursive:true});
