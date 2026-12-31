@@ -1279,5 +1279,10 @@ if (failed) {
 
 }
 
+
+// --- Regression: Unsichere Kategorien nicht als Gesetz anzeigen ---
+eq('classifyCategory: Reform allein ist keine sichere Gesetzeskategorie', classifyCategory('Rentenreform geplant', 'Die Regierung plant eine Reform.'), 'regierung');
+eq('classifyCategory: generische Meldung bleibt Meldung', classifyCategory('Wetterbericht', 'Sonne in Berlin.'), 'meldung');
+eq('effectiveCategory: gespeicherte Gesetz-Kategorie wird bei fehlendem Signal nicht übernommen', effectiveCategory({ title: 'A1', category: 'gesetz' }), 'meldung');
 console.log('brief-core tests passed');
 

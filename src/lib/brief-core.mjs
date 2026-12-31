@@ -4,6 +4,25 @@
 // Es werden nur Titel, Link und eine eigene Kurzfassung übernommen. Es wurden keine Quelltexte verwendet.
 export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
 
+const BROKEN_TITLE_PATTERN = /^[^:\n]{2,48}:\s*(?:kompakt|pressemitteilungen?|rss|feed|newsletter|übersicht|aktuell|nachrichten|politik|termine?)$/i;
+const BROKEN_TITLE_WORDS = /^(?:bundesregierung|bundestag|bundesrat|tagesschau|zdfheute|deutschlandfunk|ndr info|wdr|swr|mdr|rbb24|br24|destatis)\s*:\s*(?:kompakt|pressemitteilungen?|aktuell|nachrichten|politik)$/i;
+
+/** Erkennt kaputte Feed- oder Quelllabels, die nie als Meldungsueberschrift taugen. */
+export function isBrokenBriefTitle(title, entry = {}) {
+  const clean = String(title ?? '').replace(/\s+/g, ' ').trim();
+  if (!clean) return true;
+  const lower = clean.toLocaleLowerCase('de-DE');
+  const feedLabels = (FEEDS || []).map((f) => String(f.sourceLabel || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
+  if (feedLabels.includes(lower)) return true;
+  const entryLabels = [
+    entry?.feed?.sourceLabel,
+    ...(Array.isArray(entry?.sources) ? entry.sources.map((s) => s?.label) : []),
+  ].map((s) => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
+  if (entryLabels.includes(lower)) return true;
+  if (BROKEN_TITLE_PATTERN.test(clean) || BROKEN_TITLE_WORDS.test(clean)) return true;
+  return false;
+}
+
 export const FEEDS = [
   // Bundestag inkl. Tagesordnungen
   { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag: heute im Bundestag (hib)' },
@@ -1217,7 +1236,7 @@ const VOTE_STRONG_RE = /(?<![\p{L}])(?:abstimm[\p{L}]*|abgestimmt|namentlich[\p{
 // Gesetzliche Regelung; erkennt auch Komposita wie "Elektromobilitätsgesetz"
 // oder "Entwaldungsverordnung", aber nicht "hochgesetzt", "eingesetzten",
 // "gesetzlich", "Gesetzgeber" oder "Gesetzgebung".
-const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|reform[\p{L}]*|verabschied[\p{L}]*(?!\s+sich\b))(?![\p{L}])/iu;
+const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|verabschied[\p{L}]*(?![\p{L}])(?!\s+(?:sich|ihn|sie|uns|euch|dich|mich)\b))(?![\p{L}])/iu;
 
 // Regierungsbezug nur bei erkennbarer Regierungshandlung im selben Satz, nicht
 // bei bloßer Nennung von Regierung/Minister als Objekt der Kritik (z. B.
@@ -1304,7 +1323,7 @@ export function effectiveCategory(entry = {}) {
   if (result.matched) return result.category;
   const stored = String(entry?.category || '');
   const hasOwnSummary = text && normalizeTitle(text) !== normalizeTitle(title);
-  if (!hasOwnSummary && VALID_CATEGORIES.has(stored)) return stored;
+  if (!hasOwnSummary && VALID_CATEGORIES.has(stored) && stored !== "gesetz") return stored;
   return result.category;
 }
 
@@ -1315,7 +1334,7 @@ const POLITICAL_SIGNALS = [
   { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
   { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekretär)/i },
   { topic: 'gesetz', points: 3, re: LAW_RE },
-  { topic: 'gesetz', points: 2, re: /\b(beschluss|beschlossen|verabschiedet|reform|novelle)\b/i },
+  { topic: 'gesetz', points: 2, re: /(beschluss|beschlossen|reform|novelle)|verabschiedet(?!\s+(?:sich|ihn|sie|uns|euch|dich|mich))/i },
   { topic: 'gesetz', points: 3, re: /\b(?:abstimmung|abgestimmt)/i, needsVoteContext: true },
   { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
   { topic: 'parteien', points: 2, re: /\bGrüne[n]?\b/ },
@@ -1414,6 +1433,7 @@ function entryText(entry = {}) {
 
 // Fertiger Brief-Eintrag: gleiche Prüfung, Quelle über die Tags erkennbar.
 export function isPoliticalEntry(entry = {}) {
+  if (isBrokenBriefTitle(entry?.title, entry)) return false;
   const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
   if (tags.includes('bundestag') || tags.includes('bundesregierung') || tags.includes('bundesrat')) return true;
   return politicalRelevance(entry?.title, entryText(entry)).relevant;
@@ -1484,6 +1504,7 @@ export function isRoutineEntry(entry = {}) {
 // Zentraler Auswahlfilter für Top-Listen, Tagesauswahl und Briefinhalt.
 export function isSelectableEntry(entry = {}) {
   if (!entry || !String(entry.title || '').trim()) return false;
+  if (isBrokenBriefTitle(entry.title, entry)) return false;
   if (isRoutineEntry(entry)) return false;
   return !isClearlyNonPoliticalEntry(entry);
 }
