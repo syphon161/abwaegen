@@ -167,7 +167,7 @@ const payload = {
     </div>
 
     <div id="wk-quiz" class="card wk-quiz" hidden>
-      <div class="wk-progress-row">
+      <div class="wk-progress-row" style="min-height:24px;">
         <span class="wk-progress-left" id="wk-progress-left">1 von 20</span>
         <div class="wk-progress-track" aria-hidden="true"><span id="wk-progress-bar" style="width:0%"></span></div>
         <span class="wk-progress-right" id="wk-progress-right">0 %</span>
@@ -183,7 +183,7 @@ const payload = {
       </div>
 
       <div class="wk-answer-grid" aria-label="Antwort">
-        <button type="button" class="wk-answer-btn" data-answer="2">
+        <button type="button" class="wk-answer-btn" data-answer="2" style="min-height:72px;">
           <span class="wk-answer-main">Stimme zu</span>
           <span class="wk-answer-key">Taste 1</span>
         </button>
@@ -205,7 +205,7 @@ const payload = {
         </button>
       </div>
 
-      <div class="wk-quiz-actions">
+      <div class="wk-quiz-actions" style="min-height:44px;">
         <button type="button" class="btn" id="wk-back">Zurück</button>
         <button type="button" class="btn" id="wk-skip">Überspringen</button>
         <div class="wk-weight" role="group" aria-label="Gewichtung dieser These">
@@ -462,9 +462,10 @@ const payload = {
       const qs = activeQuestions();
       const answeredCount = qs.filter((q) => answers[q.id] && answers[q.id].value !== undefined).length;
       const pct = qs.length ? Math.round((answeredCount / qs.length) * 100) : 0;
-      if (progressLeft) progressLeft.textContent = Math.min(index + 1, Math.max(qs.length, 1)) + ' von ' + qs.length;
-      if (progressRight) progressRight.textContent = pct + ' %';
-      if (progressBar) progressBar.style.width = pct + '%';
+      const safePct = Number.isFinite(pct) ? pct : 0;
+      if (progressLeft) progressLeft.textContent = (qs.length ? Math.min(index + 1, qs.length) : 0) + ' von ' + qs.length;
+      if (progressRight) progressRight.textContent = safePct + ' %';
+      if (progressBar) progressBar.style.width = safePct + '%';
     }
 
     function renderQuestion(){
@@ -577,8 +578,8 @@ const payload = {
         const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
         const topicRows = Object.entries(s.topicProfile || {}).map(([topic, t]) => {
           const label = topicLabels[topic] || topic;
-          const pct = t.pct === null ? 0 : t.pct;
-          const note = t.pct === null ? 'keine vergleichbare Aussage' : (pct + ' %');
+          const pct = (t.pct === null || !Number.isFinite(t.pct)) ? 0 : t.pct;
+          const note = (t.pct === null || !Number.isFinite(t.pct)) ? 'keine vergleichbare Aussage' : (pct + ' %');
           return `<div class="wk-topic-row"><span class="small wk-topic-name">${esc(label)}</span><div class="result-bar-track" aria-hidden="true"><i style="--bar:${pct}%;${pStyle(s.id)}"></i></div><span class="small muted wk-topic-val">${esc(note)}</span></div>`;
         }).join('');
 
@@ -587,11 +588,11 @@ const payload = {
           <div class="compass-result-head">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">${pMark(s.id, s.name)}<div style="min-width:0;"><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
             <div class="compass-result-badges">
-              <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${tooLittle ? 'Zu wenig Daten' : (s.compared>0 ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar')}</span>
+              <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${tooLittle ? 'Zu wenig Daten' : (s.compared>0 && Number.isFinite(s.pct) ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar')}</span>
               ${tooLittle && s.compared>0 ? '<span class="badge danger">Zu wenige Daten für eine richtige Auswertung</span>' : ''}
             </div>
           </div>
-          <div class="result-bar compass-result-bar${tooLittle ? ' is-unreliable' : ''}" aria-hidden="true"><span style="width:${s.compared>0 ? s.pct : 0}%;${pStyle(s.id)}"></span></div>
+          <div class="result-bar compass-result-bar${tooLittle ? ' is-unreliable' : ''}" aria-hidden="true"><span style="width:${s.compared>0 && Number.isFinite(s.pct) ? s.pct : 0}%;${pStyle(s.id)}"></span></div>
           <p class="small muted compass-result-note">${tooLittle && s.compared>0 ? 'Zu wenige belegte Positionen für eine belastbare Auswertung. ' : ''}${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
 
           <details class="details compass-result-details">

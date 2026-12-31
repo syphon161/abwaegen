@@ -61,18 +61,19 @@ export function scoreCompass({ questions, parties, answers, topicWeights }) {
       details.push({ qid: q.id, topic, question: q.text, kind, user: userVal, party: partyVal, weight: w, partyLabel: stance, rationale: pos?.rationale || '', sourceLabel: pos?.sourceLabel || 'Programmquelle', sourceUrl: pos?.sourceUrl || null, sourcePage: pos?.sourcePage || null, sourceDate: pos?.sourceDate || null });
     }
 
-    const match = maxDistance > 0 ? (1 - (distance / maxDistance)) : 0;
+    const match = maxDistance > 0 && Number.isFinite(distance) && Number.isFinite(maxDistance) ? (1 - (distance / maxDistance)) : 0;
     const topicProfile = Object.fromEntries(Object.entries(byTopic).map(([topic, t]) => [
       topic,
       {
         compared: t.compared,
         missing: t.missing,
-        match: t.maxDistance > 0 ? (1 - (t.distance / t.maxDistance)) : null,
-        pct: t.maxDistance > 0 ? Math.round((1 - (t.distance / t.maxDistance)) * 100) : null
+        match: t.maxDistance > 0 && Number.isFinite(t.distance) && Number.isFinite(t.maxDistance) ? (1 - (t.distance / t.maxDistance)) : null,
+        pct: t.maxDistance > 0 && Number.isFinite(t.distance) && Number.isFinite(t.maxDistance) ? Math.round((1 - (t.distance / t.maxDistance)) * 100) : null
       }
     ]));
 
-    return { id: p.id, name: p.name, match, pct: Math.round(match * 100), compared, maxDistance, missingCount, weighted, details, topicProfile };
+    const safePct = Number.isFinite(match) ? Math.round(match * 100) : 0;
+    return { id: p.id, name: p.name, match, pct: safePct, compared, maxDistance, missingCount, weighted, details, topicProfile };
   });
 
   const answeredCount = (questions || []).filter((q) => {
