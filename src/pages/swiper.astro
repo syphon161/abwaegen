@@ -568,6 +568,7 @@ const totalCards = cards.length;
       cardEl.classList.add(direction === 'right' ? 'sw-anim-out-right' : 'sw-anim-out-left');
       setTimeout(() => {
         cardEl.classList.remove('sw-anim-out-left','sw-anim-out-right');
+        cardEl.style.transition = '';
         cardEl.style.transform = '';
         cardEl.style.opacity = '';
         cardEl.classList.add('sw-anim-in');
@@ -612,6 +613,7 @@ const totalCards = cards.length;
 
     function resetDragVisual(){
       cardEl.classList.remove('sw-dragging','sw-hint-yes','sw-hint-no');
+      cardEl.style.transition = 'transform .18s ease,opacity .18s ease';
       cardEl.style.transform = '';
       cardEl.style.opacity = '';
     }
@@ -620,6 +622,8 @@ const totalCards = cards.length;
       if (revealed || !e.isPrimary) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('a,button,input,textarea,select,summary,details')) return;
+      // Ensure smooth transition when not dragging
+      cardEl.style.transition = '';
       drag = { x: e.clientX, y: e.clientY, dx: 0, active: false, pointerId: e.pointerId };
       try { cardEl.setPointerCapture(e.pointerId); } catch {}
       e.preventDefault();
@@ -641,12 +645,17 @@ const totalCards = cards.length;
       cardEl.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 600));
       cardEl.classList.toggle('sw-hint-yes', dx > 40);
       cardEl.classList.toggle('sw-hint-no', dx < -40);
+      // Clamp transform to prevent extreme jumps
+      const clampedDx = Math.max(-200, Math.min(200, dx));
+      cardEl.style.transform = 'translateX(' + clampedDx + 'px) rotate(' + rot + 'deg)';
     }
 
     function onPointerUp(e){
       if (!drag || e.pointerId !== drag.pointerId) return;
       const { dx, active } = drag;
       drag = null;
+      // Smooth reset - let transition handle it
+      cardEl.style.transition = 'transform .18s ease,opacity .18s ease';
       resetDragVisual();
       if (!active) return;
       if (dx > 90) answer('yes');

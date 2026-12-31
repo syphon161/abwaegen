@@ -1252,10 +1252,10 @@ html,body{overflow-x:clip}
 .sw-card-back-2{transform:translateY(0) scale(.96);opacity:.45}
 .sw-card-back-1{transform:translateY(10px) scale(.985);opacity:.8}
 .sw-behind-title{margin:6px 0 0 0;font-size:1rem;line-height:1.35;color:var(--color-text-muted);font-family:var(--font-sans);font-weight:600}
-.sw-card-active{position:relative;z-index:2;margin-top:18px;padding:0;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:var(--shadow-md);transition:transform .18s ease,opacity .18s ease}
+.sw-card-active{position:relative;z-index:2;margin-top:18px;padding:0;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:var(--shadow-md);transition:transform .18s ease,opacity .18s ease,background .18s ease}
 @media (hover:hover){.sw-card-active{cursor:grab}.sw-card-active:active{cursor:grabbing}}
 .sw-card-active:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
-.sw-card-active.sw-dragging{transition:none;cursor:grabbing}
+.sw-card-active.sw-dragging{transition:none;cursor:grabbing;user-select:none}
 .sw-card-inner{padding:24px 24px 20px}
 .sw-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
 .sw-title{margin:4px 0 14px 0;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.2;letter-spacing:-.01em}
