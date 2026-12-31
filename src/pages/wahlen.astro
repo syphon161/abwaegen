@@ -144,33 +144,8 @@ const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sor
     </div>
   </section>
 
-  <section class="content" aria-labelledby="ergebnisse-title">
-    <div class="section-index"><span>01 / Ergebnisse</span><span>Amtliche Endergebnisse</span></div>
-    <h2 class="section-heading" id="ergebnisse-title">Ergebnisse</h2>
-    <p class="section-lead">Eine Karte, zwei Ansichten: letzte Landtagswahl je Bundesland oder Bundestagswahl 2025. Klick auf ein Bundesland zeigt Datum, Wahlbeteiligung, Ergebnis und Quelle.</p>
-    <GermanyStateMap states={resultStates} />
-  </section>
-
-  <section class="content section-divider-top" aria-labelledby="wk-map-title">
-    <div class="section-index"><span>02 / Wahlkreiskarte</span><span>Bundestag 2025 · amtliches Endergebnis</span></div>
-    <h2 class="section-heading" id="wk-map-title">Wahlkreisergebnisse auf der Karte</h2>
-    <p class="section-lead">Wähle Erst- oder Zweitstimme, ein Bundesland oder filtere nach Partei. Klick auf einen Wahlkreis zeigt die Details (amtliches Endergebnis).</p>
-    <ConstituencyMap
-      id="wk"
-      features={wkFeatures}
-      details={wkDetails}
-      states={wkStates}
-      viewBox={wkMap.viewBox}
-      mapSource={wkMap.source}
-      mapSourceUrl={wkMap.sourceUrl}
-      sourceLabel={btw.meta.sourceLabel + ', Bundestagswahl 2025: Endergebnis'}
-      sourceUrl={btw.meta.sourceUrl}
-      sourceDate="14.03.2025"
-    />
-  </section>
-
-  <section class="content section-divider-top" aria-labelledby="termine-title">
-    <div class="section-index"><span>03 / Nächste Termine</span><span>Termine</span></div>
+  <section class="content" aria-labelledby="termine-title">
+    <div class="section-index"><span>01 / Nächste Termine</span><span>Termine</span></div>
     <h2 class="section-heading" id="termine-title">Nächste Termine</h2>
     <p class="section-lead">Kommende Wahl- und Verfassungstermine, aufsteigend nach Datum. Verbindlich sind die Angaben der zuständigen Wahlleitungen.</p>
     {upcoming.length > 0 ? (
@@ -200,6 +175,31 @@ const wkStates = [...new Set(wkFeatures.map((f) => f.land).filter(Boolean))].sor
     ) : (
       <div class="notice"><p style="margin:0;">Aktuell kein kommender Wahltermin in dieser Übersicht. Verbindlich sind die Angaben der zuständigen Wahlleitungen.</p></div>
     )}
+  </section>
+
+  <section class="content section-divider-top" aria-labelledby="karte-title">
+    <div class="section-index"><span>02 / Karte</span><span>Deutschlandkarte</span></div>
+    <h2 class="section-heading" id="karte-title">Deutschlandkarte</h2>
+    <p class="section-lead">Letzte Landtagswahl je Bundesland oder Bundestagswahl 2025. Klick auf ein Bundesland zeigt Datum, Wahlbeteiligung, Ergebnis und Quelle.</p>
+    <GermanyStateMap states={resultStates} />
+  </section>
+
+  <section class="content section-divider-top" aria-labelledby="ergebnisse-title">
+    <div class="section-index"><span>03 / Ergebnisse</span><span>Amtliche Endergebnisse</span></div>
+    <h2 class="section-heading" id="ergebnisse-title">Ergebnisse</h2>
+    <p class="section-lead">Eine Karte, zwei Ansichten: letzte Landtagswahl je Bundesland oder Bundestagswahl 2025. Klick auf ein Bundesland zeigt Datum, Wahlbeteiligung, Ergebnis und Quelle.</p>
+    <ConstituencyMap
+      id="wk"
+      features={wkFeatures}
+      details={wkDetails}
+      states={wkStates}
+      viewBox={wkMap.viewBox}
+      mapSource={wkMap.source}
+      mapSourceUrl={wkMap.sourceUrl}
+      sourceLabel={btw.meta.sourceLabel + ', Bundestagswahl 2025: Endergebnis'}
+      sourceUrl={btw.meta.sourceUrl}
+      sourceDate="14.03.2025"
+    />
   </section>
 
   <section class="content section-divider-top" aria-labelledby="wahlen-quellen-title">

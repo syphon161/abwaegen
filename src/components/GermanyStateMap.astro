@@ -126,6 +126,9 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
           <p class="small" id="mp-turnout" style="margin:6px 0 0 0;"></p>
           <div id="mp-bars" class="mini-bars" aria-label="Ergebnis Balkendiagramm"></div>
           <p class="small muted" id="mp-source" style="margin-top:10px;"></p>
+          <p class="small" id="mp-zweitstimmendeckung" style="margin:6px 0 0 0; color:var(--color-text-muted); font-size:0.85rem;">
+            Zweitstimmendeckung: Ein Wahlkreissitz gelangt nur dann zustande, wenn er durch die Zweitstimmen der Partei gedeckt ist.
+          </p>
         </div>
       </div>
     </aside>
@@ -258,6 +261,12 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       if (panelHints) panelHints.hidden = true;
       if (panelClose) panelClose.classList.remove('is-hidden');
       if (window.matchMedia('(max-width: 980px)').matches) {
+        // Panel von unten slide-in auf Handys
+        panel.classList.add('is-mobile-slide');
+        panel.hidden = false;
+        // Kurzes Delay, damit die Animation läuft, dann Klasse entfernen
+        setTimeout(() => panel.classList.remove('is-mobile-slide'), 300);
+      } else {
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
