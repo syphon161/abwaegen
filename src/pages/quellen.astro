@@ -33,22 +33,29 @@ const fmtDate = (d) => d || '';
     </div>
 
     <div class="source-grid" id="source-grid">
-      {okItems.map((s) => (
-        <article class="card source-card" data-type={s.type || "Sonstige"} data-search={(s.name+' '+s.url+' '+(s.type||'')+' '+(s.about||'')+' '+(s.usedIn||[]).join(' ')).toLowerCase()}>
-          <div class="source-card-top">
-            <span class="badge">{s.type || "Sonstige"}</span>
-            <span class="small muted">HTTP {s.httpStatus || 200}</span>
-          </div>
-          <h2 class="source-card-title">{s.name || s.url}</h2>
-          <p class="small muted source-card-about">{s.about || "Keine Einordnung hinterlegt."}</p>
-          <dl class="finance-dl" style="margin-top:10px;">
-            <div><dt>URL</dt><dd><a class="inline" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></dd></div>
-            <div><dt>Abrufdatum</dt><dd>{fmtDate(s.checkedAt)}</dd></div>
-            <div><dt>Wo wird sie benutzt</dt><dd>{(s.usedIn && s.usedIn.length) ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "") }</dd></div>
-          </dl>
-        </article>
-      ))}
+      {okItems.length === 0 ? (
+        <div class="card" id="source-empty" style="grid-column: 1 / -1;">
+          <p style="margin:0;">Keine Quellen gefunden.</p>
+        </div>
+      ) : (
+        okItems.map((s) => (
+          <article class="card source-card" data-type={s.type || "Sonstige"} data-search={(s.name+' '+s.url+' '+(s.type||'')+' '+(s.about||'')+' '+(s.usedIn||[]).join(' ')).toLowerCase()}>
+            <div class="source-card-top">
+              <span class="badge">{s.type || "Sonstige"}</span>
+              <span class="small muted">HTTP {s.httpStatus || 200}</span>
+            </div>
+            <h2 class="source-card-title">{s.name || s.url}</h2>
+            <p class="small muted source-card-about">{s.about || "Keine Einordnung hinterlegt."}</p>
+            <dl class="finance-dl" style="margin-top:10px;">
+              <div><dt>URL</dt><dd><a class="inline" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></dd></div>
+              <div><dt>Abrufdatum</dt><dd>{fmtDate(s.checkedAt)}</dd></div>
+              <div><dt>Wo wird sie benutzt</dt><dd>{(s.usedIn && s.usedIn.length) ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "") }</dd></div>
+            </dl>
+          </article>
+        ))
+      )}
     </div>
+    <p id="source-search-empty" class="empty-state" hidden>Keine Quelle passt zur Suche.</p>
   </section>
 
     <section class="content">
@@ -101,6 +108,8 @@ const fmtDate = (d) => d || '';
         if (ok) n++;
       }
       if (count) count.textContent = n + ' Quellen angezeigt';
+      const emptyState = document.getElementById('source-search-empty');
+      if (emptyState) emptyState.hidden = n !== 0;
     }
     buttons.forEach((btn) => btn.addEventListener('click', () => {
       active = btn.getAttribute('data-source-filter') || 'all';
