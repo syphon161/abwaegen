@@ -145,10 +145,12 @@ export function composeBriefSummary(items, { daySummary = null, max = 5 } = {}) 
 // eigene Titel als kurzer, sicherer Punkt an die Stelle. So deckt die Liste
 // auch Top-Meldungen ab, die die KI-Zusammenfassung ausgelassen hat, und
 // jeder Punkt verlinkt zuverlässig auf seine Meldung.
-export function composeBriefKeyPoints(items, { daySummary = null, max = 5 } = {}) {
+export function composeBriefKeyPoints(items, { daySummary = null, max = 5, leadId = null } = {}) {
   const all = Array.isArray(items) ? items : [];
   const selected = selectBriefEntries(all);
-  const ranked = selected.length ? selected : rankEntries(all.filter((e) => e && isSelectableEntry(e)));
+  // Exclude the lead entry to avoid duplication with "Top-Meldung"
+  const filtered = leadId ? selected.filter((e) => e && e.id !== leadId) : selected;
+  const ranked = filtered.length ? filtered : rankEntries(all.filter((e) => e && isSelectableEntry(e)));
   if (!ranked.length) return [];
 
   const wanted = Math.min(Math.max(Number(max) || 5, 3), 5);

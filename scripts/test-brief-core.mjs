@@ -1271,6 +1271,10 @@ eq('composeBriefKeyPoints: wichtigster Punkt zuerst', keyPoints[0].id, 'krieg');
 const keyPointsOhneAi = composeBriefKeyPoints(keyPointItems, { daySummary: null });
 ok('composeBriefKeyPoints: ohne KI werden Titel zu verlinkten Punkten', keyPointsOhneAi.length >= 3 && keyPointsOhneAi.every((p) => p.text && p.href));
 
+// Deduplizierung: Top-Meldung nicht in "Das Wichtigste"
+const keyPointsMitLead = composeBriefKeyPoints(keyPointItems, { daySummary: keyPointSummary, leadId: 'krieg' });
+ok('composeBriefKeyPoints: Lead wird nicht in Das Wichtigste wiederholt', !keyPointsMitLead.some((p) => p.id === 'krieg'));
+
 if (failed) {
 
   console.error(`brief-core tests failed: ${failed}`);

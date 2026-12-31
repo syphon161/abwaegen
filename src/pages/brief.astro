@@ -59,7 +59,7 @@ const updateGroups = groupBriefUpdates(updateHistory, { today: latestDate, lates
 // den Wortabgleich ihren Meldungen zugeordnet; die Reihenfolge folgt der
 // politischen Rangfolge. Ohne belastbare Zuordnung treten die Top-Titel an die
 // Stelle, damit jeder Punkt auf eine echte Meldung zeigt.
-const keyPoints = composeBriefKeyPoints(items, { daySummary: day?.summary });
+const keyPoints = composeBriefKeyPoints(items, { daySummary: day?.summary, leadId: selected[0]?.id });
 const hasAiPoints = keyPoints.some((point) => point.isAi);
 
 const fmtLong = (d) => {
