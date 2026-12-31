@@ -28,28 +28,33 @@ const gapCount = typeof report.gapCount === "number" ? report.gapCount : gaps.le
     <div class="metric-cards metric-cards-dashboard" aria-label="Kennzahlen">
       <div class="metric-card">
         <span class="metric-label">Belegquote</span>
-        <b class="metric-value">{pct1(report.sourceCoverage)}</b>
+        <a href="/quellen/" class="metric-value">{pct1(report.sourceCoverage)}</a>
         <div class="metric-bar" aria-hidden="true"><i style={`--bar:${bar(report.sourceCoverage)}%`}></i></div>
-        <p class="small muted" style="margin:8px 0 0 0;">{num(detail.sourcedItems)} von {num(detail.totalItems)} geprüften Einträgen haben Quelle und Datum.</p>
+        <p class="small muted" style="margin:8px 0 0 0;">
+          {num(detail.sourcedItems)} von {num(detail.totalItems)} geprüften Einträgen haben Quelle und Datum.
+          {typeof report.linkedSourcesTotal === "number" && typeof report.linkedSources === "number" && report.linkedSourcesTotal > report.linkedSources ? (
+            <> <a href="/quellen/#nicht-verlinkt">{report.linkedSourcesTotal - report.linkedSources} URLs sind nicht verlinkbar (Liste)</a>.</>
+          ) : null}
+        </p>
       </div>
 
       <div class="metric-card">
         <span class="metric-label">Sichtbare Lücken</span>
-        <b class="metric-value">{num(gapCount)}</b>
+        <a href="/korrekturen/" class="metric-value">{num(gapCount)}</a>
         <div class="metric-bar" aria-hidden="true"><i style={`--bar:${gapCount === 0 ? 100 : Math.max(8, 100 - Math.min(gapCount, 100))}%`}></i></div>
         <p class="small muted" style="margin:8px 0 0 0;">Fehlende Angaben werden offen gezeigt, nicht versteckt.</p>
       </div>
 
       <div class="metric-card">
         <span class="metric-label">Programme mit URL</span>
-        <b class="metric-value">{num(report.programCount)} / {num(report.partyCount)}</b>
+        <a href="/parteien/" class="metric-value">{num(report.programCount)} / {num(report.partyCount)}</a>
         <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.partyCount ? Math.round(((report.programCount || 0) / report.partyCount) * 100) : 0}%`}></i></div>
         <p class="small muted" style="margin:8px 0 0 0;">Parteien mit verlinktem Primärprogramm im Datensatz.</p>
       </div>
 
       <div class="metric-card">
         <span class="metric-label">Externe Verbindungen beim Laden</span>
-        <b class="metric-value">{num(report.externalConnections)}</b>
+        <a href="/datenschutz/" class="metric-value">{num(report.externalConnections)}</a>
         <div class="metric-bar is-good" aria-hidden="true"><i style={`--bar:${report.externalConnections === 0 ? 100 : 0}%`}></i></div>
         <p class="small muted" style="margin:8px 0 0 0;">Ziel: 0. Schriften, Icons und Daten werden lokal ausgeliefert.</p>
       </div>
@@ -143,3 +148,17 @@ const gapCount = typeof report.gapCount === "number" ? report.gapCount : gaps.le
     </div>
   </section>
 </Base>
+
+<style>
+  .metric-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .metric-card{padding:20px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);min-width:0}
+  .metric-card .metric-label{display:block;margin:0 0 8px;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
+  .metric-card .metric-value{display:inline-block;font-family:var(--font-serif);font-size:clamp(1.5rem,2.2vw,2rem);font-weight:600;line-height:1.1;color:var(--color-text);font-variant-numeric:tabular-nums;text-decoration:none}
+  .metric-card a.metric-value:hover{color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
+  .metric-card a.metric-value:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:4px}
+  .metric-card .metric-bar{margin-top:12px;height:4px;border-radius:999px;background:var(--color-bg-muted);overflow:hidden}
+  .metric-card .metric-bar > i{display:block;height:100%;width:var(--bar,0%);background:var(--color-primary);border-radius:999px}
+  .metric-card .metric-bar.is-good > i{background:#2f855a}
+  @media (max-width:980px){.metric-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.metric-cards{grid-template-columns:1fr}.metric-card{padding:18px}}
+</style>
