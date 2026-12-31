@@ -197,13 +197,13 @@ const pad2 = (n) => String(n).padStart(2, "0");
         <p class="lp-tag">Vergleich &amp; Programme</p>
         <h3 class="lp-feature-title">Parteien</h3>
         <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
-        <span class="lp-logo-grid" role="img" aria-label={`Alle ${allParties.length} Parteien im alphabetischen Logo-Raster`}>
-          {allParties.map((p) => (
-            <span class="lp-logo-cell">
-              <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />
-            </span>
-          ))}
-        </span>
+<span class="lp-logo-grid" role="list" aria-label={`Alle ${allParties.length} Parteien im alphabetischen Logo-Raster`}>
+           {allParties.map((p) => (
+             <a class="lp-logo-cell" href={'/parteien/' + p.id + '/'} aria-label={p.name}>
+               <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />
+             </a>
+           ))}
+         </span>
         <p class="lp-note">{allParties.length} Parteien, alphabetisch sortiert</p>
         <a class="lp-textlink" href="/parteien/">Parteien ansehen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
       </div>
@@ -383,11 +383,12 @@ const pad2 = (n) => String(n).padStart(2, "0");
 
   /* Parteien und Argumente: zwei ruhige Spalten */
   .lp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4.5vw,68px);padding:34px 0 6px}
-  .lp-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
-  .lp-logo-cell{display:flex;align-items:center;justify-content:center;min-width:0}
-  .lp-logo-cell .party-logo{width:100%;height:44px;min-width:0;max-width:none;padding:6px 7px;border-radius:10px}
-  .lp-logo-cell .party-logo--pair{gap:3px}
-  .lp-logo-cell .party-logo-img{max-height:100%}
+.lp-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+.lp-logo-cell{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:6px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);text-decoration:none;color:inherit}
+.lp-logo-cell:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lp-logo-cell .party-logo{width:100%;height:100%;min-width:0;max-width:none;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center}
+.lp-logo-cell .party-logo--pair{gap:3px}
+.lp-logo-cell .party-logo-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
   .lp-arg{margin-top:20px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-md,8px)}
   .lp-arg-q{margin:0 !important;font-family:var(--font-serif);font-size:1.08rem;font-weight:600;line-height:1.45;color:var(--color-text) !important;max-width:none !important}
   .lp-arg-track{display:flex;height:8px;margin-top:14px;border-radius:999px;overflow:hidden;background:var(--color-border)}
@@ -464,8 +465,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
     .lp-metric:first-child{padding-top:0}
     .lp-brief{padding:22px 20px 18px}
     .lp-story{grid-template-columns:28px minmax(0,1fr) 16px;gap:11px;padding:14px 0}
-    .lp-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-    .lp-logo-cell .party-logo{height:50px}
+.lp-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .lp-map-svg{height:210px}
   }
   @media (prefers-reduced-motion:reduce){
