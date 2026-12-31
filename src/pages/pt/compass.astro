@@ -58,14 +58,14 @@ import compass from "../../data/compass.json";
     const maxDistPerQ = 4;
     function render(scores, answered) {
       if (!answered) { results.innerHTML = '<p class="empty">Não result yet. Answer questions and click “Show result”.</p>'; return; }
-      const sorted = [...scores].sort((a,b) => b.pct - a.pct);
+      const sorted = [...scores].sort((a,b) => (b.pct ?? -1) - (a.pct ?? -1));
       results.innerHTML = sorted.map((s) => `
         <div class="card">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;">
             <strong>${s.name}</strong>
-            <span class="muted">${s.pct}% overlap</span>
+            <span class="muted">${s.pct === null ? 'no comparable position' : s.pct + '% overlap'}</span>
           </div>
-          <div class="result-bar" aria-hidden="true"><span style="width:${s.pct}%"></span></div>
+          <div class="result-bar" aria-hidden="true"><span style="width:${s.pct === null ? 0 : s.pct}%"></span></div>
           <p class="small muted" style="margin-top:10px;">Based on ${answered} answered question(s). Simplified position approximations, not official party answers.</p>
         </div>
       `).join('');
@@ -75,16 +75,20 @@ import compass from "../../data/compass.json";
       e.preventDefault();
       const data = new FormData(form);
       let answered = 0;
+      const STANCE_NUM = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
+      answered = compass.questions.filter((q) => { const v = data.get(q.id); return v !== null && v !== ''; }).length;
       const scores = compass.parties.map((p) => {
         let dist = 0; let count = 0;
         for (const q of compass.questions) {
           const v = data.get(q.id);
           if (v === null || v === '') continue;
-          count++; dist += Math.abs(Number(v) - Number(p.positions[q.id] ?? 0));
+          const pos = (p.positions || {})[q.id];
+          const pv = pos && typeof pos === 'object' ? STANCE_NUM[pos.stance] : undefined;
+          if (pv === undefined) continue;
+          count++; dist += Math.abs(Number(v) - pv);
         }
-        answered = Math.max(answered, count);
-        const max = Math.max(1, count) * maxDistPerQ;
-        return { name: p.name, pct: Math.round((1 - dist / max) * 100) };
+        const pct = count > 0 ? Math.round((1 - dist / (count * maxDistPerQ)) * 100) : null;
+        return { name: p.name, pct };
       });
       render(scores, answered);
       document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
