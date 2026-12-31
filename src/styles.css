@@ -864,6 +864,7 @@ img,svg{border-radius:0}
 .party-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);border-color:color-mix(in srgb, var(--color-primary) 28%, var(--color-line));text-decoration:none}
 .party-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .party-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;min-width:0}
+.party-color-bar{width:4px;height:40px;border-radius:2px;flex:0 0 4px}
 .party-card-top > .party-logo{flex-shrink:1;min-width:0}
 /* Logo-Kachel: bewusst immer hell, damit auch Logos mit dunkler Schrift
    in allen Themes lesbar bleiben. H├Âhe fest, Breite folgt dem Logo-Seitenverh├ñltnis. */
