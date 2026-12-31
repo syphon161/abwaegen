@@ -213,8 +213,14 @@ const aboutSentences = [
         if (mq.matches) {
           grid.removeAttribute('data-active-side');
         } else {
-          const active = tabs.find(t => t.classList.contains('is-active'))?.getAttribute('data-arg-tab') || 'pro';
-          activate(active);
+          // On mobile: always show both sides, no tab switching
+          grid.removeAttribute('data-active-side');
+          // Ensure both tabs are visible (remove is-active from both, or set neither)
+          tabs.forEach((t) => {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+            t.tabIndex = 0;
+          });
         }
       }
       syncLayout();

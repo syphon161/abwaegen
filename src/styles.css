@@ -1127,6 +1127,7 @@ html,body{overflow-x:clip}
 .arg-layout{display:flex;flex-direction:column;gap:16px}
 .arg-tabs{display:none;gap:8px}
 .arg-tab{appearance:none;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-ink);border-radius:999px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.arg-tab:not(.is-active){background:var(--color-bg-muted)}
 .arg-tab:hover{background:var(--color-bg-muted);border-color:var(--color-border-strong)}
 .arg-tab.is-active,.arg-tab.is-active:hover{background:var(--color-primary);color:var(--color-bg);border-color:var(--color-primary)}
 .arg-grid-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -1193,8 +1194,9 @@ html,body{overflow-x:clip}
   .arg-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 860px){
-  .arg-tabs{display:flex}
-  .arg-columns{grid-template-columns:1fr}
+  .arg-tabs{display:none}
+  .arg-paired-grid{grid-template-columns:1fr}
+  .arg-grid-heads{display:none}
 }
 @media (max-width: 640px){
   .arg-topic-grid{grid-template-columns:1fr}
