@@ -166,8 +166,35 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
     const fmtPct = (v) => typeof v === 'number' ? v.toFixed(1).replace('.', ',') + ' %' : 'keine Angabe';
     const resultFor = (s) => (s ? s[mode] : null);
 
-    function applyColors() {
+    function luminance(hex) {
+      const v = String(hex || '').replace('#', '');
+      if (!/^[0-9a-f]{6}$/i.test(v)) return 0.5;
+      const [r, g, b] = [0, 2, 4]
+        .map((i) => parseInt(v.slice(i, i + 2), 16) / 255)
+        .map((x) => (x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function mixHex(hex, target, t) {
+      const v = String(hex || '').replace('#', '');
+      const w = String(target || '').replace('#', '');
+      if (!/^[0-9a-f]{6}$/i.test(v) || !/^[0-9a-f]{6}$/i.test(w)) return hex;
+      const out = [0, 2, 4].map((i) => {
+        const a = parseInt(v.slice(i, i + 2), 16);
+        const b = parseInt(w.slice(i, i + 2), 16);
+        return Math.round(a + (b - a) * t).toString(16).padStart(2, '0');
+      }).join('');
+      return '#' + out;
+    }
+    function displayFill(color) {
       const isDark = document.documentElement.classList.contains('dark');
+      if (!color || color.startsWith('var(')) return color;
+      const l = luminance(color);
+      if (isDark && l <= 0.08) return mixHex(color, '#FFFFFF', 0.35);
+      if (!isDark && l >= 0.92) return mixHex(color, '#000000', 0.12);
+      return color;
+    }
+
+    function applyColors() {
       paths.forEach((p) => {
         const s = bySlug[p.getAttribute('data-state')];
         if (!s) return;
@@ -181,7 +208,7 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
         const hasPartyOutline = Boolean(r && r.leader && partyOutlines[r.leader.name]);
         const isCduCsu = r && r.leader && /cdu|csu/i.test(r.leader.name);
         p.classList.toggle('is-outlined', hasPartyOutline || isCduCsu);
-        p.style.fill = fillColor;
+        p.style.fill = displayFill(fillColor);
         const on = active === s.slug;
         p.classList.toggle('is-active', on);
         p.setAttribute('aria-pressed', String(on));

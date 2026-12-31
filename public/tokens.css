@@ -56,6 +56,12 @@
   --warn:var(--color-warn);
   --ok:var(--color-ok);
 
+  /* Kartenkategorien (Wahltermine) - neutrale Datenfarben, kein Parteibezug */
+  --map-term-soon:#C46A2B;
+  --map-term-mid:#2F7D7A;
+  --map-term-later:#6A7FA8;
+  --map-term-unknown:#A0A39C;
+
   /* Aliase für ältere Komponenten (waren nie definiert und fielen auf
      Vererbung/currentColor zurück. Dadurch entstehen sonst z. B. harte Rahmen und
      ungemutete Fließtexte). */
@@ -161,6 +167,10 @@ html.dark{
   --color-primary-soft:#1D3336;
   --color-warn:#E7C27A;
   --color-ok:#8FD0B2;
+  --map-term-soon:#E08A4A;
+  --map-term-mid:#5FB8B2;
+  --map-term-later:#94A7CC;
+  --map-term-unknown:#8A8E93;
   --color-focus:#D8AE63;
   --color-overlay:rgba(20,23,31,0.92);
   --paper:var(--color-bg);
