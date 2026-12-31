@@ -135,7 +135,7 @@
 @media (max-width:700px){.bento-feature{grid-column:span 12}}
 
 /* Settings page */
-.page-hero-compact{padding-bottom:18px}
+.page-hero-compact{padding-bottom:8px}
 .settings-page{padding-top:18px}
 .settings-page-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:18px;align-items:start}
 .settings-page-card{padding:var(--space-5) var(--space-6);border:1px solid var(--color-border);border-radius:var(--radius-lg,24px);background:var(--color-surface);box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -238,7 +238,7 @@ footer,
 .primary-nav{padding-top:0 !important;padding-bottom:0 !important;}
 .site-footer,footer{padding-top:24px !important;padding-bottom:16px !important;}
 .home-hero{padding-top:28px !important;padding-bottom:18px !important;}
-.page-hero{padding-top:52px !important;padding-bottom:34px !important;}
+.page-hero{padding-top:24px !important;padding-bottom:16px !important;}
 .content{padding-top:36px !important;padding-bottom:40px !important;}
 .modules-section{padding-top:32px !important;padding-bottom:0 !important;}
 .how-it-works,.faq{padding-top:48px !important;padding-bottom:48px !important;}
@@ -275,24 +275,14 @@ h1 em{
   font-style: normal !important;
 }
 .page-hero .kicker{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin:0 0 14px;
-  padding:6px 12px;
-  border:1px solid var(--color-border);
-  border-radius:999px;
-  background:var(--color-bg-muted);
-  color:var(--color-text-muted);
-  font-size:.72rem;
-  font-weight:600;
-  letter-spacing:.08em;
-  text-transform:uppercase;
+  display:none;
 }
 .page-hero .dek,
 .page-hero p.dek{
   color: var(--color-text-muted);
-  max-width: 700px;
+  max-width: 500px;
+  font-size: .9rem;
+  line-height: 1.4;
   margin: 0;
   font-size: 1.02rem;
   line-height: 1.75;
