@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-31",
-    "count": 10,
+    "count": 11,
     "condensed": false
   },
   "summary": {
@@ -10,35 +10,80 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2026-12-31T11:02:07.127Z",
-    "repairedAt": "2026-12-31T11:02:07.601Z",
+    "generatedAt": "2026-12-31T23:01:34.708Z",
     "sentences": [
-      "Die Bundesregierung setzt die EU-Vorgaben für Energieeffizienz mit einem neuen Gesetz um, um unnötige Auflagen zu beseitigen.",
-      "Die AfD überholt die Partei von Kanzler Merz und stellt erstmals einen Ministerpräsidenten.",
-      "Die Trump-Regierung berät über mögliche neue Militärschläge in Iran, nachdem Donald Trump und seine Sicherheitsberater gesprochen haben.",
-      "Das Gesundheitsministerium will das riskante Trinkverhalten verringern, da jeder dritte Erwachsene in Deutschland gesundheitliche Folgen fürchten muss.",
-      "Die Bundesregierung plant für das Jahr 2027 eine Wahl, die das politische Geschehen prägen wird."
+      "Die Trump-Regierung berät über mögliche neue Militärschläge gegen Iran.",
+      "Die Bundesregierung plant eine höhere Steuer auf süße Mixgetränke und die Abschaffung des begleiteten Trinkens für 14- und 15-Jährige.",
+      "Der Bundestag hat die erste Stufe der Pflegereform beschlossen.",
+      "Mit einem neuen Gesetz sollen unnötige Auflagen und Berichtspflichten für die Energieeffizienz entfallen.",
+      "Nach dem US-Luftangriff auf Havanna herrscht in der kubanischen Hauptstadt weitgehend Normalität."
     ],
-    "dropped": [
-      {
-        "sentence": "Der Bundestag hat die erste Stufe der Pflegereform beschlossen, die ab 2027 in Kraft tritt.",
-        "reason": "Name/Begriff nicht in den Quellen: Kraft"
-      }
-    ],
-    "text": "Die Bundesregierung setzt die EU-Vorgaben für Energieeffizienz mit einem neuen Gesetz um, um unnötige Auflagen zu beseitigen. Die AfD überholt die Partei von Kanzler Merz und stellt erstmals einen Ministerpräsidenten. Die Trump-Regierung berät über mögliche neue Militärschläge in Iran, nachdem Donald Trump und seine Sicherheitsberater gesprochen haben. Das Gesundheitsministerium will das riskante Trinkverhalten verringern, da jeder dritte Erwachsene in Deutschland gesundheitliche Folgen fürchten muss. Die Bundesregierung plant für das Jahr 2027 eine Wahl, die das politische Geschehen prägen wird."
+    "dropped": [],
+    "text": "Die Trump-Regierung berät über mögliche neue Militärschläge gegen Iran. Die Bundesregierung plant eine höhere Steuer auf süße Mixgetränke und die Abschaffung des begleiteten Trinkens für 14- und 15-Jährige. Der Bundestag hat die erste Stufe der Pflegereform beschlossen. Mit einem neuen Gesetz sollen unnötige Auflagen und Berichtspflichten für die Energieeffizienz entfallen. Nach dem US-Luftangriff auf Havanna herrscht in der kubanischen Hauptstadt weitgehend Normalität."
   },
   "top": {
-    "id": "auto-www1-wdr-de-nrw-pflege-pflegereform-1-100-html",
-    "title": "Pflegereform: Diese Änderungen kommen ab 2027",
-    "category": "abstimmung",
-    "what": "Nach Kritik und Änderungen hat der Bundestag die erste Stufe der Pflegereform beschlossen. Was sich für Betroffene in NRW ändert.",
+    "id": "auto-www-zdfheute-de-politik-ausland-berichte-usa-trump-regierung",
+    "title": "Berichte: Trump-Regierung berät über Vorgehen in Iran",
+    "category": "regierung",
+    "what": "Die Trump-Regierung berät über das weitere Vorgehen der USA im Iran. Donald Trump und seine Sicherheitsberater haben über dieses Thema gesprochen. Berichten zufolge umfasst die Debatte auch mögliche neue Militärschläge.",
     "source": {
-      "label": "WDR: Nachrichten",
-      "url": "https://www1.wdr.de/nrw/pflege-pflegereform-1-100.html",
+      "label": "ZDFheute: Politik",
+      "url": "https://www.zdfheute.de/politik/ausland/berichte-usa-trump-regierung-vorgehen-iran-100.html",
       "date": "2026-12-31"
     }
   },
   "items": [
+    {
+      "id": "auto-www-zdfheute-de-politik-ausland-berichte-usa-trump-regierung",
+      "date": "2026-12-31",
+      "title": "Berichte: Trump-Regierung berät über Vorgehen in Iran",
+      "summary": "Die Trump-Regierung berät über das weitere Vorgehen der USA im Iran. Donald Trump und seine Sicherheitsberater haben über dieses Thema gesprochen. Berichten zufolge umfasst die Debatte auch mögliche neue Militärschläge.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "ZDFheute: Politik",
+          "url": "https://www.zdfheute.de/politik/ausland/berichte-usa-trump-regierung-vorgehen-iran-100.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Die Trump-Regierung berät über das weitere Vorgehen der USA im Iran. Donald Trump und seine Sicherheitsberater haben über dieses Thema gesprochen. Berichten zufolge umfasst die Debatte auch mögliche neue Militärschläge.",
+      "firstSeenAt": "2026-12-31T08:07:38.816Z"
+    },
+    {
+      "id": "auto-www-ndr-de-nachrichten-info-hoehere-steuern-bundesregierung-",
+      "date": "2026-12-31",
+      "title": "Höhere Steuern: Bundesregierung will mehr Alkoholprävention",
+      "summary": "Bereits beschlossen ist eine höhere Steuer auf süße Mixgetränke. Das begleitete Trinken für 14- und 15-Jährige soll abgeschafft werden.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "NDR Info",
+          "url": "https://www.ndr.de/nachrichten/info/hoehere-steuern-bundesregierung-will-mehr-alkoholpraevention,audio-3686952.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "ndr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "abstimmung",
+      "what": "Bereits beschlossen ist eine höhere Steuer auf süße Mixgetränke. Das begleitete Trinken für 14- und 15-Jährige soll abgeschafft werden.",
+      "firstSeenAt": "2026-12-31T23:01:34.830Z"
+    },
     {
       "id": "auto-www1-wdr-de-nrw-pflege-pflegereform-1-100-html",
       "date": "2026-12-31",
@@ -90,29 +135,30 @@
       "firstSeenAt": "2026-12-31T11:02:07.677Z"
     },
     {
-      "id": "auto-www1-wdr-de-nrw-ruhrgebiet-duisburg-wurst-erika-rente-kult-1",
+      "id": "auto-www-dw-com-de-nach-dem-us-angriff-kuba-zwischen-angst-und-un",
       "date": "2026-12-31",
-      "title": "Erika Gemeinhardt verabschiedet sich vom Wochenmarkt",
-      "summary": "Über 25 Jahre hat Erika Gemeinhardt hinter der Fleischtheke auf Duisburger Märkten gearbeitet. Jetzt ist Schluss mit der Wurst.",
-      "status": "Quellenbasiert (Auszug)",
+      "title": "Nach dem US-Angriff: Kuba zwischen Angst und Ungewissheit",
+      "summary": "Nach dem US-Luftangriff auf Havanna herrscht in der kubanischen Hauptstadt weitgehend Normalität. Die Bevölkerung hat den ersten Schock überstanden, bleibt aber angespannt. Die Situation in der Stadt wird von Angst und Ungewissheit geprägt.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-31",
       "sources": [
         {
-          "label": "WDR: Nachrichten",
-          "url": "https://www1.wdr.de/nrw/ruhrgebiet/duisburg/wurst-erika-rente-kult-100.html",
+          "label": "Deutsche Welle: Nachrichten",
+          "url": "https://www.dw.com/de/nach-dem-us-angriff-kuba-zwischen-angst-und-ungewissheit/a-80324120?maca=de-rss-de-all-1119-rdf",
           "date": "2026-12-31"
         }
       ],
       "tags": [
-        "wdr",
-        "Automatisch"
+        "dw",
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "gesetz",
-      "what": "Über 25 Jahre hat Erika Gemeinhardt hinter der Fleischtheke auf Duisburger Märkten gearbeitet. Jetzt ist Schluss mit der Wurst.",
-      "firstSeenAt": "2026-12-31T08:07:38.816Z"
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Nach dem US-Luftangriff auf Havanna herrscht in der kubanischen Hauptstadt weitgehend Normalität. Die Bevölkerung hat den ersten Schock überstanden, bleibt aber angespannt. Die Situation in der Stadt wird von Angst und Ungewissheit geprägt.",
+      "firstSeenAt": "2026-12-31T23:01:34.830Z"
     },
     {
       "id": "auto-www-dw-com-de-koalitionsstreit-wahlen-afd-2027-schicksalsjah",
@@ -138,32 +184,6 @@
       "aiMode": "workers-ai-rest",
       "category": "regierung",
       "what": "2026 gilt als schwieriges Jahr für Kanzler Merz, da die AfD seine Partei überholt und erstmals einen Ministerpräsidenten stellt. 2027 steht erneut eine Wahl an, die das politische Geschehen prägen wird. Die Koalition mit der SPD wird weiterhin von Streitigkeiten geprägt sein. Merz steht vor einem Jahr mit großen Herausforderungen.",
-      "firstSeenAt": "2026-12-31T08:07:38.816Z"
-    },
-    {
-      "id": "auto-www-zdfheute-de-politik-ausland-berichte-usa-trump-regierung",
-      "date": "2026-12-31",
-      "title": "Berichte: Trump-Regierung berät über Vorgehen in Iran",
-      "summary": "Die Trump-Regierung berät über das weitere Vorgehen der USA im Iran. Donald Trump und seine Sicherheitsberater haben über dieses Thema gesprochen. Berichten zufolge umfasst die Debatte auch mögliche neue Militärschläge.",
-      "status": "KI-Entwurf (quellenbasiert)",
-      "lastChecked": "2026-12-31",
-      "sources": [
-        {
-          "label": "ZDFheute: Politik",
-          "url": "https://www.zdfheute.de/politik/ausland/berichte-usa-trump-regierung-vorgehen-iran-100.html",
-          "date": "2026-12-31"
-        }
-      ],
-      "tags": [
-        "zdf",
-        "Automatisch",
-        "KI-Entwurf"
-      ],
-      "auto": true,
-      "aiDraft": true,
-      "aiMode": "workers-ai-rest",
-      "category": "regierung",
-      "what": "Die Trump-Regierung berät über das weitere Vorgehen der USA im Iran. Donald Trump und seine Sicherheitsberater haben über dieses Thema gesprochen. Berichten zufolge umfasst die Debatte auch mögliche neue Militärschläge.",
       "firstSeenAt": "2026-12-31T08:07:38.816Z"
     },
     {
@@ -217,6 +237,31 @@
       "firstSeenAt": "2026-12-31T08:07:38.816Z"
     },
     {
+      "id": "auto-www-swr-de-plusminus-von-ki-agenten-bis-energiekrise-was-202",
+      "date": "2026-12-31",
+      "title": "Von KI-Agenten bis Energiekrise: Was 2026 die Wirtschaft veränderte",
+      "summary": "KI-Agenten übernehmen Aufgaben, Kriege erschüttern die Weltwirtschaft. 2026 zeigt, wie schnell Gewissheiten kippen.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "SWR Aktuell",
+          "url": "https://www.swr.de/plusminus/von-ki-agenten-bis-energiekrise-was-2026-die-wirtschaft-veraenderte-100.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "swr",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "KI-Agenten übernehmen Aufgaben, Kriege erschüttern die Weltwirtschaft. 2026 zeigt, wie schnell Gewissheiten kippen.",
+      "firstSeenAt": "2026-12-30T23:02:11.592Z"
+    },
+    {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-gesetzliche-neurege",
       "date": "2026-12-31",
       "title": "Was ist neu im Januar 2027?",
@@ -264,31 +309,6 @@
       "aiMode": "excerpt",
       "category": "meldung",
       "what": "Ein Bündnis aus verschiedenen linken Gruppen hat zum Protest aufgerufen. Ein Teil der Initiative \"Gen Z regelt\" stellt sich gegen die heutige Demo.",
-      "firstSeenAt": "2026-12-30T23:02:11.592Z"
-    },
-    {
-      "id": "auto-www-swr-de-plusminus-von-ki-agenten-bis-energiekrise-was-202",
-      "date": "2026-12-31",
-      "title": "Von KI-Agenten bis Energiekrise: Was 2026 die Wirtschaft veränderte",
-      "summary": "KI-Agenten übernehmen Aufgaben, Kriege erschüttern die Weltwirtschaft. 2026 zeigt, wie schnell Gewissheiten kippen.",
-      "status": "Quellenbasiert (Auszug)",
-      "lastChecked": "2026-12-31",
-      "sources": [
-        {
-          "label": "SWR Aktuell",
-          "url": "https://www.swr.de/plusminus/von-ki-agenten-bis-energiekrise-was-2026-die-wirtschaft-veraenderte-100.html",
-          "date": "2026-12-31"
-        }
-      ],
-      "tags": [
-        "swr",
-        "Automatisch"
-      ],
-      "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "meldung",
-      "what": "KI-Agenten übernehmen Aufgaben, Kriege erschüttern die Weltwirtschaft. 2026 zeigt, wie schnell Gewissheiten kippen.",
       "firstSeenAt": "2026-12-30T23:02:11.592Z"
     }
   ]
