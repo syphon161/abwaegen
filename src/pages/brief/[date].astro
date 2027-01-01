@@ -43,7 +43,7 @@ const catIcon = (c) => {
   return icons[c] || icons.meldung;
 };
 ---
-<Base title={`Brief vom ${fmt(date)} - Abwägen`} description={`Alle Brief-Einträge vom ${fmt(date)}.`} active="brief" crumbLabel={fmt(date)}>
+<Base title={`Brief vom ${fmt(date)} - Abwägen`} description={`Alle Brief-Einträge vom ${fmt(date)} mit Kurzfassung, Einordnung und Originalquellen.`} active="brief" crumbLabel={fmt(date)}>
   <section class="page-hero">
     <p class="kicker"><a class="inline" href="/brief/">Brief</a> · Tag</p>
     <h1>{fmt(date)}</h1>
