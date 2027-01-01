@@ -155,40 +155,42 @@ function makeWhatChanges(item, detail) {
 
 function buildProContra(item, detail) {
   const title = cleanTitle(item.title);
-  const source = { label: 'abgeordnetenwatch: Abstimmung (Beschreibung)', url: item.source?.url || detail?.abgeordnetenwatch_url, date: item.date };
-  const bt = (detail?.field_related_links || []).find(l => /bundestag\.de/.test(l?.uri || ''));
-  const contraSource = bt ? { label: 'Deutscher Bundestag: Parlamentsdokument/Archiv', url: bt.uri, date: item.date } : { label: 'Deutscher Bundestag: Abstimmungen (Archiv)', url: 'https://www.bundestag.de/parlament/plenum/abstimmung/abstimmung', date: item.date };
+  const source = { label: 'abgeordnetenwatch: Abstimmungsergebnis', url: item.source?.url || detail?.abgeordnetenwatch_url, date: item.date };
   const subject = title.replace(/\(Beschlussempfehlung\)/i, '').replace(/\s+/g, ' ').trim();
   const isBeschluss = /beschlussempfehlung/i.test(item.title) || /ablehnung eines antrags/i.test(item.title.toLowerCase());
   const isGesetz = /gesetz|reform|finanzierung|haushalt|etat|bericht|fortsetzung|zustimmung|einsatz|vereinbarung|abkommen/i.test(item.title.toLowerCase());
-
+  const t = item.totals || {};
+  const n = Number(t.no) || 0;
+  const a = Number(t.abstain) || 0;
+  const ns = Number(t.no_show) || 0;
+  const y = Number(t.yes) || 0;
+  const result = item.result || 'unbekannt';
+  const contraText = 'Contra (Abstimmungsergebnis): Bei der namentlichen Abstimmung gab es ' + n + ' Gegenstimmen, ' + a + ' Enthaltungen und ' + ns + ' nicht beteiligte Abgeordnete (' + y + ' Ja-Stimmen). Ergebnis: ' + result + '.';
   if (isBeschluss) {
     return {
       pro: `Pro (Antrag im Bundestag): Die vorgeschlagene Maßnahme „${subject}“ sollte umgesetzt werden.`,
-      contra: `Contra (Mehrheitsentscheidung): Der Antrag wurde abgelehnt; die Mehrheit folgte der Beschlussempfehlung gegen den Antrag.`,
+      contra: contraText,
       proSource: source,
-      contraSource
+      contraSource: source
     };
   }
   if (isGesetz) {
     return {
       pro: `Pro (Vorlage): Die Vorlage „${subject}“ soll das benannte Ziel umsetzen oder fortführen.`,
-      contra: `Contra (Gegenposition im Verfahren): Kritikerinnen und Kritiker bezweifelten Nutzen, Ausgestaltung, Kosten oder Folgen der Vorlage; die Bewertung ist je nach Quelle unterschiedlich.`,
+      contra: contraText,
       proSource: source,
-      contraSource,
+      contraSource: source,
       contested: true
     };
   }
-  // Generic but factual: describe the two possible vote directions.
   return {
     pro: `Pro (Zustimmung): Eine Zustimmung würde die Vorlage „${subject}“ im Bundestag annehmen oder unterstützen.`,
-    contra: `Contra (Ablehnung): Eine Ablehnung würde die Vorlage „${subject}“ stoppen oder die bisherige Regelung beibehalten.`,
+    contra: contraText,
     proSource: source,
-    contraSource: { label: 'Deutscher Bundestag: Abstimmungen (Archiv)', url: 'https://www.bundestag.de/parlament/plenum/abstimmung/abstimmung', date: item.date },
+    contraSource: source,
     contested: true
   };
 }
-
 function isComplete(card) {
   const has = (v) => typeof v === 'string' && v.trim().length > 0;
   const isUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u);
