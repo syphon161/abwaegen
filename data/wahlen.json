@@ -137,13 +137,13 @@
       "level": "Land",
       "state": "Saarland",
       "date": "2027-04-18",
-      "status": "Termin aus API (offiziell prüfen)",
+      "status": "Termin laut offizieller Quelle / Quellenlage",
       "source": {
         "label": "Bundeswahlleiterin: Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
       "fetchedAt": "2027-01-01T14:00:43.306Z",
-      "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
+      "notes": ""
     },
     {
       "id": "landtag-schleswig-holstein",
@@ -152,13 +152,13 @@
       "level": "Land",
       "state": "Schleswig-Holstein",
       "date": "2027-04-18",
-      "status": "Termin aus API (offiziell prüfen)",
+      "status": "Termin laut offizieller Quelle / Quellenlage",
       "source": {
         "label": "Bundeswahlleiterin: Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
       "fetchedAt": "2027-01-01T14:00:43.307Z",
-      "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
+      "notes": ""
     },
     {
       "id": "landtag-nordrhein-westfalen",
@@ -182,13 +182,13 @@
       "level": "Land",
       "state": "Bremen",
       "date": "2027-05-30",
-      "status": "Termin aus API (offiziell prüfen)",
+      "status": "Termin laut offizieller Quelle / Quellenlage",
       "source": {
         "label": "Bundeswahlleiterin: Künftige Wahltermine",
         "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
       },
       "fetchedAt": "2027-01-01T14:00:43.304Z",
-      "notes": "Datum aus abgeordnetenwatch.de API übernommen; offizielle Landeswahlleiter-Quelle prüfen."
+      "notes": ""
     },
     {
       "id": "landtag-niedersachsen",
@@ -226,29 +226,14 @@
       "name": "Landtagswahl Mecklenburg-Vorpommern",
       "level": "Land",
       "state": "Mecklenburg-Vorpommern",
-      "date": "2026-12-02",
-      "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
+      "date": "2026-09-20",
+      "status": "Letzte bekannte Wahl (kein zuk?nftiger Termin best?tigt)",
       "source": {
         "label": "Landeswahlleiterin Mecklenburg-Vorpommern",
-        "url": "https://www.laiv-mv.de/Wahlen/"
+        "url": "https://www.laiv-mv.de/Wahlen/Landtagswahlen/2026/"
       },
       "fetchedAt": "2027-01-01T14:00:43.305Z",
-      "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
-    },
-    {
-      "id": "landtag-bayern",
-      "type": "landtag",
-      "name": "Landtagswahl Bayern",
-      "level": "Land",
-      "state": "Bayern",
-      "date": "2026-11-10",
-      "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
-      "source": {
-        "label": "Landeswahlleiter Bayern",
-        "url": "https://www.statistik.bayern.de/wahlen/landtagswahlen/index.html"
-      },
-      "fetchedAt": "2027-01-01T14:00:43.304Z",
-      "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
+      "notes": "Letzte Landtagswahl am 20.09.2026. N?chster Termin noch nicht offiziell festgesetzt."
     },
     {
       "id": "landtag-berlin",
@@ -301,14 +286,14 @@
       "name": "Landtagswahl Baden-Württemberg",
       "level": "Land",
       "state": "Baden-Württemberg",
-      "date": "2026-03-09",
-      "status": "Letzte bekannte Wahl (kein zukünftiger Termin bestätigt)",
+      "date": "2026-03-08",
+      "status": "Letzte bekannte Wahl (kein zuk?nftiger Termin best?tigt)",
       "source": {
-        "label": "Landeswahlleiterin Baden-Württemberg",
+        "label": "Landeswahlleiterin Baden-W\u00FCrttemberg",
         "url": "https://im.baden-wuerttemberg.de/de/land-kommunen/lebendige-demokratie/wahlen/landtagswahl-2026"
       },
       "fetchedAt": "2027-01-01T14:00:43.303Z",
-      "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
+      "notes": "Letzte Landtagswahl am 08.03.2026. N?chster regul?rer Termin voraussichtlich 2031."
     },
     {
       "id": "landtag-hamburg",
@@ -369,6 +354,21 @@
       },
       "fetchedAt": "2027-01-01T14:00:43.307Z",
       "notes": "Vergangenes Datum als letzte bekannte Wahl gespeichert. Nächster Termin bitte über offizielle Landeswahlleiter-Quelle prüfen."
+    },
+    {
+      "id": "landtag-bayern",
+      "type": "landtag",
+      "name": "Landtagswahl Bayern",
+      "level": "Land",
+      "state": "Bayern",
+      "date": "2023-10-08",
+      "status": "Letzte bekannte Wahl (kein zuk?nftiger Termin best?tigt)",
+      "source": {
+        "label": "Bundeswahlleiterin - K?nftige Wahltermine",
+        "url": "https://www.bundeswahlleiterin.de/service/wahltermine.html"
+      },
+      "fetchedAt": "2027-01-01T14:00:43.304Z",
+      "notes": "Letzte Landtagswahl am 08.10.2023. N?chste Landtagswahl voraussichtlich Herbst 2028 (Bundeswahlleiterin, ohne festgesetzten Termin)."
     },
     {
       "id": "landtag-hessen",
