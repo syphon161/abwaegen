@@ -534,7 +534,7 @@ const structuredData = {
         if (activeDesign) document.documentElement.dataset.themeName = activeDesign;
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
         const m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', dark ? '#14181d' : '#f7f6f2');
+        if (m) m.setAttribute('content', dark ? '#14171f' : '#f7f6f2');
       } catch {}
     })();
   </script>
@@ -546,6 +546,8 @@ const structuredData = {
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preload" href="/fonts/source-serif-4-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/ibm-plex-sans-600-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/feinschliff.css" />
   {!noindex && (
     <>
@@ -567,6 +569,7 @@ const structuredData = {
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={title} />
@@ -574,6 +577,7 @@ const structuredData = {
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image:alt" content={title} />
   <title>{title}</title>
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>

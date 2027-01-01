@@ -569,9 +569,9 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       </div>
                       <div class="vote-bars" aria-label="Stimmenverteilung">
                         <div class="vote-bar-row"><span class="small muted">Ja</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.yes) + '%;--bar-color:var(--color-primary)'}></i></div><span class="small">{c.yes ?? 0}</span></div>
-                        <div class="vote-bar-row"><span class="small muted">Nein</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.no) + '%;--bar-color:#8a7f73'}></i></div><span class="small">{c.no ?? 0}</span></div>
-                        <div class="vote-bar-row"><span class="small muted">Enth.</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.abstain) + '%;--bar-color:#b8b2a8'}></i></div><span class="small">{c.abstain ?? 0}</span></div>
-                        <div class="vote-bar-row"><span class="small muted">Nicht</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.no_show) + '%;--bar-color:#d8d5ce'}></i></div><span class="small">{c.no_show ?? 0}</span></div>
+                        <div class="vote-bar-row"><span class="small muted">Nein</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.no) + '%;--bar-color:var(--color-text-muted)'}></i></div><span class="small">{c.no ?? 0}</span></div>
+                        <div class="vote-bar-row"><span class="small muted">Enth.</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.abstain) + '%;--bar-color:color-mix(in srgb,var(--color-text-muted) 62%,var(--color-bg))'}></i></div><span class="small">{c.abstain ?? 0}</span></div>
+                        <div class="vote-bar-row"><span class="small muted">Nicht</span><div class="result-bar-track" aria-hidden="true"><i style={'--bar:' + pct(c.no_show) + '%;--bar-color:color-mix(in srgb,var(--color-text-muted) 34%,var(--color-bg))'}></i></div><span class="small">{c.no_show ?? 0}</span></div>
                       </div>
                       <p class="small muted" style="margin:8px 0 0 0;">Quelle: {v.source?.url ? <a class="inline" href={v.source.url} target="_blank" rel="noopener noreferrer">{v.source.label || 'abgeordnetenwatch'}</a> : 'Noch keine Daten'}</p>
                     </div>

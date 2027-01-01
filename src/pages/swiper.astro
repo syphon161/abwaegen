@@ -534,7 +534,7 @@ const totalCards = cards.length;
     function logoHtml(frac){
       const meta = factionMeta[frac] || { id: '', short: frac, mono: frac.slice(0,3).toUpperCase() };
       const files = logoMap[meta.id] || [];
-      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map((f) => safeUrl(f)).filter(Boolean).map(f => '<img src="' + esc(f) + '" alt="" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
+      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map((f) => safeUrl(f)).filter(Boolean).map(f => '<img src="' + esc(f) + '" alt="" width="160" height="56" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
       return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(meta.mono || frac.slice(0,3)) + '</span></span>';
     }
 

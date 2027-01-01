@@ -43,7 +43,7 @@ function pageTitle(html, file) {
 
 function pageLabel(pathname) {
   if (pathname === '/' || pathname === '/home') return 'Startseite';
-  const p = pathname.replace(/^\/(en|fr|tr|es|it|pl)\//,'/').replace(/\/$/,'');
+  const p = pathname.replace(/^\/(en|fr|tr|es|it|pl|pt)\//,'/').replace(/\/$/,'');
   if (p.startsWith('/brief')) return 'Daily Brief';
   if (p.startsWith('/wahlen') || p.startsWith('/elections')) return 'Wahlen';
   if (p.startsWith('/parteien') || p.startsWith('/parties')) return 'Parteien';
@@ -83,40 +83,42 @@ function svgFor({ title, kicker, pathname }) {
       .sans { font-family: "IBM Plex Sans", sans-serif; }
     </style>
   </defs>
-  <rect width="1200" height="630" fill="#F6F5F1"/>
-  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#D9D7D1" stroke-width="1.5"/>
-  <rect x="36" y="36" width="1128" height="8" fill="#1F4E6A"/>
+  <!-- Farben entsprechen den zentralen Tokens in src/tokens.css (Standard-Design):
+       Hintergrund color-bg, Rahmen color-border, Primär color-link, Text color-text. -->
+  <rect width="1200" height="630" fill="#F7F6F2"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#D9D6CF" stroke-width="1.5"/>
+  <rect x="36" y="36" width="1128" height="8" fill="#0F5C5C"/>
 
   <!-- wordmark -->
-  <text x="84" y="108" class="sans" font-size="28" font-weight="700" letter-spacing="8" fill="#16181B">ABWÄGEN</text>
-  <text x="84" y="136" class="sans" font-size="14" letter-spacing="2" fill="#5A5E63">ERST ABWÄGEN, DANN WÄHLEN.</text>
+  <text x="84" y="108" class="sans" font-size="28" font-weight="700" letter-spacing="8" fill="#14171F">ABWÄGEN</text>
+  <text x="84" y="136" class="sans" font-size="14" letter-spacing="2" fill="#5C6068">ERST ABWÄGEN, DANN WÄHLEN.</text>
 
   <!-- section label -->
-  <rect x="84" y="186" width="13" height="13" fill="#1F4E6A"/>
-  <text x="107" y="198" class="sans" font-size="15" font-weight="700" letter-spacing="3" fill="#1F4E6A">${esc(kicker.toUpperCase())}</text>
+  <rect x="84" y="186" width="13" height="13" fill="#0F5C5C"/>
+  <text x="107" y="198" class="sans" font-size="15" font-weight="700" letter-spacing="3" fill="#0F5C5C">${esc(kicker.toUpperCase())}</text>
 
   <!-- title -->
-  <text x="84" y="${firstBaseline}" class="serif" font-size="${titleSize}" font-weight="700" fill="#16181B">${titleTspans}</text>
+  <text x="84" y="${firstBaseline}" class="serif" font-size="${titleSize}" font-weight="700" fill="#14171F">${titleTspans}</text>
 
   <!-- divider -->
-  <line x1="84" y1="480" x2="760" y2="480" stroke="#D0CDC6" stroke-width="1.5"/>
+  <line x1="84" y1="480" x2="760" y2="480" stroke="#D9D6CF" stroke-width="1.5"/>
 
   <!-- trust line -->
-  <text x="84" y="516" class="sans" font-size="18" fill="#3F4448">Ohne Werbung  ·  Ohne Tracking  ·  Mit Quellen  ·  Open Source</text>
-  <text x="84" y="552" class="sans" font-size="16" fill="#5A5E63">${esc(url)}</text>
+  <text x="84" y="516" class="sans" font-size="18" fill="#2E333B">Ohne Werbung  ·  Ohne Tracking  ·  Mit Quellen  ·  Open Source</text>
+  <text x="84" y="552" class="sans" font-size="16" fill="#5C6068">${esc(url)}</text>
 
   <!-- scale motif -->
-  <circle cx="1000" cy="330" r="168" fill="none" stroke="#E4E2DB" stroke-width="1.5"/>
+  <circle cx="1000" cy="330" r="168" fill="none" stroke="#ECEAE5" stroke-width="1.5"/>
   <g transform="translate(900.8 227.7) scale(3.1)">
-    <path fill="#1F4E6A" fill-rule="evenodd" d="M30 14H34L46.6 53H49.5V56H36.5V53H40.3L36 39.4H26.4L22.6 53H25.8V56H16V53H18.6ZM31.3 23.5L27.5 36.6H35.3Z"/>
-    <rect x="7" y="14.2" width="50" height="2.8" rx="1.4" fill="#1F4E6A"/>
-    <path d="M9 16L2.8 34M9 16L15.2 34M55 16L48.8 34M55 16L61.2 34" fill="none" stroke="#1F4E6A" stroke-width="1.3" stroke-linecap="round"/>
-    <path fill="#1F4E6A" d="M1.5 33.6H16.5C15.6 39 12.6 41.4 9 41.4S2.4 39 1.5 33.6ZM47.5 33.6H62.5C61.6 39 58.6 41.4 55 41.4S48.4 39 47.5 33.6Z"/>
-    <circle cx="9" cy="15.6" r="2.3" fill="#1F4E6A"/>
-    <circle cx="55" cy="15.6" r="2.3" fill="#1F4E6A"/>
+    <path fill="#0F5C5C" fill-rule="evenodd" d="M30 14H34L46.6 53H49.5V56H36.5V53H40.3L36 39.4H26.4L22.6 53H25.8V56H16V53H18.6ZM31.3 23.5L27.5 36.6H35.3Z"/>
+    <rect x="7" y="14.2" width="50" height="2.8" rx="1.4" fill="#0F5C5C"/>
+    <path d="M9 16L2.8 34M9 16L15.2 34M55 16L48.8 34M55 16L61.2 34" fill="none" stroke="#0F5C5C" stroke-width="1.3" stroke-linecap="round"/>
+    <path fill="#0F5C5C" d="M1.5 33.6H16.5C15.6 39 12.6 41.4 9 41.4S2.4 39 1.5 33.6ZM47.5 33.6H62.5C61.6 39 58.6 41.4 55 41.4S48.4 39 47.5 33.6Z"/>
+    <circle cx="9" cy="15.6" r="2.3" fill="#0F5C5C"/>
+    <circle cx="55" cy="15.6" r="2.3" fill="#0F5C5C"/>
     <circle cx="32" cy="14.2" r="4.6" fill="#C08A2E"/>
   </g>
-  <rect x="36" y="586" width="1128" height="8" fill="#1F4E6A"/>
+  <rect x="36" y="586" width="1128" height="8" fill="#0F5C5C"/>
 </svg>`;
 }
 

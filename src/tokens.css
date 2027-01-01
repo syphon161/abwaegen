@@ -113,6 +113,19 @@
   --radius-md:8px; /* Karten, Panels, Eingaben */
   --radius-lg:12px;
   --radius-pill:999px; /* Chips, Badges, Segmente */
+  --radius-card:var(--radius-md); /* Karten-Container, früher nur in feinschliff.css definiert */
+  --radius-action:var(--radius-sm); /* Primär- und Sekundäraktionen, eine Form für alle Button-Klassen */
+
+  /* Abgeleitete Semantik-Tokens: aus den Basisfarben gemischt, folgen daher
+     automatisch jedem Theme (hell, dunkel, benannte Designs, Hochkontrast). */
+  --color-focus-soft:color-mix(in srgb, var(--color-focus) 18%, transparent);
+  --color-line-soft:var(--color-border);
+  --color-primary-strong:color-mix(in srgb, var(--color-primary) 76%, var(--color-text));
+  --balance-accent:var(--color-messing);
+  --site-top-h:72px;
+  /* Partei-Logo-Kacheln bleiben bewusst hell (dunkle Logoschrift), aber
+     als Token, damit der Ton im Dunkelmodus nicht grell weiß wirkt. */
+  --color-logo-tile:#FCFCFA;
 
   /* Schatten: nur noch ein feiner Hauch von Tiefe. Die Struktur tragen
      Haarlinien und Flächenkontrast, nicht schwebende Karten. */
@@ -171,6 +184,7 @@ html.dark{
   --map-term-mid:#5FB8B2;
   --map-term-later:#94A7CC;
   --map-term-unknown:#8A8E93;
+  --color-logo-tile:#E8E6DF;
   --color-focus:#D8AE63;
   --color-overlay:rgba(20,23,31,0.92);
   --paper:var(--color-bg);
@@ -566,9 +580,9 @@ html.dark .notfound-visual .brand-mark-pair img{filter:drop-shadow(0 12px 20px r
 .toggle-text{display:block;min-width:0}
 .switch{position:relative;display:inline-flex;flex:none;width:48px;height:28px;box-sizing:border-box;margin-top:2px}
 .switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;cursor:pointer;z-index:2}
-.switch-ui{position:absolute;inset:0;box-sizing:border-box;border-radius:999px;background:#cfd3d8;border:1px solid #b9bec6;transition:background-color .18s ease,border-color .18s ease}
+.switch-ui{position:absolute;inset:0;box-sizing:border-box;border-radius:999px;background:var(--color-border);border:1px solid var(--color-border);transition:background-color .18s ease,border-color .18s ease}
 /* left:2px ab Padding-Box + 1px Border = exakt 3px Abstand zur Track-Außenkante */
-.switch-ui::after{content:"";position:absolute;top:50%;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s ease,background-color .18s ease}
+.switch-ui::after{content:"";position:absolute;top:50%;left:2px;width:22px;height:22px;border-radius:50%;background:var(--color-surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s ease,background-color .18s ease}
 .switch input:checked + .switch-ui{background:var(--color-primary);border-color:var(--color-primary)}
 .switch input:checked + .switch-ui::after{transform:translate(20px,-50%)}
 .switch input:focus-visible + .switch-ui{outline:2px solid var(--focus-ring);outline-offset:2px}
@@ -632,7 +646,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .party-card{display:flex;flex-direction:column;gap:10px;min-height:220px;padding:20px;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface);text-decoration:none;color:inherit;box-shadow:var(--shadow-soft);transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease}
 .party-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--color-primary) 24%, var(--color-border));text-decoration:none;color:inherit}
 .party-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.party-monogram{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;padding:0 10px;border-radius:14px;background:#ECEAE5;border:1px solid #D9D6CF;color:#4B4F57;font-size:.9rem;font-weight:700;letter-spacing:.04em}
+.party-monogram{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:52px;padding:0 10px;border-radius:14px;background:var(--color-bg-subtle);border:1px solid var(--color-border);color:var(--color-text-muted);font-size:.9rem;font-weight:700;letter-spacing:.04em}
 .party-monogram-lg{min-width:64px;height:64px;font-size:1rem}
 .party-card-name{margin:0;font-size:1.2rem;line-height:1.25;color:var(--color-text)}
 .party-card-summary{margin:0;color:var(--color-text-muted);font-size:.92rem;line-height:1.6}
@@ -674,7 +688,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 .compare-chip:hover{background:var(--color-bg-muted)}
 .compare-chip.is-active{background:var(--color-primary-soft);color:var(--color-primary);border-color:color-mix(in srgb,var(--color-primary) 28%, var(--color-border))}
 .compare-chip:disabled{opacity:.5;cursor:not-allowed}
-.compare-chip-mono,.compare-colhead .compare-chip-mono{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:#ECEAE5;border:1px solid #D9D6CF;color:#4B4F57;font-size:.72rem;font-weight:700}
+.compare-chip-mono,.compare-colhead .compare-chip-mono{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:var(--color-bg-subtle);border:1px solid var(--color-border);color:var(--color-text-muted);font-size:.72rem;font-weight:700}
 .compare-topic-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .compare-wrap{overflow:auto;border:1px solid var(--color-border);border-radius:var(--radius-card);background:var(--color-surface);box-shadow:var(--shadow-soft);-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
 .compare-table{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;table-layout:fixed}

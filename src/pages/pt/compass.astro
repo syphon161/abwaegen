@@ -118,40 +118,43 @@ import compass from "../../data/compass.json";
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
+            // Farben aus den zentralen Tokens (folgt Hell/Dunkel und dem gewählten Design)
+      const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+      const cBg = cssVar('--color-bg'), cText = cssVar('--color-text'), cMuted = cssVar('--color-text-muted'), cSoft = cssVar('--color-text-soft'), cBar = cssVar('--color-border'), cPrimary = cssVar('--color-primary');
       // background
-      ctx.fillStyle = '#f7f6f2';
+      ctx.fillStyle = cBg;
       ctx.fillRect(0,0,width,height);
-      ctx.fillStyle = '#1a1a1a';
+      ctx.fillStyle = cText;
       ctx.font = '700 18px Arial, sans-serif';
       ctx.fillText('Abwägen', pad, pad);
       ctx.font = '700 42px Georgia, serif';
       ctx.fillText(title.slice(0, 60), pad, pad + 58);
       ctx.font = '400 18px Arial, sans-serif';
-      ctx.fillStyle = '#555';
+      ctx.fillStyle = cMuted;
       ctx.fillText(subtitle.slice(0, 90), pad, pad + 92);
       ctx.fillText(new Date().toLocaleDateString('pt-PT'), pad, pad + 122);
       // rows
       const top = pad + headerH;
       rows.forEach((row, i) => {
         const y = top + i * rowH;
-        ctx.fillStyle = '#1a1a1a';
+        ctx.fillStyle = cText;
         ctx.font = '600 20px Arial, sans-serif';
         ctx.fillText(row.name.slice(0, 60), pad, y);
         ctx.font = '400 18px Arial, sans-serif';
-        ctx.fillStyle = '#444';
+        ctx.fillStyle = cSoft;
         ctx.fillText(row.pctText, width - pad - 220, y);
         // bar
         const barX = pad;
         const barY = y + 14;
         const barW = width - pad * 2;
         const barH = 10;
-        ctx.fillStyle = '#d8d5ce';
+        ctx.fillStyle = cBar;
         ctx.fillRect(barX, barY, barW, barH);
-        ctx.fillStyle = '#4f6d5a';
+        ctx.fillStyle = cPrimary;
         ctx.fillRect(barX, barY, Math.max(0, Math.min(barW, barW * (row.pct/100))), barH);
       });
       // footer
-      ctx.fillStyle = '#666';
+      ctx.fillStyle = cMuted;
       ctx.font = '400 15px Arial, sans-serif';
       ctx.fillText(note, pad, height - pad + 10);
       ctx.fillText(location.href, pad, height - pad + 34);

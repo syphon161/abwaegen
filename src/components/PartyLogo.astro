@@ -34,6 +34,6 @@ const sizeClass = size === "lg" ? " party-logo--lg" : size === "sm" ? " party-lo
 ---
 <span class={"party-logo" + sizeClass + (isPair ? " party-logo--pair" : "") + (cls ? " " + cls : "")} aria-hidden="true">
   {logoFiles.length
-    ? logoFiles.map((file) => <img src={file} alt="" loading="lazy" decoding="async" fetchpriority="low" class="party-logo-img" />)
+    ? logoFiles.map((file) => <img src={file} alt="" width="160" height="56" loading="lazy" decoding="async" fetchpriority="low" class="party-logo-img" />)
     : <span class="party-logo-text">{monogram}</span>}
 </span>

@@ -147,9 +147,9 @@
 
 /* prettier slider */
 .text-size-slider{-webkit-appearance:none;appearance:none;height:28px;border-radius:999px}
-.text-size-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, #d7d5ce) 0%, color-mix(in srgb, var(--color-primary) 20%, #d7d5ce) 100%);border:0}
+.text-size-slider::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, var(--color-border)) 0%, color-mix(in srgb, var(--color-primary) 20%, var(--color-border)) 100%);border:0}
 .text-size-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--color-surface);border:3px solid var(--color-primary);box-shadow:0 2px 6px rgba(0,0,0,.12);margin-top:-7px;cursor:pointer}
-.text-size-slider::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, #d7d5ce) 0%, color-mix(in srgb, var(--color-primary) 20%, #d7d5ce) 100%);border:0}
+.text-size-slider::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, var(--color-border)) 0%, color-mix(in srgb, var(--color-primary) 20%, var(--color-border)) 100%);border:0}
 .text-size-slider::-moz-range-progress{height:8px;border-radius:999px;background:var(--color-primary)}
 .text-size-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--color-surface);border:3px solid var(--color-primary);box-shadow:0 2px 6px rgba(0,0,0,.12);cursor:pointer}
 .text-size-slider:hover::-webkit-slider-thumb{transform:scale(1.04)}
@@ -209,8 +209,8 @@ html.dark .brand-img-dark{display:inline-block !important}
 .brand-mark-pair .balance-mark{display:block;width:min(100%,420px);height:auto}
 .hero-balance-wrap .brand-mark-pair .balance-mark{width:min(100%,420px);max-width:420px}
 .brand-mark-mobile .balance-mark{display:block;height:30px;width:auto}
-.brand-mark-pair,.brand-mark-mobile{color:#0F5C5C}
-html.dark .brand-mark-pair,html.dark .brand-mark-mobile{color:#EDEAE2}
+.brand-mark-pair,.brand-mark-mobile{color:var(--color-primary)}
+html.dark .brand-mark-pair,html.dark .brand-mark-mobile{color:var(--color-primary)}
 /* Alizedezign: Waage und Waagen-Icons in Blau */
 html[data-theme-name="alizedezign"] .brand-mark-pair,html[data-theme-name="alizedezign"] .brand-mark-mobile{color:#2B4C8C;--balance-accent:#6FA8DC}
 html.dark[data-theme-name="alizedezign"] .brand-mark-pair,html.dark[data-theme-name="alizedezign"] .brand-mark-mobile{color:#9CC3F0;--balance-accent:#5B8FD6}
@@ -859,7 +859,7 @@ img,svg{border-radius:0}
 .party-card-top > .party-logo{flex-shrink:1;min-width:0}
 /* Logo-Kachel: bewusst immer hell, damit auch Logos mit dunkler Schrift
    in allen Themes lesbar bleiben. H├Âhe fest, Breite folgt dem Logo-Seitenverh├ñltnis. */
-.party-logo{--logo-height:56px;--logo-pad:8px;--logo-max:160px;height:var(--logo-height);min-width:var(--logo-height);max-width:var(--logo-max);border-radius:14px;border:1px solid rgba(20,23,31,.18);background:#FCFCFA;box-shadow:0 1px 2px rgba(20,23,31,.10);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;padding:var(--logo-pad);box-sizing:border-box}
+.party-logo{--logo-height:56px;--logo-pad:8px;--logo-max:160px;height:var(--logo-height);min-width:var(--logo-height);max-width:var(--logo-max);border-radius:14px;border:1px solid color-mix(in srgb,var(--color-text) 18%,transparent);background:var(--color-logo-tile);box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;padding:var(--logo-pad);box-sizing:border-box}
 .party-logo--sm{--logo-height:40px;--logo-pad:6px;--logo-max:96px;border-radius:10px}
 .party-logo--lg{--logo-height:72px;--logo-pad:10px;--logo-max:216px;border-radius:16px}
 .party-logo-img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;filter:none}
@@ -877,6 +877,8 @@ img,svg{border-radius:0}
 .party-card-result .muted{color:var(--color-muted);font-weight:400}
 .party-card-arrow{color:var(--color-muted);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;flex:0 0 28px}
 .party-card:hover .party-card-arrow{color:var(--color-primary);background:var(--color-primary-soft)}
+.party-card>.party-card-name{margin:14px 0 0;font-size:1.08rem;line-height:1.3;color:var(--color-text)}
+.party-card-link{margin:12px 0 0;margin-top:auto;padding-top:14px;color:var(--color-primary);font-weight:600;font-size:.92rem;line-height:1.4}
 @media (max-width: 1100px){.party-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width: 760px){
   .party-hero{padding-top:32px !important;padding-bottom:20px !important}
@@ -1770,9 +1772,10 @@ html[data-motion="reduce"] .reveal{opacity:1 !important;transform:none !importan
 .section-index{gap:18px;line-height:1.5}
 .section-index span:first-child{color:color-mix(in srgb,var(--color-accent) 55%,var(--color-text));font-weight:700}
 
-/* Buttons: klare Kanten statt durchgehender Pillenform */
-.btn,.action-main,.action-secondary,.btn-primary,.btn-secondary{border-radius:var(--radius-sm)}
-.btn.primary{border-radius:var(--radius-sm)}
+/* Buttons: klare Kanten statt durchgehender Pillenform. Eine Form für alle
+   Aktionsklassen (.action-primary inklusive), Token in src/tokens.css. */
+.btn,.action-main,.action-secondary,.btn-primary,.btn-secondary,.action-primary{border-radius:var(--radius-action)}
+.btn.primary{border-radius:var(--radius-action)}
 .action-main,.action-secondary{box-shadow:none}
 .action-main:hover{transform:none;box-shadow:var(--shadow-sm)}
 .action-secondary:hover{transform:none;box-shadow:none}

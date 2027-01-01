@@ -121,11 +121,7 @@ const earlier = days.filter((d) => d.date !== latestDate).slice(0, 30);
       </p>
     )}
     <p class="sr-only" id="brief-filter-status" aria-live="polite"></p>
-    <div class="brief-hero-meta">
-      {updatedLabel && (
-        <p class="brief-stand">Stand: {updatedLabel}</p>
-      )}
-    </div>
+    <!-- Stand steht bereits in der Meta-Zeile über der Überschrift, keine zweite Zeile. -->
   </section>
 
   {day && items.length > 0 && (
