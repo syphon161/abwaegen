@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "Vakante Sitze im 21. Deutschen Bundestag zum Zeitpunkt namentlicher Abstimmungen",
+    "legislature": "21. Deutscher Bundestag (2025-2029)",
+    "legislatureId": 161,
+    "nominalSeats": 630,
+    "nominalSeatsSource": {
+      "label": "Bundeswahlleiterin, Bundestagswahl 2025: Endgueltiges Ergebnis der Sitzverteilung (btw2025-seats.json)",
+      "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html",
+      "date": "2025-03-14"
+    },
+    "mandateSource": {
+      "label": "abgeordnetenwatch.de API v2, candidacies-mandates (Mandatslaufzeiten und Nachrueckungen)",
+      "url": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates",
+      "retrievedAt": "2027-01-01"
+    },
+    "voteSource": {
+      "label": "abgeordnetenwatch.de API v2, votes und polls; im Repo data/taten/bundestag-21-abstimmungen.json",
+      "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen",
+      "retrievedAt": "2027-01-01"
+    },
+    "note": "Der 21. Deutsche Bundestag hat 630 Sitze. In der Abstimmungsdatei summieren sich die ausgegebenen Stimmdatensaetze (Ja, Nein, Enthaltung, nicht erschienen, sonstig) bei 104 von 108 Abstimmungen auf 630. Bei vier Abstimmungen liegen die Summen bei 628 oder 629. Der Abgleich mit den Mandatsdaten zeigt, dass diese Luecken auf voruebergehend vakante Sitze zurueckgehen: Ausgeschiedene Abgeordnete waren zum Abstimmungszeitpunkt noch nicht durch ihre Nachruecker ersetzt. Die Fraktionssummen stimmen bei allen Abstimmungen mit den Gesamtsummen ueberein. Die offiziellen Ja-, Nein- und Enthaltungszahlen in den Poll-Texten von abgeordnetenwatch.de bestaetigen die gespeicherten Werte. Diese Datei dokumentiert die beiden Vakanz-Episoden mit Quellen und Datum, damit die Abweichung von 630 erklaert und dauerhaft geprueft werden kann."
+  },
+  "episodes": [
+    {
+      "id": "spd-traeger-2026-03",
+      "fraction": "SPD",
+      "vacantSeats": 1,
+      "departed": [
+        {
+          "name": "Carsten Traeger",
+          "mandateId": 68939,
+          "endDate": "2026-03-21",
+          "detail": "Carsten Traeger ist am 21.03.2026 verstorben. Sein SPD-Sitz (Landesliste Bayern, Wahlkreis 242 Fuerth) endete damit am 21.03.2026.",
+          "sourceUrl": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates/68939",
+          "retrievedAt": "2027-01-01"
+        }
+      ],
+      "successors": [
+        {
+          "name": "David Mandrella",
+          "mandateId": 70129,
+          "startDate": "2026-03-30",
+          "detail": "David Mandrella ist am 30.03.2026 fuer Carsten Traeger ueber die Landesliste Bayern in den Bundestag nachgerueckt (mandate_won: moved_up).",
+          "sourceUrl": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates/70129",
+          "retrievedAt": "2027-01-01"
+        }
+      ],
+      "affectedPolls": [
+        {
+          "id": "aw-poll-6452",
+          "date": "2026-03-25",
+          "missingSeats": 1,
+          "sourceUrl": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/keine-weitere-reform-des-staatsbuergerschaftsrechts-beschlussempfehlung"
+        },
+        {
+          "id": "aw-poll-6451",
+          "date": "2026-03-26",
+          "missingSeats": 1,
+          "sourceUrl": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/antrag-zu-energiepreisschocks-aufgrund-des-irankriegs-beschlussempfehlung"
+        },
+        {
+          "id": "aw-poll-6455",
+          "date": "2026-03-26",
+          "missingSeats": 1,
+          "sourceUrl": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/anhebung-des-schwellenwerts-in-betrieben-fuer-die-bestellung-von-sicherheitsbeauftragten"
+        }
+      ]
+    },
+    {
+      "id": "cducsu-jung-kemmer-2026-05",
+      "fraction": "CDU/CSU",
+      "vacantSeats": 2,
+      "departed": [
+        {
+          "name": "Andreas Jung",
+          "mandateId": 68625,
+          "endDate": "2026-05-18",
+          "detail": "Andreas Jung ist am 18.05.2026 ausgeschieden (Wahlkreis 287 Konstanz, Baden-Wuerttemberg). Ein Grund ist in den Mandatsdaten nicht angegeben. Nachfolger Stefan Glaser rueckte am 27.05.2026 nach.",
+          "sourceUrl": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates/68625",
+          "retrievedAt": "2027-01-01"
+        },
+        {
+          "name": "Ronja Kemmer",
+          "mandateId": 68639,
+          "endDate": "2026-05-21",
+          "detail": "Ronja Kemmer ist am 21.05.2026 ausgeschieden (Wahlkreis 291 Ulm, Baden-Wuerttemberg). Ein Grund ist in den Mandatsdaten nicht angegeben. Nachfolger Christoph Naser rueckte am 27.05.2026 nach.",
+          "sourceUrl": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates/68639",
+          "retrievedAt": "2027-01-01"
+        }
+      ],
+      "successors": [
+        {
+          "name": "Stefan Glaser",
+          "mandateId": 70561,
+          "startDate": "2026-05-27",
+          "detail": "Stefan Glaser ist am 27.05.2026 fuer Andreas Jung in den Bundestag nachgerueckt (mandate_won: moved_up).",
+          "sourceUrl": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates/70561",
+          "retrievedAt": "2027-01-01"
+        },
+        {
+          "name": "Christoph Naser",
+          "mandateId": 70562,
+          "startDate": "2026-05-27",
+          "detail": "Christoph Naser ist am 27.05.2026 fuer Ronja Kemmer in den Bundestag nachgerueckt (mandate_won: moved_up).",
+          "sourceUrl": "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates/70562",
+          "retrievedAt": "2027-01-01"
+        }
+      ],
+      "affectedPolls": [
+        {
+          "id": "aw-poll-6528",
+          "date": "2026-05-22",
+          "missingSeats": 2,
+          "sourceUrl": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/vorstoss-zur-zukunft-der-apothekenversorgung-abgelehnt-beschlussempfehlung"
+        }
+      ]
+    }
+  ]
+}
