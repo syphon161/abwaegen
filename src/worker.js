@@ -228,6 +228,9 @@ async function runBriefPipelineWithAI(env) {
   return { ok: put2.ok, auto: auto.length, rejected, src: put1.status, data: put2.status, dataError: put2.ok ? undefined : put2.text };
 }
 
+const DISPATCH_TIMEOUT_MS = 8000;
+const DISPATCH_RETRIES = 2;
+
 async function triggerGithubWorkflow(env) {
   const repo = env.GITHUB_REPO || DEFAULT_REPO;
   const workflow = env.GITHUB_WORKFLOW || DEFAULT_WORKFLOW;
@@ -237,23 +240,35 @@ async function triggerGithubWorkflow(env) {
   }
 
   const url = `https://api.github.com/repos/${repo}/actions/workflows/${workflow}/dispatches`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Accept": "application/vnd.github+json",
-      "Authorization": `Bearer ${token}`,
-      "User-Agent": "abwaegen-cron-worker",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({ ref: "main", inputs: { summary_date: "today" } })
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    return { ok: false, status: res.status, error: text.slice(0, 500) };
+  let last = null;
+  for (let attempt = 0; attempt <= DISPATCH_RETRIES; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "User-Agent": "abwaegen-cron-worker",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: "main", inputs: { summary_date: "today" } }),
+        signal: AbortSignal.timeout(DISPATCH_TIMEOUT_MS)
+      });
+      if (res.ok) {
+        return { ok: true, status: res.status, repo, workflow, attempts: attempt + 1 };
+      }
+      const text = await res.text();
+      last = { ok: false, status: res.status, error: text.slice(0, 500), attempts: attempt + 1 };
+      const retryable = res.status === 408 || res.status === 429 || res.status >= 500;
+      if (!retryable || attempt === DISPATCH_RETRIES) return last;
+    } catch (e) {
+      last = { ok: false, error: e?.message || String(e), attempts: attempt + 1 };
+      if (attempt === DISPATCH_RETRIES) return last;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 800 * (attempt + 1)));
   }
-  return { ok: true, status: res.status, repo, workflow };
+  return last || { ok: false, error: "Dispatch fehlgeschlagen" };
 }
 
 const AC_RATE = new Map(); // best-effort per isolate
@@ -467,11 +482,11 @@ export default {
       try {
         const result = await triggerGithubWorkflow(env);
         if (result.ok) {
-          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Cron ${cron || EXPECTED_CRONS[0]}, Berlin ${clock.label})`);
+          console.log(`[cron] GitHub-Workflow ausgelöst: ${result.repo}/${result.workflow} (HTTP ${result.status}, Versuch ${result.attempts || 1}, Cron ${cron || EXPECTED_CRONS[0]}, Berlin ${clock.label})`);
         } else if (result.skipped) {
           console.error(`[cron] GitHub-Workflow NICHT ausgelöst: ${result.reason}`);
         } else {
-          console.error(`[cron] GitHub-Workflow-Auslösung fehlgeschlagen: HTTP ${result.status || "?"} ${result.error || ""}`);
+          console.error(`[cron] GitHub-Workflow-Auslösung fehlgeschlagen: HTTP ${result.status || "?"} ${result.error || ""} (Versuche: ${result.attempts || 1})`);
         }
       } catch (e) {
         console.error("[cron] Unerwarteter Fehler beim Auslösen des GitHub-Workflows:", e?.stack || e?.message || e);
