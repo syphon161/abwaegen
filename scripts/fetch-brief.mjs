@@ -560,6 +560,7 @@ async function main() {
   const aiKeys = logAiConfig(process.env);
   const hasAi = aiKeys.account && aiKeys.token;
   const force = process.env.BRIEF_FORCE === '1';
+  const draftOut = String(process.env.BRIEF_DRAFT_OUT || '').trim();
   if (!hasAi && !force) {
     try {
       const existing = JSON.parse(await fs.readFile(OUT_SRC, 'utf8'));
@@ -578,6 +579,15 @@ async function main() {
   }
 
   const { merged, autoCount, manualCount, rejected, dailySummaries, feedErrors, noNewItems } = await buildBrief({ env: process.env });
+
+  // Manueller Entwurf (z. B. GitHub-Actions-Artefakt): nur die erzeugte Datei
+  // schreiben, bestehende Brief-, Tages- und Indexdaten bleiben unberührt.
+  if (draftOut) {
+    const draftPath = path.isAbsolute(draftOut) ? draftOut : path.join(ROOT, draftOut);
+    await writeTextAtomic(draftPath, JSON.stringify(merged, null, 2) + '\n');
+    console.log(`[fetch-brief] Entwurf geschrieben: ${merged.length} Einträge -> ${draftOut} (Hauptdaten unverändert)`);
+    return;
+  }
 
   if (!noNewItems) {
     const json = JSON.stringify(merged, null, 2) + '\n';
