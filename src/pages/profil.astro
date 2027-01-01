@@ -22,65 +22,43 @@ const description =
       </div>
       <div class="card-body">
         <p>Bleibt in Ihrem Browser: Alle Daten werden nur in Ihrem lokalen Speicher gespeichert und an keinen Server gesendet.</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <p class="small muted">Wahlkompass</p>
-        <h2>Wahlkompass-Ergebnis</h2>
-      </div>
-      <div class="card-body" id="profil-wahlkompass">
-        <p class="small muted">Wird geladen …</p>
-      </div>
-      <div class="card-body" id="profil-wahlkompass-top3"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <p class="small muted">Swiper</p>
-        <h2>Swiper-Ergebnis</h2>
-      </div>
-      <div class="card-body" id="profil-swiper">
-        <p class="small muted">Wird geladen …</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <p class="small muted">Aussagen-Check</p>
-        <h2>Aussagen-Check-Ergebnis</h2>
-      </div>
-      <div class="card-body" id="profil-aussagen">
-        <p class="small muted">Wird geladen …</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <p class="small muted">Themenprofil</p>
-        <h2>Ihr Themenprofil über alle drei Tools</h2>
-      </div>
-      <div class="card-body" id="profil-themen">
-        <p class="small muted">Wird geladen …</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <p class="small muted">Aktionen</p>
-        <h2>Verwaltung</h2>
-      </div>
-      <div class="card-body">
-        <div class="profil-actions">
+        <div class="profil-actions" style="margin-top:14px;">
           <button id="btn-loeschen" type="button" class="btn-secondary">Alles löschen</button>
           <button id="btn-export" type="button" class="btn-primary">Als Datei speichern</button>
         </div>
-        <div class="profil-import">
+        <div class="profil-import" style="margin-top:10px;">
           <label for="import-file">Importieren:</label>
           <input type="file" id="import-file" accept="application/json" />
           <small class="small muted">JSON-Dateien der drei Tools (.json)</small>
         </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Ergebnisse</p>
+        <h2>Ihre Ergebnisse im Überblick</h2>
+      </div>
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Wahlkompass</h3>
+        <div id="profil-wahlkompass"><p class="small muted">Wird geladen ...</p></div>
+        <div id="profil-wahlkompass-top3"></div>
+      </div>
+      <hr class="profil-divider" />
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Swiper</h3>
+        <div id="profil-swiper"><p class="small muted">Wird geladen ...</p></div>
+      </div>
+      <hr class="profil-divider" />
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Aussagen-Check</h3>
+        <div id="profil-aussagen"><p class="small muted">Wird geladen ...</p></div>
+      </div>
+      <hr class="profil-divider" />
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Themenprofil</h3>
+        <p class="small muted" style="margin-top:0;">Ihr Themenprofil über alle drei Tools</p>
+        <div id="profil-themen"><p class="small muted">Wird geladen ...</p></div>
       </div>
     </div>
   </section>
