@@ -215,7 +215,7 @@ const payload = {
           <button type="button" class="wk-weight-btn" data-weight="2" aria-pressed="false">2×</button>
         </div>
       </div>
-      <p class="small muted wk-hint">Tasten 1: 5 wählen eine Antwort. Antworten bleiben nur lokal in diesem Browser.</p>
+      <p class="small muted wk-hint">Tasten 1 bis 5 wählen eine Antwort. Antworten bleiben nur lokal in diesem Browser.</p>
     </div>
 
     <div id="wk-done" class="card" hidden>
@@ -307,7 +307,7 @@ const payload = {
     let topicWeights = {}; // topic -> 2 when marked important
 
     const partyLogos = payload.partyLogos || {};
-    const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP"};
+    const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP","ssw":"SSW"};
     function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
     function safeUrl(u){
       const s = String(u ?? '').trim();
@@ -571,7 +571,7 @@ const payload = {
           <li class="compass-detail-item">
             <div><strong>${esc(d.question)}</strong></div>
             <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight !== 1 ? ' (' + String(d.weight).replace('.', ',') + '× gewichtet)' : ''}</div>
-            <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel === 'keine_aussage' ? d.partyLabel : (d.kind === 'missing' ? d.partyLabel : d.partyLabel)))}${d.rationale ? ': ' + esc(d.rationale) : ''}</div>
+            <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel))}${d.rationale ? ': ' + esc(d.rationale) : ''}</div>
             <div class="small muted">Fundstelle: ${safeUrl(d.sourceUrl) ? `<a class="inline" href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
             ${voteHtml}
           </li>`;
@@ -665,6 +665,7 @@ const payload = {
       startEl.hidden = true;
       doneEl.hidden = true;
       quizEl.hidden = false;
+      if (resultsSection) { resultsSection.hidden = true; resultsSection.style.display = "none"; }
       renderQuestion();
       quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -707,6 +708,7 @@ const payload = {
 
     document.addEventListener('keydown', (e) => {
       if (quizEl.hidden) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
       const map = { '1': '2', '2': '1', '3': '0', '4': '-1', '5': '-2' };
       if (map[e.key]) { e.preventDefault(); answer(map[e.key]); }
