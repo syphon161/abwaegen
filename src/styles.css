@@ -1358,7 +1358,7 @@ html,body{overflow-x:clip}
 .brief-details summary{cursor:pointer;font-weight:600;color:var(--color-primary);list-style:none}
 .brief-details summary::-webkit-details-marker{display:none}
 .brief-details summary::before{content:'+ ';color:var(--color-muted)}
-.brief-details[open] summary::before{content:'− '}
+.brief-details[open] summary::before{content:'- '}
 .brief-details-body{margin-top:10px}
 .brief-details-body p{margin:0 0 10px 0}
 .brief-toolbar{padding:16px}

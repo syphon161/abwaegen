@@ -1,20 +1,20 @@
-/**
- * WCAG-Kontrast- und Seitencheck für Abwägen
+﻿/**
+ * WCAG-Kontrast- und Seitencheck fÃ¼r AbwÃ¤gen
  *
- * - Liest die Farb-Tokens aus public/tokens.css (dem ausgelieferten Token-File),
- *   getrennt nach Theme-Blöcken (hell, dunkel, Hochkontrast, Hochkontrast + dunkel).
- * - Berechnet die Kontrastverhältnisse für Text/Hintergrund-Paare.
- * - Prüft das gebaute HTML in dist/ auf grundlegende Barrierefreiheit.
+ * - Liest die Farb-Tokens aus src/tokens.css (dem Quell-Token-File),
+ *   getrennt nach Theme-BlÃ¶cken (hell, dunkel, Hochkontrast, Hochkontrast + dunkel).
+ * - Berechnet die KontrastverhÃ¤ltnisse fÃ¼r Text/Hintergrund-Paare.
+ * - PrÃ¼ft das gebaute HTML in dist/ auf grundlegende Barrierefreiheit.
  * - Schreibt Ergebnisse nach reports/.
  *
- * Exit-Code 1 nur bei echten Kontrast-Mängeln.
+ * Exit-Code 1 nur bei echten Kontrast-MÃ¤ngeln.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 const PROJECT_DIR = path.resolve(process.cwd());
-const TOKENS_CSS = path.join(PROJECT_DIR, 'public', 'tokens.css');
+const TOKENS_CSS = path.join(PROJECT_DIR, 'src', 'tokens.css');
 const REPORT_DIR = path.join(PROJECT_DIR, 'reports');
 const RESULTS_FILE = path.join(REPORT_DIR, 'contrast-results.json');
 const PAGE_RESULTS_FILE = path.join(REPORT_DIR, 'page-accessibility-summary.json');
@@ -51,7 +51,7 @@ function contrastRatio(hexA, hexB) {
 function gradeFor(ratio) {
   if (ratio >= 7.0) return 'AAA (Normaltext)';
   if (ratio >= 4.5) return 'AA (Normaltext)';
-  if (ratio >= 3.0) return 'AA (Großer Text / UI)';
+  if (ratio >= 3.0) return 'AA (GroÃŸer Text / UI)';
   if (ratio >= 2.0) return 'Below AA';
   return 'FAIL';
 }
@@ -135,7 +135,7 @@ function checkContrast() {
   }
 
   if (failures.length > 0) {
-    console.log('\n⚠ Mängel:');
+    console.log('\nâš  MÃ¤ngel:');
     for (const failure of failures) {
       console.log(`  ${failure.theme}: ${failure.pair}`);
       if (failure.ratio) {
@@ -147,7 +147,7 @@ function checkContrast() {
     }
   }
 
-  console.log(`\nBestanden: ${passes.length}, Mängel: ${failures.length}, Paare pro Theme: ${CONTRAST_PAIRS.length * THEMES.length}`);
+  console.log(`\nBestanden: ${passes.length}, MÃ¤ngel: ${failures.length}, Paare pro Theme: ${CONTRAST_PAIRS.length * THEMES.length}`);
 
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   fs.writeFileSync(
@@ -172,7 +172,7 @@ function checkContrast() {
 }
 
 /* ==========================================
-   Seitenchecks (regex-basiert, ohne DOM-Abhängigkeit)
+   Seitenchecks (regex-basiert, ohne DOM-AbhÃ¤ngigkeit)
    ========================================== */
 
 function walkHtml(dir, out = []) {
@@ -192,7 +192,7 @@ function checkPages() {
   console.log('\n=== Seitenchecks (dist/) ===\n');
   const buildDir = path.join(PROJECT_DIR, 'dist');
   if (!fs.existsSync(buildDir)) {
-    console.log('dist/ existiert nicht, Prüfung wird übersprungen.');
+    console.log('dist/ existiert nicht, PrÃ¼fung wird Ã¼bersprungen.');
     return 0;
   }
 
@@ -242,7 +242,7 @@ function checkPages() {
   }
 
   const unique = (arr) => new Set(arr).size;
-  console.log(`Seiten geprüft: ${summary.pagesChecked}`);
+  console.log(`Seiten geprÃ¼ft: ${summary.pagesChecked}`);
   console.log(`  Seiten ohne genau ein H1: ${summary.multipleH1.length}`);
   console.log(`  Bilder ohne alt-Attribut: ${summary.missingAlt.length}`);
   console.log(`  Formularfelder ohne Label: ${summary.missingLabel.length}`);
@@ -270,7 +270,7 @@ function checkPages() {
 }
 
 /* ==========================================
-   Ausführung
+   AusfÃ¼hrung
    ========================================== */
 
 const contrastOk = checkContrast();
