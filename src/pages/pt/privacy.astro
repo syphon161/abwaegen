@@ -1,31 +1,35 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="pt" title="Privacidade: Abwägen" description="Privacidade: sem rastreamento, sem contas." altDe="/datenschutz/" altEn="/en/privacy/">
-  <section class="page-hero">
-    <p class="kicker">LEGAL</p>
-    <h1>Privacidade.<br>Curta e clara.</h1>
-    <p class="dek">O Abwägen foi criado para recolher o mínimo de dados possível.</p>
-  </section>
+<Base lang="pt" title="Privacidade - Abwägen" description="Informações de privacidade." altDe="/datenschutz/" altEn="/en/privacy/">
+  <section class="page-hero"><p class="kicker">LEGAL</p><h1>Privacidade.<br>Curta e clara.</h1></section>
   <section class="content prose">
     <h2>Princípio</h2>
-    <p>Sem publicidade, sem rastreamento, sem ferramentas de análise, sem necessidade de conta.</p>
-    <h2>Ao visitar o site</h2>
-    <p>Ao aceder ao site, dados técnicos de ligação necessários são processados pelo fornecedor de alojamento ou CDN (por exemplo, endereço IP, hora, recurso pedido, user agent) para entregar e proteger a página. O tratamento concreto depende do operador e do alojamento e deve ser completado pelo operador.</p>
+    <p>Sem publicidade, sem rastreamento, sem rastreadores de análise, sem necessidade de conta.</p>
+
+    <h2>Ao aceder ao site</h2>
+    <p>Ao aceder são processados dados de conexão tecnicamente necessários (por exemplo endereço IP, momento, recurso solicitado, User-Agent) para fornecer e proteger a página. O site é alojado na Cloudflare (Cloudflare Workers/Pages). O tratamento destes dados ocorre no âmbito da operação técnica pela Cloudflare.</p>
+
     <h2>Armazenamento local no navegador</h2>
-    <p>O Abwägen só guarda dados localmente quando você o faz ou usa uma definição local. Estes dados ficam no <code>localStorage</code> do seu navegador e não são enviados para servidores do Abwägen.</p>
+    <p>O Abwägen guarda dados apenas localmente, quando você os inicia ou usa uma configuração local. Estes dados permanecem no <code>localStorage</code> do seu navegador e não são transmitidos aos servidores do Abwägen.</p>
     <ul>
-      <li><strong>Apresentação e definições:</strong> por exemplo claro, escuro, sistema, tamanho do texto, contraste, animação.</li>
-      <li><strong>Bússola eleitoral:</strong> respostas e progresso são guardados localmente para poder continuar. A avaliação acontece no navegador.</li>
-      <li><strong>Swiper:</strong> respostas e progresso são guardados localmente. A avaliação acontece no navegador.</li>
-      <li><strong>Declarações:</strong> respostas e progresso são guardados localmente. A apresentação acontece no navegador.</li>
-      <li><strong>Perfil:</strong> resumos dos resultados da bússola eleitoral, do swiper e da verificação de declarações são guardados apenas no localStorage do seu navegador e nunca enviados para um servidor. Pode apagar todos os dados com a função "Apagar tudo" na página de perfil ou exportá-los como ficheiro JSON.</li>
+      <li><strong>Aparência e configurações:</strong> por exemplo claro, escuro, sistema, tamanho do texto, contraste, animação.</li>
+      <li><strong>Wahlkompass:</strong> respostas e estado intermédio guardados localmente para poder continuar. A avaliação roda no navegador.</li>
+      <li><strong>Swiper:</strong> respostas e progresso guardados localmente. A avaliação roda no navegador.</li>
+      <li><strong>Aussagen:</strong> respostas e progresso guardados localmente. A visualização roda no navegador.</li>
+      <li><strong>Perfil:</strong> resumos dos resultados do Wahlkompass, Swiper e Aussagen-Check são guardados exclusivamente no localStorage do seu navegador e nunca enviados a um servidor. Pode apagar todos os dados com "Apagar tudo" na página de perfil ou exportar como JSON.</li>
     </ul>
-    <p>Pode apagar estes dados locais a qualquer momento nas definições do navegador ou com a função "Repor" na respetiva página.</p>
-    <h2>Ligações externas</h2>
-    <p>Ligações externas (por exemplo para fontes) levam a outros fornecedores. Aí aplicam-se as respetivas políticas de privacidade. No carregamento normal da página não são carregados recursos externos.</p>
+    <p>Pode apagar estes dados locais a qualquer momento nas configurações do navegador ou através da função "Repor" na página correspondente.</p>
+
+    <h2>Links externos</h2>
+    <p>Links externos (por exemplo para fontes) conduzem a outros fornecedores. Aplicam-se as suas políticas de privacidade. No carregamento normal da página não são recarregados recursos externos.</p>
+
     <h2>Contacto e comunicações</h2>
-    <p>Se comunicar uma correção através de um issue no GitHub, os dados enviados por si serão tratados no GitHub. Não envie dados pessoais desnecessários.</p>
-    <p class="notice"><strong>Nota:</strong> Estas informações de privacidade são uma base transparente e não substituem aconselhamento jurídico individual. O operador deve completar as informações (responsável, alojamento, bases legais, direitos dos titulares) de acordo com a operação real.</p>
+    <p>Se comunicar uma correcção através de um GitHub Issue, os dados que enviar são processados pelo GitHub. Por favor não envie dados pessoais desnecessários.</p>
+
+    <h2>Responsável</h2>
+    <p>Responsável: Syphon161. Contacto: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Mais detalhes no <a href="/pt/imprint/">Aviso legal</a>.</p>
+
+    <p class="small muted">Não constitui aconselhamento legal. Estas notas descrevem o tratamento técnico de dados deste projecto segundo o estado actual.</p>
   </section>
 </Base>

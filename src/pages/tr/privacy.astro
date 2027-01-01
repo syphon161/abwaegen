@@ -1,18 +1,35 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="tr" title="Gizlilik - Abwägen" description="Veri koruma bilgileri." altDe="/datenschutz/" altEn="/en/privacy/">
-  <section class="page-hero"><p class="kicker">HUKUKİ</p><h1>Gizlilik.</h1></section>
+<Base lang="tr" title="Gizlilik - Abwägen" description="Gizlilik bilgileri." altDe="/datenschutz/" altEn="/en/privacy/">
+  <section class="page-hero"><p class="kicker">HUKUKİ</p><h1>Gizlilik.<br>Kısa ve net.</h1></section>
   <section class="content prose">
-    <h2>Kısaca</h2>
+    <h2>Ilke</h2>
+    <p>Reklam yok, takip yok, analiz takipçisi yok, hesap gerekmez.</p>
+
+    <h2>Siteye erişimde</h2>
+    <p>Erişimde teknik olarak gerekli bağlantı verileri işlenir (örneğin IP adresi, zaman, istenen kaynak, User-Agent) sayfa sunulması ve güvence altına alınması için. Site Cloudflare (Cloudflare Workers/Pages) üzerinde barındırılır. Bu verilerin işlenmesi Cloudflare tarafından teknik işletme çerçevesinde gerçekleşir.</p>
+
+    <h2>Tarayıcıda yerel depolama</h2>
+    <p>Abwägen verileri yalnızca siz tetikleyeceğinizde veya yerel bir ayar kullanıldığında yerel olarak depolar. Bu veriler tarayıcınızın <code>localStorage</code> alanında kalır ve Abwägen sunucularına iletilmez.</p>
     <ul>
-      <li>Kullanıcı hesabı yok.</li>
-      <li>Reklam takibi yok, pazarlama analitiği yok.</li>
-      <li>Yerel ayarlar (tema, yazı boyutu, dil) yalnızca tarayıcınızda saklanır.</li>
+      <li><strong>Görünüm ve ayarlar:</strong> örneğin açık, koyu, sistem, metin boyutu, kontrast, animasyon.</li>
+      <li><strong>Wahlkompass:</strong> yanıtlar ve ara durum yerel olarak depolanır, böylece devam edebilirsiniz. Değerlendirme tarayıcıda çalışır.</li>
+      <li><strong>Swiper:</strong> yanıtlar ve ilerleme yerel olarak depolanır. Değerlendirme tarayıcıda çalışır.</li>
+      <li><strong>Aussagen:</strong> yanıtlar ve ilerleme yerel olarak depolanır. Gösterim tarayıcıda çalışır.</li>
+      <li><strong>Profil:</strong> Wahlkompass, Swiper ve Aussagen-Check sonuçlarının özetleri yalnızca tarayıcınızın localStorage alanında depolanır ve hiçbir sunucuya gönderilmez. "Tümünü sil" ile profil sayfasında tüm verileri silebilir veya JSON olarak dışa aktarabilirsiniz.</li>
     </ul>
-    <h2>Sunucu günlükleri</h2>
-    <p>Barındırıcı, hizmeti sunmak ve güvenliği sağlamak için teknik sunucu günlüklerini (örn. IP adresi, zaman, istenen kaynak) işleyebilir.</p>
-    <h2>Dış bağlantılar</h2>
-    <p>Dış bağlantılar ilgili işletmecilerin sitelerine gider. Kendi gizlilik kuralları geçerlidir.</p>
+    <p>Bu yerel verileri tarayıcı ayarları üzerinden veya ilgili sayfadaki "Sıfırla" işleviyle her zaman silebilirsiniz.</p>
+
+    <h2>Harici linkler</h2>
+    <p>Harici linkler (örneğin kaynaklara) diğer sağlayıcılara yönlendirir. Orada onların gizlilik politikaları geçerlidir. Sayfa normal yüklendiğinde harici kaynaklar yeniden yüklenmez.</p>
+
+    <h2>İletişim ve bildirimler</h2>
+    <p>Bir düzeltmeyi GitHub Issue üzerinden bildirirseniz, gönderdiğiniz veriler GitHub tarafından işlenir. Lütfen gereksiz kişisel veriler göndermeyin.</p>
+
+    <h2>Sorumlu</h2>
+    <p>Sorumlu: Syphon161. İletişim: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Daha fazla detay <a href="/tr/imprint/">Künye</a> sayfasında.</p>
+
+    <p class="small muted">Hukuki danışmanlık değildir. Bu açıklamalar bu projenin teknik veri işlemesini mevcut duruma göre açıklar.</p>
   </section>
 </Base>
