@@ -70,7 +70,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   <section class="content section-divider-top">
     <div class="section-index"><span>02 / 2025 federal election by state</span><span>Second vote · official</span></div>
     <h2 class="section-heading">Leading party by state (BTW 2025)</h2>
-    <p class="small muted" style="margin-bottom:14px;max-width:860px;">Simplified tile map (not exact geography). Color shows the strongest party by second vote in each state. Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Federal Returning Officer, official final result</a>.</p>
+    <p class="small muted" style="margin-bottom:14px;max-width:860px;">Uproszczona mapa kafelkowa (nie jest dokładną geografią). Kolor pokazuje najsilniejszą partię według drugiego głosu w każdym kraju związkowym. Źródło: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Federal Returning Officer, official final result</a>.</p>
     <div class="card card-pad overflow-auto">
       <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Tile map of Germany: leading party by second vote in the 2025 federal election per state" style="max-width:760px;display:block;">
         {states.map((s) => {
@@ -99,11 +99,11 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
         <span><i class="dot" style={dotStyle('Grüne')}></i>Greens</span>
         <span><i class="dot" style={dotStyle('AfD')}></i>AfD</span>
         <span><i class="dot" style={dotStyle('Die Linke')}></i>Left</span>
-        <span><i class="dot" style="background:var(--color-text-muted)"></i>No constituency seat</span>
+        <span><i class="dot" style="background:var(--color-text-muted)"></i>Brak mandatu okręgowego</span>
       </div>
       <p class="small muted" style="margin-top:8px;">Official geographic map: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer - constituency map/atlas</a>.</p>
     </div>
-    <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “No constituency seat” means no seat assigned under the 2025 election law. Source: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer Open Data (CSV, kerg.csv)</a>.</p>
+    <p class="small muted" style="max-width:900px;">Oficjalne wyniki w okręgach (pierwszy głos, mandat przydzielony zgodnie z pokryciem drugiego głosu). „Brak mandatu okręgowego” oznacza brak przydzielonego mandatu zgodnie z ordynacją wyborczą z 2025 roku. Źródło: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer Open Data (CSV, kerg.csv)</a>.</p>
     <div class="split" style="gap:12px;margin:14px 0;"><div class="field" style="max-width:420px;margin:0;"><label for="wk-filter">Filter constituency or state</label><input id="wk-filter" type="search" placeholder="Berlin, 001 ..." /></div><div class="field" style="max-width:280px;margin:0;"><label for="wk-party">Party / winner</label><select id="wk-party"><option value="">All</option>{[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}</select></div></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
       <table class="tbl" id="wk-table">

@@ -8,7 +8,7 @@ import topicsData from "../../data/topics.json";
 
 
 const btwKeyMap = {"cdu-csu":["CDU","CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":[],"dkp":[],"ssw":["SSW"]};
-const noDataLabel = "no data";
+const noDataLabel = "sem dados";
 function btwFor(id) {
   const keys = btwKeyMap[id] || [];
   let national = null;
@@ -81,7 +81,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Eleição results (Federal election 2025, second vote)</summary>
-              <p class="small muted" style="margin-top:8px;">National: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Fonte: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (official final result, 2025-02-23)</p>
+              <p class="small muted" style="margin-top:8px;">Nacional: <strong>{r.national === null ? noDataLabel : r.national.toFixed(1) + " %"}</strong> · Fonte: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (resultado oficial definitivo, 23.02.2025)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Resultado</th></tr></thead>
@@ -265,7 +265,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
           const diff = card.querySelector('.state-diff');
           const camp = card.querySelector('.state-campaign');
           if (badge) badge.textContent = state;
-          if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : 'Bundesprogramm (keine Landesebene im Datensatz)'; }
+          if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || "Associação regional / programa") : "Programa federal (sem nível regional nos dados)"; }
           if (note) note.textContent = entry && entry.note ? entry.note : '';
           if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Não avaliado de forma genérica. Consulte o programa/posição do estado ligado.';
           if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'See the linked state program and official election pages (no unsubstantiated summary).';

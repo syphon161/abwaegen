@@ -1,13 +1,31 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="pt" title="Privacidade: Abwägen" description="Privacidade: no tracking, no accounts." altDe="/datenschutz/" altEn="/en/privacy/" altPt="/pt/privacy/">
-  <section class="page-hero"><p class="kicker">LEGAL</p><h1>Privacidade.<br>Short and serious.</h1><p class="dek">Abwägen is built to collect as little data as possible.</p></section>
+<Base lang="pt" title="Privacidade: Abwägen" description="Privacidade: sem rastreamento, sem contas." altDe="/datenschutz/" altEn="/en/privacy/">
+  <section class="page-hero">
+    <p class="kicker">LEGAL</p>
+    <h1>Privacidade.<br>Curta e clara.</h1>
+    <p class="dek">O Abwägen foi criado para recolher o mínimo de dados possível.</p>
+  </section>
   <section class="content prose">
-    <h2>Principle</h2><p>Sem publicidade, no tracking, no analytics trackers, no account required.</p>
-    <h2>When visiting the site</h2><p>Technically necessary connection data is processed by the hosting/CDN provider to deliver and secure the site. The operator should complete full legal details before production launch.</p>
-    <h2>Local browser storage</h2><p>Abwägen stores data locally only when you trigger it (e.g. theme setting in <code>localStorage</code>). The compass calculates locally; answers are not stored or sent.</p>
-    <h2>External links</h2><p>External links lead to other providers with their own privacy policies.</p>
-    <p class="notice"><strong>Nota:</strong> This is a transparent privacy baseline, not legal advice. The operator should complete responsible-party/contact/legal-basis details to match actual operation.</p>
+    <h2>Princípio</h2>
+    <p>Sem publicidade, sem rastreamento, sem ferramentas de análise, sem necessidade de conta.</p>
+    <h2>Ao visitar o site</h2>
+    <p>Ao aceder ao site, dados técnicos de ligação necessários são processados pelo fornecedor de alojamento ou CDN (por exemplo, endereço IP, hora, recurso pedido, user agent) para entregar e proteger a página. O tratamento concreto depende do operador e do alojamento e deve ser completado pelo operador.</p>
+    <h2>Armazenamento local no navegador</h2>
+    <p>O Abwägen só guarda dados localmente quando você o faz ou usa uma definição local. Estes dados ficam no <code>localStorage</code> do seu navegador e não são enviados para servidores do Abwägen.</p>
+    <ul>
+      <li><strong>Apresentação e definições:</strong> por exemplo claro, escuro, sistema, tamanho do texto, contraste, animação.</li>
+      <li><strong>Bússola eleitoral:</strong> respostas e progresso são guardados localmente para poder continuar. A avaliação acontece no navegador.</li>
+      <li><strong>Swiper:</strong> respostas e progresso são guardados localmente. A avaliação acontece no navegador.</li>
+      <li><strong>Declarações:</strong> respostas e progresso são guardados localmente. A apresentação acontece no navegador.</li>
+      <li><strong>Perfil:</strong> resumos dos resultados da bússola eleitoral, do swiper e da verificação de declarações são guardados apenas no localStorage do seu navegador e nunca enviados para um servidor. Pode apagar todos os dados com a função "Apagar tudo" na página de perfil ou exportá-los como ficheiro JSON.</li>
+    </ul>
+    <p>Pode apagar estes dados locais a qualquer momento nas definições do navegador ou com a função "Repor" na respetiva página.</p>
+    <h2>Ligações externas</h2>
+    <p>Ligações externas (por exemplo para fontes) levam a outros fornecedores. Aí aplicam-se as respetivas políticas de privacidade. No carregamento normal da página não são carregados recursos externos.</p>
+    <h2>Contacto e comunicações</h2>
+    <p>Se comunicar uma correção através de um issue no GitHub, os dados enviados por si serão tratados no GitHub. Não envie dados pessoais desnecessários.</p>
+    <p class="notice"><strong>Nota:</strong> Estas informações de privacidade são uma base transparente e não substituem aconselhamento jurídico individual. O operador deve completar as informações (responsável, alojamento, bases legais, direitos dos titulares) de acordo com a operação real.</p>
   </section>
 </Base>

@@ -81,7 +81,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
           {(() => { const r = btwFor(p.id); return (
             <details class="result-box">
               <summary>Election results (Federal election 2025, second vote)</summary>
-              <p class="small muted" style="margin-top:8px;">National: <strong>{r.national === null ? "-" : r.national.toFixed(1) + " %"}</strong> · Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (official final result, 2025-02-23)</p>
+              <p class="small muted" style="margin-top:8px;">National: <strong>{r.national === null ? noDataLabel : r.national.toFixed(1) + " %"}</strong> · Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">{btw.meta.sourceLabel}</a> (official final result, 2025-02-23)</p>
               <div class="table-wrap" style="margin-top:10px;">
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Result</th></tr></thead>
@@ -265,7 +265,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
           const diff = card.querySelector('.state-diff');
           const camp = card.querySelector('.state-campaign');
           if (badge) badge.textContent = state;
-          if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || 'Landesverband / Programm') : 'Bundesprogramm (keine Landesebene im Datensatz)'; }
+          if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || "State association / program") : "Federal program (no state level in dataset)"; }
           if (note) note.textContent = entry && entry.note ? entry.note : '';
           if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Not assessed generically. Please check the linked state program/position paper.';
           if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'See the linked state program and official election pages (no unsubstantiated summary).';

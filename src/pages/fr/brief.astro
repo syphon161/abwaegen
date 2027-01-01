@@ -115,12 +115,12 @@ const fmtMonth = (ym) => {
     const today = new Date().toISOString().slice(0, 10);
     function asText(item) {
       const src = item.sources?.[0];
-      return `${item.title}. Abwägen Daily Brief, ${item.date}. Source: ${src?.label || ''} ${src?.url || ''} (accessed ${today}).`;
+      return `${item.title}. Abwägen Daily Brief, ${item.date}. Source: ${src?.label || ''} ${src?.url || ''} (consulté le ${today}).`;
     }
     function asBib(item) {
       const key = item.id.replace(/[^a-z0-9]+/gi, '');
       const src = item.sources?.[0] || {};
-      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.syphon161.workers.dev/fr/brief/'}},\n  note = {Source: ${src.label || ''}. Accessed ${today}}\n}`;
+      return `@misc{abwaegen_${key},\n  title = {${item.title}},\n  author = {{Abwägen}},\n  year = {${item.date.slice(0,4)}},\n  month = {${item.date.slice(5,7)}},\n  day = {${item.date.slice(8,10)}},\n  howpublished = {Abwägen Daily Brief},\n  url = {${src.url || 'https://abwaegen.syphon161.workers.dev/fr/brief/'}},\n  note = {Source: ${src.label || ''}. Consulté le ${today}}\n}`;
     }
     function asCsl(item) {
       const src = item.sources?.[0] || {};
