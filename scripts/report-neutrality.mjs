@@ -6,23 +6,40 @@ const briefData = await readJson('src/data/brief.json');
 const parties = await readJson('src/data/parties.json');
 const elections = await readJson('src/data/elections.json');
 const args = await readJson('src/data/arguments.json');
+const argumentThemen = await readJson('src/data/argument-themen.json');
 const sources = await readJson('src/data/sources.json');
 const programme = await readJson('src/data/programme.json');
 const landtag = await readJson('src/data/landtagswahlen.json');
+const swiper = await readJson('src/data/swiper.json');
+const aussagenData = await readJson('src/data/aussagen.json');
+const versprechenData = await readJson('src/data/versprechen.json');
 const changelog = []; // self-maintained changelog removed; GitHub commits are the public history
 
 const brief = Array.isArray(briefData?.items) ? briefData.items : (Array.isArray(briefData) ? briefData : []);
 const argClaims = args.flatMap((a) => [...(a.pro || []), ...(a.contra || [])]);
+const swiperCards = Array.isArray(swiper?.cards) ? swiper.cards : [];
+const aussagen = Array.isArray(aussagenData?.items) ? aussagenData.items : [];
+const versprechen = Array.isArray(versprechenData?.items) ? versprechenData.items : [];
 
 const hasSource = (s) => !!(s && typeof s.url === 'string' && /^https?:\/\//.test(s.url) && typeof s.label === 'string' && s.label.trim());
+const hasDatedSource = (s) => hasSource(s) && typeof s.date === 'string' && s.date.trim().length > 0;
+const hasDatedUrl = (s) => !!(s && typeof s.url === 'string' && /^https?:\/\//.test(s.url) && typeof s.date === 'string' && s.date.trim().length > 0);
 const briefWithSource = brief.filter((b) => Array.isArray(b.sources) && b.sources.some(hasSource)).length;
 const argWithSource = argClaims.filter((c) => typeof c.sourceUrl === 'string' && /^https?:\/\//.test(c.sourceUrl) && typeof c.sourceLabel === 'string' && c.sourceLabel.trim()).length;
+
+// argument-themen.json claims
+const themenClaims = argumentThemen.topics.flatMap((t) => [...(t.pro || []), ...(t.contra || [])]);
+const themenWithSource = themenClaims.filter((c) => typeof c.sourceUrl === 'string' && /^https?:\/\//.test(c.sourceUrl) && typeof c.sourceLabel === 'string' && c.sourceLabel.trim()).length;
 
 const partyTopicEntries = parties.flatMap((p) => Object.values(p.topics || {}));
 const partyTopicWithSource = partyTopicEntries.filter((t) => typeof t?.source === 'string' && /^https?:\/\//.test(t.source) && typeof t?.sourceDate === 'string' && t.sourceDate.trim()).length;
 
-const totalItems = brief.length + argClaims.length + partyTopicEntries.length;
-const sourcedItems = briefWithSource + argWithSource + partyTopicWithSource;
+const swiperWithSource = swiperCards.filter((c) => hasDatedSource(c.source)).length;
+const aussagenWithSource = aussagen.filter((a) => hasDatedSource(a.source)).length;
+const versprechenWithSource = versprechen.filter((v) => hasDatedUrl(v.fundstelle)).length;
+
+const totalItems = brief.length + argClaims.length + partyTopicEntries.length + swiperCards.length + aussagen.length + versprechen.length + themenClaims.length;
+const sourcedItems = briefWithSource + argWithSource + partyTopicWithSource + swiperWithSource + aussagenWithSource + versprechenWithSource + themenWithSource;
 const sourceCoverage = totalItems === 0 ? 0 : Number((sourcedItems / totalItems).toFixed(4));
 
 // Kennzahlen für die Startseite: direkt aus den Daten gezählt, nichts geschätzt.
@@ -93,6 +110,31 @@ for (const a of args) {
     }
   }
 }
+for (const t of argumentThemen.topics || []) {
+  for (const side of ['pro','contra']) {
+    for (const c of (t[side] || [])) {
+      const claimId = `${t.slug}/${side}:${String(c.claim || '').slice(0, 40)}`;
+      if (!c.sourceUrl) gaps.push({ type: 'argument-themen', id: claimId, field: 'sourceUrl', label: `Themenargument ${t.slug} ${side}: Quelle fehlt` });
+      if (!c.sourceDate) gaps.push({ type: 'argument-themen', id: claimId, field: 'sourceDate', label: `Themenargument ${t.slug} ${side}: Quelldatum fehlt` });
+    }
+  }
+}
+for (const c of swiperCards) {
+  if (!c?.source?.url) gaps.push({ type: 'swiper', id: c.id, field: 'source.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Abstimmungsquelle fehlt` });
+  if (!c?.source?.date) gaps.push({ type: 'swiper', id: c.id, field: 'source.date', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Quelldatum fehlt` });
+  if (!c?.proSource?.url) gaps.push({ type: 'swiper', id: c.id, field: 'proSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Pro-Quelle fehlt` });
+  if (!c?.contraSource?.url) gaps.push({ type: 'swiper', id: c.id, field: 'contraSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Contra-Quelle fehlt` });
+  // Die UI (swiper.astro) nutzt factionsSource mit Fallback auf source; fehlt beides, ist es eine Lücke.
+  if (!c?.factionsSource?.url && !c?.source?.url) gaps.push({ type: 'swiper', id: c.id, field: 'factionsSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Fraktionsquelle fehlt` });
+}
+for (const a of aussagen) {
+  if (!a?.source?.url) gaps.push({ type: 'aussage', id: a.id, field: 'source.url', label: `Aussage ${a.id || a.speaker || 'Eintrag'}: Quelle fehlt` });
+  if (!a?.source?.date) gaps.push({ type: 'aussage', id: a.id, field: 'source.date', label: `Aussage ${a.id || a.speaker || 'Eintrag'}: Quelldatum fehlt` });
+}
+for (const v of versprechen) {
+  if (!v?.fundstelle?.url) gaps.push({ type: 'versprechen', id: v.id, field: 'fundstelle.url', label: `Versprechen ${v.id || v.title || 'Eintrag'}: Fundstellen-URL fehlt` });
+  if (!v?.fundstelle?.date) gaps.push({ type: 'versprechen', id: v.id, field: 'fundstelle.date', label: `Versprechen ${v.id || v.title || 'Eintrag'}: Fundstellendatum fehlt` });
+}
 
 const report = {
   generatedAt: new Date().toISOString().slice(0, 10),
@@ -103,12 +145,19 @@ const report = {
     brief: { total: brief.length, sourced: briefWithSource },
     arguments: { total: argClaims.length, sourced: argWithSource },
     partyTopics: { total: partyTopicEntries.length, sourced: partyTopicWithSource },
+    swiper: { total: swiperCards.length, sourced: swiperWithSource },
+    aussagen: { total: aussagen.length, sourced: aussagenWithSource },
+    versprechen: { total: versprechen.length, sourced: versprechenWithSource },
+    argumentThemen: { total: themenClaims.length, sourced: themenWithSource },
   },
   partyCount: parties.length,
   programCount: parties.filter((p) => typeof p.programUrl === 'string' && /^https?:\/\//.test(p.programUrl)).length,
   briefCount: brief.length,
   argumentCount: args.length,
   claimCount: argClaims.length,
+  swiperCount: swiperCards.length,
+  aussagenCount: aussagen.length,
+  versprechenCount: versprechen.length,
   electionCount: elections.length,
   proContraBalance: args.length ? Number((args.reduce((n, a) => n + (a.pro?.length || 0), 0) / Math.max(1, args.reduce((n, a) => n + (a.contra?.length || 0), 0))).toFixed(2)) : null,
   proCount: args.reduce((n, a) => n + (a.pro?.length || 0), 0),
