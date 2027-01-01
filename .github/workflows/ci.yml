@@ -32,6 +32,10 @@ jobs:
         env:
           SKIP_LINK_CHECK: "1"
         run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Visual smoke test
+        run: node scripts/test-visual-smoke.mjs
       - name: Check internal links
         run: node scripts/check-internal-links.mjs
 
