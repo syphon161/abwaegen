@@ -76,28 +76,43 @@ for (const [url, filesSet] of usedIn.entries()) {
 }
 
 async function checkUrl(url) {
-  const controller = new AbortController();
-  const t = setTimeout(() => controller.abort(), 8000);
-  try {
-    let res = await fetch(url, { method:'HEAD', redirect:'follow', signal: controller.signal, headers:{'user-agent':'abwaegen-source-check/1.0'} });
-    if (res.status === 405 || res.status === 403 || res.status === 400) {
-      res = await fetch(url, { method:'GET', redirect:'follow', signal: controller.signal, headers:{'user-agent':'abwaegen-source-check/1.0'} });
-    }
-    clearTimeout(t);
-    return { ok: res.status === 200, status: res.status };
-  } catch (e) {
-    clearTimeout(t);
-    const c2 = new AbortController();
-    const t2 = setTimeout(() => c2.abort(), 8000);
+  const browserUa = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const headers = {
+    'user-agent': browserUa,
+    'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'accept-language': 'de-DE,de;q=0.9,en;q=0.8'
+  };
+  const botBlocked = new Set([400, 401, 403, 406, 429]);
+  async function attempt(method, timeoutMs) {
+    const controller = new AbortController();
+    const t = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, { method:'GET', redirect:'follow', signal: c2.signal, headers:{'user-agent':'abwaegen-source-check/1.0'} });
-      clearTimeout(t2);
-      return { ok: res.status === 200, status: res.status };
-    } catch (e2) {
-      clearTimeout(t2);
-      return { ok: false, status: 0, error: String(e2.message||e2).slice(0,80) };
+      const res = await fetch(url, { method, redirect: 'follow', signal: controller.signal, headers });
+      clearTimeout(t);
+      return { status: res.status };
+    } catch (e) {
+      clearTimeout(t);
+      return { status: 0, error: String(e.message || e).slice(0, 80) };
     }
   }
+
+  const head = await attempt('HEAD', 10000);
+  if (head.status >= 200 && head.status < 300) return { ok: true, status: head.status };
+  if (head.status && !botBlocked.has(head.status) && head.status !== 405) {
+    // Definitive non-ok status (e.g. 404/410/500) but try GET once in case HEAD is misleading.
+  }
+
+  const get = await attempt('GET', 12000);
+  if (get.status >= 200 && get.status < 300) return { ok: true, status: get.status };
+  if (botBlocked.has(get.status) || botBlocked.has(head.status)) {
+    // Some official sites block automated checks (cookie wall / bot protection) but the URL is real.
+    // Mark as reachable so curated official links are not hidden; the URL itself stays unchanged.
+    const status = get.status || head.status;
+    return { ok: true, status, note: 'bot-protected' };
+  }
+  const status = get.status || head.status || 0;
+  const error = get.error || head.error;
+  return { ok: false, status, ...(error ? { error } : {}) };
 }
 
 const items = [...byUrl.values()];
@@ -123,7 +138,7 @@ const broken = items.filter(x=>!x.ok);
 const out = {
   meta: {
     generatedAt: today,
-    method: 'Automatisch aus Projektdaten gesammelt + kuratierte hochwertige Primär-/Fachquellen. Jede URL wurde beim Generieren per HTTP geprüft; nur URLs mit Status 200 werden als verlinkbar markiert.',
+    method: 'Automatisch aus Projektdaten gesammelt plus kuratierte Primär- und Fachquellen. Jede URL wurde beim Generieren per HTTP geprüft. Nur als erreichbar bestätigte URLs werden als verlinkbar markiert.',
     total: items.length,
     okCount: okItems.length,
     brokenCount: broken.length

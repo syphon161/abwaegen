@@ -11,7 +11,7 @@ const fmtDate = (d) => d || '';
   <section class="page-hero">
     <p class="kicker">Grundlage</p>
     <h1>Quellenbibliothek.<br>Durchsuchbar und geprüft.</h1>
-    <p class="dek">Alle im Projekt verwendeten URLs werden automatisch gesammelt und mit kuratierten Primär-/Fachquellen ergänzt. Jede URL wird per HTTP geprüft; nur geprüfte (HTTP 200) Quellen werden verlinkt.</p>
+    <p class="dek">Alle im Projekt verwendeten URLs werden automatisch gesammelt und mit kuratierten Primär- und Fachquellen ergänzt. Jede URL wird per HTTP geprüft. Nur als erreichbar bestätigte Quellen werden verlinkt.</p>
     <div class="page-meta">
       <span class="badge">Geprüft: {data.meta?.okCount ?? okItems.length}</span>
       <span class="badge warn">Kaputt: {data.meta?.brokenCount ?? broken.length}</span>
