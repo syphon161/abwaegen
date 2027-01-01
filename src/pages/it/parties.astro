@@ -36,6 +36,7 @@ function btwFor(id) {
   return {national, byState};
 }
 const topics = topicsData.map((t) => ({ id: t.id, label: t.label.it || t.label.de, simple: t.simple.it || t.simple.de, sourceLabel: t.sourceLabel, sourceUrl: t.sourceUrl }));
+const sortedParties = [...parties].sort((a, b) => a.name.localeCompare(b.name, "de"));
 ---
 <Base lang="it" title="Partiti - Abwägen" description="Profili dei partiti confrontati con gli stessi criteri e fonti." active="parteien" altDe="/parteien/" altEn="/en/parties/">
   <section class="page-hero">
@@ -63,7 +64,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.it || t.label.d
   <section class="content">
     <h2 class="section-title">Short overview</h2>
     <div class="grid-2">
-      {parties.map((p) => (
+      {sortedParties.map((p) => (
         <article class="card" style={''}>
           <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
             <h3>{p.name}</h3>
@@ -116,7 +117,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.it || t.label.d
     <h2 class="section-heading">Modalità confronto</h2>
     <p class="small muted" style="max-width:900px;">Seleziona da 2 a 3 partiti. Vedrai gli stessi campi affiancati nella stessa griglia. Nessuna valutazione, nessuna raccomandazione.</p>
     <div class="compare-picker" id="compare-picker" aria-label="Seleziona partiti da confrontare">
-      {parties.map((p) => (
+      {sortedParties.map((p) => (
         <label class="compare-pick">
           <input type="checkbox" name="compare-party" value={p.id} />
           <span>{p.name}</span>
@@ -127,7 +128,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.it || t.label.d
     <div class="compare-grid" id="compare-grid" data-cols="2" aria-live="polite"></div>
   </section>
 
-  <script define:vars={{ parties, topics, L: {"hint":"Seleziona da 2 a 3 partiti.","max":"Massimo 3 partiti alla volta. Rimuovi prima una selezione.","overview":"Panoramica","program":"Programma / fonte primaria","no":"Nessuna indicazione.","source":"Fonte","pos":"Posizione","costs":"Costi / finanziamento","feas":"Fattibilità","crit":"Critiche / controargomenti","fact":"Nota di fact-checking","topics":"Temi"} }}>
+  <script define:vars={{ parties: sortedParties, topics, L: {"hint":"Seleziona da 2 a 3 partiti.","max":"Massimo 3 partiti alla volta. Rimuovi prima una selezione.","overview":"Panoramica","program":"Programma / fonte primaria","no":"Nessuna indicazione.","source":"Fonte","pos":"Posizione","costs":"Costi / finanziamento","feas":"Fattibilità","crit":"Critiche / controargomenti","fact":"Nota di fact-checking","topics":"Temi"} }}>
     (() => {
       const picker = document.getElementById('compare-picker');
       const grid = document.getElementById('compare-grid');
@@ -199,7 +200,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.it || t.label.d
               <p class="small" style="margin:0;">{t.simple}</p>
               <p class="small muted" style="margin:8px 0 0 0;">Fonte: <a class="inline" href={t.sourceUrl} target="_blank" rel="noopener noreferrer">{t.sourceLabel}</a></p>
             </div>
-            {parties.map((p) => {
+            {sortedParties.map((p) => {
               const d = p.topics?.[t.id] || {};
               return (
                 <article style="padding-top:14px;border-top:1px solid var(--color-border);">
@@ -235,7 +236,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.it || t.label.d
     </div>
 
     <div id="state-party-list" class="stack">
-      {parties.map((p) => (
+      {sortedParties.map((p) => (
         <article class="card state-party-card" data-party={p.id} data-fallback-url={p.programUrl || '#'}>
           <div class="page-meta" style="margin-top:0;margin-bottom:8px;"><span class="badge">{p.name}</span><span class="badge state-name-badge"></span></div>
           <p class="small"><strong>State branch / program:</strong> <a class="inline state-lv-link" href={p.programUrl || "#"} target="_blank" rel="noopener noreferrer">Official page</a></p>

@@ -36,6 +36,7 @@ function btwFor(id) {
   return {national, byState};
 }
 const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.de, simple: t.simple.en || t.simple.de, sourceLabel: t.sourceLabel, sourceUrl: t.sourceUrl }));
+const sortedParties = [...parties].sort((a, b) => a.name.localeCompare(b.name, "de"));
 ---
 <Base lang="pt" title="Partidos - Abwägen" description="Perfis de partidos comparados pelos mesmos critérios, com fontes." active="parteien" altDe="/parteien/" altEn="/en/parties/" altPt="/pt/parties/">
   <section class="page-hero">
@@ -63,7 +64,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
   <section class="content">
     <h2 class="section-title">Short overview</h2>
     <div class="grid-2">
-      {parties.map((p) => (
+      {sortedParties.map((p) => (
         <article class="card" style={''}>
           <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
             <h3>{p.name}</h3>
@@ -116,7 +117,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
     <h2 class="section-heading">Comparison mode</h2>
     <p class="small muted" style="max-width:900px;">Select 2 to 3 parties. You see the same fields side by side in the same grid. Não rating, no recommendation.</p>
     <div class="compare-picker" id="compare-picker" aria-label="Select parties to compare">
-      {parties.map((p) => (
+      {sortedParties.map((p) => (
         <label class="compare-pick">
           <input type="checkbox" name="compare-party" value={p.id} />
           <span>{p.name}</span>
@@ -127,7 +128,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
     <div class="compare-grid" id="compare-grid" data-cols="2" aria-live="polite"></div>
   </section>
 
-  <script define:vars={{ parties, topics, L: {"hint":"Please select 2 to 3 parties.","max":"Maximum 3 parties at once. Remove one selection first.","overview":"Visão geral","program":"Program / primary source","no":"Não entry.","source":"Fonte","pos":"Position","costs":"Costs / financing","feas":"Feasibility","crit":"Criticism / counterarguments","fact":"Fact-check note","topics":"Temas"} }}>
+  <script define:vars={{ parties: sortedParties, topics, L: {"hint":"Selecione 2 a 3 partidos.","max":"Máximo de 3 partidos de cada vez. Remova primeiro uma seleção.","overview":"Visão geral","program":"Programa / fonte primária","no":"Sem registo.","source":"Fonte","pos":"Posição","costs":"Custos / financiamento","feas":"Viabilidade","crit":"Críticas / contra-argumentos","fact":"Nota de verificação de factos","topics":"Temas"} }}>
     (() => {
       const picker = document.getElementById('compare-picker');
       const grid = document.getElementById('compare-grid');
@@ -187,30 +188,30 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
   </script>
 
   <section class="content">
-    <h2 class="section-title">Temas in detail</h2>
-    <p class="small muted" style="margin-bottom:18px;">Same fields for each party per topic: position, costs/financing, feasibility, criticism/counterarguments, fact-check note. (Content notes are based on German primary sources.)</p>
+    <h2 class="section-title">Temas em detalhe</h2>
+    <p class="small muted" style="margin-bottom:18px;">Os mesmos campos para cada partido em cada tema: posição, custos/financiamento, viabilidade, críticas/contra-argumentos, nota de verificação de factos. (As notas de conteúdo baseiam-se em fontes primárias alemãs.)</p>
     <div class="stack">
       {topics.map((t, i) => (
         <details class="card" open={i === 0}>
           <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">{t.label}</summary>
           <div class="stack" style="margin-top:16px;">
             <div class="notice" style="margin:0 0 8px 0;">
-              <p style="margin:0 0 6px 0;"><strong>Simply explained</strong></p>
+              <p style="margin:0 0 6px 0;"><strong>Explicado de forma simples</strong></p>
               <p class="small" style="margin:0;">{t.simple}</p>
               <p class="small muted" style="margin:8px 0 0 0;">Fonte: <a class="inline" href={t.sourceUrl} target="_blank" rel="noopener noreferrer">{t.sourceLabel}</a></p>
             </div>
-            {parties.map((p) => {
+            {sortedParties.map((p) => {
               const d = p.topics?.[t.id] || {};
               return (
                 <article style="padding-top:14px;border-top:1px solid var(--color-border);">
                   <h3 style="margin-bottom:8px;">{p.name}</h3>
                   <dl class="kv">
-                    <dt>Position</dt><dd>{d.position || "Não entry."}</dd>
-                    <dt>Costs / financing</dt><dd>{d.costs || "Não entry."}</dd>
-                    <dt>Feasibility</dt><dd>{d.feasibility || "Não entry."}</dd>
-                    <dt>Criticism / counterarguments</dt><dd>{d.criticism || "Não entry."}</dd>
-                    <dt>Fact-check note</dt><dd>{d.factcheck || "Não entry."}</dd>
-                    <dt>Fonte</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Program / primary source</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Fonte note: {d.sourceWarning}</div>}</dd>
+                    <dt>Posição</dt><dd>{d.position || "Sem registo."}</dd>
+                    <dt>Custos / financiamento</dt><dd>{d.costs || "Sem registo."}</dd>
+                    <dt>Viabilidade</dt><dd>{d.feasibility || "Sem registo."}</dd>
+                    <dt>Críticas / contra-argumentos</dt><dd>{d.criticism || "Sem registo."}</dd>
+                    <dt>Nota de verificação de factos</dt><dd>{d.factcheck || "Sem registo."}</dd>
+                    <dt>Fonte</dt><dd><a class="inline" href={d.source || p.programUrl} target="_blank" rel="noopener noreferrer">Programa / fonte primária</a>{d.sourceWarning && <div class="small note-warn" style="margin-top:6px;">Nota sobre a fonte: {d.sourceWarning}</div>}</dd>
                   </dl>
                 </article>
               );
@@ -223,29 +224,29 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
 
 
   <section class="content section-divider-top">
-    <div class="section-index" id="state-level"><span>State level</span><span>Choose a state</span></div>
-    <h2 class="section-heading">State parties &amp; state election programs</h2>
-    <p class="small muted" style="max-width:900px;">Select a state. You will see each party’s state branch/program link (source) and a note on differences from the federal program. Campaign focus points are shown only as verifiable/source-linked notes where no solid summary is available.</p>
+    <div class="section-index" id="state-level"><span>Nível estadual</span><span>Escolher um estado</span></div>
+    <h2 class="section-heading">Partidos estaduais e programas eleitorais estaduais</h2>
+    <p class="small muted" style="max-width:900px;">Selecione um estado. Verá a ligação da secção estadual/programa de cada partido (fonte) e uma nota sobre diferenças em relação ao programa federal. Os pontos centrais da campanha só são apresentados como notas verificáveis/com fonte quando não existe um resumo sólido.</p>
 
     <div class="field" style="margin:14px 0;max-width:420px;">
-      <label for="state-select">State</label>
+      <label for="state-select">Estado</label>
       <select id="state-select">
         {landesData.states.map((s) => <option value={s}>{s}</option>)}
       </select>
     </div>
 
     <div id="state-party-list" class="stack">
-      {parties.map((p) => (
+      {sortedParties.map((p) => (
         <article class="card state-party-card" data-party={p.id} data-fallback-url={p.programUrl || '#'}>
           <div class="page-meta" style="margin-top:0;margin-bottom:8px;"><span class="badge">{p.name}</span><span class="badge state-name-badge"></span></div>
-          <p class="small"><strong>State branch / program:</strong> <a class="inline state-lv-link" href={p.programUrl || "#"} target="_blank" rel="noopener noreferrer">Official page</a></p>
-          <p class="small"><strong>Difference from federal program:</strong> <span class="state-diff muted">Não avaliado de forma genérica. Consulte o programa/posição do estado ligado.</span></p>
-          <p class="small"><strong>Campaign focus points (last state election):</strong> <span class="state-campaign muted">See the linked state program and official election pages (no unsubstantiated summary).</span></p>
+          <p class="small"><strong>Secção estadual / programa:</strong> <a class="inline state-lv-link" href={p.programUrl || "#"} target="_blank" rel="noopener noreferrer">Página oficial</a></p>
+          <p class="small"><strong>Diferença em relação ao programa federal:</strong> <span class="state-diff muted">Não avaliado de forma genérica. Consulte o programa/posição do estado ligado.</span></p>
+          <p class="small"><strong>Pontos centrais da campanha (última eleição estadual):</strong> <span class="state-campaign muted">Consulte o programa estadual ligado e as páginas eleitorais oficiais (sem resumo não comprovado).</span></p>
           <p class="small muted state-note"></p>
         </article>
       ))}
     </div>
-    <p class="footer-note">Nota: State branches may be independent. The linked official state programs/pages are authoritative. Sem recomendação de voto.</p>
+    <p class="footer-note">Nota: as secções estaduais podem ser independentes. Os programas/páginas oficiais estaduais ligados são determinantes. Sem recomendação de voto.</p>
   </section>
 
   <script is:inline define:vars={{ landesData }}>
@@ -265,10 +266,10 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
           const diff = card.querySelector('.state-diff');
           const camp = card.querySelector('.state-campaign');
           if (badge) badge.textContent = state;
-          if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || "Associação regional / programa") : "Programa federal (sem nível regional nos dados)"; }
+          if (link) { link.href = entry ? entry.lv : (card.getAttribute('data-fallback-url') || '#'); link.textContent = entry ? (entry.programLabel || "Associação estadual / programa") : "Programa federal (sem nível estadual nos dados)"; }
           if (note) note.textContent = entry && entry.note ? entry.note : '';
           if (diff) diff.textContent = entry && (entry.differsFromFederalEn || entry.differsFromFederal) ? (entry.differsFromFederalEn || entry.differsFromFederal) : 'Não avaliado de forma genérica. Consulte o programa/posição do estado ligado.';
-          if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'See the linked state program and official election pages (no unsubstantiated summary).';
+          if (camp) camp.textContent = entry && (entry.campaignFocusEn || entry.campaignFocus) ? (entry.campaignFocusEn || entry.campaignFocus) : 'Consulte o programa estadual ligado e as páginas eleitorais oficiais (sem resumo não comprovado).';
         });
       }
       sel.addEventListener('change', render);
