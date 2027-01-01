@@ -39,9 +39,9 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.pl || t.label.d
 ---
 <Base lang="pl" title="Partie - Abwägen" description="Profile partii porównane według tych samych kryteriów, ze źródłami." active="parteien" altDe="/parteien/" altEn="/en/parties/">
   <section class="page-hero">
-    <p class="kicker">Parties</p>
-    <h1>Programs in<br>the same grid.</h1>
-    <p class="dek">Same topics, same questions for all: What's the position? What does it cost? Is it feasible? What argues against it? What does a fact-check note say? Always with source.</p>
+    <p class="kicker">Partie</p>
+    <h1>Programy w<br>tej samej siatce.</h1>
+    <p class="dek">Te same tematy i te same pytania dla wszystkich: jakie jest stanowisko? Ile to kosztuje? Czy to wykonalne? Jakie są kontrargumenty? Co mówi weryfikacja faktów? Zawsze ze źródłem.</p>
     <div class="page-meta">
       <span class="badge">{parties.length} parties</span>
       <span class="badge">Criterion: § 18 PartG (0.5 % federal/EU or 1.0 % state election) or a seat in the Bundestag/state parliament</span>
@@ -86,7 +86,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.pl || t.label.d
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Result</th></tr></thead>
                   <tbody>
-                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1) + " %"}</td></tr>))}
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? noDataLabel : s.value.toFixed(1) + " %"}</td></tr>))}
                   </tbody>
                 </table>
               </div>
@@ -100,7 +100,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.pl || t.label.d
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Election</th><th>Date</th><th>Oficjalne źródło</th></tr></thead>
                   <tbody>
-                    {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
+                    {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || noDataLabel}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
                   </tbody>
                 </table>
               </div>

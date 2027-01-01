@@ -127,7 +127,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
         <thead><tr><th>Land</th><th>Wybory</th><th>Data</th><th>Status</th><th>Źródło</th></tr></thead>
         <tbody>
           {landtagswahlen.map((l) => (
-            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
+            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || 'brak danych'}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
           ))}
         </tbody>
       </table>

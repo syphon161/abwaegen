@@ -28,7 +28,7 @@ const cellW=118, cellH=54, gap=6, offX=20, offY=20, maxC=4, maxR=6;
 const svgW = offX*2 + maxC*cellW + (maxC-1)*gap;
 const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
 ---
-<Base lang="pt" title="Eleições - Abwägen" description="Eleição dates and official results with primary sources." active="wahlen" altDe="/wahlen/" altEn="/en/elections/" altPt="/pt/elections/">
+<Base lang="pt" title="Eleições - Abwägen" description="Datas eleitorais e resultados oficiais com fontes primárias." active="wahlen" altDe="/wahlen/" altEn="/en/elections/" altPt="/pt/elections/">
   <section class="page-hero">
     <p class="kicker">Eleições</p>
     <h1>Datas and results.<br>Officially sourced.</h1>
@@ -39,7 +39,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     {(() => { const today = new Date().toISOString().slice(0,10); const upcoming = elections.filter((e)=>e.date >= today).sort((a,b)=>a.date.localeCompare(b.date)); const past = elections.filter((e)=>e.date < today).sort((a,b)=>b.date.localeCompare(a.date)); return (
     <>
     <div class="section-index"><span>01 / Próximas elections</span><span>Datas</span></div>
-    <h2 class="section-heading">Next dates</h2>
+    <h2 class="section-heading">Próximas datas</h2>
     {upcoming.length > 0 ? (
     <div class="table-wrap" tabindex="0" role="region" aria-label="Próximas elections table">
       <table>
@@ -68,8 +68,8 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   </section>
 
   <section class="content section-divider-top">
-    <div class="section-index"><span>02 / 2025 federal election by state</span><span>Second vote · official</span></div>
-    <h2 class="section-heading">Leading party by state (BTW 2025)</h2>
+    <div class="section-index"><span>02 / Eleições federais 2025 por estado</span><span>Second vote · official</span></div>
+    <h2 class="section-heading">Partido líder por estado (federais 2025)</h2>
     <p class="small muted" style="margin-bottom:14px;max-width:860px;">Simplified tile map (not exact geography). Color shows the strongest party by second vote in each state. Fonte: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Federal Returning Officer, official final result</a>.</p>
     <div class="card card-pad overflow-auto">
       <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Tile map of Germany: leading party by second vote in the 2025 federal election per state" style="max-width:760px;display:block;">
@@ -86,12 +86,12 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   </section>
 
   <section class="content section-divider-top">
-    <div class="section-index"><span>03 / Constituencies (2025 federal election)</span><span>299 constituencies</span></div>
-    <h2 class="section-heading">Constituency winners (first vote)</h2>
+    <div class="section-index"><span>03 / Círculos eleitorais (eleições federais 2025)</span><span>299 círculos eleitorais</span></div>
+    <h2 class="section-heading">Vencedores por círculo (primeiro voto)</h2>
     
     <div class="card card-pad overflow-auto" style="margin:14px 0;">
-      <p class="small" style="margin:0 0 10px 0;"><strong>Schematic constituency map (299 constituencies)</strong> <span class="muted">- color = winner/seat (first vote, second-vote coverage). Não é geografia exata; dados oficiais reais.</span></p>
-      <PartySeatMap label="Schematic map of Germany: winners of the 299 constituencies in the 2025 federal election by first vote/seat assignment" />
+      <p class="small" style="margin:0 0 10px 0;"><strong>Schematic constituency map (299 círculos eleitorais)</strong> <span class="muted">- color = winner/seat (first vote, second-vote coverage). Não é geografia exata; dados oficiais reais.</span></p>
+      <PartySeatMap label="Schematic map of Germany: winners of the 299 círculos eleitorais in the 2025 federal election by first vote/seat assignment" />
       <div class="map-legend" aria-label="Constituency map legend" style="margin-top:10px;">
         <span><i class="dot" style={dotStyle('CDU')}></i>CDU</span>
         <span><i class="dot" style={dotStyle('CSU')}></i>CSU</span>
@@ -107,7 +107,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
     <div class="split" style="gap:12px;margin:14px 0;"><div class="field" style="max-width:420px;margin:0;"><label for="wk-filter">Filtrar constituency or state</label><input id="wk-filter" type="search" placeholder="Berlin, 001 ..." /></div><div class="field" style="max-width:280px;margin:0;"><label for="wk-party">Partido / winner</label><select id="wk-party"><option value="">Tudo</option>{[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}</select></div></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
       <table class="tbl" id="wk-table">
-        <thead><tr><th>Nº</th><th>Constituency</th><th>State</th><th>Elected / seat</th></tr></thead>
+        <thead><tr><th>Nº</th><th>Círculo eleitoral</th><th>State</th><th>Eleito / mandato</th></tr></thead>
         <tbody>
           {wahlkreise.map((w) => (<tr data-search={`${w.nr} ${w.name} ${w.state} ${w.winner}`.toLowerCase()}><td>{w.nr}</td><td>{w.name}</td><td>{w.state}</td><td>{w.winner}</td></tr>))}
         </tbody>
@@ -119,15 +119,15 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   </section>
 
   <section class="content section-divider-top">
-    <div class="section-index"><span>04 / State elections</span><span>By state</span></div>
-    <h2 class="section-heading">State elections by state</h2>
+    <div class="section-index"><span>04 / Eleições estaduais</span><span>Por estado</span></div>
+    <h2 class="section-heading">Eleições estaduais por estado</h2>
     <p class="small muted" style="max-width:900px;">With date and official source. Partido-level results are available from each state election authority (and on party pages here as BTW 2025 state values).</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="State elections by state">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Eleições estaduais por estado">
       <table class="tbl">
         <thead><tr><th>State</th><th>Eleição</th><th>Data</th><th>Estado</th><th>Fonte</th></tr></thead>
         <tbody>
           {landtagswahlen.map((l) => (
-            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
+            <tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || 'sem dados'}</td><td>{l.status}</td><td><a href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>
           ))}
         </tbody>
       </table>

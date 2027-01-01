@@ -86,7 +86,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Result</th></tr></thead>
                   <tbody>
-                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? "-" : s.value.toFixed(1) + " %"}</td></tr>))}
+                    {r.byState.map((s) => (<tr><td>{s.state}</td><td>{s.value === null ? noDataLabel : s.value.toFixed(1) + " %"}</td></tr>))}
                   </tbody>
                 </table>
               </div>
@@ -100,7 +100,7 @@ const topics = topicsData.map((t) => ({ id: t.id, label: t.label.en || t.label.d
                 <table class="tbl">
                   <thead><tr><th>State</th><th>Election</th><th>Date</th><th>Official source</th></tr></thead>
                   <tbody>
-                    {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
+                    {landtagswahlen.map((l) => (<tr><td>{l.state}</td><td>{l.name}</td><td>{l.date || noDataLabel}</td><td><a class="inline" href={l.sourceUrl} target="_blank" rel="noopener noreferrer">{l.sourceLabel}</a></td></tr>))}
                   </tbody>
                 </table>
               </div>
