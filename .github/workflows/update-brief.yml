@@ -73,18 +73,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -N data/brief src/data/brief.json data/brief.json src/data/elections.json src/data/landtagswahlen.json src/data/wahlen.json data/wahlen.json src/data/dawum-surveys.json data/dawum-surveys.json AGENTS.md 2>/dev/null || true
-          if git diff --quiet -- data/brief src/data/brief.json data/brief.json src/data/elections.json src/data/landtagswahlen.json src/data/wahlen.json data/wahlen.json src/data/dawum-surveys.json data/dawum-surveys.json AGENTS.md; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No data changes."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/brief src/data/brief.json data/brief.json src/data/elections.json src/data/landtagswahlen.json src/data/wahlen.json data/wahlen.json src/data/dawum-surveys.json data/dawum-surveys.json AGENTS.md
-          git commit -m "chore: update daily data (brief/elections)"
-          git push origin --force-with-lease HEAD:${GITHUB_REF_NAME:-main}
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          node scripts/push-data-commit.mjs \
+            --message "chore: update daily data (brief/elections)" \
+            --branch "${GITHUB_REF_NAME:-main}" \
+            --refresh-agents-date \
+            --output "$GITHUB_OUTPUT" \
+            -- data/brief src/data/brief.json data/brief.json \
+               src/data/elections.json src/data/landtagswahlen.json \
+               src/data/wahlen.json data/wahlen.json \
+               src/data/dawum-surveys.json data/dawum-surveys.json AGENTS.md
 
       - name: Trigger Cloudflare Pages deploy hook (optional)
         if: steps.commit.outputs.changed == 'true' && env.CF_PAGES_DEPLOY_HOOK != ''

@@ -34,12 +34,7 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- data/taten src/data/taten; then
-            echo "No data changes."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/taten src/data/taten
-          git commit -m "chore(data): update taten (abstimmungen)"
-          git push origin --force-with-lease HEAD:${GITHUB_REF_NAME:-main}
+          node scripts/push-data-commit.mjs \
+            --message "chore(data): update taten (abstimmungen)" \
+            --branch "${GITHUB_REF_NAME:-main}" \
+            -- data/taten src/data/taten
