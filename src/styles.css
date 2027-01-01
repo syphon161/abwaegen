@@ -634,7 +634,7 @@ img,svg{border-radius:0}
 .state-map .map-frame{position:relative;background:var(--color-bg-muted);border-radius:16px;padding:10px;overflow:hidden}
 .state-map .de-map{width:100%;height:auto;display:block}
 .state-map .map-bg{fill:var(--color-bg-muted)}
-.state-map .map-state{stroke:var(--color-bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s ease,stroke-width .15s ease,filter .15s ease;paint-order:stroke fill}
+.state-map .map-state{stroke:var(--color-bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s ease,stroke-width .15s ease,filter .15s ease;paint-order:fill stroke}
 .state-map .map-state:hover,.state-map .map-state:focus-visible{opacity:.88;stroke:var(--color-ink,#14171F);stroke-width:2;outline:none}
 .state-map .map-state.is-active{opacity:1;stroke:var(--color-ink,#14171F);stroke-width:2.8;filter:drop-shadow(0 2px 4px rgba(20,23,31,.28))}
 .state-map .map-state:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
@@ -690,6 +690,9 @@ img,svg{border-radius:0}
 .const-map .map-state.is-active{opacity:1;stroke:var(--color-ink,#14171F);stroke-width:1.8;filter:drop-shadow(0 1px 2px rgba(20,23,31,.35));paint-order:stroke fill}
 /* Feine Kontur f├╝r sehr dunkle/sehr helle Parteifarben (Schwarz und Gelb eingeschlossen) */
 .map-state.is-outlined:not(:hover):not(:focus-visible):not(.is-active){stroke:var(--color-border-strong);stroke-width:1}
+.state-map .map-state.is-dark-fill:not(:hover):not(:focus-visible):not(.is-active){stroke:color-mix(in srgb, #ffffff 82%, var(--color-bg));stroke-width:1.6}
+.state-map .map-state.is-dark-fill:hover,.state-map .map-state.is-dark-fill:focus-visible{stroke:color-mix(in srgb, #ffffff 88%, var(--color-bg));stroke-width:2.2;opacity:.92}
+.state-map .map-state.is-dark-fill.is-active{stroke:color-mix(in srgb, #ffffff 94%, var(--color-bg));stroke-width:3;opacity:1}
 @media (max-width: 700px){
   .zoom-controls{margin-left:0;width:100%}
   .const-controls-row .map-select{max-width:none;flex:1 1 180px}

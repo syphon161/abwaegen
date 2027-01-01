@@ -207,8 +207,11 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
         // Auch bei 'offen' keine Kontur hinzufügen, da dort neutralColors.offen verwendet wird.
         const hasPartyOutline = Boolean(r && r.leader && partyOutlines[r.leader.name]);
         const isCduCsu = r && r.leader && /cdu|csu/i.test(r.leader.name);
+        const renderedFill = displayFill(fillColor);
+        const isDarkFill = typeof renderedFill === 'string' && renderedFill.startsWith('#') && luminance(renderedFill) <= 0.2;
         p.classList.toggle('is-outlined', hasPartyOutline || isCduCsu);
-        p.style.fill = displayFill(fillColor);
+        p.classList.toggle('is-dark-fill', isDarkFill);
+        p.style.fill = renderedFill;
         const on = active === s.slug;
         p.classList.toggle('is-active', on);
         p.setAttribute('aria-pressed', String(on));

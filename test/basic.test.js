@@ -77,7 +77,7 @@ test('Zweitstimmen bars use normalized party names for color lookup', async () =
 
 test('partyColor resolves common spellings case-insensitively', async () => {
   const cases = [
-    ['CSU', '#003E8A'],
+    ['CSU', '#0055A4'],
     ['GRÜNE', '#1AA037'],
     ['FREIE WÄHLER', '#F7A800'],
     ['LINKE', '#FF0000'],
