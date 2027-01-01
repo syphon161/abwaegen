@@ -337,7 +337,7 @@ const footerColumns = [
     ],
   },
 ];
-const footerYear = new Date().getFullYear();
+const footerYear = 2027;
 // Echter Datenstand für den Footer: der jüngste Brief-Tag (täglich gepflegt).
 // Fehlt der Index, wird nichts erfunden; die Zeile entfällt dann.
 const footerDataIso = String(briefIndex?.meta?.latest || briefIndex?.days?.[0]?.date || "").trim();
