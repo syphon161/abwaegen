@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2027-01-01",
-    "count": 9,
+    "count": 10,
     "condensed": false
   },
   "summary": {
@@ -10,22 +10,30 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2027-01-01T11:01:54.796Z",
+    "generatedAt": "2027-01-01T14:02:15.493Z",
     "sentences": [
-      "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und startet zum 1. Januar 2027.",
       "Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken.",
+      "Kiew meldete sechs Tote durch neue russische Angriffe trotz einer Waffenruhe.",
       "Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern.",
-      "Die israelische Armee bleibt weiter in Gaza präsent und es kommt zu weiteren Angriffen.",
-      "Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten."
+      "Russlands Vormarsch in der Ukraine kam 2026 unter dem Strich weniger als 70 Quadratkilometer hinzu."
     ],
-    "dropped": [],
-    "text": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und startet zum 1. Januar 2027. Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken. Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern. Die israelische Armee bleibt weiter in Gaza präsent und es kommt zu weiteren Angriffen. Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten."
+    "dropped": [
+      {
+        "sentence": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und trat zum 1. Januar 2027 in Kraft.",
+        "reason": "Name/Begriff nicht in den Quellen: Kraft"
+      },
+      {
+        "sentence": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und trat zum 1. Januar 2027 in Kraft.",
+        "reason": "Name/Begriff nicht in den Quellen: Kraft"
+      }
+    ],
+    "text": "Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken. Kiew meldete sechs Tote durch neue russische Angriffe trotz einer Waffenruhe. Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern. Russlands Vormarsch in der Ukraine kam 2026 unter dem Strich weniger als 70 Quadratkilometer hinzu."
   },
   "top": {
     "id": "auto-www-bundesregierung-de-breg-de-aktuelles-pflegefachassistenz",
     "title": "Pflege stärken, Nachwuchs gewinnen",
     "category": "gesetz",
-    "what": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlich geregelten Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient dazu, den Pflegeberuf zu stärken und mehr Nachwuchs zu gewinnen.",
+    "what": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlichen Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient der Stärkung des Pflegeberufs und des Fachkräftebedarfs.",
     "source": {
       "label": "Bundesregierung: kompakt",
       "url": "https://www.bundesregierung.de/breg-de/aktuelles/pflegefachassistenzgesetz-2374930",
@@ -37,7 +45,7 @@
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-pflegefachassistenz",
       "date": "2027-01-01",
       "title": "Pflege stärken, Nachwuchs gewinnen",
-      "summary": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlich geregelten Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient dazu, den Pflegeberuf zu stärken und mehr Nachwuchs zu gewinnen.",
+      "summary": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlichen Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient der Stärkung des Pflegeberufs und des Fachkräftebedarfs.",
       "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2027-01-01",
       "sources": [
@@ -56,7 +64,7 @@
       "aiDraft": true,
       "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlich geregelten Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient dazu, den Pflegeberuf zu stärken und mehr Nachwuchs zu gewinnen.",
+      "what": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlichen Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient der Stärkung des Pflegeberufs und des Fachkräftebedarfs.",
       "firstSeenAt": "2027-01-01T11:01:54.876Z"
     },
     {
@@ -83,6 +91,31 @@
       "category": "meldung",
       "what": "Sicherheit, Ukraine-Krieg und Streit um das Verbrenner-Aus: Litauen steht während seines EU-Ratsvorsitzes vor großen Herausforderungen. Besonders die Verteidigung Europas soll gestärkt werden.",
       "firstSeenAt": "2027-01-01T11:01:54.876Z"
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-ukraine-feuerpause-jahreswe",
+      "date": "2027-01-01",
+      "title": "Brüchige Waffenruhe - Kiew meldet sechs Tote bei russischen Angriffen",
+      "summary": "Eine Waffenruhe über Neujahr sollte eine kurze Verschnaufpause im russisch-ukrainischen Krieg ermöglichen. Dennoch gab es neue Angriffe - nach Angaben Kiews wurden sechs Zivilisten in der Ukraine getötet.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2027-01-01",
+      "sources": [
+        {
+          "label": "Tagesschau: Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-feuerpause-jahreswechsel-100.html",
+          "date": "2027-01-01"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Eine Waffenruhe über Neujahr sollte eine kurze Verschnaufpause im russisch-ukrainischen Krieg ermöglichen. Dennoch gab es neue Angriffe - nach Angaben Kiews wurden sechs Zivilisten in der Ukraine getötet.",
+      "firstSeenAt": "2027-01-01T14:02:16.325Z"
     },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-gesundheitsreform-k",
@@ -113,8 +146,8 @@
       "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
       "date": "2027-01-01",
       "title": "Iran-Krieg und Nahost-Konflikt: Alle Nachrichten im Liveblog",
-      "summary": "Die Lage in Nahost ist weiter angespannt: Es kommt immer wieder zu Angriffen. Die israelische Armee ist weiter in Gaza präsent - alle Entwicklungen im Liveblog.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2027-01-01",
       "sources": [
         {
@@ -125,13 +158,14 @@
       ],
       "tags": [
         "zdf",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Die Lage in Nahost ist weiter angespannt: Es kommt immer wieder zu Angriffen. Die israelische Armee ist weiter in Gaza präsent - alle Entwicklungen im Liveblog.",
+      "what": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
       "firstSeenAt": "2027-01-01T08:01:46.917Z"
     },
     {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-01T11:01:54.806Z",
+    "updatedAt": "2027-01-01T14:02:16.222Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -174,16 +174,24 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2027-01-01T11:01:54.796Z",
+      "generatedAt": "2027-01-01T14:02:15.493Z",
       "sentences": [
-        "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und startet zum 1. Januar 2027.",
         "Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken.",
+        "Kiew meldete sechs Tote durch neue russische Angriffe trotz einer Waffenruhe.",
         "Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern.",
-        "Die israelische Armee bleibt weiter in Gaza präsent und es kommt zu weiteren Angriffen.",
-        "Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten."
+        "Russlands Vormarsch in der Ukraine kam 2026 unter dem Strich weniger als 70 Quadratkilometer hinzu."
       ],
-      "dropped": [],
-      "text": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und startet zum 1. Januar 2027. Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken. Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern. Die israelische Armee bleibt weiter in Gaza präsent und es kommt zu weiteren Angriffen. Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten."
+      "dropped": [
+        {
+          "sentence": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und trat zum 1. Januar 2027 in Kraft.",
+          "reason": "Name/Begriff nicht in den Quellen: Kraft"
+        },
+        {
+          "sentence": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und trat zum 1. Januar 2027 in Kraft.",
+          "reason": "Name/Begriff nicht in den Quellen: Kraft"
+        }
+      ],
+      "text": "Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken. Kiew meldete sechs Tote durch neue russische Angriffe trotz einer Waffenruhe. Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern. Russlands Vormarsch in der Ukraine kam 2026 unter dem Strich weniger als 70 Quadratkilometer hinzu."
     }
   }
 }
