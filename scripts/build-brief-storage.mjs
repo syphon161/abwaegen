@@ -240,8 +240,11 @@ async function main(){
   }
   // Erfassungszeitpunkte aus dem Archiv übernehmen oder für neue Einträge
   // setzen. Die Tagesdateien bleiben dadurch die verlässliche Quelle für
-  // "neu seit dem letzten Update".
-  const items = applyFirstSeenAt(datedItems, archive.items, new Date().toISOString());
+  // "neu seit dem letzten Update". Für Lauf-Stempel und firstSeenAt denselben
+  // Zeitpunkt verwenden, damit neue Einträge nie nach dem updatedAt desselben
+  // Laufs liegen und bei einem Folgelauf nicht erneut als "neu" gelten.
+  const runIso = new Date().toISOString();
+  const items = applyFirstSeenAt(datedItems, archive.items, runIso);
   let summaries = loadDailySummaries();
   for (const [date, summary] of Object.entries(archive.summaries)) {
     if (!summaries[date]) summaries[date] = summary;
@@ -262,7 +265,7 @@ async function main(){
   const cutoff = latestTime - (90 * 24 * 60 * 60 * 1000);
 
   const prev = fs.existsSync(INDEX_PATH) ? JSON.parse(fs.readFileSync(INDEX_PATH, 'utf8')) : null;
-  const nowIso = new Date().toISOString();
+  const nowIso = runIso;
   const prevMeta = prev?.meta || {};
   const prevUpdated = validTimestamp(prevMeta.updatedAt);
   const prevCount = new Map(
