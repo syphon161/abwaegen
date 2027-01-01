@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-31T23:01:34.724Z",
+    "updatedAt": "2027-01-01T08:01:46.828Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -167,6 +167,23 @@
       ],
       "dropped": [],
       "text": "Die Trump-Regierung berät über mögliche neue Militärschläge gegen Iran. Die Bundesregierung plant eine höhere Steuer auf süße Mixgetränke und die Abschaffung des begleiteten Trinkens für 14- und 15-Jährige. Der Bundestag hat die erste Stufe der Pflegereform beschlossen. Mit einem neuen Gesetz sollen unnötige Auflagen und Berichtspflichten für die Energieeffizienz entfallen. Nach dem US-Luftangriff auf Havanna herrscht in der kubanischen Hauptstadt weitgehend Normalität."
+    },
+    "2027-01-01": {
+      "date": "2027-01-01",
+      "kind": "ai",
+      "ai": true,
+      "label": "KI-Zusammenfassung",
+      "model": "@cf/zai-org/glm-4.7-flash",
+      "generatedAt": "2027-01-01T08:01:46.812Z",
+      "sentences": [
+        "Die israelische Armee ist weiterhin in Gaza präsent.",
+        "Der ukrainische Präsident ruft seine Landsleute zum Widerstand auf.",
+        "Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten.",
+        "Die Bundesregierung legt ab Januar 2027 befristet Höchstpreise für Benzin und Diesel fest.",
+        "Ab dem 1. Januar gelten neue Regeln für die gesetzliche Krankenversicherung."
+      ],
+      "dropped": [],
+      "text": "Die israelische Armee ist weiterhin in Gaza präsent. Der ukrainische Präsident ruft seine Landsleute zum Widerstand auf. Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten. Die Bundesregierung legt ab Januar 2027 befristet Höchstpreise für Benzin und Diesel fest. Ab dem 1. Januar gelten neue Regeln für die gesetzliche Krankenversicherung."
     }
   }
 }

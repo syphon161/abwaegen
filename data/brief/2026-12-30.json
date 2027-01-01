@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 17,
+    "count": 18,
     "condensed": false
   },
   "summary": {
@@ -192,8 +192,8 @@
       "id": "auto-www-ndr-de-ratgeber-verbraucher-was-aendert-sich-2027-neue-g",
       "date": "2026-12-30",
       "title": "Was ändert sich 2027? Neue Gesetze und Verordnungen",
-      "summary": "Altervorsorgedepot, Spritpreisdeckel, Führerschein: Das neue Jahr bringt viele Neuerungen. Wichtige Änderungen im Überblick.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Das Jahr 2027 bringt verschiedene Gesetze und Verordnungen. Zu den Themen gehören ein Altervorsorgedepot, ein Spritpreisdeckel sowie Änderungen beim Führerschein. Die Übersicht listet die wichtigsten Neuerungen auf.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-30",
       "sources": [
         {
@@ -204,13 +204,14 @@
       ],
       "tags": [
         "ndr",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "gesetz",
-      "what": "Altervorsorgedepot, Spritpreisdeckel, Führerschein: Das neue Jahr bringt viele Neuerungen. Wichtige Änderungen im Überblick.",
+      "what": "Das Jahr 2027 bringt verschiedene Gesetze und Verordnungen. Zu den Themen gehören ein Altervorsorgedepot, ein Spritpreisdeckel sowie Änderungen beim Führerschein. Die Übersicht listet die wichtigsten Neuerungen auf.",
       "firstSeenAt": "2026-12-30T23:02:11.592Z"
     },
     {
@@ -262,6 +263,31 @@
       "category": "meldung",
       "what": "Russland verliere seit Monaten mehr Menschen als neu rekrutiert werden können, so Russland-Reporter Sebastian Ehm. Mit Kaliningrad wolle Putin möglicherweise ein Bild der Bedrohung schaffen.",
       "firstSeenAt": "2026-12-31T23:01:34.830Z"
+    },
+    {
+      "id": "auto-www-zdfheute-de-politik-ausland-ukraine-krieg-russland-jahre",
+      "date": "2026-12-30",
+      "title": "So massiv steckt die russische Invasion fest",
+      "summary": "Die Kreml-Bilanz im Ukraine-Krieg ist 2026 desaströs: Kiew hält nicht nur den Festungsgürtel im Donbass, sondern trifft Moskau auch an strategisch wichtigen Orten.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "ZDFheute: Politik",
+          "url": "https://www.zdfheute.de/politik/ausland/ukraine-krieg-russland-jahresrueckblick-2026-verluste-100.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Die Kreml-Bilanz im Ukraine-Krieg ist 2026 desaströs: Kiew hält nicht nur den Festungsgürtel im Donbass, sondern trifft Moskau auch an strategisch wichtigen Orten.",
+      "firstSeenAt": "2027-01-01T08:01:46.917Z"
     },
     {
       "id": "auto-www-zdfheute-de-politik-ausland-usa-kuba-angriff-bundesregie",
