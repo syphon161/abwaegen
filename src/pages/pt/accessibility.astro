@@ -1,37 +1,34 @@
 ---
 import Base from "../../layouts/Base.astro";
 ---
-<Base lang="pt" title="Acessibilidade - Abwägen" description="Acessibilidade statement and current status." altDe="/barrierefreiheit/" altEn="/en/accessibility/" altPt="/pt/accessibility/">
+<Base lang="pt" title="Acessibilidade - Abwägen" description="Declaração de acessibilidade e estado atual." altDe="/barrierefreiheit/" altEn="/en/accessibility/" altPt="/pt/accessibility/">
   <section class="page-hero">
-    <p class="kicker">ACCESS</p>
+    <p class="kicker">ACESSO</p>
     <h1>Acessibilidade.</h1>
-    <p class="dek">Abwägen should be usable for as many people as possible. This page shows the current status and known limitations.</p>
+    <p class="dek">O Abwägen deve ser utilizável pelo maior número possível de pessoas. Esta página mostra o estado atual e as limitações conhecidas.</p>
   </section>
   <section class="content prose">
-    <h2>Estado (internal review, 2026-12-18)</h2>
-    <p>The baseline is WCAG 2.2 (Level AA) and BITV 2.0 where applicable. An internal review was done; a full external audit is still pending.</p>
-
-    <h2>Implemented / checked</h2>
+    <h2>Estado (revisão interna, 18.12.2026)</h2>
+    <p>A base são as WCAG 2.2 (nível AA) e, quando aplicável, a BITV 2.0. Foi feita uma revisão interna; uma auditoria externa completa ainda está pendente.</p>
+    <h2>Implementado / verificado</h2>
     <ul>
-      <li>Skip link to main content is present and visible on focus.</li>
-      <li>Landmarks and structure: header, navigation, main (id="main"), footer, clear headings.</li>
-      <li>Keyboard operation: links/buttons/FAQ (native details/summary), menus and mobile menu button are keyboard operable.</li>
-      <li>Visible focus: consistent :focus-visible outlines for interactive elements.</li>
-      <li>Contrast: core text/UI colors target WCAG AA (light/dark), plus a high-contrast mode in settings.</li>
-      <li>Text size adjustable (A-/A/A+); dark mode follows system setting by default.</li>
-      <li>Reduced motion: animations/transitions respect prefers-reduced-motion.</li>
-      <li>Images: informative images have alt text (e.g. scale), decorative icons are aria-hidden.</li>
-      <li>Idioma: page lang attribute set; language switcher available.</li>
+      <li>Ligação para saltar para o conteúdo principal, visível ao receber foco.</li>
+      <li>Marcos e estrutura: cabeçalho, navegação, conteúdo principal (id="main"), rodapé e títulos claros.</li>
+      <li>Operação por teclado: ligações, botões, FAQ (details/summary nativo), menus e botão do menu móvel funcionam por teclado.</li>
+      <li>Foco visível: contornos :focus-visible consistentes para elementos interativos.</li>
+      <li>Contraste: cores centrais de texto e interface orientadas para WCAG AA (claro/escuro), com modo de alto contraste nas definições.</li>
+      <li>Tamanho do texto ajustável (A-/A/A+); o modo escuro segue por padrão a definição do sistema.</li>
+      <li>Movimento reduzido: animações e transições respeitam prefers-reduced-motion.</li>
+      <li>Imagens: imagens informativas com texto alternativo (por exemplo, a balança), ícones decorativos com aria-hidden.</li>
+      <li>Idioma: atributo lang definido por página; seletor de idioma disponível.</li>
     </ul>
-
-    <h2>Known limitations</h2>
+    <h2>Limitações conhecidas</h2>
     <ul>
-      <li>Não full external WCAG/BITV audit yet.</li>
-      <li>Some data-heavy pages still contain untranslated body text in some locales.</li>
-      <li>Acessibilidade reports are prioritized and fixed transparently.</li>
+      <li>Ainda não existe uma auditoria externa completa WCAG/BITV.</li>
+      <li>Algumas páginas com muitos dados ainda contêm texto não totalmente traduzido em alguns idiomas.</li>
+      <li>Relatos de barreiras são tratados com prioridade e corrigidos de forma transparente.</li>
     </ul>
-
-    <h2>Report an issue</h2>
-    <p>Report a barrier: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">open a GitHub issue</a> or use the <a href="/pt/corrections/">corrections page</a>.</p>
+    <h2>Reportar um problema</h2>
+    <p>Para reportar uma barreira: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">abrir um issue no GitHub</a> ou usar a <a href="/pt/corrections/">página de correções</a>.</p>
   </section>
 </Base>

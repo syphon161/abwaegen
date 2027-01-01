@@ -3,11 +3,11 @@ import Base from "../../layouts/Base.astro";
 import report from "../../data/neutrality-report.json";
 const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
 ---
-<Base lang="pt" title="Check neutrality - Abwägen" description="Não neutrality promise, but a public checkpoint: rules, sources, metrics, corrections." altDe="/neutralitaet/" altEn="/en/neutrality/" altPt="/pt/neutrality/">
+<Base lang="pt" title="Verificar neutralidade - Abwägen" description="Não é uma promessa de neutralidade, mas um ponto de verificação público: regras, fontes, indicadores e correções." altDe="/neutralitaet/" altEn="/en/neutrality/" altPt="/pt/neutrality/">
   <section class="page-hero">
-    <p class="kicker">THE CHECKPOINT</p>
-    <h1>Não neutrality<br>as a promise. Verifiability.</h1>
-    <p class="dek">Every selection is a choice. So Abwägen doesn't claim to be neutral - it shows how work is done, where gaps exist, and how mistakes get corrected.</p>
+    <p class="kicker">Ponto de verificação</p>
+    <h1>Verificar neutralidade</h1>
+    <p class="dek">Aqui vê, de forma curta, o que está comprovado, que lacunas estão abertas e como pode reportar erros.</p>
     <div class="page-meta">
       <span class="badge">Estado: {report.generatedAt}</span>
       <span class="badge warn">{report.status}</span>

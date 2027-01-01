@@ -4,43 +4,38 @@ import programmeSummary from "../../../data/programme-zusammenfassung.json";
 const model = programmeSummary?.meta?.model || "@cf/zai-org/glm-4.7-flash";
 const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
-<Base lang="pt" title="AI Transparency - Abwägen" description="How Abwägen uses AI: models, purposes, review rules, and how to report errors." altDe="/ki-transparenz/" altEn="/en/ai-transparency/" altPt="/pt/ai-transparency/">
+<Base lang="pt" title="Transparência de IA - Abwägen" description="Como o Abwägen usa IA: modelos, finalidades, regras de revisão e como reportar erros." altDe="/ki-transparenz/" altEn="/en/ai-transparency/" altPt="/pt/ai-transparency/">
   <section class="page-hero">
-    <p class="kicker">TRANSPARENCY</p>
+    <p class="kicker">TRANSPARÊNCIA</p>
     <h1>Transparência de IA.</h1>
-    <p class="dek">AI can prepare drafts. Publication and context remain tied to source review.</p>
+    <p class="dek">A IA pode preparar rascunhos. A publicação e o contexto continuam ligados à verificação das fontes.</p>
   </section>
-
   <section class="content prose">
-    <h2>Label</h2>
-    <p>AI-assisted text is visibly labeled as <span class="badge warn">KI-Entwurf / AI draft</span> and links to this page. AI drafts are not voting recommendations and not a substitute for the original source.</p>
-
-    <h2>Which models are used</h2>
+    <h2>Identificação</h2>
+    <p>Textos assistidos por IA são identificados de forma visível como <span class="badge warn">Rascunho de IA</span> e ligam a esta página. Rascunhos de IA não são recomendação de voto e não substituem a fonte original.</p>
+    <h2>Que modelos são usados</h2>
     <ul>
-      <li><strong>Brief diário (summaries):</strong> Cloudflare Workers AI binding (<code>{model}</code>) in the cron worker when configured. Optional REST fallback via Cloudflare Workers AI (same model) only with env secrets. Without AI, a rule-based extractive fallback is used (source text only).</li>
-      <li><strong>Program summaries:</strong> script <code>scripts/summarize-programme.mjs</code> (default model: <code>{model}</code>, dataset date: {generatedAt}). Without program text/page reference, no claims are invented; topics are marked as "Não coberto".</li>
+      <li><strong>Brief diário (resumos):</strong> binding Cloudflare Workers AI (<code>{model}</code>) no worker cron quando configurado. Alternativa REST opcional via Cloudflare Workers AI (mesmo modelo) apenas com segredos no ambiente. Sem IA, é usado um fallback extrativo baseado em regras (apenas texto da fonte).</li>
+      <li><strong>Resumos de programas:</strong> script <code>scripts/summarize-programme.mjs</code> (modelo por defeito: <code>{model}</code>, data do conjunto de dados: {generatedAt}). Sem texto ou referência de página do programa, não são inventadas afirmações; os temas são marcados como "Não coberto".</li>
     </ul>
-
-    <h2>What AI is used for</h2>
+    <h2>Para que a IA é usada</h2>
     <ul>
-      <li><strong>Brief diário:</strong> short neutral summaries of official reports (e.g. Bundestag RSS) in at most 3 sentences.</li>
-      <li><strong>Program summaries:</strong> thematic draft summaries of program texts (8 compass topics).</li>
-      <li><strong>Não utilizado para:</strong> no voting recommendation, no unsourced rating, no automatic publication without source/rule checks.</li>
+      <li><strong>Brief diário:</strong> resumos curtos e neutros de relatórios oficiais (por exemplo, RSS do Bundestag) em no máximo 3 frases.</li>
+      <li><strong>Resumos de programas:</strong> rascunhos temáticos de textos de programas (8 temas da bússola).</li>
+      <li><strong>Não é usado para:</strong> recomendação de voto, avaliação sem fonte, nem publicação automática sem verificações de fonte e regras.</li>
     </ul>
-
-    <h2>Review rules (automatic)</h2>
+    <h2>Regras de revisão (automáticas)</h2>
     <ul>
-      <li><strong>Fonte-bound:</strong> brief summaries use source text only; no invented numbers/names. Outputs with numbers/names not present in the source are rejected.</li>
-      <li><strong>Program page reference:</strong> every program statement needs a page reference (<code>p. &lt;n&gt;</code> / <code>S. &lt;n&gt;</code>). Statements without a verified page reference are rejected.</li>
-      <li><strong>Neutralidade/format:</strong> no bias words (<code>data/bias-woerter.json</code>), same frame per party/topic, same limits.</li>
-      <li><strong>Visible gaps:</strong> if a topic is not covered in the program text, it is marked "Não coberto" instead of guessing.</li>
-      <li><strong>Build check:</strong> <code>npm run check:ki</code> / build fails with a clear list on violations.</li>
+      <li><strong>Ligado à fonte:</strong> os resumos do brief usam apenas o texto da fonte; não são inventados números nem nomes. Saídas com números ou nomes ausentes na fonte são rejeitadas.</li>
+      <li><strong>Referência de página do programa:</strong> cada afirmação de programa precisa de referência de página (<code>p. &lt;n&gt;</code> / <code>S. &lt;n&gt;</code>). Afirmações sem referência verificada são rejeitadas.</li>
+      <li><strong>Neutralidade/formato:</strong> sem palavras enviesadas (<code>data/bias-woerter.json</code>), o mesmo enquadramento por partido e tema, os mesmos limites.</li>
+      <li><strong>Lacunas visíveis:</strong> se um tema não estiver coberto no texto do programa, é marcado como "Não coberto" em vez de adivinhar.</li>
+      <li><strong>Verificação no build:</strong> <code>npm run check:ki</code> / o build falha com uma lista clara em caso de violações.</li>
     </ul>
-
-    <h2>Report errors</h2>
-    <p>Please report errors, missing sources, or possible bias publicly (with page link, short description, and a better primary source if available):</p>
-    <p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Create a GitHub issue</a></p>
-    <p class="small muted">Correções are documented traceably in the repo/changelog.</p>
+    <h2>Reportar erros</h2>
+    <p>Reporte erros, fontes em falta ou possível enviesamento de forma pública (com ligação da página, descrição curta e, se possível, uma melhor fonte primária):</p>
+    <p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Criar um issue no GitHub</a></p>
+    <p class="small muted">As correções são documentadas de forma rastreável no repositório/changelog.</p>
     <details class="details">
       <summary>Sobre a criação deste site</summary>
       <p class="small muted">Este site foi criado em parte com ajuda de IA (por exemplo, código, textos, traduções). Ideias, seleção de temas e decisões de conteúdo são humanas.</p>

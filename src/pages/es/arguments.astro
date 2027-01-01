@@ -4,10 +4,10 @@ import items from "../../data/arguments.json";
 const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); const m = t.match(/^([^:]+):/); return m ? m[1].trim() : t; }))];
 ---
 <Base lang="es" title="Argumentos - Abwägen" description="A favor y en contra con fuentes, costes, viabilidad y verificación." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
-  <section class="page-hero">
-    <p class="kicker">Arguments</p>
-    <h1>Pro and contra.<br>With evidence.</h1>
-    <p class="dek">Arguments pro and contra - with sources, costs, feasibility and fact-check notes. Current focus: AfD positions (source-based).</p>
+    <section class="page-hero">
+    <p class="kicker">Argumentos</p>
+    <h1>A favor y en contra.<br>Con pruebas.</h1>
+    <p class="dek">Argumentos a favor y en contra, con fuentes, costes, viabilidad y notas de verificación de hechos. Enfoque actual: posiciones de AfD (basadas en fuentes).</p>
     <div class="page-meta">
       <span class="badge">Focus: AfD</span>
       <span class="badge">{items.length} topics</span>
