@@ -119,7 +119,7 @@ const items = data.items || [];
       if(!seen.length){ $('as-summary-body').innerHTML=''; return; }
       $('as-summary-body').innerHTML = '<ul class="list-clean">'+seen.map(it=>{
         const a=answers[it.id]?.answer;
-        return '<li class="compass-detail-item"><div><strong>'+esc(it.topic)+'</strong> <span class="small muted">('+esc(fmtDate(it.date))+')</span></div><div class="small muted">Deine Antwort: '+esc(label(a))+'</div><div class="small muted">Sprecher/Partei: '+esc([it.speaker?.name, it.speaker?.party].filter(Boolean).join(' · ') || ': ')+'</div><div style="margin-top:4px;">„'+esc(it.quote)+'“</div><div class="small muted" style="margin-top:4px;">'+(it.factcheck?.status ? 'Faktencheck: '+esc(it.factcheck.status)+' · ' : '') + '<a class="inline" href="'+esc(it.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></div></li>';
+        return '<li class="compass-detail-item"><div><strong>'+esc(it.topic)+'</strong> <span class="small muted">('+esc(fmtDate(it.date))+')</span></div><div class="small muted">Deine Antwort: '+esc(label(a))+'</div><div class="small muted">Sprecher/Partei: '+esc([it.speaker?.name, it.speaker?.party].filter(Boolean).join(' · ') || 'keine Angabe')+'</div><div style="margin-top:4px;">„'+esc(it.quote)+'“</div><div class="small muted" style="margin-top:4px;">'+(it.factcheck?.status ? 'Faktencheck: '+esc(it.factcheck.status)+' · ' : '') + '<a class="inline" href="'+esc(it.source?.url||'#')+'" target="_blank" rel="noopener noreferrer">Quelle</a></div></li>';
       }).join('')+'</ul>';
     }
 

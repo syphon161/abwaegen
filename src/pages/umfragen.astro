@@ -13,7 +13,7 @@ function fmtDate(value) {
   return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
 }
 function fmtPct(value) {
-  return typeof value === "number" && !Number.isNaN(value) ? value.toFixed(1).replace(".", ",") + " %" : ": ";
+  return typeof value === "number" && !Number.isNaN(value) ? value.toFixed(1).replace(".", ",") + " %" : "keine Angabe";
 }
 
 // Kompakter SVG-Verlauf (eine Linie pro Partei und Institut), bewusst ohne Parteifarben.

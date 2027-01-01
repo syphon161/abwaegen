@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import SiteOverview from "../components/SiteOverview.astro";
 ---
 <Base lang="de" title="Seitenübersicht - Abwägen" description="Alle Unterseiten von Abwägen übersichtlich nach Bereichen gegliedert." altDe="/seitenuebersicht/" altEn="/en/site-overview/">
   <section class="page-hero">
@@ -8,51 +9,5 @@ import Base from "../layouts/Base.astro";
     <p class="dek">Alle Seiten von Abwägen auf einen Blick, gegliedert nach Bereichen.</p>
   </section>
 
-    <section class="content section-divider-top">
-      <h2 class="section-heading">Hauptbereiche</h2>
-      <ul class="link-list">
-        <li><a href="/">Startseite</a></li>
-        <li><a href="/brief/">Daily Brief</a></li>
-        <li><a href="/wahlen/">Wahlen</a></li>
-        <li><a href="/parteien/">Parteien</a></li>
-        <li><a href="/argumente/">Argumente</a></li>
-        <li><a href="/wahlkompass/">Wahlkompass</a></li>
-        <li><a href="/swiper/">Swiper</a></li>
-        <li><a href="/aussagen/">Aussagen</a></li>
-        <li><a href="/versprechen/">Versprechen-Tracker</a></li>
-      </ul>
-    </section>
-
-    <section class="content section-divider-top">
-      <h2 class="section-heading">Vertrauen & Transparenz</h2>
-      <ul class="link-list">
-        <li><a href="/neutralitaet/">Neutralität prüfen</a></li>
-        <li><a href="/regeln/">Regeln</a></li>
-        <li><a href="/methodik/">Methodik</a></li>
-        <li><a href="/quellen/">Quellen</a></li>
-        <li><a href="/quellen-profile/">Quellenprofile & Check</a></li>
-        <li><a href="/quellen-blacklist/">Quellen-Blacklist</a></li>
-        <li><a href="/korrekturen/">Korrekturen</a></li>
-        <li><a href="/ki-transparenz/">KI-Transparenz</a></li>
-      </ul>
-    </section>
-
-    <section class="content section-divider-top">
-      <h2 class="section-heading">Lernen & Hilfe</h2>
-      <ul class="link-list">
-        <li><a href="/glossar/">Glossar</a></li>
-        <li><a href="/politik-check/">Politik-Check</a></li>
-        <li><a href="/seitenuebersicht/">Seitenübersicht</a></li>
-      </ul>
-    </section>
-
-    <section class="content section-divider-top">
-      <h2 class="section-heading">Rechtliches & Service</h2>
-      <ul class="link-list">
-        <li><a href="/impressum/">Impressum</a></li>
-        <li><a href="/datenschutz/">Datenschutz</a></li>
-        <li><a href="/barrierefreiheit/">Barrierefreiheit</a></li>
-        <li><a href="/einstellungen/">Einstellungen</a></li>
-      </ul>
-    </section>
+      <SiteOverview locale="de" />
 </Base>

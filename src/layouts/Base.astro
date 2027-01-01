@@ -693,10 +693,7 @@ const structuredData = {
     <Breadcrumbs lang={lang} items={breadcrumbItems.map((item) => ({ name: item.name, href: new URL(item.item).pathname }))} />
     {showStaleNotice && (
       <div class="stale-notice-wrap">
-        <div class="notice stale-notice" role="note">
-          <span lang="de">Teile dieser Seite sind nur auf Deutsch verfügbar. Deutsch ist maßgeblich.</span>
-          <span lang={lang}> ({staleNoticeText})</span>
-        </div>
+        <p class="notice stale-notice" role="note" lang={lang}>{staleNoticeText}</p>
       </div>
     )}
     <slot />

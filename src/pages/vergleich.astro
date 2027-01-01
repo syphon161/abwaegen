@@ -222,7 +222,7 @@ const payload = parties.map((p) => {
       } catch { return ''; }
     }
     function fmtPct(v) {
-      return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : ': ';
+      return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : 'keine Angabe';
     }
 
     function getPartiesFromUrl() {

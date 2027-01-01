@@ -428,7 +428,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
             <h2>Bundestagswahl 2025 (Zweitstimme)</h2>
             <div class="btw-hero-stat">
               <div class="btw-hero-number">
-                <span class="btw-hero-value">{typeof r.national === 'number' ? r.national.toFixed(1).replace('.', ',') + ' %' : ': '}</span>
+                <span class="btw-hero-value">{typeof r.national === 'number' ? r.national.toFixed(1).replace('.', ',') + ' %' : 'keine Angabe'}</span>
                 <span class="btw-hero-label">Zweitstimme bundesweit</span>
               </div>
               <div class="btw-hero-meta">
@@ -477,7 +477,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                   {landtagRows.map((row) => (
                     <tr>
                       <td>{row.state}</td>
-                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : ': '}</td>
+                      <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : 'keine Angabe'}</td>
                       <td>{typeof row.share === "number" ? (row.share.toFixed(1).replace(".", ",") + " %" + (typeof row.seats === "number" ? " (" + row.seats + " Sitze)" : "")) : (row.hasResult ? "nicht angetreten / unter 1 % / nicht ausgewiesen" : "Noch keine Daten")}</td>
                       <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">: </span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
                     </tr>
@@ -519,7 +519,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
             ) : (
               <div class="notice" style="margin-top:8px;">
                 <p style="margin:0;"><strong>Opposition, keine Regierungsverantwortung</strong></p>
-                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || ': '}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'Noch keine Daten'}.</p>
+                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || 'keine Angabe'}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'Noch keine Daten'}.</p>
               </div>
             )}
 
@@ -563,7 +563,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;">
                         <div>
                           <strong>{v.title}</strong>
-                          <div class="small muted">{v.date ? new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE') : ': '} · Ergebnis: {v.result || ': '}</div>
+                          <div class="small muted">{v.date ? new Date(v.date + 'T00:00:00').toLocaleDateString('de-DE') : 'keine Angabe'} · Ergebnis: {v.result || 'keine Angabe'}</div>
                         </div>
                         <span class="badge">{majLabel(v.majority)}</span>
                       </div>

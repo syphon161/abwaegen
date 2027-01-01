@@ -126,7 +126,7 @@ const description = `Amtliche Informationen zur Wahl in ${state}: Termin, letzte
                     <tr>
                       <th scope="row">{p.name}</th>
                       <td>{typeof p.sharePct === "number" ? `${fmtNumber(p.sharePct)} %` : "keine Angabe"}</td>
-                      <td>{typeof p.seats === "number" ? p.seats : ": "}</td>
+                      <td>{typeof p.seats === "number" ? p.seats : "keine Angabe"}</td>
                     </tr>
                   ))}
                 </tbody>
