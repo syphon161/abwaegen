@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { PARTY_COLORS } from '../src/lib/party-colors.mjs';
+import { PARTY_COLORS, partyColor, resolvePartyColor } from '../src/lib/party-colors.mjs';
 
 test('static asset headers include baseline protections', async () => {
   const h = await readFile('public/_headers', 'utf8');
@@ -72,5 +72,26 @@ test('Zweitstimmen bars use normalized party names for color lookup', async () =
     // The normalized name should be findable in PARTY_COLORS keys
     const normalized = Object.keys(PARTY_COLORS).find(k => k.toLowerCase() === String(entry.party).toLowerCase());
     assert.ok(normalized, `Party "${entry.party}" should be findable in PARTY_COLORS (normalized to "${normalized}")`);
+  }
+});
+
+test('partyColor resolves common spellings case-insensitively', async () => {
+  const cases = [
+    ['CSU', '#003E8A'],
+    ['GRÜNE', '#1AA037'],
+    ['FREIE WÄHLER', '#F7A800'],
+    ['LINKE', '#FF0000'],
+    ['Die Linke', '#FF0000'],
+    ['Freie Wähler', '#F7A800'],
+    ['Grüne', '#1AA037'],
+    ['cdu/csu', '#000000'],
+    ['spd', '#E3000F'],
+  ];
+  for (const [name, expected] of cases) {
+    assert.equal(partyColor(name), expected, `partyColor(${JSON.stringify(name)}) should resolve to ${expected}`);
+    assert.equal(resolvePartyColor(name), expected, `resolvePartyColor(${JSON.stringify(name)}) should resolve to ${expected}`);
+  }
+  for (const name of ['CSU', 'GRÜNE', 'FREIE WÄHLER', 'LINKE']) {
+    assert.ok(PARTY_COLORS[name], `PARTY_COLORS should contain key ${name}`);
   }
 });

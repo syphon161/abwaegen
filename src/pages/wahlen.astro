@@ -10,7 +10,7 @@ import landtagswahlen from "../data/landtagswahlen.json";
 import { landtagSlug, nextLandtagEntries } from "../lib/landtag-pages.mjs";
 import deMap from "../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
-import { PARTY_COLORS, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR } from "../lib/party-colors.mjs";
+import { PARTY_COLORS, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR, partyColor } from "../lib/party-colors.mjs";
 
 const today = new Date().toISOString().slice(0, 10);
 const fmtDate = (d) => { if (!d) return 'keine Angabe'; const p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d; };
@@ -41,7 +41,8 @@ function leaderOf(parties) {
     const v = +value.toFixed(1);
     if (v > best.value) best = { name, value: v };
   }
-  return { ...best, color: partyColors[best.name] || FALLBACK_PARTY_COLOR };
+  const neutral = NEUTRAL_COLORS[best.name];
+  return { ...best, color: neutral || partyColor(best.name) };
 }
 
 const byStateName = Object.fromEntries(landtagswahlen.map((x) => [x.state, x]));
@@ -56,13 +57,13 @@ const resultStates = deMap.states.map((s) => {
     status: le.status || 'Amtliches Endergebnis',
     turnoutPct: le.turnoutPct ?? null,
     turnoutLabel: '',
-    parties: (le.parties || []).filter((p) => typeof p.sharePct === 'number').map((p) => ({ name: p.name, sharePct: p.sharePct, color: PARTY_COLORS[p.name] || partyColors[normParty(p.name)] || FALLBACK_PARTY_COLOR })),
+    parties: (le.parties || []).filter((p) => typeof p.sharePct === 'number').map((p) => ({ name: p.name, sharePct: p.sharePct, color: NEUTRAL_COLORS[p.name] || partyColor(p.name) })),
     sourceUrl: le.sourceUrl || ltw.sourceUrl || null,
     sourceLabel: le.sourceLabel || ltw.sourceLabel || 'Amtliche Quelle',
     sourceDate: le.sourceDate || null,
     leader: leaderOf(le.parties)
   } : null;
-  const btwParties = b ? Object.entries(b.results || {}).filter(([, v]) => typeof v === 'number' && v > 0).map(([name, sharePct]) => ({ name, sharePct, color: PARTY_COLORS[name] || partyColors[normParty(name)] || FALLBACK_PARTY_COLOR })) : [];
+  const btwParties = b ? Object.entries(b.results || {}).filter(([, v]) => typeof v === 'number' && v > 0).map(([name, sharePct]) => ({ name, sharePct, color: NEUTRAL_COLORS[name] || partyColor(name) })) : [];
   const bundestag = b ? {
     name: 'Bundestagswahl 2025 (Zweitstimme)',
     date: btw.meta?.date || null,

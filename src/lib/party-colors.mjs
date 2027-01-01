@@ -57,7 +57,7 @@ const DEFINITIONS = [
   {
     id: 'gruene',
     color: '#1AA037',
-    aliases: ['Grüne', 'Die Grünen', 'Bündnis 90/Die Grünen', 'B90/Grüne', 'Grün'],
+    aliases: ['Grüne', 'Die Grünen', 'Bündnis 90/Die Grünen', 'B90/Grüne', 'Grün', 'GRÜNE', 'BÜNDNIS 90/DIE GRÜNEN'],
     source: 'https://www.gruene.de/',
   },
   {
@@ -75,7 +75,7 @@ const DEFINITIONS = [
   {
     id: 'linke',
     color: '#FF0000',
-    aliases: ['Die Linke', 'Linke', 'Linkspartei'],
+    aliases: ['Die Linke', 'Linke', 'Linkspartei', 'LINKE', 'DIE LINKE'],
     source: 'https://links-ab.de/layout-und-design/welches-rot (HKS 14) · https://www.die-linke.de/',
   },
   {
@@ -87,7 +87,7 @@ const DEFINITIONS = [
   {
     id: 'freie-waehler',
     color: '#F7A800',
-    aliases: ['Freie Wähler', 'FW', 'Freie Wähler Bayern'],
+    aliases: ['Freie Wähler', 'FW', 'Freie Wähler Bayern', 'FREIE WÄHLER'],
     source: 'https://www.freiewaehler.eu/ (Web-Akzent #EE7203) · Logo/Wikidata #F7A800',
   },
   {
@@ -167,6 +167,14 @@ function luminance(hex) {
 const OUTLINE_DARK_MAX = 0.09;
 const OUTLINE_LIGHT_MIN = 0.78;
 
+/** Normalisiert Parteinamen für robuste, schreibweisenunabhängige Zuordnung. */
+export function normalizePartyKey(key) {
+  return String(key || '')
+    .trim()
+    .toLocaleLowerCase('de-DE')
+    .replace(/\s+/g, ' ');
+}
+
 export const PARTY_COLORS_BY_ID = Object.fromEntries(DEFINITIONS.map((p) => [p.id, p.color]));
 
 export const PARTY_COLORS_BY_NAME = Object.fromEntries(
@@ -175,6 +183,11 @@ export const PARTY_COLORS_BY_NAME = Object.fromEntries(
 
 /** Kombinierte Nachschlagetabelle: IDs und Schreibweisen in einem Objekt. */
 export const PARTY_COLORS = { ...PARTY_COLORS_BY_ID, ...PARTY_COLORS_BY_NAME };
+
+// Case-insensitive/normalisierte Zuordnung (z. B. "GRÜNE", "FREIE WÄHLER", "LINKE").
+const NORMALIZED_PARTY_COLORS = Object.fromEntries(
+  DEFINITIONS.flatMap((p) => [p.id, ...p.aliases].map((k) => [normalizePartyKey(k), p.color])),
+);
 
 export const PARTY_OUTLINE_IDS = DEFINITIONS
   .filter((p) => {
@@ -196,18 +209,34 @@ export const PARTY_OUTLINES_BY_NAME = Object.fromEntries(
 /** Kombinierte Kontur-Tabelle: IDs und Schreibweisen in einem Objekt. */
 export const PARTY_OUTLINES = { ...PARTY_OUTLINES_BY_ID, ...PARTY_OUTLINES_BY_NAME };
 
+const NORMALIZED_PARTY_OUTLINES = Object.fromEntries(
+  DEFINITIONS.flatMap((p) => [p.id, ...p.aliases].map((k) => [normalizePartyKey(k), OUTLINED.has(p.id) ? PARTY_OUTLINE_COLOR : ''])),
+);
+
 /** Liefert die offizielle Farbe oder die neutrale Ersatzfarbe ("keine Angabe"). */
 export function partyColor(key) {
-  return PARTY_COLORS[key] || FALLBACK_PARTY_COLOR;
+  if (key == null || key === '') return FALLBACK_PARTY_COLOR;
+  return PARTY_COLORS[key] ?? NORMALIZED_PARTY_COLORS[normalizePartyKey(key)] ?? FALLBACK_PARTY_COLOR;
 }
 
 /** Liefert die Konturfarbe oder einen leeren String. */
 export function partyOutline(key) {
-  return PARTY_OUTLINES[key] || '';
+  if (key == null || key === '') return '';
+  if (Object.prototype.hasOwnProperty.call(PARTY_OUTLINES, key)) return PARTY_OUTLINES[key];
+  const normalized = normalizePartyKey(key);
+  return Object.prototype.hasOwnProperty.call(NORMALIZED_PARTY_OUTLINES, normalized)
+    ? NORMALIZED_PARTY_OUTLINES[normalized]
+    : '';
 }
 
 /** Inline-Style für Punkte/Balken: Farbe plus optionale Kontur. */
 export function partyStyle(key) {
   const outline = partyOutline(key);
   return `--party-color:${partyColor(key)}${outline ? `;--party-outline:${outline}` : ''}`;
+}
+
+/** Gibt die kanonische Parteifarbe (oder null) für eine Schreibweise zurück. */
+export function resolvePartyColor(key) {
+  if (key == null || key === '') return null;
+  return PARTY_COLORS[key] ?? NORMALIZED_PARTY_COLORS[normalizePartyKey(key)] ?? null;
 }
