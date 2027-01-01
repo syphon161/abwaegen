@@ -45,7 +45,7 @@ const sortedParties = [...parties].sort((a, b) => a.name.localeCompare(b.name, "
     <p class="dek">Os mesmos temas e as mesmas perguntas para todos: qual é a posição? Quanto custa? É viável? Quais são os contra-argumentos? O que diz a verificação de factos? Sempre com fonte.</p>
     <div class="page-meta">
       <span class="badge">{parties.length} parties</span>
-      <span class="badge">Criterion: § 18 PartG (0.5 % federal/EU or 1.0 % state election) or a seat in the Bundestag/state parliament</span>
+      <span class="badge">Criterio: § 18 PartG (0,5 % en elecciones federales o europeas o 1,0 % en elecciones estatales) o un escaño en el Bundestag o en un parlamento estatal</span>
       <span class="badge">{topics.length} topics</span>
     </div>
       <div class="actions print-actions">
@@ -55,7 +55,7 @@ const sortedParties = [...parties].sort((a, b) => a.name.localeCompare(b.name, "
 
   <section class="content">
     <div class="notice">
-      <strong>Important:</strong> Summaries are an entry point, not a rating and not a substitute for the program. Costs/financing are often only partly specified - where unclear, that is stated. Check the primary source.
+      <strong>Importante:</strong> Los resúmenes son un punto de entrada, no una valoración ni un sustituto del programa. Los costes y la financiación a menudo solo se indican en parte; cuando no está claro, se indica. Comprueba la fuente primaria.
       <br /><br />
       <strong>Criterion for inclusion:</strong> entitlement to state funding under § 18 PartG (at least 0.5% in the last federal or European election or 1.0% in a state election) or a seat in the Bundestag or a state parliament. Parties that do not meet it remain visible as legacy entries and are not removed. For some small parties, source depth/program detail is thinner - shown openly.
     </div>
@@ -72,7 +72,7 @@ const sortedParties = [...parties].sort((a, b) => a.name.localeCompare(b.name, "
           </div>
           <p>{p.overview}</p>
           <p class="small muted">Fonte: <a class="inline" href={p.programUrl} target="_blank" rel="noopener noreferrer">{p.program}</a></p>
-          <p class="small"><a class="inline" href="#state-level">Choose state branch / state election program by state <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+          <p class="small"><a class="inline" href="#state-level">Elegir organización estatal o programa electoral estatal <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
           {p.sourceWarning && <p class="small note-warn">Fonte note: {p.sourceWarning}</p>}
           {p.verfassungsschutz && (<div class="notice notice-vs" style="margin-top:10px;">
             <p style="margin:0 0 6px 0;"><span class="badge warn">Domestic intelligence (BfV): {p.verfassungsschutz.status === 'Eingestuft (BfV)' ? 'classified' : p.verfassungsschutz.status}</span> <span class="small muted">{p.id==='afd' ? 'confirmed right-wing extremist endeavour' : p.id==='die-heimat' ? 'right-wing extremist party/endeavour' : p.verfassungsschutz.level}{p.verfassungsschutz.date ? ' · status: ' + p.verfassungsschutz.date : ''}</span></p>

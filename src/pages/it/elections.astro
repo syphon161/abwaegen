@@ -69,7 +69,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
 
   <section class="content section-divider-top">
     <div class="section-index"><span>02 / 2025 federal election by state</span><span>Second vote · official</span></div>
-    <h2 class="section-heading">Leading party by state (BTW 2025)</h2>
+    <h2 class="section-heading">Partido líder por estado (BTW 2025)</h2>
     <p class="small muted" style="margin-bottom:14px;max-width:860px;">Simplified tile map (not exact geography). Color shows the strongest party by second vote in each state. Source: <a class="inline" href={btw.meta.sourceUrl} target="_blank" rel="noopener noreferrer">Federal Returning Officer, official final result</a>.</p>
     <div class="card card-pad overflow-auto">
       <svg viewBox={`0 0 ${svgW} ${svgH}`} width="100%" role="img" aria-label="Tile map of Germany: leading party by second vote in the 2025 federal election per state" style="max-width:760px;display:block;">
@@ -103,7 +103,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
       </div>
       <p class="small muted" style="margin-top:8px;">Official geographic map: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer - constituency map/atlas</a>.</p>
     </div>
-    <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “No constituency seat” means no seat assigned under the 2025 election law. Source: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer Open Data (CSV, kerg.csv)</a>.</p>
+    <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “No constituency seat” means no seat assigned under the 2025 election law. Source: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Oficina electoral federal Open Data (CSV, kerg.csv)</a>.</p>
     <div class="split" style="gap:12px;margin:14px 0;"><div class="field" style="max-width:420px;margin:0;"><label for="wk-filter">Filter constituency or state</label><input id="wk-filter" type="search" placeholder="Berlin, 001 ..." /></div><div class="field" style="max-width:280px;margin:0;"><label for="wk-party">Party / winner</label><select id="wk-party"><option value="">All</option>{[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}</select></div></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
       <table class="tbl" id="wk-table">
@@ -119,9 +119,9 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   </section>
 
   <section class="content section-divider-top">
-    <div class="section-index"><span>04 / State elections</span><span>By state</span></div>
+    <div class="section-index"><span>Elecciones estatales</span><span>By state</span></div>
     <h2 class="section-heading">Elezioni statali per Land</h2>
-    <p class="small muted" style="max-width:900px;">With date and official source. Party-level results are available from each state election authority (and on party pages here as BTW 2025 state values).</p>
+    <p class="small muted" style="max-width:900px;">Con fecha y fuente oficial. Los resultados a nivel de partido están disponibles de cada autoridad electoral estatal (y como valores BTW 2025 en las páginas de partidos aquí).</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Elezioni statali per Land">
       <table class="tbl">
         <thead><tr><th>Land</th><th>Elezione</th><th>Data</th><th>Stato</th><th>Fonte</th></tr></thead>
