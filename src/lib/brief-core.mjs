@@ -460,13 +460,14 @@ function extractNumbers(text) {
 // Häufige Funktionswörter (Artikel, Pronomen, Konjunktionen, Adverbien), die
 // am Satzanfang großgeschrieben werden, aber keine Namen oder Begriffe sind.
 const NAME_STOPWORDS = new Set(`der die das den dem des ein eine einen einem einer eines
-dieser diese dieses diesen diesem jener jene jenes jenen jenem
+dieser diese dieses diesen diesem jener jene jenes jenen jenem dies
 er sie es wir ihr ich man wer was welche welcher welches welchen welchem
-damit dazu dabei davon dagegen daher deshalb deswegen dennoch allerdings jedoch
+damit dazu dabei davon dagegen dafür daher deshalb deswegen dennoch allerdings jedoch
+daraufhin gleichzeitig zusätzlich zuvor zugleich inzwischen mittlerweile trotzdem dennoch
 aber oder und sondern auch somit zudem außerdem ferner hingegen während weil dass wenn als wie wo wann warum
 im am an auf aus bei mit von vom zu zum zur in ist sind war waren wird werden wurde wurden
 hat haben hatte hatten kann können soll sollen muss müssen darf dürfen will wollen
-nach über unter vor durch für gegen ohne um bis seit trotz wegen
+nach über unter vor durch für gegen ohne um ab bis seit trotz wegen
 beim ins ans aufs durchs übers ums
 alle allen aller alles einige einigen einiger mehrere mehreren meisten viele vielen wenige wenigen beide beiden
 erste erster erstes ersten erstem zweite zweiter zweites zweiten dritte dritter drittes dritten vierte fünfte letzte letzter letztes letzten
@@ -560,7 +561,39 @@ energie sicherheit verteidigung bildung gesundheit pflege rente steuer haushalt 
 migration umwelt klima verkehr digitalisierung forschung beschluss abstimmung debatte meldung quelle
 recht export abfall sache thema themen punkt punkte frage fragen angabe angaben kabinett bürgermeister
 plan plane pläne plaene vorhaben
-ministerpräsident präsident präsidentin kommunen gemeinden länder`;
+ministerpräsident präsident präsidentin kommunen gemeinden länder
+ziel ziele zweck absicht maßnahme maßnahmen aktion aktionen schritt schritte fortschritt fortschritte
+anstieg zunahme rückgang vergleich höhe anzahl zahl zahlen gruppe gruppen reihe teil teile
+teilnehmer teilnehmerin teilnehmern jugendliche jugendlicher jugendlichen politik
+bericht berichte aussage aussagen rede reden artikel artikel text texte projekt projekte programm
+programme konflikt konflikte wendepunkt stillstand wandel rückkehr kraft kräfte streitkräfte
+region regionen raum lage situation zustand umstand umstände zeit zeiten
+potenzial potential chance chancen möglichkeit möglichkeiten fortgang entwicklung veränderung
+nummern nummer vorfälle vorfall
+problem probleme lösung lösungen vorschlag vorschläge kritik forderung forderungen
+entscheidung entscheidungen stellungnahme stellungnahmen begründung begründungen
+finanzierung unterstützung förderung investition investitionen wachstum
+kosten ausgaben einnahmen gewinn gewinne erlöse preise strom strommarkt strompreise
+arbeit arbeitsplätze arbeitsmarkt job jobs beruf berufe ausbildung schule schulen
+krankenhaus krankenhäuser krankenkasse krankenkassen versorgung
+mobilität e-auto e-autos auto autos nutzer nutzerin nutzern fahrzeug fahrzeuge
+militär bundeswehr armee waffen rüstung rüstungsexporte exporte angriff krieg krise
+verordnung richtlinie gesetze regeln regelungen
+bürger bürgerin bürgerinnen menschen städte landkreis landkreise
+flüchtlinge abschiebung einwanderung
+wohnungen immobilien bau wohnungsbau
+alkohol alkoholmissbrauch prävention werbung tabak
+inselstaat metropole gemeindevertretung amtsinhaberin amtsinhaber ratsmitglieder ratsmitglied ratsmitgliedern
+artikelserie berichterstatter pausen abschnitt alttextilien kleidung textilien recycling
+sorge angst hoffnung ungewissheit normalität zusammenhalt
+union usa us eu un nato europa
+frankreich italien spanien polen österreich schweiz niederlande belgien luxemburg
+dänemark schweden norwegen finnland irland großbritannien vereinigtes königreich
+tschechien slowakei ungarn slowenien kroatien griechenland portugal
+russland ukraine china japan indien türkei israel iran irak syrien libanon ägypten
+afrika asien amerika südamerika kuba eswatini litauen lettland estland rumänien
+baden württemberg nordrhein westfalen rheinland pfalz hessen sachsen thüringen
+brandenburg bremen hamburg saarland schleswig holstein mecklenburg vorpommern niedersachsen bayern`;
 const GENERIC_TERMS = new Set(GENERIC_TERMS_RAW.split(/\s+/).filter(Boolean).flatMap((w) => {
   const norm = normalizeWord(w);
   return norm ? [norm, germanStem(norm)] : [];
@@ -609,10 +642,10 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   const word = normalizeWord(token);
   if (!word || NAME_STOPWORDS.has(word)) return true;
   if (sourceWords.has(word)) return true;
-  if (word.length <= 2) return false;
   const stem = germanStem(word);
   if (sourceStems.has(stem)) return true;
   if (genericTermIsGrounded(word, stem)) return true;
+  if (word.length <= 2) return false;
   for (const sourceWord of sourceWords) {
     if (sourceWord.length < 4) continue;
     if (sourceWord.startsWith(stem) || (stem.length >= 5 && stem.startsWith(sourceWord) && sourceWord.length >= 4)) return true;
@@ -620,8 +653,12 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
     if ((word.length >= 5 && sourceWord.endsWith(word)) || (stem.length >= 5 && sourceWord.endsWith(stem))) return true;
   }
   // Geläufige deutsche Nominalisierungen/Plurale sind keine Eigennamen.
-  if (/(?:ung|heit|keit|schaft|nis|tum|tion|ität|ismus|chen|lein|en)$/.test(word) && word.length >= 7) return true;
+  if (/(?:ung|heit|keit|schaft|nis|tum|tion|itat|ismus|ik|ur|enz|anz|chen|lein|en)$/.test(word) && word.length >= 7) return true;
   if (/s$/.test(word) && word.length >= 5) return true;
+  // Abgeleitete Adjektive/Adverbien (z. B. zusätzlich, gleichzeitig, jugendliche)
+  // sind ebenfalls keine erfundenen Eigennamen. Die Mindestlänge hält kurze
+  // Nachnamen wie "Ludwig" aus diesem Muster heraus.
+  if (word.length >= 7 && /(?:ig|ige|iger|igen|iges|lich|liche|licher|lichen|liches|isch|ische|ischer|ischen|isches|bar|bare|barer|baren|bares|sam|same|samer|samen|sames|los|lose|loser|losen|loses|massig|weise)$/.test(word)) return true;
   // Lange gemeinsame Wortstämme bei Komposita (z. B. Milliardenbereich/Milliardenbetrag).
   for (const sourceWord of sourceWords) {
     if (sourceWord.length < 8) continue;
@@ -632,16 +669,30 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
 }
 
 function extractNameCandidates(text) {
-  const out = new Set();
+  const out = [];
+  const seen = new Set();
   const re = /\b[\p{Lu}][\p{L}\p{N}\p{M}'’-]*/gu;
   for (const m of String(text || '').matchAll(re)) {
     const token = m[0].replace(/['’-]+$/g, '');
     if (!token) continue;
     const normalized = normalizeWord(token);
     if (!normalized || NAME_STOPWORDS.has(normalized)) continue;
-    out.add(token);
+    const key = `${m.index}:${token}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ token, start: m.index, end: m.index + m[0].length });
   }
-  return [...out];
+  return out;
+}
+
+// Ob ein Nachbar-Token wirklich im Quelltext belegt ist (nicht nur allgemein).
+// Dient nur der toleranten Zuordnung eines Vornamens vor einem belegten Namen,
+// z. B. "Donald Trump", wenn die Quelle nur "Trump" nennt.
+function strongSourceMatch(token, sourceWords, sourceStems) {
+  const word = normalizeWord(token);
+  if (!word || word.length < 3) return false;
+  if (sourceWords.has(word)) return true;
+  return sourceStems.has(germanStem(word));
 }
 
 function sourceContains(sourceText, value) {
@@ -660,17 +711,29 @@ export function summaryIsGrounded(summary, sourceText) {
   if (!numbers.ok) return { ok: false, reason: `Zahl nicht im Quelltext: ${numbers.number}` };
   const sourceWords = sourceWordSet(sourceText);
   const sourceStems = new Set([...sourceWords].map(germanStem));
-  const names = extractNameCandidates(summary);
-  for (const name of names) {
+  const candidates = extractNameCandidates(summary);
+  const text = String(summary || '');
+  for (let index = 0; index < candidates.length; index++) {
+    const candidate = candidates[index];
     // Bindestrich-Komposita (E-Auto-Nutzer, US-Präsident) getrennt prüfen:
     // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
-    const parts = name.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
-    const checkParts = parts.length > 1 ? parts : [name];
+    const parts = candidate.token.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
+    const checkParts = parts.length > 1 ? parts : [candidate.token];
+    let failingPart = '';
     for (const part of checkParts) {
       if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
-        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${part}` };
+        failingPart = part;
+        break;
       }
     }
+    if (!failingPart) continue;
+    // Vorname vor einem im Quelltext belegten Nachnamen (z. B. "Donald Trump",
+    // wenn die Quelle nur "Trump" nennt) ist tolerierbar. Titelwörter davor
+    // oder ein Name ohne belegten Nachbarn bleiben auffällig.
+    const next = candidates[index + 1];
+    const adjacentSpace = next && /^[ \t]+$/.test(text.slice(candidate.end, next.start));
+    if (parts.length === 1 && adjacentSpace && strongSourceMatch(next.token, sourceWords, sourceStems)) continue;
+    return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${failingPart}` };
   }
   return { ok: true };
 }
@@ -721,6 +784,29 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
     if (src.includes(words.slice(i, i + minWords).join(' '))) return true;
   }
   return false;
+}
+
+// Strengere Prüfung für ganze Meldungskurzfassungen: Eine kurze wörtliche
+// Übernahme ist bei faktenreichen Sätzen unvermeidbar. Verworfen wird erst,
+// wenn ein sehr langer Block (ab maxWords) oder ein Großteil der Kurzfassung
+// (ab maxShare) wörtlich aus der Quelle stammt.
+export function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
+  const s = normalizeForMatch(summary).toLowerCase();
+  const src = normalizeForMatch(sourceText).toLowerCase();
+  if (!s || !src) return false;
+  const words = s.split(/\s+/).filter(Boolean);
+  if (words.length < minWords) return false;
+  let longest = 0;
+  for (let i = 0; i < words.length; i++) {
+    for (let j = words.length; j - i > longest; j--) {
+      if (src.includes(words.slice(i, j).join(' '))) {
+        longest = j - i;
+        break;
+      }
+    }
+  }
+  if (longest < minWords) return false;
+  return longest >= maxWords || (longest / words.length) >= maxShare;
 }
 
 // Entfernt Listen-Nummerierung, Aufzählungszeichen und Markdown aus der KI-Antwort.
@@ -1733,10 +1819,10 @@ export {
 };
 
 // Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
-export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
+export async function summarizeWithWorkersAi(aiBinding, sourceText, title, { messages = null } = {}) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
   const result = await aiBinding.run(AI_MODEL, {
-    messages: [
+    messages: messages || [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: input }
     ],
@@ -1745,6 +1831,22 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
     ...AI_REQUEST_OPTIONS,
   });
   return clampToSentences(stripBiasPhrases(extractAiText(result)), BRIEF_SUMMARY_MAX_SENTENCES, BRIEF_SUMMARY_MAX_CHARS);
+}
+
+// Nacharbeit für eine einzelne Meldung, wenn die erste KI-Fassung an der
+// Quellbindung oder am Kopier-Schutz gescheitert ist.
+export function buildSummaryRepairPrompt({ title = '', sourceText = '', rejectedText = '', reason = '' } = {}) {
+  const hint = String(reason || '').trim();
+  return {
+    system: SYSTEM_PROMPT,
+    messages: [
+      { role: 'system', content: SYSTEM_PROMPT },
+      {
+        role: 'user',
+        content: `Titel: ${title}\nQuelltext: ${sourceText}\n\nDer vorherige Entwurf wurde verworfen${hint ? ` (Grund: ${hint})` : ''}:\n${rejectedText}\n\nFormuliere die Kurzfassung neu in eigenen Worten. Verwende nur Namen, Begriffe und Zahlen, die im Quelltext stehen; übernimm keine langen Passagen wörtlich. Gib nur die Sätze aus.`,
+      },
+    ],
+  };
 }
 
 export async function summarizeItem(item, feed, env = {}) {
@@ -1761,24 +1863,39 @@ export async function summarizeItem(item, feed, env = {}) {
   let aiRejectReason = '';
 
   if (env?.AI && typeof env.AI.run === 'function') {
-    try {
-      const aiText = clampToSentences(
-        stripBiasPhrases(await summarizeWithWorkersAi(env.AI, sourceText, title)),
-        BRIEF_SUMMARY_MAX_SENTENCES,
-        BRIEF_SUMMARY_MAX_CHARS
-      );
-      const grounded = summaryIsGrounded(aiText, sourceText);
-      if (!aiText) aiRejectReason = 'Leere KI-Zusammenfassung';
-      else if (!grounded.ok) aiRejectReason = grounded.reason;
-      else if (hasCopiedSpan(aiText, sourceText)) aiRejectReason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
-      else {
-        summary = aiText;
-        mode = env.AI_MODE || 'workers-ai-binding';
-        aiDraft = true;
+    let rejectedText = '';
+    let lastReason = '';
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const repair = attempt > 0
+          ? buildSummaryRepairPrompt({ title, sourceText, rejectedText, reason: lastReason })
+          : null;
+        const rawAiText = await summarizeWithWorkersAi(env.AI, sourceText, title, repair ? { messages: repair.messages } : {});
+        const aiText = clampToSentences(
+          stripBiasPhrases(rawAiText),
+          BRIEF_SUMMARY_MAX_SENTENCES,
+          BRIEF_SUMMARY_MAX_CHARS
+        );
+        const grounded = summaryIsGrounded(aiText, sourceText);
+        let reason = '';
+        if (!aiText) reason = 'Leere KI-Zusammenfassung';
+        else if (!grounded.ok) reason = grounded.reason;
+        else if (hasExcessiveCopiedSpan(aiText, sourceText)) reason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
+        if (!reason) {
+          summary = aiText;
+          mode = env.AI_MODE || 'workers-ai-binding';
+          aiDraft = true;
+          aiRejectReason = '';
+          break;
+        }
+        lastReason = reason;
+        rejectedText = aiText;
+        aiRejectReason = reason;
+      } catch (e) {
+        aiRejectReason = `Workers AI fehlgeschlagen: ${e?.message || e}`;
+        console.warn('[brief] Workers AI fehlgeschlagen:', e?.message || e);
+        break;
       }
-    } catch (e) {
-      aiRejectReason = `Workers AI fehlgeschlagen: ${e?.message || e}`;
-      console.warn('[brief] Workers AI fehlgeschlagen:', e?.message || e);
     }
   }
 

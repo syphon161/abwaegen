@@ -22,7 +22,7 @@ import {
   finalizeDailySummary,
   extendDailySummary,
   summaryIsGrounded,
-  hasCopiedSpan,
+  hasExcessiveCopiedSpan,
   cleanEntryTitle,
   summaryDatesFor,
   extractAiText,
@@ -158,17 +158,27 @@ async function runWorkersAiRest(system, user, { maxTokens = BRIEF_SUMMARY_MAX_TO
 
 async function summarizeWithRestFallback(item, feed, env = process.env) {
   if (!hasWorkersAiRest(env)) return summarizeItem(item, feed, {});
-  const title = cleanEntryTitle(item.title || '');
-  const sourceText = `${title}. ${item.description || ''}`.replace(/\s+/g, ' ').trim();
+  // summarizeItem prüft Quellbindung und Kopier-Schutz und fordert bei Bedarf
+  // über dieselbe Bindung eine Nacharbeit an. Jeder Aufruf geht an die REST-API.
+  const aiBinding = {
+    run: async (_model, options = {}) => {
+      const messages = Array.isArray(options.messages) ? options.messages : [];
+      const system = messages.find((m) => m?.role === 'system')?.content || SYSTEM_PROMPT;
+      const user = messages.find((m) => m?.role === 'user')?.content || '';
+      const text = await runWorkersAiRest(
+        system,
+        user,
+        {
+          maxTokens: options.max_tokens || BRIEF_SUMMARY_MAX_TOKENS,
+          temperature: typeof options.temperature === 'number' ? options.temperature : 0.1,
+        },
+        env
+      );
+      return { response: text };
+    },
+  };
   try {
-    const rest = await runWorkersAiRest(
-      SYSTEM_PROMPT,
-      `Titel: ${title}\nQuelltext: ${sourceText}`,
-      { maxTokens: BRIEF_SUMMARY_MAX_TOKENS, temperature: 0.1 },
-      env
-    );
-    const fakeEnv = { AI: { run: async () => ({ response: rest }) }, AI_MODE: 'workers-ai-rest' };
-    return summarizeItem(item, feed, fakeEnv);
+    return await summarizeItem(item, feed, { AI: aiBinding, AI_MODE: 'workers-ai-rest' });
   } catch (e) {
     console.warn('[fetch-brief] Workers AI REST fehlgeschlagen:', e?.message || e);
     return summarizeItem(item, feed, {});
@@ -248,7 +258,7 @@ export function previousSummaryStillValid(item, prev) {
   const sourceText = `${title}. ${item.description || ''}`.replace(/\s+/g, ' ').trim();
   if (!sourceText) return false;
   if (!summaryIsGrounded(summary, sourceText).ok) return false;
-  if (hasCopiedSpan(summary, sourceText)) return false;
+  if (hasExcessiveCopiedSpan(summary, sourceText)) return false;
   return true;
 }
 

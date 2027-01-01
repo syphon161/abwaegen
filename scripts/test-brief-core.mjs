@@ -64,6 +64,10 @@ import {
 
   hasCopiedSpan,
 
+  hasExcessiveCopiedSpan,
+
+  buildSummaryRepairPrompt,
+
   extractAiText,
 
   summaryDatesFor,
@@ -658,6 +662,32 @@ const badPersonAfterFix = summaryIsGrounded('Die Ministerin Müller sagte dies.'
 
 ok('summaryIsGrounded: erfundener Personenname bleibt auffällig', !badPersonAfterFix.ok && badPersonAfterFix.reason.includes('Müller'));
 
+const commonWordSource = 'Das Gremium beriet am Freitag über ein Vorhaben.';
+
+const commonWords = [
+  'Ziel', 'Ziele', 'Anzahl', 'Amtsinhaberin', 'Maßnahme', 'Aktion', 'Fortschritte', 'Jugendliche',
+  'Politik', 'Wendepunkt', 'Höhe', 'Artikel', 'Lage', 'Region', 'Anstieg', 'Teilnehmer',
+  'Arbeitsplätze', 'Union', 'Gleichzeitig', 'Raum', 'Zunahme', 'Kraft', 'Umstand', 'Abschnitt',
+  'Aussage', 'Berichterstatter', 'Konflikt', 'Bericht', 'Ratsmitgliedern', 'Artikelserie', 'Zeit',
+  'Rede', 'Streitkräfte', 'Alkoholmissbrauch', 'Zustand', 'Inselstaat', 'Stillstand', 'Projekt',
+  'Metropole', 'USA', 'Frankreich', 'Baden', 'Nordrhein', 'Potenzial', 'Text', 'Nummern',
+  'Vorfälle', 'Daraufhin', 'Ab', 'Dies', 'Maßnahme',
+];
+const commonWordFailures = commonWords.filter((word) => !summaryIsGrounded(`Die ${word} sind wichtig.`, commonWordSource).ok);
+
+eq('summaryIsGrounded: alltägliche großgeschriebene Begriffe werden nicht als Namen verworfen', commonWordFailures.join(','), '');
+
+ok('summaryIsGrounded: Vorname vor belegtem Nachnamen bleibt tolerierbar', summaryIsGrounded('Donald Trump sagte dies.', 'Trump sagte am Freitag dies.').ok);
+
+ok('summaryIsGrounded: alleinstehender erfundener Vorname bleibt auffällig', !summaryIsGrounded('Donald sagte dies.', 'Trump sagte am Freitag dies.').ok);
+
+const badOrgAfterFix = summaryIsGrounded('Der Bundesrat stimmte zu.', commonWordSource);
+
+ok('summaryIsGrounded: erfundene Organisation bleibt auffällig', !badOrgAfterFix.ok && badOrgAfterFix.reason.includes('Bundesrat'));
+
+const summaryRepairPrompt = buildSummaryRepairPrompt({ title: 'Titel', sourceText: 'Quelle', rejectedText: 'Scholz sagte.', reason: 'Name/Begriff nicht im Quelltext: Scholz' });
+ok('buildSummaryRepairPrompt: nennt Titel, Quelle, verworfenen Entwurf und Grund', summaryRepairPrompt.messages[1].content.includes('Titel') && summaryRepairPrompt.messages[1].content.includes('Quelle') && summaryRepairPrompt.messages[1].content.includes('Scholz sagte.') && summaryRepairPrompt.messages[1].content.includes('Grund'));
+
 
 
 // --- Fallback ohne gültige KI-Kurzfassung ---------------------------------
@@ -726,6 +756,54 @@ const trimmedAiResult = await summarizeItem(
 );
 
 eq('summarizeItem: mehr als vier Sätze werden auf vier begrenzt', trimmedAiResult.entry.summary, longSummaryText);
+
+let repairCalls = 0;
+const repairMessages = [];
+const repairItem = {
+  title: 'Bundestag lehnt Anträge der Linken ab',
+  link: 'https://example.org/repair',
+  description: 'Der Bundestag hat am Freitag die Anträge der Linken abgelehnt. Die Koalitionsfraktionen begrüßen die Reform. Bundeskanzler Merz sagte, 78 Prozent der Abgeordneten stimmten zu.',
+  date: '2026-12-24',
+};
+const repairResult = await summarizeItem(
+  repairItem,
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  {
+    AI: {
+      run: async (_model, options) => {
+        repairCalls++;
+        repairMessages.push(options.messages);
+        return {
+          response: repairCalls === 1
+            ? 'Bundeskanzler Scholz sagte, 78 Prozent stimmten zu.'
+            : 'Die Koalitionsfraktionen begrüßen die Reform. Merz verwies auf die 78 Prozent der Abgeordneten.',
+        };
+      },
+    },
+  }
+);
+ok('summarizeItem: abgelehnte Fassung wird einmal gezielt nachgearbeitet', repairCalls === 2 && repairResult.entry.aiDraft === true && repairResult.entry.summary.includes('Merz') && !repairResult.entry.summary.includes('Scholz'));
+ok('summarizeItem: Nacharbeit enthält den Ablehnungsgrund', String(repairMessages[1]?.find((m) => m.role === 'user')?.content || '').includes('Name/Begriff nicht im Quelltext: Scholz'));
+
+let rejectedRepairCalls = 0;
+const rejectedRepairResult = await summarizeItem(
+  repairItem,
+  { sourceLabel: 'Testquelle', tag: 'Test' },
+  {
+    AI: {
+      run: async () => {
+        rejectedRepairCalls++;
+        return { response: 'Bundeskanzler Scholz sagte, 79 Prozent stimmten zu.' };
+      },
+    },
+  }
+);
+ok('summarizeItem: auch nach Nacharbeit ungültige Fassung fällt auf Auszug zurück', rejectedRepairCalls === 2 && rejectedRepairResult.entry.aiDraft === false && rejectedRepairResult.entry.aiMode === 'excerpt' && String(rejectedRepairResult.aiRejectReason || '').length > 0);
+
+const copiedShortSource = 'Die Koalitionsfraktionen begrüßen die Reform.';
+ok('hasExcessiveCopiedSpan: kurzer belegter Satzteil in längerer Kurzfassung bleibt zulässig', !hasExcessiveCopiedSpan(`${copiedShortSource} Weitere eigene Ausführungen zu den Beratungen und zum weiteren Ablauf folgen hier in eigenen Worten.`, copiedShortSource));
+const copiedLongSource = 'Die Koalitionsfraktionen begrüßen die Reform und sehen darin einen wichtigen Schritt für die weitere Zusammenarbeit im Parlament.';
+ok('hasExcessiveCopiedSpan: vollständig abgeschriebene Fassung wird verworfen', hasExcessiveCopiedSpan(copiedLongSource, copiedLongSource));
 
 // --- Feed-Abruf: Timeout/Retry --------------------------------------------
 
