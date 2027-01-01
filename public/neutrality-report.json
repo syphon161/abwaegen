@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31",
+  "generatedAt": "2027-01-01",
   "sourceCoverage": 1,
   "sourceCoverageDetail": {
-    "totalItems": 240,
-    "sourcedItems": 240,
+    "totalItems": 248,
+    "sourcedItems": 248,
     "brief": {
-      "total": 66,
-      "sourced": 66
+      "total": 74,
+      "sourced": 74
     },
     "arguments": {
       "total": 84,
@@ -19,7 +19,7 @@
   },
   "partyCount": 15,
   "programCount": 15,
-  "briefCount": 66,
+  "briefCount": 74,
   "argumentCount": 21,
   "claimCount": 84,
   "electionCount": 8,
@@ -65,33 +65,33 @@
     }
   ],
   "briefSourceMix": {
-    "amtlich": 24,
+    "amtlich": 25,
     "partei": 0,
-    "sonstige": 42
+    "sonstige": 49
   },
   "briefFactionShare": {
     "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
-    "totalBriefs": 66,
-    "noFactionRefCount": 48,
-    "noFactionRefShare": 0.7273,
+    "totalBriefs": 74,
+    "noFactionRefCount": 56,
+    "noFactionRefShare": 0.7568,
     "items": [
       {
         "id": "spd",
         "label": "SPD",
         "count": 4,
-        "share": 0.0606
+        "share": 0.0541
       },
       {
         "id": "cdu-csu",
         "label": "CDU/CSU (Union)",
         "count": 5,
-        "share": 0.0758
+        "share": 0.0676
       },
       {
         "id": "gruene",
         "label": "Bündnis 90/Die Grünen",
         "count": 1,
-        "share": 0.0152
+        "share": 0.0135
       },
       {
         "id": "fdp",
@@ -103,13 +103,13 @@
         "id": "afd",
         "label": "AfD",
         "count": 8,
-        "share": 0.1212
+        "share": 0.1081
       },
       {
         "id": "linke",
         "label": "Die Linke",
         "count": 2,
-        "share": 0.0303
+        "share": 0.027
       },
       {
         "id": "bsw",
