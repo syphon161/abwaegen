@@ -277,6 +277,13 @@ const menuGroups = (t.moreGroups || []).map((g, gi) => {
   if (gi === 0 && wahlkompass && !items.some(i => i.id === "wahlkompass")) items.unshift(wahlkompass);
   return { id: menuIds[gi] || `menu-${gi}`, label: g.label, items, active: items.some(i => i.id === active) };
 });
+const transparencyGroup = {
+  id: "transparenz",
+  label: (t.groups || []).find((g) => g.items.includes("regeln"))?.label || t.footer.transparency,
+  items: ["regeln","methodik","neutralitaet","korrekturen"].map((id) => navLabelById.get(id)).filter(Boolean),
+  active: ["regeln","methodik","neutralitaet","korrekturen"].includes(active),
+};
+const moreSheetGroups = [...menuGroups, transparencyGroup];
 // Mobile Sheet: erste Gruppe nur mit den Direktlinks, danach exakt dieselben
 // zwei Menügruppen wie im Kopf (Wahlkompass also unter „Mitmachen"), dann der Rest.
 const navGroups = (t.groups || []).map((g, gi) => {
@@ -284,7 +291,7 @@ const navGroups = (t.groups || []).map((g, gi) => {
   if (menuGroups[gi - 1]) return { label: menuGroups[gi - 1].label, items: menuGroups[gi - 1].items };
   return { label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) };
 });
-const moreActive = moreNav.some(i => i.id === active);
+const moreActive = [...moreNav, ...transparencyGroup.items].some(i => i.id === active);
 // Ein lokales Lucide-Set für alle Navigationseinträge (gleiche Größe und Strichstärke über Icon.astro).
 const navIcon: Record<string,string> = { brief:"newspaper", wahlen:"vote", parteien:"users-round", argumente:"messages-square", wahlkompass:"compass" };
 const moreIcon: Record<string,string> = { swiper:"layers", aussagen:"quote", vergleich:"columns-2", politikcheck:"clipboard-check", profil:"circle-user-round", versprechen:"handshake", umfragen:"chart-line", glossar:"book-a", quellen:"library" };
@@ -620,19 +627,6 @@ const structuredData = {
         ))}
       </div>
 
-      <div class="mobile-nav-sheet" aria-label={t.navLabel}>
-        {navGroups.map((group) => (
-          <div class="mobile-nav-group">
-            <p class="mobile-nav-group-label">{group.label}</p>
-            {group.items.map((item) => (
-              <a class:list={["mobile-nav-item", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
-                <Icon name={itemIcon[item.id] || "layers"} size={18} stroke={1.75} class="nav-icon" />
-                <span class="nav-label">{item.label}</span>
-              </a>
-            ))}
-          </div>
-        ))}
-      </div>
     </nav>
     <div class="mast-tools">
       <div class="lang-menu-wrap trust-menu-wrap">
@@ -649,9 +643,6 @@ const structuredData = {
           </a>
         </div>
       </div>
-      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label={lang==='de'?'Menü öffnen':lang==='fr'?'Ouvrir le menu':lang==='tr'?'Menüyü aç':lang==='es'?'Abrir menú':lang==='it'?'Apri menu':lang==='pl'?'Otwórz menu':lang==='pt'?'Abrir menu':'Open menu'} aria-controls="primary-nav" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
       <button class="icon-btn" id="search-toggle" type="button" aria-label={lang==='de'?'Suche öffnen (Strg+K)':lang==='fr'?'Ouvrir la recherche (Ctrl+K)':lang==='tr'?'Aramayı aç (Ctrl+K)':lang==='es'?'Abrir búsqueda (Ctrl+K)':lang==='it'?'Apri ricerca (Ctrl+K)':lang==='pl'?'Otwórz wyszukiwanie (Ctrl+K)':lang==='pt'?'Abrir pesquisa (Ctrl+K)':'Open search (Ctrl+K)'} aria-haspopup="dialog" aria-controls="search-dialog" title={lang==='de'?'Suche (Strg+K)':lang==='fr'?'Recherche (Ctrl+K)':lang==='tr'?'Arama (Ctrl+K)':lang==='es'?'Búsqueda (Ctrl+K)':lang==='it'?'Ricerca (Ctrl+K)':lang==='pl'?'Szukaj (Ctrl+K)':lang==='pt'?'Pesquisa (Ctrl+K)':'Search (Ctrl+K)'}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
@@ -679,7 +670,7 @@ const structuredData = {
       </button>
     </div>
     <div class="more-menu-groups">
-      {menuGroups.map((group, gi) => (
+      {moreSheetGroups.map((group, gi) => (
         <div class="more-group">
           <p class="more-group-label" id={`more-group-${gi}`}>{group.label}</p>
           <div class="more-group-list" aria-labelledby={`more-group-${gi}`}>

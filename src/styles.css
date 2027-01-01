@@ -1670,6 +1670,9 @@ html{scroll-padding-top:88px}
   .breadcrumbs-item:first-child .breadcrumbs-link{gap:0;padding-inline:5px}
 }
 
+/* Kopf-Symbole: mindestens 44px Trefferfl?che */
+.masthead .mast-tools .icon-btn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+
 /* Touch-Ger├ñte: 44px-Trefferfl├ñchen, ohne das Layout aufzubl├ñhen */
 @media (pointer:coarse){
   .mast-tools .icon-btn{width:44px;min-width:44px;height:44px}
