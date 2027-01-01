@@ -47,13 +47,13 @@ const fmt = (n) => Number(n).toFixed(1);
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
             <span class={`badge ${p.score < 3.5 ? 'warn' : 'ok'}`}>Score {fmt(p.score)} / 5</span>
             <span class="badge">{p.uses}× usado</span>
-            <span class="badge">{p.status}</span>
+            <span class="badge">{p.status_i18n?.es ?? p.status}</span>
           </div>
           <h2>{p.name}</h2>
-          <p class="small muted"><strong>Dominio:</strong> {p.domain} · <strong>Operador/contexto:</strong> {p.operator} · <strong>Tipo:</strong> {p.type}</p>
+          <p class="small muted"><strong>Dominio:</strong> {p.domain} · <strong>Operador/contexto:</strong> {p.operator} · <strong>Tipo:</strong> {p.type_i18n?.es ?? p.type}</p>
           <dl class="kv" style="margin-top:14px;">
-            <dt>Valoración</dt><dd>{p.reason}</dd>
-            <dt>Límites / nota</dt><dd>{p.limits}</dd>
+            <dt>Valoración</dt><dd>{p.reason_i18n?.es ?? p.reason}</dd>
+            <dt>Límites / nota</dt><dd>{p.limits_i18n?.es ?? p.limits}</dd>
             <dt>Pruebas/enlaces</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
           </dl>
           {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Por debajo de 3,5: esta fuente no se usa como prueba factual normal. Si aparece, solo como prueba de posición propia y con una advertencia visible.</p>}
