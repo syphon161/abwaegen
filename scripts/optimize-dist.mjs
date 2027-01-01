@@ -21,6 +21,9 @@ const content = files
   .map((f) => ({ raw: fs.readFileSync(f, 'utf8'), extension: path.extname(f).slice(1) }));
 
 const cssFile = path.join(DIST, 'styles.css');
+if (!fs.existsSync(cssFile)) {
+  console.log('styles.css: not present in dist (skipped)');
+} else {
 const css = fs.readFileSync(cssFile, 'utf8');
 
 const purge = await new PurgeCSS().purge({
@@ -47,6 +50,7 @@ const min = transform({ filename: 'styles.css', code: Buffer.from(out), minify: 
 if (min.warnings?.length) console.log('css warnings', min.warnings.length);
 fs.writeFileSync(cssFile, min.code);
 console.log(`styles.css: ${css.length} / ${min.code.length} bytes`);
+}
 
 // Remove unused legacy JS
 const appJs = path.join(DIST, 'app.js');
