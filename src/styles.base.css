@@ -346,7 +346,7 @@ html.dark .card-politik-check{--card-accent:#a3b09c}
   --control-py:10px;
 }
 .btn,.action-main,.action-secondary,.menu-action,.icon-btn,.theme,.nav-toggle,.page-btn,.inline-copy,.cite-btn,button.filter-chip,.view-btn{
-  border-radius:var(--radius-sm) !important;
+  border-radius:var(--radius-action) !important;
   min-height:var(--control-h);
   padding:var(--control-py) var(--control-px);
   transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
@@ -364,7 +364,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-vi
   outline-offset:2px;
 }
 .btn.primary,.action-main{
-  border-radius:var(--radius-sm) !important;
+  border-radius:var(--radius-action) !important;
   box-shadow:none;
 }
 .btn.primary:hover,.action-main:hover{ box-shadow:var(--shadow-sm); }

@@ -114,7 +114,7 @@
   --radius-lg:12px;
   --radius-pill:999px; /* Chips, Badges, Segmente */
   --radius-card:var(--radius-md); /* Karten-Container, früher nur in feinschliff.css definiert */
-  --radius-action:var(--radius-sm); /* Primär- und Sekundäraktionen, eine Form für alle Button-Klassen */
+  --radius-action:var(--radius-pill); /* Alle Aktionen pillenförmig, eine Form für alle Button-Klassen */
 
   /* Abgeleitete Semantik-Tokens: aus den Basisfarben gemischt, folgen daher
      automatisch jedem Theme (hell, dunkel, benannte Designs, Hochkontrast). */
