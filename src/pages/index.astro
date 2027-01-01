@@ -50,13 +50,23 @@ const mapTone = {
   later: "var(--map-term-later)",
   unknown: "var(--map-term-unknown)",
 };
+const cleanStatus = (s) => {
+  if (!s) return "";
+  const t = String(s).trim();
+  const m = t.match(/^voraussichtlich\s*\((.+)\)\s*$/i);
+  return m ? `voraussichtlich ${m[1].trim()}` : t;
+};
+const roughStatus = (l) => {
+  const s = l.nextStatus || l.status || "";
+  return /^voraussichtlich/i.test(String(s).trim()) ? cleanStatus(s) : "";
+};
 const mapStates = deMap.states.map((s) => {
   const l = ltByState[s.name] || {};
   const nextDate = (l.nextDate && l.nextDate >= todayIso) ? l.nextDate : (l.date && l.date >= todayIso ? l.date : null);
   const d = daysUntil(nextDate);
   const bucket = d === null ? "unknown" : d <= 180 ? "soon" : d <= 540 ? "mid" : "later";
-  const nextName = l.nextName || l.name || "Landtagswahl";
-  return { slug: s.slug, name: s.name, d: s.d, bucket, color: mapTone[bucket], nextDate, nextName };
+  const nextLabel = nextDate ? fmtDate(nextDate) : (roughStatus(l) || "Termin offen");
+  return { slug: s.slug, name: s.name, d: s.d, bucket, color: mapTone[bucket], nextDate, nextLabel };
 });
 const mapLegend = [
   { key: "soon", label: "bald", color: mapTone.soon },
@@ -176,12 +186,12 @@ const pad2 = (n) => String(n).padStart(2, "0");
               fill={s.color}
               data-name={s.name}
               data-next-date={s.nextDate || ''}
-              data-next-name={s.nextName || 'Landtagswahl'}
+              data-next-label={s.nextLabel}
               tabindex="0"
               role="button"
-              aria-label={`${s.name}. Nächste Wahl: ${s.nextDate ? fmtDate(s.nextDate) : 'keine Angabe'}.`}
+              aria-label={`${s.name}. Nächste Wahl: ${s.nextLabel}.`}
             >
-              <title>{s.name}: {s.nextName}{s.nextDate ? ' (' + fmtDate(s.nextDate) + ')' : ' (Termin offen)'}</title>
+              <title>{s.name}: {s.nextLabel}</title>
             </path>
           ))}
           {mapCityMarkers.map((c) => (
@@ -203,7 +213,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
         )}
         <p class="lp-map-info" id="lp-map-info" aria-live="polite">
           <span class="lp-map-info-name">Bundesland wählen</span>
-          <span class="lp-map-info-date">Nächster Wahltermin: {nextElection ? fmtDate(nextElection.date) : 'keine Angabe'}</span>
+          <span class="lp-map-info-date">Nächster Wahltermin</span>
         </p>
       </div>
     </div>
@@ -404,9 +414,9 @@ const pad2 = (n) => String(n).padStart(2, "0");
   .lp-map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin-top:12px;color:var(--color-text-muted);font-size:.74rem;line-height:1.4}
   .lp-map-legend-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .lp-map-swatch{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
-  .lp-map-info{margin:12px 0 0 0;padding:10px 12px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);min-height:56px}
-  .lp-map-info-name{display:block;font-size:.88rem;font-weight:600;color:var(--color-text);margin-bottom:2px}
-  .lp-map-info-date{display:block;font-size:.8rem;color:var(--color-text-muted)}
+  .lp-map-info{margin:12px 0 0 0;padding:10px 12px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);min-height:64px}
+  .lp-map-info-name{display:block;font-size:.88rem;font-weight:600;color:var(--color-text);margin-bottom:2px;overflow-wrap:break-word}
+  .lp-map-info-date{display:block;font-size:.8rem;color:var(--color-text-muted);overflow-wrap:break-word}
 
   /* Parteien und Argumente: zwei ruhige Spalten */
   .lp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding:34px 0 6px;align-items:stretch}
@@ -514,24 +524,16 @@ const pad2 = (n) => String(n).padStart(2, "0");
     const nameEl = info?.querySelector('.lp-map-info-name');
     const dateEl = info?.querySelector('.lp-map-info-date');
     const states = Array.from(root.querySelectorAll('.lp-map-state'));
-    const fmt = (d) => {
-      if (!d) return 'keine Angabe';
-      const p = String(d).split('-');
-      return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d;
-    };
     const show = (el) => {
       if (!el || !nameEl || !dateEl) return;
       states.forEach((s) => s.classList.toggle('is-active', s === el));
-      const name = el.getAttribute('data-name') || 'Bundesland';
-      const date = el.getAttribute('data-next-date') || '';
-      const nextName = el.getAttribute('data-next-name') || 'Landtagswahl';
-      nameEl.textContent = name;
-      dateEl.textContent = nextName + ': ' + (date ? fmt(date) : 'keine Angabe');
+      nameEl.textContent = el.getAttribute('data-name') || 'Bundesland';
+      dateEl.textContent = el.getAttribute('data-next-label') || 'Termin offen';
     };
     const clear = () => {
       states.forEach((s) => s.classList.remove('is-active'));
       if (nameEl) nameEl.textContent = 'Bundesland wählen';
-      if (dateEl) dateEl.textContent = 'Nächster Wahltermin: ' + (nextElection ? fmt(nextElection.date) : 'keine Angabe');
+      if (dateEl) dateEl.textContent = 'Nächster Wahltermin';
     };
     states.forEach((el) => {
       el.addEventListener('mouseenter', () => show(el));
