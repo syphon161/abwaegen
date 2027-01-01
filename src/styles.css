@@ -632,7 +632,7 @@ img,svg{border-radius:0}
 
 .state-map .map-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
 .state-map .map-card{padding:16px;position:relative}
-.state-map .map-frame{position:relative;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:16px;padding:10px;overflow:hidden}
+.state-map .map-frame{position:relative;background:var(--color-bg-muted);border-radius:16px;padding:10px;overflow:hidden}
 .state-map .de-map{width:100%;height:auto;display:block}
 .state-map .map-bg{fill:var(--color-bg-muted)}
 .state-map .map-state{stroke:var(--color-bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s ease,stroke-width .15s ease,filter .15s ease;paint-order:stroke fill}
@@ -720,7 +720,7 @@ img,svg{border-radius:0}
 .map-legend .legend-item .term-hint-btn svg{width:10px;height:10px}
 
 /* Kartenrahmen: neutrale Flaeche, Karte zentriert */
-.state-map .map-frame,.const-map .map-frame{display:grid;place-items:center;padding:12px;background:color-mix(in srgb, var(--color-bg-muted) 72%, var(--color-surface));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--color-border) 55%, transparent)}
+.state-map .map-frame,.const-map .map-frame{position:relative;display:grid;place-items:center;padding:12px;background:color-mix(in srgb, var(--color-bg-muted) 72%, var(--color-surface));border:1px solid color-mix(in srgb, var(--color-border) 65%, transparent);border-radius:16px;box-shadow:none;overflow:hidden}
 .state-map .de-map{max-width:520px;margin-inline:auto}
 .wk-map-svg{margin-inline:auto}
 
