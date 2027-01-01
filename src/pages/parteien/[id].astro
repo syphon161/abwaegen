@@ -174,13 +174,29 @@ const partyToFraction = {
   "bsw": "BSW",
 };
 const fraction = partyToFraction[p.id] || null;
-const govItems = (regierungen?.items || []).filter((x) => {
+const govFedItems = (regierungen?.items || []).filter((x) => {
   if (x.party === p.name) return true;
   if (p.id === 'cdu-csu' && (x.party === 'CDU/CSU' || x.party === 'CDU' || x.party === 'CSU')) return true;
   if (p.id === 'gruene' && /Gr(ü|u)ne/i.test(x.party||'')) return true;
   return false;
 });
-const isOpposition = govItems.length === 0;
+const govStateItems = (landtagswahlen || []).filter(l => (l.government?.parties || []).some(n => partyMatch(n, p.id))).map(l => ({
+  body: 'Landesregierung ' + l.state,
+  level: 'Land',
+  role: 'Regierungsbeteiligung',
+  periodStart: null,
+  periodEnd: null,
+  source: {
+    label: l.government?.sourceLabel || 'Landesregierung',
+    url: l.government?.sourceUrl,
+    date: l.government?.sourceDate
+  },
+  note: l.government?.note || ''
+}));
+const govItems = [...govFedItems, ...govStateItems];
+const hasGov = govItems.length > 0;
+const partyInBundestag = typeof r.national === 'number' && r.national > 0;
+const hasParliamentMandate = partyInBundestag || landtageMitSitzen.length > 0;
 const voteItems = (tatenVotes?.items || []).slice().sort((a,b)=> ((b.totals?.yes||0)+(b.totals?.no||0)+(b.totals?.abstain||0)+(b.totals?.no_show||0)) - ((a.totals?.yes||0)+(a.totals?.no||0)+(a.totals?.abstain||0)+(a.totals?.no_show||0)));
 const topVotes = fraction ? voteItems.slice(0,8).map(v => {
   const fr = (v.factions||[]).find(f=>f.fraction===fraction);
@@ -497,7 +513,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
             <p class="small muted">Gleiches Layout für alle Parteien. Nur belegte Daten mit Quelle; wo nichts erfasst ist, steht „Noch keine Daten“.</p>
 
             <h3 style="margin-top:14px;">Regierungsbeteiligungen</h3>
-            {govItems.length > 0 ? (
+            {hasGov ? (
               <div class="gov-timeline">
                 {govItems.map((g) => (
                   <div class="gov-timeline-item">
@@ -508,6 +524,8 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         <span class="badge">{g.level || 'Ebene offen'}</span>
                       </div>
                       <p class="small" style="margin:4px 0 0 0;">{[g.role, (g.periodStart || 'Beginn offen') + ' bis ' + (g.periodEnd || 'heute')].filter(Boolean).join(' · ')}</p>
+                      {g.coalition ? <p class="small muted" style="margin:4px 0 0 0;">Koalition: {g.coalition}</p> : null}
+                      {g.note ? <p class="small muted" style="margin:4px 0 0 0;">{g.note}</p> : null}
                       <p class="small muted" style="margin:4px 0 0 0;">
                         Quelle: {g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">Noch keine Daten</span>}
                         {g.source?.date ? <span> ({g.source.date})</span> : ''}
@@ -518,13 +536,18 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
               </div>
             ) : (
               <div class="notice" style="margin-top:8px;">
-                <p style="margin:0;"><strong>Opposition, keine Regierungsverantwortung</strong></p>
-                <p class="small muted" style="margin:6px 0 0 0;">Im belegten Datensatz (Stand {regierungen?.meta?.generatedAt || 'keine Angabe'}) ist für diese Partei keine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Bundesebene: Quelle {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'Noch keine Daten'}.</p>
+                <p style="margin:0;"><strong>{hasParliamentMandate ? 'Keine Regierungsbeteiligung belegt' : 'Noch keine Daten'}</strong></p>
+                <p class="small muted" style="margin:6px 0 0 0;">
+                  {hasParliamentMandate
+                    ? 'Für diese Partei ist weder auf Bundesebene noch in einer der 16 Landesregierungen eine aktuelle Regierungsbeteiligung mit Quellen-URL hinterlegt. Sie übt ihre Mandate damit in der Opposition aus.'
+                    : 'Für diese Partei sind weder auf Bundesebene noch in einer der 16 Landesregierungen Regierungsbeteiligungen oder Mandate im Bundestag/Landtagen erfasst. Die Bezeichnung Opposition im parlamentarischen Sinne trifft daher nicht zu.'}
+                  Bundesebene (Stand {regierungen?.meta?.generatedAt || 'keine Angabe'}): {regierungen?.meta?.sources?.[0]?.url ? <a class="inline" href={regierungen.meta.sources[0].url} target="_blank" rel="noopener noreferrer">{regierungen.meta.sources[0].label}</a> : 'keine Quellen-URL'}. Die Zusammensetzung aller 16 Landesregierungen mit offiziellen Quellen-URLs und Standangaben ist auf der Seite <a class="inline" href="/wahlen/">/wahlen/</a> belegt.
+                </p>
               </div>
             )}
 
             <h3 style="margin-top:18px;">Eingebrachte Gesetze / Anträge</h3>
-            <p class="small muted">{govItems.length === 0 ? 'Opposition, eingebrachte Anträge/Gesetzentwürfe: Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).' : 'Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).'}</p>
+            <p class="small muted">{govItems.length === 0 ? 'Keine Regierungsbeteiligung belegt: eingebrachte Anträge/Gesetzentwürfe: Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).' : 'Noch keine Daten (maschinell belegte Zuordnung mit Quellen-URL fehlt).'}</p>
 
             <h3 style="margin-top:18px;">Versprechen-Tracker (Zusammenfassung)</h3>
             {partyPromises.length > 0 ? (
