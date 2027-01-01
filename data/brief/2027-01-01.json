@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2027-01-01",
-    "count": 6,
+    "count": 9,
     "condensed": false
   },
   "summary": {
@@ -10,29 +10,105 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2027-01-01T08:01:46.812Z",
+    "generatedAt": "2027-01-01T11:01:54.796Z",
     "sentences": [
-      "Die israelische Armee ist weiterhin in Gaza präsent.",
-      "Der ukrainische Präsident ruft seine Landsleute zum Widerstand auf.",
-      "Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten.",
-      "Die Bundesregierung legt ab Januar 2027 befristet Höchstpreise für Benzin und Diesel fest.",
-      "Ab dem 1. Januar gelten neue Regeln für die gesetzliche Krankenversicherung."
+      "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und startet zum 1. Januar 2027.",
+      "Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken.",
+      "Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern.",
+      "Die israelische Armee bleibt weiter in Gaza präsent und es kommt zu weiteren Angriffen.",
+      "Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten."
     ],
     "dropped": [],
-    "text": "Die israelische Armee ist weiterhin in Gaza präsent. Der ukrainische Präsident ruft seine Landsleute zum Widerstand auf. Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten. Die Bundesregierung legt ab Januar 2027 befristet Höchstpreise für Benzin und Diesel fest. Ab dem 1. Januar gelten neue Regeln für die gesetzliche Krankenversicherung."
+    "text": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil und startet zum 1. Januar 2027. Litauen übernimmt den EU-Ratsvorsitz und will die Verteidigung Europas stärken. Das Gesetz zur GKV-Beitragsstabilisierung soll die Finanzbasis der gesetzlichen Krankenversicherung sichern. Die israelische Armee bleibt weiter in Gaza präsent und es kommt zu weiteren Angriffen. Seit heute ist der Export von Flüssigerdgas aus Russland in die EU verboten."
   },
   "top": {
-    "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
-    "title": "Iran-Krieg und Nahost-Konflikt: Alle Nachrichten im Liveblog",
-    "category": "meldung",
-    "what": "Die Lage in Nahost ist weiter angespannt: Es kommt immer wieder zu Angriffen. Die israelische Armee ist weiter in Gaza präsent - alle Entwicklungen im Liveblog.",
+    "id": "auto-www-bundesregierung-de-breg-de-aktuelles-pflegefachassistenz",
+    "title": "Pflege stärken, Nachwuchs gewinnen",
+    "category": "gesetz",
+    "what": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlich geregelten Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient dazu, den Pflegeberuf zu stärken und mehr Nachwuchs zu gewinnen.",
     "source": {
-      "label": "ZDFheute: Politik",
-      "url": "https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html",
+      "label": "Bundesregierung: kompakt",
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/pflegefachassistenzgesetz-2374930",
       "date": "2027-01-01"
     }
   },
   "items": [
+    {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-pflegefachassistenz",
+      "date": "2027-01-01",
+      "title": "Pflege stärken, Nachwuchs gewinnen",
+      "summary": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlich geregelten Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient dazu, den Pflegeberuf zu stärken und mehr Nachwuchs zu gewinnen.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2027-01-01",
+      "sources": [
+        {
+          "label": "Bundesregierung: kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/pflegefachassistenzgesetz-2374930",
+          "date": "2027-01-01"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "gesetz",
+      "what": "Das Pflegefachassistenzeinführungsgesetz schafft ein bundesweit einheitliches Berufsprofil für die Pflegefachassistenz. Damit entfallen die bisherigen 27 landesrechtlich geregelten Ausbildungen. Die neue Ausbildung wurde zum 1. Januar 2027 gestartet. Das Gesetz dient dazu, den Pflegeberuf zu stärken und mehr Nachwuchs zu gewinnen.",
+      "firstSeenAt": "2027-01-01T11:01:54.876Z"
+    },
+    {
+      "id": "auto-www-dw-com-de-litauens-eu-ratsvorsitz-europa-vor-schwierigen",
+      "date": "2027-01-01",
+      "title": "Litauens EU-Ratsvorsitz: Europa vor schwierigen Aufgaben",
+      "summary": "Sicherheit, Ukraine-Krieg und Streit um das Verbrenner-Aus: Litauen steht während seines EU-Ratsvorsitzes vor großen Herausforderungen. Besonders die Verteidigung Europas soll gestärkt werden.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2027-01-01",
+      "sources": [
+        {
+          "label": "Deutsche Welle: Nachrichten",
+          "url": "https://www.dw.com/de/litauens-eu-ratsvorsitz-europa-vor-schwierigen-aufgaben/a-80329876?maca=de-rss-de-all-1119-rdf",
+          "date": "2027-01-01"
+        }
+      ],
+      "tags": [
+        "dw",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Sicherheit, Ukraine-Krieg und Streit um das Verbrenner-Aus: Litauen steht während seines EU-Ratsvorsitzes vor großen Herausforderungen. Besonders die Verteidigung Europas soll gestärkt werden.",
+      "firstSeenAt": "2027-01-01T11:01:54.876Z"
+    },
+    {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-gesundheitsreform-k",
+      "date": "2027-01-01",
+      "title": "Für ein bezahlbares Gesundheitssystem",
+      "summary": "Das Gesetz zur GKV-Beitragsstabilisierung stärkt die Finanzbasis der gesetzlichen Krankenversicherung. Krankenkassenbeiträge sollen weniger steigen und eine gute medizinische Versorgung verlässlich gesichert werden.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2027-01-01",
+      "sources": [
+        {
+          "label": "Bundesregierung: kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/gesundheitsreform-kabinett-2425916",
+          "date": "2027-01-01"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "gesetz",
+      "what": "Das Gesetz zur GKV-Beitragsstabilisierung stärkt die Finanzbasis der gesetzlichen Krankenversicherung. Krankenkassenbeiträge sollen weniger steigen und eine gute medizinische Versorgung verlässlich gesichert werden.",
+      "firstSeenAt": "2027-01-01T11:01:54.876Z"
+    },
     {
       "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
       "date": "2027-01-01",
