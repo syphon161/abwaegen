@@ -7,7 +7,7 @@ import briefIndex from "../../data/brief/index.json";
 import deMap from "../data/germany-map.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import parties from "../data/parties.json";
-import argumentsData from "../data/arguments.json";
+import argumentThemen from "../data/argument-themen.json";
 import { selectBriefEntries } from "../lib/brief-view.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -97,8 +97,8 @@ const nextElectionDays = nextElection ? daysUntil(nextElection.date) : null;
 // --- Parteien-Raster: alle echten Logos, alphabetisch nach Name ---
 const allParties = parties.slice().sort((a, b) => String(a.name || a.short || "").localeCompare(String(b.name || b.short || ""), "de"));
 
-// --- Mini-Vorschau Argumente: eine echte Frage aus dem Datensatz ---
-const sampleArgument = argumentsData.find((a) => !/^[^:]{2,30}:/.test(a.title)) || argumentsData[0];
+// --- Mini-Vorschau Argumente: eine echte Frage aus dem Themen-Datensatz ---
+const sampleArgument = (argumentThemen.topics || [])[0] || null;
 const samplePro = sampleArgument?.pro?.length || 0;
 const sampleContra = sampleArgument?.contra?.length || 0;
 const sampleTotal = Math.max(1, samplePro + sampleContra);
@@ -240,7 +240,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
         <p>Pro und Contra zu wichtigen Fragen, jeweils mit Belegen.</p>
         {sampleArgument ? (
           <div class="lp-arg">
-            <p class="lp-arg-q">{sampleArgument.title}</p>
+            <p class="lp-arg-q">{sampleArgument.question}</p>
             <span class="lp-arg-track" aria-hidden="true">
               <i class="lp-arg-pro" style={`width:${proShare}%`}></i>
               <i class="lp-arg-contra" style={`width:${100 - proShare}%`}></i>

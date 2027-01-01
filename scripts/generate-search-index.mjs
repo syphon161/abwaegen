@@ -129,19 +129,33 @@ for (const p of readJson('src/data/parties.json')) {
   }
 }
 
-// Arguments
-for (const a of readJson('src/data/arguments.json')) {
-  const title = norm(a.title);
-  const context = clip(a.context || '');
+// Arguments (Themen-Datensatz: gleiche 10 Themen für alle Sprachversionen)
+const argumentThemen = readJson('src/data/argument-themen.json');
+for (const topic of (argumentThemen.topics || [])) {
+  const title = norm(topic.question || topic.topic);
+  const context = clip(topic.lead || '');
+  const searchText = norm([
+    topic.topic,
+    topic.question,
+    topic.lead,
+    topic.area,
+    ...(topic.pro || []).map((p) => p.claim),
+    ...(topic.contra || []).map((c) => c.claim),
+  ].join(' '));
   for (const lang of langs) {
+    // Deutsche Themen besitzen eigene Detailseiten; die fremdsprachigen
+    // Arguments-Seiten stellen alle Themen auf einer Seite dar.
+    const url = lang === 'de' && topic.slug
+      ? `/argumente/${topic.slug}/`
+      : sectionPath.arguments[lang];
     entries.push({
       t: title,
       d: context,
-      u: sectionPath.arguments[lang],
+      u: url,
       k: 'argument',
       kl: kindLabel.argument[lang],
       l: lang,
-      x: norm([title, context, norm(a.id)].join(' ')).toLowerCase()
+      x: searchText.toLowerCase()
     });
   }
 }

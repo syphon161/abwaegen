@@ -1,16 +1,17 @@
 ---
 import Base from "../../layouts/Base.astro";
-import items from "../../data/arguments.json";
-const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); const m = t.match(/^([^:]+):/); return m ? m[1].trim() : t; }))];
+import data from "../../data/argument-themen.json";
+const topics = (data.topics || []).map((t) => ({ slug: t.slug, label: t.topic }));
+const totalArgs = (data.topics || []).reduce((s, t) => s + (t.count || ((t.pro?.length || 0) + (t.contra?.length || 0))), 0);
 ---
 <Base lang="es" title="Argumentos - Abwägen" description="A favor y en contra con fuentes, costes, viabilidad y verificación." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
-    <section class="page-hero">
+  <section class="page-hero">
     <p class="kicker">Argumentos</p>
     <h1>A favor y en contra.<br>Con pruebas.</h1>
-    <p class="dek">Argumentos a favor y en contra, con fuentes, costes, viabilidad y notas de verificación de hechos. Enfoque actual: posiciones de AfD (basadas en fuentes).</p>
+    <p class="dek">Argumentos a favor y en contra, con fuentes, costes, viabilidad y notas de verificación de hechos.</p>
     <div class="page-meta">
-      <span class="badge">Focus: AfD</span>
-      <span class="badge">{items.length} topics</span>
+      <span class="badge">{data.topics?.length || 0} topics</span>
+      <span class="badge">{totalArgs} arguments</span>
     </div>
   </section>
 
@@ -18,7 +19,7 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
 </section>
   <section class="content">
     <div class="notice" style="margin-bottom:18px;max-width:860px;">
-      <strong>Source mix:</strong> Priority goes to primary sources (laws, parliament, authorities, official programs). We also use academic analysis and reputable media across perspectives. Tabloid-style sources (e.g. Bild) are not used. Sources with a recognizable interest or framing are labeled transparently. <span class="muted">Abwägen cannot independently confirm every external source in full at all times; the original source is authoritative. Links are not endorsements. <span class="badge ok" style="margin-left:4px;">✓ verificado</span> = reviewed/mapped in the Abwägen process.</span>
+      <strong>Mezcla de fuentes:</strong> Prioridad a las fuentes primarias (leyes, parlamento, autoridades, programas oficiales). También usamos análisis académicos y medios de prestigio de distintas perspectivas. No se usan fuentes sensacionalistas (por ejemplo, Bild). Las fuentes con un interés o encuadre reconocible se etiquetan de forma transparente. <span class="muted">Abwägen no puede confirmar de forma independiente cada fuente externa en su totalidad en todo momento; la fuente original es la referencia. Los enlaces no implican respaldo. <span class="badge ok" style="margin-left:4px;">✓ verificado</span> = revisado/asignado en el proceso de Abwägen.</span>
     </div>
     <div class="archive-controls" aria-label="Buscar" style="margin-bottom:20px;">
       <label class="field" style="grid-column: span 2;">
@@ -29,7 +30,7 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
         <span>Tema</span>
         <select id="arg-topic">
           <option value="">Todos los temas</option>
-          {topics.map((t) => <option value={t}>{t}</option>)}
+          {topics.map((t) => <option value={t.slug}>{t.label}</option>)}
         </select>
       </label>
       <div class="field archive-actions">
@@ -37,27 +38,26 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
         <button type="button" class="btn" id="arg-reset">Restablecer filtros</button>
       </div>
     </div>
-    <p class="small muted" id="arg-count" aria-live="polite" style="margin:-6px 0 16px;">{items.length} / {items.length}</p>
+    <p class="small muted" id="arg-count" aria-live="polite">{topics.length} temas</p>
 
     <div class="stack" id="arg-list">
-      {items.map((item) => (
-        <article class="card arg-item" id={item.id} data-topic={((String(item.title||'').match(/^([^:]+):/)||[])[1]||String(item.title||'')).trim()} data-search={[item.title, item.context, item.costs, item.feasibility, item.factcheck, ...(item.pro||[]).map((p)=>p.claim), ...(item.contra||[]).map((cc)=>cc.claim)].join(' ').toLowerCase()}>
+      {(data.topics || []).map((t) => (
+        <article class="card arg-item" data-topic={t.slug} data-area={t.area} data-search={[t.topic, t.question, t.lead, t.area, ...(t.pro || []).map((p) => p.claim), ...(t.contra || []).map((c) => c.claim)].join(' ').toLowerCase()}>
           <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
-            <span class="badge">{item.updatedAt}</span>
-            <span class={`badge ${(item.status || "").toLowerCase() === "geprüft" || (item.status || "").toLowerCase() === "checked" ? "ok" : "warn"}`}>{(item.status || "").toLowerCase() === "geprüft" || (item.status || "").toLowerCase() === "checked" ? "verificado" : item.status}</span>
+            <span class="badge">{t.pro.length} Pro</span>
+            <span class="badge">{t.contra.length} Contra</span>
           </div>
-          <h2>{item.title}</h2>
-          <p>{item.context}</p>
+          <h2>{t.topic}</h2>
+          <p>{t.question}</p>
           <div class="split" style="margin-top:18px;">
             <div>
               <h3>Pro</h3>
               <ul class="list-clean">
-                {item.pro.map((p) => (
-                  <li>
+                {t.pro.map((p, i) => (
+                  <li key={i}>
                     <p>{p.claim}</p>
-                    <p class="small muted">Fuente: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate}{p.sourcePage ? `, p. ${p.sourcePage}` : ""})</p>
-                    {p.source2Url && <p class="small muted">Additional source: <a href={p.source2Url} rel="noopener noreferrer" target="_blank">{p.source2Label || p.source2Url}</a>{p.source2Date ? ` (${p.source2Date}${p.source2Page ? `, p. ${p.source2Page}` : ""})` : (p.source2Page ? ` (p. ${p.source2Page})` : "")}</p>}
-                    {p.sourceNote && <p class="small note-warn">Nota sobre las fuentes: {p.sourceNote}</p>}
+                    <p class="small muted">Fuente: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
+                    {p.sourceType && <p class="small muted">Tipo: {p.sourceType}</p>}
                   </li>
                 ))}
               </ul>
@@ -65,23 +65,19 @@ const topics = [...new Set(items.map((i) => { const t = String(i.title || ''); c
             <div>
               <h3>Contra</h3>
               <ul class="list-clean">
-                {item.contra.map((c) => (
-                  <li>
+                {t.contra.map((c, i) => (
+                  <li key={i}>
                     <p>{c.claim}</p>
-                    <p class="small muted">Fuente: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate}{c.sourcePage ? `, p. ${c.sourcePage}` : ""})</p>
-                    {c.source2Url && <p class="small muted">Additional source: <a href={c.source2Url} rel="noopener noreferrer" target="_blank">{c.source2Label || c.source2Url}</a>{c.source2Date ? ` (${c.source2Date}${c.source2Page ? `, p. ${c.source2Page}` : ""})` : (c.source2Page ? ` (p. ${c.source2Page})` : "")}</p>}
-                    {c.sourceNote && <p class="small note-warn">Nota sobre las fuentes: {c.sourceNote}</p>}
+                    <p class="small muted">Fuente: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
+                    {c.sourceType && <p class="small muted">Tipo: {c.sourceType}</p>}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
           <dl class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--color-border);">
-            <dt>Costs</dt><dd>{item.costs || "No entry."}</dd>
-            <dt>Feasibility</dt><dd>{item.feasibility || "No entry."}</dd>
-            <dt>Fact-check note</dt><dd>{item.factcheck || "No entry."}</dd>
+            <dt>Area</dt><dd>{t.area || "No entry."}</dd>
           </dl>
-          {item.notes && <p class="footer-note">{item.notes}</p>}
         </article>
       ))}
     </div>
