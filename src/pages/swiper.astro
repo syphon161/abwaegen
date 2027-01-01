@@ -163,7 +163,7 @@ const totalCards = cards.length;
               <p class="small muted sw-result" id="sw-result"></p>
               <div class="sw-reveal-actions">
                 <button type="button" class="btn primary" id="sw-next" aria-keyshortcuts="ArrowRight">
-                  <span>Nächste Karte</span>
+                  <span id="sw-next-label">Nächste Karte</span>
                   <Icon name="arrow-right" size={18} />
                 </button>
               </div>
@@ -184,6 +184,7 @@ const totalCards = cards.length;
         </button>
         <button type="button" class="btn" id="sw-reset">Neu starten</button>
         <button type="button" class="btn" id="sw-reset-other">Noch mal mit anderen Karten</button>
+        <button type="button" class="btn" id="sw-change-setup">Themen &amp; Anzahl ändern</button>
       </div>
 
       <p class="small muted sw-keys">Tasten: Z = Zustimmen, A = Ablehnen, U = Unsicher, S = Überspringen, Pfeil links/rechts = zurück/weiter.</p>
@@ -224,6 +225,7 @@ const totalCards = cards.length;
     let requestedCount = 10; // how many cards the user asked for
     let allCards = []; // the filtered set we're playing with
     let answeredCardIds = new Set();
+    let animating = false;
 
     // Ein gemeinsamer Schlüssel: Antworten werden pro Karte gespeichert und
     // bleiben unabhängig von Themenauswahl und Kartenanzahl erhalten.
@@ -342,6 +344,8 @@ const totalCards = cards.length;
       revealed = !!answers[c.id]?.answer;
       revealEl.hidden = !revealed;
       nextBtn.hidden = !revealed;
+      const nextLabel = $('sw-next-label');
+      if (nextLabel) nextLabel.textContent = (idx >= allCards.length - 1) ? 'Zur Auswertung' : 'Nächste Karte';
       ['sw-yes', 'sw-no', 'sw-unsure', 'sw-skip'].forEach(id => { $(id).disabled = revealed; });
       backBtn.disabled = idx === 0;
       renderReveal(c, answers[c.id]?.answer);
@@ -368,8 +372,9 @@ const totalCards = cards.length;
       revealed = true;
       revealEl.hidden = false;
       nextBtn.hidden = false;
+      const nextLabel = $('sw-next-label');
+      if (nextLabel) nextLabel.textContent = (idx >= allCards.length - 1) ? 'Zur Auswertung' : 'Nächste Karte';
       ['sw-yes', 'sw-no', 'sw-unsure', 'sw-skip'].forEach(id => { $(id).disabled = true; });
-      document.querySelectorAll('.sw-inline-src').forEach(el => { el.hidden = false; });
       renderReveal(c, val);
       updateProgress();
       showSummary();
@@ -381,6 +386,7 @@ const totalCards = cards.length;
     }
 
     function nextCard(){
+      if (animating) return;
       if (idx < allCards.length - 1) {
         idx++;
         save();
@@ -564,6 +570,7 @@ const totalCards = cards.length;
     // === UI Helpers ===
 
     function animateOut(direction){
+      animating = true;
       cardEl.classList.remove('sw-anim-out-left','sw-anim-out-right','sw-anim-in');
       cardEl.classList.add(direction === 'right' ? 'sw-anim-out-right' : 'sw-anim-out-left');
       setTimeout(() => {
@@ -573,6 +580,7 @@ const totalCards = cards.length;
         cardEl.style.opacity = '';
         cardEl.classList.add('sw-anim-in');
         renderCard();
+        animating = false;
         cardEl.focus({preventScroll:true});
         scrollToTop(gameScreen);
         setTimeout(() => cardEl.classList.remove('sw-anim-in'), 220);
@@ -587,9 +595,9 @@ const totalCards = cards.length;
     $('sw-skip').addEventListener('click', () => answer('skip'));
     nextBtn.addEventListener('click', nextCard);
     backBtn.addEventListener('click', () => {
+      if (animating) return;
       if (idx > 0) {
         idx--;
-        revealed = false;
         renderCard();
         cardEl.focus({preventScroll:true});
       }
@@ -606,6 +614,12 @@ const totalCards = cards.length;
       const current = new Set(allCards.map(c => c.id));
       filterAndStart(current);
       cardEl.focus({preventScroll:true});
+    });
+    $('sw-change-setup')?.addEventListener('click', () => {
+      gameScreen.style.display = 'none';
+      summaryEl.style.display = 'none';
+      startScreen.style.display = 'block';
+      scrollToTop(startScreen);
     });
 
     // === Drag/Swipe (Maus, Touch, Stift) ===
@@ -626,7 +640,7 @@ const totalCards = cards.length;
       cardEl.style.transition = '';
       drag = { x: e.clientX, y: e.clientY, dx: 0, active: false, pointerId: e.pointerId };
       try { cardEl.setPointerCapture(e.pointerId); } catch {}
-      e.preventDefault();
+      if (e.pointerType === 'mouse') e.preventDefault();
     }
 
     function onPointerMove(e){
@@ -641,13 +655,11 @@ const totalCards = cards.length;
       }
       drag.dx = dx;
       const rot = Math.max(-10, Math.min(10, dx / 18));
-      cardEl.style.transform = 'translateX(' + dx + 'px) rotate(' + rot + 'deg)';
+      const clampedDx = Math.max(-200, Math.min(200, dx));
+      cardEl.style.transform = 'translateX(' + clampedDx + 'px) rotate(' + rot + 'deg)';
       cardEl.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 600));
       cardEl.classList.toggle('sw-hint-yes', dx > 40);
       cardEl.classList.toggle('sw-hint-no', dx < -40);
-      // Clamp transform to prevent extreme jumps
-      const clampedDx = Math.max(-200, Math.min(200, dx));
-      cardEl.style.transform = 'translateX(' + clampedDx + 'px) rotate(' + rot + 'deg)';
     }
 
     function onPointerUp(e){
@@ -674,6 +686,7 @@ const totalCards = cards.length;
     window.addEventListener('pointercancel', onPointerCancel);
 
     document.addEventListener('keydown', (e) => {
+      if (gameScreen.style.display === 'none') return;
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
