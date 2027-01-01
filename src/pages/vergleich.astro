@@ -173,7 +173,7 @@ const payload = parties.map((p) => {
             <h2 class="compare-step-title" id="compare-step-3">Vergleich</h2>
             <p class="compare-step-desc small muted">Pro Thema ein Block, pro Partei eine Spalte. Leere Einordnungen entfallen.</p>
           </div>
-          <span class="badge compare-step-meta" id="compare-summary">: </span>
+          <span class="badge compare-step-meta" id="compare-summary">0 Themen · 0 Parteien</span>
         </div>
         <div class="compare-mobile-nav" id="compare-mobile-nav" hidden>
           <button type="button" class="compare-mobile-prev" id="compare-mobile-prev" aria-label="Vorheriges Thema">&#8592;</button>
@@ -329,7 +329,7 @@ const payload = parties.map((p) => {
 
       const optional = (label, fn) => {
         const cells = cols.map((p) => fn(get(p)));
-        if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">: </span>') });
+        if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">keine Angabe</span>') });
       };
       optional('Machbarkeit', (t) => machbarkeitHtml(t.machbarkeit));
       optional('Kritik', (t) => assessmentHtml(t.kritik));
@@ -404,14 +404,14 @@ const payload = parties.map((p) => {
         results.innerHTML = '';
         empty.hidden = false;
         empty.innerHTML = '<p><strong>Wähle mindestens 2 Parteien aus.</strong></p><p class="small muted">Dann erscheint hier der Vergleich, pro Thema ein eigener Block.</p>';
-        summary.textContent = ': ';
+        summary.textContent = `${selectedTopics.length} ${selectedTopics.length === 1 ? 'Thema' : 'Themen'} · ${cols.length} ${cols.length === 1 ? 'Partei' : 'Parteien'}`;
         return;
       }
       if (!selectedTopics.length) {
         results.innerHTML = '';
         empty.hidden = false;
         empty.innerHTML = '<p><strong>Wähle mindestens ein Thema aus.</strong></p><p class="small muted">Mehrfachauswahl ist möglich, bis zu 5 Themen.</p>';
-        summary.textContent = ': ';
+        summary.textContent = `${selectedTopics.length} ${selectedTopics.length === 1 ? 'Thema' : 'Themen'} · ${cols.length} ${cols.length === 1 ? 'Partei' : 'Parteien'}`;
         return;
       }
       empty.hidden = true;

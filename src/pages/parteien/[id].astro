@@ -19,7 +19,7 @@ export function getStaticPaths() {
 
 const { party: p } = Astro.props;
 const btwKeyMap = {"cdu-csu":["CDU/CSU"],"spd":["SPD"],"gruene":["Grüne"],"fdp":["FDP"],"linke":["Die Linke"],"afd":["AfD"],"bsw":["BSW"],"freie-waehler":["Freie Wähler"],"volt":["Volt"],"tierschutzpartei":["Tierschutzpartei"],"die-partei":["Die PARTEI"],"oedp":["ÖDP"],"piraten":["Piraten"],"die-heimat":["Die Heimat"],"dkp":["DKP"],"ssw":["SSW"]};
-const noData = ": ";
+const noData = "keine Angabe";
 function btwFor(id) {
   if (id === "cdu-csu") {
     const v = btw.national?.["CDU/CSU"];
@@ -479,7 +479,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                       <td>{row.state}</td>
                       <td>{row.date ? new Date(row.date + "T00:00:00").toLocaleDateString("de-DE") : 'keine Angabe'}</td>
                       <td>{typeof row.share === "number" ? (row.share.toFixed(1).replace(".", ",") + " %" + (typeof row.seats === "number" ? " (" + row.seats + " Sitze)" : "")) : (row.hasResult ? "nicht angetreten / unter 1 % / nicht ausgewiesen" : "Noch keine Daten")}</td>
-                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">: </span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
+                      <td>{row.url ? <a class="inline" href={row.url} target="_blank" rel="noopener noreferrer">{row.sourceLabel || "Quelle"}</a> : <span class="muted">keine Angabe</span>}{row.sourceDate ? <span class="small muted"> ({row.sourceDate})</span> : ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -507,7 +507,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         <strong>{g.body || 'Gremium'}</strong>
                         <span class="badge">{g.level || 'Ebene offen'}</span>
                       </div>
-                      <p class="small" style="margin:4px 0 0 0;">{[g.role, (g.periodStart || 'Beginn offen') + ': ' + (g.periodEnd || 'heute')].filter(Boolean).join(' · ')}</p>
+                      <p class="small" style="margin:4px 0 0 0;">{[g.role, (g.periodStart || 'Beginn offen') + ' bis ' + (g.periodEnd || 'heute')].filter(Boolean).join(' · ')}</p>
                       <p class="small muted" style="margin:4px 0 0 0;">
                         Quelle: {g.source?.url ? <a class="inline" href={g.source.url} target="_blank" rel="noopener noreferrer">{g.source.label || 'Quelle'}</a> : <span class="muted">Noch keine Daten</span>}
                         {g.source?.date ? <span> ({g.source.date})</span> : ''}
