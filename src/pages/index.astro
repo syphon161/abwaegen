@@ -4,11 +4,11 @@ import Icon from "../components/Icon.astro";
 import PartyLogo from "../components/PartyLogo.astro";
 import report from "../data/neutrality-report.json";
 import briefIndex from "../../data/brief/index.json";
-import deMap from "../data/germany-map.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import parties from "../data/parties.json";
-import argumentsData from "../data/arguments.json";
-import { topEntries } from "../lib/brief-core.mjs";
+import argumentThemen from "../data/argument-themen.json";
+import { selectBriefEntries, composeBriefSummary, composeBriefKeyPoints } from "../lib/brief-view.mjs";
+import { berlinToday } from "../lib/brief-core.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -16,70 +16,25 @@ const fmtDate = (d) => { if (!d) return "keine Angabe"; try { return new Date(d 
 const catLabel = (c) => ({ gesetz: "Gesetz", abstimmung: "Abstimmung", regierung: "Regierung", debatte: "Debatte", "kleine-anfrage": "Anfragen", termine: "Termin" }[c] || "Meldung");
 const hostOf = (url) => { try { return new URL(String(url)).hostname.replace(/^www\./, ""); } catch { return ""; } };
 
-// --- Daily Brief: die drei wichtigsten Meldungen des letzten Tages ---
 const briefDays = (briefIndex.days || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const latestDay = briefDays[0] || null;
 const readDay = (date) => {
   try { return JSON.parse(fs.readFileSync(path.resolve(`data/brief/${date}.json`), "utf8")); } catch { return null; }
 };
 const latestDayData = latestDay ? readDay(latestDay.date) : null;
-// Fallbackkette: vollständige Tageseinträge, dann die Top-Liste der
-// Tageszusammenfassung, dann das einzelne Top-Objekt aus Tagesdatei/Index.
-// Der Index trägt keine Zusammenfassungen mehr; diese liegen in der Tagesdatei.
-const fallbackTops = []
-  .concat(Array.isArray(latestDayData?.summary?.top) ? latestDayData.summary.top : [])
-  .concat(latestDayData?.top ? [latestDayData.top] : [])
-  .concat(latestDay?.top ? [latestDay.top] : []);
-const topItems = (latestDayData?.items?.length
-  ? topEntries(latestDayData.items, 5)
-  : fallbackTops.slice(0, 5)
-).map((it) => ({
-  id: it.id,
-  title: it.title,
-  category: catLabel(it.category || latestDayData?.items?.find((x) => x.id === it.id)?.category),
-  source: it.sources?.[0]?.label || it.source?.label || hostOf(it.sources?.[0]?.url || it.source?.url || it.url),
-})).slice(0, 5);
+const allItems = Array.isArray(latestDayData?.items) ? latestDayData.items : [];
+const selected = selectBriefEntries(allItems);
+const briefCount = selected.length;
+const aiSummary = composeBriefSummary(allItems, { daySummary: latestDayData?.summary, max: 5 });
+const keyPoints = composeBriefKeyPoints(allItems, { daySummary: latestDayData?.summary, max: 5 });
 
-// --- Mini-Vorschau Wahlen: nächste Landtagswahl je Bundesland ---
-const todayIso = new Date().toISOString().slice(0, 10);
+const todayIso = berlinToday();
 const daysUntil = (dateStr) => {
   if (!dateStr) return null;
   const t = new Date(dateStr + "T00:00:00Z").getTime();
   const n = new Date(todayIso + "T00:00:00Z").getTime();
   return Number.isNaN(t) ? null : Math.round((t - n) / 86400000);
 };
-const ltByState = Object.fromEntries(landtagswahlen.map((x) => [x.state, x]));
-// Neutrale Zeitkategorien als Theme-Variablen: folgen dem Designwechsel ohne Neuladen.
-const mapTone = {
-  soon: "var(--color-primary)",
-  mid: "color-mix(in srgb, var(--color-primary) 62%, var(--color-bg))",
-  later: "color-mix(in srgb, var(--color-primary) 32%, var(--color-bg))",
-  unknown: "color-mix(in srgb, var(--color-text-muted) 22%, var(--color-bg))",
-};
-const mapStates = deMap.states.map((s) => {
-  const l = ltByState[s.name] || {};
-  const nextDate = (l.nextDate && l.nextDate >= todayIso) ? l.nextDate : (l.date && l.date >= todayIso ? l.date : null);
-  const d = daysUntil(nextDate);
-  const bucket = d === null ? "unknown" : d <= 180 ? "soon" : d <= 540 ? "mid" : "later";
-  return { slug: s.slug, name: s.name, d: s.d, bucket, color: mapTone[bucket] };
-});
-const mapLegend = [
-  { key: "soon", label: "bald", color: mapTone.soon },
-  { key: "mid", label: "6 bis 18 Monate", color: mapTone.mid },
-  { key: "later", label: "später", color: mapTone.later },
-  { key: "unknown", label: "Termin offen", color: mapTone.unknown },
-];
-// Kleine Stadtstaaten sind in der vereinfachten Geometrie kaum zu erkennen.
-// Zusätzliche Punktmarken an ihren Zentroiden halten alle 16 Länder sichtbar.
-const mapStateGeo = Object.fromEntries(deMap.states.map((s) => [s.slug, s]));
-const mapCityMarkers = ["berlin", "hamburg", "bremen"].map((slug) => {
-  const geo = mapStateGeo[slug];
-  const state = mapStates.find((s) => s.slug === slug);
-  if (!geo || !state) return null;
-  return { slug, cx: geo.cx, cy: geo.cy, color: state.color };
-}).filter(Boolean);
-
-// Nächster fälliger Wahltermin aus dem Datensatz, mit amtlicher Quelle.
 const nextElection = landtagswahlen
   .map((x) => {
     const d = (x.nextDate && x.nextDate >= todayIso) ? x.nextDate : (x.date && x.date >= todayIso ? x.date : null);
@@ -89,386 +44,314 @@ const nextElection = landtagswahlen
   .sort((a, b) => a.date.localeCompare(b.date) || String(a.state).localeCompare(String(b.state), "de"))[0] || null;
 const nextElectionDays = nextElection ? daysUntil(nextElection.date) : null;
 
-// --- Parteien-Raster: alle echten Logos, alphabetisch nach Name ---
 const allParties = parties.slice().sort((a, b) => String(a.name || a.short || "").localeCompare(String(b.name || b.short || ""), "de"));
 
-// --- Mini-Vorschau Argumente: eine echte Frage aus dem Datensatz ---
-const sampleArgument = argumentsData.find((a) => !/^[^:]{2,30}:/.test(a.title)) || argumentsData[0];
+const sampleArgument = (argumentThemen.topics || [])[0] || null;
 const samplePro = sampleArgument?.pro?.length || 0;
 const sampleContra = sampleArgument?.contra?.length || 0;
 const sampleTotal = Math.max(1, samplePro + sampleContra);
 const proShare = Math.round((samplePro / sampleTotal) * 100);
 
 const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
-const pad2 = (n) => String(n).padStart(2, "0");
 ---
-<Base title="Abwägen: Politik verstehen, selbst entscheiden" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Quellen und Datum bei jeder Aussage, ohne Wahlempfehlung." active="">
-  <section class="lp-hero" aria-labelledby="home-title">
-    <div class="lp-hero-copy">
-      <p class="lp-eyebrow"><span class="lp-tick" aria-hidden="true"></span>Ohne Werbung, ohne Tracking, keine Wahlempfehlung</p>
-      <h1 class="lp-title" id="home-title">
-        <span>Politik verstehen.</span>
-        <span class="lp-title-accent">Selbst entscheiden.</span>
-      </h1>
-      <p class="lp-dek">Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Jede Aussage mit Quelle und Datum.</p>
-      <div class="lp-actions">
-        <a class="action-main lp-btn" href="/brief/">Heute im Brief lesen <Icon name="arrow-right" size={18} /></a>
-        <a class="lp-textlink" href="/wahlkompass/">Wahlkompass starten <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </div>
-      <p class="lp-calm-line">Unabhängige politische Orientierung ohne Werbung und Tracking</p>
-    </div>
 
-    <aside class="lp-brief" aria-labelledby="brief-title">
-      <div class="lp-brief-top">
-        <h2 class="lp-brief-title" id="brief-title">Aktueller Brief</h2>
-        <p class="lp-brief-date">
-          <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
-          {latestDay ? <span> · {latestDay.count} {latestDay.count === 1 ? "Meldung" : "Meldungen"}</span> : null}
-        </p>
+<Base title="Abwägen" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Quellen und Datum bei jeder Aussage, ohne Wahlempfehlung." active="">
+  <section class="home-brief" aria-labelledby="brief-title">
+    <header class="home-brief-head">
+      <h1 id="brief-title">Heute im Brief</h1>
+      <p class="home-brief-date">
+        <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
+        {latestDay ? <span> · {briefCount} {briefCount === 1 ? "Meldung" : "Meldungen"}</span> : null}
+      </p>
+    </header>
+
+    {latestDayData?.summary?.ai && aiSummary.length ? (
+      <div class="home-brief-summary" aria-label="KI-Zusammenfassung des Tages">
+        <p class="home-brief-summary-label">KI-Zusammenfassung</p>
+        <p>{aiSummary.map((s) => <span>{s} </span>)}</p>
+        <p class="home-brief-summary-note">Automatisch erzeugt von Workers AI, ausschließlich aus den Meldungen dieses Tages. Jede Zahl, jeder Name und jeder Begriff wurde gegen die Quellen geprüft.</p>
       </div>
-      {topItems.length ? (
-        <div class="lp-brief-sentences">
-          {topItems.map((it, i) => (
-            <div class="lp-brief-sentence">
-              <span class="lp-brief-sentence-text">{it.title}</span>
-              {it.source && <span class="lp-brief-sentence-src">· {it.source}</span>}
-            </div>
-          ))}
-        </div>
+    ) : null}
+
+    {keyPoints.length ? (
+      <ol class="home-brief-points" aria-label="Die wichtigsten Meldungen mit Quelle">
+        {keyPoints.map((point) => {
+          const entry = allItems.find((e) => e.id === point.id);
+          const source = entry?.sources?.[0];
+          const sourceLabel = source?.label || hostOf(source?.url) || "keine Angabe";
+          const sourceUrl = source?.url;
+          const category = entry?.category;
+          return (
+            <li class="home-brief-point">
+              <span class="home-brief-point-text">{point.text}</span>
+              <span class="home-brief-point-meta">
+                {category ? <span class="home-brief-point-cat">{catLabel(category)}</span> : null}
+                {sourceUrl ? (
+                  <a class="home-brief-point-source" href={sourceUrl} target="_blank" rel="noopener noreferrer">Quelle: {sourceLabel}</a>
+                ) : (
+                  <span>Quelle: {sourceLabel}</span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    ) : (
+      <p class="home-brief-empty">Keine Angabe: für heute liegt noch kein Brief vor.</p>
+    )}
+
+    <footer class="home-brief-foot">
+      <a class="lp-textlink" href="/brief/">Zum Brief <Icon name="arrow-right" size={15} class="lp-arrow" /></a>
+    </footer>
+  </section>
+
+  <section class="home-cards" aria-labelledby="cards-title">
+    <h2 id="cards-title" class="visually-hidden">Entdecken</h2>
+
+    <article class="home-card">
+      <header class="home-card-head">
+        <p class="home-card-kicker">Orientierung</p>
+        <h3 class="home-card-title">Wahlkompass</h3>
+      </header>
+      <p class="home-card-desc">Thesen beantworten, Parteipositionen vergleichen. Die Auswertung läuft lokal im Browser, ohne Tracking und ohne Wahlempfehlung.</p>
+      <footer class="home-card-foot">
+        <a class="home-card-cta" href="/wahlkompass/">Wahlkompass starten <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
+      </footer>
+    </article>
+
+    <article class="home-card">
+      <header class="home-card-head">
+        <p class="home-card-kicker">Termine</p>
+        <h3 class="home-card-title">Nächste Wahl</h3>
+      </header>
+      {nextElection ? (
+        <>
+          <p class="home-card-next"><strong>{nextElection.state}</strong> · <time datetime={nextElection.date}>{fmtDate(nextElection.date)}</time>{nextElectionDays !== null ? <span> in {nextElectionDays} Tagen</span> : null}</p>
+          {nextElection.sourceUrl ? (
+            <p class="home-card-next-src">Quelle: <a href={nextElection.sourceUrl} target="_blank" rel="noopener noreferrer">{nextElection.sourceLabel || "amtliche Quelle"}</a></p>
+          ) : null}
+        </>
       ) : (
-        <p class="lp-brief-empty">Keine Angabe: für heute liegt noch kein Brief vor.</p>
+        <p class="home-card-next">keine Angabe</p>
       )}
-      <div class="lp-brief-foot">
-        <p class="lp-brief-note">Kurz eingeordnet, mit Quelle je Meldung.</p>
-        <a class="lp-textlink" href="/brief/">Zum Brief <Icon name="arrow-right" size={15} class="lp-arrow" /></a>
-      </div>
-    </aside>
-  </section>
+      <footer class="home-card-foot">
+        <a class="home-card-cta" href="/wahlen/">Alle Wahlen ansehen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
+      </footer>
+    </article>
 
-  <section class="lp-discover" aria-labelledby="entdecken-title">
-    <div class="lp-section-head">
-      <div>
-        <h2 class="lp-section-title" id="entdecken-title">Entdecken</h2>
-        <p class="lp-section-lead">Termine, Parteien und Argumente im gleichen Raster, mit offenen Quellen.</p>
+    <article class="home-card">
+      <header class="home-card-head">
+        <p class="home-card-kicker">Vergleich</p>
+        <h3 class="home-card-title">Parteien</h3>
+      </header>
+      <p class="home-card-desc">{allParties.length} Parteien alphabetisch, Programme und Positionen mit Quellen.</p>
+      <div class="home-card-logos" role="list" aria-label={`Alle ${allParties.length} Parteien`}>
+        {allParties.map((p) => (
+          <a class="home-card-logo" href={'/parteien/' + p.id + '/'} aria-label={p.name}>
+            <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />
+          </a>
+        ))}
       </div>
-      <a class="lp-overview" href="/seitenuebersicht/">Seitenübersicht <Icon name="arrow-right" size={14} class="lp-arrow" /></a>
-    </div>
+      <footer class="home-card-foot">
+        <a class="home-card-cta" href="/parteien/">Parteien ansehen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
+      </footer>
+    </article>
 
-    <div class="lp-feature lp-feature-election">
-      <div class="lp-feature-copy">
-        <p class="lp-tag">Termine &amp; Ergebnisse</p>
-        <h3 class="lp-feature-title">Wahlen</h3>
-        <p>Landtagswahlen je Bundesland, dazu amtliche Ergebnisse und Quellen auf einen Blick.</p>
-        {nextElection ? (
-          <p class="lp-next">
-            <span class="lp-next-label">Nächster Termin im Datensatz</span>
-            <span class="lp-next-main"><b>{nextElection.state}</b> · <time datetime={nextElection.date}>{fmtDate(nextElection.date)}</time>{nextElectionDays !== null ? <span class="lp-next-days"> in {nextElectionDays} Tagen</span> : null}</span>
-            {nextElection.sourceUrl ? (
-              <span class="lp-next-src">Quelle: <a href={nextElection.sourceUrl} target="_blank" rel="noopener noreferrer">{nextElection.sourceLabel || "amtliche Quelle"}</a></span>
-            ) : null}
-          </p>
-        ) : (
-          <p class="lp-next"><span class="lp-next-label">Nächster Termin</span><span class="lp-next-main">keine Angabe</span></p>
-        )}
-        <a class="lp-textlink" href="/wahlen/">Zu den Wahlen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </div>
-      <div class="lp-map-panel">
-        <svg class="lp-map-svg" viewBox={deMap.viewBox} role="img" aria-label="Vorschau: Deutschlandkarte mit allen 16 Bundesländern, Farbe zeigt die Zeit bis zur nächsten Landtagswahl" preserveAspectRatio="xMidYMid meet" loading="lazy" fetchpriority="high">
-          {mapStates.map((s) => (
-            <path class="lp-map-state" d={s.d} style={`fill:${s.color}`}>
-              <title>{s.name}</title>
-            </path>
-          ))}
-          {mapCityMarkers.map((c) => (
-            <g aria-hidden="true">
-              <circle class="lp-map-city-ring" cx={c.cx} cy={c.cy} r="9"></circle>
-              <circle class="lp-map-city-dot" cx={c.cx} cy={c.cy} r="6" style={`fill:${c.color}`}></circle>
-            </g>
-          ))}
-        </svg>
-        <span class="lp-map-legend" aria-hidden="true">
-          {mapLegend.map((l) => <span class="lp-map-legend-item"><i class="lp-map-swatch" style={`background:${l.color}`}></i>{l.label}</span>)}
-        </span>
-      </div>
-    </div>
-
-    <div class="lp-duo">
-      <div class="lp-feature">
-        <p class="lp-tag">Vergleich &amp; Programme</p>
-        <h3 class="lp-feature-title">Parteien</h3>
-        <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
-<span class="lp-logo-grid" role="list" aria-label={`Alle ${allParties.length} Parteien im alphabetischen Logo-Raster`}>
-           {allParties.map((p) => (
-             <a class="lp-logo-cell" href={'/parteien/' + p.id + '/'} aria-label={p.name}>
-               <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />
-             </a>
-           ))}
-         </span>
-        <p class="lp-note">{allParties.length} Parteien, alphabetisch sortiert</p>
-        <a class="lp-textlink" href="/parteien/">Parteien ansehen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </div>
-
-      <div class="lp-feature">
-        <p class="lp-tag">Pro &amp; Contra</p>
-        <h3 class="lp-feature-title">Argumente</h3>
-        <p>Pro und Contra zu wichtigen Fragen, jeweils mit Belegen.</p>
-        {sampleArgument ? (
-          <div class="lp-arg">
-            <p class="lp-arg-q">{sampleArgument.title}</p>
-            <span class="lp-arg-track" aria-hidden="true">
-              <i class="lp-arg-pro" style={`width:${proShare}%`}></i>
-              <i class="lp-arg-contra" style={`width:${100 - proShare}%`}></i>
-            </span>
-            <span class="lp-arg-counts"><span>Pro {samplePro}</span><span>Contra {sampleContra}</span></span>
-            <p class="lp-note">Beispielfrage aus dem Datensatz</p>
+    <article class="home-card">
+      <header class="home-card-head">
+        <p class="home-card-kicker">Pro und Contra</p>
+        <h3 class="home-card-title">Argumente</h3>
+      </header>
+      {sampleArgument ? (
+        <>
+          <p class="home-card-arg-q">{sampleArgument.question}</p>
+          <div class="home-card-arg-track" aria-hidden="true">
+            <span class="home-card-arg-pro" style={`width:${proShare}%`}></span>
+            <span class="home-card-arg-contra" style={`width:${100 - proShare}%`}></span>
           </div>
-        ) : (
-          <p class="lp-note">Keine Angabe</p>
-        )}
-        <a class="lp-textlink" href="/argumente/">Argumente lesen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </div>
-    </div>
-
-      </section>
-
-  <section class="lp-neutral" aria-labelledby="neutralitaet-title">
-    <div class="lp-neutral-copy">
-      <p class="lp-tag">Neutralität</p>
-      <h2 class="lp-neutral-title" id="neutralitaet-title">Neutralität, die man prüfen kann.</h2>
-      <p>Abwägen zeigt offen, wie Quellen ausgewählt werden, wo Lücken sind und was korrigiert wurde. Ohne Werbung, ohne Tracking, keine Wahlempfehlung.</p>
-      <a class="lp-textlink" href="/neutralitaet/">Zum Prüfstand <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-    </div>
-    <div>
-      <dl class="lp-metrics">
-        <div class="lp-metric">
-          <dt>Verlinkte Quellen</dt>
-          <dd><b class="metric-value" data-count={metric(report.linkedSources, null)}>{metric(report.linkedSources)}</b><span class="lp-metric-sub">{typeof report.linkedSourcesTotal === "number" ? `von ${report.linkedSourcesTotal} geprüften URLs` : "keine Angabe"}</span></dd>
-        </div>
-        <div class="lp-metric">
-          <dt>Verlinkte Parteiprogramme</dt>
-          <dd><b class="metric-value" data-count={metric(report.linkedProgrammes, null)}>{metric(report.linkedProgrammes)}</b><span class="lp-metric-sub">{typeof report.linkedProgrammesTotal === "number" ? `von ${report.linkedProgrammesTotal} Parteien` : "keine Angabe"}</span></dd>
-        </div>
-        <div class="lp-metric">
-          <dt>Bundesländer mit Wahlergebnis</dt>
-          <dd><b class="metric-value" data-count={typeof report.statesWithResult === "number" && typeof report.statesTotal === "number" ? report.statesWithResult : null} data-count2={typeof report.statesTotal === "number" ? report.statesTotal : null} data-sep=" von ">{metric(report.statesWithResult)} von {metric(report.statesTotal)}</b><span class="lp-metric-sub">letzte Landtagswahl im Datensatz</span></dd>
-        </div>
-        <div class="lp-metric">
-          <dt>Externe Verbindungen beim Laden</dt>
-          <dd><b class="metric-value" data-count={metric(report.externalConnections, null)}>{metric(report.externalConnections)}</b><span class="lp-metric-sub">kein Tracking, keine Fremd-Requests</span></dd>
-        </div>
-      </dl>
-      <p class="lp-data-note">Datenstand: <time datetime={report.generatedAt}>{fmtDate(report.generatedAt)}</time>. Zahlen werden beim Build aus den Projektdaten berechnet.</p>
-    </div>
+          <p class="home-card-arg-counts"><span>Pro {samplePro}</span><span>Contra {sampleContra}</span></p>
+        </>
+      ) : (
+        <p class="home-card-desc">keine Angabe</p>
+      )}
+      <footer class="home-card-foot">
+        <a class="home-card-cta" href="/argumente/">Argumente lesen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
+      </footer>
+    </article>
   </section>
 
-  <section class="lp-faq" aria-labelledby="faq-title">
-    <div class="lp-faq-head">
-      <p class="lp-tag">FAQ</p>
-      <h2 class="lp-section-title" id="faq-title">Kurz erklärt</h2>
-      <p class="lp-section-lead">Wer dahintersteht, woher die Daten kommen und wie Fehler gemeldet werden.</p>
-    </div>
-    <div class="lp-faq-list">
-      <details class="lp-faq-item" open>
-        <summary><span>Wer steckt dahinter?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>Abwägen ist ein unabhängiges, öffentliches Informationsprojekt. Ziel ist nachvollziehbare politische Orientierung mit offenen Quellen. Details zum Impressum und zum Projekt stehen im <a href="/impressum/">Impressum</a> und auf <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div>
+  <section class="home-neutral" aria-labelledby="neutral-title">
+    <header class="home-neutral-head">
+      <p class="home-neutral-kicker">Neutralität</p>
+      <h2 id="neutral-title">Neutralität, die man prüfen kann.</h2>
+    </header>
+    <dl class="home-neutral-metrics">
+      <div class="home-neutral-metric">
+        <dt>Verlinkte Quellen</dt>
+        <dd>
+          <a class="home-neutral-value metric-value metric-value-link" href="/quellen/" data-count={metric(report.linkedSources, null)}>{metric(report.linkedSources)}</a>
+          <span class="home-neutral-sub">{typeof report.linkedSourcesTotal === "number" ? `von ${report.linkedSourcesTotal} geprüften URLs` : "keine Angabe"}</span>
+          {typeof report.linkedSourcesTotal === "number" && typeof report.linkedSources === "number" && report.linkedSourcesTotal > report.linkedSources ? (
+            <a class="home-neutral-sub home-neutral-sub-link" href="/quellen/#nicht-verlinkt">{report.linkedSourcesTotal - report.linkedSources} nicht verlinkbar (Liste)</a>
+          ) : null}
+        </dd>
+      </div>
+      <div class="home-neutral-metric">
+        <dt>Verlinkte Parteiprogramme</dt>
+        <dd><a class="home-neutral-value metric-value metric-value-link" href="/parteien/" data-count={metric(report.linkedProgrammes, null)}>{metric(report.linkedProgrammes)}</a><span class="home-neutral-sub">{typeof report.linkedProgrammesTotal === "number" ? `von ${report.linkedProgrammesTotal} Parteien` : "keine Angabe"}</span></dd>
+      </div>
+      <div class="home-neutral-metric">
+        <dt>Bundesländer mit Wahlergebnis</dt>
+        <dd><a class="home-neutral-value metric-value metric-value-link" href="/wahlen/" data-count={typeof report.statesWithResult === "number" && typeof report.statesTotal === "number" ? report.statesWithResult : null} data-count2={typeof report.statesTotal === "number" ? report.statesTotal : null} data-sep=" von ">{metric(report.statesWithResult)} von {metric(report.statesTotal)}</a><span class="home-neutral-sub">letzte Landtagswahl im Datensatz</span></dd>
+      </div>
+      <div class="home-neutral-metric">
+        <dt>Externe Verbindungen beim Laden</dt>
+        <dd><a class="home-neutral-value metric-value metric-value-link" href="/datenschutz/" data-count={metric(report.externalConnections, null)}>{metric(report.externalConnections)}</a><span class="home-neutral-sub">kein Tracking, keine Fremd-Requests</span></dd>
+      </div>
+    </dl>
+    <p class="home-neutral-note">Datenstand: <time datetime={report.generatedAt}>{fmtDate(report.generatedAt)}</time>. Zahlen werden beim Build aus den Projektdaten berechnet.</p>
+    <a class="lp-textlink" href="/neutralitaet/">Zum Prüfstand <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
+  </section>
+
+  <section class="home-faq" aria-labelledby="faq-title">
+    <header class="home-faq-head">
+      <p class="home-faq-kicker">FAQ</p>
+      <h2 id="faq-title">Kurz erklärt</h2>
+    </header>
+    <div class="home-faq-list">
+      <details class="home-faq-item" open>
+        <summary><span>Wer steckt dahinter?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>Abwägen ist ein unabhängiges, öffentliches Informationsprojekt. Ziel ist nachvollziehbare politische Orientierung mit offenen Quellen. Details stehen im <a href="/impressum/">Impressum</a> und auf <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div>
       </details>
-      <details class="lp-faq-item">
-        <summary><span>Wie finanziert sich das?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>Abwägen ist werbefrei und trackingfrei. Es wird als privates, öffentlich zugängliches Informationsprojekt betrieben. Es gibt keine Werbeeinnahmen, keine Spendenwerbung und keine Parteifinanzierung. Hinweise stehen im <a href="/impressum/">Impressum</a> und im Repository.</p></div>
+      <details class="home-faq-item">
+        <summary><span>Wie finanziert sich das?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>Abwägen ist werbefrei und trackingfrei. Es wird als privates, öffentlich zugängliches Informationsprojekt betrieben. Es gibt keine Werbeeinnahmen, keine Spendenwerbung und keine Parteifinanzierung. Hinweise stehen im <a href="/impressum/">Impressum</a> und im Repository.</p></div>
       </details>
-      <details class="lp-faq-item">
-        <summary><span>Woher kommen die Daten?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>Die Daten stammen aus offiziellen Quellen und offenen Schnittstellen, zum Beispiel vom Deutschen Bundestag, der Bundeswahlleiterin und abgeordnetenwatch.de. Jede inhaltliche Aussage wird mit Quelle und Datum versehen. Die verwendeten Quellen stehen in der <a href="/quellen/">Quellenübersicht</a>.</p></div>
+      <details class="home-faq-item">
+        <summary><span>Woher kommen die Daten?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>Die Daten stammen aus offiziellen Quellen und offenen Schnittstellen, zum Beispiel vom Deutschen Bundestag, der Bundeswahlleiterin und abgeordnetenwatch.de. Jede inhaltliche Aussage wird mit Quelle und Datum versehen. Die verwendeten Quellen stehen in der <a href="/quellen/">Quellenübersicht</a>.</p></div>
       </details>
-      <details class="lp-faq-item">
-        <summary><span>Wie oft wird aktualisiert?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>Inhalte werden laufend aktualisiert: Daily Brief und Wahltermine täglich, namentliche Abstimmungen wöchentlich. Der aktuelle Datenstand steht auf der Startseite.</p></div>
+      <details class="home-faq-item">
+        <summary><span>Wie oft wird aktualisiert?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>Inhalte werden laufend aktualisiert: Daily Brief und Wahltermine täglich, namentliche Abstimmungen wöchentlich. Der aktuelle Datenstand steht auf der Startseite.</p></div>
       </details>
-      <details class="lp-faq-item">
-        <summary><span>Wie wird KI genutzt?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>KI wird nur für Textentwürfe eingesetzt: beim Daily Brief und bei Programmzusammenfassungen. Diese Texte sind als „KI-Entwurf“ gekennzeichnet. Wahlkompass, Swiper, Aussagen und Versprechen-Tracker arbeiten regelbasiert ohne KI-Bewertung. Details stehen auf der Seite <a href="/ki-transparenz/">KI-Transparenz</a>.</p></div>
+      <details class="home-faq-item">
+        <summary><span>Wie wird KI genutzt?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>KI wird nur für Textentwürfe eingesetzt: beim Daily Brief und bei Programmzusammenfassungen. Diese Texte sind als KI-Entwurf gekennzeichnet. Wahlkompass, Aussagen und Versprechen-Tracker arbeiten regelbasiert ohne KI-Bewertung. Details stehen auf der Seite <a href="/ki-transparenz/">KI-Transparenz</a>.</p></div>
       </details>
-      <details class="lp-faq-item">
-        <summary><span>Gibt es eine Wahlempfehlung?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>Nein. Abwägen gibt keine Wahlempfehlung. Der Wahlkompass vergleicht nur deine Antworten mit dokumentierten Parteipositionen; die Auswertung erfolgt lokal im Browser.</p></div>
+      <details class="home-faq-item">
+        <summary><span>Gibt es eine Wahlempfehlung?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>Nein. Abwägen gibt keine Wahlempfehlung. Der Wahlkompass vergleicht nur Ihre Antworten mit dokumentierten Parteipositionen; die Auswertung erfolgt lokal im Browser.</p></div>
       </details>
-      <details class="lp-faq-item">
-        <summary><span>Wie melde ich Fehler?</span><span class="lp-faq-icon" aria-hidden="true"></span></summary>
-        <div class="lp-faq-a"><p>Am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> mit Seitenlink, kurzer Beschreibung und wenn möglich einer besseren Primärquelle. Dokumentierte Korrekturen stehen auf der Seite <a href="/korrekturen/">Korrekturen</a>.</p></div>
+      <details class="home-faq-item">
+        <summary><span>Wie melde ich Fehler?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <div class="home-faq-a"><p>Am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> mit Seitenlink, kurzer Beschreibung und wenn möglich einer besseren Primärquelle. Dokumentierte Korrekturen stehen auf der Seite <a href="/korrekturen/">Korrekturen</a>.</p></div>
       </details>
     </div>
   </section>
 </Base>
 
 <style>
-  /* Landing Page: ruhige redaktionelle Titelseite.
-     Struktur statt Kartenstapel, Haarlinien statt Schattenflächen.
-     Alle Farben stammen aus den Theme-Tokens. */
+  .home-brief{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--color-border)}
+  .home-brief-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--color-text)}
+  .home-brief-head h1{margin:0;font-family:var(--font-serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+  .home-brief-date{margin:0;font-size:var(--font-size-2);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+  .home-brief-date time{color:var(--color-text);font-weight:700}
+  .home-brief-summary{margin-bottom:22px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
+  .home-brief-summary-label{margin:0 0 10px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
+  .home-brief-summary p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text)}
+  .home-brief-summary-note{margin:12px 0 0 !important;font-size:var(--font-size-2);color:var(--color-text-muted);line-height:1.5}
+  .home-brief-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .home-brief-point{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);transition:border-color var(--transition-fast),box-shadow var(--transition-fast)}
+  .home-brief-point:hover{border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));box-shadow:var(--shadow-sm)}
+  .home-brief-point-text{font-size:var(--font-size-3);line-height:1.6;color:var(--color-text)}
+  .home-brief-point-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:var(--font-size-2);color:var(--color-text-muted)}
+  .home-brief-point-cat{font-size:var(--font-size-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)}
+  .home-brief-point-source{color:var(--color-primary);font-weight:600;text-decoration:none;text-underline-offset:3px}
+  .home-brief-point-source:hover{text-decoration:underline}
+  .home-brief-empty{margin:0;padding:20px;color:var(--color-text-muted);text-align:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+  .home-brief-foot{margin-top:20px;text-align:center}
 
-  .lp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,72px);align-items:start;padding:clamp(36px,5vw,64px) 0 clamp(40px,4.5vw,56px);border-bottom:1px solid var(--color-border)}
-  .lp-hero-copy{min-width:0}
-  .lp-eyebrow{display:flex;align-items:center;gap:11px;margin:4px 0 22px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted)}
-  .lp-tick{display:inline-block;width:26px;height:2px;background:var(--color-accent);flex:none}
-  .lp-title{margin:0 0 20px;font-family:var(--font-serif);font-size:clamp(2.7rem,5.2vw,4.3rem);font-weight:600;line-height:1.04;letter-spacing:-.025em;color:var(--color-text)}
-  .lp-title span{display:block}
-  .lp-title-accent{color:var(--color-primary)}
-  .lp-dek{margin:0;max-width:52ch;font-size:clamp(1.02rem,1.3vw,1.15rem);line-height:1.7;color:var(--color-text-soft)}
-  .lp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
-  .lp-btn{padding:14px 24px;font-size:.92rem}
-  .lp-btn .icon{transition:transform .16s ease}
-  .lp-btn:hover .icon{transform:translateX(4px)}
-  .lp-textlink{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:.94rem;text-decoration:none}
+  .home-cards{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);align-items:stretch;padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--color-border)}
+  .home-cards .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .home-card{display:flex;flex-direction:column;height:100%;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:clamp(20px,2.5vw,28px);box-shadow:var(--shadow-sm);transition:border-color var(--transition-fast),box-shadow var(--transition-fast)}
+  .home-card:hover{border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));box-shadow:var(--shadow-md)}
+  .home-card-head{margin-bottom:14px}
+  .home-card-kicker{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
+  .home-card-title{margin:0;font-family:var(--font-serif);font-size:clamp(1.25rem,1.8vw,1.5rem);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+  .home-card-desc{margin:0;flex:1 1 auto;font-size:var(--font-size-3);line-height:1.65;color:var(--color-text-soft)}
+  .home-card-next{margin:0 0 6px;flex:1 1 auto;font-family:var(--font-serif);font-size:1.1rem;line-height:1.4;color:var(--color-text)}
+  .home-card-next time{font-variant-numeric:tabular-nums}
+  .home-card-next-src{margin:0;font-size:var(--font-size-2);color:var(--color-text-muted)}
+  .home-card-next-src a{color:var(--color-primary);text-underline-offset:3px}
+  .home-card-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px;flex:1 1 auto;align-content:start}
+  .home-card-logo{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:6px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);text-decoration:none;color:inherit}
+  .home-card-logo:focus-visible{outline:var(--focus-ring);outline-offset:2px}
+  .home-card-logo :global(.party-logo){width:100%;height:100%;min-width:0;max-width:100%;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .home-card-logo :global(.party-logo--pair){gap:3px}
+  .home-card-logo :global(.party-logo-img){max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .home-card-logo :global(.party-logo-text){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .home-card-arg-q{margin:0 0 12px !important;flex:1 1 auto;font-family:var(--font-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--color-text) !important}
+  .home-card-arg-track{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--color-border);margin-bottom:8px}
+  .home-card-arg-pro{display:block;height:100%;background:var(--color-primary)}
+  .home-card-arg-contra{display:block;height:100%;background:color-mix(in srgb,var(--color-primary) 20%,var(--color-bg-muted))}
+  .home-card-arg-counts{display:flex;justify-content:space-between;gap:10px;margin:0;font-size:var(--font-size-2);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+  .home-card-foot{margin-top:auto;padding-top:16px}
+  .home-card-cta{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:var(--font-size-3);text-decoration:none}
+  .home-card-cta:hover,.home-card-cta:focus-visible{text-decoration:underline;text-underline-offset:4px}
+  .lp-arrow{transition:transform var(--transition-base)}
+  .lp-textlink:hover .lp-arrow,.lp-textlink:focus-visible .lp-arrow,.home-card-cta:hover .lp-arrow,.home-card-cta:focus-visible .lp-arrow{transform:translateX(4px)}
+  .lp-textlink{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:var(--font-size-3);text-decoration:none}
   .lp-textlink:hover,.lp-textlink:focus-visible{text-decoration:underline;text-underline-offset:4px}
-  .lp-arrow{transition:transform .16s ease}
-  .lp-textlink:hover .lp-arrow,.lp-textlink:focus-visible .lp-arrow{transform:translateX(4px)}
-  .lp-calm-line{margin:20px 0;font-size:.95rem;color:var(--color-text-muted);line-height:1.6}
-.lp-brief-sentences{display:flex;flex-direction:column;gap:8px;margin:20px 0}
-.lp-brief-sentence{display:flex;align-items:center;gap:4px;font-size:.9rem;color:var(--color-text)}
-.lp-brief-sentence .lp-brief-sentence-src{color:var(--color-text-muted);font-size:.8rem}
 
-  /* Brief-Panel */
-  .lp-brief{min-width:0;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);box-shadow:var(--shadow-sm);padding:26px 28px 22px}
-  .lp-brief-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--color-text)}
-  .lp-brief-title{margin:0;font-family:var(--font-serif);font-size:1rem;font-weight:600;letter-spacing:-.01em}
-  .lp-brief-date{margin:0;font-size:.82rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
-  .lp-brief-date time{color:var(--color-text);font-weight:700}
-  .lp-stories{list-style:none;margin:0;padding:0}
-  .lp-stories li{margin:0}
-  .lp-story{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:13px;align-items:start;padding:16px 0;border-bottom:1px solid var(--color-border);color:inherit;text-decoration:none}
-  .lp-story-no{font-family:var(--font-serif);font-size:1rem;font-weight:700;line-height:1.5;color:var(--color-primary);font-variant-numeric:tabular-nums}
-  .lp-story-body{min-width:0;display:flex;flex-direction:column;gap:4px}
-  .lp-story-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.02rem,1.25vw,1.16rem);line-height:1.35;color:var(--color-text);transition:color .15s ease}
-  .lp-story-meta{display:flex;flex-wrap:wrap;align-items:baseline;color:var(--color-text-muted);font-size:.78rem;line-height:1.45}
-  .lp-story-cat{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.66rem}
-  .lp-story-src{font-size:.78rem}
-  .lp-story-src::before{content:"·";margin:0 7px;opacity:.6}
-  .lp-story-arrow{color:var(--color-text-muted);margin-top:5px;transition:transform .16s ease,color .16s ease}
-  .lp-story:hover .lp-story-title,.lp-story:focus-visible .lp-story-title{color:var(--color-primary)}
-  .lp-story:hover .lp-story-arrow,.lp-story:focus-visible .lp-story-arrow{transform:translateX(3px);color:var(--color-primary)}
-  .lp-brief-empty{margin:0;padding:16px 0;border-bottom:1px solid var(--color-border);color:var(--color-text-muted)}
-  .lp-brief-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-top:18px}
-  .lp-brief-note{margin:0;font-size:.82rem;color:var(--color-text-muted)}
+  .home-neutral{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--color-border)}
+  .home-neutral-head{margin-bottom:22px}
+  .home-neutral-kicker{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
+  .home-neutral-head h2{margin:0;font-family:var(--font-serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+  .home-neutral-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin:0}
+  .home-neutral-metric{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--color-border) 70%,transparent)}
+  .home-neutral-metric dt{margin:0 0 6px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
+  .home-neutral-metric dd{margin:0;display:flex;flex-direction:column;gap:4px}
+  .home-neutral-value{font-family:var(--font-serif);font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:600;line-height:1.1;color:var(--color-text);font-variant-numeric:tabular-nums;text-decoration:none}
+  .home-neutral-value:hover{color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
+  .home-neutral-sub{font-size:var(--font-size-2);line-height:1.5;color:var(--color-text-muted)}
+  .home-neutral-sub-link{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;width:fit-content}
+  .home-neutral-note{margin:18px 0 12px;font-size:var(--font-size-2);color:var(--color-text-muted)}
+  .home-neutral-note time{color:var(--color-text);font-weight:700}
 
-  /* Abschnittsköpfe */
-  .lp-discover{padding:clamp(40px,4.5vw,60px) 0 0}
-  .lp-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:8px}
-  .lp-section-title{margin:0;font-family:var(--font-serif);font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:600;line-height:1.08;letter-spacing:-.022em}
-  .lp-section-lead{margin:10px 0 0;max-width:52ch;color:var(--color-text-soft);font-size:1rem;line-height:1.65}
-  .lp-overview{display:inline-flex;align-items:center;gap:7px;color:var(--color-text-muted);font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding-bottom:4px}
-  .lp-overview:hover,.lp-overview:focus-visible{color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
-  .lp-overview:hover .lp-arrow{transform:translateX(3px)}
+  .home-faq{padding:clamp(28px,4vw,44px) 0}
+  .home-faq-head{margin-bottom:18px}
+  .home-faq-kicker{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
+  .home-faq-head h2{margin:0;font-family:var(--font-serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+  .home-faq-list{border-top:1px solid var(--color-border)}
+  .home-faq-item{border-bottom:1px solid var(--color-border)}
+  .home-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:14px 0;cursor:pointer;list-style:none;font-weight:600;font-size:var(--font-size-3);color:var(--color-text)}
+  .home-faq-item summary::-webkit-details-marker{display:none}
+  .home-faq-icon{position:relative;width:18px;height:18px;flex:none}
+  .home-faq-icon::before,.home-faq-icon::after{content:"";position:absolute;top:50%;left:50%;background:var(--color-text-muted);border-radius:2px;transition:transform var(--transition-base),background-color var(--transition-fast)}
+  .home-faq-icon::before{width:14px;height:2px;transform:translate(-50%,-50%)}
+  .home-faq-icon::after{width:2px;height:14px;transform:translate(-50%,-50%)}
+  .home-faq-item[open] .home-faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .home-faq-item summary:hover .home-faq-icon::before,.home-faq-item summary:hover .home-faq-icon::after{background:var(--color-primary)}
+  .home-faq-a{padding:0 0 18px;max-width:62ch}
+  .home-faq-a p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text-soft)}
+  .home-faq-a a{color:var(--color-primary);text-underline-offset:3px}
 
-  .lp-tag{margin:0 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--color-accent)}
-  .lp-feature-title{margin:0 0 10px;font-family:var(--font-serif);font-size:clamp(1.5rem,2vw,1.85rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
-  .lp-feature p{margin:0;color:var(--color-text-soft);font-size:.95rem;line-height:1.65;max-width:44ch}
-  .lp-feature .lp-textlink{margin-top:18px}
-  .lp-note{margin:12px 0 0 !important;font-size:.78rem !important;color:var(--color-text-muted) !important}
-
-  /* Wahlen: breite Zeile mit Karte rechts */
-  .lp-feature-election{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center;padding:30px 0 36px;border-bottom:1px solid var(--color-border)}
-  .lp-next{display:flex;flex-direction:column;gap:3px;margin:22px 0 0 !important;padding:16px 0;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
-  .lp-next-label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
-  .lp-next-main{font-family:var(--font-serif);font-size:1.2rem;color:var(--color-text)}
-  .lp-next-days{color:var(--color-text-muted);font-size:.95rem}
-  .lp-next-src{font-size:.8rem;color:var(--color-text-muted)}
-  .lp-next-src a{color:var(--color-text-soft);text-underline-offset:3px}
-  .lp-map-panel{background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);padding:20px 22px 14px}
-  .lp-map-svg{display:block;width:auto;height:clamp(230px,24vw,310px);max-width:100%;margin:0 auto}
-  .lp-map-state{stroke:color-mix(in srgb,var(--color-text) 14%,var(--color-surface));stroke-width:1.3;stroke-linejoin:round}
-  .lp-map-city-ring{fill:none;stroke:color-mix(in srgb,var(--color-text) 46%,transparent);stroke-width:1.2}
-  .lp-map-city-dot{stroke:var(--color-surface);stroke-width:2.2}
-  .lp-map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin-top:12px;color:var(--color-text-muted);font-size:.74rem;line-height:1.4}
-  .lp-map-legend-item{display:inline-flex;align-items:center;gap:6px;white-space:normal}
-  .lp-map-swatch{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
-
-  /* Parteien und Argumente: zwei ruhige Spalten */
-  .lp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4.5vw,68px);padding:34px 0 6px}
-.lp-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
-.lp-logo-cell{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:6px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);text-decoration:none;color:inherit}
-.lp-logo-cell:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
-.lp-logo-cell .party-logo{width:100%;height:100%;min-width:0;max-width:none;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center}
-.lp-logo-cell .party-logo--pair{gap:3px}
-.lp-logo-cell .party-logo-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-  .lp-arg{margin-top:20px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-md,8px)}
-  .lp-arg-q{margin:0 !important;font-family:var(--font-serif);font-size:1.08rem;font-weight:600;line-height:1.45;color:var(--color-text) !important;max-width:none !important}
-  .lp-arg-track{display:flex;height:8px;margin-top:14px;border-radius:999px;overflow:hidden;background:var(--color-border)}
-  .lp-arg-pro{display:block;height:100%;background:var(--color-primary)}
-  .lp-arg-contra{display:block;height:100%;background:color-mix(in srgb,var(--color-primary) 20%,var(--color-bg-muted))}
-  .lp-arg-counts{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--color-text-muted);font-size:.78rem;font-variant-numeric:tabular-nums}
-
-  /* Außerdem: nummerierter Index */
-  .lp-subhead{margin:44px 0 0;font-family:var(--font-serif);font-size:1.4rem;font-weight:600}
-  .lp-more{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(26px,3.5vw,48px);border-top:1px solid var(--color-border)}
-  .lp-more li{margin:0;border-bottom:1px solid var(--color-border);min-width:0}
-  .lp-more-row{display:grid;grid-template-columns:26px 20px minmax(0,1fr) 16px;gap:12px;align-items:start;min-height:88px;height:100%;padding:18px 0;color:inherit;text-decoration:none}
-  .lp-more-no{font-size:.72rem;font-weight:700;color:var(--color-text-muted);font-variant-numeric:tabular-nums;padding-top:4px}
-  .lp-more-icon{color:var(--color-primary);margin-top:2px}
-  .lp-more-text{min-width:0;display:flex;flex-direction:column;gap:3px}
-  .lp-more-name{font-weight:600;font-size:.98rem;line-height:1.3;color:var(--color-text);transition:color .15s ease}
-  .lp-more-desc{font-size:.83rem;line-height:1.5;color:var(--color-text-muted)}
-  .lp-more-arrow{color:var(--color-text-muted);margin-top:4px;transition:transform .16s ease,color .16s ease}
-  .lp-more-row:hover .lp-more-name,.lp-more-row:focus-visible .lp-more-name{color:var(--color-primary)}
-  .lp-more-row:hover .lp-more-arrow,.lp-more-row:focus-visible .lp-more-arrow{transform:translateX(3px);color:var(--color-primary)}
-
-  /* Neutralität: abgesetzte Fläche, Kennzahlen als Zeilen */
-  .lp-neutral{margin-top:clamp(48px,5vw,72px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,4.5vw,64px);align-items:start;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);padding:clamp(28px,3.5vw,44px)}
-  .lp-neutral-title{margin:0 0 16px;font-family:var(--font-serif);font-size:clamp(1.9rem,3vw,2.5rem);font-weight:600;line-height:1.12;letter-spacing:-.02em}
-  .lp-neutral-copy p{margin:0 0 22px;max-width:46ch;color:var(--color-text-soft);font-size:1rem;line-height:1.7}
-  .lp-metrics{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
-  .lp-metric{padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--color-border) 70%,transparent)}
-  .lp-metric:nth-child(1),.lp-metric:nth-child(2){padding-top:0}
-  .lp-metric dt{margin:0 0 8px;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--color-text-muted)}
-  .lp-metric dd{margin:0;display:flex;flex-direction:column;gap:4px}
-  .lp-metric .metric-value{font-family:var(--font-serif);font-size:clamp(1.7rem,2.4vw,2.2rem);font-weight:600;line-height:1.1;color:var(--color-text);font-variant-numeric:tabular-nums}
-  .lp-metric-sub{font-size:.78rem;line-height:1.5;color:var(--color-text-muted)}
-  .lp-data-note{margin:16px 0 0;font-size:.78rem;color:var(--color-text-muted)}
-
-  /* FAQ: Spaltenlayout, Fragen als Haarlinien */
-  .lp-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(30px,4.5vw,64px);padding:clamp(48px,5vw,72px) 0 10px;align-items:start}
-  .lp-faq-head{position:sticky;top:24px}
-  .lp-faq-list{border-top:1px solid var(--color-border)}
-  .lp-faq-item{border-bottom:1px solid var(--color-border)}
-  .lp-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:16px 0;cursor:pointer;list-style:none;font-weight:600;font-size:.98rem;color:var(--color-text)}
-  .lp-faq-item summary::-webkit-details-marker{display:none}
-  .lp-faq-item summary::after{content:none !important}
-  .lp-faq-icon{position:relative;width:18px;height:18px;flex:none}
-  .lp-faq-icon::before,.lp-faq-icon::after{content:"";position:absolute;top:50%;left:50%;background:var(--color-text-muted);border-radius:2px;transition:transform .18s ease,background-color .15s ease}
-  .lp-faq-icon::before{width:14px;height:2px;transform:translate(-50%,-50%)}
-  .lp-faq-icon::after{width:2px;height:14px;transform:translate(-50%,-50%)}
-  .lp-faq-item[open] .lp-faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
-  .lp-faq-item summary:hover .lp-faq-icon::before,.lp-faq-item summary:hover .lp-faq-icon::after{background:var(--color-primary)}
-  .lp-faq-a{padding:0 0 20px;max-width:62ch}
-  .lp-faq-a p{margin:0;font-size:.93rem;line-height:1.7;color:var(--color-text-soft)}
-  .lp-faq-a a{color:var(--color-primary);text-underline-offset:3px}
-
-  .lp-story-title,.lp-more-name,.lp-more-desc,.lp-arg-q,.lp-metric dt,.lp-next-main{overflow-wrap:break-word}
-
-  @media (max-width:1024px){
-    .lp-hero{grid-template-columns:1fr;gap:40px}
-    .lp-brief{max-width:680px}
-    .lp-more{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .lp-neutral,.lp-faq{grid-template-columns:1fr}
-    .lp-faq-head{position:static}
-  }
-  @media (max-width:900px){
-    .lp-feature-election{grid-template-columns:1fr;gap:26px}
-    .lp-map-panel{max-width:560px;width:100%}
-    .lp-duo{grid-template-columns:1fr;gap:38px}
-  }
+  @media (max-width:1100px){.home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:800px){.home-neutral-metrics{grid-template-columns:1fr}}
   @media (max-width:680px){
-    .lp-points{grid-template-columns:1fr;gap:10px}
-    .lp-more{grid-template-columns:1fr}
-    .lp-more-row{min-height:0}
-    .lp-metrics{grid-template-columns:1fr}
-    .lp-metric{padding:16px 0}
-    .lp-metric:nth-child(1),.lp-metric:nth-child(2){padding-top:16px}
-    .lp-metric:first-child{padding-top:0}
-    .lp-brief{padding:22px 20px 18px}
-    .lp-story{grid-template-columns:28px minmax(0,1fr) 16px;gap:11px;padding:14px 0}
-.lp-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-    .lp-map-svg{height:210px}
+    .home-cards{grid-template-columns:1fr}
+    .home-neutral-metrics{grid-template-columns:1fr}
+    .home-card-logos{grid-template-columns:repeat(5,minmax(0,1fr))}
+  }
+  @media (max-width:390px){
+    .home-brief-head{flex-direction:column;align-items:flex-start}
+    .home-cards{gap:16px}
+    .home-card{padding:20px}
+    .home-neutral-metrics{gap:12px}
+    .home-faq-item summary{min-height:48px;padding:12px 0}
   }
   @media (prefers-reduced-motion:reduce){
-    .lp-arrow,.lp-story-arrow,.lp-more-arrow,.lp-btn .icon,.lp-faq-icon::before,.lp-faq-icon::after{transition:none}
+    .lp-arrow,.home-faq-icon::before,.home-faq-icon::after{transition:none}
   }
 </style>
