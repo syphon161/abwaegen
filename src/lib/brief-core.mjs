@@ -1865,6 +1865,8 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   throw lastError;
 }
 
+const buildSummaryRepairPrompt = () => {};
+
 // Export all needed functions
 export {
   categoryDescription,
