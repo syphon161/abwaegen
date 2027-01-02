@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2027-01-02",
+  "sourceCoverage": 0.9823,
+  "sourceCoverageDetail": {
+    "totalItems": 339,
+    "sourcedItems": 333,
+    "brief": {
+      "total": 112,
+      "sourced": 112
+    },
+    "arguments": {
+      "total": 2,
+      "sourced": 2
+    },
+    "partyTopics": {
+      "total": 90,
+      "sourced": 84
+    },
+    "swiper": {
+      "total": 64,
+      "sourced": 64
+    },
+    "aussagen": {
+      "total": 5,
+      "sourced": 5
+    },
+    "versprechen": {
+      "total": 6,
+      "sourced": 6
+    },
+    "argumentThemen": {
+      "total": 60,
+      "sourced": 60
+    }
+  },
+  "partyCount": 15,
+  "programCount": 15,
+  "briefCount": 112,
+  "argumentCount": 1,
+  "claimCount": 2,
+  "swiperCount": 64,
+  "aussagenCount": 5,
+  "versprechenCount": 6,
+  "electionCount": 8,
+  "proContraBalance": 1,
+  "proCount": 1,
+  "contraCount": 1,
+  "topicCoverage": [
+    {
+      "topic": "wirtschaft",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "migration",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "klima",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "soziales",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "sicherheit",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    },
+    {
+      "topic": "wohnen",
+      "covered": 15,
+      "total": 15,
+      "missing": 0
+    }
+  ],
+  "briefSourceMix": {
+    "amtlich": 40,
+    "partei": 0,
+    "sonstige": 72
+  },
+  "briefFactionShare": {
+    "method": "Automatische Heuristik: gezählt wird, wenn Fraktions-/Parteiname in Titel, Zusammenfassung, Tags oder Quellen eines Brief-Eintrags vorkommt. Ein Eintrag kann mehrere Fraktionen enthalten. Einträge ohne Fraktionsbezug werden separat ausgewiesen.",
+    "totalBriefs": 112,
+    "noFactionRefCount": 92,
+    "noFactionRefShare": 0.8214,
+    "items": [
+      {
+        "id": "spd",
+        "label": "SPD",
+        "count": 4,
+        "share": 0.0357
+      },
+      {
+        "id": "cdu-csu",
+        "label": "CDU/CSU (Union)",
+        "count": 5,
+        "share": 0.0446
+      },
+      {
+        "id": "gruene",
+        "label": "Bündnis 90/Die Grünen",
+        "count": 2,
+        "share": 0.0179
+      },
+      {
+        "id": "fdp",
+        "label": "FDP",
+        "count": 0,
+        "share": 0
+      },
+      {
+        "id": "afd",
+        "label": "AfD",
+        "count": 8,
+        "share": 0.0714
+      },
+      {
+        "id": "linke",
+        "label": "Die Linke",
+        "count": 3,
+        "share": 0.0268
+      },
+      {
+        "id": "bsw",
+        "label": "BSW",
+        "count": 1,
+        "share": 0.0089
+      },
+      {
+        "id": "fraktionslos",
+        "label": "Fraktionslos / Sonstige",
+        "count": 0,
+        "share": 0
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "type": "party-topic",
+      "id": "cdu-csu/wirtschaft",
+      "field": "source",
+      "label": "Union / wirtschaft: Quelle verweist nur auf Startseite"
+    },
+    {
+      "type": "party-topic",
+      "id": "cdu-csu/migration",
+      "field": "source",
+      "label": "Union / migration: Quelle verweist nur auf Startseite"
+    },
+    {
+      "type": "party-topic",
+      "id": "cdu-csu/klima",
+      "field": "source",
+      "label": "Union / klima: Quelle verweist nur auf Startseite"
+    },
+    {
+      "type": "party-topic",
+      "id": "cdu-csu/soziales",
+      "field": "source",
+      "label": "Union / soziales: Quelle verweist nur auf Startseite"
+    },
+    {
+      "type": "party-topic",
+      "id": "cdu-csu/sicherheit",
+      "field": "source",
+      "label": "Union / sicherheit: Quelle verweist nur auf Startseite"
+    },
+    {
+      "type": "party-topic",
+      "id": "cdu-csu/wohnen",
+      "field": "source",
+      "label": "Union / wohnen: Quelle verweist nur auf Startseite"
+    }
+  ],
+  "gapCount": 6,
+  "correctionsCount": 0,
+  "linkedSources": 318,
+  "linkedSourcesTotal": 318,
+  "linkedProgrammes": 15,
+  "linkedProgrammesTotal": 15,
+  "statesWithResult": 16,
+  "statesTotal": 16,
+  "externalConnections": 0,
+  "status": "Quellenbasiert geprüft: 6 Lücke(n) sichtbar markiert"
+}

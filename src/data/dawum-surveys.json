@@ -1,0 +1,4333 @@
+{
+  "meta": {
+    "source": "DAWUM",
+    "sourceUrl": "https://api.dawum.de/",
+    "license": "ODbL-1.0",
+    "licenseName": "Open Data Commons Open Database License",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "retrieved": "2027-01-02T17:02:15.805Z",
+    "parliament": {
+      "id": "0",
+      "name": "Bundestag"
+    },
+    "parties": [
+      {
+        "id": "cdu-csu",
+        "name": "CDU/CSU",
+        "dawumId": "1"
+      },
+      {
+        "id": "spd",
+        "name": "SPD",
+        "dawumId": "2"
+      },
+      {
+        "id": "gruene",
+        "name": "Grüne",
+        "dawumId": "4"
+      },
+      {
+        "id": "afd",
+        "name": "AfD",
+        "dawumId": "7"
+      },
+      {
+        "id": "fdp",
+        "name": "FDP",
+        "dawumId": "3"
+      },
+      {
+        "id": "linke",
+        "name": "Linke",
+        "dawumId": "5"
+      },
+      {
+        "id": "bsw",
+        "name": "BSW",
+        "dawumId": "23"
+      }
+    ],
+    "window": {
+      "start": "2025-12-22",
+      "end": "2026-12-22"
+    },
+    "instituteCount": 10,
+    "surveyCount": 247
+  },
+  "institutes": [
+    {
+      "id": "2",
+      "name": "Forsa",
+      "newest": {
+        "date": "2026-12-22",
+        "periodStart": "2026-12-15",
+        "periodEnd": "2026-12-21",
+        "results": {
+          "cdu-csu": 20,
+          "spd": 15,
+          "fdp": 3,
+          "gruene": 16,
+          "linke": 10,
+          "afd": 28,
+          "sonstige": 8
+        },
+        "sum": 100,
+        "tasker": "RTL / n-tv",
+        "method": "Telefonisch",
+        "surveyedPersons": 2502
+      },
+      "average": {
+        "from": "2026-11-24",
+        "to": "2026-12-22",
+        "count": 5,
+        "results": {
+          "cdu-csu": 20.4,
+          "spd": 13.8,
+          "gruene": 16,
+          "afd": 27,
+          "fdp": 3.6,
+          "linke": 10.6
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2025-12-23",
+          "periodStart": "2025-12-16",
+          "periodEnd": "2025-12-19",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-13",
+          "periodStart": "2026-01-05",
+          "periodEnd": "2026-01-12",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-20",
+          "periodStart": "2026-01-13",
+          "periodEnd": "2026-01-19",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-27",
+          "periodStart": "2026-01-20",
+          "periodEnd": "2026-01-26",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-03",
+          "periodStart": "2026-01-27",
+          "periodEnd": "2026-02-02",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-10",
+          "periodStart": "2026-02-03",
+          "periodEnd": "2026-02-09",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-17",
+          "periodStart": "2026-02-10",
+          "periodEnd": "2026-02-16",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-24",
+          "periodStart": "2026-02-17",
+          "periodEnd": "2026-02-23",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-03",
+          "periodStart": "2026-02-24",
+          "periodEnd": "2026-03-02",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-10",
+          "periodStart": "2026-03-03",
+          "periodEnd": "2026-03-09",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-17",
+          "periodStart": "2026-03-10",
+          "periodEnd": "2026-03-16",
+          "results": {
+            "cdu-csu": 27,
+            "spd": 12,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 23,
+            "bsw": 3,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-24",
+          "periodStart": "2026-03-17",
+          "periodEnd": "2026-03-23",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 12,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-03-24",
+          "periodEnd": "2026-03-30",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 12,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-07",
+          "periodStart": "2026-03-31",
+          "periodEnd": "2026-04-02",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 12,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 26,
+            "sonstige": 11
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-14",
+          "periodStart": "2026-04-07",
+          "periodEnd": "2026-04-13",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-21",
+          "periodStart": "2026-04-14",
+          "periodEnd": "2026-04-20",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-28",
+          "periodStart": "2026-04-21",
+          "periodEnd": "2026-04-27",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-05",
+          "periodStart": "2026-04-28",
+          "periodEnd": "2026-05-04",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-12",
+          "periodStart": "2026-05-05",
+          "periodEnd": "2026-05-11",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-19",
+          "periodStart": "2026-05-12",
+          "periodEnd": "2026-05-18",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-26",
+          "periodStart": "2026-05-19",
+          "periodEnd": "2026-05-22",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-02",
+          "periodStart": "2026-05-26",
+          "periodEnd": "2026-06-01",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-09",
+          "periodStart": "2026-06-02",
+          "periodEnd": "2026-06-08",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 11,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-16",
+          "periodStart": "2026-06-09",
+          "periodEnd": "2026-06-15",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-23",
+          "periodStart": "2026-06-16",
+          "periodEnd": "2026-06-22",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-06-23",
+          "periodEnd": "2026-06-29",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-07",
+          "periodStart": "2026-06-30",
+          "periodEnd": "2026-07-06",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-14",
+          "periodStart": "2026-07-07",
+          "periodEnd": "2026-07-13",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-21",
+          "periodStart": "2026-07-14",
+          "periodEnd": "2026-07-20",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-28",
+          "periodStart": "2026-07-21",
+          "periodEnd": "2026-07-27",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 13,
+            "afd": 27,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-04",
+          "periodStart": "2026-07-28",
+          "periodEnd": "2026-08-03",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-11",
+          "periodStart": "2026-08-04",
+          "periodEnd": "2026-08-10",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-18",
+          "periodStart": "2026-08-11",
+          "periodEnd": "2026-08-17",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-25",
+          "periodStart": "2026-08-18",
+          "periodEnd": "2026-08-24",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-01",
+          "periodStart": "2026-08-25",
+          "periodEnd": "2026-08-31",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-08",
+          "periodStart": "2026-09-01",
+          "periodEnd": "2026-09-07",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-15",
+          "periodStart": "2026-09-08",
+          "periodEnd": "2026-09-14",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 18,
+            "linke": 12,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-22",
+          "periodStart": "2026-09-15",
+          "periodEnd": "2026-09-21",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 17,
+            "linke": 12,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-29",
+          "periodStart": "2026-09-22",
+          "periodEnd": "2026-09-28",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-06",
+          "periodStart": "2026-09-29",
+          "periodEnd": "2026-10-05",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 17,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-13",
+          "periodStart": "2026-10-06",
+          "periodEnd": "2026-10-12",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 17,
+            "linke": 12,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-20",
+          "periodStart": "2026-10-13",
+          "periodEnd": "2026-10-19",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 17,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-27",
+          "periodStart": "2026-10-20",
+          "periodEnd": "2026-10-26",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-03",
+          "periodStart": "2026-10-27",
+          "periodEnd": "2026-11-02",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 17,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-10",
+          "periodStart": "2026-11-03",
+          "periodEnd": "2026-11-09",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-17",
+          "periodStart": "2026-11-10",
+          "periodEnd": "2026-11-16",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-24",
+          "periodStart": "2026-11-17",
+          "periodEnd": "2026-11-23",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-01",
+          "periodStart": "2026-11-24",
+          "periodEnd": "2026-11-30",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-08",
+          "periodStart": "2026-12-01",
+          "periodEnd": "2026-12-07",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 26,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-15",
+          "periodStart": "2026-12-08",
+          "periodEnd": "2026-12-14",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 29,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-22",
+          "periodStart": "2026-12-15",
+          "periodEnd": "2026-12-21",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 28,
+            "sonstige": 8
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "INSA",
+      "newest": {
+        "date": "2026-12-21",
+        "periodStart": "2026-12-18",
+        "periodEnd": "2026-12-21",
+        "results": {
+          "cdu-csu": 19.5,
+          "spd": 15,
+          "fdp": 4,
+          "gruene": 13.5,
+          "linke": 9.5,
+          "afd": 29,
+          "bsw": 3.5,
+          "sonstige": 6
+        },
+        "sum": 100,
+        "tasker": "BILD",
+        "method": "Online",
+        "surveyedPersons": 2006
+      },
+      "average": {
+        "from": "2026-11-24",
+        "to": "2026-12-21",
+        "count": 9,
+        "results": {
+          "cdu-csu": 19.6,
+          "spd": 14.8,
+          "gruene": 14.1,
+          "afd": 28.5,
+          "fdp": 3.9,
+          "linke": 9.7,
+          "bsw": 3.2
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2025-12-23",
+          "periodStart": "2025-12-19",
+          "periodEnd": "2025-12-22",
+          "results": {
+            "cdu-csu": 24.5,
+            "spd": 14,
+            "fdp": 3.5,
+            "gruene": 11.5,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-03",
+          "periodStart": "2025-12-30",
+          "periodEnd": "2026-01-02",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 11,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-06",
+          "periodStart": "2026-01-02",
+          "periodEnd": "2026-01-05",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14.5,
+            "fdp": 3.5,
+            "gruene": 11,
+            "linke": 11,
+            "afd": 25.5,
+            "bsw": 4,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-10",
+          "periodStart": "2026-01-05",
+          "periodEnd": "2026-01-09",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-13",
+          "periodStart": "2026-01-09",
+          "periodEnd": "2026-01-12",
+          "results": {
+            "cdu-csu": 24.5,
+            "spd": 14.5,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-17",
+          "periodStart": "2026-01-12",
+          "periodEnd": "2026-01-16",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-20",
+          "periodStart": "2026-01-16",
+          "periodEnd": "2026-01-19",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 10.5,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-24",
+          "periodStart": "2026-01-19",
+          "periodEnd": "2026-01-23",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-27",
+          "periodStart": "2026-01-23",
+          "periodEnd": "2026-01-26",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14.5,
+            "fdp": 4,
+            "gruene": 11.5,
+            "linke": 10.5,
+            "afd": 26,
+            "bsw": 4.5,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-01-31",
+          "periodStart": "2026-01-26",
+          "periodEnd": "2026-01-30",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-03",
+          "periodStart": "2026-01-30",
+          "periodEnd": "2026-02-02",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15.5,
+            "fdp": 3,
+            "gruene": 11.5,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-07",
+          "periodStart": "2026-02-02",
+          "periodEnd": "2026-02-06",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-10",
+          "periodStart": "2026-02-06",
+          "periodEnd": "2026-02-09",
+          "results": {
+            "cdu-csu": 25.5,
+            "spd": 15.5,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-14",
+          "periodStart": "2026-02-09",
+          "periodEnd": "2026-02-13",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-17",
+          "periodStart": "2026-02-13",
+          "periodEnd": "2026-02-16",
+          "results": {
+            "cdu-csu": 25.5,
+            "spd": 15.5,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 25.5,
+            "bsw": 4,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-22",
+          "periodStart": "2026-02-16",
+          "periodEnd": "2026-02-20",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-24",
+          "periodStart": "2026-02-20",
+          "periodEnd": "2026-02-23",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 15.5,
+            "fdp": 3.5,
+            "gruene": 11,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3.5,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-28",
+          "periodStart": "2026-02-23",
+          "periodEnd": "2026-02-27",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-03",
+          "periodStart": "2026-02-27",
+          "periodEnd": "2026-03-02",
+          "results": {
+            "cdu-csu": 25.5,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 11.5,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3.5,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-07",
+          "periodStart": "2026-03-02",
+          "periodEnd": "2026-03-06",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 11,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-10",
+          "periodStart": "2026-03-06",
+          "periodEnd": "2026-03-09",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15.5,
+            "fdp": 3.5,
+            "gruene": 11.5,
+            "linke": 10.5,
+            "afd": 24.5,
+            "bsw": 3.5,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-14",
+          "periodStart": "2026-03-09",
+          "periodEnd": "2026-03-13",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-17",
+          "periodStart": "2026-03-13",
+          "periodEnd": "2026-03-16",
+          "results": {
+            "cdu-csu": 25.5,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10.5,
+            "afd": 26,
+            "bsw": 3.5,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-21",
+          "periodStart": "2026-03-16",
+          "periodEnd": "2026-03-20",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-24",
+          "periodStart": "2026-03-20",
+          "periodEnd": "2026-03-23",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 3.5,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-28",
+          "periodStart": "2026-03-23",
+          "periodEnd": "2026-03-27",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-31",
+          "periodStart": "2026-03-27",
+          "periodEnd": "2026-03-30",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14.5,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10.5,
+            "afd": 26,
+            "bsw": 3.5,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-04",
+          "periodStart": "2026-03-30",
+          "periodEnd": "2026-04-02",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-08",
+          "periodStart": "2026-04-02",
+          "periodEnd": "2026-04-07",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 13,
+            "fdp": 3.5,
+            "gruene": 12,
+            "linke": 10.5,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-11",
+          "periodStart": "2026-04-07",
+          "periodEnd": "2026-04-10",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-14",
+          "periodStart": "2026-04-10",
+          "periodEnd": "2026-04-13",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 3.5,
+            "gruene": 12.5,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 3.5,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-18",
+          "periodStart": "2026-04-13",
+          "periodEnd": "2026-04-17",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-21",
+          "periodStart": "2026-04-17",
+          "periodEnd": "2026-04-20",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 14,
+            "fdp": 3.5,
+            "gruene": 12.5,
+            "linke": 11,
+            "afd": 26.5,
+            "bsw": 3.5,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-25",
+          "periodStart": "2026-04-20",
+          "periodEnd": "2026-04-24",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-28",
+          "periodStart": "2026-04-24",
+          "periodEnd": "2026-04-27",
+          "results": {
+            "cdu-csu": 23.5,
+            "spd": 14,
+            "fdp": 3.5,
+            "gruene": 12.5,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3.5,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-02",
+          "periodStart": "2026-04-27",
+          "periodEnd": "2026-04-30",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-05",
+          "periodStart": "2026-04-30",
+          "periodEnd": "2026-05-04",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 13.5,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10.5,
+            "afd": 27.5,
+            "bsw": 3.5,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-09",
+          "periodStart": "2026-05-04",
+          "periodEnd": "2026-05-08",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-12",
+          "periodStart": "2026-05-08",
+          "periodEnd": "2026-05-11",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 3.5,
+            "gruene": 12.5,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3.5,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-16",
+          "periodStart": "2026-05-11",
+          "periodEnd": "2026-05-15",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-19",
+          "periodStart": "2026-05-15",
+          "periodEnd": "2026-05-18",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12.5,
+            "fdp": 3.5,
+            "gruene": 14,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-23",
+          "periodStart": "2026-05-18",
+          "periodEnd": "2026-05-22",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-26",
+          "periodStart": "2026-05-22",
+          "periodEnd": "2026-05-26",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-30",
+          "periodStart": "2026-05-26",
+          "periodEnd": "2026-05-29",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-02",
+          "periodStart": "2026-05-29",
+          "periodEnd": "2026-06-01",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 3.5,
+            "gruene": 13.5,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-06",
+          "periodStart": "2026-06-01",
+          "periodEnd": "2026-06-05",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-09",
+          "periodStart": "2026-06-05",
+          "periodEnd": "2026-06-08",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 3.5,
+            "gruene": 14.5,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-13",
+          "periodStart": "2026-06-08",
+          "periodEnd": "2026-06-12",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-16",
+          "periodStart": "2026-06-12",
+          "periodEnd": "2026-06-15",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 3.5,
+            "gruene": 14.5,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-20",
+          "periodStart": "2026-06-15",
+          "periodEnd": "2026-06-19",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-23",
+          "periodStart": "2026-06-19",
+          "periodEnd": "2026-06-22",
+          "results": {
+            "cdu-csu": 21.5,
+            "spd": 12.5,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-27",
+          "periodStart": "2026-06-22",
+          "periodEnd": "2026-06-26",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-30",
+          "periodStart": "2026-06-26",
+          "periodEnd": "2026-06-29",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-04",
+          "periodStart": "2026-06-29",
+          "periodEnd": "2026-07-03",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-07",
+          "periodStart": "2026-07-03",
+          "periodEnd": "2026-07-06",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12.5,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-11",
+          "periodStart": "2026-07-06",
+          "periodEnd": "2026-07-10",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-14",
+          "periodStart": "2026-07-10",
+          "periodEnd": "2026-07-13",
+          "results": {
+            "cdu-csu": 21.5,
+            "spd": 12.5,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10.5,
+            "afd": 28.5,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-18",
+          "periodStart": "2026-07-13",
+          "periodEnd": "2026-07-17",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-21",
+          "periodStart": "2026-07-17",
+          "periodEnd": "2026-07-20",
+          "results": {
+            "cdu-csu": 20.5,
+            "spd": 13,
+            "fdp": 4.5,
+            "gruene": 13,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-25",
+          "periodStart": "2026-07-20",
+          "periodEnd": "2026-07-24",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-28",
+          "periodStart": "2026-07-24",
+          "periodEnd": "2026-07-27",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12.5,
+            "fdp": 4,
+            "gruene": 13.5,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-02",
+          "periodStart": "2026-07-27",
+          "periodEnd": "2026-07-31",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-04",
+          "periodStart": "2026-07-31",
+          "periodEnd": "2026-08-03",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 13.5,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-08",
+          "periodStart": "2026-08-03",
+          "periodEnd": "2026-08-07",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-11",
+          "periodStart": "2026-08-07",
+          "periodEnd": "2026-08-10",
+          "results": {
+            "cdu-csu": 20.5,
+            "spd": 12.5,
+            "fdp": 4.5,
+            "gruene": 13,
+            "linke": 11.5,
+            "afd": 28.5,
+            "bsw": 3,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-15",
+          "periodStart": "2026-08-10",
+          "periodEnd": "2026-08-14",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 12,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-18",
+          "periodStart": "2026-08-14",
+          "periodEnd": "2026-08-17",
+          "results": {
+            "cdu-csu": 20.5,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 12,
+            "afd": 28.5,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-23",
+          "periodStart": "2026-08-17",
+          "periodEnd": "2026-08-21",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-25",
+          "periodStart": "2026-08-21",
+          "periodEnd": "2026-08-24",
+          "results": {
+            "cdu-csu": 20.5,
+            "spd": 12,
+            "fdp": 4.5,
+            "gruene": 13.5,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-29",
+          "periodStart": "2026-08-24",
+          "periodEnd": "2026-08-28",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-01",
+          "periodStart": "2026-08-28",
+          "periodEnd": "2026-08-31",
+          "results": {
+            "cdu-csu": 20.5,
+            "spd": 12,
+            "fdp": 4.5,
+            "gruene": 13.5,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-05",
+          "periodStart": "2026-08-31",
+          "periodEnd": "2026-09-04",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-08",
+          "periodStart": "2026-09-04",
+          "periodEnd": "2026-09-07",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 12.5,
+            "fdp": 4.5,
+            "gruene": 13.5,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-12",
+          "periodStart": "2026-09-07",
+          "periodEnd": "2026-09-11",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-15",
+          "periodStart": "2026-09-11",
+          "periodEnd": "2026-09-14",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 12.5,
+            "fdp": 4.5,
+            "gruene": 14,
+            "linke": 10.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-20",
+          "periodStart": "2026-09-14",
+          "periodEnd": "2026-09-18",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-22",
+          "periodStart": "2026-09-18",
+          "periodEnd": "2026-09-21",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 13.5,
+            "fdp": 4.5,
+            "gruene": 13.5,
+            "linke": 10.5,
+            "afd": 29.5,
+            "bsw": 3.5,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-26",
+          "periodStart": "2026-09-21",
+          "periodEnd": "2026-09-25",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-29",
+          "periodStart": "2026-09-25",
+          "periodEnd": "2026-09-28",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14.5,
+            "fdp": 4,
+            "gruene": 14.5,
+            "linke": 10,
+            "afd": 29.5,
+            "bsw": 3.5,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-03",
+          "periodStart": "2026-09-28",
+          "periodEnd": "2026-10-02",
+          "results": {
+            "cdu-csu": 18,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 30,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-05",
+          "periodStart": "2026-10-02",
+          "periodEnd": "2026-10-05",
+          "results": {
+            "cdu-csu": 17.5,
+            "spd": 14.5,
+            "fdp": 4.5,
+            "gruene": 14.5,
+            "linke": 10.5,
+            "afd": 30.5,
+            "bsw": 3.5,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-11",
+          "periodStart": "2026-10-05",
+          "periodEnd": "2026-10-09",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 30,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-13",
+          "periodStart": "2026-10-09",
+          "periodEnd": "2026-10-12",
+          "results": {
+            "cdu-csu": 18.5,
+            "spd": 13.5,
+            "fdp": 4.5,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 30,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-17",
+          "periodStart": "2026-10-12",
+          "periodEnd": "2026-10-16",
+          "results": {
+            "cdu-csu": 18,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-20",
+          "periodStart": "2026-10-16",
+          "periodEnd": "2026-10-19",
+          "results": {
+            "cdu-csu": 18,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 30,
+            "bsw": 3.5,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-24",
+          "periodStart": "2026-10-19",
+          "periodEnd": "2026-10-23",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 30,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-27",
+          "periodStart": "2026-10-23",
+          "periodEnd": "2026-10-26",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 29.5,
+            "bsw": 3,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-31",
+          "periodStart": "2026-10-26",
+          "periodEnd": "2026-10-30",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-03",
+          "periodStart": "2026-10-30",
+          "periodEnd": "2026-11-02",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3.5,
+            "sonstige": 4.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-07",
+          "periodStart": "2026-11-02",
+          "periodEnd": "2026-11-06",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-10",
+          "periodStart": "2026-11-06",
+          "periodEnd": "2026-11-09",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14.5,
+            "linke": 9.5,
+            "afd": 28.5,
+            "bsw": 3.5,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-14",
+          "periodStart": "2026-11-09",
+          "periodEnd": "2026-11-13",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-17",
+          "periodStart": "2026-11-13",
+          "periodEnd": "2026-11-16",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 4.5,
+            "gruene": 15,
+            "linke": 9.5,
+            "afd": 28,
+            "bsw": 3.5,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-21",
+          "periodStart": "2026-11-16",
+          "periodEnd": "2026-11-20",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-24",
+          "periodStart": "2026-11-20",
+          "periodEnd": "2026-11-23",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14.5,
+            "linke": 9,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-29",
+          "periodStart": "2026-11-23",
+          "periodEnd": "2026-11-27",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-01",
+          "periodStart": "2026-11-27",
+          "periodEnd": "2026-11-30",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 14.5,
+            "fdp": 4.5,
+            "gruene": 14.5,
+            "linke": 9.5,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-05",
+          "periodStart": "2026-11-30",
+          "periodEnd": "2026-12-04",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-08",
+          "periodStart": "2026-12-04",
+          "periodEnd": "2026-12-07",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14.5,
+            "fdp": 4.5,
+            "gruene": 14.5,
+            "linke": 9.5,
+            "afd": 28.5,
+            "bsw": 3,
+            "sonstige": 5.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-13",
+          "periodStart": "2026-12-07",
+          "periodEnd": "2026-12-11",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-15",
+          "periodStart": "2026-12-11",
+          "periodEnd": "2026-12-14",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 15.5,
+            "fdp": 3.5,
+            "gruene": 13.5,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-20",
+          "periodStart": "2026-12-14",
+          "periodEnd": "2026-12-18",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-21",
+          "periodStart": "2026-12-18",
+          "periodEnd": "2026-12-21",
+          "results": {
+            "cdu-csu": 19.5,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 13.5,
+            "linke": 9.5,
+            "afd": 29,
+            "bsw": 3.5,
+            "sonstige": 6
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Allensbach",
+      "newest": {
+        "date": "2026-12-20",
+        "periodStart": "2026-11-27",
+        "periodEnd": "2026-12-09",
+        "results": {
+          "cdu-csu": 22,
+          "spd": 14,
+          "fdp": 3.5,
+          "gruene": 16,
+          "linke": 9.5,
+          "afd": 27,
+          "sonstige": 8
+        },
+        "sum": 100,
+        "tasker": "Frankfurter Allgemeine Zeitung",
+        "method": "Persönlich",
+        "surveyedPersons": 1006
+      },
+      "average": {
+        "from": "2026-11-28",
+        "to": "2026-12-20",
+        "count": 2,
+        "results": {
+          "cdu-csu": 22,
+          "spd": 14.5,
+          "gruene": 15.8,
+          "afd": 26.5,
+          "fdp": 3.5,
+          "linke": 9.8
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-31",
+          "periodStart": "2026-01-06",
+          "periodEnd": "2026-01-19",
+          "results": {
+            "cdu-csu": 27,
+            "spd": 15,
+            "fdp": 3.5,
+            "gruene": 11.5,
+            "linke": 10,
+            "afd": 25,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-02",
+          "periodStart": "2026-02-06",
+          "periodEnd": "2026-02-19",
+          "results": {
+            "cdu-csu": 27,
+            "spd": 16,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 24,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-21",
+          "periodStart": "2026-02-27",
+          "periodEnd": "2026-03-12",
+          "results": {
+            "cdu-csu": 28,
+            "spd": 16,
+            "fdp": 4,
+            "gruene": 11.5,
+            "linke": 10,
+            "afd": 23,
+            "sonstige": 7.5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-17",
+          "periodStart": "2026-03-23",
+          "periodEnd": "2026-04-09",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 25,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-11",
+          "periodStart": "2026-04-18",
+          "periodEnd": "2026-04-30",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 12.5,
+            "fdp": 4.5,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-24",
+          "periodStart": "2026-06-05",
+          "periodEnd": "2026-06-17",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 12.5,
+            "fdp": 5.5,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-23",
+          "periodStart": "2026-07-03",
+          "periodEnd": "2026-07-16",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 13,
+            "fdp": 5.5,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 26.5,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-21",
+          "periodStart": "2026-08-01",
+          "periodEnd": "2026-08-13",
+          "results": {
+            "cdu-csu": 22.5,
+            "spd": 13,
+            "fdp": 6,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 27.5,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-24",
+          "periodStart": "2026-09-04",
+          "periodEnd": "2026-09-16",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 28,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-22",
+          "periodStart": "2026-10-02",
+          "periodEnd": "2026-10-16",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-28",
+          "periodStart": "2026-11-05",
+          "periodEnd": "2026-11-18",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 15,
+            "fdp": 3.5,
+            "gruene": 15.5,
+            "linke": 10,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-20",
+          "periodStart": "2026-11-27",
+          "periodEnd": "2026-12-09",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 14,
+            "fdp": 3.5,
+            "gruene": 16,
+            "linke": 9.5,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Verian (Emnid)",
+      "newest": {
+        "date": "2026-12-18",
+        "periodStart": "2026-12-09",
+        "periodEnd": "2026-12-15",
+        "results": {
+          "cdu-csu": 20,
+          "spd": 13,
+          "fdp": 3,
+          "gruene": 16,
+          "linke": 11,
+          "afd": 29,
+          "bsw": 3,
+          "sonstige": 5
+        },
+        "sum": 100,
+        "tasker": "FOCUS",
+        "method": "Telefonisch",
+        "surveyedPersons": 1475
+      },
+      "average": {
+        "from": "2026-11-20",
+        "to": "2026-12-18",
+        "count": 2,
+        "results": {
+          "cdu-csu": 20,
+          "spd": 13.5,
+          "gruene": 15.5,
+          "afd": 28.5,
+          "fdp": 3.5,
+          "linke": 10.5,
+          "bsw": 3
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-16",
+          "periodStart": "2026-01-07",
+          "periodEnd": "2026-01-13",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-11",
+          "periodStart": "2026-02-04",
+          "periodEnd": "2026-02-10",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-12",
+          "periodStart": "2026-03-04",
+          "periodEnd": "2026-03-10",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 23,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-10",
+          "periodStart": "2026-03-30",
+          "periodEnd": "2026-04-07",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-08",
+          "periodStart": "2026-04-28",
+          "periodEnd": "2026-05-05",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-03",
+          "periodStart": "2026-05-27",
+          "periodEnd": "2026-06-02",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 27,
+            "bsw": 2,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-03",
+          "periodStart": "2026-06-24",
+          "periodEnd": "2026-06-30",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-31",
+          "periodStart": "2026-07-22",
+          "periodEnd": "2026-07-28",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-28",
+          "periodStart": "2026-08-19",
+          "periodEnd": "2026-08-25",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 12,
+            "afd": 28,
+            "bsw": 2,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-25",
+          "periodStart": "2026-09-16",
+          "periodEnd": "2026-09-22",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-23",
+          "periodStart": "2026-10-14",
+          "periodEnd": "2026-10-20",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-20",
+          "periodStart": "2026-11-11",
+          "periodEnd": "2026-11-17",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-18",
+          "periodStart": "2026-12-09",
+          "periodEnd": "2026-12-15",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "YouGov",
+      "newest": {
+        "date": "2026-12-15",
+        "periodStart": "2026-12-11",
+        "periodEnd": "2026-12-14",
+        "results": {
+          "cdu-csu": 20,
+          "spd": 14,
+          "fdp": 5,
+          "gruene": 15,
+          "linke": 9,
+          "afd": 28,
+          "bsw": 4,
+          "sonstige": 6
+        },
+        "sum": 101,
+        "tasker": "YouGov",
+        "method": "Online",
+        "surveyedPersons": 1833
+      },
+      "average": {
+        "from": "2026-11-17",
+        "to": "2026-12-15",
+        "count": 2,
+        "results": {
+          "cdu-csu": 19.5,
+          "spd": 14.5,
+          "gruene": 15,
+          "afd": 28.5,
+          "fdp": 5,
+          "linke": 9.5,
+          "bsw": 4
+        },
+        "sum": 100.5
+      },
+      "series": [
+        {
+          "date": "2026-01-14",
+          "periodStart": "2026-01-09",
+          "periodEnd": "2026-01-12",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 16,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-11",
+          "periodStart": "2026-02-06",
+          "periodEnd": "2026-02-09",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 16,
+            "fdp": 4,
+            "gruene": 11,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 101
+        },
+        {
+          "date": "2026-03-17",
+          "periodStart": "2026-03-13",
+          "periodEnd": "2026-03-16",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 9,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-15",
+          "periodStart": "2026-04-10",
+          "periodEnd": "2026-04-13",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 27,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-12",
+          "periodStart": "2026-05-08",
+          "periodEnd": "2026-05-11",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-16",
+          "periodStart": "2026-06-12",
+          "periodEnd": "2026-06-15",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 101
+        },
+        {
+          "date": "2026-07-14",
+          "periodStart": "2026-07-10",
+          "periodEnd": "2026-07-13",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 27,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-18",
+          "periodStart": "2026-08-14",
+          "periodEnd": "2026-08-17",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-15",
+          "periodStart": "2026-09-11",
+          "periodEnd": "2026-09-14",
+          "results": {
+            "cdu-csu": 18,
+            "spd": 13,
+            "fdp": 5,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-20",
+          "periodStart": "2026-10-16",
+          "periodEnd": "2026-10-19",
+          "results": {
+            "cdu-csu": 18,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-17",
+          "periodStart": "2026-11-13",
+          "periodEnd": "2026-11-16",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 15,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 29,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-15",
+          "periodStart": "2026-12-11",
+          "periodEnd": "2026-12-14",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 9,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 6
+          },
+          "sum": 101
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Ipsos",
+      "newest": {
+        "date": "2026-12-10",
+        "periodStart": "2026-12-03",
+        "periodEnd": "2026-12-07",
+        "results": {
+          "cdu-csu": 21,
+          "spd": 13,
+          "fdp": 4,
+          "gruene": 16,
+          "linke": 11,
+          "afd": 27,
+          "bsw": 3,
+          "sonstige": 5
+        },
+        "sum": 100,
+        "tasker": "DER SPIEGEL",
+        "method": "Online",
+        "surveyedPersons": 2007
+      },
+      "average": {
+        "from": "2026-12-10",
+        "to": "2026-12-10",
+        "count": 1,
+        "results": {
+          "cdu-csu": 21,
+          "spd": 13,
+          "gruene": 16,
+          "afd": 27,
+          "fdp": 4,
+          "linke": 11,
+          "bsw": 3
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-15",
+          "periodStart": "2026-01-09",
+          "periodEnd": "2026-01-11",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-16",
+          "periodStart": "2026-02-06",
+          "periodEnd": "2026-02-08",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 12,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-05",
+          "periodStart": "2026-02-27",
+          "periodEnd": "2026-03-01",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 15,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-01",
+          "periodStart": "2026-03-27",
+          "periodEnd": "2026-03-29",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-13",
+          "periodStart": "2026-05-08",
+          "periodEnd": "2026-05-10",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-11",
+          "periodStart": "2026-06-05",
+          "periodEnd": "2026-06-07",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-09",
+          "periodStart": "2026-07-04",
+          "periodEnd": "2026-07-06",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 13,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 3
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-06",
+          "periodStart": "2026-07-31",
+          "periodEnd": "2026-08-02",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 13,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 3
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-02",
+          "periodStart": "2026-08-26",
+          "periodEnd": "2026-08-31",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 5,
+            "gruene": 15,
+            "linke": 13,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-08",
+          "periodStart": "2026-09-30",
+          "periodEnd": "2026-10-04",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 28,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-11",
+          "periodStart": "2026-11-04",
+          "periodEnd": "2026-11-08",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-10",
+          "periodStart": "2026-12-03",
+          "periodEnd": "2026-12-07",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Forschungsgruppe Wahlen",
+      "newest": {
+        "date": "2026-12-10",
+        "periodStart": "2026-12-07",
+        "periodEnd": "2026-12-09",
+        "results": {
+          "cdu-csu": 20,
+          "spd": 13,
+          "fdp": 3,
+          "gruene": 16,
+          "linke": 10,
+          "afd": 28,
+          "sonstige": 10
+        },
+        "sum": 100,
+        "tasker": "ZDF-Politbarometer",
+        "method": "Telefon & Online",
+        "surveyedPersons": 1285
+      },
+      "average": {
+        "from": "2026-11-13",
+        "to": "2026-12-10",
+        "count": 3,
+        "results": {
+          "cdu-csu": 21,
+          "spd": 13.3,
+          "gruene": 15.3,
+          "afd": 28,
+          "fdp": 3,
+          "linke": 10
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-16",
+          "periodStart": "2026-01-13",
+          "periodEnd": "2026-01-15",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 25,
+            "sonstige": 12
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-06",
+          "periodStart": "2026-02-03",
+          "periodEnd": "2026-02-05",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 24,
+            "sonstige": 12
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-27",
+          "periodStart": "2026-02-24",
+          "periodEnd": "2026-02-26",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 24,
+            "sonstige": 12
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-27",
+          "periodStart": "2026-03-24",
+          "periodEnd": "2026-03-26",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 13,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 26,
+            "sonstige": 10
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-17",
+          "periodStart": "2026-04-14",
+          "periodEnd": "2026-04-16",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-08",
+          "periodStart": "2026-05-05",
+          "periodEnd": "2026-05-07",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-22",
+          "periodStart": "2026-05-19",
+          "periodEnd": "2026-05-21",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 26,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-05",
+          "periodStart": "2026-06-01",
+          "periodEnd": "2026-06-03",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-19",
+          "periodStart": "2026-06-16",
+          "periodEnd": "2026-06-18",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 12,
+            "linke": 11,
+            "afd": 28,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-17",
+          "periodStart": "2026-07-14",
+          "periodEnd": "2026-07-16",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 13,
+            "afd": 27,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-31",
+          "periodStart": "2026-07-28",
+          "periodEnd": "2026-07-30",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 13,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-20",
+          "periodStart": "2026-08-17",
+          "periodEnd": "2026-08-19",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 27,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-25",
+          "periodStart": "2026-09-22",
+          "periodEnd": "2026-09-24",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-08",
+          "periodStart": "2026-10-05",
+          "periodEnd": "2026-10-07",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 28,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-23",
+          "periodStart": "2026-10-20",
+          "periodEnd": "2026-10-22",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 26,
+            "sonstige": 10
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-13",
+          "periodStart": "2026-11-10",
+          "periodEnd": "2026-11-12",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 28,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-27",
+          "periodStart": "2026-11-24",
+          "periodEnd": "2026-11-26",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 14,
+            "fdp": 3,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 28,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-10",
+          "periodStart": "2026-12-07",
+          "periodEnd": "2026-12-09",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 28,
+            "sonstige": 10
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "GMS",
+      "newest": {
+        "date": "2026-12-07",
+        "periodStart": "2026-12-02",
+        "periodEnd": "2026-12-07",
+        "results": {
+          "cdu-csu": 21,
+          "spd": 13,
+          "fdp": 3,
+          "gruene": 16,
+          "linke": 10,
+          "afd": 28,
+          "bsw": 2,
+          "sonstige": 6
+        },
+        "sum": 100,
+        "tasker": "GMS",
+        "method": "Telefon & Online",
+        "surveyedPersons": 1016
+      },
+      "average": {
+        "from": "2026-12-07",
+        "to": "2026-12-07",
+        "count": 1,
+        "results": {
+          "cdu-csu": 21,
+          "spd": 13,
+          "gruene": 16,
+          "afd": 28,
+          "fdp": 3,
+          "linke": 10,
+          "bsw": 2
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-05",
+          "periodStart": "2025-12-23",
+          "periodEnd": "2026-01-05",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 27,
+            "bsw": 4,
+            "sonstige": 3
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-03",
+          "periodStart": "2026-02-25",
+          "periodEnd": "2026-03-02",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 16,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-01",
+          "periodStart": "2026-05-27",
+          "periodEnd": "2026-06-01",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 11,
+            "fdp": 5,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 2,
+            "sonstige": 3
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-20",
+          "periodStart": "2026-07-15",
+          "periodEnd": "2026-07-20",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 11,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 2,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-14",
+          "periodStart": "2026-09-09",
+          "periodEnd": "2026-09-14",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 11,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 30,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-19",
+          "periodStart": "2026-10-14",
+          "periodEnd": "2026-10-19",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 30,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-07",
+          "periodStart": "2026-12-02",
+          "periodEnd": "2026-12-07",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 10,
+            "afd": 28,
+            "bsw": 2,
+            "sonstige": 6
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Infratest dimap",
+      "newest": {
+        "date": "2026-12-03",
+        "periodStart": "2026-11-30",
+        "periodEnd": "2026-12-02",
+        "results": {
+          "cdu-csu": 20,
+          "spd": 13,
+          "fdp": 3,
+          "gruene": 16,
+          "linke": 11,
+          "afd": 27,
+          "sonstige": 10
+        },
+        "sum": 100,
+        "tasker": "ARD-Tagesthemen",
+        "method": "Telefon & Online",
+        "surveyedPersons": 1426
+      },
+      "average": {
+        "from": "2026-11-05",
+        "to": "2026-12-03",
+        "count": 2,
+        "results": {
+          "cdu-csu": 20,
+          "spd": 13,
+          "gruene": 16,
+          "afd": 27,
+          "fdp": 3,
+          "linke": 11,
+          "bsw": 3
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-08",
+          "periodStart": "2026-01-05",
+          "periodEnd": "2026-01-07",
+          "results": {
+            "cdu-csu": 28,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-02-05",
+          "periodStart": "2026-02-02",
+          "periodEnd": "2026-02-04",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 15,
+            "fdp": 3,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 24,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-03-05",
+          "periodStart": "2026-03-02",
+          "periodEnd": "2026-03-04",
+          "results": {
+            "cdu-csu": 28,
+            "spd": 14,
+            "gruene": 13,
+            "linke": 9,
+            "afd": 23,
+            "bsw": 4,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-04-01",
+          "periodStart": "2026-03-30",
+          "periodEnd": "2026-03-31",
+          "results": {
+            "cdu-csu": 26,
+            "spd": 12,
+            "fdp": 3,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 25,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-05-07",
+          "periodStart": "2026-05-04",
+          "periodEnd": "2026-05-06",
+          "results": {
+            "cdu-csu": 24,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 10,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 5
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-03",
+          "periodStart": "2026-06-01",
+          "periodEnd": "2026-06-02",
+          "results": {
+            "cdu-csu": 23,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 14,
+            "linke": 10,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 6
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-07-02",
+          "periodStart": "2026-06-29",
+          "periodEnd": "2026-07-01",
+          "results": {
+            "cdu-csu": 22,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-06",
+          "periodStart": "2026-08-03",
+          "periodEnd": "2026-08-05",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 12,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 11,
+            "afd": 28,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-03",
+          "periodStart": "2026-08-31",
+          "periodEnd": "2026-09-02",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 15,
+            "linke": 12,
+            "afd": 27,
+            "sonstige": 8
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-01",
+          "periodStart": "2026-09-28",
+          "periodEnd": "2026-09-30",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 4,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 9
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-11-05",
+          "periodStart": "2026-11-02",
+          "periodEnd": "2026-11-04",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "bsw": 3,
+            "sonstige": 7
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-03",
+          "periodStart": "2026-11-30",
+          "periodEnd": "2026-12-02",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 13,
+            "fdp": 3,
+            "gruene": 16,
+            "linke": 11,
+            "afd": 27,
+            "sonstige": 10
+          },
+          "sum": 100
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "pollytix",
+      "newest": {
+        "date": "2026-12-03",
+        "periodStart": "2026-11-23",
+        "periodEnd": "2026-12-01",
+        "results": {
+          "cdu-csu": 19,
+          "spd": 16,
+          "fdp": 5,
+          "gruene": 14,
+          "linke": 9,
+          "afd": 29,
+          "bsw": 4,
+          "sonstige": 4
+        },
+        "sum": 100,
+        "tasker": "pollytix",
+        "method": "Online",
+        "surveyedPersons": 1508
+      },
+      "average": {
+        "from": "2026-12-03",
+        "to": "2026-12-03",
+        "count": 1,
+        "results": {
+          "cdu-csu": 19,
+          "spd": 16,
+          "gruene": 14,
+          "afd": 29,
+          "fdp": 5,
+          "linke": 9,
+          "bsw": 4
+        },
+        "sum": 100
+      },
+      "series": [
+        {
+          "date": "2026-01-14",
+          "periodStart": "2026-01-07",
+          "periodEnd": "2026-01-13",
+          "results": {
+            "cdu-csu": 25,
+            "spd": 15,
+            "fdp": 5,
+            "gruene": 12,
+            "linke": 10,
+            "afd": 26,
+            "bsw": 3,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-06-24",
+          "periodStart": "2026-06-11",
+          "periodEnd": "2026-06-17",
+          "results": {
+            "cdu-csu": 21,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-08-21",
+          "periodStart": "2026-08-12",
+          "periodEnd": "2026-08-17",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 15,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 28,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-08",
+          "periodStart": "2026-08-27",
+          "periodEnd": "2026-09-03",
+          "results": {
+            "cdu-csu": 20,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 13,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-09-16",
+          "periodStart": "2026-09-14",
+          "periodEnd": "2026-09-16",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 14,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 12,
+            "afd": 27,
+            "bsw": 5,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-10-20",
+          "periodStart": "2026-10-16",
+          "periodEnd": "2026-10-19",
+          "results": {
+            "cdu-csu": 18,
+            "spd": 15,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 11,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        },
+        {
+          "date": "2026-12-03",
+          "periodStart": "2026-11-23",
+          "periodEnd": "2026-12-01",
+          "results": {
+            "cdu-csu": 19,
+            "spd": 16,
+            "fdp": 5,
+            "gruene": 14,
+            "linke": 9,
+            "afd": 29,
+            "bsw": 4,
+            "sonstige": 4
+          },
+          "sum": 100
+        }
+      ]
+    }
+  ]
+}

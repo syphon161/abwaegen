@@ -1,4 +1,4 @@
-import logos from "../data/logos.json";
+import logos from "../../data/logos.json";
 
 /**
  * Alle lokal eingebundenen Logo-Dateien einer Partei.

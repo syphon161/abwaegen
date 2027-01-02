@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import items from "../../../../../../data/brief.json";
+import items from "../../../data/brief.json";
 import { tBriefStatus, tBriefTag, tBriefSourceLabel } from "../../lib/brief-locale.mjs";
 const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
 const today = new Date();
