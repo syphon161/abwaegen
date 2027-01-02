@@ -177,7 +177,7 @@ export async function runDataVerification(options = {}) {
   const root = options.root || process.cwd();
   const network = options.network !== false;
   const cacheDir = path.join(root, options.cacheDir || path.join('tmp', 'source-cache'));
-  const dataDir = path.join(root, 'src', 'data');
+  const dataDir = path.join(root, 'data');
   const problems = [];
   const notes = [];
   const loaded = {};
