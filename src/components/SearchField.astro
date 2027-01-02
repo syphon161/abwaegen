@@ -1,0 +1,53 @@
+---
+export interface Props {
+  id?: string;
+  placeholder?: string;
+  ariaLabel?: string;
+  clearLabel?: string;
+  showClear?: boolean;
+  class?: string;
+}
+
+const {
+  id,
+  placeholder = "Suchen …",
+  ariaLabel = "Suchen",
+  clearLabel = "Löschen",
+  showClear = false,
+  class: className = "",
+} = Props;
+---
+
+<input
+  id={id}
+  type="search"
+  placeholder={placeholder}
+  aria-label={ariaLabel}
+  class={className}
+/>
+
+{#if showClear}
+  <button type="button" aria-label={clearLabel} class="search-clear">✕</button>
+{/if}
+
+<style>
+  input[type="search"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color, #ccc);
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+  input[type="search"]:focus {
+    outline: none;
+    border-color: var(--primary-color, #0066cc);
+  }
+  .search-clear {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 1rem;
+  }
+</style>
