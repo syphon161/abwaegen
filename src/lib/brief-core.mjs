@@ -2,7 +2,7 @@
 // Institutionelle Feeds (Bundestag, Bundesregierung, Bundesrat) sind per Definition politisch;
 // alle übrigen Quellen (Medien, Statistik) müssen den Politikfilter bestehen.
 // Es werden nur Titel, Link und eine eigene Kurzfassung übernommen. Es wurden keine Quelltexte verwendet.
-export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
+const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
 
 export const FEEDS = [
   // Bundestag inkl. Tagesordnungen
@@ -1978,7 +1978,5 @@ export {
   CATEGORY_TERMINE,
   isValidBriefSummary,
   isLiveblogEntry,
-  hasCopiedSpan,
-  hasExcessiveCopiedSpan,
 };
 
