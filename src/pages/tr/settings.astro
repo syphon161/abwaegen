@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import SettingsPanel from "../../components/SettingsPanel.astro";
+---
+<Base lang="tr" title="Ayarlar - Abwägen" description="Görünüm, yazı boyutu, kontrast ve animasyonu yerel olarak ayarlayın." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
+  <section class="page-hero">
+    <p class="kicker">AYARLAR</p>
+    <h1>Ayarlar.</h1>
+    <p class="dek">Bu site için yerel ayarlar. Hesap yok, izleme yok.</p>
+  </section>
+
+  <section class="content">
+    <div class="stack">
+      <div class="card settings-page-card">
+        <SettingsPanel lang="tr" idPrefix="page" />
+      </div>
+      <div class="card">
+        <h2>Gizlilik</h2>
+        <p class="small muted">Bu ayarlar yalnızca tarayıcınızda yerel olarak saklanır (localStorage). Hesap yok, izleme yok.</p>
+      </div>
+    </div>
+  </section>
+</Base>

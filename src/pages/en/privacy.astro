@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base lang="en" title="Privacy - Abwägen" description="Privacy information." altDe="/datenschutz/">
+  <section class="page-hero"><p class="kicker">LEGAL</p><h1>Privacy.<br>Short and clear.</h1></section>
+  <section class="content prose">
+    <h2>Principle</h2>
+    <p>No ads, no tracking, no analytics trackers, no account needed.</p>
+
+    <h2>When accessing the site</h2>
+    <p>When accessing, technically necessary connection data is processed (for example IP address, time, requested resource, user-agent) to deliver and secure the page. The site is hosted on Cloudflare (Cloudflare Workers/Pages). The processing of this data takes place within the scope of technical operation by Cloudflare.</p>
+
+    <h2>Local storage in the browser</h2>
+    <p>Abwägen only stores data locally when you trigger it or use a local setting. This data remains in your browser's <code>localStorage</code> and is not transmitted to Abwägen servers.</p>
+    <ul>
+      <li><strong>Appearance and settings:</strong> for example light, dark, system, text size, contrast, animation.</li>
+      <li><strong>Wahlkompass:</strong> answers and intermediate state are stored locally so you can continue. Evaluation runs in the browser.</li>
+      <li><strong>Swiper:</strong> answers and progress are stored locally. Evaluation runs in the browser.</li>
+      <li><strong>Aussagen:</strong> answers and progress are stored locally. Display runs in the browser.</li>
+      <li><strong>Profile:</strong> summaries of results from Wahlkompass, Swiper and Aussagen-Check are stored exclusively in your browser's localStorage and are never sent to a server. You can delete all data via "Delete all" on the profile page or export as JSON.</li>
+    </ul>
+    <p>You can delete this local data at any time via browser settings or the "Reset" function on the respective page.</p>
+
+    <h2>External links</h2>
+    <p>External links (for example to sources) lead to other providers. Their privacy policies apply there. No external resources are reloaded during normal page load.</p>
+
+    <h2>Contact and reports</h2>
+    <p>If you report a correction via a GitHub Issue, the data you submit is processed by GitHub. Please do not send unnecessary personal data.</p>
+
+    <h2>Data controller</h2>
+    <p>Controller: Syphon161. Contact: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Further details in the <a href="/en/imprint/">Imprint</a>.</p>
+
+    <p class="small muted">No legal advice. These notices describe the technical data processing of this project as of current state.</p>
+  </section>
+</Base>

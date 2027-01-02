@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base lang="pl" title="Prywatność - Abwägen" description="Informacje o prywatności." altDe="/datenschutz/" altEn="/en/privacy/">
+  <section class="page-hero"><p class="kicker">PRAWNE</p><h1>Prywatność.<br>Krótko i jasno.</h1></section>
+  <section class="content prose">
+    <h2>Zasada</h2>
+    <p>Brak reklam, brak śledzenia, brak trackerów analitycznych, brak konieczności konta.</p>
+
+    <h2>Przy dostępie do strony</h2>
+    <p>Przy dostępie przetwarzane są technicznie niezbędne dane połączenia (np. adres IP, moment, żądany zasób, User-Agent) w celu dostarczenia i zabezpieczenia strony. Strona jest hostowana na Cloudflare (Cloudflare Workers/Pages). Przetwarzanie tych danych odbywa się w ramach eksploatacji technicznej przez Cloudflare.</p>
+
+    <h2>Lokalne przechowywanie w przeglądarce</h2>
+    <p>Abwägen przechowuje dane tylko lokalnie, gdy ty to uruchomisz lub użyjesz ustawienia lokalnego. Te dane pozostają w <code>localStorage</code> Twojej przeglądarki i nie są przesyłane na serwery Abwägen.</p>
+    <ul>
+      <li><strong>Wygląd i ustawienia:</strong> np. jasny, ciemny, system, rozmiar tekstu, kontrast, animacja.</li>
+      <li><strong>Wahlkompass:</strong> odpowiedzi i stan pośredni zapisywane są lokalnie, aby można było kontynuować. Oceny wykonywane są w przeglądarce.</li>
+      <li><strong>Swiper:</strong> odpowiedzi i postęp zapisywane są lokalnie. Ocena wykonywana jest w przeglądarce.</li>
+      <li><strong>Aussagen:</strong> odpowiedzi i postęp zapisywane są lokalnie. Wyświetlanie wykonywane jest w przeglądarce.</li>
+      <li><strong>Profil:</strong> podsumowania wyników z Wahlkompass, Swiper i Aussagen-Check są zapisywane wyłącznie w localStorage Twojej przeglądarki i nigdy nie są wysyłane na serwer. Wszystkie dane możesz usunąć przez "Usuń wszystko" na stronie profilu lub wyeksportować jako JSON.</li>
+    </ul>
+    <p>Te dane lokalne możesz usunąć w każdej chwili przez ustawienia przeglądarki lub funkcję "Resetuj" na odpowiedniej stronie.</p>
+
+    <h2>Linki zewnętrzne</h2>
+    <p>Linki zewnętrzne (np. do źródeł) prowadzą do innych dostawców. Tam obowiązują ich polityki prywatności. Przy normalnym ładowaniu strony nie są doładowywane żadne zasoby zewnętrzne.</p>
+
+    <h2>Kontakt i zgłoszenia</h2>
+    <p>Jeśli zgłaszasz korektę przez GitHub Issue, przesłane przez Ciebie dane są przetwarzane przez GitHub. Prosimy o nieprzesyłanie niepotrzebnych danych osobowych.</p>
+
+    <h2>Podmiot odpowiedzialny</h2>
+    <p>Odpowiedzialny: Syphon161. Kontakt: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Więcej szczegółów w <a href="/pl/imprint/">Impressum</a>.</p>
+
+    <p class="small muted">Nie stanowi porady prawnej. Te wskazówki opisują techniczne przetwarzanie danych tego projektu w stanie aktualnym.</p>
+  </section>
+</Base>

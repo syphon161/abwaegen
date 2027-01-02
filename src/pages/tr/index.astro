@@ -1,0 +1,205 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandMark from "../../components/BrandMark.astro";
+import report from "../../data/neutrality-report.json";
+import briefData from "../../data/brief.json";
+import wahlenData from "../../data/wahlen.json";
+import { berlinToday } from "../../lib/brief-core.mjs";
+const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
+const briefItems = (briefData.items || briefData || []).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+const latestBrief = briefItems[0];
+const electionsAll = (Array.isArray(wahlenData?.items) ? wahlenData.items : (Array.isArray(wahlenData) ? wahlenData : [])).filter((x)=>x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
+const today = berlinToday();
+const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
+const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
+---
+<Base altTr="/tr/" altFr="/fr/" lang="tr" title="Abwägen - Siyaseti anlayın. Kararınızı kendiniz verin." description="Kaynaklı bağımsız siyasi bilgi. Brief, seçimler, partiler, argümanlar ve pusula." active="" altDe="/" altEn="/en/">
+  <section class="lead-grid hero-home">
+    <div class="lead-main">
+      <p class="kicker">Önce tart. Sonra seç.</p>
+      <h1 class="hero-title">Siyaseti anlayın.<br>Kararınızı verin.</h1>
+      <p class="dek">Slogan değil kaynak. Aynı kurallar, açık kanıtlar, kamuya açık düzeltmeler.</p>
+      <div class="lead-actions">
+        <a class="action-main" href="/tr/brief/">Daily Brief'e git <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/tr/parties/">Partileri karşılaştır <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <p class="hero-quicklinks"><span>Ya da doğrudan:</span> <a href="/tr/elections/">Seçimler</a><span aria-hidden="true">·</span><a href="/tr/arguments/">Argümanlar</a><span aria-hidden="true">·</span><a href="/tr/compass/">Pusula</a></p>
+    </div>
+    <aside class="balance-panel" aria-label="İlke">
+      <div class="hero-balance-wrap"><BrandMark class="hero-mark" label="Sakin bir terazi: iki kefede denge." eager /></div>
+      <div class="scale-caption"><span>Aynı kurallar</span><span>Herkes için</span></div>
+      <p>Kaynaklar, kurallar ve düzeltmeler kamuya açıktır.</p>
+    </aside>
+  </section>
+  <div class="trust-bar" aria-label="Trust">
+    <span>Reklamsız</span>
+    <span>Takipsiz</span>
+    <span>Kaynaklı</span>
+    <span>Açık kaynak</span>
+  </div>
+
+
+  <section class="teaser-strip" aria-label="Güncel öne çıkanlar">
+    <div class="teaser-card">
+      <div class="teaser-top"><span class="kicker">Son brief</span><a class="under-link" href="/tr/brief/">Tüm briefler <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      {latestBrief ? (
+        <a class="teaser-main" href="/tr/brief/">
+          <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
+          <h2 class="teaser-title">{latestBrief.title}</h2>
+          <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Kaynak: ${latestBrief.sources[0].label}` : "Kaynak"}</p>
+        </a>
+      ) : (
+        <p class="teaser-meta state-empty">Henüz brief yok.</p>
+      )}
+    </div>
+    <div class="teaser-card">
+      <div class="teaser-top"><span class="kicker">Sonraki seçim</span><a class="under-link" href="/tr/elections/">Tüm seçimler <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      {nextElection ? (
+        <a class="teaser-main" href="/tr/elections/">
+          <p class="teaser-date">{fmtDate(nextElection.date)}</p>
+          <h2 class="teaser-title">{nextElection.name || nextElection.state}</h2>
+          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Sonuçlara bak">{fmtDate(nextElection.date)}</span></p>
+        </a>
+      ) : (
+        <p class="teaser-meta state-empty">Veri setinde seçim tarihi yok.</p>
+      )}
+    </div>
+  </section>
+
+<section class="modules-section">
+    <div class="section-index"><span>Başlangıç</span><span>Bir giriş seçin</span></div>
+    <h2 class="section-heading">Nereden başlamak istersiniz?</h2>
+    <p class="section-lead">Sorunuza uyan bölümü seçin. Her yol kaynaklara ve izlenebilir açıklamalara gider.</p>
+    <div class="module-row module-grid">
+      <a class="explore-card card-brief" href="/tr/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Brief</h3><p>Bugün siyasi olarak önemli olanlar, kaynaklı.</p><small class="card-preview">Günün özeti · {latestBrief ? fmtDate(latestBrief.date) : "—"}</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlen" href="/tr/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Seçimler</h3><p>Tarihler, sonuçlar ve resmî kaynaklar.</p><small class="card-preview">Bundestag + 16 eyalet</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-parteien" href="/tr/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Partiler</h3><p>Programlar aynı tabloda.</p><small class="card-preview">{report.partyCount} parti, aynı tablo</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-argumente" href="/tr/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argümanlar</h3><p>Lehte ve aleyhte, kanıtlı.</p><small class="card-preview">Lehte/aleyhte, kaynaklı</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlkompass" href="/tr/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Pusula</h3><p>Pozisyonları karşılaştır, kendin karar ver.</p><small class="card-preview">8 konu, yerelde</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+
+  
+
+  <section class="manifesto">
+    <div class="section-index"><span>01 / İlke</span><span>İddia değil, denetlenebilirlik</span></div>
+    <div class="manifesto-head">
+      <h2>Görüşe giden<br>kestirme yol yok.</h2>
+      <p>Kimse tamamen tarafsız değildir. Bu yüzden Abwägen bir vaade değil, yönteme dayanır: aynı kurallar, açık kaynaklar, görünür boşluklar, kamuya açık düzeltmeler. Abwägen; bilginin nasıl seçildiğini, düzenlendiğini ve kontrol edildiğini gösterir.</p>
+    </div>
+    <div class="principles">
+      <article><span class="principle-no">01</span><h3>Eşit alan</h3><p>Partiler ve argümanlar aynı biçim ve aynı alanla sunulur.</p></article>
+      <article><span class="principle-no">02</span><h3>Açık kanıt</h3><p>İddialar kaynak, tarih ve gerekirse ilgili bölüme bağlanır.</p></article>
+      <article><span class="principle-no">03</span><h3>Tavsiye yok</h3><p>Pozisyonları düzenleriz. Oyunuz sizin kararınızdır.</p></article>
+      <article><span class="principle-no">04</span><h3>Gizlilik varsayılan</h3><p>Hesap yok, reklam yok, takip yok. Yanıtlar yerelde kalır.</p></article>
+      <article><span class="principle-no">05</span><h3>YZ işaretli</h3><p>YZ destekli taslaklar yayın öncesi görünür şekilde işaretlenir ve kaynaklanır.</p></article>
+      <article><span class="principle-no">06</span><h3>Düzeltme esastır</h3><p>Hatalar ve olası çarpıtmalar için kamuya açık bir yol vardır.</p></article>
+    </div>
+  </section>
+
+  
+  <section class="how-it-works" aria-labelledby="how-it-works-title">
+    <div class="section-index"><span>Süreç</span><span>Nasıl çalışır</span></div>
+    <h2 class="section-heading" id="how-it-works-title">Nasıl çalışır</h2>
+    <p class="section-lead">Her değerlendirmeyi izlenebilir kılan üç adım.</p>
+    <ol class="process-timeline">
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">1</span>
+        <h3>Kaynak</h3>
+        <p>İddialar birincil kaynak, tarih ve bağlamla kaydedilir.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">2</span>
+        <h3>Bağlam</h3>
+        <p>Konular aynı kurallarla, öneri vermeden karşılaştırılır.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">3</span>
+        <h3>Kontrol</h3>
+        <p>Boşluklar, kanıtlar ve düzeltmeler herkese açık kalır.</p>
+      </li>
+    </ol>
+  </section>
+<section class="proof">
+    <div class="section-index"><span>02 / Kontrol</span><span>Kamuya açık</span></div>
+    <div class="proof-layout">
+      <div>
+        <h2>Bize güvenmeyin.<br><em>Denetleyin.</em></h2>
+        <p>Tarafsızlık bir rozet değildir. Abwägen ölçümleri, kaynak kapsamını ve boşlukları açıkça yayınlar. Eksik olan gizlenmez, işaretlenir.</p>
+        <a class="under-link" href="/tr/neutrality/">Kontrol sayfasını aç <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="metric-cards" aria-label="Temel göstergeler">
+        <div class="metric-card">
+          <span class="metric-label">Kaynaklı kayıtlar</span>
+          <b class="metric-value" data-count={hasContent ? Math.round(report.sourceCoverage * 100) : null} data-suffix=" %">{hasContent ? pct(report.sourceCoverage) : "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${hasContent ? Math.round(report.sourceCoverage * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Partiler / programlar</span>
+          <b class="metric-value" data-count={report.partyCount || 0} data-count2={report.programCount || 0} data-sep=" / ">{report.partyCount || "-"} / {report.programCount || "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.programCount ? Math.round((report.partyCount / report.programCount) * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Özetler / argümanlar</span>
+          <b class="metric-value" data-count={report.briefCount || 0} data-count2={report.argumentCount || 0} data-sep=" / ">{report.briefCount || "-"} / {report.argumentCount || "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.argumentCount ? Math.round((report.briefCount / report.argumentCount) * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Yüklemede dış bağlantılar</span>
+          <b class="metric-value" data-count={report.externalConnections ?? 0}>{report.externalConnections}</b>
+          <div class="metric-bar is-good" aria-hidden="true"><i style={`--bar:${report.externalConnections === 0 ? 100 : 0}%`}></i></div>
+        </div>
+        <small class="metric-note">Veri durumu {report.generatedAt} · {report.status}</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="section-index"><span>SSS</span><span>Kısa cevaplar</span></div>
+    <h2 class="section-heading" id="faq-title">Kısa cevaplar</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary><span class="faq-q">Bunun arkasında kim var?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Abwägen, kaynak temelli siyasi bilgi sunan bağımsız bir bilgilendirme projesidir. Kaynak kodu <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a> üzerinde herkese açıktır. İşletmeci bilgileri ve iletişim <a href="/tr/imprint/">künyede</a> yer alır.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Nasıl finanse ediliyor?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Abwägen reklamsızdır ve takip kullanmaz. [DOLDURULACAK, örn.: Abwägen kendi masraflarımı karşıladığım özel bir projedir. Reklam, bağış ve parti parası yoktur.]</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Veriler nereden geliyor?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Veriler resmî kaynaklardan ve açık arayüzlerden gelir; örneğin Bundestag, federal seçim makamı ve abgeordnetenwatch.de. Her içerik ifadesi kaynak ve tarihle kaydedilir. Kullanılan kaynaklar <a href="/tr/sources/">kaynak kütüphanesinde</a> listelenir.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Ne sıklıkla güncelleniyor?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>İçerikler sürekli güncellenir: Günlük Brief ve seçim tarihleri her gün, adlı oylamalar haftalık. Güncel veri durumu ana sayfada gösterilir.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Yapay zekâ kullanılıyor mu ve nerede?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Evet, yapay zekâ yalnızca metin taslakları için kullanılır: Günlük Brief ve program özetleri için. Bu metinler “YZ taslağı” olarak işaretlenir. Pusula, Swiper, İfadeler ve Vaat takibi kurala dayalı çalışır, YZ değerlendirmesi yapmaz; ayrıntılar <a href="/tr/ai-transparency/">YZ şeffaflığı</a> sayfasındadır.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Oy tavsiyesi var mı?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Hayır, Abwägen oy tavsiyesi vermez. Pusula yalnızca yanıtlarınızı belgelenmiş parti pozisyonlarıyla karşılaştırır ve değerlendirme tarayıcınızda yerel olarak yapılır.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Hata nasıl bildirilir?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Hataları en iyi <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> üzerinden bildirirsiniz. Sayfa bağlantısı, kısa bir açıklama ve mümkünse daha iyi bir birincil kaynak yardımcı olur. Belgelenen düzeltmeler <a href="/tr/corrections/">düzeltmeler sayfasında</a> kayda geçer.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="honesty">
+    <p class="kicker">Sınırlar</p>
+    <h2>Kusursuz tarafsızlık<br>mümkün değildir.</h2>
+    <div>
+      <p>Konu seçimi bile bakış açısını kaydırabilir. Bu yüzden Abwägen tarafsızlığı bir etiket olarak iddia etmez; seçimi, kaynakları, kuralları ve düzeltmeleri kamuya açık biçimde denetlenebilir kılar.</p>
+      <a class="under-link" href="/tr/corrections/">Bir çarpıtma bildir <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <div class="not-list">
+      <span>Yapmadıklarımız</span>
+      <p>Oy tavsiyesi yok. Parti puanlaması yok. Haber gibi sunulan yorum yok. Yanıtlarınızı saklama yok. Takip yok.</p>
+    </div>
+  </section>
+</Base>

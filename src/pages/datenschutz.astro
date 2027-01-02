@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Datenschutz: Abwägen" description="Datenschutz: kein Tracking, keine Konten.">
+  <section class="page-hero">
+    <p class="kicker">Rechtliches</p>
+    <h1>Datenschutz.<br>Kurz und klar.</h1>
+    <p class="dek">Abwägen ist so gebaut, dass möglichst wenige Daten anfallen.</p>
+  </section>
+  <section class="content prose">
+    <h2>Grundsatz</h2>
+    <p>Keine Werbung, kein Tracking, keine Analyse-Tracker, kein Konto nötig.</p>
+
+    <h2>Beim Aufruf der Website</h2>
+    <p>Beim Aufruf werden technisch notwendige Verbindungsdaten verarbeitet (zum Beispiel IP-Adresse, Zeitpunkt, angefragte Ressource, User-Agent), um die Seite auszuliefern und abzusichern. Die Website wird über Cloudflare (Cloudflare Workers/Pages) bereitgestellt. Die Verarbeitung dieser Daten erfolgt im Rahmen des technischen Betriebs durch Cloudflare.</p>
+
+    <h2>Lokale Speicherung im Browser</h2>
+    <p>Abwägen speichert Daten nur lokal, wenn du das auslöst oder eine lokale Einstellung nutzt. Diese Daten bleiben im <code>localStorage</code> deines Browsers und werden nicht an Server von Abwägen übertragen.</p>
+    <ul>
+      <li><strong>Darstellung und Einstellungen:</strong> zum Beispiel hell, dunkel, System, Schriftgröße, Kontrast, Animation.</li>
+      <li><strong>Wahlkompass:</strong> Antworten und Zwischenstand werden lokal gespeichert, damit du weitermachen kannst. Die Auswertung läuft im Browser.</li>
+      <li><strong>Swiper:</strong> Antworten und Fortschritt werden lokal gespeichert. Die Auswertung läuft im Browser.</li>
+      <li><strong>Aussagen:</strong> Antworten und Fortschritt werden lokal gespeichert. Die Anzeige läuft im Browser.</li>
+      <li><strong>Profil:</strong> Zusammenfassungen der Ergebnisse aus Wahlkompass, Swiper und Aussagen-Check werden ausschließlich im localStorage deines Browsers gespeichert und nie an einen Server gesendet. Du kannst alle Daten über "Alle löschen" auf der Profilseite entfernen oder als JSON-Datei exportieren.</li>
+    </ul>
+    <p>Du kannst diese lokalen Daten jederzeit über die Browsereinstellungen oder über die Funktion "Zurücksetzen" auf der jeweiligen Seite löschen.</p>
+
+    <h2>Externe Links</h2>
+    <p>Externe Links (zum Beispiel zu Quellen) führen zu anderen Anbietern. Dort gelten deren Datenschutzregelungen. Beim normalen Laden der Seite werden keine externen Ressourcen nachgeladen.</p>
+
+    <h2>Kontakt und Meldungen</h2>
+    <p>Wenn du eine Korrektur über ein GitHub-Issue meldest, werden die von dir übermittelten Daten bei GitHub verarbeitet. Bitte sende keine unnötigen personenbezogenen Daten.</p>
+
+    <h2>Verantwortliche Stelle</h2>
+    <p>Verantwortlich: Syphon161. Kontakt: <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a>. Weitere Angaben stehen im <a href="/impressum/">Impressum</a>.</p>
+
+    <p class="small muted">Keine Rechtsberatung. Diese Hinweise beschreiben die technische Datenverarbeitung dieses Projekts nach aktuellem Stand.</p>
+  </section>
+</Base>

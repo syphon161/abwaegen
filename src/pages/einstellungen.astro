@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import SettingsPanel from "../components/SettingsPanel.astro";
+---
+<Base lang="de" title="Einstellungen - Abwägen" description="Darstellung, Textgröße, Kontrast und Animation lokal einstellen." altDe="/einstellungen/" altEn="/en/settings/" altFr="/fr/settings/" altTr="/tr/settings/" altEs="/es/settings/" altIt="/it/settings/" altPl="/pl/settings/">
+  <section class="page-hero">
+    <p class="kicker">EINSTELLUNGEN</p>
+    <h1>Einstellungen.</h1>
+    <p class="dek">Lokale Einstellungen für diese Website. Ohne Konto, ohne Tracking.</p>
+  </section>
+
+  <section class="content">
+    <div class="stack">
+      <div class="card settings-page-card">
+        <SettingsPanel lang="de" idPrefix="page" />
+      </div>
+      <div class="card">
+        <h2>Datenschutz</h2>
+        <p class="small muted">Diese Einstellungen werden nur lokal in deinem Browser gespeichert (localStorage). Es gibt keine Konten und kein Tracking.</p>
+      </div>
+    </div>
+  </section>
+</Base>

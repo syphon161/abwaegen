@@ -1,0 +1,115 @@
+---
+import Base from "../../layouts/Base.astro";
+import data from "../../data/argument-themen.json";
+const topics = (data.topics || []).map((t) => ({ slug: t.slug, label: t.topic }));
+const totalArgs = (data.topics || []).reduce((s, t) => s + (t.count || ((t.pro?.length || 0) + (t.contra?.length || 0))), 0);
+---
+<Base lang="es" title="Argumentos - Abwägen" description="A favor y en contra con fuentes, costes, viabilidad y verificación." active="argumente" altDe="/argumente/" altEn="/en/arguments/">
+  <section class="page-hero">
+    <p class="kicker">Argumentos</p>
+    <h1>A favor y en contra.<br>Con pruebas.</h1>
+    <p class="dek">Argumentos a favor y en contra, con fuentes, costes, viabilidad y notas de verificación de hechos.</p>
+    <div class="page-meta">
+      <span class="badge">{data.topics?.length || 0} topics</span>
+      <span class="badge">{totalArgs} arguments</span>
+    </div>
+  </section>
+
+  <section class="content">
+</section>
+  <section class="content">
+    <div class="notice" style="margin-bottom:18px;max-width:860px;">
+      <strong>Mezcla de fuentes:</strong> Prioridad a las fuentes primarias (leyes, parlamento, autoridades, programas oficiales). También usamos análisis académicos y medios de prestigio de distintas perspectivas. No se usan fuentes sensacionalistas (por ejemplo, Bild). Las fuentes con un interés o encuadre reconocible se etiquetan de forma transparente. <span class="muted">Abwägen no puede confirmar de forma independiente cada fuente externa en su totalidad en todo momento; la fuente original es la referencia. Los enlaces no implican respaldo. <span class="badge ok" style="margin-left:4px;">✓ verificado</span> = revisado/asignado en el proceso de Abwägen.</span>
+    </div>
+    <div class="archive-controls" aria-label="Buscar" style="margin-bottom:20px;">
+      <label class="field" style="grid-column: span 2;">
+        <span>Buscar</span>
+        <input id="arg-search" type="search" placeholder="Buscar tema, término o palabra clave …" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Tema</span>
+        <select id="arg-topic">
+          <option value="">Todos los temas</option>
+          {topics.map((t) => <option value={t.slug}>{t.label}</option>)}
+        </select>
+      </label>
+      <div class="field archive-actions">
+        <span>&nbsp;</span>
+        <button type="button" class="btn" id="arg-reset">Restablecer filtros</button>
+      </div>
+    </div>
+    <p class="small muted" id="arg-count" aria-live="polite">{topics.length} temas</p>
+
+    <div class="stack" id="arg-list">
+      {(data.topics || []).map((t) => (
+        <article class="card arg-item" data-topic={t.slug} data-area={t.area} data-search={[t.topic, t.question, t.lead, t.area, ...(t.pro || []).map((p) => p.claim), ...(t.contra || []).map((c) => c.claim)].join(' ').toLowerCase()}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class="badge">{t.pro.length} Pro</span>
+            <span class="badge">{t.contra.length} Contra</span>
+          </div>
+          <h2>{t.topic}</h2>
+          <p>{t.question}</p>
+          <div class="split" style="margin-top:18px;">
+            <div>
+              <h3>Pro</h3>
+              <ul class="list-clean">
+                {t.pro.map((p, i) => (
+                  <li key={i}>
+                    <p>{p.claim}</p>
+                    <p class="small muted">Fuente: <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceLabel}</a> ({p.sourceDate})</p>
+                    {p.sourceType && <p class="small muted">Tipo: {p.sourceType}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3>Contra</h3>
+              <ul class="list-clean">
+                {t.contra.map((c, i) => (
+                  <li key={i}>
+                    <p>{c.claim}</p>
+                    <p class="small muted">Fuente: <a href={c.sourceUrl} rel="noopener noreferrer" target="_blank">{c.sourceLabel}</a> ({c.sourceDate})</p>
+                    {c.sourceType && <p class="small muted">Tipo: {c.sourceType}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <dl class="kv" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--color-border);">
+            <dt>Area</dt><dd>{t.area || "No entry."}</dd>
+          </dl>
+        </article>
+      ))}
+    </div>
+    <p class="small muted" id="arg-empty" hidden>Ningún tema coincide con esta búsqueda/filtro.</p>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const search = document.getElementById('arg-search');
+      const topic = document.getElementById('arg-topic');
+      const reset = document.getElementById('arg-reset');
+      const count = document.getElementById('arg-count');
+      const empty = document.getElementById('arg-empty');
+      const cards = Array.from(document.querySelectorAll('.arg-item'));
+      function apply() {
+        const q = (search?.value || '').trim().toLowerCase();
+        const t = topic?.value || '';
+        let shown = 0;
+        cards.forEach((card) => {
+          const hay = (card.getAttribute('data-search') || '').toLowerCase();
+          const top = card.getAttribute('data-topic') || '';
+          const ok = (!q || hay.includes(q)) && (!t || top === t);
+          card.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (count) count.textContent = shown + " de " + cards.length + " temas";
+        if (empty) empty.hidden = shown !== 0;
+      }
+      search?.addEventListener('input', apply);
+      topic?.addEventListener('change', apply);
+      reset?.addEventListener('click', () => { if(search) search.value=''; if(topic) topic.value=''; apply(); search?.focus(); });
+      apply();
+    })();
+  </script>
+</Base>

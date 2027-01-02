@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Zuordnung Wahlkompass-Thesen zu Bundestagsabstimmungen",
+    "note": "Manuelle, konservative Zuordnung nur bei eindeutig passendem Bezug. Keine automatische Textzuordnung. Die Abstimmung zeigt dokumentiertes Fraktionsverhalten; sie ist nicht dasselbe wie eine Programmposition.",
+    "sources": [
+      {
+        "label": "abgeordnetenwatch.de API v2 (Abstimmungen, Bundestag 21)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen"
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "questionId": "q18",
+      "voteId": "aw-poll-6286",
+      "direction": "yes_supports_thesis",
+      "note": "Die Beschlussempfehlung lehnte die Abschaffung des Verbrenner-Verbots ab. Eine Ja-Stimme bedeutet hier: am Verbrenner-Verbot festhalten (passt zur These)."
+    },
+    {
+      "questionId": "q21",
+      "voteId": "aw-poll-6249",
+      "direction": "yes_opposes_thesis",
+      "note": "Die Beschlussempfehlung lehnte einen Stopp des Rückbaus abgeschalteter Kernkraftwerke ab. Eine Ja-Stimme bedeutet hier: Rückbau fortsetzen, also gegen Rückkehr zur Kernenergie (gegen die These)."
+    },
+    {
+      "questionId": "q25",
+      "voteId": "aw-poll-6356",
+      "direction": "yes_supports_thesis",
+      "note": "Abstimmung über die Stabilisierung des Rentenniveaus (inkl. Gleichstellung der Kindererziehungszeiten). Eine Ja-Stimme bedeutet Zustimmung zur Stabilisierung des Rentenniveaus."
+    },
+    {
+      "questionId": "q47",
+      "voteId": "aw-poll-6598",
+      "direction": "yes_supports_thesis",
+      "note": "Antrag auf zusätzliche militärische und humanitäre Unterstützung der Ukraine. Eine Ja-Stimme bedeutet Zustimmung zur zusätzlichen Unterstützung (enthält auch humanitäre Unterstützung)."
+    },
+    {
+      "questionId": "q55",
+      "voteId": "aw-poll-6767",
+      "direction": "yes_supports_thesis",
+      "note": "Entschließungsantrag zu mehr Geld und besseren Bedingungen für Kitas. Betrifft den Kita-Teil der These (Schulen nicht ausdrücklich genannt). Eine Ja-Stimme bedeutet Zustimmung."
+    }
+  ]
+}

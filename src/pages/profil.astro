@@ -1,0 +1,298 @@
+---
+import Base from "../layouts/Base.astro";
+import compass from "../data/compass.json";
+
+const title = "Profil: Ihre politischen Ausrichtungen";
+const description =
+  "Zusammenfassung Ihrer Ergebnisse aus Wahlkompass, Swiper und Aussagen-Check. Alle Daten bleiben in Ihrem Browser.";
+---
+
+<Base title={title} description={description} active="profil">
+  <section class="page-hero">
+    <p class="kicker">Profil</p>
+    <h1>Ihr politisches Profil</h1>
+    <p class="dek">Hier finden Sie eine Übersicht Ihrer Antworten aus Wahlkompass, Swiper und Aussagen-Check.</p>
+  </section>
+
+  <section class="content">
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Datenstatus</p>
+        <h2>Lokale Speicherung</h2>
+      </div>
+      <div class="card-body">
+        <p>Bleibt in Ihrem Browser: Alle Daten werden nur in Ihrem lokalen Speicher gespeichert und an keinen Server gesendet.</p>
+        <div class="profil-actions" style="margin-top:14px;">
+          <button id="btn-loeschen" type="button" class="btn-secondary">Alles löschen</button>
+          <button id="btn-export" type="button" class="btn-primary">Als Datei speichern</button>
+        </div>
+        <div class="profil-import" style="margin-top:10px;">
+          <label for="import-file">Importieren:</label>
+          <input type="file" id="import-file" accept="application/json" />
+          <small class="small muted">JSON-Dateien der drei Tools (.json)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Ergebnisse</p>
+        <h2>Ihre Ergebnisse im Überblick</h2>
+      </div>
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Wahlkompass</h3>
+        <div id="profil-wahlkompass"><p class="small muted">Wird geladen ...</p></div>
+        <div id="profil-wahlkompass-top3"></div>
+      </div>
+      <hr class="profil-divider" />
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Swiper</h3>
+        <div id="profil-swiper"><p class="small muted">Wird geladen ...</p></div>
+      </div>
+      <hr class="profil-divider" />
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Aussagen-Check</h3>
+        <div id="profil-aussagen"><p class="small muted">Wird geladen ...</p></div>
+      </div>
+      <hr class="profil-divider" />
+      <div class="card-body profil-section">
+        <h3 class="profil-section-title">Themenprofil</h3>
+        <p class="small muted" style="margin-top:0;">Ihr Themenprofil über alle drei Tools</p>
+        <div id="profil-themen"><p class="small muted">Wird geladen ...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="profil-compass-data" set:html={JSON.stringify({ parties: compass.parties || [], questions: compass.questions || [] }).replaceAll('<', '\\u003c')}></script>
+  <script>
+    import { COMPASS_PREFIXES } from "../lib/compass-storage.mjs";
+    import { scoreCompass, topParties } from "../lib/compass-score.mjs";
+
+    // Die Tools speichern unter abwaegen_<tool>_v<version> (Swiper zusätzlich
+    // mit Themen-/Karten-Suffix). Statt fester Schlüssel wird nach Präfix
+    // gesucht, damit neuere Tool-Versionen automatisch erkannt werden.
+    const PREFIXES = COMPASS_PREFIXES;
+    const compassData = JSON.parse(document.getElementById('profil-compass-data').textContent);
+
+    function versionOf(key) {
+      const match = key.match(/_v(\d+)/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function keysFor(prefix) {
+      const keys = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith(prefix)) keys.push(key);
+        }
+      } catch (e) {
+        // ignore
+      }
+      // Neueste Version zuerst.
+      return keys.sort((a, b) => versionOf(b) - versionOf(a) || a.localeCompare(b));
+    }
+
+    function load(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function save(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function countAnswers(data) {
+      if (!data || typeof data.answers !== 'object' || data.answers === null) return 0;
+      return Object.values(data.answers).filter((value) => {
+        if (value == null) return false;
+        if (typeof value === 'object' && 'answer' in value) return Boolean(value.answer);
+        return true;
+      }).length;
+    }
+
+    function swiperKeys() {
+      return keysFor(PREFIXES.swiper);
+    }
+
+    function swiperSummary() {
+      const entries = swiperKeys().map((key) => ({ key, data: load(key) }));
+      const answeredIds = new Set();
+      entries.forEach(({ data }) => {
+        if (!data || typeof data.answers !== 'object') return;
+        Object.keys(data.answers).forEach((id) => answeredIds.add(id));
+      });
+      return { entries, count: answeredIds.size };
+    }
+
+    function summarize() {
+      const wahlkompassKey = keysFor(PREFIXES.wahlkompass)[0] || null;
+      const aussagenKey = keysFor(PREFIXES.aussagen)[0] || null;
+      const wahlkompass = wahlkompassKey ? load(wahlkompassKey) : null;
+      const aussagen = aussagenKey ? load(aussagenKey) : null;
+      const swiper = swiperSummary();
+      return {
+        wahlkompass: { key: wahlkompassKey, data: wahlkompass, count: countAnswers(wahlkompass) },
+        swiper: { data: swiper.entries, count: swiper.count },
+        aussagen: { key: aussagenKey, data: aussagen, count: countAnswers(aussagen) }
+      };
+    }
+
+    function row(label, count, emptyText) {
+      if (count > 0) return '<li><strong>' + label + ':</strong> ' + count + (label === 'Aussagen-Check' ? ' beantwortete Aussagen' : ' beantwortete Karten') + '</li>';
+      return '<li><strong>' + label + ':</strong> ' + emptyText + '</li>';
+    }
+
+    function renderTool(id, count, unit, emptyText) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (count > 0) {
+        el.innerHTML = '<p><strong>Beantwortete ' + unit + ':</strong> ' + count + '</p>' +
+          '<p class="small muted">Übereinstimmungen mit Parteien oder Fraktionen werden von den Tools nicht gespeichert und hier deshalb nicht angezeigt.</p>';
+      } else {
+        el.innerHTML = '<p>' + emptyText + '</p>';
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+
+    function renderTop3() {
+      const el = document.getElementById('profil-wahlkompass-top3');
+      if (!el) return;
+      const key = keysFor(PREFIXES.wahlkompass)[0];
+      const data = key ? load(key) : null;
+      const answers = data && typeof data.answers === 'object' ? data.answers : null;
+      if (!answers || !Object.keys(answers).length) { el.innerHTML = ''; return; }
+      const out = scoreCompass({ questions: compassData.questions || [], parties: compassData.parties || [], answers });
+      const top = topParties(out, 3);
+      if (!top.length) {
+        el.innerHTML = '<p class="small muted" style="margin:10px 0 0;">Noch keine Partei mit ausreichend belegten Thesen (mindestens 30 % der beantworteten).</p>';
+        return;
+      }
+      el.innerHTML = '<p class="small muted" style="margin:10px 0 4px;">Höchste Übereinstimmung (mindestens 30 % belegte Thesen):</p>' +
+        '<ol class="list-clean">' + top.map((s, i) => '<li><strong>#' + (i + 1) + ' ' + esc(s.name) + '</strong>: ' + s.pct + ' % <span class="small muted">(' + s.compared + ' belegte Thesen)</span></li>').join('') + '</ol>';
+    }
+
+    function render() {
+      const s = summarize();
+
+      renderTool('profil-wahlkompass', s.wahlkompass.count, 'Karten', 'Keine Daten vorhanden. Bitte den Wahlkompass besuchen und absolvieren.');
+      renderTool('profil-swiper', s.swiper.count, 'Karten', 'Keine Daten vorhanden. Bitte den Swiper besuchen und absolvieren.');
+      renderTool('profil-aussagen', s.aussagen.count, 'Aussagen', 'Keine Daten vorhanden. Bitte den Aussagen-Check absolvieren.');
+      renderTop3();
+
+      const themen = document.getElementById('profil-themen');
+      if (themen) {
+        const any = s.wahlkompass.count + s.swiper.count + s.aussagen.count > 0;
+        if (any) {
+          themen.innerHTML =
+            '<ul>' +
+            row('Wahlkompass', s.wahlkompass.count, 'keine Daten') +
+            row('Swiper', s.swiper.count, 'keine Daten') +
+            row('Aussagen-Check', s.aussagen.count, 'keine Daten') +
+            '</ul>' +
+            '<p class="small muted">Hinweis: Jedes Tool erfasst unterschiedliche politische Ausrichtungen. Es gibt keine Gesamtpunktzahl oder Wahlempfehlung. Die Ergebnisse dienen der selbst-reflexiven Auseinandersetzung mit politischen Themen.</p>';
+        } else {
+          themen.innerHTML = '<p>Keine Daten für ein Themenprofil verfügbar. Absolvieren Sie die drei Tools, um ein Profil zu erhalten.</p>';
+        }
+      }
+    }
+
+    document.getElementById('btn-loeschen')?.addEventListener('click', () => {
+      if (confirm('Wollen Sie wirklich alle lokalen Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
+        try {
+          Object.values(PREFIXES).forEach((prefix) => {
+            keysFor(prefix).forEach((key) => localStorage.removeItem(key));
+          });
+        } catch (e) {
+          // ignore
+        }
+        render();
+        alert('Alle lokalen Daten wurden gelöscht.');
+      }
+    });
+
+    document.getElementById('btn-export')?.addEventListener('click', () => {
+      const s = summarize();
+      const data = {
+        wahlkompassKey: s.wahlkompass.key,
+        wahlkompassData: s.wahlkompass.data,
+        swiperData: Object.fromEntries(s.swiper.data.map(({ key, data }) => [key, data])),
+        aussagenKey: s.aussagen.key,
+        aussagenData: s.aussagen.data,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'abwaegen-profil-' + new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('import-file')?.addEventListener('change', (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (loadEvent) => {
+        try {
+          const data = JSON.parse(String(loadEvent.target.result));
+          if (data.wahlkompassData) {
+            save(data.wahlkompassKey || PREFIXES.wahlkompass + 'v4', data.wahlkompassData);
+          }
+          if (data.aussagenData) {
+            save(data.aussagenKey || PREFIXES.aussagen + 'v1', data.aussagenData);
+          }
+          if (data.swiperData) {
+            if (typeof data.swiperData === 'object' && !Array.isArray(data.swiperData) && Object.keys(data.swiperData).some((k) => k.startsWith(PREFIXES.swiper))) {
+              Object.entries(data.swiperData).forEach(([key, value]) => save(key, value));
+            } else {
+              // Ältere Exporte ohne Schlüssel-Suffix
+              save(PREFIXES.swiper + 'v2_import', data.swiperData);
+            }
+          }
+          render();
+          alert('Daten erfolgreich importiert.');
+        } catch (err) {
+          alert('Fehler beim Parsen der JSON-Datei: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    render();
+  </script>
+</Base>
+
+<style>
+  .profil-actions {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .profil-import {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1rem;
+    min-width: 0;
+  }
+  .profil-import > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .profil-import input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+  }
+</style>

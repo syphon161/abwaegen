@@ -1,0 +1,859 @@
+---
+import glossary from "../data/glossary.json";
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props as Props;
+
+const CATEGORY_IDS: Record<string, string[]> = {
+  wahlen: ["bundeswahlleiterin","sperrklausel","überhangmandat","grundmandat","wahlkreismandat","parteiliste","zweitstimme","ausgleichsmandat","listenmandat","kandidat","partei","kleinpartei","wahlrecht","erststimme","fünf-prozent-hürde","zweitstimmendeckung","wahlen-system","stimmzettel","wahlbenachrichtigung","briefing","wahlkampf","wahlwerbung","wahltermin","wahlberechtigt","stimmrecht","wahlpflicht","stimmabgabe","stimmberechtigt","zusammensetzung","mandat-verteilung","wahlrecht-reform","wahlrecht-informationen","landeswahlleiter","wahlergebnis","wähler","wahlbeteiligung","stimmverteilung","wahlkreiseinteilung","stimmzähler","stimmabfrage-online","briefwahl","landesliste","waehlerverzeichnis","wahlgeheimnis","wahlrechtsgrundsaetze","wahlpruefung"],
+  parlament: ["bundestag","fraktion","namentliche-abstimmung","koalition","oppositionsparteien","gesetzesinitiative","legislaturperiode","fraktionsdisziplin","enthaltung","bundesrat","bundesregierung","bundeskanzler","bundespraesident","konstruktives-misstrauensvotum","vertrauensfrage","vermittlungsausschuss"],
+  recht: ["oberlandesgericht","verfassungsgericht","bundesverfassungsgericht","primaerquelle","grundgesetz","gewaltenteilung","foederalismus"],
+  finanzen: ["schuldenbremse","sondervermoegen","haushalt","parteienfinanzierung","beitragsbemessungsgrenze","co2-preis"],
+  migration: ["asylverfahren","duldung","abschiebung","frontex"],
+};
+
+const copy: Record<string, Record<string, string>> = {
+  de: { kicker: "Nachschlagen", h1: "Politisches Glossar", dek: "Wichtige Begriffe aus Politik und Wahlen, kurz, verständlich und neutral erklärt.", badgeAZ: "A bis Z", badgeSources: "Mit Quellen", termsWord: "Begriffe", termWord: "Begriff", searchEyebrow: "Suche & Index", searchLabel: "Finde einen Begriff", searchPlaceholder: "z. B. Koalition, Haushalt, Fraktion …", searchShort: "Begriff suchen", clearSearch: "Suche leeren", of: "von", reset: "Suche zurücksetzen", jumpToLetter: "Nach Anfangsbuchstaben springen", letterLabel: "Buchstabe", toIndex: "Zum Index", noResultTitle: "Kein passender Begriff gefunden", noResultText: "Probiere einen anderen Suchbegriff oder setze Filter und Suche zurück.", sourcesKicker: "Einordnung", sourcesTitle: "Quellen und Hinweise", sourcesLead1: "Die Begriffe sind redaktionelle Kurzerklärungen in einfacher Sprache. Sie ersetzen keine Rechtsberatung und keine amtlichen Definitionen im Einzelfall.", sourcesLead2: "Zum Nachprüfen und Vertiefen eignen sich diese öffentlichen Nachschlagewerke (abgerufen am 25.12.2026):", source1: "Deutscher Bundestag: Parlamentsbegriffe A bis Z", source1Desc: "Begriffe rund um Parlament, Gesetzgebung und Abgeordnete", source2: "Die Bundeswahlleiterin: Wahl-Lexikon", source2Desc: "Begriffe zu Wahlen, Wahlsystem und amtlichen Ergebnissen", source3: "Bundeszentrale für politische Bildung: Lexika", source3Desc: "Politische Grundbegriffe und Einordnungen", source4: "Grundgesetz für die Bundesrepublik Deutschland", source4Desc: "Verfassungstext, bereitgestellt vom Bundesministerium der Justiz", note: "Fehler gefunden?", corrections: "Korrektur melden", allSources: "Quellenübersicht", noDef: "Keine Angabe.", filterLabel: "Themenfilter", all: "Alle", cat_wahlen: "Wahlen", cat_parlament: "Parlament", cat_recht: "Recht", cat_finanzen: "Finanzen", cat_migration: "Migration" },
+  en: { kicker: "Reference", h1: "Political glossary", dek: "Important terms from politics and elections, explained in a short, clear, and neutral way.", badgeAZ: "A to Z", badgeSources: "With sources", termsWord: "terms", termWord: "term", searchEyebrow: "Search & index", searchLabel: "Find a term", searchPlaceholder: "e.g. coalition, budget, parliamentary group …", searchShort: "Search terms", clearSearch: "Clear search", of: "of", reset: "Reset search", jumpToLetter: "Jump to letter", letterLabel: "Letter", toIndex: "To index", noResultTitle: "No matching term found", noResultText: "Try a different search term or reset filters and search.", sourcesKicker: "Context", sourcesTitle: "Sources and notes", sourcesLead1: "These entries are editorial short explanations in plain language. They do not replace legal advice or official definitions in individual cases.", sourcesLead2: "For verification and further reading, these public reference works are useful (accessed 25 Dec 2026):", source1: "German Bundestag: Parliamentary terms A to Z", source1Desc: "Terms about parliament, legislation, and members", source2: "Federal Returning Officer: Election glossary", source2Desc: "Terms about elections, the electoral system, and official results", source3: "Federal Agency for Civic Education: Glossaries", source3Desc: "Basic political terms and background", source4: "Basic Law for the Federal Republic of Germany", source4Desc: "Constitutional text, provided by the Federal Ministry of Justice", note: "Found an error?", corrections: "Report a correction", allSources: "All sources", noDef: "No information available.", filterLabel: "Topic filter", all: "All", cat_wahlen: "Elections", cat_parlament: "Parliament", cat_recht: "Law", cat_finanzen: "Finance", cat_migration: "Migration" },
+  fr: { kicker: "Référence", h1: "Glossaire politique", dek: "Des termes importants de la politique et des élections, expliqués de manière courte, claire et neutre.", badgeAZ: "A à Z", badgeSources: "Avec sources", termsWord: "termes", termWord: "terme", searchEyebrow: "Recherche & index", searchLabel: "Trouver un terme", searchPlaceholder: "p. ex. coalition, budget, groupe parlementaire …", searchShort: "Rechercher un terme", clearSearch: "Effacer la recherche", of: "sur", reset: "Réinitialiser", jumpToLetter: "Aller à la lettre", letterLabel: "Lettre", toIndex: "Vers l’index", noResultTitle: "Aucun terme correspondant", noResultText: "Essayez un autre terme ou réinitialisez les filtres et la recherche.", sourcesKicker: "Contexte", sourcesTitle: "Sources et remarques", sourcesLead1: "Ces entrées sont de courtes explications rédactionnelles en langage simple. Elles ne remplacent pas un avis juridique ni des définitions officielles.", sourcesLead2: "Pour vérifier et approfondir, ces ouvrages de référence publics sont utiles (consultés le 25.12.2026) :", source1: "Bundestag allemand : Termes parlementaires A à Z", source1Desc: "Termes sur le parlement, la législation et les députés", source2: "Directrice fédérale des élections : Lexique électoral", source2Desc: "Termes sur les élections, le système électoral et les résultats officiels", source3: "Bundeszentrale für politische Bildung : Lexiques", source3Desc: "Notions politiques de base et mises en contexte", source4: "Loi fondamentale pour la République fédérale d’Allemagne", source4Desc: "Texte constitutionnel, fourni par le ministère fédéral de la Justice", note: "Une erreur ?", corrections: "Signaler une correction", allSources: "Toutes les sources", noDef: "Aucune information.", filterLabel: "Filtre thématique", all: "Tous", cat_wahlen: "Élections", cat_parlament: "Parlement", cat_recht: "Droit", cat_finanzen: "Finances", cat_migration: "Migration" },
+  es: { kicker: "Consulta", h1: "Glosario político", dek: "Términos importantes de la política y las elecciones, explicados de forma breve, clara y neutral.", badgeAZ: "De la A a la Z", badgeSources: "Con fuentes", termsWord: "términos", termWord: "término", searchEyebrow: "Búsqueda e índice", searchLabel: "Buscar un término", searchPlaceholder: "p. ej. coalición, presupuesto, grupo parlamentario …", searchShort: "Buscar término", clearSearch: "Borrar búsqueda", of: "de", reset: "Restablecer", jumpToLetter: "Ir a la letra", letterLabel: "Letra", toIndex: "Al índice", noResultTitle: "No se encontró ningún término", noResultText: "Prueba con otro término o restablece los filtros y la búsqueda.", sourcesKicker: "Contexto", sourcesTitle: "Fuentes y notas", sourcesLead1: "Estas entradas son explicaciones editoriales breves en lenguaje sencillo. No sustituyen el asesoramiento legal ni las definiciones oficiales.", sourcesLead2: "Para comprobar y profundizar, sirven estas obras de referencia públicas (consultadas el 25.12.2026):", source1: "Bundestag alemán: Términos parlamentarios A a Z", source1Desc: "Términos sobre el parlamento, la legislación y los diputados", source2: "Directora Federal Electoral: Glosario electoral", source2Desc: "Términos sobre elecciones, sistema electoral y resultados oficiales", source3: "Bundeszentrale für politische Bildung: Léxicos", source3Desc: "Conceptos políticos básicos y contexto", source4: "Ley Fundamental de la República Federal de Alemania", source4Desc: "Texto constitucional, proporcionado por el Ministerio Federal de Justicia", note: "¿Has encontrado un error?", corrections: "Informar de una corrección", allSources: "Todas las fuentes", noDef: "Sin información.", filterLabel: "Filtro temático", all: "Todos", cat_wahlen: "Elecciones", cat_parlament: "Parlamento", cat_recht: "Derecho", cat_finanzen: "Finanzas", cat_migration: "Migración" },
+  it: { kicker: "Consultazione", h1: "Glossario politico", dek: "Termini importanti della politica e delle elezioni, spiegati in modo breve, chiaro e neutrale.", badgeAZ: "Dalla A alla Z", badgeSources: "Con fonti", termsWord: "termini", termWord: "termine", searchEyebrow: "Ricerca e indice", searchLabel: "Trova un termine", searchPlaceholder: "es. coalizione, bilancio, gruppo parlamentare …", searchShort: "Cerca termine", clearSearch: "Cancella ricerca", of: "di", reset: "Reimposta", jumpToLetter: "Vai alla lettera", letterLabel: "Lettera", toIndex: "All’indice", noResultTitle: "Nessun termine trovato", noResultText: "Prova con un altro termine o reimposta filtri e ricerca.", sourcesKicker: "Contesto", sourcesTitle: "Fonti e note", sourcesLead1: "Queste voci sono brevi spiegazioni editoriali in linguaggio semplice. Non sostituiscono consulenza legale né definizioni ufficiali.", sourcesLead2: "Per verificare e approfondire sono utili queste opere di riferimento pubbliche (consultate il 25.12.2026):", source1: "Bundestag tedesco: Termini parlamentari dalla A alla Z", source1Desc: "Termini su parlamento, legislazione e deputati", source2: "Direttrice federale delle elezioni: Glossario elettorale", source2Desc: "Termini su elezioni, sistema elettorale e risultati ufficiali", source3: "Bundeszentrale für politische Bildung: Lessici", source3Desc: "Concetti politici di base e contesto", source4: "Legge fondamentale della Repubblica Federale di Germania", source4Desc: "Testo costituzionale, fornito dal Ministero federale della Giustizia", note: "Hai trovato un errore?", corrections: "Segnala una correzione", allSources: "Tutte le fonti", noDef: "Nessuna informazione.", filterLabel: "Filtro tematico", all: "Tutti", cat_wahlen: "Elezioni", cat_parlament: "Parlamento", cat_recht: "Diritto", cat_finanzen: "Finanze", cat_migration: "Migrazione" },
+  pl: { kicker: "Słownik", h1: "Słownik polityczny", dek: "Ważne pojęcia z polityki i wyborów, wyjaśnione krótko, jasno i neutralnie.", badgeAZ: "Od A do Z", badgeSources: "Ze źródłami", termsWord: "pojęć", termWord: "pojęcie", searchEyebrow: "Szukaj i indeks", searchLabel: "Znajdź pojęcie", searchPlaceholder: "np. koalicja, budżet, frakcja …", searchShort: "Szukaj pojęcia", clearSearch: "Wyczyść wyszukiwanie", of: "z", reset: "Resetuj", jumpToLetter: "Przejdź do litery", letterLabel: "Litera", toIndex: "Do indeksu", noResultTitle: "Nie znaleziono pasującego pojęcia", noResultText: "Spróbuj innego hasła lub zresetuj filtry i wyszukiwanie.", sourcesKicker: "Kontekst", sourcesTitle: "Źródła i uwagi", sourcesLead1: "Te hasła to redakcyjne, krótkie wyjaśnienia w prostym języku. Nie zastępują porady prawnej ani oficjalnych definicji.", sourcesLead2: "Do sprawdzenia i pogłębienia przydatne są te publiczne źródła referencyjne (dostęp: 25.12.2026):", source1: "Bundestag niemiecki: Pojęcia parlamentarne A do Z", source1Desc: "Pojęcia dotyczące parlamentu, legislacji i posłów", source2: "Federalna Komisarz Wyborcza: Leksykon wyborczy", source2Desc: "Pojęcia dotyczące wyborów, systemu wyborczego i oficjalnych wyników", source3: "Bundeszentrale für politische Bildung: Leksykony", source3Desc: "Podstawowe pojęcia polityczne i kontekst", source4: "Ustawa Zasadnicza Republiki Federalnej Niemiec", source4Desc: "Tekst konstytucji, udostępniony przez Federalne Ministerstwo Sprawiedliwości", note: "Znalazłeś błąd?", corrections: "Zgłoś poprawkę", allSources: "Wszystkie źródła", noDef: "Brak informacji.", filterLabel: "Filtr tematu", all: "Wszystkie", cat_wahlen: "Wybory", cat_parlament: "Parlament", cat_recht: "Prawo", cat_finanzen: "Finanse", cat_migration: "Migracja" },
+  pt: { kicker: "Consulta", h1: "Glossário político", dek: "Termos importantes da política e das eleições, explicados de forma curta, clara e neutra.", badgeAZ: "De A a Z", badgeSources: "Com fontes", termsWord: "termos", termWord: "termo", searchEyebrow: "Pesquisa e índice", searchLabel: "Encontrar um termo", searchPlaceholder: "p. ex. coligação, orçamento, grupo parlamentar …", searchShort: "Pesquisar termo", clearSearch: "Limpar pesquisa", of: "de", reset: "Repor", jumpToLetter: "Ir para a letra", letterLabel: "Letra", toIndex: "Para o índice", noResultTitle: "Nenhum termo encontrado", noResultText: "Tente outro termo ou reponha os filtros e a pesquisa.", sourcesKicker: "Contexto", sourcesTitle: "Fontes e notas", sourcesLead1: "Estas entradas são explicações editoriais curtas em linguagem simples. Não substituem aconselhamento jurídico nem definições oficiais.", sourcesLead2: "Para verificar e aprofundar, estas obras de referência públicas são úteis (consultadas em 25.12.2026):", source1: "Bundestag alemão: Termos parlamentares de A a Z", source1Desc: "Termos sobre parlamento, legislação e deputados", source2: "Diretora Federal Eleitoral: Glossário eleitoral", source2Desc: "Termos sobre eleições, sistema eleitoral e resultados oficiais", source3: "Bundeszentrale für politische Bildung: Léxicos", source3Desc: "Conceitos políticos básicos e enquadramento", source4: "Lei Fundamental da República Federal da Alemanha", source4Desc: "Texto constitucional, disponibilizado pelo Ministério Federal da Justiça", note: "Encontrou um erro?", corrections: "Reportar correção", allSources: "Todas as fontes", noDef: "Sem informação.", filterLabel: "Filtro de tema", all: "Todos", cat_wahlen: "Eleições", cat_parlament: "Parlamento", cat_recht: "Direito", cat_finanzen: "Finanças", cat_migration: "Migração" },
+  tr: { kicker: "Başvuru", h1: "Siyasi sözlük", dek: "Siyaset ve seçimlerle ilgili önemli terimler, kısa, anlaşılır ve tarafsız biçimde açıklanır.", badgeAZ: "A'dan Z'ye", badgeSources: "Kaynaklı", termsWord: "terim", termWord: "terim", searchEyebrow: "Arama ve dizin", searchLabel: "Terim bul", searchPlaceholder: "ör. koalisyon, bütçe, parlamento grubu …", searchShort: "Terim ara", clearSearch: "Aramayı temizle", of: "/", reset: "Sıfırla", jumpToLetter: "Harfe git", letterLabel: "Harf", toIndex: "Dizine dön", noResultTitle: "Eşleşen terim bulunamadı", noResultText: "Başka bir terim deneyin veya filtreleri ve aramayı sıfırlayın.", sourcesKicker: "Bağlam", sourcesTitle: "Kaynaklar ve notlar", sourcesLead1: "Bu maddeler sade dilde yazılmış kısa editoryal açıklamalardır. Hukuki danışmanlığın veya resmi tanımların yerini tutmaz.", sourcesLead2: "Doğrulama ve daha fazla bilgi için şu kamuya açık başvuru kaynakları yararlıdır (erişim: 25.12.2026):", source1: "Alman Federal Meclisi: Parlamento terimleri A-Z", source1Desc: "Parlamento, yasama ve milletvekilleriyle ilgili terimler", source2: "Federal Seçim İdaresi: Seçim sözlüğü", source2Desc: "Seçimler, seçim sistemi ve resmi sonuçlarla ilgili terimler", source3: "Bundeszentrale für politische Bildung: Sözlükler", source3Desc: "Temel siyasi kavramlar ve bağlam", source4: "Almanya Federal Cumhuriyeti Temel Yasası", source4Desc: "Anayasa metni, Federal Adalet Bakanlığı tarafından sunulur", note: "Bir hata mı buldunuz?", corrections: "Düzeltme bildirin", allSources: "Tüm kaynaklar", noDef: "Bilgi yok.", filterLabel: "Konu filtresi", all: "Tümü", cat_wahlen: "Seçimler", cat_parlament: "Parlamento", cat_recht: "Hukuk", cat_finanzen: "Finans", cat_migration: "Göç" },
+};
+
+const t = copy[lang] || copy.de;
+const categories = ["wahlen","parlament","recht","finanzen","migration"] as const;
+
+const CATEGORY_ICONS: Record<string, string> = {
+  all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
+  wahlen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>',
+  parlament: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-5h5v5"/></svg>',
+  recht: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 7h10"/><path d="M7 7l-3.2 6.2a3.2 3.2 0 0 0 6.4 0L7 7z"/><path d="M17 7l-3.2 6.2a3.2 3.2 0 0 0 6.4 0L17 7z"/></svg>',
+  finanzen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.4 9.3c-.5-.8-1.4-1.2-2.4-1.2-1.5 0-2.6.8-2.6 2 0 2.7 5.2 1.3 5.2 4.1 0 1.2-1.1 2-2.6 2-1 0-1.9-.4-2.4-1.2"/><path d="M12 6.4v11.2"/></svg>',
+  migration: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.5 3.7 5.4 3.7 8.5s-1.3 6-3.7 8.5c-2.4-2.5-3.7-5.4-3.7-8.5S9.6 6 12 3.5z"/></svg>',
+};
+
+const INDEX_TITLE: Record<string, string> = {
+  de: "Index", en: "Index", fr: "Index", es: "Índice", it: "Indice", pl: "Indeks", pt: "Índice", tr: "Dizin",
+};
+const indexTitle = INDEX_TITLE[lang] || "Index";
+const SURPRISE_LABEL: Record<string, string> = {
+  de: "Zufälliger Begriff", en: "Surprise me", fr: "Terme au hasard", es: "Término al azar",
+  it: "Termine a caso", pl: "Losowe pojęcie", pt: "Termo aleatório", tr: "Rastgele terim",
+};
+const surpriseLabel = SURPRISE_LABEL[lang] || SURPRISE_LABEL.en;
+const countNoun: Record<string, string> = { de: "Begriffen" };
+const termsWordCount = countNoun[lang] || t.termsWord;
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+const sortedEntries = [...glossary]
+  .filter((entry) => entry?.term?.[lang] || entry?.term?.de)
+  .map((entry) => {
+    const cats = categories.filter((c) => CATEGORY_IDS[c].includes(entry.id));
+    return {
+      ...entry,
+      label: entry.term?.[lang] || entry.term?.de || "",
+      definition: entry.def?.[lang] || entry.def?.de || t.noDef,
+      cats,
+    };
+  })
+  .sort((a, b) => a.label.localeCompare(b.label, lang === "tr" ? "tr" : lang));
+
+const entries = sortedEntries.map((entry, index) => ({ ...entry, no: index + 1 }));
+
+function groupLetter(term: string): string {
+  const first = (term || "").trim().charAt(0).toUpperCase();
+  const normalized = first.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace("Ä","A").replace("Ö","O").replace("Ü","U").replace("İ","I").replace("Ş","S").replace("Ğ","G").replace("Ç","C");
+  return /[A-Z]/.test(normalized) ? normalized : "#";
+}
+
+const groups: { letter: string; terms: typeof entries }[] = [];
+for (const entry of entries) {
+  const letter = groupLetter(entry.label);
+  let group = groups.find((g) => g.letter === letter);
+  if (!group) { group = { letter, terms: [] }; groups.push(group); }
+  group.terms.push(entry);
+}
+groups.sort((a, b) => a.letter.localeCompare(b.letter, lang === "tr" ? "tr" : lang));
+const groupByLetter = new Map(groups.map((group) => [group.letter, group]));
+const total = entries.length;
+---
+
+  <section class="page-hero glossar-masthead">
+    <p class="kicker glossar-kicker"><span class="glossar-kicker-rule" aria-hidden="true"></span>{t.kicker}</p>
+    <h1 class="glossar-title">{t.h1}<span class="glossar-title-dot" aria-hidden="true">.</span></h1>
+    <p class="dek glossar-dek">{t.dek}</p>
+    <div class="glossar-masthead-meta">
+      <span class="glossar-meta-item"><strong>{total}</strong> {t.termsWord}</span>
+      <span class="glossar-meta-sep" aria-hidden="true"></span>
+      <span class="glossar-meta-item">{t.badgeAZ}</span>
+      <span class="glossar-meta-sep" aria-hidden="true"></span>
+      <span class="glossar-meta-item">{t.badgeSources}</span>
+      <button type="button" class="glossar-random" id="glossar-surprise">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+        <span>{surpriseLabel}</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="content glossar-content">
+    <div class="glossar-bar" id="glossar-index">
+      <div class="glossar-bar-main">
+        <label class="glossar-search">
+          <svg class="glossar-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="glossar-search" class="glossar-search-input" placeholder={t.searchPlaceholder} aria-label={t.searchLabel} autocomplete="off" spellcheck="false" />
+          <button type="button" class="glossar-search-clear" id="glossar-input-clear" aria-label={t.clearSearch} hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+          <kbd class="glossar-kbd" id="glossar-kbd" aria-hidden="true">/</kbd>
+        </label>
+        <div class="glossar-filters" role="group" aria-label={t.filterLabel}>
+          <button type="button" class="glossar-filter is-active" data-filter="all" aria-pressed="true">{t.all}</button>
+          {categories.map((cat) => (
+            <button type="button" class="glossar-filter" data-filter={cat} aria-pressed="false">{t[`cat_${cat}`]}</button>
+          ))}
+        </div>
+      </div>
+      <nav class="glossar-az" id="glossar-az" aria-label={t.jumpToLetter}>
+        {alphabet.map((letter) => {
+          const group = groupByLetter.get(letter);
+          return group ? (
+            <a class="glossar-az-letter" href={`#glossar-${letter}`} data-letter-link={letter} aria-label={`${t.letterLabel} ${letter}`}>{letter}</a>
+          ) : (
+            <span class="glossar-az-letter is-empty" aria-disabled="true" aria-hidden="true">{letter}</span>
+          );
+        })}
+      </nav>
+    </div>
+
+    <div class="glossar-groups" id="glossar-groups">
+      {groups.map((group) => (
+        <section class="glossar-group" id={`glossar-${group.letter}`} data-letter-section={group.letter} aria-labelledby={`glossar-heading-${group.letter}`}>
+          <header class="glossar-group-head">
+            <h2 class="glossar-group-title" id={`glossar-heading-${group.letter}`}>
+              <span class="glossar-group-letter">{group.letter}</span>
+              <span class="glossar-group-count">
+                <span data-letter-count={group.letter}>{group.terms.length}</span>
+                <span data-letter-count-word={group.letter} data-singular={t.termWord} data-plural={t.termsWord}>{group.terms.length === 1 ? t.termWord : t.termsWord}</span>
+              </span>
+            </h2>
+            <span class="glossar-group-rule" aria-hidden="true"></span>
+            <a class="glossar-group-top" href="#glossar-index">{t.toIndex}<span aria-hidden="true">↑</span></a>
+          </header>
+
+          <dl class="glossar-grid">
+            {group.terms.map((entry) => (
+              <div class="glossar-entry" id={`begriff-${entry.id}`} data-cats={entry.cats.join(" ")} data-search={`${entry.label} ${entry.definition}`.toLocaleLowerCase(lang)}>
+                <dt class="glossar-entry-term">
+                  <span class="glossar-entry-no" aria-hidden="true">{String(entry.no).padStart(2, "0")}</span>
+                  <a class="glossar-term-link" href={`#begriff-${entry.id}`}>
+                    <span class="glossar-term-link-text">{entry.label}</span>
+                    <svg class="glossar-term-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                  </a>
+                </dt>
+                <dd class="glossar-term-def">{entry.definition}</dd>
+                {entry.cats.length > 0 && (
+                  <dd class="glossar-entry-meta">
+                    {entry.cats.map((cat) => (
+                      <span class="glossar-entry-cat">{t[`cat_${cat}`]}</span>
+                    ))}
+                  </dd>
+                )}
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+
+    <div id="glossar-empty" class="glossar-empty" hidden>
+      <span class="glossar-empty-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+      </span>
+      <p class="glossar-empty-title">{t.noResultTitle}</p>
+      <p class="glossar-empty-text">{t.noResultText}</p>
+      <button type="button" class="btn glossar-empty-reset" id="glossar-empty-reset">{t.reset}</button>
+    </div>
+
+    <aside class="glossar-sources" aria-labelledby="glossar-sources-title">
+      <p class="glossar-sources-kicker">{t.sourcesKicker}</p>
+      <h2 class="glossar-sources-title" id="glossar-sources-title">{t.sourcesTitle}</h2>
+      <p class="glossar-sources-lead">{t.sourcesLead1}</p>
+      <p class="glossar-sources-lead">{t.sourcesLead2}</p>
+      <ul class="glossar-source-list">
+        <li class="glossar-source-item"><a href="https://www.bundestag.de/services/glossar" target="_blank" rel="noopener noreferrer">{t.source1}</a><span>{t.source1Desc}</span></li>
+        <li class="glossar-source-item"><a href="https://www.bundeswahlleiterin.de/service/glossar.html" target="_blank" rel="noopener noreferrer">{t.source2}</a><span>{t.source2Desc}</span></li>
+        <li class="glossar-source-item"><a href="https://www.bpb.de/kurz-knapp/lexika/" target="_blank" rel="noopener noreferrer">{t.source3}</a><span>{t.source3Desc}</span></li>
+        <li class="glossar-source-item"><a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer">{t.source4}</a><span>{t.source4Desc}</span></li>
+      </ul>
+      <p class="glossar-sources-note">{t.note} <a href={lang === "de" ? "/korrekturen/" : `/${lang}/corrections/`}>{t.corrections}</a> · <a href={lang === "de" ? "/quellen/" : `/${lang}/sources/`}>{t.allSources}</a></p>
+    </aside>
+  </section>
+
+<script is:inline define:vars={{ total, lang }}>
+    const input = document.getElementById('glossar-search');
+    const clearBtn = document.getElementById('glossar-input-clear');
+    const kbd = document.getElementById('glossar-kbd');
+    const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
+    const letterLinks = Array.from(document.querySelectorAll('[data-letter-link]'));
+    const sections = Array.from(document.querySelectorAll('[data-letter-section]'));
+    const entries = Array.from(document.querySelectorAll('.glossar-entry'));
+    const empty = document.getElementById('glossar-empty');
+    const countNum = document.getElementById('glossar-count-num');
+    const emptyReset = document.getElementById('glossar-empty-reset');
+    const surpriseBtn = document.getElementById('glossar-surprise');
+    const bar = document.getElementById('glossar-index');
+    const azNav = document.getElementById('glossar-az');
+    let activeFilter = 'all';
+    let lastCurrentLetter = '';
+    let scrollTicking = false;
+
+    function normalize(value) { return String(value || '').toLocaleLowerCase(lang || 'de').trim(); }
+    function escapeRegExp(value) { return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function clearMarks(root) {
+      root.querySelectorAll('mark.glossar-mark').forEach((mark) => {
+        const text = document.createTextNode(mark.textContent || '');
+        mark.replaceWith(text);
+      });
+      root.normalize();
+    }
+
+    function highlightTextNodes(root, query) {
+      clearMarks(root);
+      if (!query || query.length < 2) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement && node.parentElement.closest('mark.glossar-mark')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      const re = new RegExp(escapeRegExp(query), 'gi');
+      nodes.forEach((node) => {
+        const text = node.nodeValue || '';
+        re.lastIndex = 0;
+        let match;
+        let last = 0;
+        let changed = false;
+        const frag = document.createDocumentFragment();
+        while ((match = re.exec(text)) !== null) {
+          const start = match.index;
+          const end = start + match[0].length;
+          if (start > last) frag.appendChild(document.createTextNode(text.slice(last, start)));
+          const mark = document.createElement('mark');
+          mark.className = 'glossar-mark';
+          mark.textContent = text.slice(start, end);
+          frag.appendChild(mark);
+          last = end;
+          changed = true;
+          if (re.lastIndex === match.index) re.lastIndex++;
+        }
+        if (!changed) return;
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    function headerHeight() {
+      const siteTop = document.querySelector('.site-top');
+      return siteTop ? Math.ceil(siteTop.getBoundingClientRect().height) : 76;
+    }
+
+    function syncStickyTop() {
+      document.documentElement.style.setProperty('--glossar-sticky-top', headerHeight() + 'px');
+    }
+
+    function barHeight() {
+      return bar ? bar.offsetHeight : 118;
+    }
+
+    function currentLetter() {
+      const offset = headerHeight() + barHeight() + 18;
+      let current = '';
+      for (const section of sections) {
+        if (section.hidden) continue;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= offset + 28) current = section.getAttribute('data-letter-section') || '';
+      }
+      if (!current) {
+        const first = sections.find((s) => !s.hidden);
+        if (first) current = first.getAttribute('data-letter-section') || '';
+      }
+      return current;
+    }
+
+    function syncCurrentLetter() {
+      const cur = currentLetter();
+      if (cur === lastCurrentLetter) return;
+      lastCurrentLetter = cur;
+      letterLinks.forEach((link) => {
+        const isCurrent = (link.getAttribute('data-letter-link') || '') === cur;
+        link.classList.toggle('is-current', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'true');
+          const nav = link.parentElement;
+          if (nav && nav.scrollWidth > nav.clientWidth) {
+            const linkLeft = link.offsetLeft;
+            const linkRight = linkLeft + link.offsetWidth;
+            const viewLeft = nav.scrollLeft;
+            const viewRight = viewLeft + nav.clientWidth;
+            if (linkLeft < viewLeft + 8 || linkRight > viewRight - 8) {
+              const left = linkLeft - nav.clientWidth / 2 + link.offsetWidth / 2;
+              const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              nav.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+          }
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function syncFilterUI() {
+      filterButtons.forEach((button) => {
+        const on = button.getAttribute('data-filter') === activeFilter;
+        button.classList.toggle('is-active', on);
+        button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function filter(query) {
+      const q = normalize(query);
+      let visible = 0;
+
+      entries.forEach((entry) => {
+        const haystack = normalize(entry.dataset.search);
+        const cats = String(entry.dataset.cats || '').split(/\s+/).filter(Boolean);
+        const catOk = activeFilter === 'all' || cats.includes(activeFilter);
+        const show = catOk && (!q || haystack.includes(q));
+        entry.hidden = !show;
+        if (show) visible++;
+        const title = entry.querySelector('.glossar-term-link-text');
+        const def = entry.querySelector('.glossar-term-def');
+        if (title) highlightTextNodes(title, show ? q : '');
+        if (def) highlightTextNodes(def, show ? q : '');
+      });
+
+      sections.forEach((section) => {
+        const letter = section.getAttribute('data-letter-section') || '';
+        const matches = section.querySelectorAll('.glossar-entry:not([hidden])').length;
+        section.hidden = matches === 0;
+        const countEl = section.querySelector('[data-letter-count]');
+        if (countEl) countEl.textContent = String(matches);
+        const wordEl = section.querySelector('[data-letter-count-word]');
+        if (wordEl) {
+          const singular = wordEl.getAttribute('data-singular') || '';
+          const plural = wordEl.getAttribute('data-plural') || singular;
+          wordEl.textContent = matches === 1 ? singular : plural;
+        }
+        const link = letterLinks.find((l) => l.getAttribute('data-letter-link') === letter);
+        if (link) {
+          link.classList.toggle('is-muted', matches === 0);
+          link.classList.toggle('is-active', (q.length > 0 || activeFilter !== 'all') && matches > 0);
+          link.setAttribute('aria-disabled', matches === 0 ? 'true' : 'false');
+        }
+      });
+
+      if (countNum) countNum.textContent = String(visible);
+      if (empty) empty.hidden = visible > 0;
+      if (clearBtn) clearBtn.hidden = !q;
+      if (kbd) kbd.hidden = !!q || document.activeElement === input;
+      syncCurrentLetter();
+    }
+
+    function clearAll(focusTarget) {
+      activeFilter = 'all';
+      if (input) input.value = '';
+      syncFilterUI();
+      filter('');
+      (focusTarget || input)?.focus();
+    }
+
+    input?.addEventListener('input', () => filter(input.value));
+    input?.addEventListener('focus', () => { if (kbd) kbd.hidden = true; });
+    input?.addEventListener('blur', () => { if (kbd && !input.value) kbd.hidden = false; });
+    clearBtn?.addEventListener('click', () => clearAll(input));
+    emptyReset?.addEventListener('click', () => clearAll(input));
+
+    filterButtons.forEach((button) => button.addEventListener('click', () => {
+      activeFilter = button.getAttribute('data-filter') || 'all';
+      syncFilterUI();
+      filter(input ? input.value : '');
+    }));
+
+    surpriseBtn?.addEventListener('click', () => {
+      activeFilter = 'all';
+      if (input) input.value = '';
+      syncFilterUI();
+      filter('');
+      const pool = entries.filter((entry) => !entry.hidden);
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      if (!target) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = target.getBoundingClientRect().top + window.scrollY - (headerHeight() + barHeight() + 18);
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+      target.classList.remove('is-flash');
+      void target.offsetWidth;
+      target.classList.add('is-flash');
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + target.id);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+      event.preventDefault();
+      input?.focus();
+    });
+
+    function scrollToHash(hash, behavior) {
+      const target = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      if (!target) return false;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = target.getBoundingClientRect().top + window.scrollY - (headerHeight() + barHeight() + 18);
+      window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : (behavior || 'smooth') });
+      return true;
+    }
+
+    document.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!link || !link.closest('.glossar-masthead, .glossar-content')) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      if (!document.getElementById(decodeURIComponent(hash.slice(1)))) return;
+      event.preventDefault();
+      if (window.history && window.history.pushState) window.history.pushState(null, '', hash);
+      scrollToHash(hash);
+    });
+
+    let resizeTicking = false;
+    window.addEventListener('resize', () => {
+      if (resizeTicking) return;
+      resizeTicking = true;
+      requestAnimationFrame(() => { resizeTicking = false; syncStickyTop(); syncCurrentLetter(); });
+    });
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => { scrollTicking = false; syncCurrentLetter(); });
+    }, { passive: true });
+
+    syncStickyTop();
+    filter('');
+    if (window.location.hash) {
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollToHash(window.location.hash, 'auto')));
+    }
+</script>
+
+<style>
+  /* ============ Glossar: editorial reference design ============ */
+
+  .glossar-masthead {
+    padding-top: clamp(44px, 7vw, 84px) !important;
+    padding-bottom: clamp(30px, 4.5vw, 52px) !important;
+  }
+  .glossar-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 20px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .glossar-kicker-rule { width: 28px; height: 2px; border-radius: 2px; background: var(--color-accent); }
+  .glossar-title {
+    margin: 0 0 18px;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(3.1rem, 7.4vw, 5.9rem);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    color: var(--color-text);
+  }
+  .glossar-title-dot { color: var(--color-accent); }
+  .glossar-dek {
+    max-width: 62ch;
+    margin: 0;
+    font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+    line-height: 1.72;
+    color: var(--color-text-muted);
+  }
+  .glossar-masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px 15px;
+    margin-top: 28px;
+  }
+  .glossar-meta-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  .glossar-meta-item strong {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .glossar-meta-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--color-border-strong); opacity: 0.45; }
+  .glossar-random {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .glossar-random svg { width: 15px; height: 15px; color: var(--color-primary); flex: none; }
+  .glossar-random:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-border));
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .glossar-random:active { transform: translateY(0); }
+  .glossar-random:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+  .glossar-content { padding-top: 6px !important; padding-bottom: clamp(64px, 9vw, 110px) !important; }
+
+  /* ===== Sticky index bar ===== */
+  .glossar-bar {
+    position: sticky;
+    top: var(--glossar-sticky-top, 76px);
+    z-index: 40;
+    margin: 0;
+    padding: 13px 0 11px;
+    background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.22);
+    backdrop-filter: blur(18px) saturate(1.22);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .glossar-bar-main { display: flex; align-items: center; gap: 16px; }
+  .glossar-search { position: relative; flex: 1 1 360px; min-width: 0; display: block; }
+  .glossar-search-icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    color: var(--color-text-muted); pointer-events: none;
+  }
+  .glossar-search-input {
+    width: 100%;
+    min-height: 47px !important;
+    padding: 0 86px 0 47px !important;
+    font-size: 0.96rem !important;
+    color: var(--color-text) !important;
+    background: color-mix(in srgb, var(--color-surface) 72%, var(--color-bg)) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: 14px !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  }
+  .glossar-search-input::placeholder { color: var(--color-text-muted); opacity: 0.82; }
+  .glossar-search-input:focus {
+    outline: none !important;
+    border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-border)) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 13%, transparent);
+  }
+  .glossar-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+  .glossar-search-clear {
+    position: absolute; right: 45px; top: 50%; transform: translateY(-50%);
+    width: 29px; height: 29px; display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 9px; background: transparent; color: var(--color-text-muted); cursor: pointer;
+  }
+  .glossar-search-clear[hidden] { display: none; }
+  .glossar-search-clear:hover { background: var(--color-bg-muted); color: var(--color-text); }
+  .glossar-search-clear:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .glossar-kbd {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    min-width: 25px; height: 25px; padding: 0 7px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 7px;
+    background: var(--color-surface); color: var(--color-text-muted);
+    font-size: 0.73rem; font-family: inherit;
+  }
+
+  .glossar-filters { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+  .glossar-filter {
+    appearance: none; -webkit-appearance: none;
+    border: 0; background: transparent;
+    min-height: 40px; padding: 8px 13px;
+    border-radius: 999px;
+    font: inherit; font-size: 0.83rem; font-weight: 650;
+    color: var(--color-text-muted); cursor: pointer; white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .glossar-filter:hover { color: var(--color-text); background: var(--color-bg-muted); }
+  .glossar-filter.is-active { color: var(--color-primary); background: var(--color-primary-soft); font-weight: 800; }
+  .glossar-filter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  .glossar-az { display: flex; gap: 2px; margin-top: 11px; }
+  .glossar-az-letter {
+    position: relative;
+    flex: 1 1 0; min-width: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 33px; border-radius: 9px;
+    font-size: 0.8rem; font-weight: 700; color: var(--color-text-soft);
+    text-decoration: none; cursor: pointer;
+    transition: color 0.14s ease, background-color 0.14s ease;
+  }
+  a.glossar-az-letter:hover { color: var(--color-text); background: var(--color-bg-muted); text-decoration: none; }
+  .glossar-az-letter.is-empty { color: var(--color-text-muted); opacity: 0.32; cursor: default; pointer-events: none; }
+  .glossar-az-letter.is-muted { opacity: 0.3; }
+  .glossar-az-letter.is-active { color: var(--color-text); font-weight: 800; }
+  .glossar-az-letter.is-current { color: var(--color-primary); font-weight: 800; }
+  .glossar-az-letter.is-current::after {
+    content: ""; position: absolute; left: 50%; bottom: 0;
+    transform: translateX(-50%); width: 17px; height: 2px; border-radius: 2px;
+    background: var(--color-primary);
+  }
+  .glossar-az-letter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  /* ===== Groups ===== */
+  .glossar-groups { display: grid; gap: clamp(44px, 6.5vw, 84px); margin-top: clamp(30px, 4vw, 52px); }
+  .glossar-group { scroll-margin-top: calc(var(--glossar-sticky-top, 76px) + var(--glossar-bar-h, 112px) + 20px); }
+  .glossar-group-head { display: flex; align-items: center; gap: 18px; margin-bottom: 4px; }
+  .glossar-group-title { display: flex; align-items: baseline; gap: 17px; margin: 0; min-width: 0; }
+  .glossar-group-letter {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(2.7rem, 4.6vw, 3.7rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--color-text);
+  }
+  .glossar-group-count {
+    display: inline-flex; align-items: baseline; gap: 7px;
+    font-size: 0.71rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--color-text-muted); white-space: nowrap;
+  }
+  .glossar-group-count [data-letter-count] {
+    font-size: 0.88rem; letter-spacing: 0; color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .glossar-group-rule { flex: 1 1 auto; height: 1px; background: var(--color-border); }
+  .glossar-group-top {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
+    min-height: 40px; font-size: 0.8rem; font-weight: 650;
+    color: var(--color-text-muted); text-decoration: none; white-space: nowrap;
+  }
+  .glossar-group-top span { transition: transform 0.16s ease; }
+  .glossar-group-top:hover { color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+  .glossar-group-top:hover span { transform: translateY(-2px); }
+  .glossar-group-top:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 5px; }
+
+  /* ===== Entries: editorial hairline grid ===== */
+  .glossar-grid {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: 1fr;
+    column-gap: clamp(34px, 4.6vw, 76px);
+  }
+  @media (min-width: 880px) {
+    .glossar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .glossar-entry {
+    position: relative;
+    margin: 0;
+    padding: 23px 0 25px;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: calc(var(--glossar-sticky-top, 76px) + var(--glossar-bar-h, 112px) + 20px);
+  }
+  .glossar-entry-term { margin: 0; display: flex; align-items: baseline; gap: 13px; }
+  .glossar-entry-no {
+    flex: 0 0 auto;
+    font-family: var(--font-serif);
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+    transform: translateY(-2px);
+  }
+  .glossar-term-link {
+    display: inline-flex; align-items: baseline; gap: 9px;
+    min-width: 0; color: inherit; text-decoration: none;
+  }
+  .glossar-term-link-text {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(1.34rem, 1.7vw, 1.58rem);
+    line-height: 1.18;
+    letter-spacing: -0.018em;
+    color: var(--color-text);
+    transition: color 0.15s ease;
+  }
+  .glossar-term-arrow {
+    flex: none; align-self: center;
+    width: 16px; height: 16px;
+    color: var(--color-primary);
+    opacity: 0; transform: translate(-5px, 5px);
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .glossar-term-link:hover .glossar-term-link-text,
+  .glossar-term-link:focus-visible .glossar-term-link-text { color: var(--color-primary); }
+  .glossar-term-link:hover .glossar-term-arrow,
+  .glossar-term-link:focus-visible .glossar-term-arrow { opacity: 1; transform: none; }
+  .glossar-term-link:focus-visible { outline: none; }
+  .glossar-term-link:focus-visible .glossar-term-link-text {
+    outline: 2px solid var(--color-focus); outline-offset: 5px; border-radius: 4px;
+  }
+  @media (hover: none) {
+    .glossar-term-arrow { opacity: 0.55; transform: none; }
+  }
+  .glossar-term-def {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.82;
+    color: var(--color-text-soft);
+  }
+  .glossar-entry-meta { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 7px 16px; }
+  .glossar-entry-cat {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .glossar-entry-cat::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--color-primary); opacity: 0.6;
+  }
+  .glossar-mark {
+    background: color-mix(in srgb, var(--color-accent) 38%, transparent);
+    color: inherit; border-radius: 3px; padding: 0 2px;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  @keyframes glossar-flash {
+    0% { background-color: color-mix(in srgb, var(--color-primary) 15%, transparent); }
+    100% { background-color: transparent; }
+  }
+  .glossar-entry.is-flash { animation: glossar-flash 1.9s ease-out; }
+
+  /* ===== Empty state ===== */
+  .glossar-empty {
+    margin-top: clamp(34px, 5vw, 56px);
+    text-align: center;
+    padding: clamp(48px, 7vw, 86px) 24px;
+    border: 1px dashed var(--color-border);
+    border-radius: 26px;
+    background: color-mix(in srgb, var(--color-bg-muted) 42%, transparent);
+  }
+  .glossar-empty-mark {
+    width: 66px; height: 66px; margin: 0 auto 18px;
+    display: grid; place-items: center;
+    border-radius: 21px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+  .glossar-empty-title {
+    margin: 0 0 9px;
+    font-family: var(--font-serif); font-weight: 600;
+    font-size: 1.62rem; letter-spacing: -0.02em; color: var(--color-text);
+  }
+  .glossar-empty-text { margin: 0 auto; max-width: 48ch; color: var(--color-text-muted); line-height: 1.75; }
+  .glossar-empty-reset { margin-top: 23px; }
+
+  /* ===== Sources ===== */
+  .glossar-sources {
+    margin-top: clamp(60px, 9vw, 110px);
+    padding-top: clamp(34px, 5vw, 56px);
+    border-top: 1px solid var(--color-border-strong);
+  }
+  .glossar-sources-kicker {
+    margin: 0 0 13px;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .glossar-sources-title {
+    margin: 0 0 20px;
+    font-family: var(--font-serif); font-weight: 600;
+    font-size: clamp(2.05rem, 3.4vw, 2.9rem); line-height: 1.05; letter-spacing: -0.025em;
+  }
+  .glossar-sources-lead { margin: 0 0 11px; max-width: 72ch; color: var(--color-text-soft); line-height: 1.8; }
+  .glossar-source-list { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--color-border); }
+  .glossar-source-item {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+    gap: 8px 28px;
+    align-items: baseline;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .glossar-source-item a {
+    color: var(--color-text); font-weight: 700; line-height: 1.5;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .glossar-source-item a:hover { color: var(--color-primary); }
+  .glossar-source-item span { color: var(--color-text-muted); font-size: 0.91rem; line-height: 1.66; }
+  .glossar-sources-note { margin: 23px 0 0; font-size: 0.84rem; color: var(--color-text-muted); line-height: 1.75; }
+  .glossar-sources-note a { color: inherit; font-weight: 650; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 920px) {
+    .glossar-bar-main { flex-wrap: wrap; gap: 10px; }
+    .glossar-search { flex: 1 1 100%; }
+    .glossar-filters {
+      flex: 1 1 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .glossar-filters::-webkit-scrollbar { display: none; }
+    .glossar-filter { flex: 0 0 auto; }
+  }
+  @media (max-width: 720px) {
+    .glossar-masthead { padding-bottom: 26px !important; }
+    .glossar-masthead-meta { gap: 9px 13px; margin-top: 22px; }
+    .glossar-random { margin-left: 0; }
+    .glossar-bar { padding: 11px 0 9px; }
+    .glossar-search-input { min-height: 45px !important; padding-right: 54px !important; font-size: 16px !important; }
+    .glossar-kbd { display: none; }
+    .glossar-search-clear { right: 12px; }
+    .glossar-az { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .glossar-az::-webkit-scrollbar { display: none; }
+    .glossar-az-letter { flex: 0 0 35px; }
+    .glossar-group-head { gap: 13px; }
+    .glossar-group-title { gap: 13px; }
+    .glossar-group-rule { display: none; }
+    .glossar-group-top { font-size: 0.76rem; }
+    .glossar-entry { padding: 20px 0 22px; }
+    .glossar-term-link-text { font-size: 1.28rem; }
+    .glossar-source-item { grid-template-columns: 1fr; gap: 5px; padding: 16px 0; }
+  }
+  @media (max-width: 400px) {
+    .glossar-group-count { font-size: 0.66rem; letter-spacing: 0.12em; }
+    .glossar-entry-no { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glossar-random, .glossar-filter, .glossar-az-letter, .glossar-term-link-text,
+    .glossar-term-arrow, .glossar-group-top span { transition: none !important; }
+    .glossar-entry.is-flash { animation: none; }
+  }
+  @media print {
+    .glossar-bar, .glossar-random, .glossar-group-top { display: none !important; }
+  }
+</style>

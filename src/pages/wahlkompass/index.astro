@@ -1,0 +1,731 @@
+---
+import Base from "../../layouts/Base.astro";
+import compass from "../../data/compass.json";
+import compassInfos from "../../data/compass-infos.json";
+import { logoFileMap } from "../../lib/party-logos.mjs";
+import tatenBundestag from "../../data/taten/bundestag-21-abstimmungen.json";
+import compassVotes from "../../data/compass-votes.json";
+
+const allParties = compass.parties || [];
+const questions = Array.isArray(compass.questions) ? compass.questions : [];
+const modes = Array.isArray(compass.modes) ? compass.modes : [
+  { id: 'kurz', label: 'Kurz', count: 20, description: 'Schneller Überblick' },
+  { id: 'mittel', label: 'Mittel', count: 50, description: 'Breitere Einordnung' },
+  { id: 'ausfuehrlich', label: 'Ausführlich', count: 75, description: 'Alle Themenfelder' }
+];
+
+const topicLabels = {
+  wirtschaft: 'Wirtschaft',
+  klima: 'Klima',
+  soziales: 'Soziales',
+  europa: 'Europa',
+  migration: 'Migration',
+  sicherheit: 'Sicherheit',
+  wohnen: 'Wohnen',
+  bildung_digitalisierung: 'Bildung & Digitalisierung'
+};
+const topicOrder = ['wirtschaft', 'migration', 'klima', 'soziales', 'sicherheit', 'wohnen', 'europa', 'bildung_digitalisierung'];
+
+function divisivenessScore(q, parties) {
+  const vals = [];
+  for (const p of (parties || [])) {
+    const pos = (p.positions || {})[q.id];
+    if (!pos || !pos.sourceUrl) continue;
+    const map = { zustimmung: 2, eher_zustimmung: 1, differenziert: 0, neutral: 0, eher_ablehnung: -1, ablehnung: -2 };
+    if (Object.prototype.hasOwnProperty.call(map, pos.stance)) vals.push(map[pos.stance]);
+  }
+  if (vals.length < 2) return 0;
+  let min = vals[0], max = vals[0], sum = 0;
+  for (const v of vals) { if (v < min) min = v; if (v > max) max = v; sum += v; }
+  const range = max - min;
+  const mean = sum / vals.length;
+  let variance = 0;
+  for (const v of vals) variance += (v - mean) * (v - mean);
+  variance /= vals.length;
+  return range * 10 + variance + Math.min(vals.length, 20) * 0.01;
+}
+
+function balancedPick(all, count, parties) {
+  const byTopic = new Map();
+  for (const t of topicOrder) byTopic.set(t, []);
+  for (const q of all) {
+    const t = topicOrder.includes(q.topic) ? q.topic : topicOrder[0];
+    if (!byTopic.has(t)) byTopic.set(t, []);
+    byTopic.get(t).push(q);
+  }
+  // Pro Thema zuerst Thesen, bei denen sich die Parteien stärker unterscheiden (stabil bei Gleichstand).
+  for (const t of topicOrder) {
+    const arr = byTopic.get(t) || [];
+    arr.sort((a, b) => {
+      const da = divisivenessScore(a, parties);
+      const db = divisivenessScore(b, parties);
+      if (db !== da) return db - da;
+      return String(a.id).localeCompare(String(b.id), "de");
+    });
+  }
+  const topics = topicOrder.filter((t) => (byTopic.get(t) || []).length > 0);
+  const picked = [];
+  const idx = new Map(topics.map((t) => [t, 0]));
+  // Round-robin über alle Themen: thematisch ausgewogen, aber pro Thema zuerst die unterscheidenden Thesen.
+  while (picked.length < count) {
+    let added = false;
+    for (const t of topics) {
+      if (picked.length >= count) break;
+      const arr = byTopic.get(t) || [];
+      const i = idx.get(t) || 0;
+      if (i < arr.length) {
+        picked.push(arr[i]);
+        idx.set(t, i + 1);
+        added = true;
+      }
+    }
+    if (!added) break;
+  }
+  return picked.map((q) => ({ ...q, topicLabel: topicLabels[q.topic] || q.topic }));
+}
+
+const selectedByMode = {
+  kurz: balancedPick(questions, Math.min(20, questions.length), allParties),
+  mittel: balancedPick(questions, Math.min(50, questions.length), allParties),
+  ausfuehrlich: balancedPick(questions, Math.min(75, questions.length), allParties)
+};
+
+const partyLogos = logoFileMap();
+
+const factionToPartyId = { "CDU/CSU": "cdu-csu", "SPD": "spd", "Bündnis 90/Die Grünen": "gruene", "AfD": "afd", "Die Linke": "linke", "BSW": "bsw", "FDP": "fdp" };
+const voteById = new Map(((tatenBundestag && tatenBundestag.items) || []).map((v) => [v.id, v]));
+const voteMap = {};
+for (const m of ((compassVotes && compassVotes.mappings) || [])) {
+  if (!m || !m.questionId || !m.voteId) continue;
+  const vote = voteById.get(m.voteId);
+  if (!vote) continue;
+  const byParty = {};
+  for (const fac of (vote.factions || [])) { const pid = factionToPartyId[fac.fraction]; if (!pid) continue; byParty[pid] = { majority: fac.majority || null, counts: fac.counts || null }; }
+  const entry = { voteId: vote.id, title: vote.title, date: vote.date || (vote.source && vote.source.date) || null, result: vote.result || null, sourceUrl: (vote.source && vote.source.url) || null, sourceLabel: (vote.source && vote.source.label) || "abgeordnetenwatch.de (Abstimmung)", direction: m.direction || null, note: m.note || "", byParty };
+  if (!voteMap[m.questionId]) voteMap[m.questionId] = [];
+  voteMap[m.questionId].push(entry);
+}
+
+const payload = {
+  parties: allParties,
+  modes,
+  topicLabels,
+  partyLogos,
+  selectedByMode,
+  infos: compassInfos.infos || {},
+  infosStand: compassInfos.stand || '',
+  disclaimer: compass.disclaimer || '',
+  note: compass.note || '',
+  voteMap,
+  voteSource: (compassVotes && compassVotes.meta && compassVotes.meta.sources && compassVotes.meta.sources[0]) || null
+};
+---
+<Base title="Wahlkompass - Abwägen" description="Positionen vergleichen, selbst urteilen. Lokal im Browser, keine Speicherung." active="wahlkompass">
+  <section class="page-hero">
+    <p class="kicker">Wahlkompass</p>
+    <h1>Vergleichen. Selbst urteilen.</h1>
+    <p class="dek">Wähle einen Umfang, beantworte Thesen und vergleiche deine Antworten mit belegten Parteipositionen. Keine Wahlempfehlung.</p>
+    <div class="page-meta">
+      <span class="badge">Keine Wahlempfehlung</span>
+      <span class="badge">Lokal im Browser</span>
+      <span class="badge">{allParties.length} Parteien</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="notice">
+      <strong>Wichtig:</strong> {compass.note} {compass.disclaimer}
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="wk-start-title">
+    <div id="wk-start" class="card wk-start">
+      <p class="kicker" style="margin-bottom:6px;">Start</p>
+      <h2 id="wk-start-title" style="margin-top:0;">Umfang wählen</h2>
+      <p class="small muted" style="margin-top:0;">Gleichmäßig über alle Themen gemischt. Du kannst Thesen überspringen, zurückgehen oder mit 0,5×, 1× oder 2× gewichten. Antworten bleiben nur lokal im Browser.</p>
+      <div class="wk-mode-grid" role="radiogroup" aria-label="Wahlkompass-Umfang">
+        {modes.map((m) => {
+          const count = m.count || (selectedByMode[m.id]?.length ?? 0);
+          const minutes = m.id === 'kurz' ? 'ca. 5 Minuten' : m.id === 'mittel' ? 'ca. 12 Minuten' : 'ca. 18 Minuten';
+          return (
+            <label class={"wk-mode-card" + (m.id === 'kurz' ? ' is-selected' : '')}>
+              <input class="wk-mode-input" type="radio" name="wk_mode" value={m.id} checked={m.id === 'kurz'} />
+              <span class="wk-mode-radio" aria-hidden="true"></span>
+              <span class="wk-mode-name">{m.label}</span>
+              <span class="wk-mode-count">{count} Thesen</span>
+              <span class="wk-mode-time">{minutes}</span>
+              <span class="wk-mode-desc small muted">{m.description}</span>
+            </label>
+          );
+        })}
+      </div>
+      <div class="actions" style="margin-top:16px;">
+        <button type="button" class="action-primary" id="wk-start-btn">Starten
+          <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="wk-quiz" class="card wk-quiz" hidden>
+      <div class="wk-progress-row" style="min-height:24px;">
+        <span class="wk-progress-left" id="wk-progress-left">1 von 20</span>
+        <div class="wk-progress-track" aria-hidden="true"><span id="wk-progress-bar" style="width:0%"></span></div>
+        <span class="wk-progress-right" id="wk-progress-right">0 %</span>
+      </div>
+
+      <div class="wk-question-wrap">
+        <p class="wk-topic" id="wk-topic">Thema</p>
+        <h2 class="wk-thesis" id="wk-thesis"></h2>
+        <details class="wk-info" id="wk-info" hidden>
+          <summary><span class="wk-info-icon" aria-hidden="true">i</span> Hintergrund &amp; Quellen</summary>
+          <div class="wk-info-body" id="wk-info-body"></div>
+        </details>
+      </div>
+
+      <div class="wk-answer-grid" aria-label="Antwort">
+        <button type="button" class="wk-answer-btn" data-answer="2" style="min-height:72px;">
+          <span class="wk-answer-main">Stimme zu</span>
+          <span class="wk-answer-key">Taste 1</span>
+        </button>
+        <button type="button" class="wk-answer-btn" data-answer="1">
+          <span class="wk-answer-main">Eher zu</span>
+          <span class="wk-answer-key">Taste 2</span>
+        </button>
+        <button type="button" class="wk-answer-btn is-neutral" data-answer="0">
+          <span class="wk-answer-main">Neutral</span>
+          <span class="wk-answer-key">Taste 3</span>
+        </button>
+        <button type="button" class="wk-answer-btn" data-answer="-1">
+          <span class="wk-answer-main">Eher nicht zu</span>
+          <span class="wk-answer-key">Taste 4</span>
+        </button>
+        <button type="button" class="wk-answer-btn" data-answer="-2">
+          <span class="wk-answer-main">Stimme nicht zu</span>
+          <span class="wk-answer-key">Taste 5</span>
+        </button>
+      </div>
+
+      <div class="wk-quiz-actions" style="min-height:44px;">
+        <button type="button" class="btn" id="wk-back">Zurück</button>
+        <button type="button" class="btn" id="wk-skip">Überspringen</button>
+        <div class="wk-weight" role="group" aria-label="Gewichtung dieser These">
+          <span class="wk-weight-title">Gewichtung</span>
+          <button type="button" class="wk-weight-btn" data-weight="0.5" aria-pressed="false">0,5×</button>
+          <button type="button" class="wk-weight-btn is-active" data-weight="1" aria-pressed="true">1×</button>
+          <button type="button" class="wk-weight-btn" data-weight="2" aria-pressed="false">2×</button>
+        </div>
+      </div>
+      <p class="small muted wk-hint">Tasten 1 bis 5 wählen eine Antwort. Antworten bleiben nur lokal in diesem Browser.</p>
+    </div>
+
+    <div id="wk-done" class="card" hidden>
+      <p class="kicker" style="margin-bottom:6px;">Fertig</p>
+      <h2 style="margin-top:0;">Auswertung</h2>
+      <p class="small muted" id="wk-done-text" style="margin-top:0;"></p>
+      <div class="wk-overview" id="wk-overview" aria-label="Antwortübersicht"></div>
+      <div class="wk-topic-priority" id="wk-topic-priority">
+        <p class="wk-topic-priority-title"><strong>Was ist Ihnen besonders wichtig?</strong> <span class="small muted">(optional)</span></p>
+        <p class="small muted" style="margin:0 0 10px 0;">Markieren Sie Themen, die für Sie stärker zählen sollen. Die Gewichtung wird in der Auswertung transparent berücksichtigt.</p>
+        <div class="wk-topic-priority-grid" id="wk-topic-priority-grid"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="action-primary" id="wk-show-results">Ergebnis anzeigen</button>
+        <button type="button" class="btn" id="wk-restart">Neu starten</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" aria-live="polite" aria-label="Ergebnis" id="wk-results-section" hidden style="display:none !important;">
+    <div class="wk-results-shell">
+      <div class="section-index"><span>Ergebnis</span><span>Keine Wahlempfehlung</span></div>
+      <h2 class="section-title" style="margin-top:0;">Dein Ergebnis (Näherung)</h2>
+      <p class="small muted" style="max-width:760px;">Zeigt die Übereinstimmung deiner Antworten mit belegten Parteipositionen. Höher = mehr Übereinstimmung bei diesen Thesen. <strong>Das ist keine Wahlempfehlung.</strong></p>
+      <div class="wk-result-actions">
+        <button type="button" class="btn" id="wk-edit-answers">Antworten ändern</button>
+        <button type="button" class="btn" id="wk-restart-2">Neu starten</button>
+        <button type="button" class="btn" id="wk-copy-result">Ergebnis kopieren</button>
+        <span class="small muted" id="wk-copy-status" aria-live="polite"></span>
+      </div>
+      <div id="results" class="stack"></div>
+    </div>
+
+    <details class="details compass-method">
+      <summary>Hinweise zur Methode und Lücken</summary>
+      <ul class="list-clean compass-method-list">
+        <li><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten.</li>
+        <li><strong>Belegte Fundstelle nötig:</strong> Eine Parteiposition wird nur gewertet, wenn eine Fundstelle (Programm/Seite) hinterlegt ist. Sonst steht „keine Aussage im Programm“.</li>
+        <li><strong>Thesenauswahl:</strong> Die Modi wählen pro Thema bevorzugt Thesen, bei denen sich die belegten Parteipositionen unterscheiden, und bleiben dabei thematisch ausgewogen.</li>
+        <li><strong>Wichtige Themen:</strong> Vor der Auswertung können Themen optional als besonders wichtig markiert werden. Markierte Themen zählen doppelt (transparent im Ergebnis ausgewiesen).</li>
+        <li><strong>Übersprungene Thesen:</strong> werden nicht gewertet. Gewichtete Thesen zählen 0,5×, 1× oder 2× (plus ggf. Themen-Gewichtung).</li>
+        <li><strong>Datenabdeckung:</strong> Liegt für eine Partei zu weniger als 30 % der beantworteten Thesen eine belegte Position vor, wird der Prozentwert mit dem Hinweis „Zu wenige Daten für eine richtige Auswertung“ angezeigt und die Partei nicht gerankt.</li>
+        <li><strong>Abstimmungen:</strong> Wo passende, belegte Abstimmungsdaten vorliegen, wird „So hat die Fraktion abgestimmt“ mit Quelle und Datum angezeigt. Weicht das dokumentierte Abstimmungsverhalten von der Programmposition ab, wird das ausdrücklich markiert. Ohne passende Zuordnung wird nichts angezeigt.</li>
+        <li><strong>Lokal:</strong> Antworten/Zwischenstand bleiben nur in deinem Browser.</li>
+      </ul>
+    </details>
+    <p class="small muted compass-credit">Konzeptuell inspiriert vom <a class="inline" href="https://www.wahl-o-mat.de/" target="_blank" rel="noopener noreferrer">Wahl-O-Mat</a> der Bundeszentrale für politische Bildung (bpb). Umsetzung, Thesenauswahl und Auswertung auf Abwägen sind eigenständig.</p>
+  </section>
+
+  <script type="application/json" id="wk-payload" set:html={JSON.stringify(payload).replaceAll('<', '\\u003c')}></script>
+  <script>
+    import { scoreCompass, hasEnoughCoverage, rankScores } from "../../lib/compass-score.mjs";
+    import { PARTY_COLORS, PARTY_OUTLINES, FALLBACK_PARTY_COLOR } from "../../lib/party-colors.mjs";
+    const payload = JSON.parse(document.getElementById('wk-payload').textContent);
+    const results = document.getElementById('results');
+    const resultsSection = document.getElementById('wk-results-section');
+    const startEl = document.getElementById('wk-start');
+    const quizEl = document.getElementById('wk-quiz');
+    const doneEl = document.getElementById('wk-done');
+    const startBtn = document.getElementById('wk-start-btn');
+    const showResultsBtn = document.getElementById('wk-show-results');
+    const restartBtn = document.getElementById('wk-restart');
+    const restartBtn2 = document.getElementById('wk-restart-2');
+    const editBtn = document.getElementById('wk-edit-answers');
+    const copyBtn = document.getElementById('wk-copy-result');
+    const copyStatus = document.getElementById('wk-copy-status');
+    const progressLeft = document.getElementById('wk-progress-left');
+    const progressRight = document.getElementById('wk-progress-right');
+    const progressBar = document.getElementById('wk-progress-bar');
+    const topicEl = document.getElementById('wk-topic');
+    const thesisEl = document.getElementById('wk-thesis');
+    const backBtn = document.getElementById('wk-back');
+    const skipBtn = document.getElementById('wk-skip');
+    const weightBtns = Array.from(document.querySelectorAll('[data-weight]'));
+    const infoEl = document.getElementById('wk-info');
+    const infoBody = document.getElementById('wk-info-body');
+    const overviewEl = document.getElementById('wk-overview');
+    const answerBtns = Array.from(document.querySelectorAll('[data-answer]'));
+
+    const STORAGE_KEY = 'abwaegen_compass_v4';
+    const selectedByMode = payload.selectedByMode || {};
+    const compass = { parties: payload.parties || [] };
+    const topicLabels = payload.topicLabels || {};
+    let activeMode = 'kurz';
+    let index = 0;
+    let answers = {}; // qid -> { value, weight }
+    let currentWeight = 1;
+    let lastResult = null;
+    let topicWeights = {}; // topic -> 2 when marked important
+
+    const partyLogos = payload.partyLogos || {};
+    const partyMonos = {"cdu-csu":"CDU/CSU","spd":"SPD","gruene":"GRÜNE","fdp":"FDP","linke":"LINKE","afd":"AfD","bsw":"BSW","freie-waehler":"FW","volt":"VOLT","tierschutzpartei":"TIER","die-partei":"PARTEI","oedp":"ÖDP","piraten":"PIRAT","die-heimat":"HEIMAT","dkp":"DKP","ssw":"SSW"};
+    function esc(s){ return String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    function safeUrl(u){
+      const s = String(u ?? '').trim();
+      if (!s) return '';
+      if (s.startsWith('/') && !s.startsWith('//')) return s;
+      if (s.startsWith('#')) return s;
+      try {
+        const p = new URL(s).protocol;
+        return (p === 'https:' || p === 'http:') ? s : '';
+      } catch { return ''; }
+    }
+    function fmtDate(d){ if(!d) return ''; const p=String(d).split('-'); return p.length===3 ? p[2]+'.'+p[1]+'.'+p[0] : d; }
+    function pColor(id){ return PARTY_COLORS[id] || FALLBACK_PARTY_COLOR; }
+    function pOutline(id){ return PARTY_OUTLINES[id] || ''; }
+    function pStyle(id){ return '--bar-color:' + pColor(id) + (pOutline(id) ? ';--party-outline:' + pOutline(id) : ''); }
+    function pMark(id,name){
+      const files = partyLogos[id] || [];
+      if (files.length) return '<span class="party-logo party-logo--sm' + (files.length > 1 ? ' party-logo--pair' : '') + '" aria-hidden="true">' + files.map((f) => safeUrl(f)).filter(Boolean).map(f => '<img src="' + esc(f) + '" alt="" width="160" height="56" loading="lazy" decoding="async" class="party-logo-img" />').join('') + '</span>';
+      return '<span class="party-logo party-logo--sm" aria-hidden="true"><span class="party-logo-text">' + esc(partyMonos[id] || (name||"").slice(0,4).toUpperCase()) + '</span></span>';
+    }
+    function stanceLabel(s){ return ({zustimmung:'Zustimmung',eher_zustimmung:'Eher Zustimmung',differenziert:'Differenziert/neutral',neutral:'Differenziert/neutral',eher_ablehnung:'Eher Ablehnung',ablehnung:'Ablehnung',keine_aussage:'keine Aussage im Programm'}[s] || 'keine Aussage im Programm'); }
+    function userLabel(v){ return ({'-2':'Stimme nicht zu','-1':'Eher nicht zu','0':'Neutral','1':'Eher zu','2':'Stimme zu'}[String(v)] || String(v)); }
+
+    const voteMap = payload.voteMap || {};
+    function voteMajorityLabel(m){ return ({yes:'Ja (Mehrheit)', no:'Nein (Mehrheit)', abstain:'Enthaltung (Mehrheit)', mixed:'gemischtes Abstimmungsverhalten'}[m] || 'keine Angabe'); }
+    function voteLeanForThesis(direction, majority){
+      if (!direction || !majority) return null;
+      if (majority === 'abstain' || majority === 'mixed') return 'neutral';
+      if (direction === 'yes_supports_thesis') { if (majority === 'yes') return 'support'; if (majority === 'no') return 'oppose'; }
+      if (direction === 'yes_opposes_thesis') { if (majority === 'yes') return 'oppose'; if (majority === 'no') return 'support'; }
+      return null;
+    }
+    function programLean(stance){ if (stance === 'zustimmung' || stance === 'eher_zustimmung') return 'support'; if (stance === 'ablehnung' || stance === 'eher_ablehnung') return 'oppose'; if (stance === 'differenziert' || stance === 'neutral') return 'neutral'; return null; }
+    function voteDeviationNote(direction, majority, programStance){
+      const v = voteLeanForThesis(direction, majority); const p = programLean(programStance); if (!v || !p) return null;
+      if ((v === 'support' && p === 'oppose') || (v === 'oppose' && p === 'support')) return 'Hinweis: Das dokumentierte Abstimmungsverhalten weicht von der Programmposition zu dieser These ab.';
+      return null;
+    }
+
+    function syncWeight(){
+      weightBtns.forEach((b) => {
+        const on = Number(b.getAttribute('data-weight')) === currentWeight;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function renderInfo(q){
+      if (!infoEl || !infoBody) return;
+      const info = payload.infos && payload.infos[q && q.id];
+      if (!info) {
+        infoEl.hidden = true;
+        infoEl.open = false;
+        infoBody.innerHTML = '';
+        return;
+      }
+      const sources = Array.isArray(info.sources) ? info.sources.filter((s) => s && s.url) : [];
+      const terms = Array.isArray(info.terms) ? info.terms.filter((t) => t && t.term && t.explanation) : [];
+      infoBody.innerHTML =
+        (info.simple ? '<p><strong>Einfach gesagt:</strong> ' + esc(info.simple) + '</p>' : '') +
+        (info.text ? '<p>' + esc(info.text) + '</p>' : '') +
+        (info.example ? '<p><strong>Beispiel:</strong> ' + esc(info.example) + '</p>' : '') +
+        (terms.length ? '<dl class="wk-info-terms">' + terms.map((t) => '<dt>' + esc(t.term) + '</dt><dd>' + esc(t.explanation) + '</dd>').join('') + '</dl>' : '') +
+        (sources.length ? '<ul class="wk-info-sources">' + sources.map((s) => safeUrl(s.url) ? '<li><a class="inline" href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label || s.url) + '</a></li>' : '<li>' + esc(s.label || s.url || '') + '</li>').join('') + '</ul>' : '') +
+        (payload.infosStand ? '<p class="wk-info-stand small muted">Stand: ' + esc(fmtDate(payload.infosStand)) + '</p>' : '');
+      infoEl.hidden = false;
+      infoEl.open = false;
+    }
+
+    function renderOverview(){
+      if (!overviewEl) return;
+      const qs = activeQuestions();
+      overviewEl.innerHTML = qs.map((q, i) => {
+        const a = answers[q.id];
+        const done = a && a.value !== undefined;
+        const label = done ? userLabel(a.value) : 'offen';
+        return '<button type="button" class="wk-overview-btn' + (done ? ' is-answered' : '') + '" data-jump="' + i + '" aria-label="These ' + (i + 1) + ': ' + esc(label) + '">' +
+          '<span class="wk-overview-num">' + (i + 1) + '</span>' +
+          '<span class="wk-overview-label">' + esc(label) + '</span>' +
+        '</button>';
+      }).join('');
+      overviewEl.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          index = Number(btn.getAttribute('data-jump'));
+          startEl.hidden = true;
+          doneEl.hidden = true;
+          quizEl.hidden = false;
+          renderQuestion();
+          quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    function renderTopicPriority(){
+      const grid = document.getElementById('wk-topic-priority-grid');
+      if (!grid) return;
+      const qs = activeQuestions();
+      const seen = new Set(); const topics = [];
+      for (const q of qs) { if (!q.topic || seen.has(q.topic)) continue; seen.add(q.topic); topics.push(q.topic); }
+      grid.innerHTML = topics.map((t) => {
+        const on = Number(topicWeights[t]) > 1;
+        const label = topicLabels[t] || t;
+        return '<button type="button" class="wk-topic-priority-btn' + (on ? ' is-active' : '') + '" data-topic-weight="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="wk-topic-priority-check" aria-hidden="true">' + (on ? '✓' : '+') + '</span>' +
+          '<span>' + esc(label) + '</span></button>';
+      }).join('');
+      grid.querySelectorAll('[data-topic-weight]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-topic-weight'); if (!t) return;
+          if (Number(topicWeights[t]) > 1) delete topicWeights[t]; else topicWeights[t] = 2;
+          saveState(); renderTopicPriority();
+        });
+      });
+    }
+
+    function activeQuestions(){ return selectedByMode[activeMode] || []; }
+
+    function saveState(){
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeMode, index, answers, topicWeights })); } catch {}
+    }
+    function loadState(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if(!raw) return;
+        const obj = JSON.parse(raw);
+        if(obj && typeof obj === 'object'){
+          if(obj.activeMode && selectedByMode[obj.activeMode]) activeMode = obj.activeMode;
+          if(Number.isInteger(obj.index)) index = obj.index;
+          if(obj.answers && typeof obj.answers === 'object') answers = obj.answers;
+          if(obj.topicWeights && typeof obj.topicWeights === 'object') topicWeights = obj.topicWeights;
+        }
+      } catch {}
+    }
+
+    function syncModeCards(){
+      document.querySelectorAll('input[name="wk_mode"]').forEach((r) => {
+        const on = r.value === activeMode;
+        r.checked = on;
+        r.closest('.wk-mode-card')?.classList.toggle('is-selected', on);
+      });
+    }
+
+    function setMode(mode){
+      activeMode = selectedByMode[mode] ? mode : 'kurz';
+      index = 0;
+      answers = {};
+      syncModeCards();
+      saveState();
+      renderQuestion();
+    }
+
+    function updateProgress(){
+      const qs = activeQuestions();
+      const answeredCount = qs.filter((q) => answers[q.id] && answers[q.id].value !== undefined).length;
+      const pct = qs.length ? Math.round((answeredCount / qs.length) * 100) : 0;
+      const safePct = Number.isFinite(pct) ? pct : 0;
+      if (progressLeft) progressLeft.textContent = (qs.length ? Math.min(index + 1, qs.length) : 0) + ' von ' + qs.length;
+      if (progressRight) progressRight.textContent = safePct + ' %';
+      if (progressBar) progressBar.style.width = safePct + '%';
+    }
+
+    function renderQuestion(){
+      const qs = activeQuestions();
+      if(!qs.length) return;
+      if(index < 0) index = 0;
+      if(index >= qs.length){ showDone(); return; }
+      const q = qs[index];
+      topicEl.textContent = q.topicLabel || topicLabels[q.topic] || q.topic || 'Thema';
+      thesisEl.textContent = q.text || '';
+      const current = answers[q.id];
+      answerBtns.forEach((btn) => {
+        const on = current && String(current.value) === String(btn.getAttribute('data-answer'));
+        btn.classList.toggle('is-selected', !!on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      const rawWeight = Number(current && current.weight);
+      currentWeight = rawWeight === 0.5 ? 0.5 : rawWeight >= 2 ? 2 : 1;
+      syncWeight();
+      renderInfo(q);
+      backBtn.disabled = index === 0;
+      startEl.hidden = true;
+      doneEl.hidden = true;
+      quizEl.hidden = false;
+      updateProgress();
+      saveState();
+    }
+
+    function showDone(){
+      const qs = activeQuestions();
+      const answeredCount = qs.filter((q) => answers[q.id] && answers[q.id].value !== undefined).length;
+      quizEl.hidden = true;
+      startEl.hidden = true;
+      doneEl.hidden = false;
+      document.getElementById('wk-done-text').textContent = answeredCount + ' von ' + qs.length + ' Thesen beantwortet. Du kannst jetzt Themen als wichtig markieren, die Auswertung ansehen oder einzelne Thesen über die Übersicht ändern.';
+      renderOverview();
+      renderTopicPriority();
+      updateProgress();
+      saveState();
+    }
+
+    function answer(value){
+      const qs = activeQuestions();
+      const q = qs[index];
+      if(!q) return;
+      answers[q.id] = { value: Number(value), weight: currentWeight };
+      index += 1;
+      if(index >= qs.length) showDone(); else renderQuestion();
+    }
+
+    function skip(){
+      const qs = activeQuestions();
+      const q = qs[index];
+      if(!q) return;
+      delete answers[q.id];
+      index += 1;
+      if(index >= qs.length) showDone(); else renderQuestion();
+    }
+
+    function back(){
+      if(index <= 0) return;
+      index -= 1;
+      renderQuestion();
+    }
+
+    function computeScore(){
+      const out = scoreCompass({ questions: activeQuestions(), parties: compass.parties, answers, topicWeights });
+      return { answeredCount: out.answeredCount, scores: rankScores(out.scores, out.answeredCount) };
+    }
+
+    function renderResult(out) {
+      const { answeredCount, scores } = out;
+      if (!answeredCount) { results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>'; return; }
+      if (!scores.length) { results.innerHTML = '<p class="empty">Keine auswertbaren Parteipositionen für die beantworteten Thesen.</p>'; return; }
+      const anyCompared = scores.some((s) => s.compared > 0);
+      const importantTopics = Object.keys(topicWeights || {}).filter((t) => Number(topicWeights[t]) > 1).map((t) => topicLabels[t] || t);
+      const importantNote = importantTopics.length ? '<div class="notice" style="margin-bottom:12px;"><strong>Wichtige Themen (doppelt gewichtet):</strong> ' + esc(importantTopics.join(', ')) + '.</div>' : '';
+      const coverageNote = !anyCompared
+        ? '<div class="notice" style="margin-bottom:12px;"><strong>Transparenter Stand:</strong> Für die gewählten Thesen sind im Datensatz derzeit keine themenspezifisch zugeordneten Partei-Positionen hinterlegt (alle als „keine Aussage im Programm“ markiert). Die Berechnung funktioniert, aber ohne zugeordnete Stances gibt es keine inhaltliche Übereinstimmung zu berechnen. Quellen/Thesen bleiben sichtbar.</div>'
+        : '<div class="notice" style="margin-bottom:12px;"><strong>Keine Wahlempfehlung:</strong> Das Ranking ist eine mathematische Näherung auf Basis deiner Antworten und nur der belegten Parteipositionen.</div>';
+
+      results.innerHTML = coverageNote + importantNote + scores.map((s, idx) => {
+        const tooLittle = !hasEnoughCoverage(s, answeredCount);
+        const agree = s.details.filter((d) => d.kind === 'agree');
+        const disagree = s.details.filter((d) => d.kind === 'disagree');
+        const missing = s.details.filter((d) => d.kind === 'missing');
+        const neutral = s.details.filter((d) => d.kind === 'neutral');
+        const comparable = s.compared + s.missingCount;
+        const missingShare = comparable > 0 ? Math.round((s.missingCount / comparable) * 100) : 0;
+        const detailRow = (d) => {
+          const qVotes = (voteMap && voteMap[d.qid]) || [];
+          const voteHtml = qVotes.map((v) => {
+            const pv = (v.byParty || {})[s.id] || null;
+            if (!pv) return '';
+            const maj = pv.majority || null;
+            const deviation = voteDeviationNote(v.direction, maj, d.partyLabel);
+            const counts = pv.counts || null;
+            const countText = counts ? ` (Ja ${counts.yes}, Nein ${counts.no}, Enthaltung ${counts.abstain}, nicht beteiligt ${counts.no_show})` : '';
+            return `<div class="wk-vote"><div class="small"><strong>So hat die Fraktion abgestimmt:</strong> ${esc(voteMajorityLabel(maj))}${esc(countText)}</div><div class="small muted">Abstimmung: ${safeUrl(v.sourceUrl) ? `<a class="inline" href="${esc(safeUrl(v.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(v.title || 'Abstimmung')}</a>` : esc(v.title || 'Abstimmung')}${v.date ? ` · ${esc(fmtDate(v.date))}` : ''}${v.result ? ` · Ergebnis: ${esc(v.result)}` : ''}</div>${v.note ? `<div class="small muted">Einordnung: ${esc(v.note)}</div>` : ''}${deviation ? `<div class="small wk-vote-deviation"><strong>${esc(deviation)}</strong></div>` : ''}</div>`;
+          }).join('');
+          return `
+          <li class="compass-detail-item">
+            <div><strong>${esc(d.question)}</strong></div>
+            <div class="small muted">Deine Antwort: ${esc(userLabel(d.user))}${d.weight !== 1 ? ' (' + String(d.weight).replace('.', ',') + '× gewichtet)' : ''}</div>
+            <div class="small muted">Partei (Programm): ${esc(stanceLabel(d.partyLabel))}${d.rationale ? ': ' + esc(d.rationale) : ''}</div>
+            <div class="small muted">Fundstelle: ${safeUrl(d.sourceUrl) ? `<a class="inline" href="${esc(safeUrl(d.sourceUrl))}" target="_blank" rel="noopener noreferrer">${esc(d.sourceLabel || 'Programm')}</a>` : esc(d.sourceLabel || 'Programmquelle')}${d.sourcePage ? ` (Seite ${esc(d.sourcePage)})` : ''}${d.sourceDate ? ` · ${esc(fmtDate(d.sourceDate))}` : ''}</div>
+            ${voteHtml}
+          </li>`;
+        };
+        const section = (title, arr) => arr.length ? `<div class="compass-detail-group"><h3>${esc(title)} (${arr.length})</h3><ul class="list-clean">${arr.map(detailRow).join('')}</ul></div>` : '';
+        const topicRows = Object.entries(s.topicProfile || {}).map(([topic, t]) => {
+          const label = topicLabels[topic] || topic;
+          const pct = (t.pct === null || !Number.isFinite(t.pct)) ? 0 : t.pct;
+          const note = (t.pct === null || !Number.isFinite(t.pct)) ? 'keine vergleichbare Aussage' : (pct + ' %');
+          return `<div class="wk-topic-row"><span class="small wk-topic-name">${esc(label)}</span><div class="result-bar-track" aria-hidden="true"><i style="--bar:${pct}%;${pStyle(s.id)}"></i></div><span class="small muted wk-topic-val">${esc(note)}</span></div>`;
+        }).join('');
+
+        return `
+        <div class="card compass-result-card">
+          <div class="compass-result-head">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">${pMark(s.id, s.name)}<div style="min-width:0;"><span class="small muted">#${idx+1}</span> <strong class="compass-result-name">${esc(s.name)}</strong></div></div>
+            <div class="compass-result-badges">
+              <span class="badge ${idx===0 && s.compared>0 && !tooLittle ? 'ok' : ''}">${tooLittle ? 'Zu wenig Daten' : (s.compared>0 && Number.isFinite(s.pct) ? s.pct + ' % Übereinstimmung' : 'Nicht vergleichbar')}</span>
+              ${tooLittle && s.compared>0 ? '<span class="badge danger">Zu wenige Daten für eine richtige Auswertung</span>' : ''}
+            </div>
+          </div>
+          <div class="result-bar compass-result-bar${tooLittle ? ' is-unreliable' : ''}" aria-hidden="true"><span style="width:${s.compared>0 && Number.isFinite(s.pct) ? s.pct : 0}%;${pStyle(s.id)}"></span></div>
+          <p class="small muted compass-result-note">${tooLittle && s.compared>0 ? 'Zu wenige belegte Positionen für eine belastbare Auswertung. ' : ''}${s.compared>0 ? `Basiert auf ${s.compared} vergleichbaren These(n) von ${answeredCount} beantworteten.` : `Keine belegte vergleichbare Parteiposition zu den beantworteten Thesen im Datensatz.`} Anteil „keine Aussage im Programm“: ${s.missingCount}/${comparable || 0} (${missingShare} %).${s.weighted ? ' Gewichtete Thesen berücksichtigt.' : ''}</p>
+
+          <details class="details compass-result-details">
+            <summary>Themenprofil & Belege</summary>
+            <div class="compass-result-body">
+              ${topicRows ? `<div class="compass-detail-group"><h3>Themenprofil (Übereinstimmung je Thema)</h3><div class="wk-topic-profile">${topicRows}</div></div>` : ''}
+              ${section('Stimmt eher überein', agree)}
+              ${section('Stimmt eher nicht überein', disagree)}
+              ${section('Neutral / differenziert', neutral)}
+              ${section('Keine Aussage im Programm (nicht gewertet)', missing)}
+              ${(!agree.length && !disagree.length && !neutral.length && !missing.length) ? '<p class="small muted">Keine Details.</p>' : ''}
+            </div>
+          </details>
+        </div>`;
+      }).join('');
+    }
+
+    function compute(){
+      lastResult = computeScore();
+      renderResult(lastResult);
+      if (resultsSection) { resultsSection.hidden = false; resultsSection.style.display = ""; }
+      saveState();
+      results?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyResult(){
+      if (!lastResult) lastResult = computeScore();
+      const { answeredCount, scores } = lastResult;
+      const importantTopics = Object.keys(topicWeights || {}).filter((t) => Number(topicWeights[t]) > 1).map((t) => topicLabels[t] || t);
+      const lines = [
+        'Wahlkompass (Abwägen): Ergebnis (keine Wahlempfehlung)',
+        'Beantwortete Thesen: ' + answeredCount,
+        ...(importantTopics.length ? ['Wichtige Themen (doppelt gewichtet): ' + importantTopics.join(', ')] : []),
+        '',
+        ...scores.map((s, i) => {
+          const tooLittle = !hasEnoughCoverage(s, answeredCount);
+          return (i+1) + '. ' + s.name + ': ' + (tooLittle ? 'zu wenig Daten' : (s.compared>0 ? (s.pct + ' % Übereinstimmung') : 'nicht vergleichbar')) + ' (vergleichbar: ' + s.compared + ', ohne Aussage: ' + s.missingCount + ')';
+        }),
+        '',
+        'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
+      ];
+      const text = lines.join('\n');
+      navigator.clipboard?.writeText(text)?.then(() => {
+        if (copyStatus) { copyStatus.textContent = 'Kopiert.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
+      }).catch(() => {
+        if (copyStatus) { copyStatus.textContent = 'Kopieren nicht möglich.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
+      });
+    }
+
+    function restartAll(){
+      answers = {};
+      index = 0;
+      lastResult = null;
+      topicWeights = {};
+      saveState();
+      startEl.hidden = false;
+      quizEl.hidden = true;
+      doneEl.hidden = true;
+      if (resultsSection) { resultsSection.hidden = true; resultsSection.style.display = "none"; }
+      results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>';
+      if (copyStatus) copyStatus.textContent = '';
+      window.scrollTo({ top: startEl.offsetTop - 20, behavior: 'smooth' });
+    }
+
+    function editAnswers(){
+      // back to quiz at current/last position, keep answers
+      const qs = activeQuestions();
+      if (index >= qs.length) index = Math.max(0, qs.length - 1);
+      startEl.hidden = true;
+      doneEl.hidden = true;
+      quizEl.hidden = false;
+      if (resultsSection) { resultsSection.hidden = true; resultsSection.style.display = "none"; }
+      renderQuestion();
+      quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // mode selection
+    document.querySelectorAll('input[name="wk_mode"]').forEach((r) => {
+      r.addEventListener('change', () => {
+        if (r.checked) { activeMode = r.value; syncModeCards(); saveState(); }
+      });
+    });
+
+    startBtn?.addEventListener('click', () => {
+      setMode(activeMode);
+      index = 0;
+      answers = {};
+      topicWeights = {};
+      saveState();
+      startEl.hidden = true;
+      doneEl.hidden = true;
+      quizEl.hidden = false;
+      renderQuestion();
+      quizEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    showResultsBtn?.addEventListener('click', compute);
+    restartBtn?.addEventListener('click', restartAll);
+    restartBtn2?.addEventListener('click', restartAll);
+    editBtn?.addEventListener('click', editAnswers);
+    copyBtn?.addEventListener('click', copyResult);
+
+    answerBtns.forEach((btn) => btn.addEventListener('click', () => answer(btn.getAttribute('data-answer'))));
+    skipBtn?.addEventListener('click', skip);
+    backBtn?.addEventListener('click', back);
+    weightBtns.forEach((btn) => btn.addEventListener('click', () => {
+      const next = Number(btn.getAttribute('data-weight'));
+      currentWeight = next === 0.5 ? 0.5 : next >= 2 ? 2 : 1;
+      syncWeight();
+      const q = activeQuestions()[index];
+      if (q && answers[q.id]) { answers[q.id].weight = currentWeight; saveState(); }
+    }));
+
+    document.addEventListener('keydown', (e) => {
+      if (quizEl.hidden) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+      const map = { '1': '2', '2': '1', '3': '0', '4': '-1', '5': '-2' };
+      if (map[e.key]) { e.preventDefault(); answer(map[e.key]); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); skip(); }
+    });
+
+    loadState();
+    syncModeCards();
+    if (Object.keys(answers).length > 0) {
+      const qs = activeQuestions();
+      if (index >= qs.length) showDone(); else { startEl.hidden = true; quizEl.hidden = false; renderQuestion(); }
+    } else {
+      startEl.hidden = false;
+      quizEl.hidden = true;
+      doneEl.hidden = true;
+      results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>';
+    }
+  </script>
+</Base>

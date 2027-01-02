@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import profiles from "../../data/source-profiles.json";
+
+const sorted = [...profiles].sort((a,b) => b.score - a.score || b.uses - a.uses || a.domain.localeCompare(b.domain));
+const below = sorted.filter((p) => p.score < 3.5);
+const frequent = sorted.filter((p) => p.uses >= 5);
+const fmt = (n) => Number(n).toFixed(1);
+---
+<Base lang="pl" title="Profile i kontrola źródeł - Abwägen" description="Jak źródła są oceniane, sprawdzane i używane w sposób przejrzysty." active="" altDe="/quellen-profile/" altEn="/en/source-profiles/">
+  <section class="page-hero">
+    <p class="kicker">Sources</p>
+    <h1>Profile źródeł i ocena.</h1>
+    <p class="dek">Jakich źródeł używamy najczęściej, jak je oceniamy i co to oznacza.</p>
+  </section>
+
+  <section class="content">
+    <div class="notice" style="max-width:920px;">
+      <strong>Zasada:</strong> Źródła z wynikiem poniżej <strong>3,5</strong> nie są używane jako normalny dowód. Wyjątek tylko wtedy, gdy konkretne twierdzenie jest poparte innymi solidnymi źródłami; wtedy przy źródle pozostaje widoczne ostrzeżenie.
+    </div>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div class="card">
+        <h2>Stan przeglądu</h2>
+        <ul class="list-clean">
+          <li><strong>Profilowane domeny źródeł (5+ użyć):</strong> {frequent.length}</li>
+          <li><strong>Źródła poniżej 3,5:</strong> {below.length}</li>
+          <li><strong>Konsekwencja:</strong> {below.length ? "Źródła poniżej 3,5 są zachowane tylko jako dowód własnego stanowiska z ostrzeżeniem; nigdy jako jedyny dowód faktu." : "Brak źródeł poniżej 3,5 w normalnym użyciu jako dowód."}</li>
+          <li><strong>Brak źródeł tabloidowych jako dowodu:</strong> tak (np. Bild wykluczony).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Ocena (1-5)</h2>
+        <ul class="list-clean">
+          <li><strong>5,0-4,5:</strong> oficjalne/pierwotne, bardzo wiarygodne.</li>
+          <li><strong>4,4-3,8:</strong> rzetelne, ale z ograniczeniami ramy/kontekstu (rząd/partia/instytut).</li>
+          <li><strong>3,5-3,8:</strong> użyteczne z ostrożnością/kontekstem.</li>
+          <li><strong>&lt; 3,5:</strong> nie jest normalnym dowodem; wyjątek tylko z potwierdzeniem + ostrzeżeniem.</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px;">Wynik ocenia przydatność jako dowód w kontekście Abwägen (weryfikowalność, charakter pierwotny, przejrzystość ujęcia). Strona partii może być wiarygodna dla <em>własnych stanowisk</em>, ale nie jako neutralne źródło faktów.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="margin-top:22px;">
+      {sorted.map((p) => (
+        <article class="card" id={p.domain.replace(/[^a-z0-9]/g,'-')}>
+          <div class="page-meta" style="margin-top:0;margin-bottom:10px;">
+            <span class={`badge ${p.score < 3.5 ? 'warn' : 'ok'}`}>Score {fmt(p.score)} / 5</span>
+            <span class="badge">{p.uses}× użyte</span>
+            <span class="badge">{p.status_i18n?.pl ?? p.status}</span>
+          </div>
+          <h2>{p.name}</h2>
+          <p class="small muted"><strong>Domena:</strong> {p.domain} · <strong>Operator/kontekst:</strong> {p.operator} · <strong>Typ:</strong> {p.type_i18n?.pl ?? p.type}</p>
+          <dl class="kv" style="margin-top:14px;">
+            <dt>Ocena</dt><dd>{p.reason_i18n?.pl ?? p.reason}</dd>
+            <dt>Ograniczenia / uwaga</dt><dd>{p.limits_i18n?.pl ?? p.limits}</dd>
+            <dt>Dowody/linki</dt><dd>{p.evidence.map((u, i) => (<span><a class="inline" href={u} target="_blank" rel="noopener noreferrer">{u.replace(/^https?:\/\//,'')}</a>{i < p.evidence.length-1 ? ' · ' : ''}</span>))}</dd>
+          </dl>
+          {p.score < 3.5 && <p class="small note-warn" style="margin-top:12px;">Poniżej 3,5: to źródło nie jest używane jako normalny dowód faktu. Jeśli się pojawia, tylko jako dowód własnego stanowiska i z widocznym ostrzeżeniem.</p>}
+        </article>
+      ))}
+    </div>
+
+    <div class="notice" style="margin-top:18px;max-width:920px;">
+      <strong>Uwaga o źródłach:</strong> Abwägen linkuje i cytuje zewnętrzne źródła w celach informacyjnych. Mimo starannego wyboru i kontroli wyrywkowych nie możemy niezależnie potwierdzić każdego zewnętrznego źródła w każdej chwili, w całości i w każdym szczególe. Powiązana treść może się zmienić; miarodajne jest źródło oryginalne. Link nie oznacza aprobaty dla całej zawartości ani wszystkich poglądów na stronie docelowej.
+      <p class="small muted" style="margin-top:10px;"><span class="badge ok">✓ sprawdzone</span> = sprawdzone i przypisane do twierdzenia w procesie Abwägen. <span class="badge warn">Oparte na źródłach</span> = oparte na źródle pierwotnym, ale jeszcze nie w pełni sprawdzone redakcyjnie. Zgłaszaj błędy przez <a class="inline" href="/pl/corrections/">Korekty</a>.</p>
+    </div>
+    <p class="footer-note">Profile dla źródeł występujących 5 lub więcej razy w aktualnym zbiorze danych. Pełna lista linków: <a href="/pl/sources/">Źródła</a>. Źródła wykluczone: <a href="/pl/source-blacklist/">Czarna lista źródeł</a>.</p>
+  </section>
+</Base>

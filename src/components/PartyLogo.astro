@@ -1,0 +1,23 @@
+---
+import { logoFilesFor } from "../lib/party-logos.mjs";
+import { getPartyMonogramById } from "../lib/party-monograms.mjs";
+
+interface Props {
+  partyId: string;
+  name: string;
+  short?: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { partyId, name, short = "", size = "md", class: cls = "" } = Astro.props;
+const monogram = getPartyMonogramById(partyId) || (short || name || "").trim().slice(0, 4).toUpperCase();
+const logoFiles = logoFilesFor(partyId);
+const isPair = logoFiles.length > 1;
+const sizeClass = size === "lg" ? " party-logo--lg" : size === "sm" ? " party-logo--sm" : "";
+---
+<span class={"party-logo" + sizeClass + (isPair ? " party-logo--pair" : "") + (cls ? " " + cls : "")} aria-hidden="true">
+  {logoFiles.length
+    ? logoFiles.map((file) => <img src={file} alt="" width="160" height="56" loading="lazy" decoding="async" fetchpriority="low" class="party-logo-img" />)
+    : <span class="party-logo-text">{monogram}</span>}
+</span>

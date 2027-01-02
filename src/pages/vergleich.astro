@@ -1,0 +1,482 @@
+---
+import Base from "../layouts/Base.astro";
+import parties from "../data/parties.json";
+import programmeSummary from "../../data/programme-zusammenfassung.json";
+import btw from "../data/btw2025.json";
+import { logoFileMap } from "../lib/party-logos.mjs";
+import { getPartyMonogram } from "../lib/party-monograms.mjs";
+import { getBtwNational } from "../lib/btw-mapping.mjs";
+
+const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));
+const byId = Object.fromEntries((programmeSummary?.parties || []).map((p) => [p.id, p]));
+
+const logoMap = logoFileMap();
+const logosFor = (id) => logoMap[id] || [];
+const monoFor = (p) => getPartyMonogram(p);
+
+const clean = (v) => (typeof v === "string" ? v.trim() : "");
+const uniq = (arr) => [...new Set(arr)];
+const pageNo = (v) => { const n = Number.parseInt(String(v ?? ""), 10); return Number.isFinite(n) && n > 0 ? n : null; };
+
+function sourceGroups(stmts, fallback) {
+  const groups = new Map();
+  for (const s of stmts) {
+    if (!s.source) continue;
+    if (!groups.has(s.source)) {
+      groups.set(s.source, {
+        url: s.source,
+        label: s.sourceLabel || fallback?.label || "Programmquelle",
+        date: s.sourceDate || fallback?.date || null,
+        pages: [],
+      });
+    }
+    const g = groups.get(s.source);
+    if (s.page && !g.pages.includes(s.page)) g.pages.push(s.page);
+  }
+  if (!groups.size && fallback?.url) {
+    groups.set(fallback.url, { url: fallback.url, label: fallback.label || "Programmquelle", date: fallback.date || null, pages: [] });
+  }
+  return [...groups.values()].map((g) => ({ ...g, pages: [...g.pages].sort((a, b) => a - b) }));
+}
+
+const payload = parties.map((p) => {
+  const prog = byId[p.id] || {};
+  const tmap = {};
+  for (const t of topics) {
+    const it = (prog.topics || {})[t.id] || {};
+    const pt = (p.topics || {})[t.id] || {};
+    const stmts = (it.statements || [])
+      .map((s) => ({
+        text: clean(s.text),
+        page: pageNo(s.page ?? s.sourcePage),
+        source: s.source || null,
+        sourceLabel: clean(s.sourceLabel) || null,
+        sourceDate: s.sourceDate || null,
+      }))
+      .filter((s) => s.text);
+    const position = clean(pt.position);
+    const kernposition = position || stmts[0]?.text || "";
+    const solutions = uniq((position ? stmts : stmts.slice(1)).map((s) => s.text));
+    const finance = it.finance || null;
+    const machbarkeit = it.machbarkeit || null;
+    const kritikAusProfil = clean(pt.criticism);
+    const faktAusProfil = clean(pt.factcheck);
+    const kritikText = kritikAusProfil || clean(it.kritik?.text);
+    const faktenText = faktAusProfil || clean(it.faktencheck?.text);
+    tmap[t.id] = {
+      status: clean(it.status) || "Nicht behandelt",
+      note: clean(it.note),
+      kernposition,
+      solutions,
+      finance: finance
+        ? {
+            status: clean(finance.status),
+            amount: clean(finance.amount),
+            timeframe: clean(finance.timeframe),
+            counterfinancing: clean(finance.counterfinancing),
+            note: clean(finance.note),
+            source: finance.source || null,
+            sourceDate: finance.sourceDate || null,
+          }
+        : null,
+      machbarkeit:
+        machbarkeit && clean(machbarkeit.text)
+          ? {
+              text: clean(machbarkeit.text),
+              source: machbarkeit.source || null,
+              sourceLabel: clean(machbarkeit.sourceLabel) || "Quelle",
+              sourceDate: machbarkeit.sourceDate || null,
+            }
+          : null,
+      kritik: kritikText ? { text: kritikText, source: kritikAusProfil ? (pt.criticismSourceUrl || null) : (it.kritik?.source || null), sourceLabel: kritikAusProfil ? (clean(pt.criticismSourceLabel) || null) : (clean(it.kritik?.sourceLabel) || null), sourceDate: kritikAusProfil ? (pt.criticismSourceDate || null) : (it.kritik?.sourceDate || null) } : null,
+      faktencheck: faktenText ? { text: faktenText, source: faktAusProfil ? (pt.factcheckSourceUrl || null) : (it.faktencheck?.source || null), sourceLabel: faktAusProfil ? (clean(pt.factcheckSourceLabel) || null) : (clean(it.faktencheck?.sourceLabel) || null), sourceDate: faktAusProfil ? (pt.factcheckSourceDate || null) : (it.faktencheck?.sourceDate || null) } : null,
+      sources: sourceGroups(stmts, { url: p.programUrl || pt.source || null, label: p.program || p.name, date: p.sourceDate || null }),
+    };
+  }
+  return {
+    id: p.id,
+    name: p.name,
+    short: p.short || p.name,
+    monogram: monoFor(p),
+    logo: logosFor(p.id),
+    overview: p.overview || "",
+    btw2025: getBtwNational(p.id, btw),
+    programTitle: prog.programTitle || p.program || null,
+    programYear: prog.programYear || null,
+    topics: tmap,
+  };
+});
+---
+<Base title="Vergleich - Abwägen" description="Parteien im gleichen Raster vergleichen: Kernposition, Lösungsvorschläge, Finanzierung, Machbarkeit und Quellen: Thema für Thema." active="vergleich">
+  <section class="page-hero">
+    <p class="kicker">VERGLEICH</p>
+    <h1>Parteien vergleichen. Gleiches Raster.</h1>
+    <p class="dek">Erst Parteien, dann Themen wählen. Jede Spalte zeigt dieselben Zeilen. Keine Empfehlung, keine Rangfolge.</p>
+    <div class="page-meta">
+      <span class="badge">2 bis 3 Parteien</span>
+      <span class="badge">bis 5 Themen</span>
+      <span class="badge">URL teilbar</span>
+      <span class="badge">Mobil: Parteien untereinander</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="compare-shell" id="compare-shell">
+      <section class="compare-step" aria-labelledby="compare-step-1">
+        <div class="compare-step-head">
+          <span class="compare-step-no" aria-hidden="true">1</span>
+          <div class="compare-step-copy">
+            <h2 class="compare-step-title" id="compare-step-1">Parteien wählen</h2>
+            <p class="compare-step-desc small muted">Zwei bis drei Parteien auswählen, jede erscheint als Spalte im Vergleich.</p>
+          </div>
+          <span class="compare-step-meta small muted" id="compare-count" aria-live="polite">0 ausgewählt (max. 3)</span>
+        </div>
+        <div class="compare-chips" id="compare-chips" role="group" aria-label="Parteien auswählen">
+          {payload.map((p) => (
+            <button type="button" class="compare-chip" data-party={p.id} aria-pressed="false">
+              <span class={"party-logo party-logo--sm" + (p.logo.length > 1 ? " party-logo--pair" : "")} aria-hidden="true">
+                {p.logo.length
+                  ? p.logo.map((file) => <img src={file} alt="" width="160" height="56" loading="lazy" decoding="async" class="party-logo-img" />)
+                  : <span class="party-logo-text">{p.monogram}</span>}
+              </span>
+              <span>{p.short || p.name}</span>
+            </button>
+          ))}
+        </div>
+        <p class="compare-step-hint small muted">Tipp: Die Auswahl wird in die URL übernommen. Link kopieren = gleicher Vergleich.</p>
+      </section>
+
+      <section class="compare-step" aria-labelledby="compare-step-2">
+        <div class="compare-step-head">
+          <span class="compare-step-no" aria-hidden="true">2</span>
+          <div class="compare-step-copy">
+            <h2 class="compare-step-title" id="compare-step-2">Themen wählen</h2>
+            <p class="compare-step-desc small muted">Mehrfachauswahl möglich, bis zu 5 Themen. Jedes Thema bekommt einen eigenen Block.</p>
+          </div>
+          <span class="compare-step-meta small muted" id="topic-count" aria-live="polite">0 ausgewählt (max. 5)</span>
+        </div>
+        <div class="compare-topic-chips" id="compare-topic-chips" role="group" aria-label="Themen auswählen">
+          {topics.map((t) => (
+            <button type="button" class="compare-topic-chip" data-topic-chip={t.id} aria-pressed="false">{t.label}</button>
+          ))}
+        </div>
+      </section>
+
+      <section class="compare-step" aria-labelledby="compare-step-3">
+        <div class="compare-step-head">
+          <span class="compare-step-no" aria-hidden="true">3</span>
+          <div class="compare-step-copy">
+            <h2 class="compare-step-title" id="compare-step-3">Vergleich</h2>
+            <p class="compare-step-desc small muted">Pro Thema ein Block, pro Partei eine Spalte. Leere Einordnungen entfallen.</p>
+          </div>
+          <span class="badge compare-step-meta" id="compare-summary">0 Themen · 0 Parteien</span>
+        </div>
+        <div class="compare-mobile-nav" id="compare-mobile-nav" hidden>
+          <button type="button" class="compare-mobile-prev" id="compare-mobile-prev" aria-label="Vorheriges Thema">&#8592;</button>
+          <span class="compare-mobile-title" id="compare-mobile-title"></span>
+          <span class="compare-mobile-count" id="compare-mobile-count"></span>
+          <button type="button" class="compare-mobile-next" id="compare-mobile-next" aria-label="Nächstes Thema">&#8594;</button>
+        </div>
+        <div class="compare-results" id="compare-results"></div>
+        <div class="compare-empty card" id="compare-empty">
+          <p><strong>Wähle 2 bis 3 Parteien aus.</strong></p>
+          <p class="small muted">Dann erscheint hier der Vergleich im gleichen Raster.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="compare-note small muted">Hinweis: „Machbarkeit“ ist eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit und Finanzierung, allgemein, keine Bewertung einzelner Parteivorschläge. „Kritik“ und „Faktencheck“ erscheinen nur mit einer unabhängigen, direkt verlinkten Quelle; leere Zeilen werden ausgeblendet. Die Programmquelle der kritisierten Partei wird dafür nicht verwendet.</p>
+  </section>
+
+  <script define:vars={{ payload, topics }}>
+    const byId = Object.fromEntries(payload.map((p) => [p.id, p]));
+    const topicById = Object.fromEntries(topics.map((t) => [t.id, t]));
+    const partyChips = Array.from(document.querySelectorAll('[data-party]'));
+    const topicChips = Array.from(document.querySelectorAll('[data-topic-chip]'));
+    const results = document.getElementById('compare-results');
+    const empty = document.getElementById('compare-empty');
+    const partyCount = document.getElementById('compare-count');
+    const topicCount = document.getElementById('topic-count');
+    const summary = document.getElementById('compare-summary');
+    const maxParties = 3;
+    const maxTopics = 5;
+    let selectedParties = [];
+    let selectedTopics = [];
+    let mobileTopicIndex = 0;
+
+    function esc(s) {
+      return String(s ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+    function safeUrl(u) {
+      const s = String(u ?? '').trim();
+      if (!s) return '';
+      if (s.startsWith('/') && !s.startsWith('//')) return s;
+      if (s.startsWith('#')) return s;
+      try {
+        const p = new URL(s).protocol;
+        return (p === 'https:' || p === 'http:') ? s : '';
+      } catch { return ''; }
+    }
+    function fmtPct(v) {
+      return (typeof v === 'number') ? v.toFixed(1).replace('.', ',') + ' %' : 'keine Angabe';
+    }
+
+    function getPartiesFromUrl() {
+      const sp = new URLSearchParams(location.search);
+      const raw = (sp.get('p') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      return [...new Set(raw.filter((id) => byId[id]))].slice(0, maxParties);
+    }
+    function getTopicsFromUrl() {
+      const sp = new URLSearchParams(location.search);
+      if (!sp.has('t')) return topics.slice(0, 1).map((t) => t.id);
+      const raw = (sp.get('t') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      return [...new Set(raw.filter((id) => topicById[id]))].slice(0, maxTopics);
+    }
+    function setUrl() {
+      const url = new URL(location.href);
+      if (selectedParties.length) url.searchParams.set('p', selectedParties.join(','));
+      else url.searchParams.delete('p');
+      url.searchParams.set('t', selectedTopics.join(','));
+      history.replaceState(null, '', url);
+    }
+
+    function partyLogo(p, small) {
+      const files = Array.isArray(p.logo) ? p.logo : [];
+      const cls = (small ? 'party-logo party-logo--sm' : 'party-logo') + (files.length > 1 ? ' party-logo--pair' : '');
+      if (files.length) return `<span class="${cls}" aria-hidden="true">${files.map((f) => `<img src="${esc(f)}" alt="" width="160" height="56" loading="lazy" decoding="async" class="party-logo-img" />`).join('')}</span>`;
+      return `<span class="${cls}" aria-hidden="true"><span class="party-logo-text">${esc(p.monogram)}</span></span>`;
+    }
+    function partyHead(p) {
+      return `<div class="compare-colhead">${partyLogo(p, false)}<div><strong>${esc(p.name)}</strong><div class="small muted">BTW 2025: ${esc(fmtPct(p.btw2025))}</div></div></div>`;
+    }
+
+    function financeHtml(f) {
+      if (!f) return '<p class="compare-text muted">nicht belegt</p>';
+      const hasAmount = !!f.amount;
+      const cf = f.counterfinancing && f.counterfinancing !== 'nicht belegt' && !f.counterfinancing.startsWith('Nicht im Programm ausgewiesen') ? f.counterfinancing : '';
+      const parts = [];
+      parts.push(`<div class="finance-head"><span class="badge ${hasAmount ? 'ok' : ''}">${esc(hasAmount ? f.amount : (f.status || 'nicht beziffert'))}</span>${f.timeframe ? `<span class="small muted">${esc(f.timeframe)}</span>` : ''}</div>`);
+      const dl = [];
+      if (cf) dl.push(`<div><dt>Gegenfinanzierung (laut Programm)</dt><dd>${esc(cf)}</dd></div>`);
+      if (safeUrl(f.source)) dl.push(`<div><dt>Quelle</dt><dd><a class="inline" href="${esc(safeUrl(f.source))}" target="_blank" rel="noopener noreferrer">Programmquelle</a>${f.sourceDate ? ` <span class="small muted">(${esc(f.sourceDate)})</span>` : ''}</dd></div>`);
+      if (dl.length) parts.push(`<dl class="finance-dl">${dl.join('')}</dl>`);
+      if (f.note) parts.push(`<p class="small muted finance-note">${esc(f.note)}</p>`);
+      return `<div class="finance-block finance-block-compact ${hasAmount ? 'finance-ok' : 'finance-no'}">${parts.join('')}</div>`;
+    }
+
+    function machbarkeitHtml(m) {
+      if (!m) return '';
+      const src = safeUrl(m.source)
+        ? `<a class="inline" href="${esc(safeUrl(m.source))}" target="_blank" rel="noopener noreferrer">${esc(m.sourceLabel || 'Quelle')}</a>`
+        : esc(m.sourceLabel || 'Quelle');
+      return `<p class="compare-text">${esc(m.text)}</p><div class="compare-cite">Quelle: ${src}${m.sourceDate ? ` (${esc(m.sourceDate)})` : ''}</div>`;
+    }
+
+    function assessmentHtml(a) {
+      if (!a) return '';
+      const src = safeUrl(a.source) ? `<a class="inline" href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener noreferrer">${esc(a.sourceLabel || 'Quelle')}</a>` : '';
+      const date = a.sourceDate ? `<span class="small muted"> (${esc(a.sourceDate)})</span>` : '';
+      const cite = src || date ? `<div class="compare-cite">${src}${date}</div>` : '';
+      return `<p class="compare-text">${esc(a.text)}</p>${cite}`;
+    }
+
+    function sourcesHtml(groups) {
+      if (!groups || !groups.length) return '<span class="muted">nicht belegt</span>';
+      return groups.map((g) => {
+        const base = safeUrl(g.url);
+        const pageLinks = base ? (g.pages || []).map((n) => `<a class="inline compare-source-page" href="${esc(base)}#page=${encodeURIComponent(String(n))}" target="_blank" rel="noopener noreferrer">S. ${esc(n)}</a>`).join(', ') : (g.pages || []).map((n) => `S. ${esc(n)}`).join(', ');
+        const label = base
+          ? `<a class="inline" href="${esc(base)}" target="_blank" rel="noopener noreferrer">${esc(g.label)}</a>`
+          : esc(g.label || '');
+        return `<div class="compare-source">${label}${pageLinks ? ` <span class="compare-source-pages">· ${pageLinks}</span>` : ''}${g.date ? `<div class="small muted">${esc(g.date)}</div>` : ''}</div>`;
+      }).join('');
+    }
+
+    function topicBlock(topic, cols) {
+      const rows = [];
+      const get = (p) => (p.topics || {})[topic.id] || {};
+
+      rows.push({
+        label: 'Kernposition',
+        cells: cols.map((p) => {
+          const t = get(p);
+          let html = '';
+          if (t.kernposition) html = `<p class="compare-text">${esc(t.kernposition)}</p>`;
+          else if (t.status === 'Nicht behandelt') html = '<p class="compare-text muted">Nicht behandelt im extrahierten Programmtext.</p>';
+          else html = '<p class="compare-text muted">nicht belegt</p>';
+          if (t.sources && t.sources.length) html += `<div class="compare-cite" style="margin-top:6px;">${sourcesHtml(t.sources)}</div>`;
+          return html;
+        }),
+      });
+
+      rows.push({
+        label: 'Lösungsvorschläge',
+        cells: cols.map((p) => {
+          const t = get(p);
+          let html = '';
+          if (!t.solutions.length) html = '<p class="compare-text muted">nicht belegt</p>';
+          else html = `<ul class="compare-list">${t.solutions.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+          if (t.sources && t.sources.length) html += `<div class="compare-cite" style="margin-top:6px;">${sourcesHtml(t.sources)}</div>`;
+          return html;
+        }),
+      });
+
+      rows.push({ label: 'Finanzierung', cells: cols.map((p) => financeHtml(get(p).finance)) });
+
+      const optional = (label, fn) => {
+        const cells = cols.map((p) => fn(get(p)));
+        if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">keine Angabe</span>') });
+      };
+      optional('Machbarkeit', (t) => machbarkeitHtml(t.machbarkeit));
+      optional('Kritik', (t) => assessmentHtml(t.kritik));
+      optional('Faktencheck', (t) => assessmentHtml(t.faktencheck));
+
+      rows.push({ label: 'Quellen', cells: cols.map((p) => sourcesHtml(get(p).sources)) });
+
+      // Check if same optional content in all columns and show once above table
+      const optionalLabels = ['Machbarkeit', 'Kritik', 'Faktencheck'];
+      let optionalSummary = '';
+      for (const label of optionalLabels) {
+        const cells = cols.map((p) => get(p));
+        const key = label.toLowerCase().replace('ä', 'a').replace('ö', 'o').replace('ü', 'u');
+        const texts = cells.map((c) => {
+          const t = c?.[key];
+          return t ? t.text || '' : '';
+        });
+        if (texts.length > 0 && texts.every((t) => t === texts[0]) && texts[0]) {
+          optionalSummary += '<div class="compare-optional-summary"><strong>' + esc(label) + ':</strong> ' + esc(texts[0]) + '</div>';
+        }
+      }
+
+
+      const table = (optionalSummary ? `<div class="compare-optional-block">${optionalSummary}</div>` : "") + `<div class="compare-wrap compare-desktop" tabindex="0" role="region" aria-label="Vergleich: ${esc(topic.label)}">
+        <table class="compare-table">
+          <thead><tr><th scope="col" class="compare-rowhead">Merkmal</th>${cols.map((p) => `<th scope="col">${partyHead(p)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map((r) => `<tr><th scope="row" class="compare-rowhead">${esc(r.label)}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>`;
+
+      const stack = `<div class="compare-mobile">${cols.map((p) => {
+        const index = cols.indexOf(p);
+        return `<article class="compare-party-panel">
+          <header class="compare-party-sticky">${partyLogo(p, true)}<div class="compare-party-name"><strong>${esc(p.name)}</strong><span class="small muted">BTW 2025: ${esc(fmtPct(p.btw2025))}</span></div></header>
+          <dl class="compare-party-rows">${rows.map((r) => `<div class="compare-field"><dt>${esc(r.label)}</dt><dd>${r.cells[index]}</dd></div>`).join('')}</dl>
+        </article>`;
+      }).join('')}</div>`;
+
+      return `<article class="compare-topic-block" id="vergleich-${esc(topic.id)}">
+        <div class="compare-topic-head"><h3 class="compare-topic-title">${esc(topic.label)}</h3><span class="badge">${cols.length} Parteien</span></div>
+        ${table}
+        ${stack}
+      </article>`;
+    }
+
+    function renderChips() {
+      partyChips.forEach((btn) => {
+        const id = btn.getAttribute('data-party');
+        const on = selectedParties.includes(id);
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.disabled = !on && selectedParties.length >= maxParties;
+      });
+      topicChips.forEach((btn) => {
+        const id = btn.getAttribute('data-topic-chip');
+        const on = selectedTopics.includes(id);
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.disabled = !on && selectedTopics.length >= maxTopics;
+      });
+      partyCount.textContent = `${selectedParties.length} ausgewählt (max. ${maxParties})`;
+      topicCount.textContent = `${selectedTopics.length} ausgewählt (max. ${maxTopics})`;
+    }
+
+    function render() {
+      renderChips();
+      setUrl();
+      const cols = selectedParties.map((id) => byId[id]).filter(Boolean);
+      if (cols.length < 2) {
+        results.innerHTML = '';
+        empty.hidden = false;
+        empty.innerHTML = '<p><strong>Wähle mindestens 2 Parteien aus.</strong></p><p class="small muted">Dann erscheint hier der Vergleich, pro Thema ein eigener Block.</p>';
+        summary.textContent = `${selectedTopics.length} ${selectedTopics.length === 1 ? 'Thema' : 'Themen'} · ${cols.length} ${cols.length === 1 ? 'Partei' : 'Parteien'}`;
+        return;
+      }
+      if (!selectedTopics.length) {
+        results.innerHTML = '';
+        empty.hidden = false;
+        empty.innerHTML = '<p><strong>Wähle mindestens ein Thema aus.</strong></p><p class="small muted">Mehrfachauswahl ist möglich, bis zu 5 Themen.</p>';
+        summary.textContent = `${selectedTopics.length} ${selectedTopics.length === 1 ? 'Thema' : 'Themen'} · ${cols.length} ${cols.length === 1 ? 'Partei' : 'Parteien'}`;
+        return;
+      }
+      empty.hidden = true;
+      summary.textContent = `${selectedTopics.length} ${selectedTopics.length === 1 ? 'Thema' : 'Themen'} · ${cols.length} Parteien`;
+      results.innerHTML = selectedTopics.map((id) => topicBlock(topicById[id], cols)).join('');
+      mobileTopicIndex = 0;
+      updateMobileNav();
+    }
+
+    function updateMobileNav() {
+      const nav = document.getElementById('compare-mobile-nav');
+      const title = document.getElementById('compare-mobile-title');
+      const count = document.getElementById('compare-mobile-count');
+      const prev = document.getElementById('compare-mobile-prev');
+      const next = document.getElementById('compare-mobile-next');
+      if (!nav) return;
+      if (selectedTopics.length <= 1 || window.innerWidth > 800) {
+        nav.hidden = true;
+        // Show all topics on desktop
+        Array.from(results.querySelectorAll('.compare-topic-block')).forEach((b) => { b.style.display = ''; });
+        return;
+      }
+      nav.hidden = false;
+      const topic = topicById[selectedTopics[mobileTopicIndex]];
+      if (title) title.textContent = topic ? topic.label : '';
+      if (count) count.textContent = `${mobileTopicIndex + 1} / ${selectedTopics.length}`;
+      if (prev) prev.disabled = mobileTopicIndex === 0;
+      if (next) next.disabled = mobileTopicIndex === selectedTopics.length - 1;
+      // Show only current topic
+      Array.from(results.querySelectorAll('.compare-topic-block')).forEach((b, i) => {
+        b.style.display = i === mobileTopicIndex ? '' : 'none';
+      });
+    }
+
+    const mobilePrev = document.getElementById('compare-mobile-prev');
+    const mobileNext = document.getElementById('compare-mobile-next');
+    if (mobilePrev) mobilePrev.addEventListener('click', () => {
+      if (mobileTopicIndex > 0) { mobileTopicIndex--; updateMobileNav(); }
+    });
+    if (mobileNext) mobileNext.addEventListener('click', () => {
+      if (mobileTopicIndex < selectedTopics.length - 1) { mobileTopicIndex++; updateMobileNav(); }
+    });
+
+    partyChips.forEach((btn) => btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-party');
+      if (!id) return;
+      if (selectedParties.includes(id)) selectedParties = selectedParties.filter((x) => x !== id);
+      else if (selectedParties.length < maxParties) selectedParties = [...selectedParties, id];
+      render();
+    }));
+
+    topicChips.forEach((btn) => btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-topic-chip');
+      if (!id) return;
+      if (selectedTopics.includes(id)) selectedTopics = selectedTopics.filter((x) => x !== id);
+      else if (selectedTopics.length < maxTopics) selectedTopics = [...selectedTopics, id];
+      render();
+    }));
+
+    const siteTop = document.querySelector('.site-top');
+    function syncTopOffset() {
+      if (!siteTop) return;
+      document.documentElement.style.setProperty('--site-top-h', Math.round(siteTop.getBoundingClientRect().height) + 'px');
+    }
+    syncTopOffset();
+    window.addEventListener('resize', syncTopOffset);
+    window.addEventListener('resize', updateMobileNav);
+
+    selectedParties = getPartiesFromUrl();
+    selectedTopics = getTopicsFromUrl();
+    if (!selectedParties.length) selectedParties = ['spd', 'cdu-csu', 'gruene'].filter((id) => byId[id]).slice(0, maxParties);
+    render();
+  </script>
+</Base>

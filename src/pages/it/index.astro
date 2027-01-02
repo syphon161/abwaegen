@@ -1,0 +1,201 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandMark from "../../components/BrandMark.astro";
+import report from "../../data/neutrality-report.json";
+import briefData from "../../data/brief.json";
+import wahlenData from "../../data/wahlen.json";
+import { berlinToday } from "../../lib/brief-core.mjs";
+const hasContent = (report.partyCount || 0) > 0 || (report.briefCount || 0) > 0;
+const pct = (n) => (typeof n === "number" ? `${Math.round(n * 100)} %` : "-");
+const briefItems = (briefData.items || briefData || []).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+const latestBrief = briefItems[0];
+const electionsAll = (Array.isArray(wahlenData?.items) ? wahlenData.items : (Array.isArray(wahlenData) ? wahlenData : [])).filter((x)=>x.date && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
+const today = berlinToday();
+const nextElection = electionsAll.filter((x)=>x.date >= today).sort((a,b)=>a.date.localeCompare(b.date))[0] || null;
+const fmtDate = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"}); } catch { return d; } };
+---
+<Base lang="it" title="Abwägen - Capire la politica. Decidere da soli." description="Informazioni politiche indipendenti con fonti. Brief, elezioni, partiti, argomenti e bussola." active="" altDe="/" altEn="/en/" altFr="/fr/" altTr="/tr/" altEs="/es/" altIt="/it/" altPl="/pl/">
+  <section class="lead-grid hero-home">
+    <div class="lead-main">
+      <p class="kicker">Prima valutare. Poi votare.</p>
+      <h1 class="hero-title">Capire la politica.<br>Decidere da soli.</h1>
+      <p class="dek">Fonti prima degli slogan. Stesse regole, prove aperte, correzioni pubbliche.</p>
+      <div class="lead-actions">
+        <a class="action-main" href="/it/brief/">Vai al Daily Brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="action-secondary" href="/it/parties/">Confronta i partiti <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <p class="hero-quicklinks"><span>Oppure vai a:</span> <a href="/it/elections/">Elezioni</a><span aria-hidden="true">·</span><a href="/it/arguments/">Argomenti</a><span aria-hidden="true">·</span><a href="/it/compass/">Bussola</a></p>
+    </div>
+    <aside class="balance-panel" aria-label="Principio">
+      <div class="hero-balance-wrap"><BrandMark class="hero-mark" label="Una bilancia ferma: i due piatti allo stesso livello." eager /></div>
+      <div class="scale-caption"><span>Stesse regole</span><span>Per tutti</span></div>
+      <p>Fonti, regole e correzioni sono pubbliche.</p>
+    </aside>
+  </section>
+  <div class="trust-bar" aria-label="Trust">
+    <span>Senza pubblicità</span>
+    <span>Senza tracking</span>
+    <span>Con fonti</span>
+    <span>Open source</span>
+  </div>
+
+  <section class="teaser-strip" aria-label="In evidenza">
+    <div class="teaser-card">
+      <div class="teaser-top"><span class="kicker">Ultimo brief</span><a class="under-link" href="/it/brief/">Tutti i brief <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      {latestBrief ? (
+        <a class="teaser-main" href="/it/brief/">
+          <p class="teaser-date">{fmtDate(latestBrief.date)}{latestBrief.status ? ` · ${latestBrief.status}` : ""}</p>
+          <h2 class="teaser-title">{latestBrief.title}</h2>
+          <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Fonte: ${latestBrief.sources[0].label}` : "Fonte"}</p>
+        </a>
+      ) : (
+        <p class="teaser-meta state-empty">Nessun brief disponibile.</p>
+      )}
+    </div>
+    <div class="teaser-card">
+      <div class="teaser-top"><span class="kicker">Prossima elezione</span><a class="under-link" href="/it/elections/">Tutte le elezioni <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      {nextElection ? (
+        <a class="teaser-main" href="/it/elections/">
+          <p class="teaser-date">{fmtDate(nextElection.date)}</p>
+          <h2 class="teaser-title">{nextElection.name || nextElection.state}</h2>
+          <p class="teaser-meta"><span class="countdown" data-countdown-date={nextElection.date} data-countdown-done="Vedi risultati">{fmtDate(nextElection.date)}</span></p>
+        </a>
+      ) : (
+        <p class="teaser-meta state-empty">Nessuna data elettorale nei dati.</p>
+      )}
+    </div>
+  </section>
+
+<section class="modules-section">
+    <div class="section-index"><span>Inizio</span><span>Scegli un punto di ingresso</span></div>
+    <h2 class="section-heading">Da dove vuoi iniziare?</h2>
+    <p class="section-lead">Scegli l’area che corrisponde alla tua domanda. Ogni percorso porta a fonti e contesto verificabile.</p>
+    <div class="module-row module-grid">
+      <a class="explore-card card-brief" href="/it/brief/"><span class="card-index">01</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3"/><path d="M9 12h6M9 16h6"/></svg></span><div><h3>Il Brief</h3><p>Ciò che conta oggi in politica, con fonti.</p><small class="card-preview">Panoramica del giorno · {latestBrief ? fmtDate(latestBrief.date) : "—"}</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlen" href="/it/elections/"><span class="card-index">02</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-7"/></svg></span><div><h3>Elezioni</h3><p>Date, risultati e fonti ufficiali.</p><small class="card-preview">Bundestag + 16 Länder</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-parteien" href="/it/parties/"><span class="card-index">03</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><h3>Partiti</h3><p>Programmi nella stessa griglia.</p><small class="card-preview">{report.partyCount} partiti a confronto</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-argumente" href="/it/arguments/"><span class="card-index">04</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10"/><path d="M7 12h6"/><path d="M5 3h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><div><h3>Argomenti</h3><p>Pro e contro con prove.</p><small class="card-preview">Pro e contro con fonti</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <a class="explore-card card-wahlkompass" href="/it/compass/"><span class="card-index">05</span><span class="card-icon-wrap"><svg class="card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m14.5 9.5-1 4-4 1 1-4 4-1z"/><circle cx="12" cy="12" r=".6" fill="currentColor" stroke="none"/></svg></span><div><h3>Bussola</h3><p>Confronta le posizioni, decidi tu.</p><small class="card-preview">8 temi, in locale</small></div><svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </section>
+  
+
+  <section class="manifesto">
+    <div class="section-index"><span>01 / Principio</span><span>Verificabile, non promesso</span></div>
+    <div class="manifesto-head">
+      <h2>Nessuna scorciatoia<br>verso un'opinione.</h2>
+      <p>Nessuno è completamente neutrale. Per questo Abwägen non si affida a una promessa, ma a un metodo: stesse regole, fonti aperte, lacune visibili e correzioni pubbliche. Abwägen mostra come le informazioni vengono scelte, ordinate e verificate.</p>
+    </div>
+    <div class="principles">
+      <article><span class="principle-no">01</span><h3>Stesso spazio</h3><p>Partiti e argomenti ricevono lo stesso formato e lo stesso spazio.</p></article>
+      <article><span class="principle-no">02</span><h3>Prove aperte</h3><p>Le affermazioni portano a fonte, data e, quando serve, al punto preciso.</p></article>
+      <article><span class="principle-no">03</span><h3>Nessuna raccomandazione</h3><p>Ordiniamo le posizioni. Il tuo voto resta una tua decisione.</p></article>
+      <article><span class="principle-no">04</span><h3>Privacy di default</h3><p>Niente account, niente pubblicità, niente tracking. Le risposte restano sul tuo dispositivo.</p></article>
+      <article><span class="principle-no">05</span><h3>IA dichiarata</h3><p>Le bozze assistite da IA vengono indicate e supportate da fonti prima della pubblicazione.</p></article>
+      <article><span class="principle-no">06</span><h3>Le correzioni contano</h3><p>Errori e possibili squilibri hanno una via pubblica di correzione.</p></article>
+    </div>
+  </section>
+  
+  <section class="how-it-works" aria-labelledby="how-it-works-title">
+    <div class="section-index"><span>Metodo</span><span>Come funziona</span></div>
+    <h2 class="section-heading" id="how-it-works-title">Come funziona</h2>
+    <p class="section-lead">Tre passaggi che rendono verificabile ogni valutazione.</p>
+    <ol class="process-timeline">
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">1</span>
+        <h3>Fonte</h3>
+        <p>Le affermazioni sono raccolte con fonte primaria, data e contesto.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">2</span>
+        <h3>Contesto</h3>
+        <p>I temi sono confrontati con le stesse regole, senza raccomandazioni.</p>
+      </li>
+      <li class="process-step">
+        <span class="process-dot" aria-hidden="true">3</span>
+        <h3>Verifica</h3>
+        <p>Lacune, prove e correzioni restano pubblicamente visibili.</p>
+      </li>
+    </ol>
+  </section>
+<section class="proof">
+    <div class="section-index"><span>02 / Controllo</span><span>Visibile a tutti</span></div>
+    <div class="proof-layout">
+      <div>
+        <h2>Non fidarti di noi.<br><em>Verifica.</em></h2>
+        <p>La neutralità non è un distintivo. Abwägen pubblica apertamente metriche, copertura delle fonti e lacune. Ciò che manca viene indicato, non nascosto.</p>
+        <a class="under-link" href="/it/neutrality/">Apri il controllo <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="metric-cards" aria-label="Dati chiave">
+        <div class="metric-card">
+          <span class="metric-label">Voci con fonti</span>
+          <b class="metric-value" data-count={hasContent ? Math.round(report.sourceCoverage * 100) : null} data-suffix=" %">{hasContent ? pct(report.sourceCoverage) : "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${hasContent ? Math.round(report.sourceCoverage * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Partiti / programmi</span>
+          <b class="metric-value" data-count={report.partyCount || 0} data-count2={report.programCount || 0} data-sep=" / ">{report.partyCount || "-"} / {report.programCount || "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.programCount ? Math.round((report.partyCount / report.programCount) * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Brief / argomenti</span>
+          <b class="metric-value" data-count={report.briefCount || 0} data-count2={report.argumentCount || 0} data-sep=" / ">{report.briefCount || "-"} / {report.argumentCount || "-"}</b>
+          <div class="metric-bar" aria-hidden="true"><i style={`--bar:${report.argumentCount ? Math.round((report.briefCount / report.argumentCount) * 100) : 0}%`}></i></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Connessioni esterne al caricamento</span>
+          <b class="metric-value" data-count={report.externalConnections ?? 0}>{report.externalConnections}</b>
+          <div class="metric-bar is-good" aria-hidden="true"><i style={`--bar:${report.externalConnections === 0 ? 100 : 0}%`}></i></div>
+        </div>
+        <small class="metric-note">Stato dati {report.generatedAt} · {report.status}</small>
+      </div>
+    </div>
+  </section>
+    <section class="faq" aria-labelledby="faq-title">
+    <div class="section-index"><span>FAQ</span><span>In breve</span></div>
+    <h2 class="section-heading" id="faq-title">In breve</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary><span class="faq-q">Chi c’è dietro?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Abwägen è un progetto informativo indipendente e pubblico per un orientamento politico basato sulle fonti. Il codice sorgente è pubblico su <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>. I dati del gestore e il contatto sono nelle <a href="/it/imprint/">note legali</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Come si finanzia?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Abwägen è senza pubblicità e non usa tracciamento. È un progetto privato, accessibile al pubblico. Non ci sono ricavi pubblicitari, raccolte fondi né finanziamenti di partiti. I dettagli sono nelle <a href="/it/imprint/">note legali</a> e nel repository.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Da dove vengono i dati?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>I dati provengono da fonti ufficiali e interfacce aperte, come il Bundestag tedesco, l’autorità elettorale federale e abgeordnetenwatch.de. Ogni affermazione di contenuto è registrata con fonte e data. Le fonti utilizzate sono nella <a href="/it/sources/">biblioteca delle fonti</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Ogni quanto viene aggiornato?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>I contenuti vengono aggiornati di continuo: il Brief quotidiano e le date elettorali ogni giorno, le votazioni nominali ogni settimana. Lo stato attuale dei dati è mostrato nella homepage.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">L’IA viene usata e dove?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>L’IA è usata solo per bozze di testo: per il Brief quotidiano e per i riassunti dei programmi. Questi testi sono contrassegnati come «bozza IA». La Bussola, lo Swiper, le Dichiarazioni e il monitoraggio delle promesse funzionano in modo basato su regole, senza valutazione IA. I dettagli sono nella pagina <a href="/it/ai-transparency/">Trasparenza IA</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">C’è un consiglio di voto?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>No. Abwägen non dà alcun consiglio di voto. La Bussola confronta solo le tue risposte con posizioni documentate dei partiti, e la valutazione avviene localmente nel browser.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-q">Come segnalo un errore?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>Il modo migliore è tramite <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> con il link alla pagina, una breve descrizione e, se possibile, una fonte primaria migliore. Le correzioni documentate sono raccolte nella <a href="/it/corrections/">pagina Correzioni</a>.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="honesty">
+    <p class="kicker">Limiti</p>
+    <h2>La neutralità perfetta<br>non esiste.</h2>
+    <div>
+      <p>Anche la scelta dei temi può spostare la prospettiva. Per questo Abwägen non rivendica la neutralità come etichetta, ma rende verificabili selezione, fonti, regole e correzioni.</p>
+      <a class="under-link" href="/it/corrections/">Segnala uno squilibrio <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+    <div class="not-list">
+      <span>Cosa non facciamo</span>
+      <p>Nessuna raccomandazione di voto. Nessun giudizio sui partiti. Nessuna opinione spacciata per notizia. Nessuna memorizzazione delle tue risposte. Nessun tracking.</p>
+    </div>
+  </section>
+</Base>

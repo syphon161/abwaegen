@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
+const model = programmeSummary?.meta?.model || "@cf/zai-org/glm-4.7-flash";
+const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
+---
+<Base lang="pt" title="Transparência de IA - Abwägen" description="Como o Abwägen usa IA: modelos, finalidades, regras de revisão e como reportar erros." altDe="/ki-transparenz/" altEn="/en/ai-transparency/" altPt="/pt/ai-transparency/">
+  <section class="page-hero">
+    <p class="kicker">TRANSPARÊNCIA</p>
+    <h1>Transparência de IA.</h1>
+    <p class="dek">A IA pode preparar rascunhos. A publicação e o contexto continuam ligados à verificação das fontes.</p>
+  </section>
+  <section class="content prose">
+    <h2>Identificação</h2>
+    <p>Textos assistidos por IA são identificados de forma visível como <span class="badge warn">Rascunho de IA</span> e ligam a esta página. Rascunhos de IA não são recomendação de voto e não substituem a fonte original.</p>
+    <h2>Que modelos são usados</h2>
+    <ul>
+      <li><strong>Brief diário (resumos):</strong> binding Cloudflare Workers AI (<code>{model}</code>) no worker cron quando configurado. Alternativa REST opcional via Cloudflare Workers AI (mesmo modelo) apenas com segredos no ambiente. Sem IA, é usado um fallback extrativo baseado em regras (apenas texto da fonte).</li>
+      <li><strong>Resumos de programas:</strong> script <code>scripts/summarize-programme.mjs</code> (modelo por defeito: <code>{model}</code>, data do conjunto de dados: {generatedAt}). Sem texto ou referência de página do programa, não são inventadas afirmações; os temas são marcados como "Não coberto".</li>
+    </ul>
+    <h2>Para que a IA é usada</h2>
+    <ul>
+      <li><strong>Brief diário:</strong> resumos curtos e neutros de relatórios oficiais (por exemplo, RSS do Bundestag) em no máximo 3 frases.</li>
+      <li><strong>Resumos de programas:</strong> rascunhos temáticos de textos de programas (8 temas da bússola).</li>
+      <li><strong>Não é usado para:</strong> recomendação de voto, avaliação sem fonte, nem publicação automática sem verificações de fonte e regras.</li>
+    </ul>
+    <h2>Regras de revisão (automáticas)</h2>
+    <ul>
+      <li><strong>Ligado à fonte:</strong> os resumos do brief usam apenas o texto da fonte; não são inventados números nem nomes. Saídas com números ou nomes ausentes na fonte são rejeitadas.</li>
+      <li><strong>Referência de página do programa:</strong> cada afirmação de programa precisa de referência de página (<code>p. &lt;n&gt;</code> / <code>S. &lt;n&gt;</code>). Afirmações sem referência verificada são rejeitadas.</li>
+      <li><strong>Neutralidade/formato:</strong> sem palavras enviesadas (<code>data/bias-woerter.json</code>), o mesmo enquadramento por partido e tema, os mesmos limites.</li>
+      <li><strong>Lacunas visíveis:</strong> se um tema não estiver coberto no texto do programa, é marcado como "Não coberto" em vez de adivinhar.</li>
+      <li><strong>Verificação no build:</strong> <code>npm run check:ki</code> / o build falha com uma lista clara em caso de violações.</li>
+    </ul>
+    <h2>Reportar erros</h2>
+    <p>Reporte erros, fontes em falta ou possível enviesamento de forma pública (com ligação da página, descrição curta e, se possível, uma melhor fonte primária):</p>
+    <p><a class="inline" href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">Criar um issue no GitHub</a></p>
+    <p class="small muted">As correções são documentadas de forma rastreável no repositório/changelog.</p>
+    <details class="details">
+      <summary>Sobre a criação deste site</summary>
+      <p class="small muted">Este site foi criado em parte com ajuda de IA (por exemplo, código, textos, traduções). Ideias, seleção de temas e decisões de conteúdo são humanas.</p>
+    </details>
+  </section>
+</Base>

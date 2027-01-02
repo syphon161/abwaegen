@@ -1,0 +1,217 @@
+---
+import Base from "../layouts/Base.astro";
+import dawumData from "../data/dawum-surveys.json";
+
+const meta = dawumData.meta || {};
+const institutes = dawumData.institutes || [];
+const parties = meta.parties || [];
+
+function fmtDate(value) {
+  if (!value) return "keine Angabe";
+  const d = new Date(String(value).length === 10 ? value + "T00:00:00Z" : value);
+  if (Number.isNaN(d.getTime())) return value;
+  return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${d.getUTCFullYear()}`;
+}
+function fmtPct(value) {
+  return typeof value === "number" && !Number.isNaN(value) ? value.toFixed(1).replace(".", ",") + " %" : "keine Angabe";
+}
+
+// Kompakter SVG-Verlauf (eine Linie pro Partei und Institut), bewusst ohne Parteifarben.
+function sparkline(series, partyId, maxY) {
+  const points = series
+    .map((s) => ({ t: new Date(s.date + "T00:00:00Z").getTime(), v: s.results?.[partyId] }))
+    .filter((p) => typeof p.v === "number" && !Number.isNaN(p.t));
+  if (points.length < 2) return null;
+  const w = 120;
+  const h = 26;
+  const padX = 1;
+  const padY = 3;
+  const minT = points[0].t;
+  const maxT = points[points.length - 1].t;
+  const x = (t) => padX + (maxT === minT ? 0 : ((t - minT) / (maxT - minT)) * (w - 2 * padX));
+  const y = (v) => h - padY - Math.min(1, v / maxY) * (h - 2 * padY);
+  const d = points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
+  return { d, last: points[points.length - 1].v };
+}
+
+function maxValue(institute) {
+  let max = 0;
+  for (const s of institute.series || []) {
+    for (const p of parties) {
+      const v = s.results?.[p.id];
+      if (typeof v === "number" && v > max) max = v;
+    }
+  }
+  return Math.max(10, Math.ceil((max + 2) / 5) * 5);
+}
+
+const retrieved = fmtDate(meta.retrieved);
+const surveyCount = meta.surveyCount ?? institutes.reduce((n, i) => n + (i.series || []).length, 0);
+const title = "Umfragen: Sonntagsfrage zum Bundestag";
+const description =
+  "Sonntagsfrage zum Bundestag: neueste Umfrage je Institut, Vier-Wochen-Durchschnitt und Zwölf-Monats-Verlauf. Quelle DAWUM, Lizenz ODbL. Umfragen sind keine Prognosen.";
+---
+
+<Base title={title} description={description} active="umfragen">
+  <section class="page-hero">
+    <p class="kicker">Umfragen</p>
+    <h1>Sonntagsfrage.</h1>
+    <p class="dek">Nur Bundestags-Umfragen: neueste Erhebung je Institut, Vier-Wochen-Durchschnitt und Zwölf-Monats-Verlauf. Umfragen sind keine Prognosen.</p>
+    <div class="page-meta">
+      <span class="badge">Nur Bundestag</span>
+      <span class="badge">{institutes.length} Institute</span>
+      <span class="badge">{surveyCount} Umfragen</span>
+      <span class="badge">Stand: {retrieved}</span>
+    </div>
+  </section>
+
+  <section class="content">
+    <div class="card poll-about">
+      <div class="card-head">
+        <p class="small muted">Quelle und Lizenz</p>
+        <h2>Datengrundlage</h2>
+      </div>
+      <div class="card-body">
+        <p>
+          Quelle: <a class="inline" href="https://dawum.de" target="_blank" rel="noopener noreferrer">DAWUM</a>
+          (API: <a class="inline" href="https://api.dawum.de/" target="_blank" rel="noopener noreferrer">api.dawum.de</a>),
+          abgerufen am {retrieved}. Es werden ausschließlich Bundestags-Umfragen ausgewertet.
+        </p>
+        <p>
+          Lizenz: <a class="inline" href={meta.licenseUrl || "https://opendatacommons.org/licenses/odbl/1-0/"} target="_blank" rel="noopener noreferrer">Open Data Commons Open Database License (ODbL 1.0)</a>.
+          Die Daten bleiben Eigentum der Rechteinhaber; Namensnennung DAWUM.
+        </p>
+      </div>
+    </div>
+
+    {institutes.map((institute) => {
+      const maxY = maxValue(institute);
+      return (
+        <article class="card poll-institute" aria-labelledby={`poll-${institute.id}`}>
+          <div class="poll-head">
+            <h2 id={`poll-${institute.id}`}>{institute.name}</h2>
+            <p class="small muted">
+              {fmtDate(institute.newest.date)}
+              {institute.newest.tasker ? ` · ${institute.newest.tasker}` : ""}
+              {institute.newest.surveyedPersons ? ` · ${institute.newest.surveyedPersons} Befragte` : ""}
+            </p>
+          </div>
+          <div class="poll-legend small muted" aria-hidden="true">
+            <span>Partei</span>
+            <span>Neueste</span>
+            <span>Ø {institute.average.count} {institute.average.count === 1 ? "Umfrage" : "Umfragen"}</span>
+            <span>12 Monate</span>
+          </div>
+          {parties.map((party) => {
+            const spark = sparkline(institute.series, party.id, maxY);
+            return (
+              <div class="poll-row">
+                <span class="poll-label">{party.name}</span>
+                <span class="poll-value">{fmtPct(institute.newest.results?.[party.id])}</span>
+                <span class="poll-avg">Ø {fmtPct(institute.average.results?.[party.id])}</span>
+                <span class="poll-spark">
+                  {spark ? (
+                    <svg width="120" height="26" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                      <path d={spark.d} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
+                    </svg>
+                  ) : (
+                    <span class="small muted">keine Angabe</span>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </article>
+      );
+    })}
+
+    <div class="card">
+      <div class="card-head">
+        <p class="small muted">Hinweise</p>
+        <h2>Zur Einordnung</h2>
+      </div>
+      <div class="card-body">
+        <p>Umfragen sind keine Prognosen und ersetzen kein amtliches Wahlergebnis.</p>
+        <p>Institute erheben mit unterschiedlichen Methoden und Fallzahlen; der Vergleich einzelner Umfragen ist daher mit Vorsicht zu lesen.</p>
+        <p>Amtliche Ergebnisse: <a class="inline" href="/wahlen/">Wahlen</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .poll-about {
+    margin-bottom: 0;
+  }
+  .poll-institute {
+    padding: var(--space-5);
+  }
+  .poll-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .poll-head h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .poll-head p {
+    margin: 0;
+  }
+  .poll-legend,
+  .poll-row {
+    display: grid;
+    grid-template-columns: minmax(5.2rem, 7rem) 4rem 6.2rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.35rem 0.8rem;
+  }
+  .poll-legend {
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .poll-row {
+    padding: 0.32rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  }
+  .poll-row:last-child {
+    border-bottom: 0;
+  }
+  .poll-label {
+    font-size: 0.88rem;
+  }
+  .poll-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .poll-avg {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+  .poll-spark svg {
+    display: block;
+    width: 100%;
+    height: 26px;
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 560px) {
+    .poll-legend {
+      display: none;
+    }
+    .poll-row {
+      grid-template-columns: minmax(4.5rem, 1fr) 3.2rem 4.5rem;
+    }
+    .poll-spark {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
