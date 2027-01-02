@@ -45,10 +45,9 @@ function setupRepo(root) {
   const remoteUrl = pathToFileURL(remote).href;
   run(root, 'git', ['init', '--bare', '--object-format=sha256', remote]);
   git(remote, ['symbolic-ref', 'HEAD', 'refs/heads/main']);
-  run(root, 'git', ['init', '--object-format=sha256', work]);
+  run(root, 'git', ['init', '--object-format=sha256', '--initial-branch=main', work]);
   git(work, ['config', 'user.name', 'Test']);
   git(work, ['config', 'user.email', 'test@example.org']);
-  git(work, ['checkout', '-b', 'main']);
   return { remote, work, other, remoteUrl };
 }
 
