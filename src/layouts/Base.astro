@@ -359,8 +359,9 @@ const footerYear = 2027;
 // Echter Datenstand für den Footer: der jüngste Brief-Tag (täglich gepflegt).
 // Fehlt der Index, wird nichts erfunden; die Zeile entfällt dann.
 const footerDataIso = String(briefIndex?.meta?.latest || briefIndex?.days?.[0]?.date || "").trim();
+const footerDataLocale = (localeMap[lang] || localeMap.de).replace("_", "-");
 const footerDataDate = /^\d{4}-\d{2}-\d{2}$/.test(footerDataIso)
-  ? new Date(`${footerDataIso}T12:00:00`).toLocaleDateString(lang === "de" ? "de-DE" : lang, { day: "2-digit", month: "2-digit", year: "numeric" })
+  ? new Date(`${footerDataIso}T12:00:00`).toLocaleDateString(footerDataLocale, { day: "2-digit", month: "2-digit", year: "numeric" })
   : "";
 const footerDataLabel = lang === "de"
   ? "Datenstand"
@@ -369,6 +370,7 @@ const footerDataLabel = lang === "de"
   : lang === "es" ? "Datos al"
   : lang === "it" ? "Dati al"
   : lang === "pl" ? "Stan danych"
+  : lang === "pt" ? "Dados em"
   : "Data as of";
 
 const pageUrl = canonical || Astro.url.pathname;
@@ -790,7 +792,7 @@ const structuredData = {
         </div>
       </div>
     )}
-    <Breadcrumbs items={breadcrumbItems} />
+    <Breadcrumbs items={breadcrumbItems} lang={lang} />
     <slot />
   </main>
 
@@ -839,7 +841,7 @@ const structuredData = {
       <p>&copy; {footerYear} Abwägen. {t.footer.signoff}</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
         {footerDataDate && <p>{footerDataLabel}: <time datetime={footerDataIso}>{footerDataDate}</time></p>}
-        <p><a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+        <p><a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href={t.paths.imprint}>{t.imprint}</a> · <a href={t.paths.privacy}>{t.privacy}</a></p>
       </div>
     </div>
   </footer>
