@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Versprechen-Tracker",
-    "generatedAt": "2026-12-19",
+    "generatedAt": "2027-01-02",
     "start": "Koalitionsvertrag 2025 (CDU/CSU und SPD) - Startdatensatz. Weitere Regierungs-/Koalitionsverträge (auch Länder) können ergänzt werden.",
     "criteria": {
       "Umgesetzt": "Gesetz/Regelung ist beschlossen und in Kraft oder verbindlich umgesetzt; Beleg mit Quelle und Datum.",
@@ -30,8 +30,8 @@
       },
       "date": "2025-05-05",
       "summary": "Der Koalitionsvertrag kündigt an, den gesetzlichen Mindestlohn über die Mindestlohnkommission auf 15 Euro weiterzuentwickeln.",
-      "status": "Nicht umgesetzt",
-      "statusCriterion": "Als \"Umgesetzt\" gilt ein gesetzlich beschlossener Mindestlohn von 15 Euro (oder entsprechender verbindlicher Beschluss mit Inkrafttreten). Als \"In Arbeit\" gilt ein laufendes Verfahren/Ankündigung ohne abgeschlossenen Nachweis im Datensatz. Diese Einordnung basiert auf dem offenen Datenstand (keine Abschlussbelege im Datensatz).",
+      "status": "In Arbeit",
+      "statusCriterion": "Als \"Umgesetzt\" gilt ein gesetzlich beschlossener Mindestlohn von 15 Euro (oder entsprechender verbindlicher Beschluss mit Inkrafttreten). Als \"In Arbeit\" gilt ein laufendes Verfahren/Ankündigung ohne abgeschlossenen Nachweis im Datensatz. Die Mindestlohnkommission hat 13,90 Euro (ab 2026) und 14,60 Euro (ab 2027) beschlossen, 15 Euro noch nicht erreicht.",
       "evidence": [
         {
           "label": "Koalitionsvertrag 2025 (CDU, CSU, SPD), PDF",
@@ -42,9 +42,14 @@
           "label": "Bundesregierung: Koalitionsvertrag zwischen CDU, CSU und SPD",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
           "date": "2025-05-06"
+        },
+        {
+          "label": "BMAS: Anhebung des gesetzlichen Mindestlohns zum 1. Januar 2026 (Beschluss Mindestlohnkommission 13,90 Euro / 14,60 Euro)",
+          "url": "https://bmas.de/DE/Service/Presse/Pressemitteilungen/2025/anhebung-gesetzlicher-mindestlohn-zum-1-1-2026.html",
+          "date": "2025-06-27"
         }
       ],
-      "note": "Stand 2026-12-19: Kein belegter Umsetzungsabschluss im Datensatz vermerkt; keine ausdrückliche Rücknahme belegt. Status bitte per Quelle prüfen/Fehler melden."
+      "note": "Stand 2027-01-02: Mindestlohnkommission hat stufenweise Erhöhung auf 13,90 Euro (2026) und 14,60 Euro (2027) beschlossen. 15 Euro noch nicht erreicht. Prozess läuft."
     },
     {
       "id": "kv2025-muetterrente",
@@ -63,8 +68,8 @@
       },
       "date": "2025-05-05",
       "summary": "Der Koalitionsvertrag sieht eine Ausweitung der Mütterrente auf drei Rentenpunkte unabhängig vom Geburtsjahr des Kindes vor.",
-      "status": "Nicht umgesetzt",
-      "statusCriterion": "Als \"Umgesetzt\" gilt eine in Kraft getretene gesetzliche Regelung. Als \"In Arbeit\" gilt ein angekündigtes oder laufendes Vorhaben ohne belegten Abschluss im Datensatz. Diese Einordnung basiert auf dem offenen Datenstand (keine Abschlussbelege im Datensatz).",
+      "status": "Umgesetzt",
+      "statusCriterion": "Als \"Umgesetzt\" gilt eine in Kraft getretene gesetzliche Regelung. Das Gesetz zur Stabilisierung des Rentenniveaus und zur vollständigen Gleichstellung der Kindererziehungszeiten (BGBl. 2025 I Nr. 362) wurde am 23.12.2025 verkündet; Artikel 1 Nummer 7 (Mütterrente III) tritt am 01.01.2027 in Kraft.",
       "evidence": [
         {
           "label": "Koalitionsvertrag 2025 (CDU, CSU, SPD), PDF",
@@ -75,9 +80,14 @@
           "label": "Bundesregierung: Koalitionsvertrag zwischen CDU, CSU und SPD",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
           "date": "2025-05-06"
+        },
+        {
+          "label": "Bundesgesetzblatt: Gesetz zur Stabilisierung des Rentenniveaus und zur vollständigen Gleichstellung der Kindererziehungszeiten (BGBl. 2025 I Nr. 362, Verkündung 23.12.2025, Art. 1 Nr. 7 in Kraft ab 01.01.2027)",
+          "url": "https://www.recht.bund.de/bgbl/1/2025/362/VO.html",
+          "date": "2025-12-23"
         }
       ],
-      "note": "Stand 2026-12-19: Kein belegter Umsetzungsabschluss im Datensatz vermerkt; keine ausdrückliche Rücknahme belegt. Status bitte per Quelle prüfen/Fehler melden."
+      "note": "Stand 2027-01-02: Gesetz verkündet am 23.12.2025 (BGBl. 2025 I Nr. 362). Mütterrente III (3 Rentenpunkte für vor 1992 geborene Kinder) in Kraft seit 01.01.2027."
     },
     {
       "id": "kv2025-bauturbo",
@@ -96,8 +106,8 @@
       },
       "date": "2025-05-05",
       "summary": "Im Koalitionsvertrag wird angekündigt, in den ersten 100 Tagen einen Gesetzentwurf für einen Wohnungsbau-Turbo vorzulegen.",
-      "status": "Nicht umgesetzt",
-      "statusCriterion": "Als \"Umgesetzt\" gilt ein in Kraft getretenes Gesetz. Als \"Teilweise\" gilt ein vorgelegter/beschlossener, aber noch nicht vollständig umgesetzter Schritt. Als \"In Arbeit\" gilt ein laufender Prozess ohne Abschlussnachweis im Datensatz. Diese Einordnung basiert auf dem offenen Datenstand (keine Abschlussbelege im Datensatz).",
+      "status": "Umgesetzt",
+      "statusCriterion": "Als \"Umgesetzt\" gilt ein in Kraft getretenes Gesetz. Das Gesetz zur Beschleunigung des Wohnungsbaus und zur Wohnraumsicherung (BGBl. 2025 I Nr. 257) wurde am 29.10.2025 verkündet und trat am 30.10.2025 in Kraft.",
       "evidence": [
         {
           "label": "Koalitionsvertrag 2025 (CDU, CSU, SPD), PDF",
@@ -110,12 +120,12 @@
           "date": "2025-05-06"
         },
         {
-          "label": "DIP (Bundestag): Vorgang Wohnungsbau-Turbo/Beschleunigung Wohnungsbau (Recherche-Link)",
-          "url": "https://dip.bundestag.de/",
-          "date": "2026-12-19"
+          "label": "Bundesgesetzblatt: Gesetz zur Beschleunigung des Wohnungsbaus und zur Wohnraumsicherung (BGBl. 2025 I Nr. 257, Verkündung 29.10.2025, Inkrafttreten 30.10.2025)",
+          "url": "https://www.recht.bund.de/bgbl/1/2025/257/VO.html",
+          "date": "2025-10-29"
         }
       ],
-      "note": "Stand 2026-12-19: Kein belegter Umsetzungsabschluss im Datensatz vermerkt; keine ausdrückliche Rücknahme belegt. Status bitte per Quelle prüfen/Fehler melden."
+      "note": "Stand 2027-01-02: Gesetz verkündet am 29.10.2025 (BGBl. 2025 I Nr. 257), in Kraft seit 30.10.2025. Enthält u. a. § 246e BauGB (Bau-Turbo) befristet bis 31.12.2030."
     },
     {
       "id": "kv2025-deutschlandticket",
@@ -134,8 +144,8 @@
       },
       "date": "2025-05-05",
       "summary": "Der Koalitionsvertrag sieht vor, das Deutschlandticket über 2025 hinaus fortzusetzen, mit schrittweise höherer Nutzerfinanzierung ab 2029.",
-      "status": "Nicht umgesetzt",
-      "statusCriterion": "Als \"Umgesetzt\" gilt eine verbindliche, finanzierte Fortsetzung über 2025 hinaus mit belegtem Beschluss/Gesetz/Vertrag. Als \"In Arbeit\" gilt Ankündigung ohne vollständigen Abschlussnachweis im Datensatz. Diese Einordnung basiert auf dem offenen Datenstand (keine Abschlussbelege im Datensatz).",
+      "status": "Umgesetzt",
+      "statusCriterion": "Als \"Umgesetzt\" gilt eine verbindliche, finanzierte Fortsetzung über 2025 hinaus mit belegtem Beschluss/Gesetz/Vertrag. Das Elfte Gesetz zur Änderung des Regionalisierungsgesetzes (BGBl. 2025 I Nr. 287) sichert die Finanzierung bis 2030 zu, verkündet am 28.11.2025, in Kraft seit 01.01.2026.",
       "evidence": [
         {
           "label": "Koalitionsvertrag 2025 (CDU, CSU, SPD), PDF",
@@ -146,9 +156,14 @@
           "label": "Bundesregierung: Koalitionsvertrag zwischen CDU, CSU und SPD",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
           "date": "2025-05-06"
+        },
+        {
+          "label": "Bundesgesetzblatt: Elftes Gesetz zur Änderung des Regionalisierungsgesetzes (BGBl. 2025 I Nr. 287, Verkündung 28.11.2025, Inkrafttreten 01.01.2026, Finanzierung Deutschlandticket bis 2030)",
+          "url": "https://www.recht.bund.de/bgbl/1/2025/287/VO.html",
+          "date": "2025-11-28"
         }
       ],
-      "note": "Stand 2026-12-19: Kein belegter Umsetzungsabschluss im Datensatz vermerkt; keine ausdrückliche Rücknahme belegt. Status bitte per Quelle prüfen/Fehler melden."
+      "note": "Stand 2027-01-02: Elftes RegG-ÄndG (BGBl. 2025 I Nr. 287) verkündet am 28.11.2025, in Kraft seit 01.01.2026. Bund und Länder finanzieren das Deutschlandticket mit je 1,5 Mrd. Euro jährlich bis 2030."
     },
     {
       "id": "kv2025-stromsteuer",
@@ -167,8 +182,8 @@
       },
       "date": "2025-05-05",
       "summary": "Der Koalitionsvertrag kündigt an, die Stromsteuer für alle auf das europäische Mindestmaß zu senken und Umlagen/Netzentgelte zu reduzieren.",
-      "status": "Nicht umgesetzt",
-      "statusCriterion": "Als \"Umgesetzt\" gilt eine in Kraft getretene gesetzliche Senkung auf das EU-Mindestmaß für alle. Als \"Teilweise\" gilt eine nur eingeschränkte Umsetzung. Als \"In Arbeit\" gilt fehlender Abschlussnachweis im Datensatz. Diese Einordnung basiert auf dem offenen Datenstand (keine Abschlussbelege im Datensatz).",
+      "status": "Teilweise",
+      "statusCriterion": "Als \"Umgesetzt\" gilt eine in Kraft getretene gesetzliche Senkung auf das EU-Mindestmaß für alle. Als \"Teilweise\" gilt eine nur eingeschränkte Umsetzung. Das Dritte Gesetz zur Änderung des Energiesteuer- und des Stromsteuergesetzes (BGBl. 2025 I Nr. 340, Verkündung 22.12.2025) senkt die Stromsteuer für Unternehmen des produzierenden Gewerbes sowie der Land- und Forstwirtschaft dauerhaft auf den EU-Mindestsatz (0,5 Euro/MWh), nicht aber für private Haushalte.",
       "evidence": [
         {
           "label": "Koalitionsvertrag 2025 (CDU, CSU, SPD), PDF",
@@ -179,9 +194,14 @@
           "label": "Bundesregierung: Koalitionsvertrag zwischen CDU, CSU und SPD",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
           "date": "2025-05-06"
+        },
+        {
+          "label": "Bundesgesetzblatt: Drittes Gesetz zur Änderung des Energiesteuer- und des Stromsteuergesetzes (BGBl. 2025 I Nr. 340, Verkündung 22.12.2025, Senkung für Unternehmen auf EU-Mindestmaß, nicht für Privathaushalte)",
+          "url": "https://www.recht.bund.de/bgbl/1/2025/340/VO.html",
+          "date": "2025-12-22"
         }
       ],
-      "note": "Stand 2026-12-19: Kein belegter Umsetzungsabschluss im Datensatz vermerkt; keine ausdrückliche Rücknahme belegt. Status bitte per Quelle prüfen/Fehler melden."
+      "note": "Stand 2027-01-02: Gesetz verkündet am 22.12.2025 (BGBl. 2025 I Nr. 340). Umgesetzt für Unternehmen (produzierendes Gewerbe, Land- und Forstwirtschaft), nicht für private Haushalte. Koalitionsversprechen \"für alle\" damit teilweise erfüllt."
     },
     {
       "id": "kv2025-wehrdienst",
@@ -200,8 +220,8 @@
       },
       "date": "2025-05-05",
       "summary": "Der Koalitionsvertrag sieht einen neuen attraktiven Wehrdienst vor, der zunächst auf Freiwilligkeit basiert.",
-      "status": "Nicht umgesetzt",
-      "statusCriterion": "Als \"Umgesetzt\" gilt ein in Kraft getretenes Gesetz/Regelwerk zum neuen Wehrdienst. Als \"In Arbeit\" gilt laufender politischer/gesetzgeberischer Prozess ohne Abschlussnachweis im Datensatz. Diese Einordnung basiert auf dem offenen Datenstand (keine Abschlussbelege im Datensatz).",
+      "status": "Umgesetzt",
+      "statusCriterion": "Als \"Umgesetzt\" gilt ein in Kraft getretenes Gesetz/Regelwerk zum neuen Wehrdienst. Das Wehrdienst-Modernisierungsgesetz (BGBl. 2025 I Nr. 370, Verkündung 29.12.2025) trat am 01.01.2026 in Kraft und schafft die Rechtsgrundlage für den neuen freiwilligen Wehrdienst.",
       "evidence": [
         {
           "label": "Koalitionsvertrag 2025 (CDU, CSU, SPD), PDF",
@@ -212,9 +232,14 @@
           "label": "Bundesregierung: Koalitionsvertrag zwischen CDU, CSU und SPD",
           "url": "https://www.bundesregierung.de/breg-de/aktuelles/koalitionsvertrag-2025-2340970",
           "date": "2025-05-06"
+        },
+        {
+          "label": "Bundesgesetzblatt: Gesetz zur Modernisierung des Wehrdienstes (Wehrdienst-Modernisierungsgesetz, BGBl. 2025 I Nr. 370, Verkündung 29.12.2025, Inkrafttreten 01.01.2026)",
+          "url": "https://www.recht.bund.de/bgbl/1/2025/370/VO.html",
+          "date": "2025-12-29"
         }
       ],
-      "note": "Stand 2026-12-19: Kein belegter Umsetzungsabschluss im Datensatz vermerkt; keine ausdrückliche Rücknahme belegt. Status bitte per Quelle prüfen/Fehler melden."
+      "note": "Stand 2027-01-02: WDModG verkündet am 29.12.2025 (BGBl. 2025 I Nr. 370), in Kraft seit 01.01.2026. Neuer freiwilliger Wehrdienst rechtlich verankert."
     }
   ]
 }
