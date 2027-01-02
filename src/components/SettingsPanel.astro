@@ -1,7 +1,7 @@
 ---
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets } from "../lib/locale-routes.mjs";
-interface Props { lang?: string; idPrefix?: string; compact?: boolean; path?: string; }
-const { lang = "de", idPrefix = "settings", compact = false, path = Astro.url.pathname } = Astro.props;
+interface Props { lang?: string; idPrefix?: string; compact?: boolean; path?: string; hidden?: boolean; }
+const { lang = "de", idPrefix = "settings", compact = false, path = Astro.url.pathname, hidden = false } = Astro.props;
 const t = {
   de: {
     appearance: "Darstellung", appearanceHelp: "Wählt das Farbschema. „System“ folgt deiner Geräteeinstellung.",
@@ -100,7 +100,7 @@ const sliderId = idPrefix + "-text-size";
 const previewId = idPrefix + "-text-preview";
 const textValueId = idPrefix + "-text-value";
 ---
-<div class:list={["settings-panel", compact && "settings-panel-compact"]} data-settings-panel>
+<div class:list={["settings-panel", compact && "settings-panel-compact"]} data-settings-panel hidden={hidden}>
   <div class="settings-block">
     <div class="settings-block-head">
       <p class="settings-label">{t.appearance}</p>
