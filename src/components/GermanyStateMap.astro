@@ -267,9 +267,9 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       const max = Math.max(1, ...shown.map((p) => p.sharePct || 0));
       barsEl.innerHTML = shown.map((p) => {
         // Use centralized party colors from party-colors.mjs, fall back to data color if not found
-        const partyName = Object.keys(PARTY_COLORS).find(k => k.toLowerCase() === String(p.name || '').toLowerCase()) || p.name;
+        const partyName = Object.keys(partyColors).find(k => k.toLowerCase() === String(p.name || '').toLowerCase()) || p.name;
         const width = ((p.sharePct || 0) / max) * 100;
-        const c = PARTY_COLORS[partyName] || p.color || fallbackColor;
+        const c = partyColors[partyName] || p.color || fallbackColor;
         const o = partyOutlines[partyName] || partyOutlines[p.name] || '';
         return '<div class="mini-bar-row"><span class="mini-bar-label"><span class="party-dot" style="--party-color:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + ';width:8px;height:8px;margin-right:6px;" aria-hidden="true"></span>' + esc(p.name) + '</span><div class="mini-bar-track"><i style="width:' + width.toFixed(1) + '%;background:' + esc(c) + (o ? ';--party-outline:' + esc(o) : '') + '"></i></div><span class="mini-bar-val">' + fmtPct(p.sharePct) + '</span></div>';
       }).join('') + (parties.length > shown.length ? '<p class="small muted" style="margin:6px 0 0 0;">Weitere Parteien: siehe Quelle.</p>' : '');

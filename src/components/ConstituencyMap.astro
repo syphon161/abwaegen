@@ -423,7 +423,7 @@ const hintSourceDate = "abgerufen 2026-12-19";
       const max = Math.max(...rows.map(r=>r.pct||0), 1);
       el.innerHTML = rows.map(r => {
         // Normalize party name for color lookup (handles aliases/casing)
-        const partyName = Object.keys(PARTY_COLORS).find(k => k.toLowerCase() === String(r.party || '').toLowerCase()) || r.party;
+        const partyName = Object.keys(partyColors).find(k => k.toLowerCase() === String(r.party || '').toLowerCase()) || r.party;
         const pct = ((r.pct||0)/max)*100;
         const c = color(partyName);
         const o = outline(partyName);
