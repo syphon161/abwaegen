@@ -836,12 +836,10 @@ function isValidBriefSummary(text) {
   const s = String(text || '').trim();
   if (!s) return { ok: false, reason: 'Leer' };
   if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
-  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben\b)/i.test(s);
-  const hasFact = /\b\d[\d.,%]*\b|\b(?:zugestimmt|abgestimmt|beschlossen|verabschiedet|abgelehnt|gewählt|ernannt|gestiegen|gesunken|gefordert|entschieden)\b/i.test(s);
-  if (metaOnly) {
-    if (!hasFact) return { ok: false, reason: 'Keine Tatsache' };
-    return { ok: true, reason: '' };
-  }
+  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben)/i.test(s);
+  const hasFact = /\b\d[\d.,%]*\b|(beschlossen|zugestimmt|abgestimmt|verabschiedet|reformiert|erhöht|gesenkt)/i.test(s);
+  if (metaOnly && !hasFact) return { ok: false, reason: 'Keine Tatsache' };
+  if (metaOnly && hasFact) return { ok: true, reason: '' };
   const sentenceCount = (s.match(/[.!?](\s|$)/g) || []).length;
   if (sentenceCount < 2) return { ok: false, reason: 'Zu wenige Sätze' };
   return { ok: true, reason: '' };

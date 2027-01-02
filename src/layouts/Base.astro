@@ -554,17 +554,12 @@ const structuredData = {
     (() => {
       try {
         const mode = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
-        const design = localStorage.getItem('abwaegen-theme-design') || '';
-        const named = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
-        const legacy = named.includes(mode) ? mode : '';
-        const activeDesign = named.includes(design) ? design : legacy;
         const dark = mode === 'light' ? false : mode === 'dark' ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        if (activeDesign) document.documentElement.dataset.themeName = activeDesign;
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
         const m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', dark ? '#14171f' : '#faf9f6');
+        if (m) m.setAttribute('content', dark ? '#14171f' : '#FFFFFF');
       } catch {}
     })();
   </script>
