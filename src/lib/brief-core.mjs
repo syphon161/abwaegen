@@ -1268,7 +1268,7 @@ function shouldAppearToday(category, title, description) {
   
   // Terminhinweise and Bildtermine should NOT appear in "Heute"
   const termineIndicators = [
-    /medienöffentliche termine/i,
+    /medienöffentlichere termine/i,
     /bildtermin/i,
     /termine der woche/i,
     /öffentliche termine/i,
