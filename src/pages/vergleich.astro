@@ -1,9 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import parties from "../../../data/parties.json";
-import programmeSummary from "../../../data/programme-zusammenfassung.json";
-import massnahmenRaw from "../../../data/programme-massnahmen.json";
-import btw from "../../../data/btw2025.json";
+import parties from "../../data/parties.json";
+import programmeSummary from "../../data/programme-zusammenfassung.json";
+import massnahmenRaw from "../../data/programme-massnahmen.json";
+import btw from "../../data/btw2025.json";
 import { logoFileMap } from "../lib/party-logos.mjs";
 
 const topics = (programmeSummary?.topics || []).map((t) => ({ id: t.id, label: t.label }));

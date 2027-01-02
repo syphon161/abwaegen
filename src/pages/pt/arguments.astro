@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import data from "../../../../../../data/argument-themen.json";
+import data from "../../../data/argument-themen.json";
 const topics = (data.topics || []).map((t) => ({ slug: t.slug, label: t.topic }));
 const totalArgs = (data.topics || []).reduce((s, t) => s + (t.count || ((t.pro?.length || 0) + (t.contra?.length || 0))), 0);
 ---
