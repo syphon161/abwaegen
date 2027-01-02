@@ -1832,6 +1832,7 @@ export {
   POLITICAL_INSTITUTIONS,
   hasCopiedSpan,
   hasExcessiveCopiedSpan,
+  isLiveblogEntry,
   isValidBriefSummary,
 };
 
