@@ -636,7 +636,7 @@ const payload = {
         'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
       ];
       const text = lines.join('\n');
-      navigator.clipboard?.writeText(text).then(() => {
+      navigator.clipboard?.writeText(text)?.then(() => {
         if (copyStatus) { copyStatus.textContent = 'Kopiert.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
       }).catch(() => {
         if (copyStatus) { copyStatus.textContent = 'Kopieren nicht möglich.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
