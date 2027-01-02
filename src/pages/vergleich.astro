@@ -167,7 +167,7 @@ const payload = parties.map((p) => {
           <span class="compare-step-no" aria-hidden="true">3</span>
           <div class="compare-step-copy">
             <h2 class="compare-step-title" id="compare-step-3">Vergleich</h2>
-            <p class="compare-step-desc small muted">Pro Thema ein Block, pro Partei eine Spalte. Leere Einordnungen entfallen.</p>
+            <p class="compare-step-desc small muted">Pro Thema ein Block, pro Partei eine Spalte. Allgemeine Einordnungen stehen nur einmal als Hinweis über der Tabelle. Leere Einordnungen entfallen.</p>
           </div>
           <span class="badge compare-step-meta" id="compare-summary">0 Themen · 0 Parteien</span>
         </div>
@@ -323,33 +323,52 @@ const payload = parties.map((p) => {
 
       rows.push({ label: 'Finanzierung', cells: cols.map((p) => financeHtml(get(p).finance)) });
 
-      const optional = (label, fn) => {
-        const cells = cols.map((p) => fn(get(p)));
-        if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">keine Angabe</span>') });
-      };
-      optional('Machbarkeit', (t) => machbarkeitHtml(t.machbarkeit));
-      optional('Kritik', (t) => assessmentHtml(t.kritik));
-      optional('Faktencheck', (t) => assessmentHtml(t.faktencheck));
+      const optionalDefs = [
+        { label: 'Machbarkeit', key: 'machbarkeit', renderEntry: (e) => machbarkeitHtml(e) },
+        { label: 'Kritik', key: 'kritik', renderEntry: (e) => assessmentHtml(e) },
+        { label: 'Faktencheck', key: 'faktencheck', renderEntry: (e) => assessmentHtml(e) },
+      ];
+      const sharedHints = [];
+      const signatureOf = (e) => JSON.stringify([e.text, e.source || '', e.sourceLabel || '', e.sourceDate || '']);
+
+      for (const def of optionalDefs) {
+        const entries = cols.map((p) => get(p)[def.key] || null);
+        const counts = new Map();
+        const firstBySig = new Map();
+        for (const e of entries) {
+          if (!e || !e.text) continue;
+          const sig = signatureOf(e);
+          counts.set(sig, (counts.get(sig) || 0) + 1);
+          if (!firstBySig.has(sig)) firstBySig.set(sig, e);
+        }
+        const sharedSigs = new Set([...counts].filter(([, n]) => n >= 2).map(([sig]) => sig));
+        const isMarkedGeneral = (e) => !!e && !!e.text && e.text.startsWith('Unabhängige Einordnung');
+        const isShared = (e) => !!e && !!e.text && (sharedSigs.has(signatureOf(e)) || isMarkedGeneral(e));
+        const hintSigs = new Set(sharedSigs);
+        for (const e of entries) {
+          if (isMarkedGeneral(e)) hintSigs.add(signatureOf(e));
+        }
+        for (const sig of hintSigs) {
+          sharedHints.push({ label: def.label, html: def.renderEntry(firstBySig.get(sig)) });
+        }
+        const hasSpecific = entries.some((e) => e && e.text && !isShared(e));
+        if (hintSigs.size && !hasSpecific) continue;
+        if (!entries.some((e) => e && e.text)) continue;
+        const cells = entries.map((e) => {
+          if (!e || !e.text) return '<span class="muted">keine Angabe</span>';
+          if (isShared(e)) return '<p class="compare-text muted">Siehe Hinweis oben.</p>';
+          return def.renderEntry(e);
+        });
+        rows.push({ label: def.label, cells });
+      }
 
       rows.push({ label: 'Quellen', cells: cols.map((p) => sourcesHtml(get(p).sources)) });
 
-      // Check if same optional content in all columns and show once above table
-      const optionalLabels = ['Machbarkeit', 'Kritik', 'Faktencheck'];
-      let optionalSummary = '';
-      for (const label of optionalLabels) {
-        const cells = cols.map((p) => get(p));
-        const key = label.toLowerCase().replace('ä', 'a').replace('ö', 'o').replace('ü', 'u');
-        const texts = cells.map((c) => {
-          const t = c?.[key];
-          return t ? t.text || '' : '';
-        });
-        if (texts.length > 0 && texts.every((t) => t === texts[0]) && texts[0]) {
-          optionalSummary += '<div class="compare-optional-summary"><strong>' + esc(label) + ':</strong> ' + esc(texts[0]) + '</div>';
-        }
-      }
+      const sharedHintsHtml = sharedHints.length
+        ? `<div class="compare-optional-block">${sharedHints.map((h) => `<details class="compare-optional-hint compare-optional-summary"><summary>Allgemeine Einordnung: ${esc(h.label)}</summary><div class="compare-optional-body">${h.html}</div></details>`).join('')}</div>`
+        : '';
 
-
-      const table = (optionalSummary ? `<div class="compare-optional-block">${optionalSummary}</div>` : "") + `<div class="compare-wrap compare-desktop" tabindex="0" role="region" aria-label="Vergleich: ${esc(topic.label)}">
+      const table = `<div class="compare-wrap compare-desktop" tabindex="0" role="region" aria-label="Vergleich: ${esc(topic.label)}">
         <table class="compare-table">
           <thead><tr><th scope="col" class="compare-rowhead">Merkmal</th>${cols.map((p) => `<th scope="col">${partyHead(p)}</th>`).join('')}</tr></thead>
           <tbody>${rows.map((r) => `<tr><th scope="row" class="compare-rowhead">${esc(r.label)}</th>${r.cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -366,6 +385,7 @@ const payload = parties.map((p) => {
 
       return `<article class="compare-topic-block" id="vergleich-${esc(topic.id)}">
         <div class="compare-topic-head"><h3 class="compare-topic-title">${esc(topic.label)}</h3><span class="badge">${cols.length} Parteien</span></div>
+        ${sharedHintsHtml}
         ${table}
         ${stack}
       </article>`;
@@ -480,3 +500,34 @@ const payload = parties.map((p) => {
     render();
   </script>
 </Base>
+
+<style is:global>
+  .compare-optional-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .compare-optional-hint {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    padding: 8px 12px;
+  }
+  .compare-optional-hint summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .compare-optional-hint summary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .compare-optional-body {
+    margin-top: 8px;
+  }
+  .compare-optional-body .compare-text {
+    margin: 0 0 8px;
+  }
+</style>
