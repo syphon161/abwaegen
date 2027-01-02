@@ -774,7 +774,7 @@ export function numbersAreGrounded(text, sourceText) {
 }
 
 // Prüft, ob die Zusammenfassung längere Passagen wörtlich aus dem Quelltext übernimmt.
-export function hasCopiedSpan(summary, sourceText, minWords = 12) {
+function hasCopiedSpan(summary, sourceText, minWords = 12) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -832,7 +832,7 @@ const DAILY_SUMMARY_COPY_MIN_WORDS = 14;
 
 // Prüft ob eine Kurzfassung valide ist (mind. 2 Sätze, keine reinen Meta-Formulierungen, kein
 // Doppelpunkt-Ende)
-export function isValidBriefSummary(text) {
+function isValidBriefSummary(text) {
   const s = String(text || '').trim();
   if (!s) return { ok: false, reason: 'Leer' };
   if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
@@ -1237,7 +1237,7 @@ export async function generateDailySummary(items, env = {}) {
 function stripBiasPhrases(text) {
   let s = String(text || '');
   const patterns = [
-    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Glück\b/gi, /\bskandalös\b/gi, /\bproblematisch\b/gi,
+    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Glück\b/gi, /\bskandalösöb/gi, /\bproblematisch\b/gi,
     /\berfolgreich\b/gi, /\bgescheitert\b/gi, /\bhistorisch\b/gi, /\bdramatisch\b/gi, /\bmassiv\b/gi,
   ];
   for (const p of patterns) s = s.replace(p, '').replace(/\s{2,}/g, ' ').trim();
@@ -1830,6 +1830,9 @@ export {
   CATEGORY_TERMINE,
   VALID_CATEGORIES,
   POLITICAL_INSTITUTIONS,
+  hasCopiedSpan,
+  hasExcessiveCopiedSpan,
+  isValidBriefSummary,
 };
 
 
