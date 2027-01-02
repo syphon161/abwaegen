@@ -49,11 +49,14 @@ fi
 
 export SKIP_LINK_CHECK=$([ "$RUN_LINK_CHECK" -eq 1 ] && echo 0 || echo 1)
 
+echo "[pre-push] Waiting for Windows file handles to be released ..."
+sleep 2
 echo "[pre-push] Cleaning dist and astro cache (retry on Windows file locks) ..."
 node -e "
   const fs = require('fs');
-  const dirs = ['dist', '.astro'];
-  let retries = 15;
+  const path = require('path');
+  const dirs = ['dist', '.astro', 'node_modules/.vite', 'node_modules/.cache'];
+  let retries = 30;
   let lastErr = null;
   while (retries > 0) {
     lastErr = null;
@@ -64,10 +67,12 @@ node -e "
     if (!lastErr) break;
     retries--;
     if (retries === 0) { console.error('cleanup failed:', lastErr.message); process.exit(1); }
-    const start = Date.now(); while (Date.now() - start < 600) {}
+    const start = Date.now(); while (Date.now() - start < 1000) {}
   }
-  console.log('dist and .astro cleared');
+  console.log('build dirs cleared');
 "
+echo "[pre-push] Waiting before build start ..."
+sleep 2
 echo "[pre-push] Running npm run build ..."
 npm run build
 if [ "$SKIP_TESTS" -eq 1 ]; then

@@ -312,7 +312,7 @@ const payload = parties.map((p) => {
         label: 'Lösungsvorschläge',
         cells: cols.map((p) => {
           const t = get(p);
-          if (!t.massnahmen?.length) return '<p class="compare-text muted">nicht belegt</p>';
+          if (!t.massnahmen?.length) return '<p class="compare-text muted">keine Aussage im Programm</p>';
           return `<ul class="compare-list">${t.massnahmen.map((s) => `<li>${esc(s.text)}<span class="compare-measure-page"> S. ${esc(s.page)}</span></li>`).join('')}</ul>`;
         }),
       });
