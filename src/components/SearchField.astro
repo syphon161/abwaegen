@@ -40,7 +40,7 @@ const kbdId = id ? `${id}-kbd` : undefined;
   />
 
   {showClear && (
-    <button type="button" id={clearId} aria-label={clearLabel} class="search-clear">✕</button>
+    <button type="button" id={clearId} aria-label={clearLabel} class="search-clear" hidden>✕</button>
   )}
 
   {showKbd && kbdText && (
