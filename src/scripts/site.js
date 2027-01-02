@@ -764,6 +764,7 @@ document.addEventListener('click', (e) => {
   const results = document.getElementById('search-results');
   const meta = document.getElementById('search-meta');
   const closeBtn = document.getElementById('search-close');
+  const clearBtn = document.getElementById('search-input-clear');
   if (!toggle || !dialog || !input || !results || !meta) return;
 
   const lang = (document.documentElement.lang || 'de').toLowerCase();
@@ -998,6 +999,7 @@ document.addEventListener('click', (e) => {
       return;
     }
     meta.textContent = t.idle;
+    if (clearBtn) clearBtn.hidden = !input.value;
     input.focus();
     if (input.value.trim()) runSearch(input.value); else render([], '', []);
   }
@@ -1011,7 +1013,17 @@ document.addEventListener('click', (e) => {
   toggle.addEventListener('click', () => { void openDialog(); });
   closeBtn?.addEventListener('click', closeDialog);
   dialog.addEventListener('click', (e) => { if (e.target === dialog) closeDialog(); });
-  input.addEventListener('input', () => { if (!data) return; runSearch(input.value); });
+  input.addEventListener('input', () => {
+    if (clearBtn) clearBtn.hidden = !input.value;
+    if (!data) return;
+    runSearch(input.value);
+  });
+  clearBtn?.addEventListener('click', () => {
+    input.value = '';
+    if (clearBtn) clearBtn.hidden = true;
+    if (data) runSearch(''); else render([], '', []);
+    input.focus();
+  });
 
   input.addEventListener('keydown', (e) => {
     const links = visibleLinks();

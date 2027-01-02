@@ -5,6 +5,10 @@ export interface Props {
   ariaLabel?: string;
   clearLabel?: string;
   showClear?: boolean;
+  showKbd?: boolean;
+  kbdText?: string;
+  autocomplete?: string;
+  spellcheck?: boolean;
   class?: string;
 }
 
@@ -14,23 +18,43 @@ const {
   ariaLabel = "Suchen",
   clearLabel = "Löschen",
   showClear = false,
+  showKbd = false,
+  kbdText = "",
+  autocomplete,
+  spellcheck,
   class: className = "",
 } = Astro.props;
+const clearId = id ? `${id}-clear` : undefined;
+const kbdId = id ? `${id}-kbd` : undefined;
 ---
 
-<input
-  id={id}
-  type="search"
-  placeholder={placeholder}
-  aria-label={ariaLabel}
-  class={className}
-/>
+<div class="search-field">
+  <input
+    id={id}
+    type="search"
+    placeholder={placeholder}
+    aria-label={ariaLabel}
+    autocomplete={autocomplete}
+    spellcheck={spellcheck}
+    class={className}
+  />
 
-{showClear && (
-  <button type="button" aria-label={clearLabel} class="search-clear">✕</button>
-)}
+  {showClear && (
+    <button type="button" id={clearId} aria-label={clearLabel} class="search-clear">✕</button>
+  )}
+
+  {showKbd && kbdText && (
+    <kbd id={kbdId} class="search-kbd">{kbdText}</kbd>
+  )}
+</div>
 
 <style>
+  .search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
   input[type="search"] {
     width: 100%;
     padding: 8px 12px;
@@ -39,15 +63,51 @@ const {
     font-size: 1rem;
     box-sizing: border-box;
   }
+  .search-field:has(.search-clear) input[type="search"] {
+    padding-right: 2.6rem;
+  }
+  .search-field:has(.search-kbd) input[type="search"] {
+    padding-right: 4.2rem;
+  }
   input[type="search"]:focus {
     outline: none;
     border-color: var(--primary-color, #0066cc);
   }
   .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
     background: none;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
-    padding: 4px;
-    font-size: 1rem;
+    padding: 0;
+    font-size: 0.9rem;
+    color: inherit;
+  }
+  .search-clear[hidden] {
+    display: none;
+  }
+  .search-field:has(.search-kbd) .search-clear {
+    right: 42px;
+  }
+  .search-kbd {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid var(--color-border, #ccc);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.68rem;
+    color: var(--color-text-muted, inherit);
+    background: var(--color-bg-muted, transparent);
   }
 </style>
