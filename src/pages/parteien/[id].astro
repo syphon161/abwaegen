@@ -285,7 +285,11 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         ) : null}
                         {!f.list && !f.govDetails ? (
                           <div class="small muted" style="margin-top:4px;">
-                            Quelle: {f.sourceUrl ? <a class="inline" href={f.sourceUrl} target="_blank" rel="noopener noreferrer">{f.sourceLabel || 'Quelle'}</a> : (f.sourceLabel || 'Quelle')}
+                            {f.sourceUrl ? (
+                              <a class="inline" href={f.sourceUrl} target="_blank" rel="noopener noreferrer" title={f.sourceLabel || undefined}>Quelle</a>
+                            ) : (
+                              <span title={f.sourceLabel || undefined}>{f.sourceLabel || 'Quelle'}</span>
+                            )}
                             {f.sourceDate ? ' (' + f.sourceDate + ')' : ''}
                           </div>
                         ) : null}
