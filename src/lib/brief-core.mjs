@@ -830,12 +830,26 @@ const DAILY_SUMMARY_COPY_MIN_WORDS = 14;
 // Fragen, überlange Sätze oder lange wörtliche Passagen werden verworfen.
 
 
+// Ein inhaltlich leerer Satz enthält nur einen Ansage-Rahmen
+// ("Der Sprecher der Bundesregierung teilt mit.", "Nach Angaben des Sprechers.")
+// ohne eigenen Sachgehalt. Solche Sätze dürfen weder als Kurzfassung einzelner
+// Meldungen noch in der Tageszusammenfassung landen.
+const CONTENTLESS_FRAME = /^(?:es wird (?:berichtet|gemeldet)|nach\s+angaben(?:\s+(?:von|aus|dem|der|des|die|das)\s+[\p{L}ÄÖÜÜß-]+)?)\s*[:.!?]?\s*$/iu;
+const CONTENTLESS_ANNOUNCEMENT = /^(?:der|die|das|ein|eine|diesen|diese|diesem)\s+(?:[\p{L}ÄÖÜÜß-]+\s*,?\s*){1,8}?(?:teilt\s+mit|sagt|sagte|erklärt|erklärte|berichtet|mitteilt)\s*[:.!?]?\s*$/iu;
+
+export function isContentlessSentence(sentence) {
+  const s = String(sentence || '').trim();
+  if (!s) return false;
+  return CONTENTLESS_FRAME.test(s) || CONTENTLESS_ANNOUNCEMENT.test(s);
+}
+
 // Prüft ob eine Kurzfassung valide ist (mind. 2 Sätze, keine reinen Meta-Formulierungen, kein
-// Doppelpunkt-Ende)
+// Doppelpunkt-Ende, kein inhaltlich leerer Platzhalter-Satz)
 function isValidBriefSummary(text) {
   const s = String(text || '').trim();
   if (!s) return { ok: false, reason: 'Leer' };
   if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
+  if (isContentlessSentence(s)) return { ok: false, reason: 'Platzhalter ohne Inhalt' };
   const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben)/i.test(s);
   const hasFact = /\b\d[\d.,%]*\b|(beschlossen|zugestimmt|abgestimmt|verabschiedet|reformiert|erhöht|gesenkt)/i.test(s);
   if (metaOnly && !hasFact) return { ok: false, reason: 'Keine Tatsache' };
@@ -857,6 +871,7 @@ export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES)
   for (const sentence of splitSentences(text)) {
     if (kept.length >= max) break;
     if (META_SENTENCE.test(sentence)) { dropped.push({ sentence, reason: 'Meta-Satz' }); continue; }
+    if (isContentlessSentence(sentence)) { dropped.push({ sentence, reason: 'Platzhalter ohne Inhalt' }); continue; }
     if (QUESTION_SENTENCE.test(sentence)) { dropped.push({ sentence, reason: 'Frage statt Aussage' }); continue; }
     if (sentence.length > DAILY_SUMMARY_MAX_SENTENCE_CHARS) {
       dropped.push({ sentence, reason: `Satz zu lang (${sentence.length} Zeichen)` });
@@ -1394,8 +1409,11 @@ function classifyCategoryDetailed(title, description) {
 
   // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur bei tatsächlicher
   // Entscheidung und politischem Kontext :  nicht bei Anträgen, Gewinnspielen,
-  // Leserwahlen oder Ortswettbewerben.
-  if (hasPoliticalVoteContext(t) && VOTE_DECISION_RE.test(t)) return { category: 'abstimmung', matched: true };
+  // Leserwahlen oder Ortswettbewerben. Die Entscheidungssignale werden im
+  // Titel erkannt; ein beiläufiger Rückblick im Einleitungssatz (z. B. eine
+  // Meldung über die Folgen einer bereits beschlossenen Pflegereform) macht
+  // die Meldung nicht zur Abstimmung.
+  if (hasPoliticalVoteContext(t) && VOTE_DECISION_RE.test(titleText)) return { category: 'abstimmung', matched: true };
 
   // Gesetz/Verordnung
   if (LAW_RE.test(t)) return { category: 'gesetz', matched: true };
@@ -1606,6 +1624,9 @@ export function isSelectableEntry(entry = {}) {
   if (!entry || !String(entry.title || '').trim()) return false;
   if (isBrokenBriefTitle(entry.title, entry)) return false;
   if (isRoutineEntry(entry)) return false;
+  // Liveblogs/Ticker mischen Themen und werden nicht als eigene Meldungen in
+  // Brief oder Tageszusammenfassung übernommen.
+  if (isLiveblogEntry(entry)) return false;
   return !isClearlyNonPoliticalEntry(entry);
 }
 
@@ -2049,7 +2070,13 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
 // Prüft, ob eine vorherige KI-Zusammenfassung noch gültig ist (keine erfundenen Zahlen/Namen).
 export function previousSummaryStillValid(item, prevSummary) {
   if (!item || !prevSummary || !prevSummary.summary) return false;
-  return summaryIsGrounded(prevSummary.summary, `${item.title || ''} ${item.description || ''}`).ok;
+  const grounded = summaryIsGrounded(prevSummary.summary, `${item.title || ''} ${item.description || ''}`).ok;
+  if (grounded) return true;
+  const s = String(prevSummary.summary || '').trim();
+  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben)/i.test(s);
+  const hasFact = /\b\d[\d.,%]*\b|(beschlossen|zugestimmt|abgestimmt|verabschiedet|reformiert|erhöht|gesenkt)/i.test(s);
+  if (metaOnly && !hasFact) return false;
+  return grounded;
 }
 
 // Nutzt eine zuvor erzeugte KI-Zusammenfassung wieder, wenn sie noch gültig ist.
