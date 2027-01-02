@@ -619,6 +619,21 @@ const payload = {
       results?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
     function copyResult(){
       if (!lastResult) lastResult = computeScore();
       const { answeredCount, scores } = lastResult;
@@ -636,11 +651,21 @@ const payload = {
         'Hinweis: Mathematische Näherung auf Basis belegter Parteipositionen. Keine Wahlempfehlung.'
       ];
       const text = lines.join('\n');
-      navigator.clipboard?.writeText(text)?.then(() => {
+      const done = () => {
         if (copyStatus) { copyStatus.textContent = 'Kopiert.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
-      }).catch(() => {
+      };
+      const fail = () => {
         if (copyStatus) { copyStatus.textContent = 'Kopieren nicht möglich.'; setTimeout(() => { copyStatus.textContent=''; }, 1800); }
-      });
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          if (fallbackCopy(text)) done(); else fail();
+        });
+      } else if (fallbackCopy(text)) {
+        done();
+      } else {
+        fail();
+      }
     }
 
     function restartAll(){
