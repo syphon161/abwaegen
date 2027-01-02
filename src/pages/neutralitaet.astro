@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import report from "../../data/neutrality-report.json";
-import swiperIncomplete from "../../data/swiper-incomplete.json";
+import report from "../../../data/neutrality-report.json";
+import swiperIncomplete from "../../../data/swiper-incomplete.json";
 
 const pct1 = (n) => (typeof n === "number" ? `${(n * 100).toFixed(1).replace('.', ',')} %` : "keine Angabe");
 const num = (n) => (typeof n === "number" && Number.isFinite(n) ? String(n) : "keine Angabe");

@@ -2,11 +2,11 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PartyLogo from "../components/PartyLogo.astro";
-import report from "../../data/neutrality-report.json";
-import briefIndex from "../../data/brief/index.json";
-import landtagswahlen from "../../data/landtagswahlen.json";
-import parties from "../../data/parties.json";
-import argumentThemen from "../../data/argument-themen.json";
+import report from "../../../data/neutrality-report.json";
+import briefIndex from "../../../data/brief/index.json";
+import landtagswahlen from "../../../data/landtagswahlen.json";
+import parties from "../../../data/parties.json";
+import argumentThemen from "../../../data/argument-themen.json";
 import { selectBriefEntries, composeBriefSummary, composeBriefKeyPoints } from "../lib/brief-view.mjs";
 import { berlinToday } from "../lib/brief-core.mjs";
 import fs from "node:fs";

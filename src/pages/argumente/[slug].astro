@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import data from "../../../data/argument-themen.json";
+import data from "../../../../../../data/argument-themen.json";
 
 export function getStaticPaths() {
   return (data.topics || []).map((t) => ({ params: { slug: t.slug }, props: { topic: t } }));

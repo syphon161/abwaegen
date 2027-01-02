@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import profiles from "../../data/source-profiles.json";
+import profiles from "../../../data/source-profiles.json";
 
 const sorted = [...profiles].sort((a,b) => b.score - a.score || b.uses - a.uses || a.domain.localeCompare(b.domain));
 const below = sorted.filter((p) => p.score < 3.5);
