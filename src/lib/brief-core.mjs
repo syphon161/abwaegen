@@ -1840,20 +1840,9 @@ export {
   VALID_CATEGORIES,
   POLITICAL_INSTITUTIONS,
   hasCopiedSpan,
-  hasExcessiveCopiedSpan,
   isValidBriefSummary,
 };
 
-
-
-// Erkennt Liveblog/Ticker-Einträge anhand von Titel und Beschreibung
-export function isLiveblogEntry(entry = {}) {
-  const t = String(entry.title || '').toLowerCase();
-  const d = String(entry.description || '').toLowerCase();
-  if (/liveblog|liveticker|im liveblog|im ticker/.test(t)) return true;
-  if (/minute für minute|laufender bericht/.test(d)) return true;
-  return false;
-}
 // Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
 export async function summarizeWithWorkersAi(aiBinding, sourceText, title, { messages = null } = {}) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
