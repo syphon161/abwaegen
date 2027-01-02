@@ -37,25 +37,6 @@ export const FEEDS = [
   { url: 'https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml', tag: 'destatis', institution: 'destatis', sourceLabel: 'Destatis: Aktuell' },
 ];
 
-const BROKEN_TITLE_PATTERN = /^[^:\n]{2,48}:\s*(?:kompakt|pressemitteilungen?|rss|feed|newsletter|übersicht|aktuell|nachrichten|politik|termine?)$/i;
-const BROKEN_TITLE_WORDS = /^(?:bundesregierung|bundestag|bundesrat|tagesschau|zdfheute|deutschlandfunk|ndr info|wdr|swr|mdr|rbb24|br24|destatis)\s*:\s*(?:kompakt|pressemitteilungen?|aktuell|nachrichten|politik)$/i;
-
-/** Erkennt kaputte Feed- oder Quelllabels, die nie als Meldungsueberschrift taugen. */
-export function isBrokenBriefTitle(title, entry = {}) {
-  const clean = String(title ?? '').replace(/\s+/g, ' ').trim();
-  if (!clean) return true;
-  const lower = clean.toLocaleLowerCase('de-DE');
-  const feedLabels = (FEEDS || []).map((f) => String(f.sourceLabel || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
-  if (feedLabels.includes(lower)) return true;
-  const entryLabels = [
-    entry?.feed?.sourceLabel,
-    ...(Array.isArray(entry?.sources) ? entry.sources.map((s) => s?.label) : []),
-  ].map((s) => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
-  if (entryLabels.includes(lower)) return true;
-  if (BROKEN_TITLE_PATTERN.test(clean) || BROKEN_TITLE_WORDS.test(clean)) return true;
-  return false;
-}
-
 // EU-Kommission-Presscorner bewusst nicht in FEEDS: der Feed trägt überwiegend
 // englische Titel und "Factsheet"-Einträge ohne klaren Politikbezug.
 
@@ -460,14 +441,13 @@ function extractNumbers(text) {
 // Häufige Funktionswörter (Artikel, Pronomen, Konjunktionen, Adverbien), die
 // am Satzanfang großgeschrieben werden, aber keine Namen oder Begriffe sind.
 const NAME_STOPWORDS = new Set(`der die das den dem des ein eine einen einem einer eines
-dieser diese dieses diesen diesem jener jene jenes jenen jenem dies
+dieser diese dieses diesen diesem jener jene jenes jenen jenem
 er sie es wir ihr ich man wer was welche welcher welches welchen welchem
-damit dazu dabei davon dagegen dafür daher deshalb deswegen dennoch allerdings jedoch
-daraufhin gleichzeitig zusätzlich zuvor zugleich inzwischen mittlerweile trotzdem dennoch
+damit dazu dabei davon dagegen daher deshalb deswegen dennoch allerdings jedoch
 aber oder und sondern auch somit zudem außerdem ferner hingegen während weil dass wenn als wie wo wann warum
 im am an auf aus bei mit von vom zu zum zur in ist sind war waren wird werden wurde wurden
 hat haben hatte hatten kann können soll sollen muss müssen darf dürfen will wollen
-nach über unter vor durch für gegen ohne um ab bis seit trotz wegen
+nach über unter vor durch für gegen ohne um bis seit trotz wegen
 beim ins ans aufs durchs übers ums
 alle allen aller alles einige einigen einiger mehrere mehreren meisten viele vielen wenige wenigen beide beiden
 erste erster erstes ersten erstem zweite zweiter zweites zweiten dritte dritter drittes dritten vierte fünfte letzte letzter letztes letzten
@@ -561,39 +541,7 @@ energie sicherheit verteidigung bildung gesundheit pflege rente steuer haushalt 
 migration umwelt klima verkehr digitalisierung forschung beschluss abstimmung debatte meldung quelle
 recht export abfall sache thema themen punkt punkte frage fragen angabe angaben kabinett bürgermeister
 plan plane pläne plaene vorhaben
-ministerpräsident präsident präsidentin kommunen gemeinden länder
-ziel ziele zweck absicht maßnahme maßnahmen aktion aktionen schritt schritte fortschritt fortschritte
-anstieg zunahme rückgang vergleich höhe anzahl zahl zahlen gruppe gruppen reihe teil teile
-teilnehmer teilnehmerin teilnehmern jugendliche jugendlicher jugendlichen politik
-bericht berichte aussage aussagen rede reden artikel artikel text texte projekt projekte programm
-programme konflikt konflikte wendepunkt stillstand wandel rückkehr kraft kräfte streitkräfte
-region regionen raum lage situation zustand umstand umstände zeit zeiten
-potenzial potential chance chancen möglichkeit möglichkeiten fortgang entwicklung veränderung
-nummern nummer vorfälle vorfall
-problem probleme lösung lösungen vorschlag vorschläge kritik forderung forderungen
-entscheidung entscheidungen stellungnahme stellungnahmen begründung begründungen
-finanzierung unterstützung förderung investition investitionen wachstum
-kosten ausgaben einnahmen gewinn gewinne erlöse preise strom strommarkt strompreise
-arbeit arbeitsplätze arbeitsmarkt job jobs beruf berufe ausbildung schule schulen
-krankenhaus krankenhäuser krankenkasse krankenkassen versorgung
-mobilität e-auto e-autos auto autos nutzer nutzerin nutzern fahrzeug fahrzeuge
-militär bundeswehr armee waffen rüstung rüstungsexporte exporte angriff krieg krise
-verordnung richtlinie gesetze regeln regelungen
-bürger bürgerin bürgerinnen menschen städte landkreis landkreise
-flüchtlinge abschiebung einwanderung
-wohnungen immobilien bau wohnungsbau
-alkohol alkoholmissbrauch prävention werbung tabak
-inselstaat metropole gemeindevertretung amtsinhaberin amtsinhaber ratsmitglieder ratsmitglied ratsmitgliedern
-artikelserie berichterstatter pausen abschnitt alttextilien kleidung textilien recycling
-sorge angst hoffnung ungewissheit normalität zusammenhalt
-union usa us eu un nato europa
-frankreich italien spanien polen österreich schweiz niederlande belgien luxemburg
-dänemark schweden norwegen finnland irland großbritannien vereinigtes königreich
-tschechien slowakei ungarn slowenien kroatien griechenland portugal
-russland ukraine china japan indien türkei israel iran irak syrien libanon ägypten
-afrika asien amerika südamerika kuba eswatini litauen lettland estland rumänien
-baden württemberg nordrhein westfalen rheinland pfalz hessen sachsen thüringen
-brandenburg bremen hamburg saarland schleswig holstein mecklenburg vorpommern niedersachsen bayern`;
+ministerpräsident präsident präsidentin kommunen gemeinden länder`;
 const GENERIC_TERMS = new Set(GENERIC_TERMS_RAW.split(/\s+/).filter(Boolean).flatMap((w) => {
   const norm = normalizeWord(w);
   return norm ? [norm, germanStem(norm)] : [];
@@ -642,10 +590,10 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   const word = normalizeWord(token);
   if (!word || NAME_STOPWORDS.has(word)) return true;
   if (sourceWords.has(word)) return true;
+  if (word.length <= 2) return false;
   const stem = germanStem(word);
   if (sourceStems.has(stem)) return true;
   if (genericTermIsGrounded(word, stem)) return true;
-  if (word.length <= 2) return false;
   for (const sourceWord of sourceWords) {
     if (sourceWord.length < 4) continue;
     if (sourceWord.startsWith(stem) || (stem.length >= 5 && stem.startsWith(sourceWord) && sourceWord.length >= 4)) return true;
@@ -653,12 +601,8 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
     if ((word.length >= 5 && sourceWord.endsWith(word)) || (stem.length >= 5 && sourceWord.endsWith(stem))) return true;
   }
   // Geläufige deutsche Nominalisierungen/Plurale sind keine Eigennamen.
-  if (/(?:ung|heit|keit|schaft|nis|tum|tion|itat|ismus|ik|ur|enz|anz|chen|lein|en)$/.test(word) && word.length >= 7) return true;
+  if (/(?:ung|heit|keit|schaft|nis|tum|tion|ität|ismus|chen|lein|en)$/.test(word) && word.length >= 7) return true;
   if (/s$/.test(word) && word.length >= 5) return true;
-  // Abgeleitete Adjektive/Adverbien (z. B. zusätzlich, gleichzeitig, jugendliche)
-  // sind ebenfalls keine erfundenen Eigennamen. Die Mindestlänge hält kurze
-  // Nachnamen wie "Ludwig" aus diesem Muster heraus.
-  if (word.length >= 7 && /(?:ig|ige|iger|igen|iges|lich|liche|licher|lichen|liches|isch|ische|ischer|ischen|isches|bar|bare|barer|baren|bares|sam|same|samer|samen|sames|los|lose|loser|losen|loses|massig|weise)$/.test(word)) return true;
   // Lange gemeinsame Wortstämme bei Komposita (z. B. Milliardenbereich/Milliardenbetrag).
   for (const sourceWord of sourceWords) {
     if (sourceWord.length < 8) continue;
@@ -669,30 +613,16 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
 }
 
 function extractNameCandidates(text) {
-  const out = [];
-  const seen = new Set();
+  const out = new Set();
   const re = /\b[\p{Lu}][\p{L}\p{N}\p{M}'’-]*/gu;
   for (const m of String(text || '').matchAll(re)) {
     const token = m[0].replace(/['’-]+$/g, '');
     if (!token) continue;
     const normalized = normalizeWord(token);
     if (!normalized || NAME_STOPWORDS.has(normalized)) continue;
-    const key = `${m.index}:${token}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out.push({ token, start: m.index, end: m.index + m[0].length });
+    out.add(token);
   }
-  return out;
-}
-
-// Ob ein Nachbar-Token wirklich im Quelltext belegt ist (nicht nur allgemein).
-// Dient nur der toleranten Zuordnung eines Vornamens vor einem belegten Namen,
-// z. B. "Donald Trump", wenn die Quelle nur "Trump" nennt.
-function strongSourceMatch(token, sourceWords, sourceStems) {
-  const word = normalizeWord(token);
-  if (!word || word.length < 3) return false;
-  if (sourceWords.has(word)) return true;
-  return sourceStems.has(germanStem(word));
+  return [...out];
 }
 
 function sourceContains(sourceText, value) {
@@ -711,29 +641,17 @@ export function summaryIsGrounded(summary, sourceText) {
   if (!numbers.ok) return { ok: false, reason: `Zahl nicht im Quelltext: ${numbers.number}` };
   const sourceWords = sourceWordSet(sourceText);
   const sourceStems = new Set([...sourceWords].map(germanStem));
-  const candidates = extractNameCandidates(summary);
-  const text = String(summary || '');
-  for (let index = 0; index < candidates.length; index++) {
-    const candidate = candidates[index];
+  const names = extractNameCandidates(summary);
+  for (const name of names) {
     // Bindestrich-Komposita (E-Auto-Nutzer, US-Präsident) getrennt prüfen:
     // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
-    const parts = candidate.token.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
-    const checkParts = parts.length > 1 ? parts : [candidate.token];
-    let failingPart = '';
+    const parts = name.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
+    const checkParts = parts.length > 1 ? parts : [name];
     for (const part of checkParts) {
       if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
-        failingPart = part;
-        break;
+        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${part}` };
       }
     }
-    if (!failingPart) continue;
-    // Vorname vor einem im Quelltext belegten Nachnamen (z. B. "Donald Trump",
-    // wenn die Quelle nur "Trump" nennt) ist tolerierbar. Titelwörter davor
-    // oder ein Name ohne belegten Nachbarn bleiben auffällig.
-    const next = candidates[index + 1];
-    const adjacentSpace = next && /^[ \t]+$/.test(text.slice(candidate.end, next.start));
-    if (parts.length === 1 && adjacentSpace && strongSourceMatch(next.token, sourceWords, sourceStems)) continue;
-    return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${failingPart}` };
   }
   return { ok: true };
 }
@@ -784,29 +702,6 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
     if (src.includes(words.slice(i, i + minWords).join(' '))) return true;
   }
   return false;
-}
-
-// Strengere Prüfung für ganze Meldungskurzfassungen: Eine kurze wörtliche
-// Übernahme ist bei faktenreichen Sätzen unvermeidbar. Verworfen wird erst,
-// wenn ein sehr langer Block (ab maxWords) oder ein Großteil der Kurzfassung
-// (ab maxShare) wörtlich aus der Quelle stammt.
-export function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
-  const s = normalizeForMatch(summary).toLowerCase();
-  const src = normalizeForMatch(sourceText).toLowerCase();
-  if (!s || !src) return false;
-  const words = s.split(/\s+/).filter(Boolean);
-  if (words.length < minWords) return false;
-  let longest = 0;
-  for (let i = 0; i < words.length; i++) {
-    for (let j = words.length; j - i > longest; j--) {
-      if (src.includes(words.slice(i, j).join(' '))) {
-        longest = j - i;
-        break;
-      }
-    }
-  }
-  if (longest < minWords) return false;
-  return longest >= maxWords || (longest / words.length) >= maxShare;
 }
 
 // Entfernt Listen-Nummerierung, Aufzählungszeichen und Markdown aus der KI-Antwort.
@@ -953,7 +848,7 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
 // Tagesauswahl mit Quellenvielfalt: offizielle Meldungen bleiben nach Relevanz
 // vorn, einzelne Quellen werden gedeckelt, und Medienmeldungen unterschiedlicher
 // Häuser kommen zum Zug statt nur als niedrig bewertete "Meldung" unterzugehen.
-const DAY_INSTITUTION_CAPS = { bundestag: 3, bundesregierung: 2, bundesrat: 1, destatis: 1, 'eu-kommission': 1, tagesschau: 1 };
+const DAY_INSTITUTION_CAPS = { bundestag: 3, bundesregierung: 2, bundesrat: 1, destatis: 1, 'eu-kommission': 1 };
 const DAY_SOURCE_CAP = 2;
 const DAY_MEDIA_MAX = 4;
 const DAY_MEDIA_MIN = 2;
@@ -1016,9 +911,9 @@ export function selectDiverseDayItems(items, maxPerDay = 8) {
     picked.delete(item);
     if (isMedia) {
       mediaCount--;
-      outletCounts.set(outlet, Math.max(0, (outletCounts.get(outlet) || 0) - 1));
+      outletCounts.set(outlet, Math.max(0, (outletCounts.get(outlet) || 1) - 1));
     } else {
-      institutionCounts.set(institution, Math.max(0, (institutionCounts.get(institution) || 0) - 1));
+      institutionCounts.set(institution, Math.max(0, (institutionCounts.get(institution) || 1) - 1));
     }
   };
 
@@ -1322,7 +1217,7 @@ const VOTE_STRONG_RE = /(?<![\p{L}])(?:abstimm[\p{L}]*|abgestimmt|namentlich[\p{
 // Gesetzliche Regelung; erkennt auch Komposita wie "Elektromobilitätsgesetz"
 // oder "Entwaldungsverordnung", aber nicht "hochgesetzt", "eingesetzten",
 // "gesetzlich", "Gesetzgeber" oder "Gesetzgebung".
-const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|verabschied[\p{L}]*(?![\p{L}])(?!\s+(?:sich|ihn|sie|uns|euch|dich|mich)\b))(?![\p{L}])/iu;
+const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|reform[\p{L}]*|verabschied[\p{L}]*(?!\s+sich\b))(?![\p{L}])/iu;
 
 // Regierungsbezug nur bei erkennbarer Regierungshandlung im selben Satz, nicht
 // bei bloßer Nennung von Regierung/Minister als Objekt der Kritik (z. B.
@@ -1393,13 +1288,15 @@ function classifyCategoryDetailed(title, description) {
   return { category: 'meldung', matched: false };
 }
 
+// Classification function: determines the category of a feed item
+function classifyCategory(title, description) {
+  return classifyCategoryDetailed(title, description).category;
+}
+
 // Wirksame Kategorie: aus dem aktuellen Text abgeleitet, damit veraltete
 // gespeicherte Kategorien das Ranking nicht verfälschen. Sehr knappe Einträge
 // ohne eigenständige Kurzfassung (z. B. manuell/synthetisch angelegte Tests)
 // behalten ihre gespeicherte Kategorie, wenn der Text keine Kategorie vorgibt.
-// Ausnahme: "gesetz" wird nie aus dem gespeicherten Wert übernommen, sondern
-// immer neu klassifiziert, da Gesetzes-Komposita (Elektromobilitätsgesetz etc.)
-// präzise erkannt werden müssen.
 export function effectiveCategory(entry = {}) {
   const title = String(entry?.title || '');
   const text = entryText(entry);
@@ -1407,7 +1304,7 @@ export function effectiveCategory(entry = {}) {
   if (result.matched) return result.category;
   const stored = String(entry?.category || '');
   const hasOwnSummary = text && normalizeTitle(text) !== normalizeTitle(title);
-  if (!hasOwnSummary && VALID_CATEGORIES.has(stored) && stored !== "gesetz") return stored;
+  if (!hasOwnSummary && VALID_CATEGORIES.has(stored)) return stored;
   return result.category;
 }
 
@@ -1418,7 +1315,7 @@ const POLITICAL_SIGNALS = [
   { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
   { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekretär)/i },
   { topic: 'gesetz', points: 3, re: LAW_RE },
-  { topic: 'gesetz', points: 2, re: /(beschluss|beschlossen|reform|novelle)|verabschiedet(?!\s+(?:sich|ihn|sie|uns|euch|dich|mich))/i },
+  { topic: 'gesetz', points: 2, re: /\b(beschluss|beschlossen|verabschiedet|reform|novelle)\b/i },
   { topic: 'gesetz', points: 3, re: /\b(?:abstimmung|abgestimmt)/i, needsVoteContext: true },
   { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
   { topic: 'parteien', points: 2, re: /\bGrüne[n]?\b/ },
@@ -1517,7 +1414,6 @@ function entryText(entry = {}) {
 
 // Fertiger Brief-Eintrag: gleiche Prüfung, Quelle über die Tags erkennbar.
 export function isPoliticalEntry(entry = {}) {
-  if (isBrokenBriefTitle(entry?.title, entry)) return false;
   const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
   if (tags.includes('bundestag') || tags.includes('bundesregierung') || tags.includes('bundesrat')) return true;
   return politicalRelevance(entry?.title, entryText(entry)).relevant;
@@ -1588,7 +1484,6 @@ export function isRoutineEntry(entry = {}) {
 // Zentraler Auswahlfilter für Top-Listen, Tagesauswahl und Briefinhalt.
 export function isSelectableEntry(entry = {}) {
   if (!entry || !String(entry.title || '').trim()) return false;
-  if (isBrokenBriefTitle(entry.title, entry)) return false;
   if (isRoutineEntry(entry)) return false;
   return !isClearlyNonPoliticalEntry(entry);
 }
@@ -1701,7 +1596,7 @@ function filterAndCategorizeItems(itemsBySource) {
   
   for (const [sourceTag, items] of Object.entries(itemsBySource)) {
     for (const item of items) {
-      const category = classifyCategoryDetailed(item.title || '', item.description || '').category;
+      const category = classifyCategory(item.title || '', item.description || '');
       const appearanceToday = shouldAppearToday(category, item.title || '', item.description || '');
       
       allItems.push({
@@ -1807,6 +1702,7 @@ export {
   MAX_ENTRIES_PER_DAY,
   MAX_TERMINE_ENTRIES,
   shouldAppearToday,
+  classifyCategory,
   classifyCategoryDetailed,
   filterAndCategorizeItems,
   bundleTermineItems,
@@ -1814,13 +1710,15 @@ export {
   extractiveFallbackSummary,
   CATEGORY_TERMINE,
   VALID_CATEGORIES,
+  isValidBriefSummary,
+  isLiveblogEntry,
 };
 
 // Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
-export async function summarizeWithWorkersAi(aiBinding, sourceText, title, { messages = null } = {}) {
+export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
   const result = await aiBinding.run(AI_MODEL, {
-    messages: messages || [
+    messages: [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: input }
     ],
@@ -1829,22 +1727,6 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title, { mes
     ...AI_REQUEST_OPTIONS,
   });
   return clampToSentences(stripBiasPhrases(extractAiText(result)), BRIEF_SUMMARY_MAX_SENTENCES, BRIEF_SUMMARY_MAX_CHARS);
-}
-
-// Nacharbeit für eine einzelne Meldung, wenn die erste KI-Fassung an der
-// Quellbindung oder am Kopier-Schutz gescheitert ist.
-export function buildSummaryRepairPrompt({ title = '', sourceText = '', rejectedText = '', reason = '' } = {}) {
-  const hint = String(reason || '').trim();
-  return {
-    system: SYSTEM_PROMPT,
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      {
-        role: 'user',
-        content: `Titel: ${title}\nQuelltext: ${sourceText}\n\nDer vorherige Entwurf wurde verworfen${hint ? ` (Grund: ${hint})` : ''}:\n${rejectedText}\n\nFormuliere die Kurzfassung neu in eigenen Worten. Verwende nur Namen, Begriffe und Zahlen, die im Quelltext stehen; übernimm keine langen Passagen wörtlich. Gib nur die Sätze aus.`,
-      },
-    ],
-  };
 }
 
 export async function summarizeItem(item, feed, env = {}) {
@@ -1861,39 +1743,24 @@ export async function summarizeItem(item, feed, env = {}) {
   let aiRejectReason = '';
 
   if (env?.AI && typeof env.AI.run === 'function') {
-    let rejectedText = '';
-    let lastReason = '';
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const repair = attempt > 0
-          ? buildSummaryRepairPrompt({ title, sourceText, rejectedText, reason: lastReason })
-          : null;
-        const rawAiText = await summarizeWithWorkersAi(env.AI, sourceText, title, repair ? { messages: repair.messages } : {});
-        const aiText = clampToSentences(
-          stripBiasPhrases(rawAiText),
-          BRIEF_SUMMARY_MAX_SENTENCES,
-          BRIEF_SUMMARY_MAX_CHARS
-        );
-        const grounded = summaryIsGrounded(aiText, sourceText);
-        let reason = '';
-        if (!aiText) reason = 'Leere KI-Zusammenfassung';
-        else if (!grounded.ok) reason = grounded.reason;
-        else if (hasExcessiveCopiedSpan(aiText, sourceText)) reason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
-        if (!reason) {
-          summary = aiText;
-          mode = env.AI_MODE || 'workers-ai-binding';
-          aiDraft = true;
-          aiRejectReason = '';
-          break;
-        }
-        lastReason = reason;
-        rejectedText = aiText;
-        aiRejectReason = reason;
-      } catch (e) {
-        aiRejectReason = `Workers AI fehlgeschlagen: ${e?.message || e}`;
-        console.warn('[brief] Workers AI fehlgeschlagen:', e?.message || e);
-        break;
+    try {
+      const aiText = clampToSentences(
+        stripBiasPhrases(await summarizeWithWorkersAi(env.AI, sourceText, title)),
+        BRIEF_SUMMARY_MAX_SENTENCES,
+        BRIEF_SUMMARY_MAX_CHARS
+      );
+      const grounded = summaryIsGrounded(aiText, sourceText);
+      if (!aiText) aiRejectReason = 'Leere KI-Zusammenfassung';
+      else if (!grounded.ok) aiRejectReason = grounded.reason;
+      else if (hasCopiedSpan(aiText, sourceText)) aiRejectReason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
+      else {
+        summary = aiText;
+        mode = env.AI_MODE || 'workers-ai-binding';
+        aiDraft = true;
       }
+    } catch (e) {
+      aiRejectReason = `Workers AI fehlgeschlagen: ${e?.message || e}`;
+      console.warn('[brief] Workers AI fehlgeschlagen:', e?.message || e);
     }
   }
 
@@ -1925,8 +1792,9 @@ export async function summarizeItem(item, feed, env = {}) {
     auto: true,
     aiDraft,
     aiMode: mode,
-    category: effectiveCategory({ title, description: item.description || '' }),
+    category: classifyCategory(title, item.description || ''),
   };
+  entry.category = effectiveCategory(entry);
   return {
     ok: true,
     aiRejectReason: aiRejectReason || undefined,
@@ -1970,8 +1838,7 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
       lastError = err;
       // Netzwerkfehler, Timeouts und 5xx/429 sind vorübergehend und werden
       // erneut versucht; endgültige 4xx (z. B. umgezogene Feed-URL) nicht.
-      // retryable ist explizit true für vorübergehende Fehler, false/undefined für permanente.
-      const retryable = err?.retryable === true;
+      const retryable = err?.retryable !== false;
       if (attempt >= FEED_RETRIES || !retryable) break;
       if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} :  neuer Versuch`);
       await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
@@ -1979,3 +1846,20 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   }
   throw lastError;
 }
+
+// Export all needed functions
+export {
+  categoryDescription,
+  categoryPriority,
+  MAX_ENTRIES_PER_DAY,
+  MAX_TERMINE_ENTRIES,
+  shouldAppearToday,
+  classifyCategoryDetailed,
+  filterAndCategorizeItems,
+  bundleTermineItems,
+  generateTermineSummary,
+  extractiveFallbackSummary,
+  CATEGORY_TERMINE,
+  VALID_CATEGORIES,
+  isValidBriefSummary,
+};
