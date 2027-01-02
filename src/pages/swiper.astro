@@ -308,6 +308,7 @@ const totalCards = cards.length;
       allCards = pickCards(exclude);
       idx = 0;
       revealed = false;
+      summaryEl.style.display = 'none';
       updateProgress();
       renderCard();
     }
@@ -376,7 +377,6 @@ const totalCards = cards.length;
       ['sw-yes', 'sw-no', 'sw-unsure', 'sw-skip'].forEach(id => { $(id).disabled = true; });
       renderReveal(c, val);
       updateProgress();
-      showSummary();
 
       revealEl.classList.remove('sw-reveal-show');
       void revealEl.offsetWidth;
