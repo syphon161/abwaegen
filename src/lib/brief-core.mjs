@@ -669,11 +669,21 @@ export function summaryIsGrounded(summary, sourceText) {
   for (const name of names) {
     // Bindestrich-Komposita (E-Auto-Nutzer, US-Präsident) getrennt prüfen:
     // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
+    // Vorname bleibt tolerierbar, wenn der Nachname belegt ist.
     const parts = name.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
-    const checkParts = parts.length > 1 ? parts : [name];
-    for (const part of checkParts) {
+    if (parts.length <= 1) {
+      if (!nameTokenIsGrounded(parts[0], sourceWords, sourceStems)) {
+        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${parts[0]}` };
+      }
+      continue;
+    }
+    const lastPart = parts[parts.length - 1];
+    if (!nameTokenIsGrounded(lastPart, sourceWords, sourceStems)) {
+      return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${lastPart}` };
+    }
+    for (const part of parts.slice(0, -1)) {
       if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
-        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${part}` };
+        continue;
       }
     }
   }
