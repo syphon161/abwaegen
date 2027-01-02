@@ -4,6 +4,9 @@ const TEXT_KEY = 'abwaegen-text-size';
 const CONTRAST_KEY = 'abwaegen-contrast';
 const MOTION_KEY = 'abwaegen-reduce-motion';
 
+const NAMED_THEMES = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
+const DARK_THEMES = new Set(['dark', 'mitternacht', 'graphit', 'alizedezign']);
+
 function readStorage(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
@@ -15,7 +18,7 @@ function removeStorage(key) {
 }
 
 function normalizeTheme(value) {
-  return ['light', 'dark', 'system'].includes(value) ? value : null;
+  return ['light', 'dark', 'system', ...NAMED_THEMES].includes(value) ? value : null;
 }
 function preferredTheme() {
   const saved = normalizeTheme(readStorage(THEME_KEY)) || normalizeTheme(readStorage(THEME_KEY_LEGACY));
@@ -26,6 +29,7 @@ function systemTheme() {
 }
 function resolvedTheme(theme) {
   if (theme === 'light' || theme === 'dark') return theme;
+  if (NAMED_THEMES.includes(theme)) return DARK_THEMES.has(theme) ? 'dark' : 'light';
   return systemTheme();
 }
 
@@ -103,6 +107,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.body.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.dataset.themeMode = normalized;
+  document.documentElement.dataset.themeName = NAMED_THEMES.includes(normalized) ? normalized : '';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#14171f' : '#FFFFFF');

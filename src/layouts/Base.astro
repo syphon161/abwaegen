@@ -565,9 +565,12 @@ const structuredData = {
     (() => {
       try {
         const mode = localStorage.getItem('abwaegen-theme') || localStorage.getItem('theme');
-        const dark = mode === 'light' ? false : mode === 'dark' ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const named = ['sepia', 'mitternacht', 'salbei', 'terrakotta', 'graphit', 'alizedezign'];
+        const darkThemes = ['dark', 'mitternacht', 'graphit', 'alizedezign'];
+        const dark = mode === 'light' ? false : darkThemes.includes(mode) ? true : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (named.includes(mode)) document.documentElement.dataset.themeName = mode;
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
         const m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute('content', dark ? '#14171f' : '#FFFFFF');

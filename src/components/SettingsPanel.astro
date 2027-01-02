@@ -84,6 +84,11 @@ const tMap: Record<string, any> = {
     preview:"Pré-visualização: o texto vai aparecer assim.",
   }
 };
+const designsLabel = {
+  de: "Weitere Designs", en: "More designs", fr: "Autres thèmes", tr: "Diğer temalar",
+  es: "Más diseños", it: "Altri temi", pl: "Więcej motywów", pt: "Mais temas"
+}[lang] || "Weitere Designs";
+
 const t = tMap[lang] || tMap.de;
 
 const localeTargets = getLocaleTargets(path).targets;
@@ -121,6 +126,24 @@ const textValueId = idPrefix + "-text-value";
         </span>
         <span>{t.dark}</span>
       </button>
+    </div>
+    <p class="settings-label" style="margin-top:14px;">{designsLabel}</p>
+    <div class="theme-gallery" role="radiogroup" aria-label={designsLabel}>
+      {[
+        { id: 'sepia', name: 'Sepia', colors: ['#FDF6E3', '#2D2618', '#6B4A1E'] },
+        { id: 'mitternacht', name: 'Mitternacht', colors: ['#0D1220', '#E6EBF5', '#7FA8D9'] },
+        { id: 'salbei', name: 'Salbei', colors: ['#EEF2E9', '#1E2A1E', '#3F6B4A'] },
+        { id: 'terrakotta', name: 'Terrakotta', colors: ['#F7ECE5', '#2C1D17', '#8A3F24'] },
+        { id: 'graphit', name: 'Graphit', colors: ['#17181A', '#F0F0EC', '#D9B97A'] },
+        { id: 'alizedezign', name: 'Alizedesign', colors: ['#FDF0F4', '#3B1F2A', '#A63D63'] }
+      ].map((theme) => (
+        <button type="button" class="theme-swatch" data-theme-choice={theme.id} aria-pressed="false">
+          <span class="theme-swatch-preview" aria-hidden="true">
+            {theme.colors.map((color) => <span class="theme-swatch-dot" style={`background:${color}`}></span>)}
+          </span>
+          <span class="theme-swatch-name">{theme.name}</span>
+        </button>
+      ))}
     </div>
   </div>
 
