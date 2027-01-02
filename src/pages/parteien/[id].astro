@@ -259,7 +259,7 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                             <summary>Landtage im Einzelnen</summary>
                             <ul class="list-clean small" style="margin-top:8px;">
                               {f.list.map((x) => (
-                                <li><strong>{x.state}</strong>: {x.seats} Sitze <span class="muted">({x.date ? new Date(x.date+'T00:00:00Z').toLocaleDateString('de-DE',{timeZone:'UTC'}) : ''})</span> · <a class="inline" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">{x.sourceLabel}</a>{x.sourceDate ? <span class="muted"> ({x.sourceDate})</span> : ''}</li>
+                                <li><strong>{x.state}</strong>: {x.seats} Sitze <span class="muted">({x.date ? new Date(x.date+'T00:00:00Z').toLocaleDateString('de-DE',{timeZone:'UTC'}) : ''})</span> · {x.sourceUrl ? <a class="inline" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">Quelle, {x.sourceDate || 'Datum offen'}</a> : <span>Quelle: {x.sourceLabel || 'Quelle'}{x.sourceDate ? ', ' + x.sourceDate : ''}</span>}</li>
                               ))}
                             </ul>
                           </details>
@@ -267,14 +267,14 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                         {f.govDetails ? (
                           <div class="small muted" style="margin-top:6px;">
                             {f.govDetails.fed.map((g) => (
-                              <div>Bund: {g.body} · <a class="inline" href={g.source?.url} target="_blank" rel="noopener noreferrer">{g.source?.label || 'Quelle'}</a>{g.source?.date ? ' (' + g.source.date + ')' : ''}</div>
+                              <div>Bund: {g.body} · {g.source?.url ? <a class="inline" href={g.source?.url} target="_blank" rel="noopener noreferrer">Quelle, {g.source?.date || 'Datum offen'}</a> : <span>Quelle: {g.source?.label || 'Quelle'}{g.source?.date ? ', ' + g.source.date : ''}</span>}</div>
                             ))}
                             {f.govDetails.states.length > 0 && (
                               <details class="details" style="margin-top:8px;">
                                 <summary>Landesregierungen ({f.govDetails.states.length})</summary>
                                 <ul class="list-clean small" style="margin-top:8px;">
                                   {f.govDetails.states.map((x) => (
-                                    <li><strong>{x.state}</strong>{x.coalition ? ': ' + x.coalition : ''} · {x.sourceUrl ? <a class="inline" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">{x.sourceLabel || 'Quelle'}</a> : ''}{x.sourceDate ? <span class="muted"> ({x.sourceDate})</span> : ''}</li>
+                                    <li><strong>{x.state}</strong>{x.coalition ? ': ' + x.coalition : ''} · {x.sourceUrl ? <a class="inline" href={x.sourceUrl} target="_blank" rel="noopener noreferrer">Quelle, {x.sourceDate || 'Datum offen'}</a> : <span>Quelle: {x.sourceLabel || 'Quelle'}{x.sourceDate ? ', ' + x.sourceDate : ''}</span>}</li>
                                   ))}
                                 </ul>
                               </details>
