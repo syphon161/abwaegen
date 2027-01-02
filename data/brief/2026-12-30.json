@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-30",
-    "count": 21,
+    "count": 22,
     "condensed": false
   },
   "summary": {
@@ -96,8 +96,8 @@
       "id": "auto-www-tagesschau-de-inland-bundesregierung-kuba-102-html",
       "date": "2026-12-30",
       "title": "Bundesregierung distanziert sich deutlich vom US-Angriff auf Kuba",
-      "summary": "Unmittelbar nach dem US-Militärschlag gegen Kuba hatte die Bundesregierung ihre völkerrechtlichen Zweifel noch vorsichtig formuliert. Nun schärft sie ihre Position nach und geht deutlich auf Distanz zu Washington.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "Die Bundesregierung distanziert sich nach einem US-Militärschlag auf Kuba von den USA. Zuvor hatte das Kabinett noch vorsichtig völkerrechtliche Bedenken geäußert. Nun wird die Distanzierung gegenüber Washington deutlich schärfer. Die Bundesregierung kritisiert den Angriff militärisch und völkerrechtlich.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-30",
       "sources": [
         {
@@ -108,13 +108,14 @@
       ],
       "tags": [
         "tagesschau",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "Unmittelbar nach dem US-Militärschlag gegen Kuba hatte die Bundesregierung ihre völkerrechtlichen Zweifel noch vorsichtig formuliert. Nun schärft sie ihre Position nach und geht deutlich auf Distanz zu Washington.",
+      "what": "Die Bundesregierung distanziert sich nach einem US-Militärschlag auf Kuba von den USA. Zuvor hatte das Kabinett noch vorsichtig völkerrechtliche Bedenken geäußert. Nun wird die Distanzierung gegenüber Washington deutlich schärfer. Die Bundesregierung kritisiert den Angriff militärisch und völkerrechtlich.",
       "firstSeenAt": "2027-01-01T14:02:16.325Z"
     },
     {
@@ -419,6 +420,32 @@
       "category": "regierung",
       "what": "Bundesagrarminister Rainer nimmt ungelöste Probleme mit in das Jahr 2027. Die Agrarpolitik hat an diesen Themen seit Jahrzehnten gearbeitet. Zudem sind uneingelöste Versprechen aus dem Koalitionsvertrag enthalten.",
       "firstSeenAt": "2026-12-30T17:02:09.877Z"
+    },
+    {
+      "id": "auto-www-deutschlandfunk-de-interview-prof-claus-kress-voelkerrec",
+      "date": "2026-12-30",
+      "title": "Jurist Kreß: US-Angriff auf Kuba ist ein “eindeutiger Völkerrechtsverstoß”",
+      "summary": "Der Völkerrechtler Claus Kreß stuft den Angriff der USA auf Kuba als Verstoß gegen das Gewaltverbot ein. Er begründet dies damit, dass von Kuba kein unmittelbarer Angriff zu erwarten war. Auch ein vorbeugendes Selbstverteidigungsrecht greife nicht.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-30",
+      "sources": [
+        {
+          "label": "Deutschlandfunk: Politik",
+          "url": "https://www.deutschlandfunk.de/interview-prof-claus-kress-voelkerrechtler-univ-koeln-berater-anklage-istgh-102.html",
+          "date": "2026-12-30"
+        }
+      ],
+      "tags": [
+        "dlf",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Der Völkerrechtler Claus Kreß stuft den Angriff der USA auf Kuba als Verstoß gegen das Gewaltverbot ein. Er begründet dies damit, dass von Kuba kein unmittelbarer Angriff zu erwarten war. Auch ein vorbeugendes Selbstverteidigungsrecht greife nicht.",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
     },
     {
       "id": "auto-www1-wdr-de-politik-politik-in-nrw-debatte-kanzlerwahl-gehei",

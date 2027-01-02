@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2027-01-01",
-    "count": 11,
+    "count": 12,
     "condensed": false
   },
   "summary": {
@@ -60,6 +60,32 @@
       "firstSeenAt": "2027-01-01T11:01:54.876Z"
     },
     {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-bundeshaushalt-2027",
+      "date": "2027-01-01",
+      "title": "Etat im Zeichen von Wohlstand und Sicherheit",
+      "summary": "Der Bundeshaushalt 2027 wurde beschlossen und ist zum 1. Januar 2027 in Kraft getreten. Die Finanzierung soll langfristig Sicherheit, Beschäftigung und Wohlstand in Deutschland sichern. Der Etat bildet die finanziellen Grundlagen für diese Ziele.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2027-01-01",
+      "sources": [
+        {
+          "label": "Bundesregierung: kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/bundeshaushalt-2027-2446026",
+          "date": "2027-01-01"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "abstimmung",
+      "what": "Der Bundeshaushalt 2027 wurde beschlossen und ist zum 1. Januar 2027 in Kraft getreten. Die Finanzierung soll langfristig Sicherheit, Beschäftigung und Wohlstand in Deutschland sichern. Der Etat bildet die finanziellen Grundlagen für diese Ziele.",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
+    },
+    {
       "id": "auto-www-dw-com-de-litauens-eu-ratsvorsitz-europa-vor-schwierigen",
       "date": "2027-01-01",
       "title": "Litauens EU-Ratsvorsitz: Europa vor schwierigen Aufgaben",
@@ -110,30 +136,29 @@
       "firstSeenAt": "2027-01-01T11:01:54.876Z"
     },
     {
-      "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
+      "id": "auto-www-zdfheute-de-politik-ausland-kuba-usa-angriff-revolution-",
       "date": "2027-01-01",
-      "title": "Iran-Krieg und Nahost-Konflikt: Alle Nachrichten im Liveblog",
-      "summary": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
-      "status": "KI-Entwurf (quellenbasiert)",
+      "title": "Kubas Führung ruft nach US-Angriff zu Geschlossenheit auf",
+      "summary": "Kubas Führung gibt sich trotz des US-Angriffs zuversichtlich. US-Präsident Trump erwartet, dass die Castro-Familie die Karibikinsel verlässt, und schließt eine Invasion nicht aus.",
+      "status": "Quellenbasiert (Auszug)",
       "lastChecked": "2027-01-01",
       "sources": [
         {
           "label": "ZDFheute: Politik",
-          "url": "https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html",
+          "url": "https://www.zdfheute.de/politik/ausland/kuba-usa-angriff-revolution-trump-100.html",
           "date": "2027-01-01"
         }
       ],
       "tags": [
         "zdf",
-        "Automatisch",
-        "KI-Entwurf"
+        "Automatisch"
       ],
       "auto": true,
-      "aiDraft": true,
-      "aiMode": "workers-ai-rest",
+      "aiDraft": false,
+      "aiMode": "excerpt",
       "category": "meldung",
-      "what": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
-      "firstSeenAt": "2027-01-01T08:01:46.917Z"
+      "what": "Kubas Führung gibt sich trotz des US-Angriffs zuversichtlich. US-Präsident Trump erwartet, dass die Castro-Familie die Karibikinsel verlässt, und schließt eine Invasion nicht aus.",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
     },
     {
       "id": "auto-www-br-de-nachrichten-deutschland-welt-russland-ukraine-krie",

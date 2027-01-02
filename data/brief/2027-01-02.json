@@ -1,10 +1,164 @@
 {
   "meta": {
     "date": "2027-01-02",
-    "count": 0,
+    "count": 5,
     "condensed": false
   },
-  "summary": null,
-  "top": null,
-  "items": []
+  "summary": {
+    "date": "2027-01-02",
+    "kind": "ai",
+    "ai": true,
+    "label": "KI-Zusammenfassung",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "generatedAt": "2027-01-02T08:01:58.279Z",
+    "sentences": [
+      "Die israelische Armee ist weiterhin in Gaza präsent.",
+      "Präsident Donald Trump hat gemeinsam mit Israel den Iran erneut angegriffen.",
+      "Die Waffenruhe zwischen Russland und der Ukraine ist seit heute Nacht offiziell beendet.",
+      "Die Bundeswehr bekommt 2027 so viel Geld wie nie.",
+      "Die digitale Brieftasche d-you steht seit dem 2. Januar allen Menschen in Deutschland als App zur Verfügung."
+    ],
+    "dropped": [],
+    "text": "Die israelische Armee ist weiterhin in Gaza präsent. Präsident Donald Trump hat gemeinsam mit Israel den Iran erneut angegriffen. Die Waffenruhe zwischen Russland und der Ukraine ist seit heute Nacht offiziell beendet. Die Bundeswehr bekommt 2027 so viel Geld wie nie. Die digitale Brieftasche d-you steht seit dem 2. Januar allen Menschen in Deutschland als App zur Verfügung."
+  },
+  "top": {
+    "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
+    "title": "Iran-Krieg und Nahost-Konflikt: Alle Nachrichten im Liveblog",
+    "category": "meldung",
+    "what": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
+    "source": {
+      "label": "ZDFheute: Politik",
+      "url": "https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html",
+      "date": "2027-01-02"
+    }
+  },
+  "items": [
+    {
+      "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
+      "date": "2027-01-02",
+      "title": "Iran-Krieg und Nahost-Konflikt: Alle Nachrichten im Liveblog",
+      "summary": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "ZDFheute: Politik",
+          "url": "https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Die Lage in Nahost bleibt angespannt. Es kommt weiterhin zu Angriffen. Die israelische Armee ist weiterhin in Gaza präsent. Alle Entwicklungen werden im Liveblog dokumentiert.",
+      "firstSeenAt": "2027-01-01T08:01:46.917Z"
+    },
+    {
+      "id": "auto-www-deutschlandfunk-de-usa-und-israel-greifen-an-trump-begru",
+      "date": "2027-01-02",
+      "title": "USA und Israel greifen an - Neue Eskalation im Krieg gegen Iran",
+      "summary": "Unmittelbar bevor eine demokratische Mehrheit den US-Kongress übernimmt, hat Präsident Donald Trump gemeinsam mit Israel den Iran erneut angegriffen. Es gab hunderte Angriffsziele in Iran, auch in Teheran.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "Deutschlandfunk: Politik",
+          "url": "https://www.deutschlandfunk.de/usa-und-israel-greifen-an-trump-begruendet-erneute-eskalation-102.html",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "dlf",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Unmittelbar bevor eine demokratische Mehrheit den US-Kongress übernimmt, hat Präsident Donald Trump gemeinsam mit Israel den Iran erneut angegriffen. Es gab hunderte Angriffsziele in Iran, auch in Teheran.",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-europa-ukraine-waffenruhe-164-html",
+      "date": "2027-01-02",
+      "title": "Krieg gegen die Ukraine: Waffenruhe endet - Raketenalarm ausgelöst",
+      "summary": "Die Waffenruhe zwischen Russland und der Ukraine ist seit heute Nacht offiziell beendet. Die Feuerpause war zuvor brüchig gewesen. Die ukrainische Flugabwehr löste umgehend Raketenalarm aus.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "Tagesschau: Ausland",
+          "url": "https://www.tagesschau.de/ausland/europa/ukraine-waffenruhe-164.html",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Die Waffenruhe zwischen Russland und der Ukraine ist seit heute Nacht offiziell beendet. Die Feuerpause war zuvor brüchig gewesen. Die ukrainische Flugabwehr löste umgehend Raketenalarm aus.",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
+    },
+    {
+      "id": "auto-www-dw-com-de-bundeswehr-2027-diese-probleme-muss-die-truppe",
+      "date": "2027-01-02",
+      "title": "Bundeswehr 2027: Diese Probleme muss die Truppe lösen",
+      "summary": "Die Bundeswehr bekommt 2027 so viel Geld wie nie. Doch mit dem Rekord-Etat stellen sich Fragen: Kauft sie davon die richtigen Waffen?",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "Deutsche Welle: Nachrichten",
+          "url": "https://www.dw.com/de/bundeswehr-2027-diese-probleme-muss-die-truppe-lösen/a-80108703?maca=de-rss-de-all-1119-rdf",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "dw",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Die Bundeswehr bekommt 2027 so viel Geld wie nie. Doch mit dem Rekord-Etat stellen sich Fragen: Kauft sie davon die richtigen Waffen?",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
+    },
+    {
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-digitale-brieftasch",
+      "date": "2027-01-02",
+      "title": "Einfach und selbstbestimmt: Die digitale Brieftasche ist gestartet",
+      "summary": "Mit der digitalen Brieftasche d-you können persönliche Nachweise auf dem Handy gespeichert, verwaltet und genutzt werden. Seit dem 2. Januar steht die d-you allen Menschen in Deutschland als App zur Verfügung.",
+      "status": "Quellenbasiert (Auszug)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "Bundesregierung: kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-brieftasche-2431500",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "Bundesregierung",
+        "Automatisch"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "excerpt",
+      "category": "meldung",
+      "what": "Mit der digitalen Brieftasche d-you können persönliche Nachweise auf dem Handy gespeichert, verwaltet und genutzt werden. Seit dem 2. Januar steht die d-you allen Menschen in Deutschland als App zur Verfügung.",
+      "firstSeenAt": "2027-01-02T08:01:58.385Z"
+    }
+  ]
 }
