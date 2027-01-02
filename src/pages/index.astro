@@ -7,9 +7,8 @@ import briefIndex from "../../data/brief/index.json";
 import deMap from "../data/germany-map.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import parties from "../data/parties.json";
-import argumentThemen from "../data/argument-themen.json";
-import { selectBriefEntries } from "../lib/brief-view.mjs";
-import { berlinToday } from "../lib/brief-core.mjs";
+import argumentsData from "../data/arguments.json";
+import { topEntries } from "../lib/brief-core.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -17,26 +16,32 @@ const fmtDate = (d) => { if (!d) return "keine Angabe"; try { return new Date(d 
 const catLabel = (c) => ({ gesetz: "Gesetz", abstimmung: "Abstimmung", regierung: "Regierung", debatte: "Debatte", "kleine-anfrage": "Anfragen", termine: "Termin" }[c] || "Meldung");
 const hostOf = (url) => { try { return new URL(String(url)).hostname.replace(/^www\./, ""); } catch { return ""; } };
 
-// --- Daily Brief: die wichtigsten Meldungen des letzten Tages ---
+// --- Daily Brief: die drei wichtigsten Meldungen des letzten Tages ---
 const briefDays = (briefIndex.days || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const latestDay = briefDays[0] || null;
 const readDay = (date) => {
   try { return JSON.parse(fs.readFileSync(path.resolve(`data/brief/${date}.json`), "utf8")); } catch { return null; }
 };
 const latestDayData = latestDay ? readDay(latestDay.date) : null;
-// Gleiche Quelle und Zählweise wie die Brief-Seite: ausgewählte Tageseinträge.
-const allItems = Array.isArray(latestDayData?.items) ? latestDayData.items : [];
-const selected = selectBriefEntries(allItems);
-const topItems = selected.slice(0, 3).map((it) => ({
+// Fallbackkette: vollständige Tageseinträge, dann die Top-Liste der
+// Tageszusammenfassung, dann das einzelne Top-Objekt aus Tagesdatei/Index.
+// Der Index trägt keine Zusammenfassungen mehr; diese liegen in der Tagesdatei.
+const fallbackTops = []
+  .concat(Array.isArray(latestDayData?.summary?.top) ? latestDayData.summary.top : [])
+  .concat(latestDayData?.top ? [latestDayData.top] : [])
+  .concat(latestDay?.top ? [latestDay.top] : []);
+const topItems = (latestDayData?.items?.length
+  ? topEntries(latestDayData.items, 5)
+  : fallbackTops.slice(0, 5)
+).map((it) => ({
   id: it.id,
   title: it.title,
   category: catLabel(it.category || latestDayData?.items?.find((x) => x.id === it.id)?.category),
   source: it.sources?.[0]?.label || it.source?.label || hostOf(it.sources?.[0]?.url || it.source?.url || it.url),
-}));
-const briefCount = selected.length;
+})).slice(0, 5);
 
 // --- Mini-Vorschau Wahlen: nächste Landtagswahl je Bundesland ---
-const todayIso = berlinToday();
+const todayIso = new Date().toISOString().slice(0, 10);
 const daysUntil = (dateStr) => {
   if (!dateStr) return null;
   const t = new Date(dateStr + "T00:00:00Z").getTime();
@@ -46,28 +51,17 @@ const daysUntil = (dateStr) => {
 const ltByState = Object.fromEntries(landtagswahlen.map((x) => [x.state, x]));
 // Neutrale Zeitkategorien als Theme-Variablen: folgen dem Designwechsel ohne Neuladen.
 const mapTone = {
-  soon: "var(--map-term-soon)",
-  mid: "var(--map-term-mid)",
-  later: "var(--map-term-later)",
-  unknown: "var(--color-map-unknown)",
-};
-const cleanStatus = (s) => {
-  if (!s) return "";
-  const t = String(s).trim();
-  const m = t.match(/^voraussichtlich\s*\((.+)\)\s*$/i);
-  return m ? `voraussichtlich ${m[1].trim()}` : t;
-};
-const roughStatus = (l) => {
-  const s = l.nextStatus || l.status || "";
-  return /^voraussichtlich/i.test(String(s).trim()) ? cleanStatus(s) : "";
+  soon: "var(--color-primary)",
+  mid: "color-mix(in srgb, var(--color-primary) 62%, var(--color-bg))",
+  later: "color-mix(in srgb, var(--color-primary) 32%, var(--color-bg))",
+  unknown: "color-mix(in srgb, var(--color-text-muted) 22%, var(--color-bg))",
 };
 const mapStates = deMap.states.map((s) => {
   const l = ltByState[s.name] || {};
   const nextDate = (l.nextDate && l.nextDate >= todayIso) ? l.nextDate : (l.date && l.date >= todayIso ? l.date : null);
   const d = daysUntil(nextDate);
   const bucket = d === null ? "unknown" : d <= 180 ? "soon" : d <= 540 ? "mid" : "later";
-  const nextLabel = nextDate ? fmtDate(nextDate) : (roughStatus(l) || "Termin offen");
-  return { slug: s.slug, name: s.name, d: s.d, bucket, color: mapTone[bucket], nextDate, nextLabel };
+  return { slug: s.slug, name: s.name, d: s.d, bucket, color: mapTone[bucket] };
 });
 const mapLegend = [
   { key: "soon", label: "bald", color: mapTone.soon },
@@ -98,8 +92,8 @@ const nextElectionDays = nextElection ? daysUntil(nextElection.date) : null;
 // --- Parteien-Raster: alle echten Logos, alphabetisch nach Name ---
 const allParties = parties.slice().sort((a, b) => String(a.name || a.short || "").localeCompare(String(b.name || b.short || ""), "de"));
 
-// --- Mini-Vorschau Argumente: eine echte Frage aus dem Themen-Datensatz ---
-const sampleArgument = (argumentThemen.topics || [])[0] || null;
+// --- Mini-Vorschau Argumente: eine echte Frage aus dem Datensatz ---
+const sampleArgument = argumentsData.find((a) => !/^[^:]{2,30}:/.test(a.title)) || argumentsData[0];
 const samplePro = sampleArgument?.pro?.length || 0;
 const sampleContra = sampleArgument?.contra?.length || 0;
 const sampleTotal = Math.max(1, samplePro + sampleContra);
@@ -108,10 +102,9 @@ const proShare = Math.round((samplePro / sampleTotal) * 100);
 const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
 const pad2 = (n) => String(n).padStart(2, "0");
 ---
-<Base title="Abwägen" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Quellen und Datum bei jeder Aussage, ohne Wahlempfehlung." active="">
-  <!-- Hero Section -->
+<Base title="Abwägen: Politik verstehen, selbst entscheiden" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Quellen und Datum bei jeder Aussage, ohne Wahlempfehlung." active="">
   <section class="lp-hero" aria-labelledby="home-title">
-    <div class="home-hero-copy">
+    <div class="lp-hero-copy">
       <p class="lp-eyebrow"><span class="lp-tick" aria-hidden="true"></span>Ohne Werbung, ohne Tracking, keine Wahlempfehlung</p>
       <h1 class="lp-title" id="home-title">
         <span>Politik verstehen.</span>
@@ -130,7 +123,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
         <h2 class="lp-brief-title" id="brief-title">Aktueller Brief</h2>
         <p class="lp-brief-date">
           <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
-          {latestDay ? <span> · {briefCount} {briefCount === 1 ? "Meldung" : "Meldungen"}</span> : null}
+          {latestDay ? <span> · {latestDay.count} {latestDay.count === 1 ? "Meldung" : "Meldungen"}</span> : null}
         </p>
       </div>
       {topItems.length ? (
@@ -152,7 +145,6 @@ const pad2 = (n) => String(n).padStart(2, "0");
     </aside>
   </section>
 
-  <!-- Discover Section -->
   <section class="lp-discover" aria-labelledby="entdecken-title">
     <div class="lp-section-head">
       <div>
@@ -180,46 +172,23 @@ const pad2 = (n) => String(n).padStart(2, "0");
         )}
         <a class="lp-textlink" href="/wahlen/">Zu den Wahlen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
       </div>
-      <div class="lp-map-panel" data-home-map>
+      <div class="lp-map-panel">
         <svg class="lp-map-svg" viewBox={deMap.viewBox} role="img" aria-label="Vorschau: Deutschlandkarte mit allen 16 Bundesländern, Farbe zeigt die Zeit bis zur nächsten Landtagswahl" preserveAspectRatio="xMidYMid meet" loading="lazy" fetchpriority="high">
           {mapStates.map((s) => (
-            <path
-              class="lp-map-state"
-              d={s.d}
-              fill={s.color}
-              data-name={s.name}
-              data-next-date={s.nextDate || ''}
-              data-next-label={s.nextLabel}
-              tabindex="0"
-              role="button"
-              aria-label={`${s.name}. Nächste Wahl: ${s.nextLabel}.`}
-            >
-              <title>{s.name}: {s.nextLabel}</title>
+            <path class="lp-map-state" d={s.d} style={`fill:${s.color}`}>
+              <title>{s.name}</title>
             </path>
           ))}
           {mapCityMarkers.map((c) => (
             <g aria-hidden="true">
               <circle class="lp-map-city-ring" cx={c.cx} cy={c.cy} r="9"></circle>
-              <circle class="lp-map-city-dot" cx={c.cx} cy={c.cy} r="6" fill={c.color}></circle>
+              <circle class="lp-map-city-dot" cx={c.cx} cy={c.cy} r="6" style={`fill:${c.color}`}></circle>
             </g>
           ))}
         </svg>
-        {mapStates.length === 0 ? (
-          <p class="lp-map-info" id="lp-map-info" aria-live="polite">
-            <span class="lp-map-info-name">Keine Daten</span>
-            <span class="lp-map-info-date">Keine Landtagswahlen gefunden.</span>
-          </p>
-        ) : (
-          <span class="lp-map-legend" aria-hidden="true">
-            {mapLegend.map((l) => <span class="lp-map-legend-item"><i class="lp-map-swatch" style={`background-color:${l.color}`}></i>{l.label}</span>)}
-          </span>
-        )}
-        {mapStates.length > 0 ? (
-          <p class="lp-map-info" id="lp-map-info" aria-live="polite">
-            <span class="lp-map-info-name">Bundesland wählen</span>
-            <span class="lp-map-info-date">Nächster Wahltermin</span>
-          </p>
-        ) : null}
+        <span class="lp-map-legend" aria-hidden="true">
+          {mapLegend.map((l) => <span class="lp-map-legend-item"><i class="lp-map-swatch" style={`background:${l.color}`}></i>{l.label}</span>)}
+        </span>
       </div>
     </div>
 
@@ -228,7 +197,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
         <p class="lp-tag">Vergleich &amp; Programme</p>
         <h3 class="lp-feature-title">Parteien</h3>
         <p>Programme und Positionen im gleichen Raster, mit Quellen.</p>
-        <span class="lp-logo-grid" role="list" aria-label={`Alle ${allParties.length} Parteien im alphabetischen Logo-Raster`}>
+<span class="lp-logo-grid" role="list" aria-label={`Alle ${allParties.length} Parteien im alphabetischen Logo-Raster`}>
            {allParties.map((p) => (
              <a class="lp-logo-cell" href={'/parteien/' + p.id + '/'} aria-label={p.name}>
                <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />
@@ -245,7 +214,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
         <p>Pro und Contra zu wichtigen Fragen, jeweils mit Belegen.</p>
         {sampleArgument ? (
           <div class="lp-arg">
-            <p class="lp-arg-q">{sampleArgument.question}</p>
+            <p class="lp-arg-q">{sampleArgument.title}</p>
             <span class="lp-arg-track" aria-hidden="true">
               <i class="lp-arg-pro" style={`width:${proShare}%`}></i>
               <i class="lp-arg-contra" style={`width:${100 - proShare}%`}></i>
@@ -260,9 +229,8 @@ const pad2 = (n) => String(n).padStart(2, "0");
       </div>
     </div>
 
-  </section>
+      </section>
 
-  <!-- Neutrality Section -->
   <section class="lp-neutral" aria-labelledby="neutralitaet-title">
     <div class="lp-neutral-copy">
       <p class="lp-tag">Neutralität</p>
@@ -274,32 +242,25 @@ const pad2 = (n) => String(n).padStart(2, "0");
       <dl class="lp-metrics">
         <div class="lp-metric">
           <dt>Verlinkte Quellen</dt>
-          <dd>
-            <a class="metric-value metric-value-link" href="/quellen/" data-count={metric(report.linkedSources, null)}>{metric(report.linkedSources)}</a>
-            <span class="lp-metric-sub">{typeof report.linkedSourcesTotal === "number" ? `von ${report.linkedSourcesTotal} geprüften URLs` : "keine Angabe"}</span>
-            {typeof report.linkedSourcesTotal === "number" && typeof report.linkedSources === "number" && report.linkedSourcesTotal > report.linkedSources ? (
-              <a class="lp-metric-sub lp-metric-sub-link" href="/quellen/#nicht-verlinkt">{report.linkedSourcesTotal - report.linkedSources} nicht verlinkbar (Liste)</a>
-            ) : null}
-          </dd>
+          <dd><b class="metric-value" data-count={metric(report.linkedSources, null)}>{metric(report.linkedSources)}</b><span class="lp-metric-sub">{typeof report.linkedSourcesTotal === "number" ? `von ${report.linkedSourcesTotal} geprüften URLs` : "keine Angabe"}</span></dd>
         </div>
         <div class="lp-metric">
           <dt>Verlinkte Parteiprogramme</dt>
-          <dd><a class="metric-value metric-value-link" href="/parteien/" data-count={metric(report.linkedProgrammes, null)}>{metric(report.linkedProgrammes)}</a><span class="lp-metric-sub">{typeof report.linkedProgrammesTotal === "number" ? `von ${report.linkedProgrammesTotal} Parteien` : "keine Angabe"}</span></dd>
+          <dd><b class="metric-value" data-count={metric(report.linkedProgrammes, null)}>{metric(report.linkedProgrammes)}</b><span class="lp-metric-sub">{typeof report.linkedProgrammesTotal === "number" ? `von ${report.linkedProgrammesTotal} Parteien` : "keine Angabe"}</span></dd>
         </div>
         <div class="lp-metric">
           <dt>Bundesländer mit Wahlergebnis</dt>
-          <dd><a class="metric-value metric-value-link" href="/wahlen/" data-count={typeof report.statesWithResult === "number" && typeof report.statesTotal === "number" ? report.statesWithResult : null} data-count2={typeof report.statesTotal === "number" ? report.statesTotal : null} data-sep=" von ">{metric(report.statesWithResult)} von {metric(report.statesTotal)}</a><span class="lp-metric-sub">letzte Landtagswahl im Datensatz</span></dd>
+          <dd><b class="metric-value" data-count={typeof report.statesWithResult === "number" && typeof report.statesTotal === "number" ? report.statesWithResult : null} data-count2={typeof report.statesTotal === "number" ? report.statesTotal : null} data-sep=" von ">{metric(report.statesWithResult)} von {metric(report.statesTotal)}</b><span class="lp-metric-sub">letzte Landtagswahl im Datensatz</span></dd>
         </div>
         <div class="lp-metric">
           <dt>Externe Verbindungen beim Laden</dt>
-          <dd><a class="metric-value metric-value-link" href="/datenschutz/" data-count={metric(report.externalConnections, null)}>{metric(report.externalConnections)}</a><span class="lp-metric-sub">kein Tracking, keine Fremd-Requests</span></dd>
+          <dd><b class="metric-value" data-count={metric(report.externalConnections, null)}>{metric(report.externalConnections)}</b><span class="lp-metric-sub">kein Tracking, keine Fremd-Requests</span></dd>
         </div>
       </dl>
       <p class="lp-data-note">Datenstand: <time datetime={report.generatedAt}>{fmtDate(report.generatedAt)}</time>. Zahlen werden beim Build aus den Projektdaten berechnet.</p>
     </div>
   </section>
 
-  <!-- FAQ Section -->
   <section class="lp-faq" aria-labelledby="faq-title">
     <div class="lp-faq-head">
       <p class="lp-tag">FAQ</p>
@@ -346,121 +307,138 @@ const pad2 = (n) => String(n).padStart(2, "0");
 
   .lp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,72px);align-items:start;padding:clamp(36px,5vw,64px) 0 clamp(40px,4.5vw,56px);border-bottom:1px solid var(--color-border)}
   .lp-hero-copy{min-width:0}
-  .lp-eyebrow{display:flex;align-items:center;gap:11px;margin:4px 0 22px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted)}
+  .lp-eyebrow{display:flex;align-items:center;gap:11px;margin:4px 0 22px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted)}
   .lp-tick{display:inline-block;width:26px;height:2px;background:var(--color-accent);flex:none}
   .lp-title{margin:0 0 20px;font-family:var(--font-serif);font-size:clamp(2.7rem,5.2vw,4.3rem);font-weight:600;line-height:1.04;letter-spacing:-.025em;color:var(--color-text)}
   .lp-title span{display:block}
   .lp-title-accent{color:var(--color-primary)}
   .lp-dek{margin:0;max-width:52ch;font-size:clamp(1.02rem,1.3vw,1.15rem);line-height:1.7;color:var(--color-text-soft)}
   .lp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
-  .lp-btn{padding:14px 24px;font-size:var(--font-size-3)}
-  .lp-btn .icon{transition:transform var(--transition-base)}
+  .lp-btn{padding:14px 24px;font-size:.92rem}
+  .lp-btn .icon{transition:transform .16s ease}
   .lp-btn:hover .icon{transform:translateX(4px)}
-  .lp-textlink{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:var(--font-size-3);text-decoration:none}
+  .lp-textlink{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:.94rem;text-decoration:none}
   .lp-textlink:hover,.lp-textlink:focus-visible{text-decoration:underline;text-underline-offset:4px}
-  .lp-arrow{transition:transform var(--transition-base)}
+  .lp-arrow{transition:transform .16s ease}
   .lp-textlink:hover .lp-arrow,.lp-textlink:focus-visible .lp-arrow{transform:translateX(4px)}
-  .lp-calm-line{margin:20px 0;font-size:var(--font-size-3);color:var(--color-text-muted);line-height:1.6}
-  .lp-brief-sentences{display:flex;flex-direction:column;gap:8px;margin:20px 0}
-  .lp-brief-sentence{display:block;font-size:var(--font-size-3);line-height:1.55;color:var(--color-text);overflow-wrap:break-word}
-  .lp-brief-sentence .lp-brief-sentence-src{color:var(--color-text-muted);font-size:var(--font-size-2)}
+  .lp-calm-line{margin:20px 0;font-size:.95rem;color:var(--color-text-muted);line-height:1.6}
+.lp-brief-sentences{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.lp-brief-sentence{display:flex;align-items:center;gap:4px;font-size:.9rem;color:var(--color-text)}
+.lp-brief-sentence .lp-brief-sentence-src{color:var(--color-text-muted);font-size:.8rem}
 
   /* Brief-Panel */
-  .lp-brief{min-width:0;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);padding:26px 28px 22px}
+  .lp-brief{min-width:0;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);box-shadow:var(--shadow-sm);padding:26px 28px 22px}
   .lp-brief-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid var(--color-text)}
-  .lp-brief-title{margin:0;font-family:var(--font-serif);font-size:var(--font-size-3);font-weight:600;letter-spacing:-.01em}
-  .lp-brief-date{margin:0;font-size:var(--font-size-2);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+  .lp-brief-title{margin:0;font-family:var(--font-serif);font-size:1rem;font-weight:600;letter-spacing:-.01em}
+  .lp-brief-date{margin:0;font-size:.82rem;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
   .lp-brief-date time{color:var(--color-text);font-weight:700}
+  .lp-stories{list-style:none;margin:0;padding:0}
+  .lp-stories li{margin:0}
+  .lp-story{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:13px;align-items:start;padding:16px 0;border-bottom:1px solid var(--color-border);color:inherit;text-decoration:none}
+  .lp-story-no{font-family:var(--font-serif);font-size:1rem;font-weight:700;line-height:1.5;color:var(--color-primary);font-variant-numeric:tabular-nums}
+  .lp-story-body{min-width:0;display:flex;flex-direction:column;gap:4px}
+  .lp-story-title{font-family:var(--font-serif);font-weight:600;font-size:clamp(1.02rem,1.25vw,1.16rem);line-height:1.35;color:var(--color-text);transition:color .15s ease}
+  .lp-story-meta{display:flex;flex-wrap:wrap;align-items:baseline;color:var(--color-text-muted);font-size:.78rem;line-height:1.45}
+  .lp-story-cat{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.66rem}
+  .lp-story-src{font-size:.78rem}
+  .lp-story-src::before{content:"·";margin:0 7px;opacity:.6}
+  .lp-story-arrow{color:var(--color-text-muted);margin-top:5px;transition:transform .16s ease,color .16s ease}
+  .lp-story:hover .lp-story-title,.lp-story:focus-visible .lp-story-title{color:var(--color-primary)}
+  .lp-story:hover .lp-story-arrow,.lp-story:focus-visible .lp-story-arrow{transform:translateX(3px);color:var(--color-primary)}
   .lp-brief-empty{margin:0;padding:16px 0;border-bottom:1px solid var(--color-border);color:var(--color-text-muted)}
   .lp-brief-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-top:18px}
-  .lp-brief-note{margin:0;font-size:var(--font-size-2);color:var(--color-text-muted)}
+  .lp-brief-note{margin:0;font-size:.82rem;color:var(--color-text-muted)}
 
   /* Abschnittsköpfe */
-  .lp-discover{padding:var(--space-7) 0 0}
+  .lp-discover{padding:clamp(40px,4.5vw,60px) 0 0}
   .lp-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-bottom:8px}
   .lp-section-title{margin:0;font-family:var(--font-serif);font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:600;line-height:1.08;letter-spacing:-.022em}
-  .lp-section-lead{margin:10px 0 0;max-width:52ch;color:var(--color-text-soft);font-size:var(--font-size-3);line-height:1.65}
-  .lp-overview{display:inline-flex;align-items:center;gap:7px;color:var(--color-text-muted);font-size:var(--font-size-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding-bottom:4px}
+  .lp-section-lead{margin:10px 0 0;max-width:52ch;color:var(--color-text-soft);font-size:1rem;line-height:1.65}
+  .lp-overview{display:inline-flex;align-items:center;gap:7px;color:var(--color-text-muted);font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding-bottom:4px}
   .lp-overview:hover,.lp-overview:focus-visible{color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
   .lp-overview:hover .lp-arrow{transform:translateX(3px)}
 
-  .lp-tag{margin:0 0 10px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--color-accent)}
+  .lp-tag{margin:0 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--color-accent)}
   .lp-feature-title{margin:0 0 10px;font-family:var(--font-serif);font-size:clamp(1.5rem,2vw,1.85rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
-  .lp-feature{display:flex;flex-direction:column;align-items:stretch}.lp-feature p{margin:0;color:var(--color-text-soft);font-size:var(--font-size-3);line-height:1.65;max-width:44ch}
-  .lp-feature .lp-textlink{margin-top:auto;padding-top:18px}
-  .lp-note{margin:12px 0 0 !important;font-size:var(--font-size-2) !important;color:var(--color-text-muted) !important}
+  .lp-feature p{margin:0;color:var(--color-text-soft);font-size:.95rem;line-height:1.65;max-width:44ch}
+  .lp-feature .lp-textlink{margin-top:18px}
+  .lp-note{margin:12px 0 0 !important;font-size:.78rem !important;color:var(--color-text-muted) !important}
 
   /* Wahlen: breite Zeile mit Karte rechts */
-  .lp-feature-election{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,2vw,32px);align-items:start;padding:30px 0 36px;border-bottom:1px solid var(--color-border)}
+  .lp-feature-election{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center;padding:30px 0 36px;border-bottom:1px solid var(--color-border)}
   .lp-next{display:flex;flex-direction:column;gap:3px;margin:22px 0 0 !important;padding:16px 0;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
-  .lp-next-label{font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+  .lp-next-label{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
   .lp-next-main{font-family:var(--font-serif);font-size:1.2rem;color:var(--color-text)}
-  .lp-next-days{color:var(--color-text-muted);font-size:var(--font-size-3)}
-  .lp-next-src{font-size:var(--font-size-2);color:var(--color-text-muted)}
+  .lp-next-days{color:var(--color-text-muted);font-size:.95rem}
+  .lp-next-src{font-size:.8rem;color:var(--color-text-muted)}
   .lp-next-src a{color:var(--color-text-soft);text-underline-offset:3px}
-  .lp-map-panel{background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:20px 22px 14px}
+  .lp-map-panel{background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);padding:20px 22px 14px}
   .lp-map-svg{display:block;width:auto;height:clamp(230px,24vw,310px);max-width:100%;margin:0 auto}
-  .lp-map-state{stroke:color-mix(in srgb,var(--color-text) 14%,var(--color-surface));stroke-width:1.3;stroke-linejoin:round;cursor:pointer;transition:opacity var(--transition-fast),stroke-width var(--transition-fast)}
-  .lp-map-state:hover,.lp-map-state:focus-visible{opacity:.88;stroke:var(--color-text);stroke-width:2;outline:none}
-  .lp-map-state.is-active{opacity:1;stroke:var(--color-text);stroke-width:2.4}
+  .lp-map-state{stroke:color-mix(in srgb,var(--color-text) 14%,var(--color-surface));stroke-width:1.3;stroke-linejoin:round}
   .lp-map-city-ring{fill:none;stroke:color-mix(in srgb,var(--color-text) 46%,transparent);stroke-width:1.2}
   .lp-map-city-dot{stroke:var(--color-surface);stroke-width:2.2}
-  .lp-map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin-top:12px;color:var(--color-text-muted);font-size:var(--font-size-1);line-height:1.4}
+  .lp-map-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin-top:12px;color:var(--color-text-muted);font-size:.74rem;line-height:1.4}
   .lp-map-legend-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .lp-map-swatch{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
-  .lp-map-info{margin:12px 0 0 0;padding:10px 12px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);min-height:64px}
-  .lp-map-info-name{display:block;font-size:var(--font-size-3);font-weight:600;color:var(--color-text);margin-bottom:2px;overflow-wrap:break-word}
-  .lp-map-info-date{display:block;font-size:var(--font-size-2);color:var(--color-text-muted);overflow-wrap:break-word}
 
   /* Parteien und Argumente: zwei ruhige Spalten */
-  .lp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding:34px 0 6px;align-items:stretch}
-  .lp-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
-  .lp-logo-cell{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:6px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);text-decoration:none;color:inherit}
-  .lp-logo-cell:focus-visible{outline:var(--focus-ring);outline-offset:2px}
-  .lp-logo-cell .party-logo{width:100%;height:100%;min-width:0;max-width:none;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center}
-  .lp-logo-cell .party-logo--pair{gap:3px}
-  .lp-logo-cell .party-logo-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-  .lp-arg{margin-top:20px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+  .lp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4.5vw,68px);padding:34px 0 6px}
+.lp-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
+.lp-logo-cell{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:6px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);text-decoration:none;color:inherit}
+.lp-logo-cell:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.lp-logo-cell .party-logo{width:100%;height:100%;min-width:0;max-width:none;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center}
+.lp-logo-cell .party-logo--pair{gap:3px}
+.lp-logo-cell .party-logo-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .lp-arg{margin-top:20px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-md,8px)}
   .lp-arg-q{margin:0 !important;font-family:var(--font-serif);font-size:1.08rem;font-weight:600;line-height:1.45;color:var(--color-text) !important;max-width:none !important}
   .lp-arg-track{display:flex;height:8px;margin-top:14px;border-radius:999px;overflow:hidden;background:var(--color-border)}
   .lp-arg-pro{display:block;height:100%;background:var(--color-primary)}
   .lp-arg-contra{display:block;height:100%;background:color-mix(in srgb,var(--color-primary) 20%,var(--color-bg-muted))}
-  .lp-arg-counts{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--color-text-muted);font-size:var(--font-size-2);font-variant-numeric:tabular-nums}
+  .lp-arg-counts{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--color-text-muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+
+  /* Außerdem: nummerierter Index */
+  .lp-subhead{margin:44px 0 0;font-family:var(--font-serif);font-size:1.4rem;font-weight:600}
+  .lp-more{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(26px,3.5vw,48px);border-top:1px solid var(--color-border)}
+  .lp-more li{margin:0;border-bottom:1px solid var(--color-border);min-width:0}
+  .lp-more-row{display:grid;grid-template-columns:26px 20px minmax(0,1fr) 16px;gap:12px;align-items:start;min-height:88px;height:100%;padding:18px 0;color:inherit;text-decoration:none}
+  .lp-more-no{font-size:.72rem;font-weight:700;color:var(--color-text-muted);font-variant-numeric:tabular-nums;padding-top:4px}
+  .lp-more-icon{color:var(--color-primary);margin-top:2px}
+  .lp-more-text{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .lp-more-name{font-weight:600;font-size:.98rem;line-height:1.3;color:var(--color-text);transition:color .15s ease}
+  .lp-more-desc{font-size:.83rem;line-height:1.5;color:var(--color-text-muted)}
+  .lp-more-arrow{color:var(--color-text-muted);margin-top:4px;transition:transform .16s ease,color .16s ease}
+  .lp-more-row:hover .lp-more-name,.lp-more-row:focus-visible .lp-more-name{color:var(--color-primary)}
+  .lp-more-row:hover .lp-more-arrow,.lp-more-row:focus-visible .lp-more-arrow{transform:translateX(3px);color:var(--color-primary)}
 
   /* Neutralität: abgesetzte Fläche, Kennzahlen als Zeilen */
-  .lp-neutral{margin-top:var(--space-8);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,4.5vw,64px);align-items:start;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:clamp(28px,3.5vw,44px)}
+  .lp-neutral{margin-top:clamp(48px,5vw,72px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,4.5vw,64px);align-items:start;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg,12px);padding:clamp(28px,3.5vw,44px)}
   .lp-neutral-title{margin:0 0 16px;font-family:var(--font-serif);font-size:clamp(1.9rem,3vw,2.5rem);font-weight:600;line-height:1.12;letter-spacing:-.02em}
-  .lp-neutral-copy p{margin:0 0 22px;max-width:46ch;color:var(--color-text-soft);font-size:var(--font-size-3);line-height:1.7}
+  .lp-neutral-copy p{margin:0 0 22px;max-width:46ch;color:var(--color-text-soft);font-size:1rem;line-height:1.7}
   .lp-metrics{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
   .lp-metric{padding:18px 0;border-bottom:1px solid color-mix(in srgb,var(--color-border) 70%,transparent)}
   .lp-metric:nth-child(1),.lp-metric:nth-child(2){padding-top:0}
-  .lp-metric dt{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--color-text-muted)}
+  .lp-metric dt{margin:0 0 8px;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--color-text-muted)}
   .lp-metric dd{margin:0;display:flex;flex-direction:column;gap:4px}
   .lp-metric .metric-value{font-family:var(--font-serif);font-size:clamp(1.7rem,2.4vw,2.2rem);font-weight:600;line-height:1.1;color:var(--color-text);font-variant-numeric:tabular-nums}
-  a.metric-value-link{color:inherit;text-decoration:none}
-  a.metric-value-link:hover{color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
-  a.metric-value-link:focus-visible{outline:var(--focus-ring);outline-offset:3px;border-radius:4px}
-  .lp-metric-sub{font-size:var(--font-size-2);line-height:1.5;color:var(--color-text-muted)}
-  .lp-metric-sub-link{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;width:fit-content}
-  .lp-metric-sub-link:hover{color:var(--color-text)}
-  .lp-data-note{margin:16px 0 0;font-size:var(--font-size-2);color:var(--color-text-muted)}
+  .lp-metric-sub{font-size:.78rem;line-height:1.5;color:var(--color-text-muted)}
+  .lp-data-note{margin:16px 0 0;font-size:.78rem;color:var(--color-text-muted)}
 
   /* FAQ: Spaltenlayout, Fragen als Haarlinien */
-  .lp-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(30px,4.5vw,64px);padding:var(--space-8) 0 var(--space-3);align-items:start}
+  .lp-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(30px,4.5vw,64px);padding:clamp(48px,5vw,72px) 0 10px;align-items:start}
   .lp-faq-head{position:sticky;top:24px}
   .lp-faq-list{border-top:1px solid var(--color-border)}
   .lp-faq-item{border-bottom:1px solid var(--color-border)}
-  .lp-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:16px 0;cursor:pointer;list-style:none;font-weight:600;font-size:var(--font-size-3);color:var(--color-text)}
+  .lp-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:16px 0;cursor:pointer;list-style:none;font-weight:600;font-size:.98rem;color:var(--color-text)}
   .lp-faq-item summary::-webkit-details-marker{display:none}
   .lp-faq-item summary::after{content:none !important}
   .lp-faq-icon{position:relative;width:18px;height:18px;flex:none}
-  .lp-faq-icon::before,.lp-faq-icon::after{content:"";position:absolute;top:50%;left:50%;background:var(--color-text-muted);border-radius:2px;transition:transform var(--transition-base),background-color var(--transition-fast)}
+  .lp-faq-icon::before,.lp-faq-icon::after{content:"";position:absolute;top:50%;left:50%;background:var(--color-text-muted);border-radius:2px;transition:transform .18s ease,background-color .15s ease}
   .lp-faq-icon::before{width:14px;height:2px;transform:translate(-50%,-50%)}
   .lp-faq-icon::after{width:2px;height:14px;transform:translate(-50%,-50%)}
   .lp-faq-item[open] .lp-faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
   .lp-faq-item summary:hover .lp-faq-icon::before,.lp-faq-item summary:hover .lp-faq-icon::after{background:var(--color-primary)}
   .lp-faq-a{padding:0 0 20px;max-width:62ch}
-  .lp-faq-a p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text-soft)}
+  .lp-faq-a p{margin:0;font-size:.93rem;line-height:1.7;color:var(--color-text-soft)}
   .lp-faq-a a{color:var(--color-primary);text-underline-offset:3px}
 
   .lp-story-title,.lp-more-name,.lp-more-desc,.lp-arg-q,.lp-metric dt,.lp-next-main{overflow-wrap:break-word}
@@ -468,6 +446,7 @@ const pad2 = (n) => String(n).padStart(2, "0");
   @media (max-width:1024px){
     .lp-hero{grid-template-columns:1fr;gap:40px}
     .lp-brief{max-width:680px}
+    .lp-more{grid-template-columns:repeat(2,minmax(0,1fr))}
     .lp-neutral,.lp-faq{grid-template-columns:1fr}
     .lp-faq-head{position:static}
   }
@@ -478,47 +457,18 @@ const pad2 = (n) => String(n).padStart(2, "0");
   }
   @media (max-width:680px){
     .lp-points{grid-template-columns:1fr;gap:10px}
+    .lp-more{grid-template-columns:1fr}
+    .lp-more-row{min-height:0}
     .lp-metrics{grid-template-columns:1fr}
     .lp-metric{padding:16px 0}
     .lp-metric:nth-child(1),.lp-metric:nth-child(2){padding-top:16px}
     .lp-metric:first-child{padding-top:0}
     .lp-brief{padding:22px 20px 18px}
-    .lp-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .lp-story{grid-template-columns:28px minmax(0,1fr) 16px;gap:11px;padding:14px 0}
+.lp-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .lp-map-svg{height:210px}
   }
   @media (prefers-reduced-motion:reduce){
     .lp-arrow,.lp-story-arrow,.lp-more-arrow,.lp-btn .icon,.lp-faq-icon::before,.lp-faq-icon::after{transition:none}
   }
 </style>
-
-<script>
-  (() => {
-    const root = document.querySelector('[data-home-map]');
-    if (!root) return;
-    const info = root.querySelector('#lp-map-info');
-    const nameEl = info?.querySelector('.lp-map-info-name');
-    const dateEl = info?.querySelector('.lp-map-info-date');
-    const states = Array.from(root.querySelectorAll('.lp-map-state'));
-    const show = (el) => {
-      if (!el || !nameEl || !dateEl) return;
-      states.forEach((s) => s.classList.toggle('is-active', s === el));
-      nameEl.textContent = el.getAttribute('data-name') || 'Bundesland';
-      dateEl.textContent = el.getAttribute('data-next-label') || 'Termin offen';
-    };
-    const clear = () => {
-      states.forEach((s) => s.classList.remove('is-active'));
-      if (nameEl) nameEl.textContent = 'Bundesland wählen';
-      if (dateEl) dateEl.textContent = 'Nächster Wahltermin';
-    };
-    states.forEach((el) => {
-      el.addEventListener('mouseenter', () => show(el));
-      el.addEventListener('focus', () => show(el));
-      el.addEventListener('click', () => show(el));
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el); }
-      });
-      el.addEventListener('mouseleave', () => { if (document.activeElement !== el) clear(); });
-      el.addEventListener('blur', clear);
-    });
-  })();
-</script>
