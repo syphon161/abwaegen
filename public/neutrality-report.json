@@ -1,16 +1,16 @@
 {
   "generatedAt": "2027-01-02",
-  "sourceCoverage": 0.9192,
+  "sourceCoverage": 0.9823,
   "sourceCoverageDetail": {
-    "totalItems": 421,
-    "sourcedItems": 387,
+    "totalItems": 339,
+    "sourcedItems": 333,
     "brief": {
       "total": 112,
       "sourced": 112
     },
     "arguments": {
-      "total": 84,
-      "sourced": 56
+      "total": 2,
+      "sourced": 2
     },
     "partyTopics": {
       "total": 90,
@@ -36,15 +36,15 @@
   "partyCount": 15,
   "programCount": 15,
   "briefCount": 112,
-  "argumentCount": 21,
-  "claimCount": 84,
+  "argumentCount": 1,
+  "claimCount": 2,
   "swiperCount": 64,
   "aussagenCount": 5,
   "versprechenCount": 6,
   "electionCount": 8,
   "proContraBalance": 1,
-  "proCount": 42,
-  "contraCount": 42,
+  "proCount": 1,
+  "contraCount": 1,
   "topicCoverage": [
     {
       "topic": "wirtschaft",
@@ -180,177 +180,9 @@
       "id": "cdu-csu/wohnen",
       "field": "source",
       "label": "Union / wohnen: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "afd-energie-kehrtwende/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument afd-energie-kehrtwende contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "afd-energie-kehrtwende/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument afd-energie-kehrtwende contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "afd-staat-steuern/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument afd-staat-steuern contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "afd-staat-steuern/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument afd-staat-steuern contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "linke-umverteilung/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument linke-umverteilung contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "linke-sozialpaket/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument linke-sozialpaket contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "linke-sozialpaket/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument linke-sozialpaket contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "fdp-steuern-buerokratie/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument fdp-steuern-buerokratie contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "fdp-steuern-buerokratie/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument fdp-steuern-buerokratie contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "fdp-energie-markt/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument fdp-energie-markt contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "gruene-klimaschutz-ausbau/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument gruene-klimaschutz-ausbau pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "gruene-klimaschutz-ausbau/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument gruene-klimaschutz-ausbau contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "gruene-sozial-klima/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument gruene-sozial-klima pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "gruene-sozial-klima/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument gruene-sozial-klima contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "gruene-sozial-klima/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument gruene-sozial-klima contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "gruene-fachkraefte-migration/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument gruene-fachkraefte-migration contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "spd-investitionen-zukunft/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument spd-investitionen-zukunft contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "spd-sozialstaat-arbeit/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument spd-sozialstaat-arbeit contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-wirtschaft-wende/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-wirtschaft-wende pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-wirtschaft-wende/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-wirtschaft-wende pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-wirtschaft-wende/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-wirtschaft-wende contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-migration-steuerung/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-migration-steuerung pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-migration-steuerung/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-migration-steuerung pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-sicherheit-verteidigung/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-sicherheit-verteidigung pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-sicherheit-verteidigung/pro/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-sicherheit-verteidigung pro/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "cdu-sicherheit-verteidigung/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument cdu-sicherheit-verteidigung contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "schuldenbremse-investitionen/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument schuldenbremse-investitionen contra/undefined: Quelle verweist nur auf Startseite"
-    },
-    {
-      "type": "argument",
-      "id": "erwerbsmigration-fachkraefte/contra/undefined",
-      "field": "sourceUrl",
-      "label": "Argument erwerbsmigration-fachkraefte contra/undefined: Quelle verweist nur auf Startseite"
     }
   ],
-  "gapCount": 34,
+  "gapCount": 6,
   "correctionsCount": 0,
   "linkedSources": 318,
   "linkedSourcesTotal": 318,
@@ -359,5 +191,5 @@
   "statesWithResult": 16,
   "statesTotal": 16,
   "externalConnections": 0,
-  "status": "Quellenbasiert geprüft: 34 Lücke(n) sichtbar markiert"
+  "status": "Quellenbasiert geprüft: 6 Lücke(n) sichtbar markiert"
 }
