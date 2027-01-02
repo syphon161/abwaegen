@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const OUT_SRC = path.join(ROOT, 'src/data/wahlen.json');
+const OUT_SRC = path.join(ROOT, 'data/wahlen.json');
 const OUT_DATA = path.join(ROOT, 'data/wahlen.json');
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -124,15 +124,15 @@ async function loadOld() {
   }
   // Seed from existing repo data so known official dates are not lost on first run
   try {
-    const elections = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/elections.json'), 'utf8'));
-    const landtags = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/landtagswahlen.json'), 'utf8'));
+    const elections = JSON.parse(await fs.readFile(path.join(ROOT, 'data/elections.json'), 'utf8'));
+    const landtags = JSON.parse(await fs.readFile(path.join(ROOT, 'data/landtagswahlen.json'), 'utf8'));
     const items = [];
     const btw = Array.isArray(elections) ? elections.find((e) => String(e.id||'').includes('btw')) : null;
-    if (btw) items.push({ id: 'bundestagswahl-naechste', type: 'bundestag', name: 'Nächste Bundestagswahl', level: 'Bund', state: null, date: (btw.date && btw.date >= TODAY) ? btw.date : null, status: 'Aus bestehender Datei übernommen (bitte prüfen)', source: btw.source || { label: 'Bundeswahlleiterin', url: 'https://www.bundeswahlleiterin.de/' }, notes: 'Seed aus src/data/elections.json' });
+    if (btw) items.push({ id: 'bundestagswahl-naechste', type: 'bundestag', name: 'Nächste Bundestagswahl', level: 'Bund', state: null, date: (btw.date && btw.date >= TODAY) ? btw.date : null, status: 'Aus bestehender Datei übernommen (bitte prüfen)', source: btw.source || { label: 'Bundeswahlleiterin', url: 'https://www.bundeswahlleiterin.de/' }, notes: 'Seed aus data/elections.json' });
     const keyMap = {'Baden-Württemberg':'baden-wuerttemberg','Bayern':'bayern','Berlin':'berlin','Brandenburg':'brandenburg','Bremen':'bremen','Hamburg':'hamburg','Hessen':'hessen','Mecklenburg-Vorpommern':'mecklenburg-vorpommern','Niedersachsen':'niedersachsen','Nordrhein-Westfalen':'nordrhein-westfalen','Rheinland-Pfalz':'rheinland-pfalz','Saarland':'saarland','Sachsen':'sachsen','Sachsen-Anhalt':'sachsen-anhalt','Schleswig-Holstein':'schleswig-holstein','Thüringen':'thueringen'};
     for (const lt of (Array.isArray(landtags) ? landtags : [])) {
       const key = keyMap[lt.state] || normalize(lt.state).replace(/ /g,'-');
-      items.push({ id: 'landtag-' + key, type: 'landtag', name: 'Landtagswahl ' + lt.state, level: 'Land', state: lt.state, date: lt.date || null, status: lt.date ? 'Aus bestehender Datei übernommen (bitte prüfen)' : 'Termin offen', source: { label: lt.sourceLabel || 'Landeswahlleiter', url: lt.sourceUrl || '' }, notes: 'Seed aus src/data/landtagswahlen.json' });
+      items.push({ id: 'landtag-' + key, type: 'landtag', name: 'Landtagswahl ' + lt.state, level: 'Land', state: lt.state, date: lt.date || null, status: lt.date ? 'Aus bestehender Datei übernommen (bitte prüfen)' : 'Termin offen', source: { label: lt.sourceLabel || 'Landeswahlleiter', url: lt.sourceUrl || '' }, notes: 'Seed aus data/landtagswahlen.json' });
     }
     return { fetchedAt: null, sources: [], items };
   } catch {}
@@ -372,7 +372,7 @@ async function main() {
   const json = JSON.stringify(out, null, 2) + '\n';
   await fs.writeFile(OUT_SRC, json, 'utf8');
   await fs.writeFile(OUT_DATA, json, 'utf8');
-  console.log(`[fetch-wahlen] OK: ${out.items.length} Einträge geschrieben / src/data/wahlen.json + data/wahlen.json`);
+  console.log(`[fetch-wahlen] OK: ${out.items.length} Einträge geschrieben / data/wahlen.json + data/wahlen.json`);
   for (const it of out.items) console.log(` - ${it.date || 'OFFEN'} | ${it.name} | ${it.source?.label || ''}`);
 }
 

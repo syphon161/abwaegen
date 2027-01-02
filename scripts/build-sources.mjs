@@ -1,4 +1,4 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 
 const ROOT = process.cwd();
@@ -6,11 +6,11 @@ const today = new Date().toISOString().slice(0,10);
 const seed = JSON.parse(fs.readFileSync('scripts/source-seed.json','utf8'));
 let denyDomains = new Set(['bild.de','bild.tv','m.bild.de']);
 try {
-  const blacklist = JSON.parse(fs.readFileSync('src/data/source-blacklist.json','utf8'));
+  const blacklist = JSON.parse(fs.readFileSync('data/source-blacklist.json','utf8'));
   for (const d of (blacklist.domains||[])) denyDomains.add(String(d).toLowerCase().replace(/^www\./,''));
 } catch {}
 try {
-  const profiles = JSON.parse(fs.readFileSync('src/data/source-profiles.json','utf8'));
+  const profiles = JSON.parse(fs.readFileSync('data/source-profiles.json','utf8'));
   for (const p of (profiles.sources||profiles||[])) {
     if (p?.status === 'blacklist' || p?.blocked) {
       try { denyDomains.add(new URL(p.url).hostname.toLowerCase().replace(/^www\./,'')); } catch {}
@@ -26,9 +26,9 @@ function isDenied(url) {
 }
 
 const dataFiles = [
-  'src/data/parties.json','src/data/brief.json','src/data/arguments.json','src/data/btw2025.json',
-  'src/data/wahlen.json','src/data/programme.json','data/programme-zusammenfassung.json','src/data/landtagswahlen.json','src/data/elections.json',
-  'src/data/compass.json','src/data/topics.json'
+  'data/parties.json','data/brief.json','data/arguments.json','data/btw2025.json',
+  'data/wahlen.json','data/programme.json','data/programme-zusammenfassung.json','data/landtagswahlen.json','data/elections.json',
+  'data/compass.json','data/topics.json'
 ];
 
 const usedIn = new Map(); // url -> Set(file)
@@ -146,7 +146,7 @@ const out = {
   items: items.sort((a,b)=> (a.type||'').localeCompare(b.type||'') || (a.name||'').localeCompare(b.name||'', 'de'))
 };
 
-fs.writeFileSync('src/data/sources.json', JSON.stringify(out,null,2)+'\n','utf8');
+fs.writeFileSync('data/sources.json', JSON.stringify(out,null,2)+'\n','utf8');
 fs.writeFileSync('data/sources.json', JSON.stringify(out,null,2)+'\n','utf8');
 
 const report = { generatedAt: today, okCount: okItems.length, brokenCount: broken.length, broken: broken.map(b=>({url:b.url,name:b.name,status:b.httpStatus,error:b.error||null})) };

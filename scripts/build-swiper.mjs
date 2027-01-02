@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Builds src/data/swiper.json from data/taten/bundestag-21-abstimmungen.json
+ * Builds data/swiper.json from data/taten/bundestag-21-abstimmungen.json
  * and abgeordnetenwatch poll details (cached).
  *
  * Rules (documented in /methodik):
  * - Only cards with all required fields go to swiper.json.
- * - Incomplete cards go to src/data/swiper-incomplete.json for the Prüfstand.
+ * - Incomplete cards go to data/swiper-incomplete.json for the Prüfstand.
  * - No faction/party names in pre-answer fields (title, whatChanges, pro, contra, source labels).
  * - Pro/Contra must have independent/official source URL + date.
  * - Topic mapping uses 8 Themenfelder; selection aims for even distribution and, where possible,
@@ -18,8 +18,8 @@ import https from 'https';
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'data/taten/bundestag-21-abstimmungen.json');
 const CACHE = path.join(ROOT, 'data/taten/abgeordnetenwatch-polls-cache.json');
-const OUT = path.join(ROOT, 'src/data/swiper.json');
-const OUT_INCOMPLETE = path.join(ROOT, 'src/data/swiper-incomplete.json');
+const OUT = path.join(ROOT, 'data/swiper.json');
+const OUT_INCOMPLETE = path.join(ROOT, 'data/swiper-incomplete.json');
 
 const TOPIC_FIELDS = ['Wirtschaft & Arbeit', 'Klima & Energie', 'Soziales & Gesundheit', 'Europa & Außen', 'Migration & Inneres', 'Sicherheit & Verteidigung', 'Wohnen & Verkehr', 'Bildung & Digitalisierung'];
 

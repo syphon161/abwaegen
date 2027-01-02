@@ -3,7 +3,7 @@
  * Builds day-based brief storage:
  * - data/brief/YYYY-MM-DD.json (per day)
  * - data/brief/index.json
- * - src/data/brief.json (compat flattened list for existing scripts)
+ * - data/brief.json (compat flattened list for existing scripts)
  *
  * Rule: last 90 days full; older days condensed to top message + source link.
  * Top message rule: war, armed conflict and foreign policy, plus broad-impact
@@ -16,11 +16,11 @@ import { fileURLToPath } from 'node:url';
 import { rankEntries, topEntries, berlinToday, dedupeEntries, effectiveCategory, isSelectableEntry, cleanEntryTitle, canonicalUrl, normalizeTitle } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
-const SRC_FLAT = path.join(ROOT, 'src/data/brief.json');
+const SRC_FLAT = path.join(ROOT, 'data/brief.json');
 const DATA_FLAT = path.join(ROOT, 'data/brief.json');
 const DAY_DIR = path.join(ROOT, 'data/brief');
 const INDEX_PATH = path.join(DAY_DIR, 'index.json');
-const COMPAT_SRC = path.join(ROOT, 'src/data/brief.json');
+const COMPAT_SRC = path.join(ROOT, 'data/brief.json');
 const SUMMARY_PATH = path.join(DAY_DIR, 'daily-summaries.json');
 
 function readJson(p){ return JSON.parse(fs.readFileSync(p,'utf8')); }
@@ -160,7 +160,7 @@ function condensedEntry(item){
 }
 
 export function loadFlat(){
-  // prefer src/data/brief.json as source of truth currently
+  // prefer data/brief.json as source of truth currently
   const p = fs.existsSync(SRC_FLAT) ? SRC_FLAT : DATA_FLAT;
   const raw = readJson(p);
   const items = Array.isArray(raw) ? raw : (raw.items || []);
@@ -321,11 +321,11 @@ async function main(){
   // legacy flat copy
   writeJson(path.join(ROOT,'data','brief.json'), compat);
 
-  // Sync src/data/ -> data/ for all shared data files (Fehler brechen den Lauf ab)
+  // Sync data/ -> data/ for all shared data files (Fehler brechen den Lauf ab)
   const syncDataImport = await import('./sync-data.mjs');
   if (syncDataImport.syncData) {
     await syncDataImport.syncData();
-    console.log('[brief-storage] Synced src/data/ -> data/');
+    console.log('[brief-storage] Synced data/ -> data/');
   }
 
   console.log(`[brief-storage] days=${dates.length} latest=${latest} compatItems=${compat.length}`);

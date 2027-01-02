@@ -1,4 +1,4 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 
@@ -55,7 +55,7 @@ const err = (msg) => errors.push(msg);
 const w = (msg) => warn.push(msg);
 
 function checkBrief() {
-  const items = read('src/data/brief.json');
+  const items = read('data/brief.json');
   if (!Array.isArray(items) || items.length === 0) { err('brief.json: expected non-empty array'); return; }
   const ids = new Set();
   items.forEach((b, i) => {
@@ -78,7 +78,7 @@ function checkBrief() {
 }
 
 function checkArguments() {
-  const items = read('src/data/arguments.json');
+  const items = read('data/arguments.json');
   if (!Array.isArray(items) || items.length === 0) { err('arguments.json: expected non-empty array'); return; }
   const ids = new Set();
   items.forEach((a, i) => {
@@ -108,7 +108,7 @@ function checkArguments() {
 }
 
 function checkElections() {
-  const items = read('src/data/elections.json');
+  const items = read('data/elections.json');
   if (!Array.isArray(items) || items.length === 0) { err('elections.json: expected non-empty array'); return; }
   const ids = new Set();
   items.forEach((e, i) => {
@@ -125,7 +125,7 @@ function checkElections() {
 }
 
 function checkParties() {
-  const items = read('src/data/parties.json');
+  const items = read('data/parties.json');
   if (!Array.isArray(items) || items.length === 0) { err('parties.json: expected non-empty array'); return; }
   const ids = new Set();
   const topicKeys = new Set();
@@ -207,7 +207,7 @@ function checkParties() {
 }
 
 function checkTopics() {
-  const items = read('src/data/topics.json');
+  const items = read('data/topics.json');
   if (!Array.isArray(items) || items.length === 0) { err('topics.json: expected non-empty array'); return; }
   const ids = new Set();
   for (const t of items) {
@@ -230,7 +230,7 @@ function checkTopics() {
 }
 
 function checkGlossary() {
-  const items = read('src/data/glossary.json');
+  const items = read('data/glossary.json');
   if (!Array.isArray(items) || items.length === 0) { err('glossary.json: expected non-empty array'); return; }
   const ids = new Set();
   for (const g of items) {
@@ -246,7 +246,7 @@ function checkGlossary() {
 }
 
 function checkWahlen() {
-  const data = read('src/data/wahlen.json');
+  const data = read('data/wahlen.json');
   const items = Array.isArray(data) ? data : data.items;
   if (!Array.isArray(items) || items.length === 0) { err('wahlen.json: expected non-empty items array'); return; }
   if (!Array.isArray(data) && !nonEmpty(data.fetchedAt)) err('wahlen.json: missing fetchedAt');
@@ -278,7 +278,7 @@ checkTopics();
 checkGlossary();
 
 function checkBtw2025() {
-  const data = read('src/data/btw2025.json');
+  const data = read('data/btw2025.json');
   if (!data || typeof data !== 'object') { err('btw2025.json: expected object'); return; }
   const n = data.national;
   if (!n || typeof n !== 'object') { err('btw2025.json: missing national'); return; }
@@ -311,7 +311,7 @@ function checkBtw2025() {
 checkWahlen();
 
 function checkArgumentThemen() {
-  const data = read('src/data/argument-themen.json');
+  const data = read('data/argument-themen.json');
   const topics = Array.isArray(data) ? data : data?.topics;
   if (!Array.isArray(topics) || topics.length === 0) { err('argument-themen.json: expected non-empty topics array'); return; }
   const slugs = new Set();
@@ -347,7 +347,7 @@ function checkArgumentThemen() {
 checkArgumentThemen();
 checkBtw2025();
 
-// Cross-directory sync validation: verify brief.json matches between src/data/ and data/
+// Cross-directory sync validation: verify brief.json matches between data/ and data/
 function checkSync() {
   const srcPath = path.join('src/data', 'brief.json');
   const destPath = path.join('data', 'brief.json');
@@ -366,7 +366,7 @@ function checkSync() {
         const srcHash = crypto.createHash('md5').update(srcContent).digest('hex');
         const destHash = crypto.createHash('md5').update(destContent).digest('hex');
         if (srcHash !== destHash) {
-          err('sync: brief.json mismatch between src/data/ and data/');
+          err('sync: brief.json mismatch between data/ and data/');
         } else {
           console.log('[validate-data] Sync check: brief.json matches (same MD5 hash)');
         }
@@ -382,7 +382,7 @@ function checkSync() {
 }
 
 function checkDawum() {
-  const file = 'src/data/dawum-surveys.json';
+  const file = 'data/dawum-surveys.json';
   const abs = path.join(root, file);
   if (!fs.existsSync(abs)) { w(`${file}: not found, source check skipped`); return; }
   const size = fs.statSync(abs).size;

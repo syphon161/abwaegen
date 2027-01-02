@@ -12,7 +12,7 @@ test('static asset headers include baseline protections', async () => {
 
 test('Astro source and report exist', async () => {
   await readFile('src/pages/index.astro', 'utf8');
-  const r = JSON.parse(await readFile('src/data/neutrality-report.json', 'utf8'));
+  const r = JSON.parse(await readFile('data/neutrality-report.json', 'utf8'));
   assert.equal(r.externalConnections, 0);
   assert.ok(r.partyCount > 0);
   assert.ok(r.briefCount > 0);
@@ -36,7 +36,7 @@ test('key pages have no banned evaluative phrases', async () => {
 
 test('Zweitstimmen bar widths are calculated from actual percentage values', async () => {
   // Read the wahlkreise detail data to verify bar width calculation
-  const detailData = JSON.parse(await readFile('src/data/btw2025-wahlkreise-detail.json', 'utf8'));
+  const detailData = JSON.parse(await readFile('data/btw2025-wahlkreise-detail.json', 'utf8'));
   // Check that different constituencies have different Zweitstimmen percentages
   const allPcts = detailData.flatMap(d => d.zweit?.map(z => z.pct) || []);
   if (allPcts.length > 0) {
@@ -66,7 +66,7 @@ test('Party colors from party-colors.mjs are used in bar calculations', async ()
 
 test('Zweitstimmen bars use normalized party names for color lookup', async () => {
   // Read detail data and verify party names can be looked up in PARTY_COLORS
-  const detailData = JSON.parse(await readFile('src/data/btw2025-wahlkreise-detail.json', 'utf8'));
+  const detailData = JSON.parse(await readFile('data/btw2025-wahlkreise-detail.json', 'utf8'));
   const sampleZweit = detailData[0]?.zweit || [];
   for (const entry of sampleZweit.slice(0, 5)) {
     // The normalized name should be findable in PARTY_COLORS keys

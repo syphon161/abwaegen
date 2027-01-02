@@ -1,4 +1,4 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 
 const today = new Date().toISOString().slice(0, 10);
 let warnings = 0;
@@ -12,8 +12,8 @@ function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
-const landtags = readJson('src/data/landtagswahlen.json');
-const elections = readJson('src/data/elections.json');
+const landtags = readJson('data/landtagswahlen.json');
+const elections = readJson('data/elections.json');
 
 for (const e of elections) {
   if (!e.date || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) continue;

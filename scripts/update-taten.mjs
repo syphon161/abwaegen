@@ -1,10 +1,10 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 import path from 'path';
 
 const ROOT = process.cwd();
 const LEGISLATURE = 161; // Bundestag 2025-2029 (21. WP)
 const OUT = path.join(ROOT, 'data/taten/bundestag-21-abstimmungen.json');
-const OUT_SRC = path.join(ROOT, 'src/data/taten/bundestag-21-abstimmungen.json');
+const OUT_SRC = path.join(ROOT, 'data/taten/bundestag-21-abstimmungen.json');
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 

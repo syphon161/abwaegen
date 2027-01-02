@@ -17,7 +17,7 @@
  * Mapping is ID-based only: Parliament_ID "0" is the Bundestag, the party and
  * institute IDs below come from the API tables. Names are never used for matching.
  *
- * Output: src/data/dawum-surveys.json (authoritative) + data/dawum-surveys.json
+ * Output: data/dawum-surveys.json (authoritative) + data/dawum-surveys.json
  */
 
 import fs from 'node:fs';

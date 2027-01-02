@@ -102,7 +102,7 @@ const PAGE_SIZE = 30;
         </table>
       </div>
     )}
-    <p class="footer-note">Prüfskript: <code>node scripts/build-sources.mjs</code> (prüft Links, sammelt Daten-URLs, schreibt <code>src/data/sources.json</code> und <code>data/source-check-report.json</code>). Quellen aus der Blacklist werden nicht aufgenommen/verlinkt.</p>
+    <p class="footer-note">Prüfskript: <code>node scripts/build-sources.mjs</code> (prüft Links, sammelt Daten-URLs, schreibt <code>data/sources.json</code> und <code>data/source-check-report.json</code>). Quellen aus der Blacklist werden nicht aufgenommen/verlinkt.</p>
   </section>
 
   <script>

@@ -45,9 +45,9 @@ function parseFrontmatter(md){
 const entries = [];
 
 // Brief
-const briefJson = path.join(root, 'src/data/brief.json');
+const briefJson = path.join(root, 'data/brief.json');
 if (fs.existsSync(briefJson)) {
-  const items = readJson('src/data/brief.json');
+  const items = readJson('data/brief.json');
   const list = Array.isArray(items) ? items : (items.items || []);
   for (const item of list) {
     const title = norm(item.title || item.id || '');
@@ -96,7 +96,7 @@ if (fs.existsSync(briefJson)) {
 }
 
 // Parties
-for (const p of readJson('src/data/parties.json')) {
+for (const p of readJson('data/parties.json')) {
   const name = norm(p.name);
   const short = norm(p.short || '');
   const overview = clip(p.overview || '');
@@ -130,7 +130,7 @@ for (const p of readJson('src/data/parties.json')) {
 }
 
 // Arguments (Themen-Datensatz: gleiche 10 Themen für alle Sprachversionen)
-const argumentThemen = readJson('src/data/argument-themen.json');
+const argumentThemen = readJson('data/argument-themen.json');
 for (const topic of (argumentThemen.topics || [])) {
   const title = norm(topic.question || topic.topic);
   const context = clip(topic.lead || '');
@@ -161,7 +161,7 @@ for (const topic of (argumentThemen.topics || [])) {
 }
 
 // Elections
-for (const e of readJson('src/data/elections.json')) {
+for (const e of readJson('data/elections.json')) {
   const name = norm(e.name);
   const notes = clip([e.level, e.date, e.notes].filter(Boolean).join(' · '));
   for (const lang of langs) {

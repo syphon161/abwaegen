@@ -167,7 +167,7 @@ for (const rel of [path.join('data', 'brief.json'), path.join('src', 'data', 'br
     // tatsächlich gebaute Detailseite zeigen: dieselbe ID in der Tagesdatei.
     if (Array.isArray(flat) && rel.endsWith(path.join('src', 'data', 'brief.json'))) {
       const orphan = flat.filter((it) => it?.id && isIsoDate(it.date) && !idsByDate.get(it.date)?.has(it.id));
-      ok('src/data/brief.json: jeder referenzierbare Eintrag liegt in seiner Tagesdatei', orphan.length === 0);
+      ok('data/brief.json: jeder referenzierbare Eintrag liegt in seiner Tagesdatei', orphan.length === 0);
       if (orphan.length) console.log('  verwaiste IDs:', orphan.slice(0, 5).map((it) => `${it.date}/${it.id}`).join(', '));
     }
   } catch (e) {

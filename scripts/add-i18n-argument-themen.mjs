@@ -4,7 +4,7 @@ const langs = ['de', 'en', 'fr', 'tr', 'es', 'it', 'pl', 'pt'];
 
 const emptyObj = () => Object.fromEntries(langs.map(l => [l, l === 'de' ? '' : '']));
 
-const data = JSON.parse(fs.readFileSync('src/data/argument-themen.json', 'utf8'));
+const data = JSON.parse(fs.readFileSync('data/argument-themen.json', 'utf8'));
 
 for (const t of data.topics) {
   t.topic_i18n = emptyObj(); t.topic_i18n.de = t.topic;
@@ -23,5 +23,5 @@ for (const t of data.topics) {
   }
 }
 
-fs.writeFileSync('src/data/argument-themen.json', JSON.stringify(data, null, 2) + '\n');
+fs.writeFileSync('data/argument-themen.json', JSON.stringify(data, null, 2) + '\n');
 console.log(`Updated ${data.topics.length} argument topics with i18n fields.`);

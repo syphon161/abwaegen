@@ -2,7 +2,7 @@ import fs from 'node:fs';
 
 const langs = ['de', 'en', 'fr', 'tr', 'es', 'it', 'pl', 'pt'];
 
-const parties = JSON.parse(fs.readFileSync('src/data/parties.json', 'utf8'));
+const parties = JSON.parse(fs.readFileSync('data/parties.json', 'utf8'));
 
 const emptyObj = () => Object.fromEntries(langs.map(l => [l, l === 'de' ? '' : '']));
 
@@ -44,5 +44,5 @@ for (const party of parties) {
   }
 }
 
-fs.writeFileSync('src/data/parties.json', JSON.stringify(parties, null, 2) + '\n');
+fs.writeFileSync('data/parties.json', JSON.stringify(parties, null, 2) + '\n');
 console.log(`Updated ${parties.length} parties with i18n fields.`);

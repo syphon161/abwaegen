@@ -603,7 +603,7 @@ const total = entries.length;
     font-size: var(--font-size-1); font-family: inherit;
   }
 
-  .glossar-filters { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+  .glossar-filters { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; flex-wrap: wrap; max-width: 100%; }
   .glossar-filter {
     appearance: none; -webkit-appearance: none;
     border: 0; background: transparent;
@@ -617,7 +617,7 @@ const total = entries.length;
   .glossar-filter.is-active { color: var(--color-primary); background: var(--color-primary-soft); font-weight: 800; }
   .glossar-filter:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-  .glossar-az { display: flex; gap: 2px; margin-top: 11px; }
+  .glossar-az { display: flex; gap: 2px; margin-top: 11px; overflow-x: auto; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; }
   .glossar-az-letter {
     position: relative;
     flex: 1 1 0; min-width: 0;

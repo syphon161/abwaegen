@@ -5,7 +5,7 @@ const ROOT = process.cwd();
 const SRC_DATA = path.join(ROOT, 'src/data');
 const DATA_DIR = path.join(ROOT, 'data');
 
-// Files to sync from src/data/ to data/
+// Files to sync from data/ to data/
 // These are the files that exist in both directories and need to be kept in sync
 const SYNC_FILES = [
   'brief.json',
@@ -69,7 +69,7 @@ function reportUnmanagedFiles() {
 }
 
 export async function syncData() {
-  console.log('Syncing src/data/ -> data/\n');
+  console.log('Syncing data/ -> data/\n');
 
   // Erst informieren, welche Dateien nicht verwaltet werden
   reportUnmanagedFiles();
@@ -89,7 +89,7 @@ export async function syncData() {
   console.log('\nSync complete.');
 }
 
-// Validate that src/data/ and data/ have matching files
+// Validate that data/ and data/ have matching files
 export function validateSync() {
   let hasErrors = false;
 
@@ -103,18 +103,18 @@ export function validateSync() {
 
       if (srcContent !== destContent) {
         console.error(`MISMATCH: ${filename}`);
-        console.error(`  src/data/ exists with content, data/ differs`);
+        console.error(`  data/ exists with content, data/ differs`);
         hasErrors = true;
       }
     } else if (!fileExists(srcPath) && fileExists(destPath)) {
       console.error(`MISMATCH: ${filename}`);
-      console.error(`  Datei existiert nur in data/ - Quelle in src/data/ fehlt`);
+      console.error(`  Datei existiert nur in data/ - Quelle in data/ fehlt`);
       hasErrors = true;
     }
   }
 
   if (hasErrors) {
-    console.error('\n❌ Sync validation FAILED: src/data/ and data/ have mismatched files');
+    console.error('\n❌ Sync validation FAILED: data/ and data/ have mismatched files');
     process.exit(1);
   } else {
     console.log('\n✅ Sync validation passed: all files match');

@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const LANDTAGS_PATH = path.join(ROOT, 'src/data/landtagswahlen.json');
-const ELECTIONS_PATH = path.join(ROOT, 'src/data/elections.json');
+const LANDTAGS_PATH = path.join(ROOT, 'data/landtagswahlen.json');
+const ELECTIONS_PATH = path.join(ROOT, 'data/elections.json');
 
 /**
  * Derive elections.json from landtagswahlen.json

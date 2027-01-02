@@ -2,7 +2,7 @@ import fs from 'node:fs';
 
 const langs = ['de', 'en', 'fr', 'tr', 'es', 'it', 'pl', 'pt'];
 
-const profiles = JSON.parse(fs.readFileSync('src/data/source-profiles.json', 'utf8'));
+const profiles = JSON.parse(fs.readFileSync('data/source-profiles.json', 'utf8'));
 
 for (const p of profiles) {
   // type_i18n
@@ -27,5 +27,5 @@ for (const p of profiles) {
   }
 }
 
-fs.writeFileSync('src/data/source-profiles.json', JSON.stringify(profiles, null, 2) + '\n');
+fs.writeFileSync('data/source-profiles.json', JSON.stringify(profiles, null, 2) + '\n');
 console.log(`Updated ${profiles.length} source profiles with i18n fields.`);

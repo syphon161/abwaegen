@@ -1,4 +1,4 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 
 const raw = fs.readFileSync('data/btw25_kerg2.csv', 'utf8').replace(/^\uFEFF/, '');
 const lines = raw.split(/\r?\n/).filter(Boolean);
@@ -107,6 +107,6 @@ const out = [...byNr.values()]
 
 fs.mkdirSync('src/data', {recursive:true});
 fs.writeFileSync('data/btw2025-wahlkreise-detail.json', JSON.stringify(out, null, 2), 'utf8');
-fs.writeFileSync('src/data/btw2025-wahlkreise-detail.json', JSON.stringify(out, null, 2), 'utf8');
+fs.writeFileSync('data/btw2025-wahlkreise-detail.json', JSON.stringify(out, null, 2), 'utf8');
 console.log('ok', out.length, 'no-mandate', out.filter(x=>!x.winnerHasMandate).length);
 console.log(JSON.stringify(out.find(x=>x.nr==='002')));

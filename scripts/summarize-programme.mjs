@@ -7,7 +7,7 @@ import { AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from '../src/lib/brief-co
 const ROOT = process.cwd();
 const PROGRAM_DIR = path.join(ROOT, 'data', 'programme');
 const OUT_FILE = path.join(ROOT, 'data', 'programme-zusammenfassung.json');
-const PARTIES = JSON.parse(await fs.readFile(path.join(ROOT, 'src/data/parties.json'), 'utf8'));
+const PARTIES = JSON.parse(await fs.readFile(path.join(ROOT, 'data/parties.json'), 'utf8'));
 
 const MODEL_NAME = process.env.PROGRAM_SUMMARY_MODEL || AI_MODEL;
 const GENERATED_AT = new Date().toISOString();

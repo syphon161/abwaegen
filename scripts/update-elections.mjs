@@ -1,4 +1,4 @@
-﻿import fs from 'fs';
+import fs from 'fs';
 
 const WAHLRECHT_URL = 'https://www.wahlrecht.de/termine.htm';
 
@@ -51,7 +51,7 @@ async function main() {
   console.log(`Parsed ${rows.length} dated rows from wahlrecht.de`);
 
   // Update elections.json (only entries that clearly match by name keywords/state)
-  const electionsPath = 'src/data/elections.json';
+  const electionsPath = 'data/elections.json';
   const elections = JSON.parse(fs.readFileSync(electionsPath, 'utf8'));
   let electionsChanged = 0;
   for (const e of elections) {
@@ -77,7 +77,7 @@ async function main() {
   if (electionsChanged) fs.writeFileSync(electionsPath, JSON.stringify(elections, null, 2) + '\n', 'utf8');
 
   // Update landtagswahlen.json by state name
-  const landtagsPath = 'src/data/landtagswahlen.json';
+  const landtagsPath = 'data/landtagswahlen.json';
   const landtags = JSON.parse(fs.readFileSync(landtagsPath, 'utf8'));
   let landtagsChanged = 0;
   for (const l of landtags) {

@@ -96,7 +96,7 @@ const fmtDate = (d) => d || '';
         </table>
       </div>
     )}
-    <p class="footer-note">Prüfskript: <code>node scripts/build-sources.mjs</code> (prüft Links, sammelt Daten-URLs, schreibt <code>src/data/sources.json</code> und <code>data/source-check-report.json</code>). Quellen aus der Blacklist werden nicht aufgenommen/verlinkt.</p>
+    <p class="footer-note">Prüfskript: <code>node scripts/build-sources.mjs</code> (prüft Links, sammelt Daten-URLs, schreibt <code>data/sources.json</code> und <code>data/source-check-report.json</code>). Quellen aus der Blacklist werden nicht aufgenommen/verlinkt.</p>
   </section>
 
   <script>
@@ -168,8 +168,9 @@ const fmtDate = (d) => d || '';
   </script>
 
   <style is:global>
-    .source-table-wrap { overflow-x: auto; margin-top: 16px; }
-    .source-table { width: 100%; border-collapse: collapse; font-size: 14px; } /* Tabellenwerte */
+    .source-table-wrap { overflow-x: auto; margin-top: 16px; max-width: 100%; }
+    .source-table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; } /* Tabellenwerte */
+    .source-table td, .source-table th { overflow-wrap: anywhere; word-break: break-word; }
     .source-table thead th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--color-border-strong); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); white-space: nowrap; }
     .source-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
     .source-table tbody tr { transition: background-color 0.1s ease; }

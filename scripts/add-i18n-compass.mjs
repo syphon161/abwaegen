@@ -4,7 +4,7 @@ const langs = ['de', 'en', 'fr', 'tr', 'es', 'it', 'pl', 'pt'];
 
 const emptyObj = () => Object.fromEntries(langs.map(l => [l, l === 'de' ? '' : '']));
 
-const data = JSON.parse(fs.readFileSync('src/data/compass.json', 'utf8'));
+const data = JSON.parse(fs.readFileSync('data/compass.json', 'utf8'));
 
 data.title_i18n = emptyObj(); data.title_i18n.de = data.title;
 data.note_i18n = emptyObj(); data.note_i18n.de = data.note;
@@ -30,5 +30,5 @@ for (const p of data.parties || []) {
   }
 }
 
-fs.writeFileSync('src/data/compass.json', JSON.stringify(data, null, 2) + '\n');
+fs.writeFileSync('data/compass.json', JSON.stringify(data, null, 2) + '\n');
 console.log(`Updated compass with i18n fields: ${data.topics.length} topics, ${data.questions.length} questions, ${data.parties.length} parties.`);

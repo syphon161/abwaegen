@@ -37,7 +37,7 @@ import {
 } from '../src/lib/brief-core.mjs';
 
 const ROOT = process.cwd();
-const OUT_SRC = path.join(ROOT, 'src/data/brief.json');
+const OUT_SRC = path.join(ROOT, 'data/brief.json');
 const OUT_DATA = path.join(ROOT, 'data/brief.json');
 const SUMMARY_FILE = path.join(ROOT, 'data/brief/daily-summaries.json');
 
@@ -621,14 +621,14 @@ async function main() {
   const { execSync } = await import('node:child_process');
   execSync('node scripts/build-brief-storage.mjs', { cwd: ROOT, stdio: 'inherit' });
 
-  // build-brief-storage synchronisiert src/data/ -> data/ für alle geteilten Dateien.
+  // build-brief-storage synchronisiert data/ -> data/ für alle geteilten Dateien.
   console.log('[fetch-brief] Tagesdateien und Index aktualisiert.');
 
   if (feedErrors.length) console.warn(`[fetch-brief] ${feedErrors.length} Quelle(n) fehlgeschlagen: ${feedErrors.map((f) => f.url).join(', ')}`);
   if (noNewItems) {
     console.log(`[fetch-brief] Keine neuen Meldungen; Tagesablage wurde trotzdem für den aktuellen Tag aktualisiert (${merged.length} bestehende Einträge).`);
   } else {
-    console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> src/data/brief.json + data/brief.json`);
+    console.log(`[fetch-brief] Wrote ${merged.length} entries (${autoCount} auto, ${manualCount} manual, ${rejected} rejected) -> data/brief.json + data/brief.json`);
   }
 }
 

@@ -2,17 +2,17 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
 
-const briefData = await readJson('src/data/brief.json');
-const parties = await readJson('src/data/parties.json');
-const elections = await readJson('src/data/elections.json');
-const args = await readJson('src/data/arguments.json');
-const argumentThemen = await readJson('src/data/argument-themen.json');
-const sources = await readJson('src/data/sources.json');
-const programme = await readJson('src/data/programme.json');
-const landtag = await readJson('src/data/landtagswahlen.json');
-const swiper = await readJson('src/data/swiper.json');
-const aussagenData = await readJson('src/data/aussagen.json');
-const versprechenData = await readJson('src/data/versprechen.json');
+const briefData = await readJson('data/brief.json');
+const parties = await readJson('data/parties.json');
+const elections = await readJson('data/elections.json');
+const args = await readJson('data/arguments.json');
+const argumentThemen = await readJson('data/argument-themen.json');
+const sources = await readJson('data/sources.json');
+const programme = await readJson('data/programme.json');
+const landtag = await readJson('data/landtagswahlen.json');
+const swiper = await readJson('data/swiper.json');
+const aussagenData = await readJson('data/aussagen.json');
+const versprechenData = await readJson('data/versprechen.json');
 const changelog = []; // self-maintained changelog removed; GitHub commits are the public history
 
 const brief = Array.isArray(briefData?.items) ? briefData.items : (Array.isArray(briefData) ? briefData : []);
@@ -222,7 +222,7 @@ const report = {
 };
 
 const text = JSON.stringify(report, null, 2) + '\n';
-await writeFile('src/data/neutrality-report.json', text);
+await writeFile('data/neutrality-report.json', text);
 await writeFile('data/neutrality-report.json', text);
 await writeFile('public/neutrality-report.json', text);
 console.log('Report generated from data files.');

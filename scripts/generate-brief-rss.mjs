@@ -23,7 +23,7 @@ function toRfc822(dateStr){
   return d.toUTCString();
 }
 
-const data = readJson('src/data/brief.json');
+const data = readJson('data/brief.json');
 const items = (Array.isArray(data) ? data : (data.items || []))
   .filter(x => x && (x.title || x.id))
   .sort((a,b)=> String(b.date||'').localeCompare(String(a.date||'')));

@@ -174,9 +174,9 @@ async function runBriefPipelineWithAI(env) {
     return { ok: false, skipped: true, reason: 'GITHUB_TOKEN not configured' };
   }
 
-  const existingSrc = await githubGetFile(env, repo, 'src/data/brief.json');
+  const existingSrc = await githubGetFile(env, repo, 'data/brief.json');
   if (!existingSrc.ok) {
-    return { ok: false, stage: 'read:src/data/brief.json', status: existingSrc.status, parseError: !!existingSrc.parseError };
+    return { ok: false, stage: 'read:data/brief.json', status: existingSrc.status, parseError: !!existingSrc.parseError };
   }
   const previous = Array.isArray(existingSrc.content) ? existingSrc.content : [];
   const manual = previous.filter((e) => !e.auto);
@@ -218,8 +218,8 @@ async function runBriefPipelineWithAI(env) {
   const merged = [...auto, ...manual].sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const json = JSON.stringify(merged, null, 2) + '\n';
 
-  const put1 = await githubPutFile(env, repo, 'src/data/brief.json', json, 'chore: update daily brief (AI draft)', existingSrc.sha);
-  if (!put1.ok) return { ok: false, stage: 'src/data/brief.json', ...put1, auto: auto.length, rejected };
+  const put1 = await githubPutFile(env, repo, 'data/brief.json', json, 'chore: update daily brief (AI draft)', existingSrc.sha);
+  if (!put1.ok) return { ok: false, stage: 'data/brief.json', ...put1, auto: auto.length, rejected };
   const dataExisting = await githubGetFile(env, repo, 'data/brief.json');
   if (!dataExisting.ok) {
     return { ok: false, stage: 'read:data/brief.json', status: dataExisting.status, parseError: !!dataExisting.parseError, auto: auto.length, rejected, src: put1.status };

@@ -11,7 +11,7 @@ const MAX_BRIEF_LENGTH_RATIO = 3.5;
 const BIAS_FILE = path.join(ROOT, 'data/bias-woerter.json');
 const PROGRAM_FILE = path.join(ROOT, 'data/programme-zusammenfassung.json');
 const BRIEF_FILES = [
-  path.join(ROOT, 'src/data/brief.json'),
+  path.join(ROOT, 'data/brief.json'),
   path.join(ROOT, 'data/brief.json'),
 ];
 
