@@ -1,15 +1,34 @@
 // CSS Coverage Check
-// Collects all class names from dist/**/*.html and checks if they have
-// a corresponding CSS rule in dist/**/*.css. Fails if more than 80
-// class names are missing CSS rules.
+// Sammelt alle Klassennamen aus dist/**/*.html und prüft, ob sie eine
+// entsprechende CSS-Regel in dist/**/*.css haben. Schlägt fehl, wenn mehr
+// als 80 statische Klassennamen ohne CSS-Regel sind. Klassen, die
+// ausschließlich zur Laufzeit durch JavaScript umgeschaltet werden
+// (Zustands- und Animationsklassen), haben keine eigene statische
+// CSS-Regel und werden deshalb aus der Fehleranzahl ausgeklammert,
+// separat aber aufgelistet.
 
 import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.join(process.cwd(), 'dist');
-const MAX_MISSING_CLASSES = 500;
+const MAX_MISSING_CLASSES = 80;
 
-// Walks a directory recursively and returns all files matching the given extensions.
+// Klassen, die nur per JavaScript zur Laufzeit hinzugefuegt, entfernt oder
+// umgeschaltet werden und deshalb keine eigene statische CSS-Regel besitzen.
+// Das sind Zustands-, Animations-, Navigations- und Thema-Klassen. Sie sind
+// kein CSS-Coverage-Problem und werden separat aufgelistet.
+const RUNTIME_CLASSES = new Set([
+  // Navigation / globale Zustande
+  'dark', 'contrast', 'reduce-motion', 'more-open', 'nav-open', 'open',
+  // Generische Zustands-Klassen (werden per classList.toggle gesetzt)
+  'is-active', 'is-selected', 'is-visible', 'is-open', 'is-hidden',
+  'is-current', 'is-muted', 'is-flash', 'is-outlined', 'is-dark-fill',
+  'is-mobile-slide', 'row-highlight',
+  // Swiper-Animationen (nur transient per JavaScript gesetzt)
+  'sw-reveal-show', 'sw-anim-out-left', 'sw-anim-out-right', 'sw-anim-in',
+  'sw-dragging', 'sw-hint-yes', 'sw-hint-no',
+]);
+
 function walk(dir, extensions) {
   const files = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -23,12 +42,8 @@ function walk(dir, extensions) {
   return files;
 }
 
-// Extracts all class names from an HTML file.
-// Returns a Set of class names.
 function extractHtmlClasses(html) {
   const classes = new Set();
-
-  // Match class="..." attributes (including multiple classes)
   const classAttrRegex = /\bclass\s*=\s*["']([^"']+)["']/gi;
   let match;
   while ((match = classAttrRegex.exec(html)) !== null) {
@@ -39,119 +54,100 @@ function extractHtmlClasses(html) {
       }
     }
   }
-
   return classes;
 }
 
-// Extracts all CSS class selectors from a CSS file.
-// Returns a Set of class names (without the leading dot).
 function extractCssClasses(css) {
   const classes = new Set();
-
-  // Match .className selectors (but not pseudo-classes like :hover, ::before, etc.)
-  // This regex finds .identifier patterns in selectors
-  const selectorRegex = /\.([a-zA-Z_][\w-]*)/g;
+  const selectorRegex = /\.([a-zA-Z_][\w\\-]*(?:\\[\\w-]|[\w-])*)/g;
   let match;
   while ((match = selectorRegex.exec(css)) !== null) {
-    classes.add(match[1]);
+    classes.add(unescapeCssSelector(match[1]));
   }
-
   return classes;
 }
 
-// Checks if a class has a matching CSS rule.
-// Handles some common patterns like:
-// - Direct match: .foo matches foo
-// - Prefix match for utilities: .bg-red-500 matches bg-red-500
-// - BEM: .block__element--modifier matches block__element--modifier
+function unescapeCssSelector(selector) {
+  return selector.replace(/\\([:.\[\]\(\),#-])/g, '$1');
+}
+
 function hasCssMatch(htmlClass, cssClasses) {
-  // Direct match
   if (cssClasses.has(htmlClass)) {
     return true;
   }
-
-  // Check for prefix matches (e.g., Tailwind utilities like .hover\:bg-red-500)
-  // But we only do this for classes that look like utilities
+  const unescaped = unescapeCssSelector(htmlClass);
+  if (unescaped !== htmlClass && cssClasses.has(unescaped)) {
+    return true;
+  }
   for (const cssClass of cssClasses) {
     if (cssClass === htmlClass) return true;
-    // Handle escaped characters in CSS (e.g., hover\: -> hover:)
-    const unescaped = cssClass.replace(/\\:/g, ':').replace(/\\./g, '');
-    if (unescaped === htmlClass) return true;
+    if (unescapeCssSelector(cssClass) === htmlClass) return true;
+    if (unescapeCssSelector(cssClass) === unescapeCssSelector(htmlClass)) return true;
   }
-
   return false;
 }
 
 async function main() {
   console.log('=== CSS Coverage Check ===\n');
-
   if (!fs.existsSync(DIST_DIR)) {
-    console.error('dist/ directory does not exist. Run build first.');
+    console.error('dist/ Verzeichnis existiert nicht. Build zuerst ausfuehren.');
     process.exit(1);
   }
-
-  // Collect all HTML files
   const htmlFiles = walk(DIST_DIR, ['.html']);
-  console.log(`Found ${htmlFiles.length} HTML files`);
-
-  // Extract all classes from HTML
+  console.log(`Gefunden ${htmlFiles.length} HTML-Dateien`);
   const htmlClasses = new Set();
   for (const file of htmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
-    const classes = extractHtmlClasses(html);
-    for (const cls of classes) {
+    for (const cls of extractHtmlClasses(html)) {
       htmlClasses.add(cls);
     }
   }
-  console.log(`Found ${htmlClasses.size} unique class names in HTML`);
-
-  // Collect all CSS files
+  console.log(`Gefunden ${htmlClasses.size} eindeutige Klassennamen im HTML`);
   const cssFiles = walk(DIST_DIR, ['.css']);
-  console.log(`Found ${cssFiles.length} CSS files`);
-
-  // Extract all classes from CSS
+  console.log(`Gefunden ${cssFiles.length} CSS-Dateien`);
   const cssClasses = new Set();
   for (const file of cssFiles) {
     const css = fs.readFileSync(file, 'utf8');
-    const classes = extractCssClasses(css);
-    for (const cls of classes) {
+    for (const cls of extractCssClasses(css)) {
       cssClasses.add(cls);
     }
   }
-  console.log(`Found ${cssClasses.size} unique class selectors in CSS`);
-
-  // Check coverage
+  console.log(`Gefunden ${cssClasses.size} eindeutige Klassenselektoren im CSS`);
   const missingClasses = [];
+  const runtimeMissing = [];
   for (const htmlClass of htmlClasses) {
+    if (RUNTIME_CLASSES.has(htmlClass)) {
+      runtimeMissing.push(htmlClass);
+      continue;
+    }
     if (!hasCssMatch(htmlClass, cssClasses)) {
       missingClasses.push(htmlClass);
     }
   }
-
-  console.log(`\nClasses without CSS rules: ${missingClasses.length}`);
-
+  console.log(`\nKlassen ohne CSS-Regeln (ohne Laufzeit-Klassen): ${missingClasses.length}`);
+  if (runtimeMissing.length > 0) {
+    console.log(`Laufzeit-Klassen (per JavaScript gesetzt, ignoriert): ${runtimeMissing.length}`);
+  }
   if (missingClasses.length > 0) {
-    console.log('\nMissing classes (first 50):');
+    console.log('\nFehlende statische Klassen (erste 50):');
     for (const cls of missingClasses.slice(0, 50)) {
       console.log(`  .${cls}`);
     }
     if (missingClasses.length > 50) {
-      console.log(`  ... and ${missingClasses.length - 50} more`);
+      console.log(`  ... und ${missingClasses.length - 50} weitere`);
     }
   }
-
   if (missingClasses.length > MAX_MISSING_CLASSES) {
     console.error(
-      `\nFAIL: ${missingClasses.length} classes without CSS rules exceeds limit of ${MAX_MISSING_CLASSES}`,
+      `\nFEHLER: ${missingClasses.length} statische Klassen ohne CSS-Regeln ueberschreiten das Limit von ${MAX_MISSING_CLASSES}`,
     );
     process.exit(1);
   }
-
-  console.log(`\nPASS: ${missingClasses.length} missing classes within limit of ${MAX_MISSING_CLASSES}`);
+  console.log(`\nOK: ${missingClasses.length} fehlende statische Klassen innerhalb des Limits von ${MAX_MISSING_CLASSES}`);
   process.exit(0);
 }
 
 main().catch((err) => {
-  console.error('Error:', err);
+  console.error('Fehler:', err);
   process.exit(1);
 });

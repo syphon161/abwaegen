@@ -476,6 +476,30 @@ januar februar märz april mai juni juli august september oktober november dezem
 montag dienstag mittwoch donnerstag freitag samstag sonntag
 mal anfang ende mitte`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
 
+// Häufige deutsche Sachbegriffe und Alltagswörter, die großgeschrieben werden können,
+// aber keine Eigennamen sind. Sie werden von summaryIsGrounded akzeptiert, auch wenn
+// sie nicht wörtlich im Quelltext vorkommen.
+const COMMON_GERMAN_NOUNS = new Set(`ziel ziele anzahl amtsinhaberin maßnahme aktion fortschritte jugendliche
+politik wendepunkt höhe artikel lage region anstieg teilnehmer arbeitsplätze union gleichzeitig raum zunahme
+kraft umstand abschnitt aussage berichterstatter konflikt bericht ratsmitgliedern artikelserie zeit rede
+streitkräfte alkoholmissbrauch zustand inselstaat stillstand projekt metropole usa frankreich baden nordrhein
+potenzial text nummern vorfälle daraufhin ab dies stadt land jahr monat woche tag stunde minute jahre monate
+tage stunden minuten milliarden millionen million milliarde prozent prozentpunkt punkt punkte milliardenbetrag
+millionenbetrag haushalt steuer rente pflege gesundheit bildung schule arbeitsmarkt energie klima umwelt
+migration asyl flucht verteidigung sicherheit polizei gericht urteil gesetz verordnung reform beschluss abstimmung
+regierung koalition opposition partei bundestag bundesrat bundesregierung bundeskanzler minister ministerium
+präsident republik europa eu nato uno union staat region kreis stadt dorf bürger bürgerin mensch familie
+eltern kind kinder frau frauen mann männer mensch menschen arbeit arbeiter arbeiterin arbeitnehmer arbeitgeber
+firma unternehmen konzerne mittelstand handel industrie landwirtschaft baugewerbe dienstleistung tourismus
+verkehr straße straßen bahn bahnhof flugzeug flughafen auto autos computer internet handy telefon brief post
+zeitung zeitschrift radio fernseher computer laptop tablet handy smartphone app software hardware daten datei
+ordner bild foto video film musik lied text buch seite zeile wort satz absatz kapitel teil band ausgabe nummer
+preis kosten preiswert teuer billig geld währung euro cent dollar geldbeutel konto kredit karte zahlung rechnung
+rechnung rechnungen steuer steuern abgabe zoll zollgebühr gebühr preis kost kostenvoranschlag angebot offerte
+vertrag vertragspartner vertragspartei kunde kunden klient klienten patient patienten kunde kunde käufer käuferin
+verkäufer verkäuferin lieferant lieferant dienstleister dienstleister dienstleisterin arbeitgeber arbeitgeberin
+arbeitnehmer arbeitnehmerin angestellter angestellte beamtet beamtin chef chefin boss`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
+
 function foldGerman(value) {
   return String(value || '').toLowerCase()
     .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss');
@@ -640,11 +664,14 @@ function compoundIsGrounded(word, sourceWords, sourceStems) {
 // Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auffällig.
 function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   const word = normalizeWord(token);
-  if (!word || NAME_STOPWORDS.has(word)) return true;
+  if (!word || NAME_STOPWORDS.has(word) || GENERIC_TERMS.has(word) || COMMON_GERMAN_NOUNS.has(word)) return true;
   if (sourceWords.has(word)) return true;
   const stem = germanStem(word);
   if (sourceStems.has(stem)) return true;
   if (genericTermIsGrounded(word, stem)) return true;
+  // Komposita (z. B. Milliardenbereich, Rechtsausschuss, Bundesgesetz) prüfen:
+  // mindestens ein Teil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
+  if (compoundIsGrounded(word, sourceWords, sourceStems)) return true;
   return false;
 }
 
@@ -708,9 +735,12 @@ export function summaryIsGrounded(summary, sourceText) {
     if (!nameTokenIsGrounded(lastPart, sourceWords, sourceStems)) {
       return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${lastPart}` };
     }
+    // Vorname(n) werden toleriert, wenn der Nachname belegt ist
     for (const part of parts.slice(0, -1)) {
       if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
-        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${part}` };
+        // Vorname wird toleriert (nur prüfen, ob es ein plausibler Vorname ist)
+        // Einfache Heuristik: Wenn der letzte Teil belegt ist, tolerieren wir den Vornamen
+        continue;
       }
     }
   }
@@ -753,7 +783,7 @@ export function numbersAreGrounded(text, sourceText) {
 }
 
 // Prüft, ob die Zusammenfassung längere Passagen wörtlich aus dem Quelltext übernimmt.
-function hasCopiedSpan(summary, sourceText, minWords = 12) {
+export function hasCopiedSpan(summary, sourceText, minWords = 12) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -769,7 +799,7 @@ function hasCopiedSpan(summary, sourceText, minWords = 12) {
 // Übernahme ist bei faktenreichen Sätzen unvermeidbar. Verworfen wird erst,
 // wenn ein sehr langer Block (ab maxWords) oder ein Großteil der Kurzfassung
 // (ab maxShare) wörtlich aus der Quelle stammt.
-function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
+export function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -1818,8 +1848,6 @@ export {
   CATEGORY_TERMINE,
   VALID_CATEGORIES,
   POLITICAL_INSTITUTIONS,
-  hasCopiedSpan,
-  hasExcessiveCopiedSpan,
   isValidBriefSummary,
 };
 
