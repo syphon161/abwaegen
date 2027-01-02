@@ -1,15 +1,15 @@
-﻿---
+---
 import Base from "../layouts/Base.astro";
-import elections from "../data/elections.json";
-import btw from "../data/btw2025.json";
-import wahlkreise from "../data/btw2025-wahlkreise.json";
-import wkMap from "../data/wahlkreise-map.json";
-import wkDetails from "../data/btw2025-wahlkreise-detail.json";
+import elections from "../../../data/elections.json";
+import btw from "../../../data/btw2025.json";
+import wahlkreise from "../../../data/btw2025-wahlkreise.json";
+import wkMap from "../../../data/wahlkreise-map.json";
+import wkDetails from "../../../data/btw2025-wahlkreise-detail.json";
 import ConstituencyMap from "../components/ConstituencyMap.astro";
-import landtagswahlen from "../data/landtagswahlen.json";
+import landtagswahlen from "../../../data/landtagswahlen.json";
 import { landtagSlug, nextLandtagEntries } from "../lib/landtag-pages.mjs";
 import { berlinToday } from "../lib/brief-core.mjs";
-import deMap from "../data/germany-map.json";
+import deMap from "../../../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
 import { PARTY_COLORS, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR, partyColor } from "../lib/party-colors.mjs";
 

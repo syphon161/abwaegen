@@ -25,7 +25,7 @@ jobs:
       - name: Generate brief draft
         env:
           BRIEF_FORCE: "1"
-          BRIEF_DRAFT_OUT: src/data/brief.draft.json
+          BRIEF_DRAFT_OUT: data/brief.draft.json
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
@@ -34,4 +34,4 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: brief-draft
-          path: src/data/brief.draft.json
+          path: data/brief.draft.json

@@ -60,9 +60,6 @@ jobs:
       - name: Update AGENTS.md date
         run: node scripts/update-agents-date.mjs
 
-      - name: Validate src/data/ vs data/ sync
-        run: node scripts/validate-sync.mjs
-
       - name: Validate data before commit (structural)
         env:
           SKIP_SOURCE_CHECK: "1"
@@ -78,10 +75,8 @@ jobs:
             --branch "${GITHUB_REF_NAME:-main}" \
             --refresh-agents-date \
             --output "$GITHUB_OUTPUT" \
-            -- data/brief src/data/brief.json data/brief.json \
-               src/data/elections.json src/data/landtagswahlen.json \
-               src/data/wahlen.json data/wahlen.json \
-               src/data/dawum-surveys.json data/dawum-surveys.json AGENTS.md
+            -- data/brief data/brief.json data/elections.json data/landtagswahlen.json \
+               data/wahlen.json data/dawum-surveys.json AGENTS.md
 
       - name: Trigger Cloudflare Pages deploy hook (optional)
         if: steps.commit.outputs.changed == 'true' && env.CF_PAGES_DEPLOY_HOOK != ''

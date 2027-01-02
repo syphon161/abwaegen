@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import data from "../data/sources.json";
+import data from "../../../data/sources.json";
 import { getDomain } from "../lib/get-domain.mjs";
 const items = (data.items || []).filter((x) => x && x.url);
 const okItems = items.filter((x) => x.ok);
