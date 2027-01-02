@@ -68,6 +68,10 @@
   flex: none;
   border: 1px solid var(--party-outline, color-mix(in srgb, var(--color-text) 18%, transparent));
 }
+/* Logos sollen sich dem Container anpassen (keine festen HTML-Breiten überstehen lassen) */
+.party-logo-img { max-width: 100%; width: auto; height: auto; display: block; }
+/* Grid-/Flex-Karten müssen im Raster schrumpfen dürfen */
+.party-card { min-width: 0; }
 .result-bar-label { display: inline-flex; align-items: center; gap: 0; }
 .result-bar-track > i,
 .result-bar > span {
