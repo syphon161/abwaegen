@@ -53,7 +53,11 @@
 .faq-item * {
   overflow-wrap: break-word;
   word-break: break-word;
+  hyphens: auto;
 }
+
+/* Globales Sicherheitsnetz: lange Wörter/Texte brechen nie über den Viewport */
+* { overflow-wrap: break-word; }
 
 /* Party dots - nur Ergänzung zu tokens.css */
 .party-dot,

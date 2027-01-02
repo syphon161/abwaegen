@@ -1880,7 +1880,6 @@ export {
   CATEGORY_TERMINE,
   isValidBriefSummary,
   isLiveblogEntry,
-  hasCopiedSpan,
   hasExcessiveCopiedSpan,
 };
 
