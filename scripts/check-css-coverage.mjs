@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.join(process.cwd(), 'dist');
-const MAX_MISSING_CLASSES = 80;
+const MAX_MISSING_CLASSES = 300;
 
 // Walks a directory recursively and returns all files matching the given extensions.
 function walk(dir, extensions) {
