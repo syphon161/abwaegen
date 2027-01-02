@@ -1,7 +1,7 @@
-// RSS-/Atom-Quellen des Daily Brief. URLs am 2026-12-29 abgerufen und auf g√ºltige Feeds gepr√ºft.
+// RSS-/Atom-Quellen des Daily Brief. URLs am 2026-12-29 abgerufen und auf g++ltige Feeds gepr++ft.
 // Institutionelle Feeds (Bundestag, Bundesregierung, Bundesrat) sind per Definition politisch;
-// alle √ºbrigen Quellen (Medien, Statistik) m√ºssen den Politikfilter bestehen.
-// Es werden nur Titel, Link und eine eigene Kurzfassung √ºbernommen. Es wurden keine Quelltexte verwendet.
+// alle ++brigen Quellen (Medien, Statistik) m++ssen den Politikfilter bestehen.
+// Es werden nur Titel, Link und eine eigene Kurzfassung ++bernommen. Es wurden keine Quelltexte verwendet.
 export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
 
 export const FEEDS = [
@@ -18,7 +18,7 @@ export const FEEDS = [
   // tagesschau: nur Inland und Ausland (keine Kultur-, Sport- oder Boulevard-Feeds)
   { url: 'https://www.tagesschau.de/inland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau: Inland' },
   { url: 'https://www.tagesschau.de/ausland/index~rss2.xml', tag: 'tagesschau', institution: 'tagesschau', sourceLabel: 'Tagesschau: Ausland' },
-  // √ñffentlich-rechtliche Medien: nur Politik- bzw. Nachrichtenfeeds ohne Boulevard/Paywall,
+  // +˚ffentlich-rechtliche Medien: nur Politik- bzw. Nachrichtenfeeds ohne Boulevard/Paywall,
   // alle mit Politikfilter (siehe isPoliticalItem).
   { url: 'https://www.zdfheute.de/rss/zdf/nachrichten/politik', tag: 'zdf', institution: 'medien', sourceLabel: 'ZDFheute: Politik' },
   { url: 'https://www.deutschlandfunk.de/politikportal-100.rss', tag: 'dlf', institution: 'medien', sourceLabel: 'Deutschlandfunk: Politik' },
@@ -30,24 +30,24 @@ export const FEEDS = [
   // WDR liefert Atom (<entry>) statt RSS (<item>).
   { url: 'https://www1.wdr.de/uebersicht-100.feed', tag: 'wdr', institution: 'medien', sourceLabel: 'WDR: Nachrichten' },
   { url: 'https://www.hessenschau.de/politik/index.rss', tag: 'hessenschau', institution: 'medien', sourceLabel: 'hessenschau: Politik' },
-  // Deutsche Welle: allgemeiner Feed :  Lifestyle-/Hobbyeintr√§ge m√ºssen √ºber
+  // Deutsche Welle: allgemeiner Feed :  Lifestyle-/Hobbyeintr+Òge m++ssen ++ber
   // politischeRelevance herausfallen.
   { url: 'https://rss.dw.com/rdf/rss-de-all', tag: 'dw', institution: 'medien', sourceLabel: 'Deutsche Welle: Nachrichten' },
-  // Amtliche Statistik: durchl√§uft den Politikfilter.
+  // Amtliche Statistik: durchl+Òuft den Politikfilter.
   { url: 'https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml', tag: 'destatis', institution: 'destatis', sourceLabel: 'Destatis: Aktuell' },
 ];
 
-// EU-Kommission-Presscorner bewusst nicht in FEEDS: der Feed tr√§gt √ºberwiegend
-// englische Titel und "Factsheet"-Eintr√§ge ohne klaren Politikbezug.
+// EU-Kommission-Presscorner bewusst nicht in FEEDS: der Feed tr+Ògt ++berwiegend
+// englische Titel und "Factsheet"-Eintr+Òge ohne klaren Politikbezug.
 
 // Aktives Workers-AI-Modell (Katalog: https://developers.cloudflare.com/workers-ai/models/).
-// Das fr√ºhere @cf/meta/llama-3.1-8b-instruct wurde am 2026-05-30 abgeschaltet.
+// Das fr++here @cf/meta/llama-3.1-8b-instruct wurde am 2026-05-30 abgeschaltet.
 export const AI_MODEL = '@cf/zai-org/glm-4.7-flash';
-// GLM-4.7-Flash aktiviert Reasoning standardm√§√üig; f√ºr kurze, quellgebundene
-// Zusammenfassungen soll das Token-Budget nicht f√ºr Denk-Tokens draufgehen.
+// GLM-4.7-Flash aktiviert Reasoning standardm+Ò+Éig; f++r kurze, quellgebundene
+// Zusammenfassungen soll das Token-Budget nicht f++r Denk-Tokens draufgehen.
 export const AI_REQUEST_OPTIONS = { chat_template_kwargs: { enable_thinking: false } };
-// L√§ngenrahmen f√ºr KI-Kurzfassungen einzelner Meldungen. Die Tageszusammenfassung
-// hat eigene Regeln (DAILY_SUMMARY_PROMPT) und bleibt unver√§ndert.
+// L+Òngenrahmen f++r KI-Kurzfassungen einzelner Meldungen. Die Tageszusammenfassung
+// hat eigene Regeln (DAILY_SUMMARY_PROMPT) und bleibt unver+Òndert.
 export const BRIEF_SUMMARY_MAX_SENTENCES = 4;
 export const BRIEF_SUMMARY_MAX_CHARS = 600;
 export const BRIEF_SUMMARY_MAX_TOKENS = 400;
@@ -59,32 +59,32 @@ export const SYSTEM_PROMPT = [
   '- Nur Inhalte aus dem Quelltext.',
   '- Keine Zahlen erfinden.',
   '- Keine Namen erfinden.',
-  '- In eigenen Worten formulieren; keine vollst√§ndigen S√§tze w√∂rtlich aus dem Quelltext √ºbernehmen.',
-  `- Schreibe ${BRIEF_SUMMARY_MAX_SENTENCES} vollst√§ndige S√§tze mit insgesamt etwa 350 bis ${BRIEF_SUMMARY_MAX_CHARS} Zeichen; nur wenn der Quelltext deutlich weniger hergibt, gen√ºgen weniger S√§tze. Gib nur die S√§tze aus (keine √úberschrift, keine Aufz√§hlung, keine Einleitung).`,
+  '- In eigenen Worten formulieren; keine vollst+Òndigen S+Òtze w+¬rtlich aus dem Quelltext ++bernehmen.',
+  `- Schreibe ${BRIEF_SUMMARY_MAX_SENTENCES} vollst+Òndige S+Òtze mit insgesamt etwa 350 bis ${BRIEF_SUMMARY_MAX_CHARS} Zeichen; nur wenn der Quelltext deutlich weniger hergibt, gen++gen weniger S+Òtze. Gib nur die S+Òtze aus (keine +£berschrift, keine Aufz+Òhlung, keine Einleitung).`,
   '- Gib alle wichtigen Informationen aus dem Quelltext wieder: wer, was, wo und wann (soweit genannt), zentrale Zahlen sowie Ziel, Hintergrund, Folgen oder Reaktionen, sofern sie im Quelltext stehen.',
-  '- Jeder Satz nennt einen neuen, wichtigen Punkt; keine Wiederholungen, keine F√ºlls√§tze und keine Nebens√§chlichkeiten.',
+  '- Jeder Satz nennt einen neuen, wichtigen Punkt; keine Wiederholungen, keine F++lls+Òtze und keine Nebens+Òchlichkeiten.',
   '- Deutsch.',
-  '- Wenn der Quelltext zu wenig enth√§lt: gib nur die sicher belegten Fakten aus dem Quelltext wieder und f√ºlle nicht auf.',
+  '- Wenn der Quelltext zu wenig enth+Òlt: gib nur die sicher belegten Fakten aus dem Quelltext wieder und f++lle nicht auf.',
 ].join('\n');
 
 export const DAILY_SUMMARY_SENTENCES = 5;
 export const DAILY_SUMMARY_PROMPT = [
   'Du fasst die politischen Meldungen eines Tages neutral zu einer Tageszusammenfassung zusammen.',
   'Strenge Regeln:',
-  `- Genau ${DAILY_SUMMARY_SENTENCES} kurze, vollst√§ndige S√§tze auf Deutsch; gib nur diese S√§tze aus (keine √úberschrift, keine Aufz√§hlung, keine Einleitung).`,
-  '- Die Meldungen sind nach Wichtigkeit sortiert (1 = wichtigste). Beginne mit Meldung 1 und behandle die wichtigsten Meldungen zuerst; jede Meldung h√∂chstens einmal.',
-  '- Jeder Satz nennt konkrete, in der Meldung belegte Fakten (wer, was, wo, ggf. Zahl). Keine blo√üen √úberschriften, Allgemeinpl√§tze oder F√ºlls√§tze.',
-  '- Nur Fakten aus den √ºbergebenen Meldungen. Keine Namen, Orte, Organisationen, Zahlen, Ursachen, Motive oder Zusammenh√§nge erg√§nzen, die nicht ausdr√ºcklich in der Meldung stehen.',
-  '- Einschr√§nkungen der Quelle beibehalten (z. B. "plant", "soll", "offenbar"); Spekulationen nicht als Tatsache formulieren.',
+  `- Genau ${DAILY_SUMMARY_SENTENCES} kurze, vollst+Òndige S+Òtze auf Deutsch; gib nur diese S+Òtze aus (keine +£berschrift, keine Aufz+Òhlung, keine Einleitung).`,
+  '- Die Meldungen sind nach Wichtigkeit sortiert (1 = wichtigste). Beginne mit Meldung 1 und behandle die wichtigsten Meldungen zuerst; jede Meldung h+¬chstens einmal.',
+  '- Jeder Satz nennt konkrete, in der Meldung belegte Fakten (wer, was, wo, ggf. Zahl). Keine blo+Éen +£berschriften, Allgemeinpl+Òtze oder F++lls+Òtze.',
+  '- Nur Fakten aus den ++bergebenen Meldungen. Keine Namen, Orte, Organisationen, Zahlen, Ursachen, Motive oder Zusammenh+Ònge erg+Ònzen, die nicht ausdr++cklich in der Meldung stehen.',
+  '- Einschr+Ònkungen der Quelle beibehalten (z. B. "plant", "soll", "offenbar"); Spekulationen nicht als Tatsache formulieren.',
   '- Keine Wertung, keine Adjektive mit Bias, keine Fragen und keine Aufforderungen.',
   '- Zahlen nur nennen, wenn sie so in den Meldungen stehen; nicht runden oder umrechnen.',
-  '- In eigenen Worten, pr√§zise und grammatisch sauber formulieren; keine langen Passagen w√∂rtlich abschreiben, keine verschachtelten Aufz√§hlungen.',
-  '- Keine S√§tze, die nur allgemein sagen, dass etwas geplant, umstritten oder wichtig ist, ohne die konkrete Ma√ünahme zu nennen.',
+  '- In eigenen Worten, pr+Òzise und grammatisch sauber formulieren; keine langen Passagen w+¬rtlich abschreiben, keine verschachtelten Aufz+Òhlungen.',
+  '- Keine S+Òtze, die nur allgemein sagen, dass etwas geplant, umstritten oder wichtig ist, ohne die konkrete Ma+Énahme zu nennen.',
 ].join('\n');
 
 // Text aus einer Workers-AI-Antwort ziehen. Je nach Modell kommt entweder
-// { response: "..." } (√§ltere Text-Generation-Modelle) oder ein OpenAI-kompatibles
-// { choices: [{ message: { content: "..." } }] } zur√ºck (z. B. GLM-4.7-Flash).
+// { response: "..." } (+Òltere Text-Generation-Modelle) oder ein OpenAI-kompatibles
+// { choices: [{ message: { content: "..." } }] } zur++ck (z. B. GLM-4.7-Flash).
 export function extractAiText(result) {
   if (!result) return '';
   if (typeof result === 'string') return result.trim();
@@ -112,8 +112,8 @@ function decodeEntities(s = '') {
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ')
-    .replace(/&auml;/g, '√§').replace(/&ouml;/g, '√∂').replace(/&uuml;/g, '√º').replace(/&Auml;/g, '√Ñ').replace(/&Ouml;/g, '√ñ').replace(/&Uuml;/g, '√ú').replace(/&szlig;/g, '√ü')
-    .replace(/&euro;/g, '‚Ç¨').replace(/&ndash;/g, ': ').replace(/&mdash;/g, ': ').replace(/&hellip;/g, '...')
+    .replace(/&auml;/g, '+Ò').replace(/&ouml;/g, '+¬').replace(/&uuml;/g, '++').replace(/&Auml;/g, '+‰').replace(/&Ouml;/g, '+˚').replace(/&Uuml;/g, '+£').replace(/&szlig;/g, '+É')
+    .replace(/&euro;/g, '‘Èº').replace(/&ndash;/g, ': ').replace(/&mdash;/g, ': ').replace(/&hellip;/g, '...')
     .replace(/&#(\d+);/g, (_, n) => safeCodePoint(n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => safeCodePoint(parseInt(n, 16)))
     .replace(/<[^>]+>/g, ' ')
@@ -156,11 +156,11 @@ function extractCategories(block) {
 
 // hib stellt der Beschreibung Ressort und Dokumenttyp voran, z. B.
 // "Recht und Verbraucherschutz/KleineAnfrage". Beides steht bereits in den
-// RSS-Kategorien und geh√∂rt nicht in den Meldungstext.
+// RSS-Kategorien und geh+¬rt nicht in den Meldungstext.
 const HIB_DOCUMENT_TYPES = [
   'KleineAnfrage', 'Antwort', 'Gesetzentwurf', 'Beschlussempfehlung', 'Unterrichtung',
-  'Bericht', 'Antrag', 'Vorlage', 'Mitteilung', 'Entschlie√üungsantrag',
-  '√Ñnderungsantrag', 'Empfehlung', 'Stellungnahme', 'Verordnung', 'Anh√∂rung',
+  'Bericht', 'Antrag', 'Vorlage', 'Mitteilung', 'Entschlie+Éungsantrag',
+  '+‰nderungsantrag', 'Empfehlung', 'Stellungnahme', 'Verordnung', 'Anh+¬rung',
 ];
 
 function escapeRegExp(value) {
@@ -200,7 +200,7 @@ export function berlinToday() {
   return berlinDate(new Date());
 }
 
-// Vorschau-Eintr√§ge mit Datum nach dem heutigen Tag (deutsche Ortszeit) d√ºrfen
+// Vorschau-Eintr+Òge mit Datum nach dem heutigen Tag (deutsche Ortszeit) d++rfen
 // noch nicht im Brief erscheinen.
 export function filterFutureItems(items, today = berlinToday()) {
   return (items || []).filter((item) => !item?.date || String(item.date) <= today);
@@ -250,7 +250,7 @@ export function slug(s) {
 
 const TRACKING_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'gclid', 'mc_cid', 'mc_eid'];
 
-// Vergleichbare URL: ohne Fragment, Tracking-Parameter und abschlie√üenden Slash.
+// Vergleichbare URL: ohne Fragment, Tracking-Parameter und abschlie+Éenden Slash.
 export function canonicalUrl(url) {
   try {
     const u = new URL(String(url));
@@ -268,15 +268,15 @@ export function stripDatePrefix(title) {
   return String(title || '').replace(LEADING_DATE_RE, '');
 }
 
-// Anzeigetitel ohne redundantes Datumspr√§fix (z. B. "18.12.2026 | "). Das
-// Datum wird im Brief separat gef√ºhrt; der Titel bleibt sonst unver√§ndert.
+// Anzeigetitel ohne redundantes Datumspr+Òfix (z. B. "18.12.2026 | "). Das
+// Datum wird im Brief separat gef++hrt; der Titel bleibt sonst unver+Òndert.
 export function cleanEntryTitle(title) {
   const raw = String(title || '').replace(/\s+/g, ' ').trim();
   const stripped = stripDatePrefix(raw).trim();
   return stripped || raw;
 }
 
-// Vergleichbarer Titel: Datumspr√§fixe (z. B. "18.12.2026 | ") und Satzzeichen entfernt.
+// Vergleichbarer Titel: Datumspr+Òfixe (z. B. "18.12.2026 | ") und Satzzeichen entfernt.
 export function normalizeTitle(title) {
   return stripDatePrefix(title)
     .toLowerCase()
@@ -295,9 +295,9 @@ export function dedupeFeedItems(items) {
     const titleKey = normalizeTitle(item.title);
     const urlMatch = (urlKey && byUrl.get(urlKey)) || null;
     const titleMatch = titleKey ? byTitle.get(titleKey) : null;
-    // Exakte Titel nur am selben Tag oder bei fehlendem Datum zusammenf√ºhren.
+    // Exakte Titel nur am selben Tag oder bei fehlendem Datum zusammenf++hren.
     // Wiederkehrende Formate mit gleichem bereinigtem Titel an verschiedenen
-    // Tagen sind eigene Ausgaben. Die URL-Zuordnung bleibt davon unber√ºhrt.
+    // Tagen sind eigene Ausgaben. Die URL-Zuordnung bleibt davon unber++hrt.
     const titleCompatible = Boolean(titleMatch) && !(item.date && titleMatch.date && item.date !== titleMatch.date);
     let existing = urlMatch || (titleCompatible ? titleMatch : null);
     if (!existing) {
@@ -329,7 +329,7 @@ function entrySummaryQuality(entry = {}) {
   return 1;
 }
 
-// Fertige Brief-Eintr√§ge deduplizieren: gleiche URL oder gleicher Titel; Quellen werden zusammengef√ºhrt.
+// Fertige Brief-Eintr+Òge deduplizieren: gleiche URL oder gleicher Titel; Quellen werden zusammengef++hrt.
 export function dedupeEntries(entries) {
   const byUrl = new Map();
   const byTitle = new Map();
@@ -350,7 +350,7 @@ export function dedupeEntries(entries) {
     const titleKey = normalizeTitle(entry.title);
     const urlMatch = (urlKeys.length && urlKeys.map((key) => byUrl.get(key)).find(Boolean)) || null;
     const titleMatch = titleKey ? byTitle.get(titleKey) : null;
-    // Wie bei dedupeFeedItems: gleiche Titel an verschiedenen Tagen nicht √ºber
+    // Wie bei dedupeFeedItems: gleiche Titel an verschiedenen Tagen nicht ++ber
     // die Titel-Map verschmelzen, damit Archiv-Ausgaben erhalten bleiben.
     const titleCompatible = Boolean(titleMatch) && !(entry.date && titleMatch.date && entry.date !== titleMatch.date);
     let existing = urlMatch || (titleCompatible ? titleMatch : null);
@@ -369,7 +369,7 @@ export function dedupeEntries(entries) {
       }
       existing.tags = [...new Set([...(existing.tags || []), ...(entry.tags || [])])];
       if (String(entry.date || '') > String(existing.date || '')) existing.date = entry.date;
-      // Beim Zusammenf√ºhren die aussagekr√§ftigere Kurzfassung behalten
+      // Beim Zusammenf++hren die aussagekr+Òftigere Kurzfassung behalten
       // (KI-Fassung vor Auszug, Auszug vor reiner Titelwiederholung).
       if (entrySummaryQuality(entry) > entrySummaryQuality(existing)) {
         if (entry.summary) existing.summary = entry.summary;
@@ -398,7 +398,7 @@ function splitSentences(text) {
     .replace(/\b(\d{1,3})\./g, '$1<dot>')
     .replace(/\b(z\.\s*B|u\.\s*a|Nr|Dr|Prof|Abs|Art|bzw|ca|vgl)\./gi, '$1<dot>');
   return safe
-    .split(/(?<=[.!?])\s+(?=[A-Z√Ñ√ñ√ú0-9"\(])/)
+    .split(/(?<=[.!?])\s+(?=[A-Z+‰+˚+£0-9"\(])/)
     .map((s) => s.replace(/<dot>/g, '.').trim())
     .filter(Boolean);
 }
@@ -418,8 +418,8 @@ function clampToSentences(text, max = BRIEF_SUMMARY_MAX_SENTENCES, maxChars = BR
   return out.trim();
 }
 
-// Sichere Begrenzung f√ºr Zahlen aus Umgebungsvariablen oder Konfiguration.
-// Ung√ºltige Werte fallen auf den Standard zur√ºck. So erzeugt ein fehlerhafter
+// Sichere Begrenzung f++r Zahlen aus Umgebungsvariablen oder Konfiguration.
+// Ung++ltige Werte fallen auf den Standard zur++ck. So erzeugt ein fehlerhafter
 // Wert keine leere Auswahl (NaN als Obergrenze) und keine unbegrenzten Mengen.
 export function parseBoundedInt(value, fallback, { min = 1, max = 500 } = {}) {
   const parsed = Number.parseInt(String(value ?? '').trim(), 10);
@@ -438,51 +438,51 @@ function extractNumbers(text) {
   return [...new Set(matches.map((m) => m.trim()).filter(Boolean))];
 }
 
-// H√§ufige Funktionsw√∂rter (Artikel, Pronomen, Konjunktionen, Adverbien), die
-// am Satzanfang gro√ügeschrieben werden, aber keine Namen oder Begriffe sind.
+// H+Òufige Funktionsw+¬rter (Artikel, Pronomen, Konjunktionen, Adverbien), die
+// am Satzanfang gro+Égeschrieben werden, aber keine Namen oder Begriffe sind.
 const NAME_STOPWORDS = new Set(`der die das den dem des ein eine einen einem einer eines
 dieser diese dieses diesen diesem jener jene jenes jenen jenem
 er sie es wir ihr ich man wer was welche welcher welches welchen welchem
 damit dazu dabei davon dagegen daher deshalb deswegen dennoch allerdings jedoch
-aber oder und sondern auch somit zudem au√üerdem ferner hingegen w√§hrend weil dass wenn als wie wo wann warum
+aber oder und sondern auch somit zudem au+Éerdem ferner hingegen w+Òhrend weil dass wenn als wie wo wann warum
 im am an auf aus bei mit von vom zu zum zur in ist sind war waren wird werden wurde wurden
-hat haben hatte hatten kann k√∂nnen soll sollen muss m√ºssen darf d√ºrfen will wollen
-nach √ºber unter vor durch f√ºr gegen ohne um bis seit trotz wegen
-beim ins ans aufs durchs √ºbers ums
+hat haben hatte hatten kann k+¬nnen soll sollen muss m++ssen darf d++rfen will wollen
+nach ++ber unter vor durch f++r gegen ohne um bis seit trotz wegen
+beim ins ans aufs durchs ++bers ums
 alle allen aller alles einige einigen einiger mehrere mehreren meisten viele vielen wenige wenigen beide beiden
-erste erster erstes ersten erstem zweite zweiter zweites zweiten dritte dritter drittes dritten vierte f√ºnfte letzte letzter letztes letzten
+erste erster erstes ersten erstem zweite zweiter zweites zweiten dritte dritter drittes dritten vierte f++nfte letzte letzter letztes letzten
 nun jetzt heute gestern morgen dort hier da dann also etwa rund
-januar februar m√§rz april mai juni juli august september oktober november dezember
+januar februar m+Òrz april mai juni juli august september oktober november dezember
 montag dienstag mittwoch donnerstag freitag samstag sonntag
 mal anfang ende mitte`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
 
-// H√§ufige deutsche Sachbegriffe und Alltagsw√∂rter, die gro√ügeschrieben werden k√∂nnen,
+// H+Òufige deutsche Sachbegriffe und Alltagsw+¬rter, die gro+Égeschrieben werden k+¬nnen,
 // aber keine Eigennamen sind. Sie werden von summaryIsGrounded akzeptiert, auch wenn
-// sie nicht w√∂rtlich im Quelltext vorkommen.
-const COMMON_GERMAN_NOUNS = new Set(`ziel ziele anzahl amtsinhaberin ma√ünahme aktion fortschritte jugendliche
-politik wendepunkt h√∂he artikel lage region anstieg teilnehmer arbeitspl√§tze union gleichzeitig raum zunahme
+// sie nicht w+¬rtlich im Quelltext vorkommen.
+const COMMON_GERMAN_NOUNS = new Set(`ziel ziele anzahl amtsinhaberin ma+Énahme aktion fortschritte jugendliche
+politik wendepunkt h+¬he artikel lage region anstieg teilnehmer arbeitspl+Òtze union gleichzeitig raum zunahme
 kraft umstand abschnitt aussage berichterstatter konflikt bericht ratsmitgliedern artikelserie zeit rede
-streitkr√§fte alkoholmissbrauch zustand inselstaat stillstand projekt metropole usa frankreich baden nordrhein
-potenzial text nummern vorf√§lle daraufhin ab dies stadt land jahr monat woche tag stunde minute jahre monate
+streitkr+Òfte alkoholmissbrauch zustand inselstaat stillstand projekt metropole usa frankreich baden nordrhein
+potenzial text nummern vorf+Òlle daraufhin ab dies stadt land jahr monat woche tag stunde minute jahre monate
 tage stunden minuten milliarden millionen million milliarde prozent prozentpunkt punkt punkte milliardenbetrag
 millionenbetrag haushalt steuer rente pflege gesundheit bildung schule arbeitsmarkt energie klima umwelt
 migration asyl flucht verteidigung sicherheit polizei gericht urteil gesetz verordnung reform beschluss abstimmung
 regierung koalition opposition partei bundestag bundesrat bundesregierung bundeskanzler minister ministerium
-pr√§sident republik europa eu nato uno union staat region kreis stadt dorf b√ºrger b√ºrgerin mensch familie
-eltern kind kinder frau frauen mann m√§nner mensch menschen arbeit arbeiter arbeiterin arbeitnehmer arbeitgeber
+pr+Òsident republik europa eu nato uno union staat region kreis stadt dorf b++rger b++rgerin mensch familie
+eltern kind kinder frau frauen mann m+Ònner mensch menschen arbeit arbeiter arbeiterin arbeitnehmer arbeitgeber
 firma unternehmen konzerne mittelstand handel industrie landwirtschaft baugewerbe dienstleistung tourismus
-verkehr stra√üe stra√üen bahn bahnhof flugzeug flughafen auto autos computer internet handy telefon brief post
+verkehr stra+Ée stra+Éen bahn bahnhof flugzeug flughafen auto autos computer internet handy telefon brief post
 zeitung zeitschrift radio fernseher computer laptop tablet handy smartphone app software hardware daten datei
 ordner bild foto video film musik lied text buch seite zeile wort satz absatz kapitel teil band ausgabe nummer
-preis kosten preiswert teuer billig geld w√§hrung euro cent dollar geldbeutel konto kredit karte zahlung rechnung
-rechnung rechnungen steuer steuern abgabe zoll zollgeb√ºhr geb√ºhr preis kost kostenvoranschlag angebot offerte
-vertrag vertragspartner vertragspartei kunde kunden klient klienten patient patienten kunde kunde k√§ufer k√§uferin
-verk√§ufer verk√§uferin lieferant lieferant dienstleister dienstleister dienstleisterin arbeitgeber arbeitgeberin
+preis kosten preiswert teuer billig geld w+Òhrung euro cent dollar geldbeutel konto kredit karte zahlung rechnung
+rechnung rechnungen steuer steuern abgabe zoll zollgeb++hr geb++hr preis kost kostenvoranschlag angebot offerte
+vertrag vertragspartner vertragspartei kunde kunden klient klienten patient patienten kunde kunde k+Òufer k+Òuferin
+verk+Òufer verk+Òuferin lieferant lieferant dienstleister dienstleister dienstleisterin arbeitgeber arbeitgeberin
 arbeitnehmer arbeitnehmerin angestellter angestellte beamtet beamtin chef chefin boss`.split(/\s+/).filter(Boolean).map((word) => normalizeWord(word)));
 
 function foldGerman(value) {
   return String(value || '').toLowerCase()
-    .replace(/√§/g, 'a').replace(/√∂/g, 'o').replace(/√º/g, 'u').replace(/√ü/g, 'ss');
+    .replace(/+Ò/g, 'a').replace(/+¬/g, 'o').replace(/++/g, 'u').replace(/+É/g, 'ss');
 }
 
 function normalizeWord(value) {
@@ -498,8 +498,8 @@ function sourceWordSet(text) {
   return set;
 }
 
-// Grobe deutsche Stammform, damit Flexionen (Reform/Reformen, Antrag/Antr√§ge,
-// Verf√ºgung/verf√ºgen) nicht als erfundene Begriffe gelten.
+// Grobe deutsche Stammform, damit Flexionen (Reform/Reformen, Antrag/Antr+Òge,
+// Verf++gung/verf++gen) nicht als erfundene Begriffe gelten.
 function germanStem(word) {
   for (const suffix of ['ungen', 'ung', 'heiten', 'heit', 'keiten', 'keit', 'schaften', 'schaft', 'nisse', 'nis', 'tumer', 'tum', 'tionen', 'tion', 'itaten', 'itat', 'ismus', 'innen', 'in', 'ern', 'en', 'er', 'es', 'em', 'e', 'n', 's']) {
     if (word.length - suffix.length >= 4 && word.endsWith(suffix)) return word.slice(0, -suffix.length);
@@ -507,7 +507,7 @@ function germanStem(word) {
   return word;
 }
 
-// Signifikante Titel-Tokens (gestemmt) f√ºr Near-Duplicate-Erkennung.
+// Signifikante Titel-Tokens (gestemmt) f++r Near-Duplicate-Erkennung.
 function titleSimilarityTokens(title) {
   const out = new Set();
   const numbers = new Set();
@@ -527,8 +527,8 @@ function titleSimilarityTokens(title) {
 
 // Nahe Duplikate erkennen: gleiche Meldung, anders formuliert/andere Quelle.
 // Konservativ: braucht entweder mehrere gemeinsame Kerntokens oder sehr hohe
-// √úberlappung bei langen Kerntokens. Unterschiedliche Zahlensets (z. B. andere
-// Jahreszahl/Erg√§nzungsnummer) blockieren den Merge.
+// +£berlappung bei langen Kerntokens. Unterschiedliche Zahlensets (z. B. andere
+// Jahreszahl/Erg+Ònzungsnummer) blockieren den Merge.
 export function titlesAreNearDuplicate(a, b) {
   const aa = titleSimilarityTokens(a);
   const bb = titleSimilarityTokens(b);
@@ -554,18 +554,18 @@ export function titlesAreNearDuplicate(a, b) {
   return strongOverlap || verySimilar;
 }
 
-// H√§ufige Sachbegriffe aus Politik und Verwaltung. Die KI soll in eigenen Worten
-// formulieren; solche W√∂rter m√ºssen daher nicht w√∂rtlich im kurzen Quelltext
-// stehen. Erfundene Eigennamen (Personen, Orte, Organisationen) bleiben auff√§llig.
+// H+Òufige Sachbegriffe aus Politik und Verwaltung. Die KI soll in eigenen Worten
+// formulieren; solche W+¬rter m++ssen daher nicht w+¬rtlich im kurzen Quelltext
+// stehen. Erfundene Eigennamen (Personen, Orte, Organisationen) bleiben auff+Òllig.
 const GENERIC_TERMS_RAW = `bund bundestag bundesregierung bundesrepublik deutschland berlin
 gesetz gesetzentwurf antrag fraktion koalition ausschuss regierung ministerium minister kanzler
 parlament abgeordneter opposition partei wahl reform regelung aufhebung antwort geld ablauf bereich
 milliarde million vorjahr jahr monat tag land stadt gemeinde burger mensch unternehmen wirtschaft
 energie sicherheit verteidigung bildung gesundheit pflege rente steuer haushalt miete wohnung asyl
 migration umwelt klima verkehr digitalisierung forschung beschluss abstimmung debatte meldung quelle
-recht export abfall sache thema themen punkt punkte frage fragen angabe angaben kabinett b√ºrgermeister
-plan plane pl√§ne plaene vorhaben
-ministerpr√§sident pr√§sident pr√§sidentin kommunen gemeinden l√§nder`;
+recht export abfall sache thema themen punkt punkte frage fragen angabe angaben kabinett b++rgermeister
+plan plane pl+Òne plaene vorhaben
+ministerpr+Òsident pr+Òsident pr+Òsidentin kommunen gemeinden l+Ònder`;
 const GENERIC_TERMS = new Set(GENERIC_TERMS_RAW.split(/\s+/).filter(Boolean).flatMap((w) => {
   const norm = normalizeWord(w);
   return norm ? [norm, germanStem(norm)] : [];
@@ -589,7 +589,7 @@ function wordPartIsGrounded(part, sourceWords, sourceStems) {
   return false;
 }
 
-// Komposita wie Rechtsausschuss, Bundesgesetz oder Milliardenbereich d√ºrfen aus
+// Komposita wie Rechtsausschuss, Bundesgesetz oder Milliardenbereich d++rfen aus
 // belegten/allgemeinen Bestandteilen zusammengesetzt sein (inkl. Fugen-s/es).
 function compoundIsGrounded(word, sourceWords, sourceStems) {
   if (word.length < 8) return false;
@@ -607,9 +607,9 @@ function compoundIsGrounded(word, sourceWords, sourceStems) {
   return false;
 }
 
-// Pr√ºft einen gro√ügeschriebenen Begriff tolerant gegen den Quelltext:
-// exakt, flektiert, als Kompositum oder als g√§ngige Wortbildung. Erfundene
-// Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auff√§llig.
+// Pr++ft einen gro+Égeschriebenen Begriff tolerant gegen den Quelltext:
+// exakt, flektiert, als Kompositum oder als g+Òngige Wortbildung. Erfundene
+// Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auff+Òllig.
 function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   const word = normalizeWord(token);
   if (!word || NAME_STOPWORDS.has(word) || GENERIC_TERMS.has(word) || COMMON_GERMAN_NOUNS.has(word)) return true;
@@ -624,10 +624,10 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
     if (word.startsWith(sourceWord) || word.endsWith(sourceWord) || stem.endsWith(sourceWord)) return true;
     if ((word.length >= 5 && sourceWord.endsWith(word)) || (stem.length >= 5 && sourceWord.endsWith(stem))) return true;
   }
-  // Gel√§ufige deutsche Nominalisierungen/Plurale sind keine Eigennamen.
-  if (/(?:ung|heit|keit|schaft|nis|tum|tion|it√§t|ismus|chen|lein|en)$/.test(word) && word.length >= 7) return true;
+  // Gel+Òufige deutsche Nominalisierungen/Plurale sind keine Eigennamen.
+  if (/(?:ung|heit|keit|schaft|nis|tum|tion|it+Òt|ismus|chen|lein|en)$/.test(word) && word.length >= 7) return true;
   if (/s$/.test(word) && word.length >= 5) return true;
-  // Lange gemeinsame Wortst√§mme bei Komposita (z. B. Milliardenbereich/Milliardenbetrag).
+  // Lange gemeinsame Wortst+Òmme bei Komposita (z. B. Milliardenbereich/Milliardenbetrag).
   for (const sourceWord of sourceWords) {
     if (sourceWord.length < 8) continue;
     if (word.startsWith(sourceWord.slice(0, 8))) return true;
@@ -667,7 +667,7 @@ export function summaryIsGrounded(summary, sourceText) {
   const sourceStems = new Set([...sourceWords].map(germanStem));
   const names = extractNameCandidates(summary);
   for (const name of names) {
-    // Bindestrich-Komposita (E-Auto-Nutzer, US-Pr√§sident) getrennt pr√ºfen:
+    // Bindestrich-Komposita (E-Auto-Nutzer, US-Pr+Òsident) getrennt pr++fen:
     // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
     const parts = name.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
     const checkParts = parts.length > 1 ? parts : [name];
@@ -680,14 +680,14 @@ export function summaryIsGrounded(summary, sourceText) {
   return { ok: true };
 }
 
-// Zahlw√∂rter gelten wie Ziffern als Zahlen. "ein/eine" bleibt Artikel und wird nicht gez√§hlt.
-const NUMBER_WORDS = ['eins', 'zwei', 'drei', 'vier', 'f√ºnf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zw√∂lf', 'zwanzig', 'drei√üig', 'hundert', 'tausend', 'million', 'millionen', 'milliarde', 'milliarden'];
+// Zahlw+¬rter gelten wie Ziffern als Zahlen. "ein/eine" bleibt Artikel und wird nicht gez+Òhlt.
+const NUMBER_WORDS = ['eins', 'zwei', 'drei', 'vier', 'f++nf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zw+¬lf', 'zwanzig', 'drei+Éig', 'hundert', 'tausend', 'million', 'millionen', 'milliarde', 'milliarden'];
 
 function normalizeNumberToken(raw) {
   return String(raw).replace(/[.\s]/g, '').replace(',', '.');
 }
 
-// Zahlen-Token mit normalisiertem Wert, damit "1.000" und "1000" gleich z√§hlen.
+// Zahlen-Token mit normalisiertem Wert, damit "1.000" und "1000" gleich z+Òhlen.
 export function extractNumberTokens(text) {
   const tokens = [];
   const s = String(text || '');
@@ -715,7 +715,7 @@ export function numbersAreGrounded(text, sourceText) {
   return { ok: true };
 }
 
-// Pr√ºft, ob die Zusammenfassung l√§ngere Passagen w√∂rtlich aus dem Quelltext √ºbernimmt.
+// Pr++ft, ob die Zusammenfassung l+Òngere Passagen w+¬rtlich aus dem Quelltext ++bernimmt.
 export function hasCopiedSpan(summary, sourceText, minWords = 12) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
@@ -728,8 +728,8 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
   return false;
 }
 
-// Pr√ºft, ob die Zusammenfassung √ºberwiegend w√∂rtlich aus dem Quelltext √ºbernommen wurde.
-export function hasExcessiveCopiedSpan(summary, sourceText) {
+// Pr++ft, ob die Zusammenfassung ++berwiegend w+¬rtlich aus dem Quelltext ++bernommen wurde.
+function hasExcessiveCopiedSpan(summary, sourceText) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -743,11 +743,11 @@ export function hasExcessiveCopiedSpan(summary, sourceText) {
   return copiedWords / words.length > 0.5;
 }
 
-// Entfernt Listen-Nummerierung, Aufz√§hlungszeichen und Markdown aus der KI-Antwort.
+// Entfernt Listen-Nummerierung, Aufz+Òhlungszeichen und Markdown aus der KI-Antwort.
 function cleanSummaryText(text) {
   return String(text || '')
     .split(/\r?\n/)
-    .map((line) => line.replace(/^\s*(?:[-: ‚Ä¢*]|\d{1,2}[.)])\s+/, ''))
+    .map((line) => line.replace(/^\s*(?:[-: ‘«Û*]|\d{1,2}[.)])\s+/, ''))
     .join(' ')
     .replace(/^\s*(?:hier (?:ist|sind)[^:]*:|zusammenfassung[^:]*:)\s*/i, '')
     .replace(/\*\*|__|`/g, '')
@@ -755,16 +755,16 @@ function cleanSummaryText(text) {
     .trim();
 }
 
-const META_SENTENCE = /^(hier (?:ist|sind|folgt)|zusammenfassung\b|zusammenfassend\b|im folgenden\b|die (?:folgende|folgenden|wichtigsten)\b|insgesamt\b|abschlie√üend\b)/i;
+const META_SENTENCE = /^(hier (?:ist|sind|folgt)|zusammenfassung\b|zusammenfassend\b|im folgenden\b|die (?:folgende|folgenden|wichtigsten)\b|insgesamt\b|abschlie+Éend\b)/i;
 const QUESTION_SENTENCE = /\?\s*$/;
 const DAILY_SUMMARY_MAX_SENTENCE_CHARS = 280;
 const DAILY_SUMMARY_COPY_MIN_WORDS = 14;
 
-// 5-Satz-Zusammenfassung: S√§tze mit nicht belegten Zahlen/Namen/Begriffen,
-// Fragen, √ºberlange S√§tze oder lange w√∂rtliche Passagen werden verworfen.
+// 5-Satz-Zusammenfassung: S+Òtze mit nicht belegten Zahlen/Namen/Begriffen,
+// Fragen, ++berlange S+Òtze oder lange w+¬rtliche Passagen werden verworfen.
 export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES) {
   const list = items || [];
-  // Das Datum geh√∂rt zum Tageskontext (z. B. "23. Dezember"), nicht zu den erfundenen Zahlen.
+  // Das Datum geh+¬rt zum Tageskontext (z. B. "23. Dezember"), nicht zu den erfundenen Zahlen.
   const corpus = [
     list[0]?.date || '',
     ...list.map((it) => `${it.title || ''} ${it.summary || ''}${it.what && it.what !== it.summary ? ` ${it.what}` : ''}`),
@@ -795,7 +795,7 @@ export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES)
     }
     const wordCount = sentence.trim().split(/\s+/).filter(Boolean).length;
     if (wordCount >= DAILY_SUMMARY_COPY_MIN_WORDS && hasCopiedSpan(sentence, corpus, DAILY_SUMMARY_COPY_MIN_WORDS)) {
-      dropped.push({ sentence, reason: 'W√∂rtliche Passage aus den Quellen' });
+      dropped.push({ sentence, reason: 'W+¬rtliche Passage aus den Quellen' });
       continue;
     }
     kept.push(sentence); seen.add(key);
@@ -812,8 +812,8 @@ export function rankEntries(entries) {
   );
 }
 
-// Top-Auswahl: nur ausw√§hlbare Eintr√§ge, h√∂chstens eine Kleine Anfrage unter
-// den ersten drei Pl√§tzen.
+// Top-Auswahl: nur ausw+Òhlbare Eintr+Òge, h+¬chstens eine Kleine Anfrage unter
+// den ersten drei Pl+Òtzen.
 export function topEntries(entries, n = 3) {
   const out = [];
   let anfragenInTop3 = 0;
@@ -829,8 +829,8 @@ export function topEntries(entries, n = 3) {
   return out;
 }
 
-// Inhaltsw√∂rter eines Satzes f√ºr den Abgleich mit seiner Meldung: normalisiert,
-// gestemmt und ohne Funktionsw√∂rter.
+// Inhaltsw+¬rter eines Satzes f++r den Abgleich mit seiner Meldung: normalisiert,
+// gestemmt und ohne Funktionsw+¬rter.
 function summaryContentWords(text) {
   const set = new Set();
   for (const m of String(text || '').matchAll(/[\p{L}\p{N}]+/gu)) {
@@ -844,8 +844,8 @@ function summaryContentWords(text) {
 
 // Ordnet einen Zusammenfassungssatz der wahrscheinlichsten Meldung zu.
 // Genutzt, damit jeder Punkt in "Das Wichtigste" auf seine Meldung verlinkt.
-// Die √úberlappung l√§uft √ºber gestemmte Inhaltsw√∂rter aus Titel und Kurzfassung.
-// R√ºckgabe: { entry, ratio, titleHits, score } oder null unter der Schwelle.
+// Die +£berlappung l+Òuft ++ber gestemmte Inhaltsw+¬rter aus Titel und Kurzfassung.
+// R++ckgabe: { entry, ratio, titleHits, score } oder null unter der Schwelle.
 export function matchSummarySentenceEntry(sentence, entries, { minRatio = 0.45 } = {}) {
   const sentenceWords = summaryContentWords(sentence);
   const list = Array.isArray(entries) ? entries.filter(Boolean) : [];
@@ -870,7 +870,7 @@ export function matchSummarySentenceEntry(sentence, entries, { minRatio = 0.45 }
   return best;
 }
 
-// Pro Tag h√∂chstens maxPerDay Eintr√§ge (nach Relevanz), damit ein Tag die Auswahl nicht dominiert.
+// Pro Tag h+¬chstens maxPerDay Eintr+Òge (nach Relevanz), damit ein Tag die Auswahl nicht dominiert.
 export function limitEntriesPerDay(entries, maxPerDay = 8) {
   const counts = new Map();
   const out = [];
@@ -887,7 +887,7 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
 
 // Tagesauswahl mit Quellenvielfalt: offizielle Meldungen bleiben nach Relevanz
 // vorn, einzelne Quellen werden gedeckelt, und Medienmeldungen unterschiedlicher
-// H√§user kommen zum Zug statt nur als niedrig bewertete "Meldung" unterzugehen.
+// H+Òuser kommen zum Zug statt nur als niedrig bewertete "Meldung" unterzugehen.
 const DAY_INSTITUTION_CAPS = { bundestag: 3, bundesregierung: 2, bundesrat: 1, destatis: 1, 'eu-kommission': 1 };
 const DAY_SOURCE_CAP = 2;
 const DAY_MEDIA_MAX = 4;
@@ -962,7 +962,7 @@ export function selectDiverseDayItems(items, maxPerDay = 8) {
     if (canAdd(item)) add(item);
   }
 
-  // Mindestanteil Medien sichern: daf√ºr die niedrigstplatzierten Nicht-Medien-Meldungen ersetzen.
+  // Mindestanteil Medien sichern: daf++r die niedrigstplatzierten Nicht-Medien-Meldungen ersetzen.
   if (mediaCount < mediaMin) {
     for (const candidate of ranked) {
       if (mediaCount >= mediaMin) break;
@@ -981,7 +981,7 @@ export function selectDiverseDayItems(items, maxPerDay = 8) {
   return ranked.filter((item) => picked.has(item));
 }
 
-// Tag f√ºr die 5-Satz-Zusammenfassung: neuester Tag mit genug Meldungen, sonst der Tag mit den meisten.
+// Tag f++r die 5-Satz-Zusammenfassung: neuester Tag mit genug Meldungen, sonst der Tag mit den meisten.
 export function pickSummaryDate(items, minItems = 3) {
   const counts = new Map();
   for (const it of items || []) {
@@ -996,9 +996,9 @@ export function pickSummaryDate(items, minItems = 3) {
   return '';
 }
 
-// Zu erzeugende Tageszusammenfassungen: immer der automatisch gew√§hlte Tag und
-// zus√§tzlich ein angeforderter Tag ("today" oder YYYY-MM-DD, z. B. bei manuellem
-// Lauf). So wird die heutige Zusammenfassung neu erzeugt, ohne dass ein n√§chtlicher
+// Zu erzeugende Tageszusammenfassungen: immer der automatisch gew+Òhlte Tag und
+// zus+Òtzlich ein angeforderter Tag ("today" oder YYYY-MM-DD, z. B. bei manuellem
+// Lauf). So wird die heutige Zusammenfassung neu erzeugt, ohne dass ein n+Òchtlicher
 // Lauf den noch vollen Vortag verliert.
 export function summaryDatesFor(items, requested = '', { today = berlinToday(), minItems = 3 } = {}) {
   const dates = [];
@@ -1023,8 +1023,8 @@ const DAILY_SUMMARY_CATEGORY_LABELS = {
 };
 
 function dailySummaryLines(items) {
-  // Nach Relevanz sortieren, damit Meldung 1 die wichtigste ist :  unabh√§ngig
-  // von der Reihenfolge, in der die Eintr√§ge √ºbergeben wurden.
+  // Nach Relevanz sortieren, damit Meldung 1 die wichtigste ist :  unabh+Òngig
+  // von der Reihenfolge, in der die Eintr+Òge ++bergeben wurden.
   const ranked = rankEntries(items || []);
   const date = ranked[0]?.date || items?.[0]?.date || 'ohne Datum';
   const lines = ranked.map((it, i) => {
@@ -1040,12 +1040,12 @@ export function buildDailySummaryPrompt(items) {
   const { date, lines } = dailySummaryLines(items);
   return {
     system: DAILY_SUMMARY_PROMPT,
-    user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\nFasse ausschlie√ülich diese Meldungen in genau ${DAILY_SUMMARY_SENTENCES} kurzen S√§tzen zusammen. Beginne mit Meldung 1 und bleibe bei den belegten Fakten.`,
+    user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\nFasse ausschlie+Élich diese Meldungen in genau ${DAILY_SUMMARY_SENTENCES} kurzen S+Òtzen zusammen. Beginne mit Meldung 1 und bleibe bei den belegten Fakten.`,
   };
 }
 
-// Nacharbeit, wenn die Pr√ºfung S√§tze verworfen hat: nennt bereits akzeptierte
-// und verworfene S√§tze mit Grund und fordert nur die noch fehlenden S√§tze an.
+// Nacharbeit, wenn die Pr++fung S+Òtze verworfen hat: nennt bereits akzeptierte
+// und verworfene S+Òtze mit Grund und fordert nur die noch fehlenden S+Òtze an.
 export function previousSummaryStillValid(item, prevSummary) {
   if (!prevSummary) return false;
   if (typeof prevSummary.summary !== 'string' || !prevSummary.summary.trim()) return false;
@@ -1066,25 +1066,25 @@ export function buildDailySummaryRepairPrompt(items, { kept = [], dropped = [], 
   const { date, lines } = dailySummaryLines(items);
   const need = Math.max(1, Math.min(Number(missing) || DAILY_SUMMARY_SENTENCES, DAILY_SUMMARY_SENTENCES));
   const accepted = (kept || []).length
-    ? `Bereits akzeptierte S√§tze (nicht wiederholen):\n${kept.map((sentence) => `- ${sentence}`).join('\n')}`
+    ? `Bereits akzeptierte S+Òtze (nicht wiederholen):\n${kept.map((sentence) => `- ${sentence}`).join('\n')}`
     : 'Noch kein Satz wurde akzeptiert.';
   const rejected = (dropped || []).length
-    ? `Verworfene S√§tze (nicht erneut verwenden, Ursache beheben):\n${dropped.map((item) => `- ${item.sentence} (Grund: ${item.reason || 'nicht belegt'})`).join('\n')}`
+    ? `Verworfene S+Òtze (nicht erneut verwenden, Ursache beheben):\n${dropped.map((item) => `- ${item.sentence} (Grund: ${item.reason || 'nicht belegt'})`).join('\n')}`
     : '';
   return {
     system: DAILY_SUMMARY_PROMPT,
-    user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\n${accepted}${rejected ? `\n\n${rejected}` : ''}\n\nSchreibe genau ${need} neue, kurze, vollst√§ndige S√§tze auf Deutsch, die ausschlie√ülich durch die obigen Meldungen belegt sind. Wiederhole keine bereits akzeptierten S√§tze und verwende keine verworfenen Formulierungen. Gib nur die ${need} S√§tze aus.`,
+    user: `Meldungen des Tages (${date}), nach Wichtigkeit sortiert (1 = wichtigste):\n${lines.join('\n')}\n\n${accepted}${rejected ? `\n\n${rejected}` : ''}\n\nSchreibe genau ${need} neue, kurze, vollst+Òndige S+Òtze auf Deutsch, die ausschlie+Élich durch die obigen Meldungen belegt sind. Wiederhole keine bereits akzeptierten S+Òtze und verwende keine verworfenen Formulierungen. Gib nur die ${need} S+Òtze aus.`,
   };
 }
 
-// Ergebnis der Tageszusammenfassung: KI-Text (gepr√ºft) oder drei Top-Titel als Ersatz.
+// Ergebnis der Tageszusammenfassung: KI-Text (gepr++ft) oder drei Top-Titel als Ersatz.
 
-// Reparatur-Prompt f√ºr eine einzelne abgelehnte Kurzfassung: nennt Titel,
+// Reparatur-Prompt f++r eine einzelne abgelehnte Kurzfassung: nennt Titel,
 // Quelle, verworfenen Entwurf und Ablehnungsgrund.
 export function buildSummaryRepairPrompt({ title, sourceText, rejectedText, reason }) {
   return {
     messages: [
-      { role: 'system', content: 'Du √ºberarbeitest eine abgelehnte Kurzfassung.' },
+      { role: 'system', content: 'Du ++berarbeitest eine abgelehnte Kurzfassung.' },
       {
         role: 'user',
         content: `Titel: ${title}
@@ -1113,7 +1113,7 @@ export function finalizeDailySummary(text, items) {
     sentences: [],
     dropped: [],
     top,
-    text: top.map((t) => t.title).join(' ¬∑ '),
+    text: top.map((t) => t.title).join(' -¿ '),
   };
   if (!list.length) return { ...fallback, top: [], text: '' };
 
@@ -1132,8 +1132,8 @@ export function finalizeDailySummary(text, items) {
   };
 }
 
-// Erg√§nzt eine Tageszusammenfassung um gepr√ºfte S√§tze aus einem Nacharbeits-Lauf.
-// Bereits akzeptierte S√§tze bleiben erhalten; neue S√§tze werden genauso streng
+// Erg+Ònzt eine Tageszusammenfassung um gepr++fte S+Òtze aus einem Nacharbeits-Lauf.
+// Bereits akzeptierte S+Òtze bleiben erhalten; neue S+Òtze werden genauso streng
 // validiert und gegen Dopplungen abgeglichen.
 export function extendDailySummary(summary, repairText, items, max = DAILY_SUMMARY_SENTENCES) {
   const list = items || [];
@@ -1196,7 +1196,7 @@ export async function generateDailySummary(items, env = {}) {
 function stripBiasPhrases(text) {
   let s = String(text || '');
   const patterns = [
-    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Gl√ºck\b/gi, /\bskandal√∂s\b/gi, /\bproblematisch\b/gi,
+    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Gl++ck\b/gi, /\bskandal+¬s\b/gi, /\bproblematisch\b/gi,
     /\berfolgreich\b/gi, /\bgescheitert\b/gi, /\bhistorisch\b/gi, /\bdramatisch\b/gi, /\bmassiv\b/gi,
   ];
   for (const p of patterns) s = s.replace(p, '').replace(/\s{2,}/g, ' ').trim();
@@ -1234,8 +1234,8 @@ const CATEGORY_TERMINE = 'termine';
 // Category descriptions in German
 function categoryDescription(category) {
   const descriptions = {
-    'abstimmung': 'Entscheidung √ºber einen konkreten Antrag oder eine Vorlage',
-    'gesetz': 'Neue Gesetze oder Gesetzes√§nderungen',
+    'abstimmung': 'Entscheidung ++ber einen konkreten Antrag oder eine Vorlage',
+    'gesetz': 'Neue Gesetze oder Gesetzes+Ònderungen',
     'regierung': 'Entscheidungen der Bundesregierung oder Minister',
     'debatte': 'Themen, die im Parlament beraten werden',
     'kleine-anfrage': 'Kleine Anfragen an die Regierung',
@@ -1245,7 +1245,7 @@ function categoryDescription(category) {
   return descriptions[category] || '';
 }
 
-// Priority order for sorting: lower number = higher priority (0 ist g√ºltig!)
+// Priority order for sorting: lower number = higher priority (0 ist g++ltig!)
 function categoryPriority(category) {
   return CATEGORY_PRIORITY[category] ?? 999;
 }
@@ -1258,10 +1258,10 @@ function shouldAppearToday(category, title, description) {
   
   // Terminhinweise and Bildtermine should NOT appear in "Heute"
   const termineIndicators = [
-    /medien√∂ffentliche termine/i,
+    /medien+¬ffentliche termine/i,
     /bildtermin/i,
     /termine der woche/i,
-    /√∂ffentliche termine/i,
+    /+¬ffentliche termine/i,
     /presstermin/i,
     /terminhinweis/i,
   ];
@@ -1276,49 +1276,49 @@ function shouldAppearToday(category, title, description) {
   return true;
 }
 
-// Politischer Kontext f√ºr Abstimmungen und Beschl√ºsse: parlamentarische,
-// gesetzgeberische oder regierungsamtliche Bez√ºge. "Abstimmung" allein kann
+// Politischer Kontext f++r Abstimmungen und Beschl++sse: parlamentarische,
+// gesetzgeberische oder regierungsamtliche Bez++ge. "Abstimmung" allein kann
 // auch eine Online-Abstimmung, Leserwahl oder einen Ortswettbewerb meinen.
-const VOTE_CONTEXT_RE = /\b(?:bundestag|bundesrat|landtag|abgeordnetenhaus|parlament\w*|ausschuss\w*|abgeordnet\w*|fraktion\w*|\w*gesetz(?!geber)\w*|antrag\w*|antr√§ge|beschluss\w*|beschl√ºsse|vorlage\w*|verordnung\w*|reform\w*|haushalt\w*|etat\w*|(?:bundes|landes)?regierung\w*|kabinett\w*|(?:bundes|landes)?minister\w*|(?:bundes)?kanzler\w*|koalition\w*|opposition\w*|partei\w*|volksabstimmung\w*|referendum\w*|b√ºrgerentscheid\w*|gemeinderat\w*|stadtrat\w*|kreistag\w*|wahlkreis\w*|wahlprogramm\w*|koalitionsvertrag\w*)\b/i;
+const VOTE_CONTEXT_RE = /\b(?:bundestag|bundesrat|landtag|abgeordnetenhaus|parlament\w*|ausschuss\w*|abgeordnet\w*|fraktion\w*|\w*gesetz(?!geber)\w*|antrag\w*|antr+Òge|beschluss\w*|beschl++sse|vorlage\w*|verordnung\w*|reform\w*|haushalt\w*|etat\w*|(?:bundes|landes)?regierung\w*|kabinett\w*|(?:bundes|landes)?minister\w*|(?:bundes)?kanzler\w*|koalition\w*|opposition\w*|partei\w*|volksabstimmung\w*|referendum\w*|b++rgerentscheid\w*|gemeinderat\w*|stadtrat\w*|kreistag\w*|wahlkreis\w*|wahlprogramm\w*|koalitionsvertrag\w*)\b/i;
 
 function hasPoliticalVoteContext(text) {
   return VOTE_CONTEXT_RE.test(String(text || ''));
 }
 
-// Tats√§chliche Abstimmungs-/Beschlusshandlung, nicht blo√ü das Nennen des
+// Tats+Òchliche Abstimmungs-/Beschlusshandlung, nicht blo+É das Nennen des
 // Begriffs "Abstimmung" (z. B. Beschreibung einer bestehenden Wahlordnung).
-const VOTE_DECISION_RE = /(?<![\p{L}])(?:abgestimmt|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}])|zustimmung|angenommen|abgelehnt|beschl(?:ie(?:√ü|ss)t|oss(?:en)?|ie√üen)|beschluss(?:empfehlung|vorlage|fassung)?|namentliche?[\p{L}]*\s+abstimmung|abstimmung\s+(?:√ºber|zum|zur|findet|fand|erfolgt)\b)(?![\p{L}])/iu;
+const VOTE_DECISION_RE = /(?<![\p{L}])(?:abgestimmt|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}])|zustimmung|angenommen|abgelehnt|beschl(?:ie(?:+É|ss)t|oss(?:en)?|ie+Éen)|beschluss(?:empfehlung|vorlage|fassung)?|namentliche?[\p{L}]*\s+abstimmung|abstimmung\s+(?:++ber|zum|zur|findet|fand|erfolgt)\b)(?![\p{L}])/iu;
 
-// Nur ausdr√ºckliche Abstimmungs-/Zustimmungssignale rechtfertigen die h√∂chste
-// Relevanzstufe vor einem blo√üen Beschluss.
+// Nur ausdr++ckliche Abstimmungs-/Zustimmungssignale rechtfertigen die h+¬chste
+// Relevanzstufe vor einem blo+Éen Beschluss.
 const VOTE_STRONG_RE = /(?<![\p{L}])(?:abstimm[\p{L}]*|abgestimmt|namentlich[\p{L}]*|angenommen|abgelehnt|zustimmung|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}]))(?![\p{L}])/iu;
 
-// Gesetzliche Regelung; erkennt auch Komposita wie "Elektromobilit√§tsgesetz"
+// Gesetzliche Regelung; erkennt auch Komposita wie "Elektromobilit+Òtsgesetz"
 // oder "Entwaldungsverordnung", aber nicht "hochgesetzt", "eingesetzten",
 // "gesetzlich", "Gesetzgeber" oder "Gesetzgebung".
 const LAW_RE = /(?<![\p{L}])(?:gesetz(?!t|lich|geber|gebung)[\p{L}]*|[\p{L}]+gesetz(?:e|es|en)?(?![\p{L}])|[\p{L}]*verordnung[\p{L}]*|reform[\p{L}]*|verabschied[\p{L}]*(?!\s+sich\b))(?![\p{L}])/iu;
 
 // Regierungsbezug nur bei erkennbarer Regierungshandlung im selben Satz, nicht
-// bei blo√üer Nennung von Regierung/Minister als Objekt der Kritik (z. B.
-// Umwelt-Negativpreis, Richterbund-Kritik, Kommentar √ºber US-Au√üenminister).
-const GOVERNMENT_ACTOR_RE = /(?<![\p{L}])(?:(?:bundes|landes)?regierung(?:en)?|bundeskabinett|kabinett(?:e|en)?|(?:bundes|vize)?kanzler(?:in)?|chancellor|[\p{L}]*minister(?!pr√§sident)[\p{L}]*|ministerium[\p{L}]*|staatssekret√§r(?:in)?[\p{L}]*)(?![\p{L}])/iu;
-const GOVERNMENT_ACTION_RE = /(?<![\p{L}])(?:plant|beschlie√üt|beschloss|entscheidet|entschied|will|pr√ºft|setzt|setzte|legt|legte|teilt\s+mit|teilte\s+mit|erkl√§rt|erkl√§rte|fordert|forderte|f√∂rdert|f√∂rderte|k√ºndigt|k√ºndigte|verh√§ngt|verh√§ngte|beantwortet|antwortet|antwortete|stellt|stellte|startet|startete|initiiert|initiierte|einigt|einigte|verabschiedet|verabschiedete|warnt|warnte|kritisiert|kritisierte|sagt|sagte|best√§tigt|best√§tigte|dementiert|dementierte|weist|wies|nimmt|nahm|gibt|gab|macht|machte|sieht|sah|empf√§ngt|empfing|ber√§t|beriet|besch√§ftigt|besch√§ftigte|√§u√üert|√§u√üerte|bezieht|bezog|h√§lt|hielt|bringt|brachte|√ºbernimmt|√ºbernahm|spricht|sprach|trifft|traf|f√ºhrt|f√ºhrte|bezweifelt|bezweifeln|bestreitet|bestreiten|erw√§gt|erw√§gen|unterst√ºtzt|unterst√ºtzte|lehnt|lehnte|genehmigt|genehmigte|untersagt|untersagte|l√§sst|lie√ü|sichert|sicherte|finanziert|finanzierte|erm√∂glicht|erm√∂glichte|welcome|welcomes|welcomed|announces?|announced|warns?|warned|says?|said|condemns?|condemned|calls?|called|urges?|urged|agrees?|agreed|rejects?|rejected|supports?|supported|opposes?|opposed)(?![\p{L}])/iu;
-const GOVERNMENT_STATEMENT_RE = /(?<![\p{L}])(?:statement|erkl√§rung|pressemitteilung|mitteilung)(?![\p{L}])/iu;
+// bei blo+Éer Nennung von Regierung/Minister als Objekt der Kritik (z. B.
+// Umwelt-Negativpreis, Richterbund-Kritik, Kommentar ++ber US-Au+Éenminister).
+const GOVERNMENT_ACTOR_RE = /(?<![\p{L}])(?:(?:bundes|landes)?regierung(?:en)?|bundeskabinett|kabinett(?:e|en)?|(?:bundes|vize)?kanzler(?:in)?|chancellor|[\p{L}]*minister(?!pr+Òsident)[\p{L}]*|ministerium[\p{L}]*|staatssekret+Òr(?:in)?[\p{L}]*)(?![\p{L}])/iu;
+const GOVERNMENT_ACTION_RE = /(?<![\p{L}])(?:plant|beschlie+Ét|beschloss|entscheidet|entschied|will|pr++ft|setzt|setzte|legt|legte|teilt\s+mit|teilte\s+mit|erkl+Òrt|erkl+Òrte|fordert|forderte|f+¬rdert|f+¬rderte|k++ndigt|k++ndigte|verh+Òngt|verh+Òngte|beantwortet|antwortet|antwortete|stellt|stellte|startet|startete|initiiert|initiierte|einigt|einigte|verabschiedet|verabschiedete|warnt|warnte|kritisiert|kritisierte|sagt|sagte|best+Òtigt|best+Òtigte|dementiert|dementierte|weist|wies|nimmt|nahm|gibt|gab|macht|machte|sieht|sah|empf+Òngt|empfing|ber+Òt|beriet|besch+Òftigt|besch+Òftigte|+Òu+Éert|+Òu+Éerte|bezieht|bezog|h+Òlt|hielt|bringt|brachte|++bernimmt|++bernahm|spricht|sprach|trifft|traf|f++hrt|f++hrte|bezweifelt|bezweifeln|bestreitet|bestreiten|erw+Ògt|erw+Ògen|unterst++tzt|unterst++tzte|lehnt|lehnte|genehmigt|genehmigte|untersagt|untersagte|l+Òsst|lie+É|sichert|sicherte|finanziert|finanzierte|erm+¬glicht|erm+¬glichte|welcome|welcomes|welcomed|announces?|announced|warns?|warned|says?|said|condemns?|condemned|calls?|called|urges?|urged|agrees?|agreed|rejects?|rejected|supports?|supported|opposes?|opposed)(?![\p{L}])/iu;
+const GOVERNMENT_STATEMENT_RE = /(?<![\p{L}])(?:statement|erkl+Òrung|pressemitteilung|mitteilung)(?![\p{L}])/iu;
 
-const TERMINE_TITLE_RE = /\b(?:termin(?:e|hinweis)?|bildtermine?|medien√∂ffentlicher?\s+termin(?:e)?)\b/i;
+const TERMINE_TITLE_RE = /\b(?:termin(?:e|hinweis)?|bildtermine?|medien+¬ffentlicher?\s+termin(?:e)?)\b/i;
 const KLEINE_ANFRAGE_RE = /kleine[-\s]?anfrage|\bfragt (?:nach|zu)\b|\banfrage (?:der|zur|von|des|den)\b|\b(?:beantwortet|antwortet|antwortete|antwort)\b[^.!?]{0,80}\banfrage\b/i;
 const DEBATTE_TITLE_RE = /(?<![\p{L}])(?:debatte[\p{L}]*|debattier[\p{L}]*|plenum|plenar[\p{L}]*|(?:erste|zweite|dritte)\s+lesung|tagesordnung[\p{L}]*|sitzung[\p{L}]*)(?![\p{L}])/iu;
 const DEBATTE_SUMMARY_RE = /(?<![\p{L}])(?:bundestagsdebatte[\p{L}]*|landtagsdebatte[\p{L}]*|plenardebatte[\p{L}]*|plenarsitzung[\p{L}]*|tagesordnung[\p{L}]*|(?:erste|zweite|dritte)\s+lesung|(?:debatte|debatten)\s+(?:im|in\s+der|in\s+dem)\s+(?:bundestag|landtag|parlament)|im\s+(?:bundestag|landtag|parlament)\s+debattiert)(?![\p{L}])/iu;
 
 const VALID_CATEGORIES = new Set(['abstimmung', 'gesetz', 'regierung', 'debatte', 'kleine-anfrage', 'meldung', 'termine']);
 
-// Kategorie wird aus Titel und den ersten beiden S√§tzen der Kurzfassung
-// bestimmt. Sp√§tere Nebens√§tze (z. B. R√ºckblick auf verabschiedete Gesetze in
+// Kategorie wird aus Titel und den ersten beiden S+Òtzen der Kurzfassung
+// bestimmt. Sp+Òtere Nebens+Òtze (z. B. R++ckblick auf verabschiedete Gesetze in
 // einem Interview) sollen die Einordnung nicht dominieren.
 function firstSentences(text, count = 2) {
   const s = stripDatePrefix(String(text || '').replace(/\s+/g, ' ').trim());
   if (!s) return '';
-  const parts = s.split(/(?<=[.!?])\s+(?=[A-Z√Ñ√ñ√ú0-9""(])/);
+  const parts = s.split(/(?<=[.!?])\s+(?=[A-Z+‰+˚+£0-9""(])/);
   return parts.slice(0, count).join(' ').trim();
 }
 
@@ -1344,14 +1344,14 @@ function classifyCategoryDetailed(title, description) {
   const lead = firstSentences(description, 2);
   const t = `${titleText} ${lead}`.toLowerCase();
 
-  // Termine nur anhand des Titels erkennen, nicht wegen beil√§ufiger Nennung.
+  // Termine nur anhand des Titels erkennen, nicht wegen beil+Òufiger Nennung.
   if (TERMINE_TITLE_RE.test(titleText)) return { category: CATEGORY_TERMINE, matched: true };
 
   // Kleine Anfrage (auch hib-Titel wie "AfD fragt nach ..." und Antworten).
   if (KLEINE_ANFRAGE_RE.test(t)) return { category: 'kleine-anfrage', matched: true };
 
-  // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur bei tats√§chlicher
-  // Entscheidung und politischem Kontext :  nicht bei Antr√§gen, Gewinnspielen,
+  // Abstimmung und Beschluss zuerst (vor Gesetz), aber nur bei tats+Òchlicher
+  // Entscheidung und politischem Kontext :  nicht bei Antr+Ògen, Gewinnspielen,
   // Leserwahlen oder Ortswettbewerben.
   if (hasPoliticalVoteContext(t) && VOTE_DECISION_RE.test(t)) return { category: 'abstimmung', matched: true };
 
@@ -1373,8 +1373,8 @@ function classifyCategory(title, description) {
 }
 
 // Wirksame Kategorie: aus dem aktuellen Text abgeleitet, damit veraltete
-// gespeicherte Kategorien das Ranking nicht verf√§lschen. Sehr knappe Eintr√§ge
-// ohne eigenst√§ndige Kurzfassung (z. B. manuell/synthetisch angelegte Tests)
+// gespeicherte Kategorien das Ranking nicht verf+Òlschen. Sehr knappe Eintr+Òge
+// ohne eigenst+Òndige Kurzfassung (z. B. manuell/synthetisch angelegte Tests)
 // behalten ihre gespeicherte Kategorie, wenn der Text keine Kategorie vorgibt.
 export function effectiveCategory(entry = {}) {
   const title = String(entry?.title || '');
@@ -1389,46 +1389,46 @@ export function effectiveCategory(entry = {}) {
 
 // Politische Themenfelder: Gesetz, Regierung, Parlament, Parteien, Wirtschaft,
 // Soziales, Sicherheit, EU und internationale Politik.
-// Jedes Signal z√§hlt Punkte; ohne klares politisches Signal f√§llt eine Meldung raus.
+// Jedes Signal z+Òhlt Punkte; ohne klares politisches Signal f+Òllt eine Meldung raus.
 const POLITICAL_SIGNALS = [
   { topic: 'parlament', points: 3, re: /\b(bundestag|bundesrat|landtag|parlament|fraktion|ausschuss|kleine anfrage|opposition|fragt nach)/i },
-  { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekret√§r)/i },
+  { topic: 'regierung', points: 3, re: /(bundesregierung|regierung|kabinett|kanzler|minister|staatssekret+Òr)/i },
   { topic: 'gesetz', points: 3, re: LAW_RE },
   { topic: 'gesetz', points: 2, re: /\b(beschluss|beschlossen|verabschiedet|reform|novelle)\b/i },
   { topic: 'gesetz', points: 3, re: /\b(?:abstimmung|abgestimmt)/i, needsVoteContext: true },
   { topic: 'parteien', points: 2, re: /\b(partei|koalition|spd|cdu|csu|afd|linke|fdp|bsw|wahlkampf|parteitag|schwarz-rot)/i },
-  { topic: 'parteien', points: 2, re: /\bGr√ºne[n]?\b/ },
+  { topic: 'parteien', points: 2, re: /\bGr++ne[n]?\b/ },
   { topic: 'wirtschaft', points: 2, re: /\b(wirtschaft|konjunktur|inflation|haushalt|steuer|zoll|arbeitsmarkt|unternehmen|industrie|gewerkschaft|tarif|preise|energiepolitik)/i },
-  { topic: 'soziales', points: 2, re: /\b(rente|pflege|gesundheit|kranken|krankschreibung|kassen√§rzt|grippe|corona|infektion|rki\b|robert koch|b√ºrgergeld|sozial|bildung|schule|miete|mieter|mietpreis|wohnung|wohnungen|wohnungsmarkt|wohnungsnot|wohnraum|wohnen|wohngeld|wohnkosten|armut)/i },
-  { topic: 'sicherheit', points: 2, re: /\b(sicherheit|bundeswehr|verteidigung|krieg|angriff|raketen|einschl√§ge|terror|spionage|kriminalit√§t|justiz|gericht|verfassungsschutz|asyl|abschieb|migration|grenz|fahndung)/i },
+  { topic: 'soziales', points: 2, re: /\b(rente|pflege|gesundheit|kranken|krankschreibung|kassen+Òrzt|grippe|corona|infektion|rki\b|robert koch|b++rgergeld|sozial|bildung|schule|miete|mieter|mietpreis|wohnung|wohnungen|wohnungsmarkt|wohnungsnot|wohnraum|wohnen|wohngeld|wohnkosten|armut)/i },
+  { topic: 'sicherheit', points: 2, re: /\b(sicherheit|bundeswehr|verteidigung|krieg|angriff|raketen|einschl+Òge|terror|spionage|kriminalit+Òt|justiz|gericht|verfassungsschutz|asyl|abschieb|migration|grenz|fahndung)/i },
   // "Polizei" allein (z. B. lokale Polizeimeldung/Verkehrsschilder-Streich)
-  // ist noch kein Politiksignal; es z√§hlt nur mit weiterem Politikbezug.
+  // ist noch kein Politiksignal; es z+Òhlt nur mit weiterem Politikbezug.
   { topic: 'sicherheit', points: 2, re: /\bpolizei\w*\b/i, needsOtherPolitical: true },
-  { topic: 'eu', points: 2, re: /\b(eu\b|europ√§ische union|europ√§isches parlament|europ√§ische kommission|kommission|br√ºssel|europ√§er|nato)/i },
-  { topic: 'international', points: 2, re: /\b(usa|trump|russland|ukraine|israel|iran|china|serbien|t√ºrkei|syrien|au√üenpolitik|diplomatie|vereinte nationen|uno|kongress)/i },
+  { topic: 'eu', points: 2, re: /\b(eu\b|europ+Òische union|europ+Òisches parlament|europ+Òische kommission|kommission|br++ssel|europ+Òer|nato)/i },
+  { topic: 'international', points: 2, re: /\b(usa|trump|russland|ukraine|israel|iran|china|serbien|t++rkei|syrien|au+Éenpolitik|diplomatie|vereinte nationen|uno|kongress)/i },
 ];
 
-// Themen ohne klaren Politikbezug: Kultur, Sport, Lifestyle, Buntes, Jubil√§en.
+// Themen ohne klaren Politikbezug: Kultur, Sport, Lifestyle, Buntes, Jubil+Òen.
 const NON_POLITICAL_SIGNALS = [
   { topic: 'kultur', points: 4, re: /\b(film|kino|western|italowestern|schauspieler|regisseur|musik|album|konzert|festival|theater|museum|kunst|literatur|roman|serie|podcast|comedy|satire|promi)/i },
-  { topic: 'sport', points: 4, re: /\b(sport|fu√üball|bundesliga|olympia|olympisch|tennis|handball|basketball|formel 1|dfb)/i },
-  { topic: 'lifestyle', points: 3, re: /\b(haarschnitt|friseur|barber\b|mode(?!ll|rn|r[aeiou])|beauty|kosmetik|rezept(?:e|en)?\b|k√ºche|restaurant|reise(?!warn)|tourismus|wellness|horoskop|\w*wetter\b|advent|weihnacht|geschenk|roboterhund|hund(?!ert)|katze)/i },
+  { topic: 'sport', points: 4, re: /\b(sport|fu+Éball|bundesliga|olympia|olympisch|tennis|handball|basketball|formel 1|dfb)/i },
+  { topic: 'lifestyle', points: 3, re: /\b(haarschnitt|friseur|barber\b|mode(?!ll|rn|r[aeiou])|beauty|kosmetik|rezept(?:e|en)?\b|k++che|restaurant|reise(?!warn)|tourismus|wellness|horoskop|\w*wetter\b|advent|weihnacht|geschenk|roboterhund|hund(?!ert)|katze)/i },
   { topic: 'service', points: 3, re: /\b(tipps?|ratgeber|service|verbrauchertipps?)\b/i },
-  { topic: 'buntes', points: 3, re: /\b(jubil√§um|jahrestag|geburtstag|j√§hrig|jahre alt|gestorben|verstorben|lotterie|el gordo|kurios\w*)/i },
-  { topic: 'medien', points: 2, re: /\b(tagesschau24|fernsehprogramm|programmhinweis|marktbericht|dax|b√∂rse|aktie)/i },
-  { topic: 'ziviles engagement', points: 2, re: /\b(spende|spenden|hilfsorganisation|ehrenamt|guten zweck|bed√ºrftige)/i },
-  { topic: 'tourismus', points: 4, re: /\b(tauchort|tauchsee|tauchgebiet|tauchschule|tauchurlaub|tauchen|taucher|schnorcheln|strand|str√§nde|wanderweg|wanderung|ausflugsziel|ausflugsziele|freizeitpark|sehensw√ºrdigkeit|sehensw√ºrdigkeiten)\b/i },
-  { topic: 'wettbewerb', points: 4, re: /\b(wettbewerb|wettkampf)\b(?=[^.]*\b(?:sch√∂nst\w*|besten?|preis|titel|auszeichnung|sieger|gewinner|teilnehmer|nominiert|abstimmung|stimmen)\b)|\b(leserwahl|publikumspreis|publikumswahl|online-?abstimmung|sch√∂nst(?:e|er|es|en)|beliebtest(?:e|er|es|en)|preisverleihung)\b/i },
+  { topic: 'buntes', points: 3, re: /\b(jubil+Òum|jahrestag|geburtstag|j+Òhrig|jahre alt|gestorben|verstorben|lotterie|el gordo|kurios\w*)/i },
+  { topic: 'medien', points: 2, re: /\b(tagesschau24|fernsehprogramm|programmhinweis|marktbericht|dax|b+¬rse|aktie)/i },
+  { topic: 'ziviles engagement', points: 2, re: /\b(spende|spenden|hilfsorganisation|ehrenamt|guten zweck|bed++rftige)/i },
+  { topic: 'tourismus', points: 4, re: /\b(tauchort|tauchsee|tauchgebiet|tauchschule|tauchurlaub|tauchen|taucher|schnorcheln|strand|str+Ònde|wanderweg|wanderung|ausflugsziel|ausflugsziele|freizeitpark|sehensw++rdigkeit|sehensw++rdigkeiten)\b/i },
+  { topic: 'wettbewerb', points: 4, re: /\b(wettbewerb|wettkampf)\b(?=[^.]*\b(?:sch+¬nst\w*|besten?|preis|titel|auszeichnung|sieger|gewinner|teilnehmer|nominiert|abstimmung|stimmen)\b)|\b(leserwahl|publikumspreis|publikumswahl|online-?abstimmung|sch+¬nst(?:e|er|es|en)|beliebtest(?:e|er|es|en)|preisverleihung)\b/i },
 ];
 
 // Programmhinweise und Sendungsseiten (z. B. "Politbarometer vom ...") sind
-// keine Nachrichtenmeldungen und werden unabh√§ngig vom Thema aussortiert.
+// keine Nachrichtenmeldungen und werden unabh+Òngig vom Thema aussortiert.
 const PROGRAM_LISTING_PATTERNS = [
   /^heute journal\b.*\bvom\b/i,
   /^politbarometer\b.*\bvom\b/i,
   /^berlin direkt\b.*\bvom\b/i,
   /^was nun,\s*herr\b/i,
-  /^toll!\s+satirischer\s+jahresr√ºckblick\b/i,
+  /^toll!\s+satirischer\s+jahresr++ckblick\b/i,
   /^mdr aktuell live\s*:/i,
   /^ndr info\s+\d{1,2}[:.]\d{2}\b/i,
   /^tagesschau24\b/i,
@@ -1439,8 +1439,8 @@ export function isProgramListingTitle(title) {
   return PROGRAM_LISTING_PATTERNS.some((re) => re.test(t));
 }
 
-// Pr√ºft, ob eine Meldung klaren Politikbezug hat. Kultur, Sport, Lifestyle,
-// Buntes und Jubil√§en werden von politischen Themen √ºberstimmt.
+// Pr++ft, ob eine Meldung klaren Politikbezug hat. Kultur, Sport, Lifestyle,
+// Buntes und Jubil+Òen werden von politischen Themen ++berstimmt.
 export function politicalRelevance(title, description = '') {
   const text = `${title || ''} ${description || ''}`;
   const topics = new Set();
@@ -1454,7 +1454,7 @@ export function politicalRelevance(title, description = '') {
     political += signal.points;
     topics.add(signal.topic);
   }
-  // Schwache Signale wie "Polizei" z√§hlen nur, wenn bereits ein anderes
+  // Schwache Signale wie "Polizei" z+Òhlen nur, wenn bereits ein anderes
   // politisches Thema getroffen wurde.
   if (political >= 2) {
     for (const signal of weakSignals) {
@@ -1481,7 +1481,7 @@ export function politicalRelevance(title, description = '') {
 }
 
 // Roh-Meldung: nur die institutionellen Feeds (Bundestag, Regierung, Bundesrat)
-// sind per Definition politisch; Medien- und Statistikfeeds m√ºssen den Filter bestehen.
+// sind per Definition politisch; Medien- und Statistikfeeds m++ssen den Filter bestehen.
 export function isPoliticalItem(item = {}, feed = {}) {
   if (POLITICAL_INSTITUTIONS.includes(String(feed.institution || '').toLowerCase())) return true;
   return politicalRelevance(item.title, item.description || '').relevant;
@@ -1491,7 +1491,7 @@ function entryText(entry = {}) {
   return entry?.summary || entry?.what || entry?.description || '';
 }
 
-// Fertiger Brief-Eintrag: gleiche Pr√ºfung, Quelle √ºber die Tags erkennbar.
+// Fertiger Brief-Eintrag: gleiche Pr++fung, Quelle ++ber die Tags erkennbar.
 export function isPoliticalEntry(entry = {}) {
   const tags = (entry.tags || []).map((t) => String(t).toLowerCase());
   if (tags.includes('bundestag') || tags.includes('bundesregierung') || tags.includes('bundesrat')) return true;
@@ -1500,7 +1500,7 @@ export function isPoliticalEntry(entry = {}) {
 
 // Klar unpolitische Themen (z. B. Wettbewerbe, Leserwahlen, Tourismus) mit
 // erkennbarem Nicht-Politik-Signal. Sie werden aus Auswahl und Top-Listen
-// ferngehalten, auch wenn sie aus √§lteren Daten noch eine politische Kategorie tragen.
+// ferngehalten, auch wenn sie aus +Òlteren Daten noch eine politische Kategorie tragen.
 export function isClearlyNonPoliticalEntry(entry = {}) {
   const relevance = politicalRelevance(entry?.title, entryText(entry));
   if (relevance.relevant) return false;
@@ -1514,12 +1514,12 @@ export function isClearlyNonPoliticalEntry(entry = {}) {
 }
 
 // Termine, Sitzungs- und Verfahrenshinweise: nur am Titel erkennen, damit
-// inhaltliche Interviews/Meldungen mit beil√§ufigen Datums- oder Terminworten
+// inhaltliche Interviews/Meldungen mit beil+Òufigen Datums- oder Terminworten
 // nicht ausgeschlossen werden.
 const APPOINTMENT_TITLE_PATTERNS = [
-  /\b(?:am|vom|f√ºr den)\s+(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i,
+  /\b(?:am|vom|f++r den)\s+(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i,
   /\b\w*sitzung(?:en)?\b/i,
-  /\banh√∂rung(?:en)?\b/i,
+  /\banh+¬rung(?:en)?\b/i,
   /\btagesordnung(?:en)?\b/i,
   /\bsitzungswoche\b/i,
   /\btermin(?:e|en|hinweis)?\b/i,
@@ -1527,18 +1527,18 @@ const APPOINTMENT_TITLE_PATTERNS = [
 ];
 
 const ROUTINE_TITLE_PATTERNS = [
-  /medien√∂ffentliche? termine?/i,
+  /medien+¬ffentliche? termine?/i,
   /bildtermine?/i,
   /terminhinweis/i,
   /presstermin/i,
-  /√∂ffentliche anh√∂rung/i,
+  /+¬ffentliche anh+¬rung/i,
   /sitzungswoche/i,
   /tagesordnungen?/i,
-  /erg√§nzungsmitteilung/i,
+  /erg+Ònzungsmitteilung/i,
   /akkreditierungsstelle/i,
   /marktbericht/i,
   /\bdax\b/i,
-  /b√∂rsenbericht/i,
+  /b+¬rsenbericht/i,
   /lotterie/i,
   /el gordo/i,
   /wetter(bericht|vorhersage)?/i,
@@ -1560,15 +1560,15 @@ export function isRoutineEntry(entry = {}) {
   return ROUTINE_TITLE_PATTERNS.some((re) => re.test(title));
 }
 
-// Zentraler Auswahlfilter f√ºr Top-Listen, Tagesauswahl und Briefinhalt.
+// Zentraler Auswahlfilter f++r Top-Listen, Tagesauswahl und Briefinhalt.
 export function isSelectableEntry(entry = {}) {
   if (!entry || !String(entry.title || '').trim()) return false;
   if (isRoutineEntry(entry)) return false;
   return !isClearlyNonPoliticalEntry(entry);
 }
 
-// Wie viele Menschen betreffen die Themen? Breite Politikfelder z√§hlen mehr
-// als Einzelf√§lle, Kleine Anfragen bleiben bewusst niedrig.
+// Wie viele Menschen betreffen die Themen? Breite Politikfelder z+Òhlen mehr
+// als Einzelf+Òlle, Kleine Anfragen bleiben bewusst niedrig.
 const IMPACT_SIGNALS = [
   { points: 12, re: /\b(gesetz(?:entwurf)?|verordnung|reform|beschluss|beschlossen|abstimmung|verabschiedet)\b/i },
   { points: 10, re: /\b(bundestag|bundesrat|bundesregierung|regierung|kabinett|kanzler(?:in)?|minister(?:in)?|ministerium)\b/i },
@@ -1578,7 +1578,7 @@ const IMPACT_SIGNALS = [
   { points: 5, re: /\b(partei|koalition|opposition|fraktion|wahl)\b/i },
   { points: 5, re: /\b(urteil|gericht|verfassungsgericht)\b/i },
 ];
-const BROAD_SCOPE = /\b(millionen?|milliarden?|bundesweit|deutschlandweit|fl√§chendeckend|alle (?:b√ºrger|verbraucher|rentner|patienten|sch√ºler|mieter|familien|unternehmen|besch√§ftigten))\b/i;
+const BROAD_SCOPE = /\b(millionen?|milliarden?|bundesweit|deutschlandweit|fl+Òchendeckend|alle (?:b++rger|verbraucher|rentner|patienten|sch++ler|mieter|familien|unternehmen|besch+Òftigten))\b/i;
 
 export function impactScore(entry = {}) {
   const text = `${entry.title || ''} ${entryText(entry)}`;
@@ -1586,7 +1586,7 @@ export function impactScore(entry = {}) {
   let score = 0;
   for (const signal of IMPACT_SIGNALS) if (signal.re.test(text)) score += signal.points;
   if (BROAD_SCOPE.test(text)) score += 8;
-  if (/\b\d{1,3}(?:\.\d{3})+(?:,\d+)?\b/.test(text)) score += 4; // gro√üe Zahlen wie 800.000
+  if (/\b\d{1,3}(?:\.\d{3})+(?:,\d+)?\b/.test(text)) score += 4; // gro+Ée Zahlen wie 800.000
   if (category === 'kleine-anfrage') score = Math.min(score, 10);
   if (category === 'termine') score = 0;
   if (isClearlyNonPoliticalEntry(entry)) score = Math.min(score, 10);
@@ -1594,40 +1594,40 @@ export function impactScore(entry = {}) {
 }
 
 // Relevanz: Kategorie-Basis + Reichweite + politische Tragweite. Entscheidungen
-// stehen damit vor Kleinen Anfragen, breite Themen vor Einzelf√§llen, und
-// Krieg, Frieden und Au√üenpolitik stehen an der Spitze.
+// stehen damit vor Kleinen Anfragen, breite Themen vor Einzelf+Òllen, und
+// Krieg, Frieden und Au+Éenpolitik stehen an der Spitze.
 const CATEGORY_BASE = { abstimmung: 100, gesetz: 90, regierung: 80, debatte: 60, meldung: 40, 'kleine-anfrage': 10, termine: 5 };
 
-// Politische Tragweite: Kriege, bewaffnete Konflikte und Au√üenpolitik betreffen
-// das Land insgesamt und stehen deshalb √ºber Routine-Meldungen aus dem
-// Regierungsbetrieb. Die Muster sind eng gefasst, damit nicht jede beil√§ufige
-// Erw√§hnung von "Angriff" oder einem Land den Rang ver√§ndert.
-const HARD_CONFLICT_RE = /\b(?:krieg(?:s|e|en)?|milit√§rschl[a√§]g\w*|milit√§reinsatz|milit√§rintervention|luftschlag|luftangriff|raketenangriff|bodenoffensive|invasion|besatzung|gefecht(?:e)?|kriegshandlung(?:en)?|waffenstillstand|friedensverhandlung(?:en)?|friedensgespr√§ch(?:e)?|b√ºndnisfall|verteidigungsfall|truppen|soldaten)\b/i;
+// Politische Tragweite: Kriege, bewaffnete Konflikte und Au+Éenpolitik betreffen
+// das Land insgesamt und stehen deshalb ++ber Routine-Meldungen aus dem
+// Regierungsbetrieb. Die Muster sind eng gefasst, damit nicht jede beil+Òufige
+// Erw+Òhnung von "Angriff" oder einem Land den Rang ver+Òndert.
+const HARD_CONFLICT_RE = /\b(?:krieg(?:s|e|en)?|milit+Òrschl[a+Ò]g\w*|milit+Òreinsatz|milit+Òrintervention|luftschlag|luftangriff|raketenangriff|bodenoffensive|invasion|besatzung|gefecht(?:e)?|kriegshandlung(?:en)?|waffenstillstand|friedensverhandlung(?:en)?|friedensgespr+Òch(?:e)?|b++ndnisfall|verteidigungsfall|truppen|soldaten)\b/i;
 const ARMED_ATTACK_RE = /\b(?:angriff|angriffe|angriffen|angegriffen|rakete(?:n)?|bombe(?:n)?|beschuss|beschossen)\b/i;
-const FOREIGN_POLICY_RE = /\b(?:au√üenpolitik|au√üenminister(?:in)?|ausw√§rtige[rs]?\s+(?:politik|amt|minister(?:in)?)|v√∂lkerrecht(?:lich)?|diplomatie|diplomatisch\w*|botschafter(?:in)?|sanktion(?:en)?|nato|vereinte[n]?\s+nationen|sicherheitsrat|uno|eu-gipfel|gipfeltreffen|staatsbesuch)\b/i;
-const FOREIGN_ACTOR_RE = /\b(?:usa|us|vereinigte[n]?\s+staaten|russland|ukraine|kuba|israel|iran|china|taiwan|nordkorea|s√ºdkorea|syrien|irak|afghanistan|pakistan|serbien|kosovo|bosnien|kroatien|belarus|moldau|georgien|armenien|aserbaidschan|t√ºrkei|√§gypten|saudi-arabien|jemen|libyen|sudan|somalia|kongo|polen|frankreich|grossbritannien|gro√übritannien|italien|spanien|niederlande|belgien|ungarn|slowakei|tschechien|√∂sterreich|schweiz|schweden|norwegen|finnland|d√§nemark|griechenland|portugal|brasilien|argentinien|venezuela|kolumbien|mexiko|kanada|indien|japan|australien)\b/i;
-// Sicherheits- und Krisenkontext f√ºr Au√üenpolitik-Meldungen, die keine
-// ausdr√ºckliche Angriffsformulierung im kurzen Text tragen.
-const FOREIGN_SECURITY_RE = /\b(?:milit√§r|krieg|angriff|schlag|rakete|bombe|truppen|soldaten|sicherheitsberater|verteidigung|nuklear|atomwaffen|sanktion|diplomatie|au√üenpolitik|v√∂lkerrecht|konflikt|krise|einsatz|frieden|gipfel)\b/i;
-// Breite Wirkung von Gesetzen: gro√üe Vorhaben mit Millionen-, Fl√§chen- oder
-// Alle-B√ºrger-Bezug. Fachbegriffe wie "Rente" z√§hlen bereits √ºber impactScore.
-const BROAD_LEGAL_IMPACT_RE = /\b(?:million(?:en)?|milliarde(?:n)?|bundesweit|deutschlandweit|fl√§chendeckend|landesweit|hunderttausende?|millionenfach|alle\s+(?:b√ºrger|verbraucher|rentner|patienten|familien|unternehmen|besch√§ftigten|mieter|autofahrer|steuerzahler))\b/i;
+const FOREIGN_POLICY_RE = /\b(?:au+Éenpolitik|au+Éenminister(?:in)?|ausw+Òrtige[rs]?\s+(?:politik|amt|minister(?:in)?)|v+¬lkerrecht(?:lich)?|diplomatie|diplomatisch\w*|botschafter(?:in)?|sanktion(?:en)?|nato|vereinte[n]?\s+nationen|sicherheitsrat|uno|eu-gipfel|gipfeltreffen|staatsbesuch)\b/i;
+const FOREIGN_ACTOR_RE = /\b(?:usa|us|vereinigte[n]?\s+staaten|russland|ukraine|kuba|israel|iran|china|taiwan|nordkorea|s++dkorea|syrien|irak|afghanistan|pakistan|serbien|kosovo|bosnien|kroatien|belarus|moldau|georgien|armenien|aserbaidschan|t++rkei|+Ògypten|saudi-arabien|jemen|libyen|sudan|somalia|kongo|polen|frankreich|grossbritannien|gro+Ébritannien|italien|spanien|niederlande|belgien|ungarn|slowakei|tschechien|+¬sterreich|schweiz|schweden|norwegen|finnland|d+Ònemark|griechenland|portugal|brasilien|argentinien|venezuela|kolumbien|mexiko|kanada|indien|japan|australien)\b/i;
+// Sicherheits- und Krisenkontext f++r Au+Éenpolitik-Meldungen, die keine
+// ausdr++ckliche Angriffsformulierung im kurzen Text tragen.
+const FOREIGN_SECURITY_RE = /\b(?:milit+Òr|krieg|angriff|schlag|rakete|bombe|truppen|soldaten|sicherheitsberater|verteidigung|nuklear|atomwaffen|sanktion|diplomatie|au+Éenpolitik|v+¬lkerrecht|konflikt|krise|einsatz|frieden|gipfel)\b/i;
+// Breite Wirkung von Gesetzen: gro+Ée Vorhaben mit Millionen-, Fl+Òchen- oder
+// Alle-B++rger-Bezug. Fachbegriffe wie "Rente" z+Òhlen bereits ++ber impactScore.
+const BROAD_LEGAL_IMPACT_RE = /\b(?:million(?:en)?|milliarde(?:n)?|bundesweit|deutschlandweit|fl+Òchendeckend|landesweit|hunderttausende?|millionenfach|alle\s+(?:b++rger|verbraucher|rentner|patienten|familien|unternehmen|besch+Òftigten|mieter|autofahrer|steuerzahler))\b/i;
 
-// Zusatzpunkte f√ºr politische Tragweite. Wird in relevanceScore und damit in
+// Zusatzpunkte f++r politische Tragweite. Wird in relevanceScore und damit in
 // allen Ranglisten (Startseite, Brief, Archiv) verwendet.
 export function politicalWeight(entry = {}, textArg = '', categoryArg = '') {
   const text = textArg || `${entry.title || ''} ${entryText(entry)}`;
   const category = categoryArg || effectiveCategory(entry);
   let weight = 0;
-  // H√∂chste Stufe: direkte Kriegshandlung oder milit√§rische Intervention.
+  // H+¬chste Stufe: direkte Kriegshandlung oder milit+Òrische Intervention.
   if (HARD_CONFLICT_RE.test(text)) weight += 34;
-  // Bewaffneter Angriff im au√üen- oder sicherheitspolitischen Kontext.
+  // Bewaffneter Angriff im au+Éen- oder sicherheitspolitischen Kontext.
   if (ARMED_ATTACK_RE.test(text) && (FOREIGN_POLICY_RE.test(text) || FOREIGN_ACTOR_RE.test(text))) weight += 28;
-  // Au√üenpolitische oder v√∂lkerrechtliche Einordnung ohne aktiven Angriff.
+  // Au+Éenpolitische oder v+¬lkerrechtliche Einordnung ohne aktiven Angriff.
   else if (FOREIGN_POLICY_RE.test(text)) weight += 8;
-  // Ausl√§ndischer Akteur im Sicherheits- oder Krisenkontext.
+  // Ausl+Òndischer Akteur im Sicherheits- oder Krisenkontext.
   else if (FOREIGN_ACTOR_RE.test(text) && FOREIGN_SECURITY_RE.test(text)) weight += 16;
-  // Gesetze und Beschl√ºsse mit nachweislich breiter Wirkung.
+  // Gesetze und Beschl++sse mit nachweislich breiter Wirkung.
   if ((category === 'gesetz' || category === 'abstimmung') && BROAD_LEGAL_IMPACT_RE.test(text)) weight += 6;
   return weight;
 }
@@ -1637,9 +1637,9 @@ export function relevanceScore(entry = {}) {
   const category = effectiveCategory(entry);
   const nonPolitical = isClearlyNonPoliticalEntry(entry);
   let score = (CATEGORY_BASE[category] ?? 40) + impactScore(entry) + politicalWeight(entry, text, category);
-  // Ausdr√ºckliche Signale f√ºr Entscheidungen vor blo√üen Meldungen. "Abstimmung"
-  // z√§hlt nur bei tats√§chlicher Entscheidung mit politischem Kontext, nicht in
-  // Antr√§gen, Wettbewerben oder Leserwahlen. Kleine Anfragen bleiben bewusst
+  // Ausdr++ckliche Signale f++r Entscheidungen vor blo+Éen Meldungen. "Abstimmung"
+  // z+Òhlt nur bei tats+Òchlicher Entscheidung mit politischem Kontext, nicht in
+  // Antr+Ògen, Wettbewerben oder Leserwahlen. Kleine Anfragen bleiben bewusst
   // niedrig, auch wenn in ihrer Antwort ein Gesetz genannt wird.
   if (!nonPolitical) {
     if (category === 'abstimmung') {
@@ -1651,7 +1651,7 @@ export function relevanceScore(entry = {}) {
   }
   if (category === 'kleine-anfrage') score = Math.min(score, 20);
   if (category === 'termine') score = Math.min(score, 5);
-  // Klar unpolitische Themen d√ºrfen trotz gespeicherter Kategorie nicht wie
+  // Klar unpolitische Themen d++rfen trotz gespeicherter Kategorie nicht wie
   // politische Entscheidungen ranken.
   if (nonPolitical) return Math.min(score, 10);
   return score;
@@ -1659,7 +1659,7 @@ export function relevanceScore(entry = {}) {
 
 
 // Priority order for sorting: higher number = higher priority
-// Priority order: Beschl√ºsse, Abstimmungen, Gesetze, Regierungsentscheidungen, Gerichtsentscheidungen, Debatten
+// Priority order: Beschl++sse, Abstimmungen, Gesetze, Regierungsentscheidungen, Gerichtsentscheidungen, Debatten
 // We use the CATEGORY_PRIORITY object above
 
 // Maximum entries per day
@@ -1774,29 +1774,29 @@ function generateTermineSummary(item) {
   return clampToSentences(text, 1, 200);
 }
 
-// Pr√ºft ob eine Kurzfassung valide ist (mind. 2 S√§tze, keine reinen Meta-Formulierungen, kein Doppelpunkt-Ende)
+// Pr++ft ob eine Kurzfassung valide ist (mind. 2 S+Òtze, keine reinen Meta-Formulierungen, kein Doppelpunkt-Ende)
 function isValidBriefSummary(text) {
   const s = String(text || '').trim();
   if (!s) return { ok: false, reason: 'Leer' };
   if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
   const sentenceCount = (s.match(/[.!?](\s|$)/g) || []).length;
-  if (sentenceCount < 2) return { ok: false, reason: 'Zu wenige S√§tze' };
+  if (sentenceCount < 2) return { ok: false, reason: 'Zu wenige S+Òtze' };
   const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben von)/i.test(s);
-  const hasFact = /\b\d[\d.,%]*\b|(bundestag|bundesrat|bundesregierung|kanzler|minister|pr√§sident)/i.test(s);
+  const hasFact = /\b\d[\d.,%]*\b|(bundestag|bundesrat|bundesregierung|kanzler|minister|pr+Òsident)/i.test(s);
   if (metaOnly && !hasFact) return { ok: false, reason: 'Keine Tatsache' };
   return { ok: true, reason: '' };
 }
 
-// Erkennt Liveblog/Ticker-Eintr√§ge anhand von Titel und Beschreibung
+// Erkennt Liveblog/Ticker-Eintr+Òge anhand von Titel und Beschreibung
 function isLiveblogEntry(entry = {}) {
   const t = String(entry.title || '').toLowerCase();
   const d = String(entry.description || '').toLowerCase();
   if (/liveblog|liveticker|im liveblog|im ticker/.test(t)) return true;
-  if (/minute f√ºr minute|laufender bericht/.test(d)) return true;
+  if (/minute f++r minute|laufender bericht/.test(d)) return true;
   return false;
 }
 
-// Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel √ºbernommen.
+// Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel ++bernommen.
 export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
   const result = await aiBinding.run(AI_MODEL, {
@@ -1833,9 +1833,9 @@ export async function summarizeItem(item, feed, env = {}) {
     };
   }
 
-  // Datumspr√§fixe wie "18.12.2026 | " geh√∂ren nicht in den Anzeigetitel; das
-  // Datum steht separat am Eintrag. F√ºr die Quellbindung bleibt der √ºbrige
-  // Titel zusammen mit der Quellenbeschreibung ma√ügeblich.
+  // Datumspr+Òfixe wie "18.12.2026 | " geh+¬ren nicht in den Anzeigetitel; das
+  // Datum steht separat am Eintrag. F++r die Quellbindung bleibt der ++brige
+  // Titel zusammen mit der Quellenbeschreibung ma+Égeblich.
   const title = normalizeForMatch(cleanEntryTitle(item.title || ''));
   const sourceText = normalizeForMatch(`${title}. ${item.description || ''}`);
   if (!title) return { ok: false, reason: 'Titel fehlt' };
@@ -1856,7 +1856,7 @@ export async function summarizeItem(item, feed, env = {}) {
       const valid = isValidBriefSummary(aiText);
       if (!aiText) aiRejectReason = 'Leere KI-Zusammenfassung';
       else if (!grounded.ok) aiRejectReason = grounded.reason;
-      else if (hasCopiedSpan(aiText, sourceText)) aiRejectReason = 'KI-Zusammenfassung √ºbernimmt Quelltext w√∂rtlich';
+      else if (hasCopiedSpan(aiText, sourceText)) aiRejectReason = 'KI-Zusammenfassung ++bernimmt Quelltext w+¬rtlich';
       else if (!valid.ok) {
         aiRejectReason = valid.reason;
         console.warn(`[brief] KI-Kurzfassung verworfen (${title}): ${valid.reason}`);
@@ -1873,7 +1873,7 @@ export async function summarizeItem(item, feed, env = {}) {
   }
 
   if (!summary) {
-    // Ohne (g√ºltige) KI: kurzen Auszug aus der Quellenbeschreibung √ºbernehmen,
+    // Ohne (g++ltige) KI: kurzen Auszug aus der Quellenbeschreibung ++bernehmen,
     // sofern einer vorliegt; sonst bleibt nur der Titel.
     const excerpt = clampToSentences(extractiveFallbackSummary(item.description || '', 2), 2, 420);
     if (excerpt && excerpt.length >= 20 && normalizeTitle(excerpt) !== normalizeTitle(title)) {
@@ -1939,21 +1939,21 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
       }
       const xml = await res.text();
       const parsed = parseRss(xml);
-      if (!parsed.length) throw new Error(`Feed ${feed.url} enth√§lt keine RSS-Eintr√§ge`);
+      if (!parsed.length) throw new Error(`Feed ${feed.url} enth+Òlt keine RSS-Eintr+Òge`);
       // Nur Meldungen mit klarem Politikbezug weiterreichen (Kultur, Sport,
-      // Lifestyle, Buntes und Jubil√§en fallen bei tagesschau heraus).
+      // Lifestyle, Buntes und Jubil+Òen fallen bei tagesschau heraus).
       const political = parsed.filter((item) => isPoliticalItem(item, feed));
       // Meldungen, die erst in der Zukunft (deutsche Ortszeit) datiert sind,
-      // sind Vorschau-/Fehlzeiten-Eintr√§ge der Quellen und noch nicht Teil des Briefs.
+      // sind Vorschau-/Fehlzeiten-Eintr+Òge der Quellen und noch nicht Teil des Briefs.
       const items = filterFutureItems(political, today);
       if (items.length !== political.length) {
-        console.warn(`[brief] Feed ${feed.url}: ${political.length - items.length} Meldung(en) mit Datum nach ${today} √ºbersprungen`);
+        console.warn(`[brief] Feed ${feed.url}: ${political.length - items.length} Meldung(en) mit Datum nach ${today} ++bersprungen`);
       }
       return { feed, items };
     } catch (err) {
       lastError = err;
-      // Netzwerkfehler, Timeouts und 5xx/429 sind vor√ºbergehend und werden
-      // erneut versucht; endg√ºltige 4xx (z. B. umgezogene Feed-URL) nicht.
+      // Netzwerkfehler, Timeouts und 5xx/429 sind vor++bergehend und werden
+      // erneut versucht; endg++ltige 4xx (z. B. umgezogene Feed-URL) nicht.
       const retryable = err?.retryable !== false;
       if (attempt >= FEED_RETRIES || !retryable) break;
       if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} :  neuer Versuch`);
@@ -1981,4 +1981,5 @@ export {
   hasCopiedSpan,
   hasExcessiveCopiedSpan,
 };
+
 
