@@ -244,14 +244,30 @@ const aboutSentences = [
       function plainText(b){ return b.claim + ': Quelle: ' + (b.source||'') + (b.url ? ', ' + b.url : '') + (b.date ? ' ('+fmtDate(b.date)+')' : '') + '.'; }
       function apaText(b){ const y=(b.date||'').slice(0,4) || 'o. J.'; return (b.source||'Quelle') + ' ('+y+'). ' + b.claim + (b.url ? ' ' + b.url : ''); }
       function bibText(b){ const y=(b.date||'').slice(0,4) || 'nodate'; const key='abwaegen_' + y + '_' + Math.random().toString(36).slice(2,7); return '@misc{'+key+',\n  title = {'+b.claim.replace(/[{}]/g,'')+'},\n  author = {'+(b.source||'Abwägen')+'},\n  year = {'+y+'},\n  url = {'+(b.url||'')+'},\n  note = {Abgerufen: '+new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })+'}\n}'; }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+        return ok;
+      }
       document.querySelectorAll('.arg-cite-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const b = { claim: btn.getAttribute('data-claim')||'', source: btn.getAttribute('data-source')||'', url: btn.getAttribute('data-url')||'', date: btn.getAttribute('data-date')||'' };
           const mode = btn.getAttribute('data-cite');
           const text = mode === 'apa' ? apaText(b) : mode === 'bib' ? bibText(b) : plainText(b);
           const status = btn.closest('.arg-cite-menu')?.querySelector('.arg-cite-status');
-          try { await navigator.clipboard.writeText(text); if(status){ status.textContent='Kopiert.'; setTimeout(()=>status.textContent='',1500);} }
-          catch { if(status){ status.textContent='Kopieren nicht möglich.'; setTimeout(()=>status.textContent='',1500);} }
+          let copied = false;
+          try { await navigator.clipboard.writeText(text); copied = true; }
+          catch { copied = fallbackCopy(text); if (!copied) window.prompt('Kopieren:', text); }
+          if(status){ status.textContent = copied ? 'Kopiert.' : 'Kopieren nicht möglich.'; setTimeout(()=>status.textContent='',1500); }
         });
       });
     })();
