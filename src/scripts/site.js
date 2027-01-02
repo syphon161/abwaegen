@@ -1274,3 +1274,14 @@ if ('ontouchstart' in window) {
   if (typeof mq.addEventListener === 'function') mq.addEventListener('change', apply);
   else if (typeof mq.addListener === 'function') mq.addListener(apply);
 })();
+
+// Mehr-Sheet programmatisch schliessen (z. B. nach Thema- oder Sprachwahl im mobilen Menue)
+window.closeMoreMenu = () => {
+  const menu = document.getElementById('more-menu');
+  const btn = document.getElementById('more-toggle-mobile');
+  const backdrop = document.getElementById('more-backdrop');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (backdrop) backdrop.hidden = true;
+  document.body.classList.remove('more-open');
+};
