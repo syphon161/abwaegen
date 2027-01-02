@@ -183,7 +183,7 @@ const payload = {
       </div>
 
       <div class="wk-answer-grid" aria-label="Antwort">
-        <button type="button" class="wk-answer-btn" data-answer="2" style="min-height:72px;">
+        <button type="button" class="wk-answer-btn" data-answer="2">
           <span class="wk-answer-main">Stimme zu</span>
           <span class="wk-answer-key">Taste 1</span>
         </button>
@@ -191,7 +191,7 @@ const payload = {
           <span class="wk-answer-main">Eher zu</span>
           <span class="wk-answer-key">Taste 2</span>
         </button>
-        <button type="button" class="wk-answer-btn is-neutral" data-answer="0">
+        <button type="button" class="wk-answer-btn" data-answer="0">
           <span class="wk-answer-main">Neutral</span>
           <span class="wk-answer-key">Taste 3</span>
         </button>
@@ -726,6 +726,20 @@ const payload = {
       quizEl.hidden = true;
       doneEl.hidden = true;
       results.innerHTML = '<p class="empty">Noch keine Auswertung. Beantworte Fragen und klicke auf „Ergebnis anzeigen“.</p>';
+    }
+
+    // Fragekarte bleibt unter dem festen Header sichtbar; auf Mobil Platz für den festen Nach-oben-Button lassen.
+    const quizElStyle = document.getElementById('wk-quiz')?.style;
+    const doneActionsStyle = document.querySelector('#wk-done .actions')?.style;
+    if (quizElStyle) {
+      quizElStyle.scrollMarginTop = 'calc(var(--header-height) + 12px)';
+      quizElStyle.paddingBottom = 'calc(88px + env(safe-area-inset-bottom))';
+    }
+    if (doneActionsStyle) doneActionsStyle.paddingBottom = 'calc(88px + env(safe-area-inset-bottom))';
+
+    // Tastatur-Tipps nur dort anzeigen, wo eine Tastatur wirklich vorhanden ist (hover fähig).
+    if (window.matchMedia('(hover: none)').matches) {
+      document.querySelectorAll('.wk-answer-key, .wk-hint').forEach((el) => { el.style.display = 'none'; });
     }
   </script>
 </Base>
