@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import data from "../../../data/versprechen.json";
+import data from "../../data/versprechen.json";
 const items = data.items || [];
 const statuses = ["Umgesetzt","Teilweise","In Arbeit","Nicht umgesetzt","Ausdrücklich zurückgenommen"];
 function statusBadge(s){
