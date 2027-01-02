@@ -6,6 +6,8 @@ import report from "../../data/neutrality-report.json";
 import briefIndex from "../../data/brief/index.json";
 import landtagswahlen from "../../data/landtagswahlen.json";
 import parties from "../../data/parties.json";
+import dawumData from "../../data/dawum-surveys.json";
+import compass from "../../data/compass.json";
 import deMap from "../../data/germany-map.json";
 import argumentThemen from "../../data/argument-themen.json";
 import { selectBriefEntries, composeBriefSummary, composeBriefKeyPoints } from "../lib/brief-view.mjs";
@@ -35,7 +37,7 @@ const words = (t) => new Set(String(t || "").toLowerCase().match(/\p{L}{4,}/gu) 
 const repeatsLead = (t) => { const a = words(news[0]?.text); const b = words(t); return a.size && [...a].filter((w) => b.has(w)).length / a.size >= 0.6; };
 const news = keyPoints.filter((k) => !isEmptyLine(k.text));
 const lead = news[0] || null;
-const restNews = news.slice(1);
+const restNews = news.slice(1, 4);
 const sourceOf = (id) => allItems.find((e) => e.id === id)?.sources?.[0];
 
 const todayIso = berlinToday();
@@ -70,6 +72,19 @@ const bucketOf = (name) => {
 };
 const mapStates = deMap.states.map((st) => ({ ...st, bucket: bucketOf(st.name) }));
 
+const newestOf = (i) => [...(i.series || [])].sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+const poll = (dawumData.institutes || []).map((i) => ({ name: i.name, s: newestOf(i) })).filter((x) => x.s)
+  .sort((a, b) => b.s.date.localeCompare(a.s.date) || a.name.localeCompare(b.name, "de"))[0] || null;
+const pollRows = (dawumData.meta?.parties || []).map((p) => ({ name: p.name, v: poll?.s.results?.[p.id] }))
+  .sort((a, b) => (b.v ?? -1) - (a.v ?? -1) || a.name.localeCompare(b.name, "de"))
+  .concat({ name: "Sonstige", v: poll?.s.results?.sonstige });
+const pollMax = Math.max(1, ...pollRows.map((r) => r.v ?? 0));
+const thesis = compass.questions?.[0] || null;
+const mapTitle = (name) => {
+  const l = landtagswahlen.find((x) => x.state === name) || {};
+  const d = (l.nextDate && l.nextDate >= todayIso) ? l.nextDate : (l.date && l.date >= todayIso ? l.date : null);
+  return `${name}: ${d ? fmtDate(d) : "Termin offen"}`;
+};
 const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
 ---
 
@@ -80,7 +95,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
       <h1 id="hx-title">{lead ? <a href={lead.href}>{lead.text}</a> : "Für heute liegt noch kein Brief vor."}</h1>
       {latestDayData?.summary?.ai && summaryLines.length ? (
         <div class="hx-summary">
-          <ul>{summaryLines.filter((t) => !repeatsLead(t)).map((t) => <li>{t}</li>)}</ul>
+          <ul>{summaryLines.filter((t) => !repeatsLead(t)).slice(0, 3).map((t) => <li>{t}</li>)}</ul>
           <p class="hx-note">KI-Zusammenfassung (Workers AI). <a href="/ki-transparenz/">So wird sie geprüft</a></p>
         </div>
       ) : null}
@@ -102,8 +117,9 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
       <strong>Wahlen</strong>
       <span class="tile-sub">{nextElection ? `${nextElection.state}: ${fmtDate(nextElection.date)}, in ${nextElectionDays} Tagen` : "Termin: keine Angabe"}</span>
       <svg class="tile-germany" viewBox={deMap.viewBox} role="img" aria-label="Deutschlandkarte: Zeit bis zur nächsten Landtagswahl">
-        {mapStates.map((st) => <path class={`st st-${st.bucket}`} d={st.d}><title>{st.name}</title></path>)}
+        {mapStates.map((st) => <path class={`st st-${st.bucket}`} d={st.d} data-info={mapTitle(st.name)}><title>{mapTitle(st.name)}</title></path>)}
       </svg>
+      <span class="map-info" data-map-info aria-live="polite">Fahr über ein Bundesland</span>
       <span class="legend"><span><i class="st-soon"></i>bis 6 Monate</span><span><i class="st-mid"></i>bis 18 Monate</span><span><i class="st-later"></i>später</span><span><i class="st-unknown"></i>offen</span></span>
     </a>
     <a class="tile tile-parties" href="/parteien/">
@@ -116,12 +132,22 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
       <span class="tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>
       <strong>Argumente</strong>
       <span class="tile-sub">{sampleArgument ? sampleArgument.question : "Pro und Contra mit Quellen"}</span>
+      <span class="bar" aria-hidden="true"><i style={`width:${proShare}%`}></i></span>
       <span class="procon"><b>{samplePro} Pro</b><b>{sampleContra} Contra</b></span>
     </a>
+    <a class="tile tile-poll" href="/umfragen/">
+      <strong>Sonntagsfrage</strong>
+      <span class="tile-sub">{poll ? `${poll.name}, ${fmtDate(poll.s.date)}. Umfrage, keine Prognose.` : "keine Angabe"}</span>
+      <span class="poll">{pollRows.map((r) => (
+        <span class="poll-row"><span>{r.name}</span><span class="poll-track"><i style={`width:${((r.v ?? 0) / pollMax) * 100}%`}></i></span><b>{typeof r.v === "number" ? `${String(r.v).replace(".", ",")} %` : "k. A."}</b></span>
+      ))}</span>
+    </a>
     <a class="tile tile-compass" href="/wahlkompass/">
-      <span class="tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-      <span class="tile-text"><strong>Wahlkompass</strong><span class="tile-sub">Thesen beantworten und mit Parteipositionen vergleichen. Bleibt in deinem Browser.</span></span>
-      <span class="tile-go">Starten →</span>
+      <strong>Wahlkompass</strong>
+      <span class="tile-sub">Beispielthese. Deine Antworten bleiben im Browser.</span>
+      <span class="thesis">{thesis?.text || thesis?.question || thesis?.statement || thesis?.thesis}</span>
+      <span class="answers"><span>Stimme zu</span><span>Neutral</span><span>Stimme nicht zu</span></span>
+      <span class="tile-go">Wahlkompass starten →</span>
     </a>
   </nav>
 
@@ -170,6 +196,11 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
     </div>
   </section>
 </Base>
+
+<script>
+  const info = document.querySelector("[data-map-info]");
+  document.querySelectorAll(".tile-germany path").forEach((p) => p.addEventListener("pointerenter", () => { if (info) info.textContent = p.getAttribute("data-info"); }));
+</script>
 
 <style>
   .hx-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;padding:40px 0 48px}
@@ -238,4 +269,31 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
   .tile-go{padding:12px 22px;border-radius:999px;background:var(--color-primary);color:var(--color-bg);font-weight:700;white-space:nowrap}
   @media (max-width:900px){.tile-map,.tile-parties,.tile-args,.tile-compass{grid-column:span 12;grid-row:auto}.hx-more{border-left:0;border-top:1px solid var(--color-border);padding:24px 0 0}.tile-germany{height:320px}}
   @media (max-width:520px){.tile{padding:22px}.tile-compass{flex-direction:column;align-items:flex-start}}
+  .hx-top{padding-block:28px !important}
+  .hx-lead h1{font-size:clamp(28px,3.2vw,40px);margin-bottom:16px}
+  .hx-summary ul{font-size:16px}
+  .hx-more li{padding:12px 0}
+  .tile-map{grid-column:span 7}
+  .tile-germany{height:460px}
+  .tile-germany path{transition:opacity .15s}
+  .tile-germany path:hover{opacity:.65}
+  .map-info{align-self:center;padding:8px 16px;border-radius:999px;background:var(--color-bg-muted);font-weight:600;font-size:14px}
+  .legend{justify-content:center}
+  .bar{display:block;height:12px;margin-top:auto;border-radius:999px;overflow:hidden;background:color-mix(in srgb,var(--color-primary) 30%,var(--color-surface))}
+  .bar i{display:block;height:100%;background:var(--color-primary)}
+  .bar + .procon{margin-top:0;padding-top:4px}
+  .tile-poll{grid-column:span 6}
+  .tile-compass{grid-column:span 6;flex-direction:column;align-items:stretch;gap:10px;background:var(--color-surface)}
+  .poll{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+  .poll-row{display:grid;grid-template-columns:72px 1fr 56px;align-items:center;gap:10px;font-size:14px}
+  .poll-row b{text-align:right;font-variant-numeric:tabular-nums}
+  .poll-track{height:10px;border-radius:999px;background:var(--color-bg-muted);overflow:hidden}
+  .poll-track i{display:block;height:100%;background:var(--color-primary);border-radius:999px}
+  .thesis{margin:auto 0;padding:24px;border-radius:20px;background:var(--color-primary-soft);font-family:var(--font-serif);font-size:22px;line-height:1.35}
+  .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .answers span{display:grid;place-items:center;padding:10px;text-align:center;border:1px solid var(--color-border);border-radius:999px;font-size:14px;font-weight:600}
+  .tile-compass .tile-go{align-self:flex-start;margin-top:8px}
+  .hx-facts,.hx-faq{margin-top:16px !important;margin-bottom:0;padding:28px !important;border:1px solid var(--color-border);border-radius:28px;background:var(--color-surface)}
+  .hx-faq{margin-bottom:32px}
+  @media (max-width:900px){.tile-map,.tile-poll,.tile-compass{grid-column:span 12}.tile-germany{height:340px}}
 </style>
