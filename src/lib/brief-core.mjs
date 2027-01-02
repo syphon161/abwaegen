@@ -1815,6 +1815,15 @@ function generateTermineSummary(item) {
   return clampToSentences(text, 1, 200);
 }
 
+// Erkennt Liveblog/Ticker-Einträge anhand von Titel und Beschreibung
+export function isLiveblogEntry(entry = {}) {
+  const t = String(entry.title || '').toLowerCase();
+  const d = String(entry.description || '').toLowerCase();
+  if (/liveblog|liveticker|im liveblog|im ticker/.test(t)) return true;
+  if (/minute für minute|laufender bericht/.test(d)) return true;
+  return false;
+}
+
 // Export all needed functions
 export {
   categoryDescription,
