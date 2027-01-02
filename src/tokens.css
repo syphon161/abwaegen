@@ -761,7 +761,11 @@ details.details > summary::-webkit-details-marker, .details > summary::-webkit-d
    TABS
    ============================================================ */
 .tabs { display: flex; flex-direction: column; gap: 16px; }
-.tab-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab-list { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+.tab-list::-webkit-scrollbar { height: 6px; }
+.tab-list::-webkit-scrollbar-track { background: transparent; }
+.tab-list::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+.tab-list::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
 .tab-btn { min-height: 44px; padding: 10px 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--font-size-3); cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast); }
 .tab-btn:hover { background: var(--color-bg-muted); }
 .tab-btn.is-active { background: var(--color-primary-soft); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border)); font-weight: 600; }

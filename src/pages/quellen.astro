@@ -32,28 +32,32 @@ const fmtDate = (d) => d || '';
       <p class="small muted" id="source-count" style="margin-top:10px;">{okItems.length} Quellen angezeigt</p>
     </div>
 
-    <div class="source-grid" id="source-grid">
-      {okItems.length === 0 ? (
-        <div class="card" id="source-empty" style="grid-column: 1 / -1;">
-          <p style="margin:0;">Keine Quellen gefunden.</p>
-        </div>
-      ) : (
-        okItems.map((s) => (
-          <article class="card source-card" data-type={s.type || "Sonstige"} data-search={(s.name+' '+s.url+' '+(s.type||'')+' '+(s.about||'')+' '+(s.usedIn||[]).join(' ')).toLowerCase()}>
-            <div class="source-card-top">
-              <span class="badge">{s.type || "Sonstige"}</span>
-              <span class="small muted">HTTP {s.httpStatus || 200}</span>
-            </div>
-            <h2 class="source-card-title">{s.name || s.url}</h2>
-            <p class="small muted source-card-about">{s.about || "Keine Einordnung hinterlegt."}</p>
-            <dl class="finance-dl" style="margin-top:10px;">
-              <div><dt>URL</dt><dd><a class="inline" href={s.url} target="_blank" rel="noopener noreferrer">{s.url}</a></dd></div>
-              <div><dt>Abrufdatum</dt><dd>{fmtDate(s.checkedAt)}</dd></div>
-              <div><dt>Wo wird sie benutzt</dt><dd>{(s.usedIn && s.usedIn.length) ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "keine Angabe") }</dd></div>
-            </dl>
-          </article>
-        ))
-      )}
+    <div class="source-table-wrap" tabindex="0" role="region" aria-label="Quellenliste">
+      <table class="source-table" id="source-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 35%;">Name</th>
+            <th scope="col" style="width: 20%;">Domain</th>
+            <th scope="col" style="width: 20%;">Typ</th>
+            <th scope="col" style="width: 15%;">Abrufdatum</th>
+            <th scope="col" style="width: 10%;"></th>
+          </tr>
+        </thead>
+        <tbody id="source-tbody">
+          {okItems.map((s, idx) => (
+            <tr class="source-row" data-type={s.type || "Sonstige"} data-search={(s.name+' '+getDomain(s.url)+' '+(s.type||'')+' '+(s.about||'')+' '+(s.usedIn||[]).join(' ')).toLowerCase()} data-index={idx}>
+              <td>
+                <span class="source-name">{s.name || getDomain(s.url)}</span>
+                {s.about && <span class="source-about">{s.about}</span>}
+              </td>
+              <td><a class="source-domain" href={s.url} target="_blank" rel="noopener noreferrer">{getDomain(s.url)}</a></td>
+              <td><span class="badge">{s.type || "Sonstige"}</span></td>
+              <td class="source-date">{fmtDate(s.checkedAt)}</td>
+              <td><span class="source-used" title={s.usedIn && s.usedIn.length ? s.usedIn.join(", ") : (s.curated ? "Kuratierte Quellenbibliothek (noch nicht im Inhalt verlinkt)" : "keine Angabe") }>{s.usedIn && s.usedIn.length ? s.usedIn.length + "×" : (s.curated ? "—" : "—")}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
     <div class="source-more-wrap">
       <button type="button" id="source-show-more" class="btn" hidden>Mehr Quellen anzeigen</button>

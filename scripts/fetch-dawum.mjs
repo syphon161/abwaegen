@@ -156,18 +156,20 @@ async function main() {
     institutes
   };
 
-  // Keep the file stable when no survey changed: the daily update job must not
-  // create a commit just because of a new retrieval timestamp.
+  // Prüfen, ob sich die Institutsdaten geändert haben (für Commit-Entscheidung)
   const target = path.join('src', 'data', 'dawum-surveys.json');
+  let dataChanged = true;
   if (fs.existsSync(target)) {
     try {
       const existing = JSON.parse(fs.readFileSync(target, 'utf8'));
       if (JSON.stringify(existing.institutes) === JSON.stringify(output.institutes)) {
-        output.meta.retrieved = existing.meta?.retrieved || output.meta.retrieved;
-        console.log('[fetch-dawum] Keine neuen Umfragen. Der Zeitstempel bleibt unverändert.');
+        dataChanged = false;
+        console.log('[fetch-dawum] Keine neuen Umfragen. Daten unverändert.');
       }
     } catch { /* rewrite below */ }
   }
+  // Zeitstempel immer auf aktuellen Abrufzeitpunkt setzen, damit der Stand auf der Seite aktuell ist
+  output.meta.retrieved = new Date().toISOString();
   const finalJson = JSON.stringify(output, null, 2) + '\n';
   const finalBytes = Buffer.byteLength(finalJson);
   if (finalBytes > MAX_BYTES) throw new Error(`Output is ${finalBytes} bytes, over the ${MAX_BYTES} byte limit`);
