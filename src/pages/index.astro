@@ -28,6 +28,15 @@ const briefCount = selected.length;
 const aiSummary = composeBriefSummary(allItems, { daySummary: latestDayData?.summary, max: 5 });
 const keyPoints = composeBriefKeyPoints(allItems, { preferTitles: true, max: 5 });
 
+const isEmptyLine = (t) => /teilt mit[.:]?\s*$|liveblog|\+\+/i.test(String(t || ""));
+const summaryLines = aiSummary.filter((t) => !isEmptyLine(t));
+const words = (t) => new Set(String(t || "").toLowerCase().match(/\p{L}{4,}/gu) || []);
+const repeatsLead = (t) => { const a = words(news[0]?.text); const b = words(t); return a.size && [...a].filter((w) => b.has(w)).length / a.size >= 0.6; };
+const news = keyPoints.filter((k) => !isEmptyLine(k.text));
+const lead = news[0] || null;
+const restNews = news.slice(1);
+const sourceOf = (id) => allItems.find((e) => e.id === id)?.sources?.[0];
+
 const todayIso = berlinToday();
 const daysUntil = (dateStr) => {
   if (!dateStr) return null;
@@ -56,195 +65,75 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
 ---
 
 <Base title="Abwägen" description="Abwägen zeigt, was Parteien versprechen, was sie getan haben und wie das belegt ist. Quellen und Datum bei jeder Aussage, ohne Wahlempfehlung." active="">
-  <section class="home-brief" aria-labelledby="brief-title">
-    <header class="home-brief-head">
-      <h1 id="brief-title">Heute im Brief</h1>
-      <p class="home-brief-date">
-        <time datetime={latestDay?.date || undefined}>{fmtDate(latestDay?.date)}</time>
-        {latestDay ? <span> · {briefCount} {briefCount === 1 ? "Meldung" : "Meldungen"}</span> : null}
-      </p>
-    </header>
-
-    {latestDayData?.summary?.ai && aiSummary.length ? (
-      <div class="home-brief-summary" aria-label="KI-Zusammenfassung des Tages">
-        <p class="home-brief-summary-label">KI-Zusammenfassung</p>
-        <p>{aiSummary.map((s) => <span>{s} </span>)}</p>
-        <p class="home-brief-summary-note">Automatisch erzeugt von Workers AI, ausschließlich aus den Meldungen dieses Tages. Jede Zahl, jeder Name und jeder Begriff wurde gegen die Quellen geprüft.</p>
-      </div>
-    ) : null}
-
-    {keyPoints.length ? (
-      <ol class="home-brief-points" aria-label="Die wichtigsten Meldungen mit Quelle">
-        {keyPoints.map((point) => {
-          const entry = allItems.find((e) => e.id === point.id);
-          const source = entry?.sources?.[0];
-          const sourceLabel = source?.label || hostOf(source?.url) || "keine Angabe";
-          const sourceUrl = source?.url;
-          const category = entry?.category;
-          return (
-            <li class="home-brief-point">
-              <a class="home-brief-point-title" href={point.href}>{point.text}</a>
-              <span class="home-brief-point-meta">
-                {category ? <span class="home-brief-point-cat">{catLabel(category)}</span> : null}
-                {sourceUrl ? (
-                  <a class="home-brief-point-source" href={sourceUrl} target="_blank" rel="noopener noreferrer">Quelle: {sourceLabel}</a>
-                ) : (
-                  <span>Quelle: {sourceLabel}</span>
-                )}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    ) : (
-      <p class="home-brief-empty">Keine Angabe: für heute liegt noch kein Brief vor.</p>
-    )}
-
-    <footer class="home-brief-foot">
-      <a class="lp-textlink" href="/brief/">Zum Brief <Icon name="arrow-right" size={15} class="lp-arrow" /></a>
-    </footer>
-  </section>
-
-  <section class="home-cards" aria-labelledby="cards-title">
-    <h2 id="cards-title" class="visually-hidden">Entdecken</h2>
-
-    <article class="home-card">
-      <header class="home-card-head">
-        <p class="home-card-kicker">Orientierung</p>
-        <h3 class="home-card-title">Wahlkompass</h3>
-      </header>
-      <p class="home-card-desc">Thesen beantworten, Parteipositionen vergleichen. Die Auswertung läuft lokal im Browser, ohne Tracking und ohne Wahlempfehlung.</p>
-      <footer class="home-card-foot">
-        <a class="home-card-cta" href="/wahlkompass/">Wahlkompass starten <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </footer>
-    </article>
-
-    <article class="home-card">
-      <header class="home-card-head">
-        <p class="home-card-kicker">Termine</p>
-        <h3 class="home-card-title">Nächste Wahl</h3>
-      </header>
-      {nextElection ? (
-        <>
-          <p class="home-card-next"><strong>{nextElection.state}</strong> · <time datetime={nextElection.date}>{fmtDate(nextElection.date)}</time>{nextElectionDays !== null ? <span> in {nextElectionDays} Tagen</span> : null}</p>
-          {nextElection.sourceUrl ? (
-            <p class="home-card-next-src">Quelle: <a href={nextElection.sourceUrl} target="_blank" rel="noopener noreferrer">{nextElection.sourceLabel || "amtliche Quelle"}</a></p>
-          ) : null}
-        </>
-      ) : (
-        <p class="home-card-next">keine Angabe</p>
-      )}
-      <footer class="home-card-foot">
-        <a class="home-card-cta" href="/wahlen/">Alle Wahlen ansehen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </footer>
-    </article>
-
-    <article class="home-card">
-      <header class="home-card-head">
-        <p class="home-card-kicker">Vergleich</p>
-        <h3 class="home-card-title">Parteien</h3>
-      </header>
-      <p class="home-card-desc">{allParties.length} Parteien alphabetisch, Programme und Positionen mit Quellen.</p>
-      <div class="home-card-logos" role="list" aria-label={`Alle ${allParties.length} Parteien`}>
-        {allParties.map((p) => (
-          <a class="home-card-logo" href={'/parteien/' + p.id + '/'} aria-label={p.name}>
-            <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" decoding="async" fetchpriority="low" />
-          </a>
+  <section class="hx-top" aria-labelledby="hx-title">
+    <div class="hx-lead">
+      <p class="hx-kicker">Heute im Brief · {fmtDate(latestDay?.date)}</p>
+      <h1 id="hx-title">{lead ? <a href={lead.href}>{lead.text}</a> : "Für heute liegt noch kein Brief vor."}</h1>
+      {latestDayData?.summary?.ai && summaryLines.length ? (
+        <div class="hx-summary">
+          <ul>{summaryLines.filter((t) => !repeatsLead(t)).map((t) => <li>{t}</li>)}</ul>
+          <p class="hx-note">KI-Zusammenfassung (Workers AI). <a href="/ki-transparenz/">So wird sie geprüft</a></p>
+        </div>
+      ) : null}
+      <a class="hx-button" href="/brief/">Ganzen Brief lesen <Icon name="arrow-right" size={16} /></a>
+    </div>
+    <div class="hx-more">
+      <h2>Außerdem heute</h2>
+      <ul>
+        {restNews.map((k) => (
+          <li><a href={k.href}>{k.text}</a><span>{sourceOf(k.id)?.label || hostOf(sourceOf(k.id)?.url) || "keine Angabe"}</span></li>
         ))}
-      </div>
-      <footer class="home-card-foot">
-        <a class="home-card-cta" href="/parteien/">Parteien ansehen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </footer>
-    </article>
-
-    <article class="home-card">
-      <header class="home-card-head">
-        <p class="home-card-kicker">Pro und Contra</p>
-        <h3 class="home-card-title">Argumente</h3>
-      </header>
-      {sampleArgument ? (
-        <>
-          <p class="home-card-arg-q">{sampleArgument.question}</p>
-          <div class="home-card-arg-track" aria-hidden="true">
-            <span class="home-card-arg-pro" style={`width:${proShare}%`}></span>
-            <span class="home-card-arg-contra" style={`width:${100 - proShare}%`}></span>
-          </div>
-          <p class="home-card-arg-counts"><span>Pro {samplePro}</span><span>Contra {sampleContra}</span></p>
-        </>
-      ) : (
-        <p class="home-card-desc">keine Angabe</p>
-      )}
-      <footer class="home-card-foot">
-        <a class="home-card-cta" href="/argumente/">Argumente lesen <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
-      </footer>
-    </article>
+      </ul>
+    </div>
   </section>
 
-  <section class="home-neutral" aria-labelledby="neutral-title">
-    <header class="home-neutral-head">
-      <p class="home-neutral-kicker">Neutralität</p>
-      <h2 id="neutral-title">Neutralität, die man prüfen kann.</h2>
-    </header>
-    <dl class="home-neutral-metrics">
-      <div class="home-neutral-metric">
-        <dt>Verlinkte Quellen</dt>
-        <dd>
-          <a class="home-neutral-value metric-value metric-value-link" href="/quellen/" data-count={metric(report.linkedSources, null)}>{metric(report.linkedSources)}</a>
-          <span class="home-neutral-sub">{typeof report.linkedSourcesTotal === "number" ? `von ${report.linkedSourcesTotal} geprüften URLs` : "keine Angabe"}</span>
-          {typeof report.linkedSourcesTotal === "number" && typeof report.linkedSources === "number" && report.linkedSourcesTotal > report.linkedSources ? (
-            <a class="home-neutral-sub home-neutral-sub-link" href="/quellen/#nicht-verlinkt">{report.linkedSourcesTotal - report.linkedSources} nicht verlinkbar (Liste)</a>
-          ) : null}
-        </dd>
-      </div>
-      <div class="home-neutral-metric">
-        <dt>Verlinkte Parteiprogramme</dt>
-        <dd><a class="home-neutral-value metric-value metric-value-link" href="/parteien/" data-count={metric(report.linkedProgrammes, null)}>{metric(report.linkedProgrammes)}</a><span class="home-neutral-sub">{typeof report.linkedProgrammesTotal === "number" ? `von ${report.linkedProgrammesTotal} Parteien` : "keine Angabe"}</span></dd>
-      </div>
-      <div class="home-neutral-metric">
-        <dt>Bundesländer mit Wahlergebnis</dt>
-        <dd><a class="home-neutral-value metric-value metric-value-link" href="/wahlen/" data-count={typeof report.statesWithResult === "number" && typeof report.statesTotal === "number" ? report.statesWithResult : null} data-count2={typeof report.statesTotal === "number" ? report.statesTotal : null} data-sep=" von ">{metric(report.statesWithResult)} von {metric(report.statesTotal)}</a><span class="home-neutral-sub">letzte Landtagswahl im Datensatz</span></dd>
-      </div>
-      <div class="home-neutral-metric">
-        <dt>Externe Verbindungen beim Laden</dt>
-        <dd><a class="home-neutral-value metric-value metric-value-link" href="/datenschutz/" data-count={metric(report.externalConnections, null)}>{metric(report.externalConnections)}</a><span class="home-neutral-sub">kein Tracking, keine Fremd-Requests</span></dd>
-      </div>
+  <nav class="hx-tools" aria-label="Werkzeuge">
+    <a class="hx-tool" href="/wahlkompass/"><strong>Wahlkompass</strong><span>Thesen beantworten und mit Parteipositionen vergleichen.</span><em>Starten →</em></a>
+    <a class="hx-tool" href="/wahlen/"><strong>Nächste Wahl</strong><span>{nextElection ? `${nextElection.state}, ${fmtDate(nextElection.date)} (in ${nextElectionDays} Tagen)` : "keine Angabe"}</span><em>Alle Termine →</em></a>
+    <a class="hx-tool" href="/parteien/"><strong>Parteien</strong><span>{allParties.length} Parteien mit Programmen und Quellen.</span><em>Ansehen →</em></a>
+    <a class="hx-tool" href="/argumente/"><strong>Argumente</strong><span>{sampleArgument ? sampleArgument.question : "Pro und Contra mit Quellen."}</span><em>Pro und Contra →</em></a>
+  </nav>
+
+  <section class="hx-facts" aria-labelledby="hx-facts-title">
+    <h2 id="hx-facts-title">Neutralität, die man prüfen kann</h2>
+    <dl>
+      <div><dt>Verlinkte Quellen</dt><dd>{metric(report.linkedSources)}</dd></div>
+      <div><dt>Parteiprogramme</dt><dd>{metric(report.linkedProgrammes)}</dd></div>
+      <div><dt>Länder mit Wahlergebnis</dt><dd>{metric(report.statesWithResult)} von {metric(report.statesTotal)}</dd></div>
+      <div><dt>Fremd-Requests</dt><dd>{metric(report.externalConnections)}</dd></div>
     </dl>
-    <p class="home-neutral-note">Datenstand: <time datetime={report.generatedAt}>{fmtDate(report.generatedAt)}</time>. Zahlen werden beim Build aus den Projektdaten berechnet.</p>
-    <a class="lp-textlink" href="/neutralitaet/">Zum Prüfstand <Icon name="arrow-right" size={16} class="lp-arrow" /></a>
+    <a href="/neutralitaet/">Zum Prüfstand →</a>
   </section>
 
-  <section class="home-faq" aria-labelledby="faq-title">
-    <header class="home-faq-head">
-      <p class="home-faq-kicker">FAQ</p>
-      <h2 id="faq-title">Kurz erklärt</h2>
-    </header>
+  <section class="hx-faq" aria-labelledby="hx-faq-title">
+    <h2 id="hx-faq-title">Kurz erklärt</h2>
     <div class="home-faq-list">
-      <details class="home-faq-item" open>
-        <summary><span>Wer steckt dahinter?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+      <details class="home-faq-item">
+        <summary><span>Wer steckt dahinter?</span></summary>
         <div class="home-faq-a"><p>Abwägen ist ein unabhängiges, öffentliches Informationsprojekt. Ziel ist nachvollziehbare politische Orientierung mit offenen Quellen. Details stehen im <a href="/impressum/">Impressum</a> und auf <a href="https://github.com/syphon161/abwaegen" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div>
       </details>
       <details class="home-faq-item">
-        <summary><span>Wie finanziert sich das?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <summary><span>Wie finanziert sich das?</span></summary>
         <div class="home-faq-a"><p>Abwägen ist werbefrei und trackingfrei. Es wird als privates, öffentlich zugängliches Informationsprojekt betrieben. Es gibt keine Werbeeinnahmen, keine Spendenwerbung und keine Parteifinanzierung. Hinweise stehen im <a href="/impressum/">Impressum</a> und im Repository.</p></div>
       </details>
       <details class="home-faq-item">
-        <summary><span>Woher kommen die Daten?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <summary><span>Woher kommen die Daten?</span></summary>
         <div class="home-faq-a"><p>Die Daten stammen aus offiziellen Quellen und offenen Schnittstellen, zum Beispiel vom Deutschen Bundestag, der Bundeswahlleiterin und abgeordnetenwatch.de. Jede inhaltliche Aussage wird mit Quelle und Datum versehen. Die verwendeten Quellen stehen in der <a href="/quellen/">Quellenübersicht</a>.</p></div>
       </details>
       <details class="home-faq-item">
-        <summary><span>Wie oft wird aktualisiert?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <summary><span>Wie oft wird aktualisiert?</span></summary>
         <div class="home-faq-a"><p>Inhalte werden laufend aktualisiert: Daily Brief und Wahltermine täglich, namentliche Abstimmungen wöchentlich. Der aktuelle Datenstand steht auf der Startseite.</p></div>
       </details>
       <details class="home-faq-item">
-        <summary><span>Wie wird KI genutzt?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <summary><span>Wie wird KI genutzt?</span></summary>
         <div class="home-faq-a"><p>KI wird nur für Textentwürfe eingesetzt: beim Daily Brief und bei Programmzusammenfassungen. Diese Texte sind als KI-Entwurf gekennzeichnet. Wahlkompass, Aussagen und Versprechen-Tracker arbeiten regelbasiert ohne KI-Bewertung. Details stehen auf der Seite <a href="/ki-transparenz/">KI-Transparenz</a>.</p></div>
       </details>
       <details class="home-faq-item">
-        <summary><span>Gibt es eine Wahlempfehlung?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <summary><span>Gibt es eine Wahlempfehlung?</span></summary>
         <div class="home-faq-a"><p>Nein. Abwägen gibt keine Wahlempfehlung. Der Wahlkompass vergleicht nur Ihre Antworten mit dokumentierten Parteipositionen; die Auswertung erfolgt lokal im Browser.</p></div>
       </details>
       <details class="home-faq-item">
-        <summary><span>Wie melde ich Fehler?</span><span class="home-faq-icon" aria-hidden="true"></span></summary>
+        <summary><span>Wie melde ich Fehler?</span></summary>
         <div class="home-faq-a"><p>Am besten über <a href="https://github.com/syphon161/abwaegen/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues</a> mit Seitenlink, kurzer Beschreibung und wenn möglich einer besseren Primärquelle. Dokumentierte Korrekturen stehen auf der Seite <a href="/korrekturen/">Korrekturen</a>.</p></div>
       </details>
     </div>
@@ -252,108 +141,39 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
 </Base>
 
 <style>
-  .home-brief{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--color-border)}
-  .home-brief-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--color-text)}
-  .home-brief-head h1{margin:0;font-family:var(--font-serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
-  .home-brief-date{margin:0;font-size:var(--font-size-2);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
-  .home-brief-date time{color:var(--color-text);font-weight:700}
-  .home-brief-summary{margin-bottom:22px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
-  .home-brief-summary-label{margin:0 0 10px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
-  .home-brief-summary p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text);max-width:75ch}
-  .home-brief-summary-note{margin:12px 0 0 !important;font-size:var(--font-size-1);color:var(--color-text-muted);line-height:1.5}
-  .home-brief-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-  .home-brief-point{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);transition:border-color var(--transition-fast),box-shadow var(--transition-fast)}
-  .home-brief-point:hover{border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));box-shadow:var(--shadow-sm)}
-  .home-brief-point-title{margin:0;font-size:var(--font-size-3);font-weight:600;line-height:1.45;color:var(--color-text);text-decoration:none}
-  .home-brief-point-title:hover{text-decoration:underline;text-underline-offset:3px}
-  .home-brief-point-text{font-size:var(--font-size-3);line-height:1.6;color:var(--color-text)}
-  .home-brief-point-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:var(--font-size-2);color:var(--color-text-muted)}
-  .home-brief-point-cat{font-size:var(--font-size-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)}
-  .home-brief-point-source{color:var(--color-primary);font-weight:600;text-decoration:none;text-underline-offset:3px}
-  .home-brief-point-source:hover{text-decoration:underline}
-  .home-brief-empty{margin:0;padding:20px;color:var(--color-text-muted);text-align:center;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md)}
-  .home-brief-foot{margin-top:20px;text-align:center}
-
-  .home-cards{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);align-items:stretch;padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--color-border)}
-  .home-cards .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .home-card{display:flex;flex-direction:column;height:100%;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:clamp(20px,2.5vw,28px);box-shadow:var(--shadow-sm);transition:border-color var(--transition-fast),box-shadow var(--transition-fast)}
-  .home-card:hover{border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));box-shadow:var(--shadow-md)}
-  .home-card-head{margin-bottom:14px}
-  .home-card-kicker{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
-  .home-card-title{margin:0;font-family:var(--font-serif);font-size:clamp(1.25rem,1.8vw,1.5rem);font-weight:600;line-height:1.2;letter-spacing:-.01em}
-  .home-card-desc{margin:0;flex:1 1 auto;font-size:var(--font-size-3);line-height:1.65;color:var(--color-text-soft)}
-  .home-card-next{margin:0 0 6px;flex:1 1 auto;font-family:var(--font-serif);font-size:1.1rem;line-height:1.4;color:var(--color-text)}
-  .home-card-next time{font-variant-numeric:tabular-nums}
-  .home-card-next-src{margin:0;font-size:var(--font-size-2);color:var(--color-text-muted)}
-  .home-card-next-src a{color:var(--color-primary);text-underline-offset:3px}
-  .home-card-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px;flex:1 1 auto;align-content:start}
-  .home-card-logo{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:6px;border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface);text-decoration:none;color:inherit}
-  .home-card-logo:focus-visible{outline:var(--focus-ring);outline-offset:2px}
-  .home-card-logo :global(.party-logo){width:100%;height:100%;min-width:0;max-width:100%;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .home-card-logo :global(.party-logo--pair){gap:3px}
-  .home-card-logo :global(.party-logo-img){max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-  .home-card-logo :global(.party-logo-text){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .home-card-arg-q{margin:0 0 12px !important;flex:1 1 auto;font-family:var(--font-serif);font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--color-text) !important}
-  .home-card-arg-track{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--color-border);margin-bottom:8px}
-  .home-card-arg-pro{display:block;height:100%;background:var(--color-primary)}
-  .home-card-arg-contra{display:block;height:100%;background:color-mix(in srgb,var(--color-primary) 20%,var(--color-bg-muted))}
-  .home-card-arg-counts{display:flex;justify-content:space-between;gap:10px;margin:0;font-size:var(--font-size-2);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
-  .home-card-foot{margin-top:auto;padding-top:16px}
-  .home-card-cta{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:var(--font-size-3);text-decoration:none}
-  .home-card-cta:hover,.home-card-cta:focus-visible{text-decoration:underline;text-underline-offset:4px}
-  .lp-arrow{transition:transform var(--transition-base)}
-  .lp-textlink:hover .lp-arrow,.lp-textlink:focus-visible .lp-arrow,.home-card-cta:hover .lp-arrow,.home-card-cta:focus-visible .lp-arrow{transform:translateX(4px)}
-  .lp-textlink{display:inline-flex;align-items:center;gap:8px;color:var(--color-primary);font-weight:700;font-size:var(--font-size-3);text-decoration:none}
-  .lp-textlink:hover,.lp-textlink:focus-visible{text-decoration:underline;text-underline-offset:4px}
-
-  .home-neutral{padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--color-border)}
-  .home-neutral-head{margin-bottom:22px}
-  .home-neutral-kicker{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
-  .home-neutral-head h2{margin:0;font-family:var(--font-serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
-  .home-neutral-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin:0}
-  .home-neutral-metric{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--color-border) 70%,transparent)}
-  .home-neutral-metric dt{margin:0 0 6px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
-  .home-neutral-metric dd{margin:0;display:flex;flex-direction:column;gap:4px}
-  .home-neutral-value{font-family:var(--font-serif);font-size:clamp(1.5rem,2.2vw,1.9rem);font-weight:600;line-height:1.1;color:var(--color-text);font-variant-numeric:tabular-nums;text-decoration:none}
-  .home-neutral-value:hover{color:var(--color-primary);text-decoration:underline;text-underline-offset:4px}
-  .home-neutral-sub{font-size:var(--font-size-2);line-height:1.5;color:var(--color-text-muted)}
-  .home-neutral-sub-link{color:var(--color-primary);text-decoration:underline;text-underline-offset:3px;width:fit-content}
-  .home-neutral-note{margin:18px 0 12px;font-size:var(--font-size-2);color:var(--color-text-muted)}
-  .home-neutral-note time{color:var(--color-text);font-weight:700}
-
-  .home-faq{padding:clamp(28px,4vw,44px) 0}
-  .home-faq-head{margin-bottom:18px}
-  .home-faq-kicker{margin:0 0 8px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
-  .home-faq-head h2{margin:0;font-family:var(--font-serif);font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:600;line-height:1.15;letter-spacing:-.015em}
-  .home-faq-list{border-top:1px solid var(--color-border)}
+  .hx-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;padding:40px 0 48px}
+  .hx-kicker{margin:0 0 12px;color:var(--color-primary);font-weight:700;font-size:14px}
+  .hx-lead h1{margin:0 0 24px;font-family:var(--font-serif);font-size:clamp(30px,4vw,48px);line-height:1.12;text-wrap:balance}
+  .hx-lead h1 a,.hx-more a{color:var(--color-text);text-decoration:none}
+  .hx-lead h1 a:hover,.hx-more a:hover{text-decoration:underline}
+  .hx-summary ul{margin:0;padding-left:20px;font-size:18px;line-height:1.6;max-width:62ch}
+  .hx-summary li{margin-bottom:8px}
+  .hx-note{font-size:13px;color:var(--color-text-muted);margin:12px 0 0}
+  .hx-note a,.hx-facts a{color:var(--color-primary)}
+  .hx-button{display:inline-flex;gap:8px;align-items:center;margin-top:24px;padding:13px 22px;border-radius:999px;background:var(--color-text);color:var(--color-bg);font-weight:700;text-decoration:none}
+  .hx-more{border-top:3px solid var(--color-text);padding-top:16px;align-self:start}
+  .hx-more h2{margin:0 0 4px;font-size:16px}
+  .hx-more ul{list-style:none;margin:0;padding:0}
+  .hx-more li{padding:16px 0;border-bottom:1px solid var(--color-border)}
+  .hx-more li a{display:block;font-weight:600;line-height:1.4}
+  .hx-more li span{display:block;margin-top:4px;font-size:13px;color:var(--color-text-muted)}
+  .hx-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .hx-tool{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:16px;background:var(--color-bg-muted);color:var(--color-text);text-decoration:none;border:1px solid transparent}
+  .hx-tool:hover{border-color:var(--color-primary)}
+  .hx-tool strong{font-family:var(--font-serif);font-size:21px}
+  .hx-tool span{line-height:1.5;color:var(--color-text-muted)}
+  .hx-tool em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;color:var(--color-primary)}
+  .hx-facts{margin-top:56px;padding:28px 0;border-block:1px solid var(--color-border)}
+  .hx-facts h2,.hx-faq h2{margin:0 0 20px;font-family:var(--font-serif);font-size:26px}
+  .hx-facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 16px}
+  .hx-facts dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+  .hx-facts dt{font-size:14px;color:var(--color-text-muted)}
+  .hx-facts dd{margin:0;font-family:var(--font-serif);font-size:32px}
+  .hx-faq{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:48px 0}
   .home-faq-item{border-bottom:1px solid var(--color-border)}
-  .home-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:14px 0;cursor:pointer;list-style:none;font-weight:600;font-size:var(--font-size-3);color:var(--color-text)}
-  .home-faq-item summary::-webkit-details-marker{display:none}
-  .home-faq-icon{position:relative;width:18px;height:18px;flex:none}
-  .home-faq-icon::before,.home-faq-icon::after{content:"";position:absolute;top:50%;left:50%;background:var(--color-text-muted);border-radius:2px;transition:transform var(--transition-base),background-color var(--transition-fast)}
-  .home-faq-icon::before{width:14px;height:2px;transform:translate(-50%,-50%)}
-  .home-faq-icon::after{width:2px;height:14px;transform:translate(-50%,-50%)}
-  .home-faq-item[open] .home-faq-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
-  .home-faq-item summary:hover .home-faq-icon::before,.home-faq-item summary:hover .home-faq-icon::after{background:var(--color-primary)}
-  .home-faq-a{padding:0 0 18px;max-width:62ch}
-  .home-faq-a p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text-soft)}
-  .home-faq-a a{color:var(--color-primary);text-underline-offset:3px}
-
-  @media (max-width:1100px){.home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:800px){.home-neutral-metrics{grid-template-columns:1fr}}
-  @media (max-width:680px){
-    .home-cards{grid-template-columns:1fr}
-    .home-neutral-metrics{grid-template-columns:1fr}
-    .home-card-logos{grid-template-columns:repeat(5,minmax(0,1fr))}
-  }
-  @media (max-width:390px){
-    .home-brief-head{flex-direction:column;align-items:flex-start}
-    .home-cards{gap:16px}
-    .home-card{padding:20px}
-    .home-neutral-metrics{gap:12px}
-    .home-faq-item summary{min-height:48px;padding:12px 0}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .lp-arrow,.home-faq-icon::before,.home-faq-icon::after{transition:none}
-  }
+  .home-faq-item summary{padding:16px 0;cursor:pointer;font-weight:600}
+  .home-faq-a{padding:0 0 16px;max-width:65ch;line-height:1.65}
+  .home-faq-a a{color:var(--color-primary)}
+  @media (max-width:900px){.hx-top{grid-template-columns:1fr;gap:32px;padding-top:24px}.hx-tools,.hx-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-faq{grid-template-columns:1fr;gap:0}}
+  @media (max-width:520px){.hx-tools{grid-template-columns:1fr}}
 </style>

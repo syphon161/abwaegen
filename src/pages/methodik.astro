@@ -67,6 +67,39 @@ import Base from "../layouts/Base.astro";
     <h2>Kennzahlen</h2>
     <p>Der <a href="/neutralitaet/">Neutralitätsbericht</a> wird aus den Daten erzeugt. Er zeigt Abdeckung und Quellenquote, nicht „Wahrheit“.</p>
 
+    <h2>Aufnahmeregel für Kontroversen</h2>
+    <p>Kontroversen zu Parteien werden in <code>data/parties.json</code> nur aufgenommen, wenn sie durch einen dieser Maßstäbe belegt sind:</p>
+    <ul>
+      <li><strong>Gerichtsurteile oder Gerichtsbeschlüsse</strong> (bundesdeutsche Gerichte, etwa Bundesgerichtshof, Bundesverwaltungsgericht, Bundesverfassungsgericht, Ober- oder Verwaltungsgerichte, Landesverfassungsgerichte),</li>
+      <li><strong>parlamentarische Untersuchungsausschüsse</strong> (Bund oder Länder), oder</li>
+      <li><strong>amtliche Feststellungen von Bundes- oder Landesbehörden</strong> (zum Beispiel Einstufungen durch das Bundesamt für Verfassungsschutz oder Landesverfassungsschutzbehörden).</li>
+    </ul>
+    <p>Bloße politische Debatten, Wahlkampfkritik, Gesetzgebungsverfahren, Medienberichte oder Ermittlungsverfahren ohne Urteil reichen nicht aus. Die Prüfung wurde mit derselben Suche für alle Parteien durchgeführt (alphabetisch, Stand 02.01.2027). Jede Partei wurde einzeln mit direktem Beleg abgearbeitet; wo kein Eintrag diese Regel erfüllt, steht „keine Einträge nach dieser Regel“.</p>
+
+    <h3>Ergebnis der Prüfung aller Parteien nach der Aufnahmeregel</h3>
+    <table>
+      <thead>
+        <tr><th>Partei</th><th>Ergebnis</th><th>Direkter Beleg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>AfD</td><td>Eintrag aufgenommen</td><td>Bundesamt für Verfassungsschutz: Einstufung als gesichert rechtsextremistische Bestrebung am 02.05.2025 (amtliche Feststellung); Verwaltungsgericht Köln hat die Hochstufung und ihre Bekanntgabe mit Beschluss vom 26.02.2026 vorläufig untersagt, das Hauptsacheverfahren steht noch aus (https://vg-koeln.nrw.de/behoerde/presse/Pressemitteilungen/05_26022026/index.php)</td></tr>
+        <tr><td>BSW</td><td>Eintrag aufgenommen</td><td>Bundesverfassungsgericht, Beschluss vom 20.10.2026 (veröffentlicht 18.11.2026, Az. 2 BvC 4/26): Wahlprüfungsbeschwerde zur Bundestagswahl 2025 als unzulässig verworfen (https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-074.html)</td></tr>
+        <tr><td>Bündnis 90/Die Grünen</td><td>keine Einträge nach dieser Regel</td><td>kein belegter Fall</td></tr>
+        <tr><td>CDU/CSU</td><td>Eintrag aufgenommen</td><td>Bundesgerichtshof, Pressemitteilung vom 11.07.2025 (Beschluss vom 29.04.2025, Az. 1 StR 238/24): Entscheidungen im Zusammenhang mit der Maskenbeschaffung in der Corona-Zeit (https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2025/2025126.html)</td></tr>
+        <tr><td>Die Heimat</td><td>2 Einträge aufgenommen</td><td>Bundesamt für Verfassungsschutz: Einstufung als rechtsextremistische Partei (amtliche Feststellung); Bundesverfassungsgericht, Urteil vom 17.01.2017 (Az. 2 BvB 1/13): NPD verfassungsfeindlich, Verbot abgelehnt (https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2017/bvg17-004.html)</td></tr>
+        <tr><td>Die Linke</td><td>Eintrag aufgenommen</td><td>Bundesverfassungsgericht, Pressemitteilung vom 15.10.2026 (bvg26-065): einstweilige Anordnung zugunsten der Partei im Organstreit gegen einen Instagram-Beitrag eines Bundesministeriums (https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2026/bvg26-065.html)</td></tr>
+        <tr><td>Die PARTEI</td><td>Eintrag aufgenommen</td><td>Bundesverfassungsgericht, Beschluss vom 12.04.2011 (Az. 2 BvC 12/10, veröffentlicht 20.04.2011): Wahlprüfungsbeschwerde als unzulässig verworfen (https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2011/bvg11-030.html)</td></tr>
+        <tr><td>DKP</td><td>Eintrag aufgenommen</td><td>Bundesamt für Verfassungsschutz: Führung als linksextremistisches Beobachtungsobjekt in den Verfassungsschutzberichten (amtlich), z. B. Verfassungsschutzbericht 2024 (https://www.verfassungsschutz.de/SharedDocs/publikationen/DE/verfassungsschutzberichte/2025-06-10-verfassungsschutzbericht-2024.pdf?__blob=publicationFile&v=4)</td></tr>
+        <tr><td>FDP</td><td>Eintrag aufgenommen</td><td>Bundesverwaltungsgericht, Urteil vom 27.04.2016 (Az. 6 C 5.15): Sanktionsbescheid wegen der sogenannten Möllemann-Spenden überwiegend rechtmäßig (https://www.bverwg.de/270416U6C5.15.0)</td></tr>
+        <tr><td>Freie Wähler</td><td>keine Einträge nach dieser Regel</td><td>kein belegter Fall</td></tr>
+        <tr><td>ÖDP</td><td>Eintrag aufgenommen</td><td>Bundesverfassungsgericht, Beschluss vom 10.12.2024 (veröffentlicht 18.12.2024, Az. 2 BvE 15/23): Organklage gegen Unterschriftenhürden zurückgewiesen (https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2024/bvg24-110.html)</td></tr>
+        <tr><td>SPD</td><td>Eintrag aufgenommen</td><td>Hamburgische Bürgerschaft, Parlamentarischer Untersuchungsausschuss „Cum-Ex Steuergeldaffäre" (28.10.2020 bis 20.02.2025) (https://www.hamburgische-buergerschaft.de/unsere-arbeit/ausschuesse/parlamentarischer-untersuchungsausschuss-cum-ex-steuergeldaffaere-804442)</td></tr>
+        <tr><td>SSW</td><td>Eintrag aufgenommen (überarbeitet)</td><td>Schleswig-Holsteinisches Landesverfassungsgericht, Urteile vom 13.09.2013 (Az. LVerfG 7/12, 9/12): Ausnahme von der Fünf-Prozent-Sperrklausel für Parteien nationaler Minderheiten verfassungsgemäß (https://www.schleswig-holstein.de/DE/justiz/gerichte-und-justizbehoerden/LVG/Presse/PI/2013_09_Urteil)</td></tr>
+        <tr><td>Tierschutzpartei</td><td>Eintrag aufgenommen</td><td>Bundesverfassungsgericht, Beschluss vom 08.10.2023 (Az. 2 BvQ 189/23, veröffentlicht 09.10.2023): Eilantrag zur gesonderten Nennung von Wahlergebnissen zurückgewiesen (https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/DE/2023/bvg23-088.html)</td></tr>
+        <tr><td>Volt</td><td>Eintrag aufgenommen</td><td>Verwaltungsgericht Köln, Eilbeschluss vom 20.05.2019 (Az. 6 L 1056/19): Wahl-O-Mat darf wegen Benachteiligung kleinerer Parteien nicht in der bisherigen Form weiterbetrieben werden (https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/vg-koeln-wahl-o-mat-darf-nicht-in-der-jetzigen-form-weiterbetrieben-werden-2019-05-21)</td></tr>
+      </tbody>
+    </table>
+
     <h2>Grenzen</h2>
     <p>Auch sorgfältige Auswahl kann Verzerrungen erzeugen. Deshalb gibt es den öffentlichen <a href="/korrekturen/">Korrekturweg</a>.</p>
   </section>
