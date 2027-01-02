@@ -33,7 +33,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   <section class="page-hero">
     <p class="kicker">Eleições</p>
     <h1>Datas and results.<br>Officially sourced.</h1>
-    <p class="dek">Eleições are referenced via official election authorities. Não forecasts, no recommendations.</p>
+    <p class="dek">Eleições are referenced via official election authorities. Sem previsões nem recomendações.</p>
   </section>
 
   <section class="content">
@@ -51,7 +51,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
       </table>
     </div>
     ) : (
-      <div class="notice"><p style="margin:0;">Não upcoming election date in this overview. Official dates: <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a> · <a href="https://www.wahlrecht.de/termine.htm" target="_blank" rel="noopener noreferrer">wahlrecht.de</a>.</p></div>
+      <div class="notice"><p style="margin:0;">Sem próxima data eleitoral nesta visão geral. Official dates: <a href="https://www.bundeswahlleiterin.de/" target="_blank" rel="noopener noreferrer">Bundeswahlleiterin</a> · <a href="https://www.wahlrecht.de/termine.htm" target="_blank" rel="noopener noreferrer">wahlrecht.de</a>.</p></div>
     )}
 
     <div class="section-index" style="margin-top:28px;"><span>Resultados</span><span>Passadas elections</span></div>
@@ -100,11 +100,11 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
         <span><i class="dot" style={dotStyle('Grüne')}></i>Greens</span>
         <span><i class="dot" style={dotStyle('AfD')}></i>AfD</span>
         <span><i class="dot" style={dotStyle('Die Linke')}></i>Left</span>
-        <span><i class="dot" style="background:var(--color-text-muted)"></i>Não constituency seat</span>
+        <span><i class="dot" style="background:var(--color-text-muted)"></i>Sem mandato de círculo eleitoral</span>
       </div>
       <p class="small muted" style="margin-top:8px;">Official geographic map: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer - constituency map/atlas</a>.</p>
     </div>
-    <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “Não constituency seat” means no seat assigned under the 2025 election law. Fonte: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Oficina electoral federal Open Data (CSV, kerg.csv)</a>.</p>
+    <p class="small muted" style="max-width:900px;">Official constituency results (first vote, seat assigned under second-vote coverage). “Sem mandato de círculo eleitoral” significa que não foi atribuído qualquer mandato ao abrigo da lei eleitoral de 2025. Fonte: <a class="inline" href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/opendata.html" target="_blank" rel="noopener noreferrer">Oficina electoral federal Open Data (CSV, kerg.csv)</a>.</p>
     <div class="split" style="gap:12px;margin:14px 0;"><div class="field" style="max-width:420px;margin:0;"><label for="wk-filter">Filtrar constituency or state</label><input id="wk-filter" type="search" placeholder="Berlin, 001 ..." /></div><div class="field" style="max-width:280px;margin:0;"><label for="wk-party">Partido / winner</label><select id="wk-party"><option value="">Tudo</option>{[...new Set(wahlkreise.map((w)=>w.winner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')).map((w)=> <option value={w}>{w}</option>)}</select></div></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Constituency results">
       <table class="tbl" id="wk-table">
@@ -115,7 +115,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
       </table>
     </div>
     <p class="small muted" id="wk-count" style="margin-top:8px;"></p>
-    <p class="small muted" id="wk-empty" hidden>Não results for this filter.</p>
+    <p class="small muted" id="wk-empty" hidden>Sem resultados para este filtro.</p>
     <p class="footer-note">For the official geographic constituency map, see the <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse.html" target="_blank" rel="noopener noreferrer">Federal Returning Officer’s election maps/Wahlatlas</a>. Data: Bundeswahlleiterin Open Data CSV (kerg.csv), final result 2025-03-14.</p>
   </section>
 

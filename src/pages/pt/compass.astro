@@ -8,7 +8,7 @@ import compass from "../../data/compass.json";
     <h1>Comparar.<br>Decida por si.</h1>
     <p class="dek">Responda a algumas afirmações e veja em que temas as suas respostas coincidem ou diferem. Sem recomendação de voto.</p>
     <div class="page-meta">
-      <span class="badge">Não recommendation</span>
+      <span class="badge">Sem recomendação</span>
       <span class="badge">Local in your browser</span>
       <span class="badge">{compass.questions.length} questions</span>
     </div>
@@ -57,7 +57,7 @@ import compass from "../../data/compass.json";
     const results = document.getElementById('results');
     const maxDistPerQ = 4;
     function render(scores, answered) {
-      if (!answered) { results.innerHTML = '<p class="empty">Não result yet. Answer questions and click “Show result”.</p>'; return; }
+      if (!answered) { results.innerHTML = '<p class="empty">Ainda sem resultado. Responda às perguntas e clique em “Show result”.</p>'; return; }
       const sorted = [...scores].sort((a,b) => (b.pct ?? -1) - (a.pct ?? -1));
       results.innerHTML = sorted.map((s) => `
         <div class="card">
@@ -97,7 +97,7 @@ import compass from "../../data/compass.json";
     document.querySelector('[data-print="compass"]')?.addEventListener('click', () => window.print());
     document.querySelector('[data-export="compass-image"]')?.addEventListener('click', async () => {
       const cards = Array.from(results.querySelectorAll('.card'));
-      if (!cards.length) { alert("Não result to export yet."); return; }
+      if (!cards.length) { alert("Ainda sem resultado para exportar."); return; }
       const title = document.querySelector('h1')?.textContent?.replace(/\s+/g,' ').trim() || 'Wahlkompass';
       const subtitle = document.querySelector('.page-hero .dek')?.textContent?.replace(/\s+/g,' ').trim() || '';
       const note = 'Keine Wahlempfehlung / Sem recomendação. Lokal berechnet / calculated locally.';

@@ -50,7 +50,7 @@ const fmtData = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <p class="teaser-meta">{latestBrief.sources?.[0]?.label ? `Fonte: ${latestBrief.sources[0].label}` : "Fonte"}</p>
         </a>
       ) : (
-        <p class="teaser-meta state-empty">Não brief available yet.</p>
+        <p class="teaser-meta state-empty">Ainda sem brief disponível.</p>
       )}
     </div>
     <div class="teaser-card">
@@ -62,7 +62,7 @@ const fmtData = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
           <p class="teaser-meta"><span class="countdown" data-countdown-date={nextEleição.date} data-countdown-done="View results">{fmtData(nextEleição.date)}</span></p>
         </a>
       ) : (
-        <p class="teaser-meta state-empty">Não election dates in dataset.</p>
+        <p class="teaser-meta state-empty">Sem datas eleitorais no conjunto de dados.</p>
       )}
     </div>
   </section>
@@ -85,14 +85,14 @@ const fmtData = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
   <section class="manifesto">
     <div class="section-index"><span>01 / Principle</span><span>Verifiable instead of promised</span></div>
     <div class="manifesto-head">
-      <h2>Não shortcut<br>to an opinion.</h2>
-      <p>Não one is perfectly neutral. So Abwägen doesn't rely on a promise, but on method: same rules, open sources, visible gaps, public corrections. Abwägen shows how information is selected, structured and checked.</p>
+      <h2>Sem atalho<br>para uma opinião.</h2>
+      <p>Ninguém é perfeitamente neutro. Por isso, o Abwägen não se baseia on a promise, but on method: same rules, open sources, visible gaps, public corrections. Abwägen shows how information is selected, structured and checked.</p>
     </div>
     <div class="principles">
       <article><span class="principle-no">01</span><h3>Equal space</h3><p>Partidos and arguments get the same format and the same room.</p></article>
       <article><span class="principle-no">02</span><h3>Open evidence</h3><p>Claims lead to source, date and, where relevant, the exact reference.</p></article>
-      <article><span class="principle-no">03</span><h3>Não recommendation</h3><p>We structure positions. Your vote remains your decision.</p></article>
-      <article><span class="principle-no">04</span><h3>Private by design</h3><p>Não accounts, no ads, no tracking. Answers stay local.</p></article>
+      <article><span class="principle-no">03</span><h3>Sem recomendação</h3><p>We structure positions. Your vote remains your decision.</p></article>
+      <article><span class="principle-no">04</span><h3>Private by design</h3><p>Sem contas, sem anúncios, sem rastreamento. As respostas ficam locais.</p></article>
       <article><span class="principle-no">05</span><h3>AI labeled</h3><p>AI-assisted drafts are visibly marked and sourced before publication.</p></article>
       <article><span class="principle-no">06</span><h3>Correções matter</h3><p>Mistakes and possible imbalances have a public path back.</p></article>
     </div>
@@ -199,7 +199,7 @@ const fmtData = (d) => { try { return new Date(d+"T00:00:00").toLocaleDateString
     </div>
     <div class="not-list">
       <span>What we don't do</span>
-      <p>Não voting recommendation. Não party rating. Não opinion as news. Não storage of your answers. Sem rastreamento.</p>
+      <p>Sem recomendação de voto. Sem avaliação de partidos. Sem opinião apresentada como notícia. Sem armazenamento das suas respostas.</p>
     </div>
   </section>
 </Base>
