@@ -41,7 +41,7 @@ function detectOverflow() {
         overflowL: Number(overLeft.toFixed(2)),
         right: Number(r.right.toFixed(2)),
         width: Number(r.width.toFixed(2)),
-        sel: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className ? '.' + String(el.className).split(' ').slice(0,2).map(c => c.trim()).join('.') : ''),
+        sel: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className ? '.' + String(el.className).split(' ').slice(0, 2).map((c) => c.trim()).join('.') : ''),
       });
     }
   }
@@ -106,7 +106,10 @@ async function main() {
   for (const f of failures) {
     if (f.error) continue;
     console.log(`\n[${f.route}] @${f.viewport}px scrollOverflow=${f.totalScrollOverflow}px elements=${(f.overflowing || []).length}`);
-    if (f.error) { console.log(`  FEHLER: ${f.error}`); continue; }
+    if (f.error) {
+      console.log(`  FEHLER: ${f.error}`);
+      continue;
+    }
     for (const it of (f.overflowing || []).slice(0, 15)) {
       const side = it.overflowR > 0 ? `rechts +${it.overflowR}px` : `links -${it.overflowL}px`;
       console.log(`  ${side}  ${it.sel}  right=${it.right} width=${it.width}`);
@@ -117,4 +120,7 @@ async function main() {
   process.exit(1);
 }
 
-main().catch(err => { console.error('FATAL:', err); process.exit(2); });
+main().catch((err) => {
+  console.error('FATAL:', err);
+  process.exit(2);
+});
