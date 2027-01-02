@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import programmeSummary from "../../../../data/programme-zusammenfassung.json";
+import programmeSummary from "../../../data/programme-zusammenfassung.json";
 const model = programmeSummary?.meta?.model || "@cf/zai-org/glm-4.7-flash";
 const generatedAt = programmeSummary?.meta?.generatedAt?.slice(0,10) || "-";
 ---
