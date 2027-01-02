@@ -6,7 +6,7 @@ import report from "../data/neutrality-report.json";
 import briefIndex from "../../data/brief/index.json";
 import landtagswahlen from "../data/landtagswahlen.json";
 import parties from "../data/parties.json";
-import argumentThemen from "../data/argument-themen.json";
+import argumentThemen from "../../data/argument-themen.json";
 import { selectBriefEntries, composeBriefSummary, composeBriefKeyPoints } from "../lib/brief-view.mjs";
 import { berlinToday } from "../lib/brief-core.mjs";
 import fs from "node:fs";
@@ -26,7 +26,7 @@ const allItems = Array.isArray(latestDayData?.items) ? latestDayData.items : [];
 const selected = selectBriefEntries(allItems);
 const briefCount = selected.length;
 const aiSummary = composeBriefSummary(allItems, { daySummary: latestDayData?.summary, max: 5 });
-const keyPoints = composeBriefKeyPoints(allItems, { daySummary: latestDayData?.summary, max: 5 });
+const keyPoints = composeBriefKeyPoints(allItems, { preferTitles: true, max: 5 });
 
 const todayIso = berlinToday();
 const daysUntil = (dateStr) => {
@@ -83,7 +83,7 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
           const category = entry?.category;
           return (
             <li class="home-brief-point">
-              <span class="home-brief-point-text">{point.text}</span>
+              <a class="home-brief-point-title" href={point.href}>{point.text}</a>
               <span class="home-brief-point-meta">
                 {category ? <span class="home-brief-point-cat">{catLabel(category)}</span> : null}
                 {sourceUrl ? (
@@ -259,11 +259,13 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
   .home-brief-date time{color:var(--color-text);font-weight:700}
   .home-brief-summary{margin-bottom:22px;padding:20px 22px;background:var(--color-bg-muted);border:1px solid var(--color-border);border-radius:var(--radius-lg)}
   .home-brief-summary-label{margin:0 0 10px;font-size:var(--font-size-1);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)}
-  .home-brief-summary p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text)}
-  .home-brief-summary-note{margin:12px 0 0 !important;font-size:var(--font-size-2);color:var(--color-text-muted);line-height:1.5}
+  .home-brief-summary p{margin:0;font-size:var(--font-size-3);line-height:1.7;color:var(--color-text);max-width:75ch}
+  .home-brief-summary-note{margin:12px 0 0 !important;font-size:var(--font-size-1);color:var(--color-text-muted);line-height:1.5}
   .home-brief-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
   .home-brief-point{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);transition:border-color var(--transition-fast),box-shadow var(--transition-fast)}
   .home-brief-point:hover{border-color:color-mix(in srgb,var(--color-primary) 28%,var(--color-border));box-shadow:var(--shadow-sm)}
+  .home-brief-point-title{margin:0;font-size:var(--font-size-3);font-weight:600;line-height:1.45;color:var(--color-text);text-decoration:none}
+  .home-brief-point-title:hover{text-decoration:underline;text-underline-offset:3px}
   .home-brief-point-text{font-size:var(--font-size-3);line-height:1.6;color:var(--color-text)}
   .home-brief-point-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:var(--font-size-2);color:var(--color-text-muted)}
   .home-brief-point-cat{font-size:var(--font-size-1);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)}

@@ -145,7 +145,9 @@ export function composeBriefSummary(items, { daySummary = null, max = 5 } = {}) 
 // eigene Titel als kurzer, sicherer Punkt an die Stelle. So deckt die Liste
 // auch Top-Meldungen ab, die die KI-Zusammenfassung ausgelassen hat, und
 // jeder Punkt verlinkt zuverlässig auf seine Meldung.
-export function composeBriefKeyPoints(items, { daySummary = null, max = 5, leadId = null } = {}) {
+// Auf der Startseite nutzt preferTitles: true durchgehend die Originaltitel,
+// damit sich KI-Zusammenfassung und Punkteliste nicht wiederholen.
+export function composeBriefKeyPoints(items, { daySummary = null, max = 5, leadId = null, preferTitles = false } = {}) {
   const all = Array.isArray(items) ? items : [];
   const selected = selectBriefEntries(all);
   // Exclude the lead entry to avoid duplication with "Top-Meldung"
@@ -159,7 +161,7 @@ export function composeBriefKeyPoints(items, { daySummary = null, max = 5, leadI
 
   // KI-Sätze einmalig ihren jeweils besten Einträgen zuordnen.
   const sentenceForEntry = new Map();
-  if (daySummary?.ai) {
+  if (!preferTitles && daySummary?.ai) {
     const sentences = composeBriefSummary(all, { daySummary, max: 5 });
     const usedSentences = new Set();
     for (const sentence of sentences) {
