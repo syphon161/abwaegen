@@ -102,35 +102,36 @@ const fmtDate = (d) => d || '';
   <script>
     //<![CDATA[
     const search = document.getElementById('source-search');
-    const cards = Array.from(document.querySelectorAll('.source-card'));
+    const tbody = document.getElementById('source-tbody');
+    const rows = tbody ? Array.from(tbody.querySelectorAll('.source-row')) : [];
     const buttons = Array.from(document.querySelectorAll('[data-source-filter]'));
     const count = document.getElementById('source-count');
     const showMoreBtn = document.getElementById('source-show-more');
     let active = 'all';
-    let visibleLimit = 24;
-    const PAGE_SIZE = 24;
+    let visibleLimit = PAGE_SIZE;
+    const PAGE_SIZE = 30;
 
     function apply() {
       const q = (search?.value || '').toLowerCase().trim();
       const filtering = active !== 'all' || q.length > 0;
       let matched = 0;
       let shown = 0;
-      for (const card of cards) {
-        const type = card.getAttribute('data-type') || '';
-        const hay = card.getAttribute('data-search') || '';
+      for (const row of rows) {
+        const type = row.getAttribute('data-type') || '';
+        const hay = row.getAttribute('data-search') || '';
         const matches = (active === 'all' || type === active) && (!q || hay.includes(q));
         if (matches) {
           matched++;
           const visible = filtering || matched <= visibleLimit;
-          card.hidden = !visible;
+          row.hidden = !visible;
           if (visible) shown++;
         } else {
-          card.hidden = true;
+          row.hidden = true;
         }
       }
       if (count) {
         count.textContent = filtering
-          ? shown + ' von ' + cards.length + ' Quellen angezeigt'
+          ? shown + ' von ' + rows.length + ' Quellen angezeigt'
           : shown + ' von ' + matched + ' Quellen angezeigt';
       }
       const emptyState = document.getElementById('source-search-empty');

@@ -1,6 +1,15 @@
 node_modules/
 dist/
 tmp/
+*.log
+*.txt
+!package-lock.json
+original.astro
+diag_*.mjs
+check_*.mjs
+check_*.cjs
+SUMMARY.md
+OPTIMIZATION_SUMMARY.md
 public/search-index.json
 .env
 .env.*

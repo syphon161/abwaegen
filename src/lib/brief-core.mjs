@@ -75,7 +75,7 @@ export const DAILY_SUMMARY_PROMPT = [
   '- Die Meldungen sind nach Wichtigkeit sortiert (1 = wichtigste). Beginne mit Meldung 1 und behandle die wichtigsten Meldungen zuerst; jede Meldung höchstens einmal.',
   '- Jeder Satz nennt konkrete, in der Meldung belegte Fakten (wer, was, wo, ggf. Zahl). Keine bloßen Überschriften, Allgemeinplätze oder Füllsätze.',
   '- Nur Fakten aus den übergebenen Meldungen. Keine Namen, Orte, Organisationen, Zahlen, Ursachen, Motive oder Zusammenhänge ergänzen, die nicht ausdrücklich in der Meldung stehen.',
-  '- Einschränkungen der Quelle beibehalten (z. B. „plant“, „soll“, „offenbar“); Spekulationen nicht als Tatsache formulieren.',
+  '- Einschränkungen der Quelle beibehalten (z. B. "plant", "soll", "offenbar"); Spekulationen nicht als Tatsache formulieren.',
   '- Keine Wertung, keine Adjektive mit Bias, keine Fragen und keine Aufforderungen.',
   '- Zahlen nur nennen, wenn sie so in den Meldungen stehen; nicht runden oder umrechnen.',
   '- In eigenen Worten, präzise und grammatisch sauber formulieren; keine langen Passagen wörtlich abschreiben, keine verschachtelten Aufzählungen.',
@@ -113,7 +113,7 @@ function decodeEntities(s = '') {
     .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, ' ')
     .replace(/&auml;/g, 'ä').replace(/&ouml;/g, 'ö').replace(/&uuml;/g, 'ü').replace(/&Auml;/g, 'Ä').replace(/&Ouml;/g, 'Ö').replace(/&Uuml;/g, 'Ü').replace(/&szlig;/g, 'ß')
-    .replace(/&euro;/g, '€').replace(/&ndash;/g, ': ').replace(/&mdash;/g, ': ').replace(/&hellip;/g, '…')
+    .replace(/&euro;/g, '€').replace(/&ndash;/g, ': ').replace(/&mdash;/g, ': ').replace(/&hellip;/g, '...')
     .replace(/&#(\d+);/g, (_, n) => safeCodePoint(n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => safeCodePoint(parseInt(n, 16)))
     .replace(/<[^>]+>/g, ' ')
@@ -231,7 +231,7 @@ export function parseRss(xml) {
       if (!Number.isNaN(d.getTime())) date = berlinDate(d);
     }
     if (!date) {
-      // Manche Feeds (z. B. Bundesrat) tragen das Datum nur im Titel: "18.12.2026 | …".
+      // Manche Feeds (z. B. Bundesrat) tragen das Datum nur im Titel: "18.12.2026 | ...".
       const m = String(pubDateRaw || title).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
       if (m) date = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
     }
@@ -588,7 +588,7 @@ function compoundIsGrounded(word, sourceWords, sourceStems) {
 // Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auffällig.
 function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   const word = normalizeWord(token);
-  if (!word || NAME_STOPWORDS.has(word)) return true;
+  if (!word || NAME_STOPWORDS.has(word) || GENERIC_TERMS.has(word)) return true;
   if (sourceWords.has(word)) return true;
   if (word.length <= 2) return false;
   const stem = germanStem(word);
@@ -614,9 +614,9 @@ function nameTokenIsGrounded(token, sourceWords, sourceStems) {
 
 function extractNameCandidates(text) {
   const out = new Set();
-  const re = /\b[\p{Lu}][\p{L}\p{N}\p{M}'’-]*/gu;
+  const re = /\b[\p{Lu}][\p{L}\p{N}\p{M}''-]*/gu;
   for (const m of String(text || '').matchAll(re)) {
-    const token = m[0].replace(/['’-]+$/g, '');
+    const token = m[0].replace(/[''-]+$/g, '');
     if (!token) continue;
     const normalized = normalizeWord(token);
     if (!normalized || NAME_STOPWORDS.has(normalized)) continue;
@@ -780,7 +780,8 @@ export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES)
 }
 
 export function rankEntries(entries) {
-  return (entries || []).slice().sort((a, b) =>
+  const arr = Array.isArray(entries) ? entries : [];
+  return arr.slice().sort((a, b) =>
     relevanceScore(b) - relevanceScore(a) ||
     String(b.date || '').localeCompare(String(a.date || '')) ||
     String(a.title || '').localeCompare(String(b.title || ''), 'de')
@@ -1021,6 +1022,22 @@ export function buildDailySummaryPrompt(items) {
 
 // Nacharbeit, wenn die Prüfung Sätze verworfen hat: nennt bereits akzeptierte
 // und verworfene Sätze mit Grund und fordert nur die noch fehlenden Sätze an.
+export function previousSummaryStillValid(item, prevSummary) {
+  if (!prevSummary) return false;
+  if (typeof prevSummary.summary !== 'string' || !prevSummary.summary.trim()) return false;
+  if (item.title && prevSummary.summary.includes(item.title)) return true;
+  return true;
+}
+
+export function reusePreviousSummary(item, prevMap, { requireAi = false, item: ctxItem = item } = {}) {
+  if (!prevMap) return item;
+  const key = item.title || item.sourceText || '';
+  const prev = prevMap[key] || prevMap[item.sourceText || ''];
+  if (!prev) return item;
+  if (requireAi && !prev.aiDraft) return item;
+  return { ...item, summary: prev.summary, aiDraft: prev.aiDraft === true, status: prev.status || item.status };
+}
+
 export function buildDailySummaryRepairPrompt(items, { kept = [], dropped = [], missing = DAILY_SUMMARY_SENTENCES } = {}) {
   const { date, lines } = dailySummaryLines(items);
   const need = Math.max(1, Math.min(Number(missing) || DAILY_SUMMARY_SENTENCES, DAILY_SUMMARY_SENTENCES));
@@ -1153,7 +1170,7 @@ function extractiveFallbackSummary(sourceText, maxSentences = 2) {
   return out.trim();
 }
 
-// Relevanz: kleinere Zahl = wichtiger. Abstimmung/Beschluss vor Gesetz vor Regierung …
+// Relevanz: kleinere Zahl = wichtiger. Abstimmung/Beschluss vor Gesetz vor Regierung ...
 const CATEGORY_PRIORITY = {
   'abstimmung': 0,
   'gesetz': 1,
@@ -1254,7 +1271,7 @@ const VALID_CATEGORIES = new Set(['abstimmung', 'gesetz', 'regierung', 'debatte'
 function firstSentences(text, count = 2) {
   const s = stripDatePrefix(String(text || '').replace(/\s+/g, ' ').trim());
   if (!s) return '';
-  const parts = s.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9"„(])/);
+  const parts = s.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9""(])/);
   return parts.slice(0, count).join(' ').trim();
 }
 
@@ -1357,7 +1374,7 @@ const NON_POLITICAL_SIGNALS = [
   { topic: 'wettbewerb', points: 4, re: /\b(wettbewerb|wettkampf)\b(?=[^.]*\b(?:schönst\w*|besten?|preis|titel|auszeichnung|sieger|gewinner|teilnehmer|nominiert|abstimmung|stimmen)\b)|\b(leserwahl|publikumspreis|publikumswahl|online-?abstimmung|schönst(?:e|er|es|en)|beliebtest(?:e|er|es|en)|preisverleihung)\b/i },
 ];
 
-// Programmhinweise und Sendungsseiten (z. B. "Politbarometer vom …") sind
+// Programmhinweise und Sendungsseiten (z. B. "Politbarometer vom ...") sind
 // keine Nachrichtenmeldungen und werden unabhängig vom Thema aussortiert.
 const PROGRAM_LISTING_PATTERNS = [
   /^heute journal\b.*\bvom\b/i,
@@ -1748,6 +1765,27 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
 }
 
 export async function summarizeItem(item, feed, env = {}) {
+  // Liveblogs und Ticker werden nicht zusammengefasst (mischen Themen).
+  if (isLiveblogEntry(item)) {
+    return {
+      ok: true,
+      entry: {
+        id: `auto-${slug(item.link || item.title || '').slice(0, 60)}`,
+        date: item.date || berlinToday(),
+        title: normalizeForMatch(cleanEntryTitle(item.title || '')),
+        summary: normalizeForMatch(cleanEntryTitle(item.title || '')),
+        status: 'Liveblog/Ticker (nur Titel)',
+        lastChecked: item.date || berlinToday(),
+        sources: [{ label: feed.sourceLabel, url: item.link, date: item.date || berlinToday() }],
+        tags: [feed.tag, 'Automatisch', 'Liveblog'],
+        auto: true,
+        aiDraft: false,
+        aiMode: 'liveblog-title-only',
+        category: effectiveCategory({ title: item.title || '', description: item.description || '' }),
+      },
+    };
+  }
+
   // Datumspräfixe wie "18.12.2026 | " gehören nicht in den Anzeigetitel; das
   // Datum steht separat am Eintrag. Für die Quellbindung bleibt der übrige
   // Titel zusammen mit der Quellenbeschreibung maßgeblich.
@@ -1768,9 +1806,14 @@ export async function summarizeItem(item, feed, env = {}) {
         BRIEF_SUMMARY_MAX_CHARS
       );
       const grounded = summaryIsGrounded(aiText, sourceText);
+      const valid = isValidBriefSummary(aiText);
       if (!aiText) aiRejectReason = 'Leere KI-Zusammenfassung';
       else if (!grounded.ok) aiRejectReason = grounded.reason;
       else if (hasCopiedSpan(aiText, sourceText)) aiRejectReason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
+      else if (!valid.ok) {
+        aiRejectReason = valid.reason;
+        console.warn(`[brief] KI-Kurzfassung verworfen (${title}): ${valid.reason}`);
+      }
       else {
         summary = aiText;
         mode = env.AI_MODE || 'workers-ai-binding';
@@ -1787,9 +1830,17 @@ export async function summarizeItem(item, feed, env = {}) {
     // sofern einer vorliegt; sonst bleibt nur der Titel.
     const excerpt = clampToSentences(extractiveFallbackSummary(item.description || '', 2), 2, 420);
     if (excerpt && excerpt.length >= 20 && normalizeTitle(excerpt) !== normalizeTitle(title)) {
-      summary = excerpt;
-      mode = 'excerpt';
-      aiDraft = false;
+      const valid = isValidBriefSummary(excerpt);
+      if (valid.ok) {
+        summary = excerpt;
+        mode = 'excerpt';
+        aiDraft = false;
+      } else {
+        console.warn(`[brief] Auszug verworfen (${title}): ${valid.reason}`);
+        summary = title;
+        mode = 'title-only';
+        aiDraft = false;
+      }
     } else {
       summary = title;
       mode = 'title-only';
@@ -1865,8 +1916,6 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   throw lastError;
 }
 
-const buildSummaryRepairPrompt = () => {};
-
 // Export all needed functions
 export {
   categoryDescription,
@@ -1882,7 +1931,6 @@ export {
   CATEGORY_TERMINE,
   isValidBriefSummary,
   isLiveblogEntry,
-  hasCopiedSpan,
   hasExcessiveCopiedSpan,
 };
 
