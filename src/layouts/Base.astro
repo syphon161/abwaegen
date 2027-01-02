@@ -817,7 +817,7 @@ const structuredData = {
   </div>
 
   <!-- Mobile Tab Bar -->
-  <nav class="mobile-tabbar" aria-label={ui.mobileNav} hidden>
+  <nav class="mobile-tabbar" aria-label={ui.mobileNav}>
     {nav.map((item) => (
       <a class:list={["mobile-tab", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
         <Icon name={navIcon[item.id]} size={20} stroke={1.75} class="tab-icon" />
