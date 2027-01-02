@@ -533,9 +533,10 @@ if ('serviceWorker' in navigator) {
     pt: {d:'dias', h:'h', m:'min', today:'Hoje', tomorrow:'Amanhã', prefix:'em '},
   }[lang] || {d:'days', h:'hrs', m:'min', today:'Today', tomorrow:'Tomorrow', prefix:'in '};
 
+  const dateLocales = { de:'de-DE', en:'en-GB', fr:'fr-FR', tr:'tr-TR', es:'es-ES', it:'it-IT', pl:'pl-PL', pt:'pt-PT' };
   const fmtFallback = (dateStr) => {
     try {
-      return new Date(dateStr + 'T00:00:00').toLocaleDateString(lang || 'de', { day:'2-digit', month:'2-digit', year:'numeric' });
+      return new Date(dateStr + 'T00:00:00').toLocaleDateString(dateLocales[lang] || 'de-DE', { day:'2-digit', month:'2-digit', year:'numeric' });
     } catch { return dateStr; }
   };
 
