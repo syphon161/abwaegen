@@ -790,7 +790,7 @@ function hasCopiedSpan(summary, sourceText, minWords = 12) {
 // Übernahme ist bei faktenreichen Sätzen unvermeidbar. Verworfen wird erst,
 // wenn ein sehr langer Block (ab maxWords) oder ein Großteil der Kurzfassung
 // (ab maxShare) wörtlich aus der Quelle stammt.
-export function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
+function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
