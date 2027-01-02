@@ -815,11 +815,7 @@ globalThis.fetch = async () => {
 
   feedCalls++;
 
-  if (feedCalls < 3) {
-    const err = new TypeError('fetch failed');
-    err.retryable = true;
-    throw err;
-  }
+  if (feedCalls < 3) throw new TypeError('fetch failed');
 
   return new Response('<?xml version="1.0"?><rss version="2.0"><channel><item><title>Testmeldung</title><link>https://example.org/test</link><description>Der Bundestag hat abgestimmt.</description><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>', { status: 200 });
 

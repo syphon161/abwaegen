@@ -1970,8 +1970,7 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
       lastError = err;
       // Netzwerkfehler, Timeouts und 5xx/429 sind vorübergehend und werden
       // erneut versucht; endgültige 4xx (z. B. umgezogene Feed-URL) nicht.
-      // retryable ist explizit true für vorübergehende Fehler, false/undefined für permanente.
-      const retryable = err?.retryable === true;
+      const retryable = err?.retryable !== false;
       if (attempt >= FEED_RETRIES || !retryable) break;
       if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} :  neuer Versuch`);
       await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
