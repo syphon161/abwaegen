@@ -105,7 +105,7 @@ const out = [...byNr.values()]
     };
   });
 
-fs.mkdirSync('src/data', {recursive:true});
+fs.mkdirSync('data', {recursive:true});
 fs.writeFileSync('data/btw2025-wahlkreise-detail.json', JSON.stringify(out, null, 2), 'utf8');
 fs.writeFileSync('data/btw2025-wahlkreise-detail.json', JSON.stringify(out, null, 2), 'utf8');
 console.log('ok', out.length, 'no-mandate', out.filter(x=>!x.winnerHasMandate).length);

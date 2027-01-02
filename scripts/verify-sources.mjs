@@ -38,14 +38,14 @@ if (fix) {
 
   const removed = [];
   const writeFile = (name, value) => {
-    const src = path.join(root, 'src', 'data', name);
+    const src = path.join(root, 'data', name);
     fs.writeFileSync(src, JSON.stringify(value, null, 2) + '\n');
     const mirror = path.join(root, 'data', name);
     if (fs.existsSync(mirror)) fs.writeFileSync(mirror, JSON.stringify(value, null, 2) + '\n');
   };
 
   if (failIds.has('aussagen.json')) {
-    const file = path.join(root, 'src', 'data', 'aussagen.json');
+    const file = path.join(root, 'data', 'aussagen.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const ids = failIds.get('aussagen.json');
     const kept = data.items.filter((it) => {
@@ -57,7 +57,7 @@ if (fix) {
   }
 
   if (failIds.has('versprechen.json')) {
-    const file = path.join(root, 'src', 'data', 'versprechen.json');
+    const file = path.join(root, 'data', 'versprechen.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const ids = failIds.get('versprechen.json');
     data.items = data.items.filter((it) => {
@@ -68,7 +68,7 @@ if (fix) {
   }
 
   if (failIds.has('swiper.json')) {
-    const file = path.join(root, 'src', 'data', 'swiper.json');
+    const file = path.join(root, 'data', 'swiper.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const ids = failIds.get('swiper.json');
     data.cards = data.cards.filter((c) => {
@@ -80,7 +80,7 @@ if (fix) {
   }
 
   if (failIds.has('landtagswahlen.json')) {
-    const file = path.join(root, 'src', 'data', 'landtagswahlen.json');
+    const file = path.join(root, 'data', 'landtagswahlen.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const ids = failIds.get('landtagswahlen.json');
     for (const entry of data) {
@@ -93,7 +93,7 @@ if (fix) {
   }
 
   if (failIds.has('argument-themen.json')) {
-    const file = path.join(root, 'src', 'data', 'argument-themen.json');
+    const file = path.join(root, 'data', 'argument-themen.json');
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
     const ids = failIds.get('argument-themen.json');
     for (const topic of data.topics || []) {

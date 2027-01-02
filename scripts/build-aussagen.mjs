@@ -12,7 +12,6 @@ import fs from 'fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const SRC_DATA = path.join(ROOT, 'src/data');
 const DATA_DIR = path.join(ROOT, 'data');
 
 // 8 topic fields for equal distribution
@@ -496,7 +495,7 @@ function generateSourceUrl(topic, fraction) {
 const aussagen = buildAussagen();
 
 // Write to file
-const outputPath = path.join(SRC_DATA, 'aussagen.json');
+const outputPath = path.join(DATA_DIR, 'aussagen.json');
 if (fs.existsSync(outputPath) && !process.argv.includes('--force')) {
   console.error(`${outputPath} exists. This script generates placeholder data; pass --force to overwrite the curated dataset.`);
   process.exit(1);

@@ -16,7 +16,6 @@ import fs from 'fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const SRC_DATA = path.join(ROOT, 'src/data');
 const DATA_DIR = path.join(ROOT, 'data');
 
 // Governmental parties only (measured)
@@ -495,7 +494,7 @@ const CURRENT_DATE = new Date().toISOString().split('T')[0];
 const versprechen = buildVersprechen();
 
 // Write to file
-const outputPath = path.join(SRC_DATA, 'versprechen.json');
+const outputPath = path.join(DATA_DIR, 'versprechen.json');
 if (fs.existsSync(outputPath) && !process.argv.includes('--force')) {
   console.error(`${outputPath} exists. This script generates placeholder data; pass --force to overwrite the curated dataset.`);
   process.exit(1);

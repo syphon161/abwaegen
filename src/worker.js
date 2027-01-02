@@ -15,8 +15,8 @@
 import { FEEDS, fetchFeed, summarizeItem, dedupeFeedItems, rankEntries, isSelectableEntry, limitEntriesPerDay, parseBoundedInt, AI_MODEL, AI_REQUEST_OPTIONS, extractAiText } from './lib/brief-core.mjs';
 import { isBriefUpdateSlot, berlinClock } from './lib/brief-schedule.mjs';
 import { sanitizeInput, detectAbuse, findRelevantSources, buildPrompt, postValidateAnswer, refusalForAbuse, MAX_INPUT } from './lib/argument-check.mjs';
-import argumentTopicsData from './data/argument-themen.json';
-import sourcesData from './data/sources.json';
+import argumentTopicsData from '../data/argument-themen.json';
+import sourcesData from '../data/sources.json';
 
 const DEFAULT_REPO = "syphon161/abwaegen";
 const DEFAULT_WORKFLOW = "update-brief.yml";

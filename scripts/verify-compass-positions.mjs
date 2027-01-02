@@ -51,8 +51,7 @@ const LABELS = {
 const normalize = (s) => String(s || '').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
 const pages = JSON.parse(fs.readFileSync(pagesFile, 'utf8')).map(normalize);
 const proposals = JSON.parse(fs.readFileSync(proposalsFile, 'utf8'));
-const compassPath = path.join('src', 'data', 'compass.json');
-const mirrorPath = path.join('data', 'compass.json');
+const compassPath = path.join('data', 'compass.json');
 const compass = JSON.parse(fs.readFileSync(compassPath, 'utf8'));
 const party = (compass.parties || []).find((p) => p.id === partyId);
 if (!party) {
@@ -97,8 +96,7 @@ if (write) {
   if (verified > 0) {
     const json = JSON.stringify(compass, null, 2) + '\n';
     fs.writeFileSync(compassPath, json);
-    fs.writeFileSync(mirrorPath, json);
-    console.log(`wrote ${compassPath} and ${mirrorPath}`);
+    console.log(`wrote ${compassPath}`);
   } else {
     console.log('nothing verified - files unchanged');
   }

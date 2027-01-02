@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'fs';
 
 const ROOT = process.cwd();
-const SWIPER_JSON = path.join(ROOT, 'src', 'data', 'swiper.json');
+const SWIPER_JSON = path.join(ROOT, 'data', 'swiper.json');
 
 async function main() {
   console.log('=== Swiper Name Check ===\n');
