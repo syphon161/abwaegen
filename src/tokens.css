@@ -1233,10 +1233,11 @@ html.dark .hero-balance-wrap { background: linear-gradient(180deg, color-mix(in 
 /* ============================================================
    BREADCRUMBS
    ============================================================ */
-.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: var(--font-size-2); color: var(--color-text-muted); padding: var(--space-3) 0; }
-.breadcrumbs a { color: var(--color-text-muted); }
-.breadcrumbs a:hover { color: var(--color-primary); }
-.breadcrumbs [aria-current="page"] { color: var(--color-text); font-weight: 600; }
+/* Styles defined in styles.base.css to match component structure:
+   <nav class="breadcrumbs"> -> container (max-width, margin, padding)
+   <ol class="breadcrumbs-list"> -> flex container (display: flex, gap, etc.)
+   <li class="breadcrumbs-item"> -> flex items
+*/
 
 /* ============================================================
    SETTINGS PAGE LAYOUT

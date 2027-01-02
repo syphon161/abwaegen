@@ -80,6 +80,20 @@ html.dark .mobile-tabbar{box-shadow:none;border-top-color:var(--color-border)}
 .breadcrumbs a:hover{color:var(--color-text);text-decoration:underline;text-underline-offset:3px}
 .breadcrumbs [aria-current="page"]{color:var(--color-text);font-weight:500}
 .breadcrumbs-sep{color:var(--color-text-muted);opacity:.7}
+
+/* Ellipsis / collapse for long breadcrumb trails */
+.breadcrumbs-ellipsis{display:inline-flex;align-items:center;gap:6px}
+.breadcrumbs-ellipsis-btn{display:inline-flex;align-items:center;justify-content:center;padding:0 4px;border:none;background:transparent;color:var(--color-text-muted);font:inherit;font-size:inherit;line-height:1;cursor:pointer}
+.breadcrumbs-ellipsis-btn:hover{color:var(--color-text)}
+.breadcrumbs-ellipsis-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:2px}
+
+/* Hidden middle items (collapsed on mobile) */
+.breadcrumbs-middle{display:none}
+.breadcrumbs-middle[data-bc-show]{display:inline-flex}
+
+/* Home label styling */
+.breadcrumbs-label-home{font-weight:600}
+
 @media (max-width:760px){.breadcrumbs{padding:12px 18px 0}}
 
 /* Back to top floating button */
