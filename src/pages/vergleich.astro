@@ -342,12 +342,10 @@ const payload = parties.map((p) => {
       let optionalSummary = '';
       for (const label of optionalLabels) {
         const cells = cols.map((p) => get(p));
+        const key = label.toLowerCase().replace('ä', 'a').replace('ö', 'o').replace('ü', 'u');
         const texts = cells.map((c) => {
-          const t = c[label.toLowerCase().replace('ä', 'a').replace('ö', 'o').replace('ü', 'u') || {}];
-          if (label === 'Machbarkeit') return t.machbarkeit ? t.machbarkeit.text || '' : '';
-          if (label === 'Kritik') return t.kritik ? t.kritik.text || '' : '';
-          if (label === 'Faktencheck') return t.faktencheck ? t.faktencheck.text || '' : '';
-          return '';
+          const t = c?.[key];
+          return t ? t.text || '' : '';
         });
         if (texts.length > 0 && texts.every((t) => t === texts[0]) && texts[0]) {
           optionalSummary += '<div class="compare-optional-summary"><strong>' + esc(label) + ':</strong> ' + esc(texts[0]) + '</div>';
