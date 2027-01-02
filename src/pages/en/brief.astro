@@ -113,7 +113,7 @@ const fmtMonth = (ym) => {
 
   <script define:vars={{ items: sorted, labels: { copied: "Copied", entry: "entry", entries: "entries", prev: "Previous", next: "Next" } }}>
     const byId = Object.fromEntries(items.map((i) => [i.id, i]));
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
     function asText(item) {
       const src = item.sources?.[0];
       return `${item.title}. Abwägen Daily Brief, ${item.date}. Source: ${src?.label || ''} ${src?.url || ''} (accessed ${today}).`;
@@ -184,19 +184,22 @@ const fmtMonth = (ym) => {
         const start = (page - 1) * perPage;
         const visible = new Set(filtered.slice(start, start + perPage));
         cards.forEach((card) => { card.hidden = !visible.has(card); });
-        filtered.forEach((card) => list.appendChild(card));
-        // Month group headings: show only when a visible card follows in same group
-        const groups = [...list.querySelectorAll('[data-month-group]')];
-        groups.forEach((g) => { g.hidden = true; });
-        groups.forEach((g) => {
-          let next = g.nextElementSibling;
-          let hasVisible = false;
-          while (next && !next.hasAttribute('data-month-group')) {
-            if (next.classList && next.classList.contains('brief-item') && !next.hidden) { hasVisible = true; break; }
-            next = next.nextElementSibling;
+        // Month group headings and sorted cards in matching order
+        const headings = new Map([...list.querySelectorAll('[data-month-group]')].map((g) => [g.getAttribute('data-month-group'), g]));
+        headings.forEach((g) => { g.hidden = true; });
+        const visibleMonths = new Set(filtered.filter((card) => visible.has(card)).map((card) => card.getAttribute('data-month') || ''));
+        const frag = document.createDocumentFragment();
+        let lastMonth = '';
+        filtered.forEach((card) => {
+          const m = card.getAttribute('data-month') || '';
+          if (m && m !== lastMonth) {
+            const g = headings.get(m);
+            if (g) { g.hidden = !visibleMonths.has(m); frag.appendChild(g); }
+            lastMonth = m;
           }
-          g.hidden = !hasVisible;
+          frag.appendChild(card);
         });
+        list.appendChild(frag);
         if (count) count.textContent = filtered.length + ' ' + (filtered.length === 1 ? labels.entry : labels.entries);
         if (empty) empty.hidden = filtered.length !== 0;
         if (pager) {
