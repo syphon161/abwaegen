@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2027-01-02",
-    "count": 10,
+    "count": 13,
     "condensed": false
   },
   "summary": {
@@ -10,29 +10,81 @@
     "ai": true,
     "label": "KI-Zusammenfassung",
     "model": "@cf/zai-org/glm-4.7-flash",
-    "generatedAt": "2027-01-02T11:02:48.873Z",
+    "generatedAt": "2027-01-02T17:02:14.216Z",
     "sentences": [
-      "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt eine Erklärung zu den Militärschlägen der USA und Israel mit.",
-      "Der Bundestag hat die erste Stufe der Pflegereform beschlossen, die ab 2027 gilt.",
-      "Der Nahost-Krieg eskaliert erneut, nachdem die USA und Israel Iran angegriffen haben.",
-      "Seit dem 2. Januar steht die digitale Brieftasche d-you allen Menschen in Deutschland als App zur Verfügung.",
-      "US-Präsident Trump sagte, er sei nicht mehr an Verhandlungen interessiert."
+      "Merz fordert ein schnelles Ende der Angriffe in Iran.",
+      "Iran führt Gegenangriffe auf die USA und Israel durch.",
+      "Der Bundestag hat die erste Stufe der Pflegereform beschlossen.",
+      "Zypern bittet um Hilfe bei der Flugabwehr.",
+      "Der Sprecher der Bundesregierung teilt mit."
     ],
     "dropped": [],
-    "text": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt eine Erklärung zu den Militärschlägen der USA und Israel mit. Der Bundestag hat die erste Stufe der Pflegereform beschlossen, die ab 2027 gilt. Der Nahost-Krieg eskaliert erneut, nachdem die USA und Israel Iran angegriffen haben. Seit dem 2. Januar steht die digitale Brieftasche d-you allen Menschen in Deutschland als App zur Verfügung. US-Präsident Trump sagte, er sei nicht mehr an Verhandlungen interessiert."
+    "text": "Merz fordert ein schnelles Ende der Angriffe in Iran. Iran führt Gegenangriffe auf die USA und Israel durch. Der Bundestag hat die erste Stufe der Pflegereform beschlossen. Zypern bittet um Hilfe bei der Flugabwehr. Der Sprecher der Bundesregierung teilt mit."
   },
   "top": {
-    "id": "auto-www-bundesregierung-de-breg-de-aktuelles-erklaerung-zu-den-m",
-    "title": "Erklärung zu den Militärschlägen der USA und Israel",
+    "id": "auto-www-mdr-de-nachrichten-welt-politik-iran-news-bundesregierun",
+    "title": "Merz fordert rasches Ende der Angriffe in Iran",
     "category": "regierung",
-    "what": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt mit:",
+    "what": "Merz fordert ein schnelles Ende der Angriffe in Iran. Die Bundesregierung äußert sich sehr besorgt über die Eskalation im Krieg. Linke und BSW verlangen, dass die Regierung jede Unterstützung der USA im Zusammenhang mit den Angriffen einstellt.",
     "source": {
-      "label": "Bundesregierung: kompakt",
-      "url": "https://www.bundesregierung.de/breg-de/aktuelles/erklaerung-zu-den-militaerschlaegen-der-usa-und-israel-2467950",
+      "label": "MDR: Nachrichten",
+      "url": "https://www.mdr.de/nachrichten/welt/politik/iran-news-bundesregierung-merz-eisenkot-spritpreise-linke-bsw-usa,irankrieg-reaktion-100.html",
       "date": "2027-01-02"
     }
   },
   "items": [
+    {
+      "id": "auto-www-mdr-de-nachrichten-welt-politik-iran-news-bundesregierun",
+      "date": "2027-01-02",
+      "title": "Merz fordert rasches Ende der Angriffe in Iran",
+      "summary": "Merz fordert ein schnelles Ende der Angriffe in Iran. Die Bundesregierung äußert sich sehr besorgt über die Eskalation im Krieg. Linke und BSW verlangen, dass die Regierung jede Unterstützung der USA im Zusammenhang mit den Angriffen einstellt.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "MDR: Nachrichten",
+          "url": "https://www.mdr.de/nachrichten/welt/politik/iran-news-bundesregierung-merz-eisenkot-spritpreise-linke-bsw-usa,irankrieg-reaktion-100.html",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "mdr",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "regierung",
+      "what": "Merz fordert ein schnelles Ende der Angriffe in Iran. Die Bundesregierung äußert sich sehr besorgt über die Eskalation im Krieg. Linke und BSW verlangen, dass die Regierung jede Unterstützung der USA im Zusammenhang mit den Angriffen einstellt.",
+      "firstSeenAt": "2027-01-02T17:02:14.351Z"
+    },
+    {
+      "id": "auto-www-tagesschau-de-newsticker-liveblog-iran-108-html",
+      "date": "2027-01-02",
+      "title": "Liveblog zum Iran-Krieg: ++ Zypern bittet um Hilfe bei Flugabwehr ++",
+      "summary": "Liveblog zum Iran-Krieg: ++ Zypern bittet um Hilfe bei Flugabwehr ++",
+      "status": "Liveblog/Ticker (nur Titel)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "NDR Info",
+          "url": "https://www.tagesschau.de/newsticker/liveblog-iran-108.html",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "ndr",
+        "Automatisch",
+        "Liveblog"
+      ],
+      "auto": true,
+      "aiDraft": false,
+      "aiMode": "liveblog-title-only",
+      "category": "abstimmung",
+      "what": "Liveblog zum Iran-Krieg: ++ Zypern bittet um Hilfe bei Flugabwehr ++",
+      "firstSeenAt": "2027-01-02T17:02:14.351Z"
+    },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-erklaerung-zu-den-m",
       "date": "2027-01-02",
@@ -85,29 +137,29 @@
       "firstSeenAt": "2027-01-02T11:02:49.011Z"
     },
     {
-      "id": "auto-www-tagesschau-de-ausland-asien-usa-iran-angriffe-130-html",
+      "id": "auto-www-bundesregierung-de-breg-de-aktuelles-telefonkonferenz-de",
       "date": "2027-01-02",
-      "title": "Iran reagiert mit Gegenschlägen auf Angriffe der USA und Israels",
-      "summary": "Der Nahost-Krieg eskaliert erneut: In der Nacht haben die USA und Israel Iran angegriffen, das dortige Regime reagierte mit Gegenschlägen. US-Präsident Trump sagte, er sei nicht mehr an Verhandlungen interessiert.",
-      "status": "Quellenbasiert (Auszug)",
+      "title": "Telefonkonferenz des Sicherheitskabinetts zur Lage nach den Militärschlägen der USA und Israels gegen den Iran",
+      "summary": "Telefonkonferenz des Sicherheitskabinetts zur Lage nach den Militärschlägen der USA und Israels gegen den Iran",
+      "status": "Ohne KI (nur Titel)",
       "lastChecked": "2027-01-02",
       "sources": [
         {
-          "label": "Tagesschau: Ausland",
-          "url": "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-130.html",
+          "label": "Bundesregierung: kompakt",
+          "url": "https://www.bundesregierung.de/breg-de/aktuelles/telefonkonferenz-des-sicherheitskabinetts-zur-lage-nach-den-militaerschlaegen-der-usa-und-israels-gegen-den-iran-2467952",
           "date": "2027-01-02"
         }
       ],
       "tags": [
-        "tagesschau",
+        "Bundesregierung",
         "Automatisch"
       ],
       "auto": true,
       "aiDraft": false,
-      "aiMode": "excerpt",
-      "category": "meldung",
-      "what": "Der Nahost-Krieg eskaliert erneut: In der Nacht haben die USA und Israel Iran angegriffen, das dortige Regime reagierte mit Gegenschlägen. US-Präsident Trump sagte, er sei nicht mehr an Verhandlungen interessiert.",
-      "firstSeenAt": "2027-01-02T11:02:49.011Z"
+      "aiMode": "title-only",
+      "category": "regierung",
+      "what": "Telefonkonferenz des Sicherheitskabinetts zur Lage nach den Militärschlägen der USA und Israels gegen den Iran",
+      "firstSeenAt": "2027-01-02T17:02:14.351Z"
     },
     {
       "id": "auto-www-zdfheute-de-politik-ausland-iran-israel-usa-angriff-live",
@@ -235,6 +287,32 @@
       "aiMode": "workers-ai-rest",
       "category": "meldung",
       "what": "Der Politologe Gerhard Mangott sieht die aktuellen Angriffe auf Iran als innenpolitisch motiviert. Er führt dies auf US-Präsident Donald Trump sowie den israelischen Premierminister Benjamin Eisenkot zurück. Die Handlungen werden von Mangott als ein amerikanisch-israelisches Muskelspiel bezeichnet.",
+      "firstSeenAt": "2027-01-02T11:02:49.011Z"
+    },
+    {
+      "id": "auto-www-tagesschau-de-ausland-asien-usa-iran-angriffe-130-html",
+      "date": "2027-01-02",
+      "title": "Iran reagiert mit Gegenschlägen auf Angriffe der USA und Israels",
+      "summary": "Iran führt Gegenangriffe auf die USA und Israel durch. Die USA und Israel haben in der Nacht zuvor das Land angegriffen. Nach Angaben aus dem Land sollen fast 100 Menschen getötet worden sein. Die internationale Gemeinschaft äußert Kritik an der Situation.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2027-01-02",
+      "sources": [
+        {
+          "label": "Tagesschau: Ausland",
+          "url": "https://www.tagesschau.de/ausland/asien/usa-iran-angriffe-130.html",
+          "date": "2027-01-02"
+        }
+      ],
+      "tags": [
+        "tagesschau",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Iran führt Gegenangriffe auf die USA und Israel durch. Die USA und Israel haben in der Nacht zuvor das Land angegriffen. Nach Angaben aus dem Land sollen fast 100 Menschen getötet worden sein. Die internationale Gemeinschaft äußert Kritik an der Situation.",
       "firstSeenAt": "2027-01-02T11:02:49.011Z"
     },
     {

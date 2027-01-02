@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-31",
-    "count": 13,
+    "count": 14,
     "condensed": false
   },
   "summary": {
@@ -293,8 +293,8 @@
       "id": "auto-www-swr-de-plusminus-von-ki-agenten-bis-energiekrise-was-202",
       "date": "2026-12-31",
       "title": "Von KI-Agenten bis Energiekrise: Was 2026 die Wirtschaft veränderte",
-      "summary": "KI-Agenten übernehmen Aufgaben, Kriege erschüttern die Weltwirtschaft. 2026 zeigt, wie schnell Gewissheiten kippen.",
-      "status": "Quellenbasiert (Auszug)",
+      "summary": "KI-Agenten übernehmen Aufgaben in der Wirtschaft. Kriege erschüttern die Weltwirtschaft. Das Jahr 2026 verdeutlicht die rasante Veränderung bestehender Gewissheiten. Die Frage bleibt offen, welche Auswirkungen diese Entwicklungen auf das Jahr 2027 haben.",
+      "status": "KI-Entwurf (quellenbasiert)",
       "lastChecked": "2026-12-31",
       "sources": [
         {
@@ -305,14 +305,41 @@
       ],
       "tags": [
         "swr",
-        "Automatisch"
+        "Automatisch",
+        "KI-Entwurf"
       ],
       "auto": true,
-      "aiDraft": false,
-      "aiMode": "excerpt",
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
       "category": "meldung",
-      "what": "KI-Agenten übernehmen Aufgaben, Kriege erschüttern die Weltwirtschaft. 2026 zeigt, wie schnell Gewissheiten kippen.",
+      "what": "KI-Agenten übernehmen Aufgaben in der Wirtschaft. Kriege erschüttern die Weltwirtschaft. Das Jahr 2026 verdeutlicht die rasante Veränderung bestehender Gewissheiten. Die Frage bleibt offen, welche Auswirkungen diese Entwicklungen auf das Jahr 2027 haben.",
       "firstSeenAt": "2026-12-30T23:02:11.592Z"
+    },
+    {
+      "id": "auto-www-zdfheute-de-politik-deutschland-bundesregierung-2027-lan",
+      "date": "2026-12-31",
+      "title": "Korte: \"Die Mitte ist da und kann noch Mehrheiten bilden\"",
+      "summary": "Der Politikwissenschaftler Korte hält die politische Mitte für handlungsfähig und glaubt, dass sie noch Mehrheiten bilden kann. Er sieht die Bundesregierung in der Lage, durch sichtbare Ergebnisse wieder Vertrauen zurückzugewinnen. Zudem prognostiziert er für die anstehenden Landtagswahlen Chancen für die politische Mitte.",
+      "status": "KI-Entwurf (quellenbasiert)",
+      "lastChecked": "2026-12-31",
+      "sources": [
+        {
+          "label": "ZDFheute: Politik",
+          "url": "https://www.zdfheute.de/politik/deutschland/bundesregierung-2027-landtagswahl-ausblick-interview-karl-rudolf-korte-100.html",
+          "date": "2026-12-31"
+        }
+      ],
+      "tags": [
+        "zdf",
+        "Automatisch",
+        "KI-Entwurf"
+      ],
+      "auto": true,
+      "aiDraft": true,
+      "aiMode": "workers-ai-rest",
+      "category": "meldung",
+      "what": "Der Politikwissenschaftler Korte hält die politische Mitte für handlungsfähig und glaubt, dass sie noch Mehrheiten bilden kann. Er sieht die Bundesregierung in der Lage, durch sichtbare Ergebnisse wieder Vertrauen zurückzugewinnen. Zudem prognostiziert er für die anstehenden Landtagswahlen Chancen für die politische Mitte.",
+      "firstSeenAt": "2027-01-02T17:02:14.351Z"
     },
     {
       "id": "auto-www-bundesregierung-de-breg-de-aktuelles-gesetzliche-neurege",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2027-01-02T11:02:48.890Z",
+    "updatedAt": "2027-01-02T17:02:14.234Z",
     "rule": "KI-Tageszusammenfassung ausschließlich aus den Meldungen des Tages. Jede Zahl muss in den Quellen vorkommen, sonst wird der Satz verworfen. Ohne KI-Schlüssel: drei Top-Titel."
   },
   "days": {
@@ -191,16 +191,16 @@
       "ai": true,
       "label": "KI-Zusammenfassung",
       "model": "@cf/zai-org/glm-4.7-flash",
-      "generatedAt": "2027-01-02T11:02:48.873Z",
+      "generatedAt": "2027-01-02T17:02:14.216Z",
       "sentences": [
-        "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt eine Erklärung zu den Militärschlägen der USA und Israel mit.",
-        "Der Bundestag hat die erste Stufe der Pflegereform beschlossen, die ab 2027 gilt.",
-        "Der Nahost-Krieg eskaliert erneut, nachdem die USA und Israel Iran angegriffen haben.",
-        "Seit dem 2. Januar steht die digitale Brieftasche d-you allen Menschen in Deutschland als App zur Verfügung.",
-        "US-Präsident Trump sagte, er sei nicht mehr an Verhandlungen interessiert."
+        "Merz fordert ein schnelles Ende der Angriffe in Iran.",
+        "Iran führt Gegenangriffe auf die USA und Israel durch.",
+        "Der Bundestag hat die erste Stufe der Pflegereform beschlossen.",
+        "Zypern bittet um Hilfe bei der Flugabwehr.",
+        "Der Sprecher der Bundesregierung teilt mit."
       ],
       "dropped": [],
-      "text": "Der Sprecher der Bundesregierung, Stefan Kornelius, teilt eine Erklärung zu den Militärschlägen der USA und Israel mit. Der Bundestag hat die erste Stufe der Pflegereform beschlossen, die ab 2027 gilt. Der Nahost-Krieg eskaliert erneut, nachdem die USA und Israel Iran angegriffen haben. Seit dem 2. Januar steht die digitale Brieftasche d-you allen Menschen in Deutschland als App zur Verfügung. US-Präsident Trump sagte, er sei nicht mehr an Verhandlungen interessiert."
+      "text": "Merz fordert ein schnelles Ende der Angriffe in Iran. Iran führt Gegenangriffe auf die USA und Israel durch. Der Bundestag hat die erste Stufe der Pflegereform beschlossen. Zypern bittet um Hilfe bei der Flugabwehr. Der Sprecher der Bundesregierung teilt mit."
     }
   }
 }
