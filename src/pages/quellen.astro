@@ -108,8 +108,8 @@ const fmtDate = (d) => d || '';
     const count = document.getElementById('source-count');
     const showMoreBtn = document.getElementById('source-show-more');
     let active = 'all';
-    let visibleLimit = PAGE_SIZE;
     const PAGE_SIZE = 30;
+    let visibleLimit = PAGE_SIZE;
 
     function apply() {
       const q = (search?.value || '').toLowerCase().trim();

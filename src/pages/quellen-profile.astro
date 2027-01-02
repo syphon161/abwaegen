@@ -109,14 +109,12 @@ const PAGE_SIZE = 30;
     search.className = 'source-search';
     search.placeholder = 'Name, Domain, Typ, Betreiber, Bewertung…';
     search.autocomplete = 'off';
+    search.setAttribute('aria-label', 'Quellenprofile durchsuchen');
     search.style.cssText = 'min-height: 48px; padding: 10px 14px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; width: 100%; max-width: 480px; margin-bottom: 12px;';
 
-    const toolbar = document.querySelector('.source-toolbar') || document.querySelector('.card');
-    if (toolbar && toolbar.parentNode) {
-      const firstCard = document.querySelector('.card');
-      if (firstCard) {
-        firstCard.parentNode.insertBefore(search, firstCard.nextSibling);
-      }
+    const tableWrap = document.querySelector('.source-table-wrap');
+    if (tableWrap && tableWrap.parentNode) {
+      tableWrap.parentNode.insertBefore(search, tableWrap);
     }
 
     const tbody = document.getElementById('profile-tbody');
@@ -124,8 +122,8 @@ const PAGE_SIZE = 30;
     const count = document.getElementById('source-count');
     const showMoreBtn = document.getElementById('profile-show-more');
     let active = 'all';
-    let visibleLimit = PAGE_SIZE;
     const PAGE_SIZE = 30;
+    let visibleLimit = PAGE_SIZE;
 
     function apply() {
       const q = (search?.value || '').toLowerCase().trim();
