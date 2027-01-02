@@ -66,6 +66,8 @@ import {
 
   hasExcessiveCopiedSpan,
 
+  isValidBriefSummary,
+  isLiveblogEntry,
 
   extractAiText,
 
@@ -1369,5 +1371,43 @@ if (failed) {
 eq('classifyCategory: Reform allein ist keine sichere Gesetzeskategorie', classifyCategoryDetailed('Rentenreform geplant', 'Die Regierung plant eine Reform.').category, 'regierung');
 eq('classifyCategory: generische Meldung bleibt Meldung', classifyCategoryDetailed('Wetterbericht', 'Sonne in Berlin.').category, 'meldung');
 eq('effectiveCategory: gespeicherte Gesetz-Kategorie wird bei fehlendem Signal nicht übernommen', effectiveCategory({ title: 'A1', category: 'gesetz' }), 'meldung');
+// --- Zusammenfassungs-Qualität: isValidBriefSummary ---
+
+const validSummary = 'Der Bundestag hat den Haushalt beschlossen. Die Ausgaben steigen um 12 Milliarden Euro.';
+eq('isValidBriefSummary: gültige Zusammenfassung', isValidBriefSummary(validSummary).ok, true);
+
+const colonEnd = 'Der Sprecher teilte mit:';
+eq('isValidBriefSummary: Ende mit Doppelpunkt', isValidBriefSummary(colonEnd).ok, false);
+ok('isValidBriefSummary: Grund nennt Doppelpunkt', isValidBriefSummary(colonEnd).reason.includes('Doppelpunkt'));
+
+const oneSentence = 'Der Bundestag hat beschlossen.';
+eq('isValidBriefSummary: nur ein Satz', isValidBriefSummary(oneSentence).ok, false);
+ok('isValidBriefSummary: Grund nennt Satzanzahl', isValidBriefSummary(oneSentence).reason.includes('Sätze'));
+
+const metaOnly = 'Es wird berichtet, dass der Bundestag tagt.';
+eq('isValidBriefSummary: Meta ohne Fakten', isValidBriefSummary(metaOnly).ok, false);
+ok('isValidBriefSummary: Grund nennt keine Tatsache', isValidBriefSummary(metaOnly).reason.includes('Tatsache'));
+
+const sprecherMit = 'Der Sprecher teilte mit, dass eine Sitzung stattfindet.';
+eq('isValidBriefSummary: Sprecher teilt mit ohne Tatsache', isValidBriefSummary(sprecherMit).ok, false);
+
+const nachAngaben = 'Nach Angaben der Bundesregierung wird beraten.';
+eq('isValidBriefSummary: Nach Angaben ohne Tatsache', isValidBriefSummary(nachAngaben).ok, false);
+
+const metaWithFact = 'Nach Angaben des Bundeskanzlers hat der Bundestag mit 78 Prozent zugestimmt.';
+eq('isValidBriefSummary: Meta mit Zahl', isValidBriefSummary(metaWithFact).ok, true);
+
+const metaWithInst = 'Der Sprecher teilte mit, dass der Bundesrat der Reform zugestimmt hat.';
+eq('isValidBriefSummary: Meta mit Institution', isValidBriefSummary(metaWithInst).ok, true);
+
+const liveblogItem = { title: 'Liveblog: Ukraine-Krieg', description: 'Minute für Minute alle Entwicklungen.' };
+ok('isLiveblogEntry: erkennt Liveblog im Titel', isLiveblogEntry(liveblogItem));
+
+const tickerItem = { title: 'Liveticker zur Bundestagswahl', description: 'Hier erfahren Sie alles.' };
+ok('isLiveblogEntry: erkennt Liveticker im Titel', isLiveblogEntry(tickerItem));
+
+const normalItem = { title: 'Bundestag beschließt Haushalt', description: 'Der Haushalt wurde beschlossen.' };
+ok('isLiveblogEntry: normale Meldung nicht als Liveblog', !isLiveblogEntry(normalItem));
+
 console.log('brief-core tests passed');
 
