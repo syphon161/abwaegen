@@ -241,6 +241,7 @@ const filterCounts = {
   <script is:inline>
     (function(){
       var search = document.getElementById('party-search');
+      var clearBtn = document.getElementById('party-search-clear');
       var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-party-filter]'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('[data-party-card]'));
       var count = document.getElementById('party-count');
@@ -249,6 +250,7 @@ const filterCounts = {
       var active = 'all';
       function apply(){
         var q = (search && search.value || '').trim().toLowerCase();
+        if (clearBtn) clearBtn.hidden = q.length === 0;
         var visible = 0;
         cards.forEach(function(card){
           var name = card.getAttribute('data-name') || '';
@@ -277,6 +279,9 @@ const filterCounts = {
       });
       if(search) search.addEventListener('input', apply);
       if(search) search.addEventListener('keydown', function(e){ if(e.key === 'Escape' && search.value){ search.value = ''; apply(); } });
+      if (clearBtn) clearBtn.addEventListener('click', function(){
+        if (search) { search.value = ''; apply(); search.focus(); }
+      });
     })();
   </script>
 </Base>

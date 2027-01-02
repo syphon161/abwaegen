@@ -669,7 +669,17 @@ const structuredData = {
   </div>
 
   <!-- Settings Popover -->
-  <SettingsPanel id="settings-menu" hidden />
+  <div class="settings-popover popover" id="settings-menu" role="dialog" aria-modal="true" aria-labelledby="settings-popover-title" hidden>
+    <div class="settings-popover-head">
+      <h2 id="settings-popover-title" class="settings-popover-title">{t.settings}</h2>
+      <button type="button" class="icon-btn" aria-label={t.close} onclick="this.closest('.settings-popover').hidden=true; document.getElementById('settings-toggle')?.setAttribute('aria-expanded','false')">
+        <Icon name="x" size={20} stroke={1.75} />
+      </button>
+    </div>
+    <div class="settings-popover-body">
+      <SettingsPanel id="settings-panel-inner" lang={lang} compact={true} />
+    </div>
+  </div>
 
   <!-- Language Menu -->
   <div class="lang-menu popover" id="lang-menu" role="menu" hidden>

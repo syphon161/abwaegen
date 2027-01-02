@@ -470,17 +470,6 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
 }
 
 // Prüft, ob die Zusammenfassung überwiegend wörtlich aus dem Quelltext übernommen wurde.
-export function hasExcessiveCopiedSpan(summary, sourceText) {
-  const s = normalizeForMatch(summary).toLowerCase();
-  const src = normalizeForMatch(sourceText).toLowerCase();
-  if (!s || !src) return false;
-  const words = s.split(/\s+/);
-  if (words.length === 0) return false;
-  let copiedWords = 0;
-  for (let i = 0; i < words.length; i++) {
-    const window = words.slice(i, i + 12).join(' ');
-    if (src.includes(window)) copiedWords += 12;
-  }
   return copiedWords > words.length * 0.5;
 }
 
