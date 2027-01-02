@@ -1883,6 +1883,5 @@ export {
   isValidBriefSummary,
   isLiveblogEntry,
   hasExcessiveCopiedSpan,
-  buildSummaryRepairPrompt,
 };
 
