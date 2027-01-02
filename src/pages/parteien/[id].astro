@@ -195,7 +195,7 @@ const govStateItems = (landtagswahlen || []).filter(l => (l.government?.parties 
 }));
 const govItems = [...govFedItems, ...govStateItems];
 const hasGov = govItems.length > 0;
-const partyInBundestag = typeof r.national === 'number' && r.national > 0;
+const partyInBundestag = typeof seatMap[p.id] === 'number' && seatMap[p.id] > 0;
 const hasParliamentMandate = partyInBundestag || landtageMitSitzen.length > 0;
 const voteItems = (tatenVotes?.items || []).slice().sort((a,b)=> ((b.totals?.yes||0)+(b.totals?.no||0)+(b.totals?.abstain||0)+(b.totals?.no_show||0)) - ((a.totals?.yes||0)+(a.totals?.no||0)+(a.totals?.abstain||0)+(a.totals?.no_show||0)));
 const topVotes = fraction ? voteItems.slice(0,8).map(v => {
