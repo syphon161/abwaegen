@@ -210,7 +210,9 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
   <section class="page-hero">
     <p class="kicker"><a class="inline" href="/parteien/">Parteien</a> / Profil</p>
     <div class="party-profile-head">
-      <PartyLogo partyId={p.id} name={p.name} short={p.short} size="lg" />
+      <div class="party-logo-box party-logo-box--profile">
+        <PartyLogo partyId={p.id} name={p.name} short={p.short} size="lg" />
+      </div>
       <div>
         <h1><span class="party-dot" style={`${partyStyle(p.id)};width:14px;height:14px;margin-right:10px;vertical-align:0.1em;`} aria-hidden="true"></span>{p.name}</h1>
         <p class="dek">{p.overview || "Keine Kurzbeschreibung verfügbar."}</p>

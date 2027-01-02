@@ -1150,6 +1150,7 @@ html.dark .hero-balance-wrap { background: linear-gradient(180deg, color-mix(in 
 .party-logo-box .party-logo-text{font-size:clamp(.6rem, calc(var(--box-h) * .25), .9rem);font-weight:800;letter-spacing:.01em;color:#14171F;text-align:center;line-height:1.05;text-wrap:balance;word-break:break-word;max-width:100%;padding:0 4px}
 .party-logo-box--pair{--box-w:180px;gap:6px}
 .party-logo-box--pair .party-logo-img{flex:1 1 0;min-width:0}
+.party-logo-box--profile{--box-w:160px;--box-h:64px}
 
 /* ============================================================
    COMPARE TABLE
@@ -1159,9 +1160,9 @@ html.dark .hero-balance-wrap { background: linear-gradient(180deg, color-mix(in 
 .compare-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .compare-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast); }
 .compare-chip:hover { background: var(--color-bg-muted); }
-.compare-chip.is-active { background: var(--color-primary-soft); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border)); border-width: 2px; border-style: solid; }
+.compare-chip.is-active { border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border)); border-width: 2px; border-style: solid; }
 .compare-chip.is-active::before { content: "✓"; font-weight: 700; line-height: 1; }
-.compare-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+.compare-chip:disabled { cursor: not-allowed; }
 
 /* Vergleichs-Chips: jedes Logo in identischer 72 × 28 Box auf weißem Grund,
    object-fit: contain. Nicht-Ausgewählte werden nicht ausgegraut. */
@@ -1177,7 +1178,7 @@ html.dark .hero-balance-wrap { background: linear-gradient(180deg, color-mix(in 
   max-height: 28px;
   padding: 0;
   border-radius: var(--radius-sm);
-  background: #FFFFFF;
+  background: var(--color-logo-tile);
   border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
   box-shadow: none;
   overflow: hidden;
