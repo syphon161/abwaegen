@@ -290,6 +290,7 @@ const navGroups = (t.groups || []).map((g, gi) => {
   return { label: g.label, items: g.items.map(id => navLabelById.get(id)).filter(Boolean) };
 });
 const moreActive = [...moreNav, ...transparencyGroup.items].some(i => i.id === active);
+const moreGroup = { active: moreActive };
 // Ein lokales Lucide-Set für alle Navigationseinträge (gleiche Größe und Strichstärke über Icon.astro).
 const navIcon: Record<string,string> = { brief:"newspaper", wahlen:"vote", parteien:"users-round", argumente:"messages-square", wahlkompass:"compass" };
 const moreIcon: Record<string,string> = { swiper:"layers", aussagen:"quote", vergleich:"columns-2", politikcheck:"clipboard-check", profil:"circle-user-round", versprechen:"handshake", umfragen:"chart-line", glossar:"book-a", quellen:"library" };
