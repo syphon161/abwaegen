@@ -470,6 +470,17 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
 }
 
 // Prüft, ob die Zusammenfassung überwiegend wörtlich aus dem Quelltext übernommen wurde.
+function hasExcessiveCopiedSpan(summary, sourceText) {
+  const s = normalizeForMatch(summary).toLowerCase();
+  const src = normalizeForMatch(sourceText).toLowerCase();
+  if (!s || !src) return false;
+  const words = s.split(/\s+/);
+  if (words.length === 0) return false;
+  let copiedWords = 0;
+  for (let i = 0; i < words.length; i++) {
+    const window = words.slice(i, i + 12).join(' ');
+    if (src.includes(window)) copiedWords += 12;
+  }
   return copiedWords > words.length * 0.5;
 }
 
@@ -1214,7 +1225,7 @@ export async function generateDailySummary(items, env = {}) {
 function stripBiasPhrases(text) {
   let s = String(text || '');
   const patterns = [
-    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Gl++ck\b/gi, /\bskandal+�s\b/gi, /\bproblematisch\b/gi,
+    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Gl\u00fcck\b/gi, /\bskandal+�s\b/gi, /\bproblematisch\b/gi,
     /\berfolgreich\b/gi, /\bgescheitert\b/gi, /\bhistorisch\b/gi, /\bdramatisch\b/gi, /\bmassiv\b/gi,
   ];
   for (const p of patterns) s = s.replace(p, '').replace(/\s{2,}/g, ' ').trim();
@@ -1996,8 +2007,6 @@ export {
   CATEGORY_TERMINE,
   isValidBriefSummary,
   isLiveblogEntry,
-  hasCopiedSpan,
-  hasExcessiveCopiedSpan,
 };
 
 

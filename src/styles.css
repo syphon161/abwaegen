@@ -5,6 +5,32 @@
    die nicht in tokens.css abgebildet sind.
    ============================================================ */
 
+/* === Global [hidden] utility === */
+[hidden] { display: none !important; }
+
+/* === Skip link: only visible on keyboard focus === */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--font-size-3);
+  line-height: 1.4;
+  text-decoration: none;
+  z-index: 10000;
+  box-shadow: var(--shadow-md);
+}
+.skip-link:focus {
+  top: var(--space-4);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* Touch targets */
 @media (pointer: coarse) {
   .btn, .nav a, .nav-btn, .tab-item, .lang-trigger, .lang-menu a,
@@ -393,6 +419,9 @@ h1 em { color: inherit !important; font-style: normal !important; }
 .state-map .map-frame { position: relative; background: var(--color-bg-muted); border-radius: var(--radius-lg); padding: 10px; overflow: hidden; }
 .state-map .de-map { width: 100%; height: auto; display: block; }
 .state-map .map-bg { fill: var(--color-bg-muted); }
+/* Default fill for map states (theme-aware, overridden by inline style) */
+.map-state { fill: var(--color-bg-subtle); }
+
 .state-map .map-state { stroke: var(--color-surface); stroke-width: 1.2; cursor: pointer; transition: opacity var(--transition-fast), stroke-width var(--transition-fast), filter var(--transition-fast); paint-order: fill stroke; }
 .state-map .map-state:hover, .state-map .map-state:focus-visible { opacity: 0.88; stroke: var(--color-text); stroke-width: 2; outline: none; }
 .state-map .map-state.is-active { opacity: 1; stroke: var(--color-text); stroke-width: 2.8; filter: drop-shadow(0 2px 4px rgba(26, 29, 33, 0.28)); }

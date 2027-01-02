@@ -5,6 +5,7 @@ import SettingsPanel from "../components/SettingsPanel.astro";
 import BrandLockup from "../components/BrandLockup.astro";
 import BalanceMark from "../components/BalanceMark.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import SearchField from "../components/SearchField.astro";
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets, getPageTranslationState, normalizeLocalePath } from "../lib/locale-routes.mjs";
 import i18nStatus from "../data/i18n-status.json";
 import briefIndex from "../../data/brief/index.json";
@@ -704,11 +705,18 @@ const structuredData = {
           <Icon name="x" size={20} stroke={1.75} />
         </button>
       </div>
-      <div class="search-input-wrap">
-        <Icon name="search" size={18} class="search-input-icon" />
-        <input id="search-input" class="search-input" type="search" placeholder="Suchen…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Suchbegriff" />
-        <kbd class="search-kbd">⌘K</kbd>
-      </div>
+      <SearchField
+        id="search-input"
+        placeholder="Suchen…"
+        ariaLabel="Suchbegriff"
+        clearLabel="Suche löschen"
+        showClear={true}
+        showKbd={true}
+        kbdText="⌘K"
+        autocomplete="off"
+        spellcheck={false}
+        class="search-dialog-field"
+      />
       <p id="search-meta" class="search-meta" aria-live="polite"></p>
       <ul id="search-results" class="search-results" role="listbox"></ul>
     </div>
