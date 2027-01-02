@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import landtagswahlen from "../../data/landtagswahlen.json";
 import { landtagSlug, nextLandtagEntries } from "../../lib/landtag-pages.mjs";
+import { berlinToday } from "../../lib/brief-core.mjs";
 
 export function getStaticPaths() {
   return nextLandtagEntries(landtagswahlen).map((entry) => ({
@@ -27,7 +28,7 @@ function fmtNumber(value) {
 }
 function daysUntil(date) {
   if (!date) return null;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = berlinToday();
   return Math.round((new Date(date + "T00:00:00Z") - new Date(today + "T00:00:00Z")) / 86400000);
 }
 

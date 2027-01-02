@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { berlinToday } from "../../lib/brief-core.mjs";
 import elections from "../../data/elections.json";
 import btw from "../../data/btw2025.json";
 import wahlkreise from "../../data/btw2025-wahlkreise.json";
@@ -36,7 +37,7 @@ const svgH = offY*2 + maxR*cellH + (maxR-1)*gap + 10;
   </section>
 
   <section class="content">
-    {(() => { const today = new Date().toISOString().slice(0,10); const upcoming = elections.filter((e)=>e.date >= today).sort((a,b)=>a.date.localeCompare(b.date)); const past = elections.filter((e)=>e.date < today).sort((a,b)=>b.date.localeCompare(a.date)); return (
+    {(() => { const today = berlinToday(); const upcoming = elections.filter((e)=>e.date >= today).sort((a,b)=>a.date.localeCompare(b.date)); const past = elections.filter((e)=>e.date < today).sort((a,b)=>b.date.localeCompare(a.date)); return (
     <>
     <div class="section-index"><span>01 / Prochaines élections</span><span>Dates</span></div>
     <h2 class="section-heading">Prochaines dates</h2>

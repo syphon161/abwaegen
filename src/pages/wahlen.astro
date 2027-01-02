@@ -8,11 +8,12 @@ import wkDetails from "../data/btw2025-wahlkreise-detail.json";
 import ConstituencyMap from "../components/ConstituencyMap.astro";
 import landtagswahlen from "../data/landtagswahlen.json";
 import { landtagSlug, nextLandtagEntries } from "../lib/landtag-pages.mjs";
+import { berlinToday } from "../lib/brief-core.mjs";
 import deMap from "../data/germany-map.json";
 import GermanyStateMap from "../components/GermanyStateMap.astro";
 import { PARTY_COLORS, NEUTRAL_COLORS, FALLBACK_PARTY_COLOR, partyColor } from "../lib/party-colors.mjs";
 
-const today = new Date().toISOString().slice(0, 10);
+const today = berlinToday();
 const fmtDate = (d) => { if (!d) return 'keine Angabe'; const p = String(d).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : d; };
 
 // Alle Parteifarben kommen aus src/lib/party-colors.mjs.

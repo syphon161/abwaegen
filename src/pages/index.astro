@@ -9,6 +9,7 @@ import landtagswahlen from "../data/landtagswahlen.json";
 import parties from "../data/parties.json";
 import argumentThemen from "../data/argument-themen.json";
 import { selectBriefEntries } from "../lib/brief-view.mjs";
+import { berlinToday } from "../lib/brief-core.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -35,7 +36,7 @@ const topItems = selected.slice(0, 3).map((it) => ({
 const briefCount = selected.length;
 
 // --- Mini-Vorschau Wahlen: nächste Landtagswahl je Bundesland ---
-const todayIso = new Date().toISOString().slice(0, 10);
+const todayIso = berlinToday();
 const daysUntil = (dateStr) => {
   if (!dateStr) return null;
   const t = new Date(dateStr + "T00:00:00Z").getTime();

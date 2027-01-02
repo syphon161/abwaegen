@@ -1,8 +1,10 @@
+import { berlinToday } from "./brief-core.mjs";
+
 export function landtagSlug(entry) {
   return String(entry?.id || "").replace(/^landtag-/, "");
 }
 
-export function nextLandtagEntries(entries, limit = 5, today = new Date().toISOString().slice(0, 10)) {
+export function nextLandtagEntries(entries, limit = 5, today = berlinToday()) {
   return (entries || [])
     .filter((e) => e?.nextDate && e.nextDate >= today)
     .sort(
