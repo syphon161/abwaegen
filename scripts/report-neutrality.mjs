@@ -21,18 +21,28 @@ const swiperCards = Array.isArray(swiper?.cards) ? swiper.cards : [];
 const aussagen = Array.isArray(aussagenData?.items) ? aussagenData.items : [];
 const versprechen = Array.isArray(versprechenData?.items) ? versprechenData.items : [];
 
-const hasSource = (s) => !!(s && typeof s.url === 'string' && /^https?:\/\//.test(s.url) && typeof s.label === 'string' && s.label.trim());
+const isHomepageUrl = (url) => {
+  if (!url || typeof url !== 'string') return false;
+  try {
+    const p = new URL(url);
+    const path = p.pathname.replace(/\/+$/, '');
+    return path === '' && !p.search && (!p.hash || p.hash.length <= 1);
+  } catch { return false; }
+};
+const isDocumentUrl = (url) => typeof url === 'string' && /^https?:\/\//.test(url) && !isHomepageUrl(url);
+const hasDocumentUrl = (s) => !!(s && isDocumentUrl(s.url));
+const hasSource = (s) => !!(s && hasDocumentUrl(s) && typeof s.label === 'string' && s.label.trim());
 const hasDatedSource = (s) => hasSource(s) && typeof s.date === 'string' && s.date.trim().length > 0;
-const hasDatedUrl = (s) => !!(s && typeof s.url === 'string' && /^https?:\/\//.test(s.url) && typeof s.date === 'string' && s.date.trim().length > 0);
+const hasDatedUrl = (s) => !!(s && isDocumentUrl(s.url) && typeof s.date === 'string' && s.date.trim().length > 0);
 const briefWithSource = brief.filter((b) => Array.isArray(b.sources) && b.sources.some(hasSource)).length;
-const argWithSource = argClaims.filter((c) => typeof c.sourceUrl === 'string' && /^https?:\/\//.test(c.sourceUrl) && typeof c.sourceLabel === 'string' && c.sourceLabel.trim()).length;
+const argWithSource = argClaims.filter((c) => typeof c.sourceUrl === 'string' && isDocumentUrl(c.sourceUrl) && typeof c.sourceLabel === 'string' && c.sourceLabel.trim()).length;
 
 // argument-themen.json claims
 const themenClaims = argumentThemen.topics.flatMap((t) => [...(t.pro || []), ...(t.contra || [])]);
-const themenWithSource = themenClaims.filter((c) => typeof c.sourceUrl === 'string' && /^https?:\/\//.test(c.sourceUrl) && typeof c.sourceLabel === 'string' && c.sourceLabel.trim()).length;
+const themenWithSource = themenClaims.filter((c) => typeof c.sourceUrl === 'string' && isDocumentUrl(c.sourceUrl) && typeof c.sourceLabel === 'string' && c.sourceLabel.trim()).length;
 
 const partyTopicEntries = parties.flatMap((p) => Object.values(p.topics || {}));
-const partyTopicWithSource = partyTopicEntries.filter((t) => typeof t?.source === 'string' && /^https?:\/\//.test(t.source) && typeof t?.sourceDate === 'string' && t.sourceDate.trim()).length;
+const partyTopicWithSource = partyTopicEntries.filter((t) => typeof t?.source === 'string' && isDocumentUrl(t.source) && typeof t?.sourceDate === 'string' && t.sourceDate.trim()).length;
 
 const swiperWithSource = swiperCards.filter((c) => hasDatedSource(c.source)).length;
 const aussagenWithSource = aussagen.filter((a) => hasDatedSource(a.source)).length;
@@ -95,17 +105,29 @@ const gaps = [];
 for (const p of parties) {
   if (!p.programUrl) gaps.push({ type: 'party', id: p.id, field: 'programUrl', label: `Partei ${p.short || p.name}: Programm-URL fehlt` });
   for (const [topicId, t] of Object.entries(p.topics || {})) {
-    if (!t?.source) gaps.push({ type: 'party-topic', id: `${p.id}/${topicId}`, field: 'source', label: `${p.short || p.name} / ${topicId}: Quelle fehlt` });
+    if (!t?.source || isHomepageUrl(t.source)) {
+      gaps.push({ type: 'party-topic', id: `${p.id}/${topicId}`, field: 'source', label: isHomepageUrl(t.source) ? `${p.short || p.name} / ${topicId}: Quelle verweist nur auf Startseite` : `${p.short || p.name} / ${topicId}: Quelle fehlt` });
+    }
     if (!t?.sourceDate) gaps.push({ type: 'party-topic', id: `${p.id}/${topicId}`, field: 'sourceDate', label: `${p.short || p.name} / ${topicId}: Quelldatum fehlt` });
   }
 }
 for (const b of brief) {
-  if (!Array.isArray(b.sources) || !b.sources.some(hasSource)) gaps.push({ type: 'brief', id: b.id, field: 'sources', label: `Brief ${b.date || b.id}: Quelle fehlt` });
+  const sources = Array.isArray(b.sources) ? b.sources : [];
+  const validSources = sources.filter(hasSource);
+  if (!validSources.length) {
+    if (sources.some((s) => s?.url && isHomepageUrl(s.url))) {
+      gaps.push({ type: 'brief', id: b.id, field: 'sources', label: `Brief ${b.date || b.id}: Quelle verweist nur auf Startseite` });
+    } else {
+      gaps.push({ type: 'brief', id: b.id, field: 'sources', label: `Brief ${b.date || b.id}: Quelle fehlt` });
+    }
+  }
 }
 for (const a of args) {
   for (const side of ['pro','contra']) {
     for (const c of (a[side] || [])) {
-      if (!c.sourceUrl) gaps.push({ type: 'argument', id: `${a.id}/${side}/${c.id}`, field: 'sourceUrl', label: `Argument ${a.id} ${side}/${c.id}: Quelle fehlt` });
+      if (!c.sourceUrl || isHomepageUrl(c.sourceUrl)) {
+        gaps.push({ type: 'argument', id: `${a.id}/${side}/${c.id}`, field: 'sourceUrl', label: isHomepageUrl(c.sourceUrl) ? `Argument ${a.id} ${side}/${c.id}: Quelle verweist nur auf Startseite` : `Argument ${a.id} ${side}/${c.id}: Quelle fehlt` });
+      }
       if (!c.sourceDate) gaps.push({ type: 'argument', id: `${a.id}/${side}/${c.id}`, field: 'sourceDate', label: `Argument ${a.id} ${side}/${c.id}: Quelldatum fehlt` });
     }
   }
@@ -114,25 +136,40 @@ for (const t of argumentThemen.topics || []) {
   for (const side of ['pro','contra']) {
     for (const c of (t[side] || [])) {
       const claimId = `${t.slug}/${side}:${String(c.claim || '').slice(0, 40)}`;
-      if (!c.sourceUrl) gaps.push({ type: 'argument-themen', id: claimId, field: 'sourceUrl', label: `Themenargument ${t.slug} ${side}: Quelle fehlt` });
+      if (!c.sourceUrl || isHomepageUrl(c.sourceUrl)) {
+        gaps.push({ type: 'argument-themen', id: claimId, field: 'sourceUrl', label: isHomepageUrl(c.sourceUrl) ? `Themenargument ${t.slug} ${side}: Quelle verweist nur auf Startseite` : `Themenargument ${t.slug} ${side}: Quelle fehlt` });
+      }
       if (!c.sourceDate) gaps.push({ type: 'argument-themen', id: claimId, field: 'sourceDate', label: `Themenargument ${t.slug} ${side}: Quelldatum fehlt` });
     }
   }
 }
 for (const c of swiperCards) {
-  if (!c?.source?.url) gaps.push({ type: 'swiper', id: c.id, field: 'source.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Abstimmungsquelle fehlt` });
+  if (!c?.source?.url || isHomepageUrl(c.source?.url)) {
+    gaps.push({ type: 'swiper', id: c.id, field: 'source.url', label: isHomepageUrl(c.source?.url) ? `Swiper ${c.id || c.titleSimple || 'Karte'}: Abstimmungsquelle verweist nur auf Startseite` : `Swiper ${c.id || c.titleSimple || 'Karte'}: Abstimmungsquelle fehlt` });
+  }
   if (!c?.source?.date) gaps.push({ type: 'swiper', id: c.id, field: 'source.date', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Quelldatum fehlt` });
-  if (!c?.proSource?.url) gaps.push({ type: 'swiper', id: c.id, field: 'proSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Pro-Quelle fehlt` });
-  if (!c?.contraSource?.url) gaps.push({ type: 'swiper', id: c.id, field: 'contraSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Contra-Quelle fehlt` });
+  if (!c?.proSource?.url || isHomepageUrl(c.proSource?.url)) {
+    gaps.push({ type: 'swiper', id: c.id, field: 'proSource.url', label: isHomepageUrl(c.proSource?.url) ? `Swiper ${c.id || c.titleSimple || 'Karte'}: Pro-Quelle verweist nur auf Startseite` : `Swiper ${c.id || c.titleSimple || 'Karte'}: Pro-Quelle fehlt` });
+  }
+  if (!c?.contraSource?.url || isHomepageUrl(c.contraSource?.url)) {
+    gaps.push({ type: 'swiper', id: c.id, field: 'contraSource.url', label: isHomepageUrl(c.contraSource?.url) ? `Swiper ${c.id || c.titleSimple || 'Karte'}: Contra-Quelle verweist nur auf Startseite` : `Swiper ${c.id || c.titleSimple || 'Karte'}: Contra-Quelle fehlt` });
+  }
   // Die UI (swiper.astro) nutzt factionsSource mit Fallback auf source; fehlt beides, ist es eine Lücke.
   if (!c?.factionsSource?.url && !c?.source?.url) gaps.push({ type: 'swiper', id: c.id, field: 'factionsSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Fraktionsquelle fehlt` });
+  else if (c?.factionsSource?.url && isHomepageUrl(c.factionsSource.url) && (!c?.source?.url || isHomepageUrl(c.source?.url))) {
+    gaps.push({ type: 'swiper', id: c.id, field: 'factionsSource.url', label: `Swiper ${c.id || c.titleSimple || 'Karte'}: Fraktionsquelle verweist nur auf Startseite` });
+  }
 }
 for (const a of aussagen) {
-  if (!a?.source?.url) gaps.push({ type: 'aussage', id: a.id, field: 'source.url', label: `Aussage ${a.id || a.speaker || 'Eintrag'}: Quelle fehlt` });
+  if (!a?.source?.url || isHomepageUrl(a.source?.url)) {
+    gaps.push({ type: 'aussage', id: a.id, field: 'source.url', label: isHomepageUrl(a.source?.url) ? `Aussage ${a.id || a.speaker || 'Eintrag'}: Quelle verweist nur auf Startseite` : `Aussage ${a.id || a.speaker || 'Eintrag'}: Quelle fehlt` });
+  }
   if (!a?.source?.date) gaps.push({ type: 'aussage', id: a.id, field: 'source.date', label: `Aussage ${a.id || a.speaker || 'Eintrag'}: Quelldatum fehlt` });
 }
 for (const v of versprechen) {
-  if (!v?.fundstelle?.url) gaps.push({ type: 'versprechen', id: v.id, field: 'fundstelle.url', label: `Versprechen ${v.id || v.title || 'Eintrag'}: Fundstellen-URL fehlt` });
+  if (!v?.fundstelle?.url || isHomepageUrl(v.fundstelle?.url)) {
+    gaps.push({ type: 'versprechen', id: v.id, field: 'fundstelle.url', label: isHomepageUrl(v.fundstelle?.url) ? `Versprechen ${v.id || v.title || 'Eintrag'}: Fundstelle verweist nur auf Startseite` : `Versprechen ${v.id || v.title || 'Eintrag'}: Fundstellen-URL fehlt` });
+  }
   if (!v?.fundstelle?.date) gaps.push({ type: 'versprechen', id: v.id, field: 'fundstelle.date', label: `Versprechen ${v.id || v.title || 'Eintrag'}: Fundstellendatum fehlt` });
 }
 
