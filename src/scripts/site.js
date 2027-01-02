@@ -66,7 +66,7 @@ function syncSettingsControls(state) {
   document.querySelectorAll('[data-text-size-slider]').forEach((el) => {
     if (!(el instanceof HTMLInputElement)) return;
     if (el.value !== String(state.textPercent)) el.value = String(state.textPercent);
-    const pct = ((state.textPercent - 100) / 50) * 100;
+    const pct = Math.max(0, Math.min(100, ((state.textPercent - 85) / 65) * 100));
     el.style.setProperty('--p', pct + '%');
   });
   document.querySelectorAll('[data-text-size-value]').forEach((el) => {

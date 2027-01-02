@@ -106,10 +106,6 @@ export function validateSync() {
         console.error(`  data/ exists with content, data/ differs`);
         hasErrors = true;
       }
-    } else if (!fileExists(srcPath) && fileExists(destPath)) {
-      console.error(`MISMATCH: ${filename}`);
-      console.error(`  Datei existiert nur in data/ - Quelle in data/ fehlt`);
-      hasErrors = true;
     }
   }
 

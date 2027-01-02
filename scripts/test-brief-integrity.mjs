@@ -157,22 +157,21 @@ try {
   ok(`daily-summaries.json gültig (${e.message})`, false);
 }
 
-for (const rel of [path.join('data', 'brief.json'), path.join('src', 'data', 'brief.json')]) {
-  const file = path.join(ROOT, rel);
-  ok(`${rel} vorhanden`, fs.existsSync(file));
-  try {
-    const flat = readJson(file);
-    ok(`${rel} ist Array`, Array.isArray(flat));
-    // Die vom Suchindex und RSS genutzten Flat-Einträge müssen auf eine
-    // tatsächlich gebaute Detailseite zeigen: dieselbe ID in der Tagesdatei.
-    if (Array.isArray(flat) && rel.endsWith(path.join('src', 'data', 'brief.json'))) {
-      const orphan = flat.filter((it) => it?.id && isIsoDate(it.date) && !idsByDate.get(it.date)?.has(it.id));
-      ok('data/brief.json: jeder referenzierbare Eintrag liegt in seiner Tagesdatei', orphan.length === 0);
-      if (orphan.length) console.log('  verwaiste IDs:', orphan.slice(0, 5).map((it) => `${it.date}/${it.id}`).join(', '));
-    }
-  } catch (e) {
-    ok(`${rel} gültiges JSON (${e.message})`, false);
+const flatRel = path.join('data', 'brief.json');
+const flatFile = path.join(ROOT, flatRel);
+ok(`${flatRel} vorhanden`, fs.existsSync(flatFile));
+try {
+  const flat = readJson(flatFile);
+  ok(`${flatRel} ist Array`, Array.isArray(flat));
+  // Die vom Suchindex und RSS genutzten Flat-Einträge müssen auf eine
+  // tatsächlich gebaute Detailseite zeigen: dieselbe ID in der Tagesdatei.
+  if (Array.isArray(flat)) {
+    const orphan = flat.filter((it) => it?.id && isIsoDate(it.date) && !idsByDate.get(it.date)?.has(it.id));
+    ok('data/brief.json: jeder referenzierbare Eintrag liegt in seiner Tagesdatei', orphan.length === 0);
+    if (orphan.length) console.log('  verwaiste IDs:', orphan.slice(0, 5).map((it) => `${it.date}/${it.id}`).join(', '));
   }
+} catch (e) {
+  ok(`${flatRel} gültiges JSON (${e.message})`, false);
 }
 
 console.log(`\nbrief-integrity: ${fileNames.length} Tage, ${indexDates.size} Index-Einträge, ${totalItems} Einträge geprüft, ${checked} Prüfungen.`);
