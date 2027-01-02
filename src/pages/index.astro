@@ -214,10 +214,12 @@ const pad2 = (n) => String(n).padStart(2, "0");
             {mapLegend.map((l) => <span class="lp-map-legend-item"><i class="lp-map-swatch" style={`background-color:${l.color}`}></i>{l.label}</span>)}
           </span>
         )}
-        <p class="lp-map-info" id="lp-map-info" aria-live="polite">
-          <span class="lp-map-info-name">Bundesland wählen</span>
-          <span class="lp-map-info-date">Nächster Wahltermin</span>
-        </p>
+        {mapStates.length > 0 ? (
+          <p class="lp-map-info" id="lp-map-info" aria-live="polite">
+            <span class="lp-map-info-name">Bundesland wählen</span>
+            <span class="lp-map-info-date">Nächster Wahltermin</span>
+          </p>
+        ) : null}
       </div>
     </div>
 
