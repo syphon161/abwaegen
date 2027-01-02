@@ -285,11 +285,12 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Header popover menus (settings / trust / mobile more / nav dropdowns)
+// Header popover menus (settings / trust / language / mobile more / nav dropdowns)
 (() => {
   const defs = [
     { btnIds: ['settings-toggle'], menuId: 'settings-menu', focusOnOpen: true },
     { btnIds: ['trust-toggle'], menuId: 'trust-menu', focusOnOpen: true },
+    { btnIds: ['lang-toggle'], menuId: 'lang-menu', focusOnOpen: true },
     { btnIds: ['more-toggle-mobile'], menuId: 'more-menu', backdropId: 'more-backdrop', closeId: 'more-menu-close', focusOnOpen: true },
   ];
   // Die zwei Aufklappmenüs der Hauptnavigation: Panel sitzt direkt unter dem Knopf.
