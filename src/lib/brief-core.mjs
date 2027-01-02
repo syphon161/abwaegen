@@ -790,7 +790,7 @@ function hasCopiedSpan(summary, sourceText, minWords = 12) {
 // Übernahme ist bei faktenreichen Sätzen unvermeidbar. Verworfen wird erst,
 // wenn ein sehr langer Block (ab maxWords) oder ein Großteil der Kurzfassung
 // (ab maxShare) wörtlich aus der Quelle stammt.
-export function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
+function hasExcessiveCopiedSpan(summary, sourceText, { minWords = 12, maxWords = 24, maxShare = 0.5 } = {}) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -1838,7 +1838,7 @@ export {
 
 
 // Erkennt Liveblog/Ticker-Einträge anhand von Titel und Beschreibung
-export function isLiveblogEntry(entry = {}) {
+function isLiveblogEntry(entry = {}) {
   const t = String(entry.title || '').toLowerCase();
   const d = String(entry.description || '').toLowerCase();
   if (/liveblog|liveticker|im liveblog|im ticker/.test(t)) return true;
@@ -1862,7 +1862,7 @@ export async function summarizeWithWorkersAi(aiBinding, sourceText, title, { mes
 
 // Nacharbeit für eine einzelne Meldung, wenn die erste KI-Fassung an der
 // Quellbindung oder am Kopier-Schutz gescheitert ist.
-export function buildSummaryRepairPrompt({ title = '', sourceText = '', rejectedText = '', reason = '' } = {}) {
+function buildSummaryRepairPrompt({ title = '', sourceText = '', rejectedText = '', reason = '' } = {}) {
   const hint = String(reason || '').trim();
   return {
     system: SYSTEM_PROMPT,
