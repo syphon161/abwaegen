@@ -423,8 +423,8 @@ const promiseStatusCounts = partyPromises.reduce((acc, it) => { acc[it.status] =
                           <summary>Einordnung (Machbarkeit / Kritik / Faktencheck)</summary>
                           <div class="stack" style="gap:10px;margin-top:10px;">
                             {row.t?.machbarkeit?.text ? <div><p class="small" style="margin:0;"><strong>Machbarkeit:</strong> {row.t.machbarkeit.text}</p>{row.t.machbarkeit.source ? <p class="small muted" style="margin:6px 0 0 0;">Quelle: <a class="inline" href={row.t.machbarkeit.source} target="_blank" rel="noopener noreferrer">{row.t.machbarkeit.sourceLabel || 'Quelle'}</a>{row.t.machbarkeit.sourceDate ? ' (' + row.t.machbarkeit.sourceDate + ')' : ''}</p> : null}</div> : null}
-                            {row.t?.kritik?.text ? <div><p class="small" style="margin:0;"><strong>Kritik:</strong> {row.t.kritik.text}</p></div> : null}
-                            {row.t?.faktencheck?.text ? <div><p class="small" style="margin:0;"><strong>Faktencheck:</strong> {row.t.faktencheck.text}</p></div> : null}
+                            {row.t?.kritik?.text ? <div><p class="small" style="margin:0;"><strong>Kritik:</strong> {row.t.kritik.text}</p>{row.t.kritik.source ? <p class="small muted" style="margin:6px 0 0 0;">Quelle: <a class="inline" href={row.t.kritik.source} target="_blank" rel="noopener noreferrer">{row.t.kritik.sourceLabel || 'Quelle'}</a>{row.t.kritik.sourceDate ? ' (' + row.t.kritik.sourceDate + ')' : ''}</p> : null}</div> : null}
+                            {row.t?.faktencheck?.text ? <div><p class="small" style="margin:0;"><strong>Faktencheck:</strong> {row.t.faktencheck.text}</p>{row.t.faktencheck.source ? <p class="small muted" style="margin:6px 0 0 0;">Quelle: <a class="inline" href={row.t.faktencheck.source} target="_blank" rel="noopener noreferrer">{row.t.faktencheck.sourceLabel || 'Quelle'}</a>{row.t.faktencheck.sourceDate ? ' (' + row.t.faktencheck.sourceDate + ')' : ''}</p> : null}</div> : null}
                           </div>
                         </details>
                       ) : null}

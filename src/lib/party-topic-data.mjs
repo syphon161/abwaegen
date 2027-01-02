@@ -46,7 +46,17 @@ export function mergeTopicData(party, summaryParty, topic) {
       sourceLabel,
       sourceDate,
     },
-    kritik: { text: profile.criticism },
-    faktencheck: { text: profile.factcheck },
+    kritik: {
+      text: profile.criticism,
+      source: profile.criticismSourceUrl || null,
+      sourceLabel: profile.criticismSourceLabel || null,
+      sourceDate: profile.criticismSourceDate || null,
+    },
+    faktencheck: {
+      text: profile.factcheck,
+      source: profile.factcheckSourceUrl || null,
+      sourceLabel: profile.factcheckSourceLabel || null,
+      sourceDate: profile.factcheckSourceDate || null,
+    },
   };
 }

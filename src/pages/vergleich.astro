@@ -59,8 +59,10 @@ const payload = parties.map((p) => {
     const solutions = uniq((position ? stmts : stmts.slice(1)).map((s) => s.text));
     const finance = it.finance || null;
     const machbarkeit = it.machbarkeit || null;
-    const kritikText = clean(pt.criticism) || clean(it.kritik?.text);
-    const faktenText = clean(pt.factcheck) || clean(it.faktencheck?.text);
+    const kritikAusProfil = clean(pt.criticism);
+    const faktAusProfil = clean(pt.factcheck);
+    const kritikText = kritikAusProfil || clean(it.kritik?.text);
+    const faktenText = faktAusProfil || clean(it.faktencheck?.text);
     tmap[t.id] = {
       status: clean(it.status) || "Nicht behandelt",
       note: clean(it.note),
@@ -86,8 +88,8 @@ const payload = parties.map((p) => {
               sourceDate: machbarkeit.sourceDate || null,
             }
           : null,
-      kritik: kritikText ? { text: kritikText, source: pt.source || null, sourceDate: pt.sourceDate || null } : null,
-      faktencheck: faktenText ? { text: faktenText, source: pt.source || null, sourceDate: pt.sourceDate || null } : null,
+      kritik: kritikText ? { text: kritikText, source: kritikAusProfil ? (pt.criticismSourceUrl || null) : (it.kritik?.source || null), sourceLabel: kritikAusProfil ? (clean(pt.criticismSourceLabel) || null) : (clean(it.kritik?.sourceLabel) || null), sourceDate: kritikAusProfil ? (pt.criticismSourceDate || null) : (it.kritik?.sourceDate || null) } : null,
+      faktencheck: faktenText ? { text: faktenText, source: faktAusProfil ? (pt.factcheckSourceUrl || null) : (it.faktencheck?.source || null), sourceLabel: faktAusProfil ? (clean(pt.factcheckSourceLabel) || null) : (clean(it.faktencheck?.sourceLabel) || null), sourceDate: faktAusProfil ? (pt.factcheckSourceDate || null) : (it.faktencheck?.sourceDate || null) } : null,
       sources: sourceGroups(stmts, { url: p.programUrl || pt.source || null, label: p.program || p.name, date: p.sourceDate || null }),
     };
   }
@@ -183,7 +185,7 @@ const payload = parties.map((p) => {
       </section>
     </div>
 
-    <p class="compare-note small muted">Hinweis: „Machbarkeit“ ist eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit und Finanzierung, allgemein, keine Bewertung einzelner Parteivorschläge. „Kritik“ und „Faktencheck“ erscheinen nur, wenn sie als Datensätze vorliegen; leere Zeilen werden ausgeblendet. Quellen verlinken direkt auf die Programmseite.</p>
+    <p class="compare-note small muted">Hinweis: „Machbarkeit“ ist eine unabhängige, quellenbasierte Einordnung zu Umsetzbarkeit und Finanzierung, allgemein, keine Bewertung einzelner Parteivorschläge. „Kritik“ und „Faktencheck“ erscheinen nur mit einer unabhängigen, direkt verlinkten Quelle; leere Zeilen werden ausgeblendet. Die Programmquelle der kritisierten Partei wird dafür nicht verwendet.</p>
   </section>
 
   <script define:vars={{ payload, topics }}>
@@ -272,7 +274,7 @@ const payload = parties.map((p) => {
 
     function assessmentHtml(a) {
       if (!a) return '';
-      const src = safeUrl(a.source) ? `<a class="inline" href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener noreferrer">Programmquelle</a>` : '';
+      const src = safeUrl(a.source) ? `<a class="inline" href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener noreferrer">${esc(a.sourceLabel || 'Quelle')}</a>` : '';
       const date = a.sourceDate ? `<span class="small muted"> (${esc(a.sourceDate)})</span>` : '';
       const cite = src || date ? `<div class="compare-cite">${src}${date}</div>` : '';
       return `<p class="compare-text">${esc(a.text)}</p>${cite}`;

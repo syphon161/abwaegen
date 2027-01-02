@@ -9,6 +9,45 @@ const isUrl = (s) => typeof s === 'string' && /^https?:\/\/[^\s]+$/i.test(s);
 // Platzhalter-Domains duerfen nie als echte Quelle in den Daten landen.
 const isPlaceholderUrl = (s) => /(^|\.)example\.(com|org|net|de)(\/|$)|placeholder/i.test(String(s || ''));
 const nonEmpty = (s) => typeof s === 'string' && s.trim().length > 0;
+function normalizeUrlForCompare(s) {
+  try {
+    const url = new URL(String(s || ''));
+    url.hash = '';
+    return `${url.protocol.toLowerCase()}//${url.hostname.toLowerCase()}${url.pathname.replace(/\/$/, '')}${url.search}`.toLowerCase();
+  } catch { return String(s || '').trim().toLowerCase().replace(/\/$/, ''); }
+}
+function registrableDomain(s) {
+  try {
+    const host = new URL(String(s || '')).hostname.toLowerCase().replace(/^www\./, '');
+    const parts = host.split('.').filter(Boolean);
+    if (parts.length <= 2) return host;
+    return parts.slice(-2).join('.');
+  } catch { return ''; }
+}
+function isProgramSourceUrl(sourceUrl, programUrls) {
+  if (!nonEmpty(sourceUrl)) return false;
+  const normalized = normalizeUrlForCompare(sourceUrl);
+  const domain = registrableDomain(sourceUrl);
+  return (programUrls || []).some((programUrl) => {
+    if (!nonEmpty(programUrl)) return false;
+    if (normalizeUrlForCompare(programUrl) === normalized) return true;
+    const programDomain = registrableDomain(programUrl);
+    return !!programDomain && !!domain && programDomain === domain;
+  });
+}
+function checkCriticismEntry(loc, field, textValue, i18nDeValue, sourceUrl, sourceLabel, sourceDate, programUrls) {
+  const present = nonEmpty(textValue) || nonEmpty(i18nDeValue);
+  const anySource = nonEmpty(sourceUrl) || nonEmpty(sourceLabel) || nonEmpty(sourceDate);
+  if (!present) {
+    if (anySource) err(`${loc}: ${field} Quelle ohne ${field} Text`);
+    return;
+  }
+  if (!isUrl(sourceUrl)) err(`${loc}: ${field} ohne gueltige unabhaengige Quelle (fehlende oder ungueltige URL)`);
+  else if (isPlaceholderUrl(sourceUrl)) err(`${loc}: ${field} Quelle ist eine Platzhalter-URL`);
+  if (!nonEmpty(sourceLabel)) err(`${loc}: ${field} Quelle ohne sourceLabel`);
+  if (!isoDate(sourceDate)) err(`${loc}: ${field} Quelle ohne gueltiges Datum (YYYY-MM-DD)`);
+  if (isUrl(sourceUrl) && isProgramSourceUrl(sourceUrl, programUrls)) err(`${loc}: ${field} darf nicht mit der Programmquelle der kritisierten Partei belegt werden`);
+}
 
 const errors = [];
 const warn = [];
@@ -91,6 +130,21 @@ function checkParties() {
   const ids = new Set();
   const topicKeys = new Set();
   items.forEach((p) => Object.keys(p.topics || {}).forEach((k) => topicKeys.add(k)));
+  let programmeSummary = null;
+  try { programmeSummary = read('data/programme-zusammenfassung.json'); } catch { w('programme-zusammenfassung.json: nicht lesbar, Programmquellenpool nur aus parties.json'); }
+  const programmePoolByParty = new Map();
+  const addProgrammeUrl = (partyId, url) => {
+    if (!nonEmpty(partyId) || !nonEmpty(url)) return;
+    if (!programmePoolByParty.has(partyId)) programmePoolByParty.set(partyId, new Set());
+    programmePoolByParty.get(partyId).add(url);
+  };
+  for (const summaryParty of programmeSummary?.parties || []) {
+    for (const topic of Object.values(summaryParty.topics || {})) {
+      for (const statement of topic.statements || []) addProgrammeUrl(summaryParty.id, statement?.source);
+      addProgrammeUrl(summaryParty.id, topic.finance?.source);
+    }
+  }
+  const partyById = new Map(items.filter((p) => nonEmpty(p?.id)).map((p) => [p.id, p]));
   items.forEach((p, i) => {
     const loc = `parties[${i}](${p?.id ?? '?'})`;
     if (!nonEmpty(p.id)) err(`${loc}: missing id`);
@@ -101,6 +155,7 @@ function checkParties() {
     else if (isPlaceholderUrl(p.programUrl)) err(`${loc}: programUrl ist eine Platzhalter-URL`);
     if (!isoDate(p.sourceDate)) err(`${loc}: invalid/missing sourceDate (YYYY-MM-DD)`);
     if (!nonEmpty(p.overview)) err(`${loc}: missing overview`);
+    const programmePool = [p.programUrl, ...(programmePoolByParty.get(p.id) || [])].filter(nonEmpty);
     for (const key of topicKeys) {
       const t = p.topics?.[key];
       const tl = `${loc}.topics.${key}`;
@@ -110,10 +165,45 @@ function checkParties() {
       else if (isPlaceholderUrl(t.source)) err(`${tl}: source ist eine Platzhalter-URL`);
       if (!nonEmpty(t.costs)) err(`${tl}: missing costs`);
       if (!nonEmpty(t.feasibility)) err(`${tl}: missing feasibility`);
-      if (!nonEmpty(t.criticism)) err(`${tl}: missing criticism`);
-      if (!nonEmpty(t.factcheck)) err(`${tl}: missing factcheck`);
+      const topicProgrammePool = [...programmePool, t.source].filter(nonEmpty);
+      checkCriticismEntry(tl, 'criticism', t.criticism, t.criticism_i18n?.de, t.criticismSourceUrl, t.criticismSourceLabel, t.criticismSourceDate, topicProgrammePool);
+      checkCriticismEntry(tl, 'factcheck', t.factcheck, t.factcheck_i18n?.de, t.factcheckSourceUrl, t.factcheckSourceLabel, t.factcheckSourceDate, topicProgrammePool);
     }
+    (p.controversies || []).forEach((c, j) => {
+      const cl = `${loc}.controversies[${j}]`;
+      if (!nonEmpty(c?.title)) err(`${cl}: missing title`);
+      if (!nonEmpty(c?.summary)) err(`${cl}: missing summary`);
+      if (!isUrl(c?.sourceUrl)) err(`${cl}: invalid/missing sourceUrl`);
+      else if (isPlaceholderUrl(c.sourceUrl)) err(`${cl}: sourceUrl ist eine Platzhalter-URL`);
+      if (!nonEmpty(c?.sourceLabel)) err(`${cl}: missing sourceLabel`);
+      if (!isoDate(c?.sourceDate)) err(`${cl}: invalid/missing sourceDate (YYYY-MM-DD)`);
+      if (isUrl(c?.sourceUrl) && isProgramSourceUrl(c.sourceUrl, programmePool)) err(`${cl}: kritische Aussagen duerfen nicht mit der Programmquelle der kritisierten Partei belegt werden`);
+    });
   });
+  for (const summaryParty of programmeSummary?.parties || []) {
+    const pool = [...(programmePoolByParty.get(summaryParty.id) || []), partyById.get(summaryParty.id)?.programUrl].filter(nonEmpty);
+    for (const [topicId, topic] of Object.entries(summaryParty.topics || {})) {
+      for (const field of ['kritik', 'faktencheck']) {
+        const entry = topic?.[field];
+        if (entry === undefined || entry === null) continue;
+        const sl = `programme-zusammenfassung[${summaryParty.id}].topics.${topicId}.${field}`;
+        if (typeof entry === 'string') {
+          if (nonEmpty(entry)) err(`${sl}: Text ohne unabhaengige Quelle`);
+          continue;
+        }
+        if (typeof entry !== 'object') { err(`${sl}: ungueltiger Eintrag`); continue; }
+        if (nonEmpty(entry.text)) {
+          if (!isUrl(entry.source)) err(`${sl}: ohne gueltige unabhaengige Quelle (fehlende oder ungueltige URL)`);
+          else if (isPlaceholderUrl(entry.source)) err(`${sl}: Quelle ist eine Platzhalter-URL`);
+          if (!nonEmpty(entry.sourceLabel)) err(`${sl}: Quelle ohne sourceLabel`);
+          if (!isoDate(entry.sourceDate)) err(`${sl}: Quelle ohne gueltiges Datum (YYYY-MM-DD)`);
+          if (isUrl(entry.source) && isProgramSourceUrl(entry.source, pool)) err(`${sl}: darf nicht mit der Programmquelle der kritisierten Partei belegt werden`);
+        } else if (nonEmpty(entry.source) || nonEmpty(entry.sourceLabel) || nonEmpty(entry.sourceDate)) {
+          err(`${sl}: Quelle ohne Text`);
+        }
+      }
+    }
+  }
 }
 
 function checkTopics() {
