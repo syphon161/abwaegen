@@ -2043,3 +2043,30 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   }
   throw lastError;
 }
+
+// Prüft, ob eine vorherige KI-Zusammenfassung noch gültig ist (keine erfundenen Zahlen/Namen).
+export function previousSummaryStillValid(item, prevSummary) {
+  if (!item || !prevSummary || !prevSummary.summary) return false;
+  return summaryIsGrounded(prevSummary.summary, `${item.title || ''} ${item.description || ''}`).ok;
+}
+
+// Nutzt eine zuvor erzeugte KI-Zusammenfassung wieder, wenn sie noch gültig ist.
+export function reusePreviousSummary(baseReuseEntry, prevMap, { requireAi = false, item: ctxItem = baseReuseEntry } = {}) {
+  if (!ctxItem || !ctxItem.id) return null;
+  const prev = prevMap && prevMap.get(ctxItem.id);
+  if (!prev || !prev.summary) return null;
+  if (requireAi && !prev.aiDraft) return null;
+  if (!previousSummaryStillValid(ctxItem, prev)) return null;
+  return {
+    id: ctxItem.id,
+    title: ctxItem.title || '',
+    summary: prev.summary,
+    aiDraft: prev.aiDraft === true,
+    aiMode: prev.aiMode || 'excerpt',
+    sources: prev.sources || [],
+    lastChecked: ctxItem.date || berlinToday(),
+    tags: ['Automatisch', prev.aiDraft ? 'KI-Entwurf' : 'Quellenbasiert (Auszug)'],
+    auto: true,
+    category: effectiveCategory({ title: ctxItem.title || '', description: ctxItem.description || '' }),
+  };
+}
