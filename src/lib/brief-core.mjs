@@ -1695,6 +1695,28 @@ function generateTermineSummary(item) {
   return clampToSentences(text, 1, 200);
 }
 
+// Prüft ob eine Kurzfassung valide ist (mind. 2 Sätze, keine reinen Meta-Formulierungen, kein Doppelpunkt-Ende)
+function isValidBriefSummary(text) {
+  const s = String(text || '').trim();
+  if (!s) return { ok: false, reason: 'Leer' };
+  if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
+  const sentenceCount = (s.match(/[.!?](\s|$)/g) || []).length;
+  if (sentenceCount < 2) return { ok: false, reason: 'Zu wenige Sätze' };
+  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben von)/i.test(s);
+  const hasFact = /\b\d[\d.,%]*\b|(bundestag|bundesrat|bundesregierung|kanzler|minister|präsident)/i.test(s);
+  if (metaOnly && !hasFact) return { ok: false, reason: 'Keine Tatsache' };
+  return { ok: true, reason: '' };
+}
+
+// Erkennt Liveblog/Ticker-Einträge anhand von Titel und Beschreibung
+function isLiveblogEntry(entry = {}) {
+  const t = String(entry.title || '').toLowerCase();
+  const d = String(entry.description || '').toLowerCase();
+  if (/liveblog|liveticker|im liveblog|im ticker/.test(t)) return true;
+  if (/minute für minute|laufender bericht/.test(d)) return true;
+  return false;
+}
+
 // Export all needed functions
 export {
   categoryDescription,
@@ -1847,19 +1869,3 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   throw lastError;
 }
 
-// Export all needed functions
-export {
-  categoryDescription,
-  categoryPriority,
-  MAX_ENTRIES_PER_DAY,
-  MAX_TERMINE_ENTRIES,
-  shouldAppearToday,
-  classifyCategoryDetailed,
-  filterAndCategorizeItems,
-  bundleTermineItems,
-  generateTermineSummary,
-  extractiveFallbackSummary,
-  CATEGORY_TERMINE,
-  VALID_CATEGORIES,
-  isValidBriefSummary,
-};
