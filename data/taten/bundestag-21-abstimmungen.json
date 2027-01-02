@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2027-01-02T17:09:01.490Z",
+    "generatedAt": "2027-01-02T17:10:54.232Z",
     "legislature": "21. Deutscher Bundestag (2025-2029)",
     "legislatureId": 161,
     "source": "abgeordnetenwatch.de API v2 (offene API) + verlinkte Abstimmungsseiten",
@@ -8,98 +8,6 @@
     "count": 108
   },
   "items": [
-    {
-      "id": "aw-poll-6844",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Ablehnung eines Antrags der Linken zur Altersteilzeit (Beschlussempfehlung)",
-      "date": "2026-12-18",
-      "result": "angenommen",
-      "totals": {
-        "yes": 307,
-        "no": 175,
-        "abstain": 81,
-        "no_show": 67,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 1,
-            "no": 120,
-            "abstain": 6,
-            "no_show": 23,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "abstain",
-          "counts": {
-            "yes": 0,
-            "no": 0,
-            "abstain": 74,
-            "no_show": 11,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "yes",
-          "counts": {
-            "yes": 196,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 12,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 54,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 1,
-            "abstain": 1,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "yes",
-          "counts": {
-            "yes": 110,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-altersteilzeit-beschlussempfehlung",
-        "date": "2026-12-18"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6844"
-      }
-    },
     {
       "id": "aw-poll-6842",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
@@ -558,6 +466,98 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6846"
+      }
+    },
+    {
+      "id": "aw-poll-6844",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Ablehnung eines Antrags der Linken zur Altersteilzeit (Beschlussempfehlung)",
+      "date": "2026-12-18",
+      "result": "angenommen",
+      "totals": {
+        "yes": 307,
+        "no": 175,
+        "abstain": 81,
+        "no_show": 67,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 1,
+            "no": 120,
+            "abstain": 6,
+            "no_show": 23,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "abstain",
+          "counts": {
+            "yes": 0,
+            "no": 0,
+            "abstain": 74,
+            "no_show": 11,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "yes",
+          "counts": {
+            "yes": 196,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 12,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 54,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 1,
+            "abstain": 1,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "yes",
+          "counts": {
+            "yes": 110,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/ablehnung-eines-antrags-der-linken-zur-altersteilzeit-beschlussempfehlung",
+        "date": "2026-12-18"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6844"
       }
     },
     {
@@ -1665,98 +1665,6 @@
       }
     },
     {
-      "id": "aw-poll-6767",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Mehr Geld und bessere Bedingungen für Kitas (Entschließungsantrag)",
-      "date": "2026-11-12",
-      "result": "abgelehnt",
-      "totals": {
-        "yes": 56,
-        "no": 456,
-        "abstain": 76,
-        "no_show": 42,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 140,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "abstain",
-          "counts": {
-            "yes": 0,
-            "no": 2,
-            "abstain": 76,
-            "no_show": 7,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 202,
-            "abstain": 0,
-            "no_show": 6,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "yes",
-          "counts": {
-            "yes": 55,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 9,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "no",
-          "counts": {
-            "yes": 1,
-            "no": 2,
-            "abstain": 0,
-            "no_show": 0,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 110,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/mehr-geld-und-bessere-bedingungen-fuer-kitas-entschliessungsantrag",
-        "date": "2026-11-12"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6767"
-      }
-    },
-    {
       "id": "aw-poll-6756",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
@@ -2125,6 +2033,98 @@
       }
     },
     {
+      "id": "aw-poll-6767",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Mehr Geld und bessere Bedingungen für Kitas (Entschließungsantrag)",
+      "date": "2026-11-12",
+      "result": "abgelehnt",
+      "totals": {
+        "yes": 56,
+        "no": 456,
+        "abstain": 76,
+        "no_show": 42,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 140,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "abstain",
+          "counts": {
+            "yes": 0,
+            "no": 2,
+            "abstain": 76,
+            "no_show": 7,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 202,
+            "abstain": 0,
+            "no_show": 6,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "yes",
+          "counts": {
+            "yes": 55,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 9,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "no",
+          "counts": {
+            "yes": 1,
+            "no": 2,
+            "abstain": 0,
+            "no_show": 0,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 110,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/mehr-geld-und-bessere-bedingungen-fuer-kitas-entschliessungsantrag",
+        "date": "2026-11-12"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6767"
+      }
+    },
+    {
       "id": "aw-poll-6733",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
@@ -2398,190 +2398,6 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6731"
-      }
-    },
-    {
-      "id": "aw-poll-6717",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Beschlussempfehlung zu erstem Antrag: Steuervorteile bei großen Immobiliengeschäften beibehalten",
-      "date": "2026-10-08",
-      "result": "angenommen",
-      "totals": {
-        "yes": 443,
-        "no": 132,
-        "abstain": 3,
-        "no_show": 52,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "yes",
-          "counts": {
-            "yes": 133,
-            "no": 0,
-            "abstain": 2,
-            "no_show": 15,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 77,
-            "abstain": 0,
-            "no_show": 8,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "yes",
-          "counts": {
-            "yes": 199,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 9,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 54,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "yes",
-          "counts": {
-            "yes": 1,
-            "no": 1,
-            "abstain": 1,
-            "no_show": 0,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "yes",
-          "counts": {
-            "yes": 110,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/beschlussempfehlung-zu-erstem-antrag-steuervorteile-bei-grossen-immobiliengeschaeften-beibehalten",
-        "date": "2026-10-08"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6717"
-      }
-    },
-    {
-      "id": "aw-poll-6728",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Neubau Bahnstrecke Hannover: Hamburg (Beschlussempfehlung)",
-      "date": "2026-10-08",
-      "result": "angenommen",
-      "totals": {
-        "yes": 416,
-        "no": 131,
-        "abstain": 0,
-        "no_show": 83,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 127,
-            "abstain": 0,
-            "no_show": 23,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "yes",
-          "counts": {
-            "yes": 70,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 15,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "yes",
-          "counts": {
-            "yes": 191,
-            "no": 2,
-            "abstain": 0,
-            "no_show": 15,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "yes",
-          "counts": {
-            "yes": 51,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 13,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "yes",
-          "counts": {
-            "yes": 1,
-            "no": 1,
-            "abstain": 0,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "yes",
-          "counts": {
-            "yes": 103,
-            "no": 1,
-            "abstain": 0,
-            "no_show": 16,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/neubau-bahnstrecke-hannover-hamburg-beschlussempfehlung",
-        "date": "2026-10-08"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6728"
       }
     },
     {
@@ -3321,6 +3137,190 @@
       }
     },
     {
+      "id": "aw-poll-6717",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Beschlussempfehlung zu erstem Antrag: Steuervorteile bei großen Immobiliengeschäften beibehalten",
+      "date": "2026-10-08",
+      "result": "angenommen",
+      "totals": {
+        "yes": 443,
+        "no": 132,
+        "abstain": 3,
+        "no_show": 52,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "yes",
+          "counts": {
+            "yes": 133,
+            "no": 0,
+            "abstain": 2,
+            "no_show": 15,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 77,
+            "abstain": 0,
+            "no_show": 8,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "yes",
+          "counts": {
+            "yes": 199,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 9,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 54,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "yes",
+          "counts": {
+            "yes": 1,
+            "no": 1,
+            "abstain": 1,
+            "no_show": 0,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "yes",
+          "counts": {
+            "yes": 110,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/beschlussempfehlung-zu-erstem-antrag-steuervorteile-bei-grossen-immobiliengeschaeften-beibehalten",
+        "date": "2026-10-08"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6717"
+      }
+    },
+    {
+      "id": "aw-poll-6728",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Neubau Bahnstrecke Hannover: Hamburg (Beschlussempfehlung)",
+      "date": "2026-10-08",
+      "result": "angenommen",
+      "totals": {
+        "yes": 416,
+        "no": 131,
+        "abstain": 0,
+        "no_show": 83,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 127,
+            "abstain": 0,
+            "no_show": 23,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "yes",
+          "counts": {
+            "yes": 70,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 15,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "yes",
+          "counts": {
+            "yes": 191,
+            "no": 2,
+            "abstain": 0,
+            "no_show": 15,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "yes",
+          "counts": {
+            "yes": 51,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 13,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "yes",
+          "counts": {
+            "yes": 1,
+            "no": 1,
+            "abstain": 0,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "yes",
+          "counts": {
+            "yes": 103,
+            "no": 1,
+            "abstain": 0,
+            "no_show": 16,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/neubau-bahnstrecke-hannover-hamburg-beschlussempfehlung",
+        "date": "2026-10-08"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6728"
+      }
+    },
+    {
       "id": "aw-poll-6662",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
@@ -3686,98 +3686,6 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6664"
-      }
-    },
-    {
-      "id": "aw-poll-6653",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Dritter Entschließungsantrag der Linken zur GKV-Reform",
-      "date": "2026-07-10",
-      "result": "abgelehnt",
-      "totals": {
-        "yes": 57,
-        "no": 456,
-        "abstain": 75,
-        "no_show": 42,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 134,
-            "abstain": 0,
-            "no_show": 16,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "abstain",
-          "counts": {
-            "yes": 1,
-            "no": 0,
-            "abstain": 75,
-            "no_show": 9,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 205,
-            "abstain": 0,
-            "no_show": 3,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "yes",
-          "counts": {
-            "yes": 55,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 9,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "yes",
-          "counts": {
-            "yes": 1,
-            "no": 1,
-            "abstain": 0,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 116,
-            "abstain": 0,
-            "no_show": 4,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/dritter-entschliessungsantrag-der-linken-zur-gkv-reform",
-        "date": "2026-07-10"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6653"
       }
     },
     {
@@ -4422,6 +4330,98 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6606"
+      }
+    },
+    {
+      "id": "aw-poll-6653",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Dritter Entschließungsantrag der Linken zur GKV-Reform",
+      "date": "2026-07-10",
+      "result": "abgelehnt",
+      "totals": {
+        "yes": 57,
+        "no": 456,
+        "abstain": 75,
+        "no_show": 42,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 134,
+            "abstain": 0,
+            "no_show": 16,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "abstain",
+          "counts": {
+            "yes": 1,
+            "no": 0,
+            "abstain": 75,
+            "no_show": 9,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 205,
+            "abstain": 0,
+            "no_show": 3,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "yes",
+          "counts": {
+            "yes": 55,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 9,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "yes",
+          "counts": {
+            "yes": 1,
+            "no": 1,
+            "abstain": 0,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 116,
+            "abstain": 0,
+            "no_show": 4,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/dritter-entschliessungsantrag-der-linken-zur-gkv-reform",
+        "date": "2026-07-10"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6653"
       }
     },
     {
@@ -5345,98 +5345,6 @@
       }
     },
     {
-      "id": "aw-poll-6498",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Änderung des Stromsteuergesetzes und weiterer Vorschriften",
-      "date": "2026-04-24",
-      "result": "abgelehnt",
-      "totals": {
-        "yes": 270,
-        "no": 310,
-        "abstain": 0,
-        "no_show": 50,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "yes",
-          "counts": {
-            "yes": 136,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 14,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "yes",
-          "counts": {
-            "yes": 75,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 198,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "yes",
-          "counts": {
-            "yes": 57,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 7,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "yes",
-          "counts": {
-            "yes": 2,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 112,
-            "abstain": 0,
-            "no_show": 8,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/aenderung-des-stromsteuergesetzes-und-weiterer-vorschriften",
-        "date": "2026-04-24"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6498"
-      }
-    },
-    {
       "id": "aw-poll-6496",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
@@ -5710,6 +5618,98 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6495"
+      }
+    },
+    {
+      "id": "aw-poll-6498",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Änderung des Stromsteuergesetzes und weiterer Vorschriften",
+      "date": "2026-04-24",
+      "result": "abgelehnt",
+      "totals": {
+        "yes": 270,
+        "no": 310,
+        "abstain": 0,
+        "no_show": 50,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "yes",
+          "counts": {
+            "yes": 136,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 14,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "yes",
+          "counts": {
+            "yes": 75,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 198,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "yes",
+          "counts": {
+            "yes": 57,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 7,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "yes",
+          "counts": {
+            "yes": 2,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 112,
+            "abstain": 0,
+            "no_show": 8,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/aenderung-des-stromsteuergesetzes-und-weiterer-vorschriften",
+        "date": "2026-04-24"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6498"
       }
     },
     {
@@ -6633,98 +6633,6 @@
       }
     },
     {
-      "id": "aw-poll-6359",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Modernisierung des Wehrdienstes",
-      "date": "2025-12-05",
-      "result": "angenommen",
-      "totals": {
-        "yes": 323,
-        "no": 272,
-        "abstain": 1,
-        "no_show": 34,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 138,
-            "abstain": 0,
-            "no_show": 13,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 77,
-            "abstain": 1,
-            "no_show": 7,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "yes",
-          "counts": {
-            "yes": 206,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 2,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 55,
-            "abstain": 0,
-            "no_show": 9,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 1,
-            "abstain": 0,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "yes",
-          "counts": {
-            "yes": 117,
-            "no": 1,
-            "abstain": 0,
-            "no_show": 2,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/modernisierung-des-wehrdienstes",
-        "date": "2025-12-05"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6359"
-      }
-    },
-    {
       "id": "aw-poll-6356",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
@@ -7090,6 +6998,98 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6361"
+      }
+    },
+    {
+      "id": "aw-poll-6359",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Modernisierung des Wehrdienstes",
+      "date": "2025-12-05",
+      "result": "angenommen",
+      "totals": {
+        "yes": 323,
+        "no": 272,
+        "abstain": 1,
+        "no_show": 34,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 138,
+            "abstain": 0,
+            "no_show": 13,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 77,
+            "abstain": 1,
+            "no_show": 7,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "yes",
+          "counts": {
+            "yes": 206,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 2,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 55,
+            "abstain": 0,
+            "no_show": 9,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 1,
+            "abstain": 0,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "yes",
+          "counts": {
+            "yes": 117,
+            "no": 1,
+            "abstain": 0,
+            "no_show": 2,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/modernisierung-des-wehrdienstes",
+        "date": "2025-12-05"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6359"
       }
     },
     {
@@ -7550,98 +7550,6 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6346"
-      }
-    },
-    {
-      "id": "aw-poll-6330",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Änderung des Tierarzneimittelgesetzes und des Apothekengesetzes",
-      "date": "2025-11-13",
-      "result": "angenommen",
-      "totals": {
-        "yes": 238,
-        "no": 120,
-        "abstain": 28,
-        "no_show": 244,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 79,
-            "abstain": 0,
-            "no_show": 72,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "no_show",
-          "counts": {
-            "yes": 0,
-            "no": 41,
-            "abstain": 0,
-            "no_show": 44,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "yes",
-          "counts": {
-            "yes": 151,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 57,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "no_show",
-          "counts": {
-            "yes": 0,
-            "no": 0,
-            "abstain": 28,
-            "no_show": 36,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "yes",
-          "counts": {
-            "yes": 1,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "yes",
-          "counts": {
-            "yes": 86,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 34,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/aenderung-des-tierarzneimittelgesetzes-und-des-apothekengesetzes",
-        "date": "2025-11-13"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6330"
       }
     },
     {
@@ -8289,17 +8197,17 @@
       }
     },
     {
-      "id": "aw-poll-6316",
+      "id": "aw-poll-6330",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
-      "title": "Keine Einschränkung der medizinischen Versorgung von Ausländer:innen (Beschlussempfehlung)",
-      "date": "2025-11-06",
+      "title": "Änderung des Tierarzneimittelgesetzes und des Apothekengesetzes",
+      "date": "2025-11-13",
       "result": "angenommen",
       "totals": {
-        "yes": 434,
-        "no": 126,
-        "abstain": 0,
-        "no_show": 70,
+        "yes": 238,
+        "no": 120,
+        "abstain": 28,
+        "no_show": 244,
         "other": 0
       },
       "factions": [
@@ -8308,20 +8216,20 @@
           "majority": "no",
           "counts": {
             "yes": 0,
-            "no": 126,
+            "no": 79,
             "abstain": 0,
-            "no_show": 25,
+            "no_show": 72,
             "other": 0
           }
         },
         {
           "fraction": "Bündnis 90/Die Grünen",
-          "majority": "yes",
+          "majority": "no_show",
           "counts": {
-            "yes": 73,
-            "no": 0,
+            "yes": 0,
+            "no": 41,
             "abstain": 0,
-            "no_show": 12,
+            "no_show": 44,
             "other": 0
           }
         },
@@ -8329,21 +8237,21 @@
           "fraction": "CDU/CSU",
           "majority": "yes",
           "counts": {
-            "yes": 194,
+            "yes": 151,
             "no": 0,
             "abstain": 0,
-            "no_show": 14,
+            "no_show": 57,
             "other": 0
           }
         },
         {
           "fraction": "Die Linke",
-          "majority": "yes",
+          "majority": "no_show",
           "counts": {
-            "yes": 53,
+            "yes": 0,
             "no": 0,
-            "abstain": 0,
-            "no_show": 11,
+            "abstain": 28,
+            "no_show": 36,
             "other": 0
           }
         },
@@ -8362,22 +8270,22 @@
           "fraction": "SPD",
           "majority": "yes",
           "counts": {
-            "yes": 113,
+            "yes": 86,
             "no": 0,
             "abstain": 0,
-            "no_show": 7,
+            "no_show": 34,
             "other": 0
           }
         }
       ],
       "source": {
         "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/keine-einschraenkung-der-medizinischen-versorgung-von-auslaenderinnen-beschlussempfehlung",
-        "date": "2025-11-06"
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/aenderung-des-tierarzneimittelgesetzes-und-des-apothekengesetzes",
+        "date": "2025-11-13"
       },
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6316"
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6330"
       }
     },
     {
@@ -8654,6 +8562,98 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6315"
+      }
+    },
+    {
+      "id": "aw-poll-6316",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Keine Einschränkung der medizinischen Versorgung von Ausländer:innen (Beschlussempfehlung)",
+      "date": "2025-11-06",
+      "result": "angenommen",
+      "totals": {
+        "yes": 434,
+        "no": 126,
+        "abstain": 0,
+        "no_show": 70,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 126,
+            "abstain": 0,
+            "no_show": 25,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "yes",
+          "counts": {
+            "yes": 73,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 12,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "yes",
+          "counts": {
+            "yes": 194,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 14,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "yes",
+          "counts": {
+            "yes": 53,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 11,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "yes",
+          "counts": {
+            "yes": 1,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "yes",
+          "counts": {
+            "yes": 113,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 7,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/keine-einschraenkung-der-medizinischen-versorgung-von-auslaenderinnen-beschlussempfehlung",
+        "date": "2025-11-06"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6316"
       }
     },
     {
@@ -9761,98 +9761,6 @@
       }
     },
     {
-      "id": "aw-poll-6147",
-      "legislature": "21. Deutscher Bundestag (2025-2029)",
-      "legislatureId": 161,
-      "title": "Fortsetzung des Bundeswehreinsatzes in Bosnien und Herzegowina (EUFOR ALTHEA)",
-      "date": "2025-06-25",
-      "result": "angenommen",
-      "totals": {
-        "yes": 386,
-        "no": 187,
-        "abstain": 4,
-        "no_show": 53,
-        "other": 0
-      },
-      "factions": [
-        {
-          "fraction": "AfD",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 133,
-            "abstain": 1,
-            "no_show": 17,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Bündnis 90/Die Grünen",
-          "majority": "yes",
-          "counts": {
-            "yes": 79,
-            "no": 0,
-            "abstain": 2,
-            "no_show": 4,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "CDU/CSU",
-          "majority": "yes",
-          "counts": {
-            "yes": 192,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 16,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Die Linke",
-          "majority": "no",
-          "counts": {
-            "yes": 0,
-            "no": 54,
-            "abstain": 0,
-            "no_show": 10,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "Fraktionslos",
-          "majority": "yes",
-          "counts": {
-            "yes": 1,
-            "no": 0,
-            "abstain": 0,
-            "no_show": 1,
-            "other": 0
-          }
-        },
-        {
-          "fraction": "SPD",
-          "majority": "yes",
-          "counts": {
-            "yes": 114,
-            "no": 0,
-            "abstain": 1,
-            "no_show": 5,
-            "other": 0
-          }
-        }
-      ],
-      "source": {
-        "label": "abgeordnetenwatch.de (Abstimmung)",
-        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/fortsetzung-des-bundeswehreinsatzes-in-bosnien-und-herzegowina-eufor-althea",
-        "date": "2025-06-25"
-      },
-      "apiSource": {
-        "label": "abgeordnetenwatch.de API v2",
-        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6147"
-      }
-    },
-    {
       "id": "aw-poll-6165",
       "legislature": "21. Deutscher Bundestag (2025-2029)",
       "legislatureId": 161,
@@ -9942,6 +9850,98 @@
       "apiSource": {
         "label": "abgeordnetenwatch.de API v2",
         "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6165"
+      }
+    },
+    {
+      "id": "aw-poll-6147",
+      "legislature": "21. Deutscher Bundestag (2025-2029)",
+      "legislatureId": 161,
+      "title": "Fortsetzung des Bundeswehreinsatzes in Bosnien und Herzegowina (EUFOR ALTHEA)",
+      "date": "2025-06-25",
+      "result": "angenommen",
+      "totals": {
+        "yes": 386,
+        "no": 187,
+        "abstain": 4,
+        "no_show": 53,
+        "other": 0
+      },
+      "factions": [
+        {
+          "fraction": "AfD",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 133,
+            "abstain": 1,
+            "no_show": 17,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Bündnis 90/Die Grünen",
+          "majority": "yes",
+          "counts": {
+            "yes": 79,
+            "no": 0,
+            "abstain": 2,
+            "no_show": 4,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "CDU/CSU",
+          "majority": "yes",
+          "counts": {
+            "yes": 192,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 16,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Die Linke",
+          "majority": "no",
+          "counts": {
+            "yes": 0,
+            "no": 54,
+            "abstain": 0,
+            "no_show": 10,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "Fraktionslos",
+          "majority": "yes",
+          "counts": {
+            "yes": 1,
+            "no": 0,
+            "abstain": 0,
+            "no_show": 1,
+            "other": 0
+          }
+        },
+        {
+          "fraction": "SPD",
+          "majority": "yes",
+          "counts": {
+            "yes": 114,
+            "no": 0,
+            "abstain": 1,
+            "no_show": 5,
+            "other": 0
+          }
+        }
+      ],
+      "source": {
+        "label": "abgeordnetenwatch.de (Abstimmung)",
+        "url": "https://www.abgeordnetenwatch.de/bundestag/21/abstimmungen/fortsetzung-des-bundeswehreinsatzes-in-bosnien-und-herzegowina-eufor-althea",
+        "date": "2025-06-25"
+      },
+      "apiSource": {
+        "label": "abgeordnetenwatch.de API v2",
+        "url": "https://api.abgeordnetenwatch.de/api/v2/polls/6147"
       }
     }
   ]
