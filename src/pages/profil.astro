@@ -2,16 +2,16 @@
 import Base from "../layouts/Base.astro";
 import compass from "../data/compass.json";
 
-const title = "Profil: Ihre politischen Ausrichtungen";
+const title = "Profil: Deine politischen Ausrichtungen";
 const description =
-  "Zusammenfassung Ihrer Ergebnisse aus Wahlkompass, Swiper und Aussagen-Check. Alle Daten bleiben in Ihrem Browser.";
+  "Zusammenfassung deiner Ergebnisse aus Wahlkompass, Swiper und Aussagen-Check. Alle Daten bleiben in deinem Browser.";
 ---
 
 <Base title={title} description={description} active="profil">
   <section class="page-hero">
     <p class="kicker">Profil</p>
-    <h1>Ihr politisches Profil</h1>
-    <p class="dek">Hier finden Sie eine Übersicht Ihrer Antworten aus Wahlkompass, Swiper und Aussagen-Check.</p>
+    <h1>Dein politisches Profil</h1>
+    <p class="dek">Hier findest du eine Übersicht deiner Antworten aus Wahlkompass, Swiper und Aussagen-Check.</p>
   </section>
 
   <section class="content">
@@ -21,14 +21,23 @@ const description =
         <h2>Lokale Speicherung</h2>
       </div>
       <div class="card-body">
-        <p>Bleibt in Ihrem Browser: Alle Daten werden nur in Ihrem lokalen Speicher gespeichert und an keinen Server gesendet.</p>
-        <div class="profil-actions" style="margin-top:14px;">
+        <p>Bleibt in deinem Browser: Alle Daten werden nur in deinem lokalen Speicher gespeichert und an keinen Server gesendet.</p>
+        <div class="profil-actions">
           <button id="btn-loeschen" type="button" class="btn-secondary">Alles löschen</button>
           <button id="btn-export" type="button" class="btn-primary">Als Datei speichern</button>
         </div>
-        <div class="profil-import" style="margin-top:10px;">
-          <label for="import-file">Importieren:</label>
-          <input type="file" id="import-file" accept="application/json" />
+        <div id="profil-loeschen-bestaetigung" class="profil-confirm" hidden>
+          <p class="small muted" style="margin:0 0 10px 0;">Wirklich alle lokalen Daten löschen? Das kann nicht rückgängig gemacht werden.</p>
+          <div class="profil-actions">
+            <button type="button" id="btn-loeschen-ja" class="btn-secondary">Ja, alles löschen</button>
+            <button type="button" id="btn-loeschen-abbrechen" class="btn">Abbrechen</button>
+          </div>
+        </div>
+        <div class="profil-import">
+          <span class="small muted">Importieren:</span>
+          <button type="button" id="btn-import" class="btn-primary">Datei auswählen</button>
+          <input type="file" id="import-file" accept="application/json" hidden />
+          <span id="import-datei" class="small muted" style="display:block;margin-top:4px;"></span>
           <small class="small muted">JSON-Dateien der drei Tools (.json)</small>
         </div>
       </div>
@@ -57,7 +66,7 @@ const description =
       <hr class="profil-divider" />
       <div class="card-body profil-section">
         <h3 class="profil-section-title">Themenprofil</h3>
-        <p class="small muted" style="margin-top:0;">Ihr Themenprofil über alle drei Tools</p>
+        <p class="small muted" style="margin-top:0;">Dein Themenprofil über alle drei Tools</p>
         <div id="profil-themen"><p class="small muted">Wird geladen ...</p></div>
       </div>
     </div>
@@ -204,23 +213,36 @@ const description =
             '</ul>' +
             '<p class="small muted">Hinweis: Jedes Tool erfasst unterschiedliche politische Ausrichtungen. Es gibt keine Gesamtpunktzahl oder Wahlempfehlung. Die Ergebnisse dienen der selbst-reflexiven Auseinandersetzung mit politischen Themen.</p>';
         } else {
-          themen.innerHTML = '<p>Keine Daten für ein Themenprofil verfügbar. Absolvieren Sie die drei Tools, um ein Profil zu erhalten.</p>';
+          themen.innerHTML = '<p>Keine Daten für ein Themenprofil verfügbar. Absolviere die drei Tools, um ein Profil zu erhalten.</p>';
         }
       }
     }
 
     document.getElementById('btn-loeschen')?.addEventListener('click', () => {
-      if (confirm('Wollen Sie wirklich alle lokalen Daten löschen? Diese Aktion kann nicht rückgängig gemacht werden.')) {
-        try {
-          Object.values(PREFIXES).forEach((prefix) => {
-            keysFor(prefix).forEach((key) => localStorage.removeItem(key));
-          });
-        } catch (e) {
-          // ignore
-        }
-        render();
-        alert('Alle lokalen Daten wurden gelöscht.');
+      const box = document.getElementById('profil-loeschen-bestaetigung');
+      if (box) {
+        box.hidden = false;
+        document.getElementById('btn-loeschen-ja')?.focus();
       }
+    });
+
+    document.getElementById('btn-loeschen-abbrechen')?.addEventListener('click', () => {
+      const box = document.getElementById('profil-loeschen-bestaetigung');
+      if (box) box.hidden = true;
+    });
+
+    document.getElementById('btn-loeschen-ja')?.addEventListener('click', () => {
+      try {
+        Object.values(PREFIXES).forEach((prefix) => {
+          keysFor(prefix).forEach((key) => localStorage.removeItem(key));
+        });
+      } catch (e) {
+        // ignore
+      }
+      render();
+      const box = document.getElementById('profil-loeschen-bestaetigung');
+      if (box) box.hidden = true;
+      alert('Alle lokalen Daten wurden gelöscht.');
     });
 
     document.getElementById('btn-export')?.addEventListener('click', () => {
@@ -242,8 +264,14 @@ const description =
       URL.revokeObjectURL(url);
     });
 
+    document.getElementById('btn-import')?.addEventListener('click', () => {
+      document.getElementById('import-file')?.click();
+    });
+
     document.getElementById('import-file')?.addEventListener('change', (event) => {
       const file = event.target.files && event.target.files[0];
+      const nameEl = document.getElementById('import-datei');
+      if (nameEl) nameEl.textContent = file ? 'Datei: ' + file.name : '';
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (loadEvent) => {
@@ -278,8 +306,14 @@ const description =
 
 <style>
   .profil-actions {
-    display: grid;
+    display: flex;
     gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .profil-actions button {
+    border-radius: 9999px;
+    flex: 1 1 auto;
+    min-width: 0;
   }
   .profil-import {
     display: grid;

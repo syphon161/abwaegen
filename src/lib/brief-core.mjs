@@ -704,6 +704,21 @@ export function hasCopiedSpan(summary, sourceText, minWords = 12) {
   return false;
 }
 
+// Prüft, ob die Zusammenfassung überwiegend wörtlich aus dem Quelltext übernommen wurde.
+function hasExcessiveCopiedSpan(summary, sourceText) {
+  const s = normalizeForMatch(summary).toLowerCase();
+  const src = normalizeForMatch(sourceText).toLowerCase();
+  if (!s || !src) return false;
+  const words = s.split(/\s+/);
+  if (words.length === 0) return false;
+  let copiedWords = 0;
+  for (let i = 0; i < words.length; i++) {
+    const window = words.slice(i, i + 12).join(' ');
+    if (src.includes(window)) copiedWords += 12;
+  }
+  return copiedWords / words.length > 0.5;
+}
+
 // Entfernt Listen-Nummerierung, Aufzählungszeichen und Markdown aus der KI-Antwort.
 function cleanSummaryText(text) {
   return String(text || '')
@@ -1717,25 +1732,6 @@ function isLiveblogEntry(entry = {}) {
   return false;
 }
 
-// Export all needed functions
-export {
-  categoryDescription,
-  categoryPriority,
-  MAX_ENTRIES_PER_DAY,
-  MAX_TERMINE_ENTRIES,
-  shouldAppearToday,
-  classifyCategory,
-  classifyCategoryDetailed,
-  filterAndCategorizeItems,
-  bundleTermineItems,
-  generateTermineSummary,
-  extractiveFallbackSummary,
-  CATEGORY_TERMINE,
-  VALID_CATEGORIES,
-  isValidBriefSummary,
-  isLiveblogEntry,
-};
-
 // Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
 export async function summarizeWithWorkersAi(aiBinding, sourceText, title) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
@@ -1868,4 +1864,23 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
   }
   throw lastError;
 }
+
+// Export all needed functions
+export {
+  categoryDescription,
+  categoryPriority,
+  MAX_ENTRIES_PER_DAY,
+  MAX_TERMINE_ENTRIES,
+  shouldAppearToday,
+  classifyCategoryDetailed,
+  filterAndCategorizeItems,
+  bundleTermineItems,
+  generateTermineSummary,
+  extractiveFallbackSummary,
+  CATEGORY_TERMINE,
+  isValidBriefSummary,
+  isLiveblogEntry,
+  hasCopiedSpan,
+  hasExcessiveCopiedSpan,
+};
 
