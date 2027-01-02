@@ -89,7 +89,7 @@ const fmtDate = (d) => d || '';
               <tr>
                 <td>{b.name || "keine Angabe"}</td>
                 <td>{b.httpStatus || b.error || "Fehler"}</td>
-                <td><code style="word-break: break-all; font-size: 0.75rem;">{b.url}</code></td>
+                <td><code style="word-break: break-all; font-size: var(--font-size-1);">{b.url}</code></td>
               </tr>
             ))}
           </tbody>
@@ -169,18 +169,18 @@ const fmtDate = (d) => d || '';
 
   <style is:global>
     .source-table-wrap { overflow-x: auto; margin-top: 16px; }
-    .source-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    .source-table thead th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--color-border-strong); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); white-space: nowrap; }
+    .source-table { width: 100%; border-collapse: collapse; font-size: 14px; } /* Tabellenwerte */
+    .source-table thead th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--color-border-strong); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); white-space: nowrap; }
     .source-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
     .source-table tbody tr { transition: background-color 0.1s ease; }
     .source-table tbody tr:hover { background: var(--color-bg-muted); }
     .source-table tbody tr[hidden] { display: none; }
     .source-name { display: block; font-weight: 600; color: var(--color-text); margin-bottom: 2px; }
-    .source-about { display: block; font-size: 0.78rem; color: var(--color-text-soft); line-height: 1.4; max-width: 400px; }
+    .source-about { display: block; font-size: var(--font-size-1); color: var(--color-text-soft); line-height: 1.4; max-width: 400px; }
     .source-domain { color: var(--color-primary); text-decoration: none; font-size: 0.85rem; word-break: break-all; }
     .source-domain:hover { text-decoration: underline; }
     .source-date { font-variant-numeric: tabular-nums; color: var(--color-text-soft); white-space: nowrap; }
-    .source-used { font-size: 0.78rem; color: var(--color-text-muted); white-space: nowrap; }
+    .source-used { font-size: var(--font-size-1); color: var(--color-text-muted); white-space: nowrap; }
     .source-more-wrap { display: flex; justify-content: center; margin-top: 20px; }
     @media (max-width: 900px) {
       .source-table thead th:nth-child(5), .source-table tbody td:nth-child(5) { display: none; }

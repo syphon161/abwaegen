@@ -474,7 +474,7 @@ const total = entries.length;
     border: 0 !important;
     background: transparent !important;
     border-radius: 0 !important;
-    font-size: 0.72rem;
+    font-size: var(--font-size-1);
     font-weight: 800;
     letter-spacing: 0.24em;
     text-transform: uppercase;
@@ -600,7 +600,7 @@ const total = entries.length;
     display: inline-flex; align-items: center; justify-content: center;
     border: 1px solid var(--color-border); border-bottom-width: 2px; border-radius: 7px;
     background: var(--color-surface); color: var(--color-text-muted);
-    font-size: 0.73rem; font-family: inherit;
+    font-size: var(--font-size-1); font-family: inherit;
   }
 
   .glossar-filters { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
@@ -623,7 +623,7 @@ const total = entries.length;
     flex: 1 1 0; min-width: 0;
     display: inline-flex; align-items: center; justify-content: center;
     height: 33px; border-radius: 9px;
-    font-size: 0.8rem; font-weight: 700; color: var(--color-text-soft);
+    font-size: var(--font-size-1); font-weight: 700; color: var(--color-text-soft);
     text-decoration: none; cursor: pointer;
     transition: color 0.14s ease, background-color 0.14s ease;
   }
@@ -654,7 +654,7 @@ const total = entries.length;
   }
   .glossar-group-count {
     display: inline-flex; align-items: baseline; gap: 7px;
-    font-size: 0.71rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    font-size: var(--font-size-1); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
     color: var(--color-text-muted); white-space: nowrap;
   }
   .glossar-group-count [data-letter-count] {
@@ -737,7 +737,7 @@ const total = entries.length;
   .glossar-entry-meta { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 7px 16px; }
   .glossar-entry-cat {
     display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    font-size: var(--font-size-1); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .glossar-entry-cat::before {
@@ -788,7 +788,7 @@ const total = entries.length;
   }
   .glossar-sources-kicker {
     margin: 0 0 13px;
-    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+    font-size: var(--font-size-1); font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
     color: var(--color-accent);
   }
   .glossar-sources-title {
@@ -842,13 +842,13 @@ const total = entries.length;
     .glossar-group-head { gap: 13px; }
     .glossar-group-title { gap: 13px; }
     .glossar-group-rule { display: none; }
-    .glossar-group-top { font-size: 0.76rem; }
+    .glossar-group-top { font-size: var(--font-size-1); }
     .glossar-entry { padding: 20px 0 22px; }
     .glossar-term-link-text { font-size: 1.28rem; }
     .glossar-source-item { grid-template-columns: 1fr; gap: 5px; padding: 16px 0; }
   }
   @media (max-width: 400px) {
-    .glossar-group-count { font-size: 0.66rem; letter-spacing: 0.12em; }
+    .glossar-group-count { font-size: var(--font-size-1); letter-spacing: 0.12em; }
     .glossar-entry-no { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {

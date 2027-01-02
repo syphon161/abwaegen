@@ -114,10 +114,8 @@ const description =
     </div>
 
     <div class="y-axis-legend" aria-hidden="true">
-      <svg width="28" height="26" viewBox="0 0 28 26" preserveAspectRatio="none">
+      <svg width="56" height="52" viewBox="0 0 28 26" preserveAspectRatio="none" style="overflow: visible">
         {yAxisSvg(globalMin, globalMax).lines}
-        {yAxisSvg(globalMin, globalMax).labels}
-        <text x="14" y="24" font-size="7" fill="var(--color-text-muted)" text-anchor="middle">% Prozent</text>
       </svg>
       <span class="y-axis-label">Skala: {globalMin} – {globalMax} %</span>
     </div>
@@ -215,7 +213,7 @@ const description =
   .poll-legend {
     padding-bottom: 0.3rem;
     border-bottom: 1px solid var(--color-border);
-    font-size: 0.68rem;
+    font-size: var(--font-size-1);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -238,7 +236,7 @@ const description =
   .poll-avg {
     text-align: right;
     font-variant-numeric: tabular-nums;
-    font-size: 0.82rem;
+    font-size: 0.875rem; /* 14px */
     color: var(--color-text-muted);
   }
   .poll-spark {
@@ -257,7 +255,7 @@ const description =
     display: flex;
     align-items: center;
     gap: 0.2rem;
-    font-size: 0.7rem;
+    font-size: var(--font-size-1);
     font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
     white-space: nowrap;
@@ -278,7 +276,7 @@ const description =
     gap: 0.5rem;
     padding: 0.25rem 0 0.5rem;
     margin-bottom: 0.5rem;
-    font-size: 0.7rem;
+    font-size: var(--font-size-1);
     color: var(--color-text-muted);
   }
   .y-axis-legend svg {
@@ -300,18 +298,33 @@ const description =
       display: none;
     }
     .poll-row {
-      grid-template-columns: minmax(4.5rem, 1fr) 3.2rem 4.5rem;
+      grid-template-columns: 1fr;
+      row-gap: 0.5rem;
+      column-gap: 0;
+      align-items: flex-start;
+    }
+    .poll-label,
+    .poll-value,
+    .poll-avg,
+    .poll-spark {
+      grid-column: 1;
+    }
+    .poll-value,
+    .poll-avg {
+      text-align: left;
     }
     .poll-spark {
-      grid-column: 1 / -1;
-      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
     }
     .poll-spark svg {
       width: 100%;
-      max-width: 120px;
+      max-width: none;
+      height: auto;
+      display: block;
     }
     .spark-values {
-      font-size: 0.65rem;
+      font-size: var(--font-size-1);
     }
   }
 </style>

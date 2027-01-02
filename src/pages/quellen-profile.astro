@@ -76,11 +76,11 @@ const PAGE_SIZE = 30;
                 {p.evidence && p.evidence.length > 0 && (
                   <div class="profile-evidence">
                     {p.evidence.map((u, i) => (
-                      <a class="inline" href={u} target="_blank" rel="noopener noreferrer" style="font-size: 0.72rem;">{u.replace(/^https?:\/\//,'')}</a>
+                      <a class="inline" href={u} target="_blank" rel="noopener noreferrer" style="font-size: var(--font-size-1);">{u.replace(/^https?:\/\//,'')}</a>
                     ))}
                   </div>
                 )}
-                {p.score < 3.5 && <span class="note-warn" style="font-size: 0.72rem;">Unter 3,5: keine normale Faktenbeleg-Nutzung.</span>}
+                {p.score < 3.5 && <span class="note-warn" style="font-size: var(--font-size-1);">Unter 3,5: keine normale Faktenbeleg-Nutzung.</span>}
               </td>
             </tr>
           ))}
@@ -172,20 +172,20 @@ const PAGE_SIZE = 30;
 
   <style is:global>
     .source-table-wrap { overflow-x: auto; margin-top: 16px; }
-    .source-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    .source-table thead th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--color-border-strong); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); white-space: nowrap; }
+    .source-table { width: 100%; border-collapse: collapse; font-size: 14px; } /* Tabellenwerte */
+    .source-table thead th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--color-border-strong); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); white-space: nowrap; }
     .source-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
     .source-table tbody tr { transition: background-color 0.1s ease; }
     .source-table tbody tr:hover { background: var(--color-bg-muted); }
     .source-table tbody tr[hidden] { display: none; }
     .profile-name { display: flex; flex-direction: column; gap: 2px; }
     .profile-name strong { color: var(--color-text); }
-    .profile-domain { font-size: 0.78rem; color: var(--color-primary); font-family: monospace; }
+    .profile-domain { font-size: var(--font-size-1); color: var(--color-primary); font-family: monospace; }
     .profile-type { display: block; font-weight: 500; color: var(--color-text); margin-bottom: 2px; }
-    .profile-operator { font-size: 0.78rem; color: var(--color-text-soft); }
+    .profile-operator { font-size: var(--font-size-1); color: var(--color-text-soft); }
     .profile-uses { font-variant-numeric: tabular-nums; color: var(--color-text-soft); font-size: 0.85rem; }
     .profile-reason { font-size: 0.82rem; color: var(--color-text); margin-bottom: 4px; }
-    .profile-limits { font-size: 0.75rem; color: var(--color-text-soft); margin-bottom: 4px; }
+    .profile-limits { font-size: var(--font-size-1); color: var(--color-text-soft); margin-bottom: 4px; }
     .profile-evidence { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .note-warn { color: var(--color-warning); font-weight: 600; display: inline-block; margin-top: 4px; }
     .source-more-wrap { display: flex; justify-content: center; margin-top: 20px; }
