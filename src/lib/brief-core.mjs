@@ -692,7 +692,7 @@ export function numbersAreGrounded(text, sourceText) {
 }
 
 // Prüft, ob die Zusammenfassung längere Passagen wörtlich aus dem Quelltext übernimmt.
-export function hasCopiedSpan(summary, sourceText, minWords = 12) {
+function hasCopiedSpan(summary, sourceText, minWords = 12) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -1881,5 +1881,6 @@ export {
   isValidBriefSummary,
   isLiveblogEntry,
   hasExcessiveCopiedSpan,
+  buildSummaryRepairPrompt,
 };
 

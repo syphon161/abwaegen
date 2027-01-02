@@ -66,7 +66,6 @@ import {
 
   hasExcessiveCopiedSpan,
 
-  buildSummaryRepairPrompt,
 
   extractAiText,
 
