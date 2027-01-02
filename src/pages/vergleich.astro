@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import parties from "../data/parties.json";
 import programmeSummary from "../../data/programme-zusammenfassung.json";
+import massnahmenRaw from "../../data/programme-massnahmen.json";
 import btw from "../data/btw2025.json";
 import { logoFileMap } from "../lib/party-logos.mjs";
 
@@ -22,6 +23,9 @@ function btwNational(id) {
 
 const clean = (v) => (typeof v === "string" ? v.trim() : "");
 const uniq = (arr) => [...new Set(arr)];
+const mByParty = massnahmenRaw || {};
+const mFor = (partyId, topicId) =>
+  Array.isArray(mByParty[partyId]?.[topicId]) ? mByParty[partyId][topicId] : [];
 const pageNo = (v) => { const n = Number.parseInt(String(v ?? ""), 10); return Number.isFinite(n) && n > 0 ? n : null; };
 
 function sourceGroups(stmts, fallback) {
@@ -95,6 +99,7 @@ const payload = parties.map((p) => {
       kritik: kritikText ? { text: kritikText, source: pt.source || null, sourceDate: pt.sourceDate || null } : null,
       faktencheck: faktenText ? { text: faktenText, source: pt.source || null, sourceDate: pt.sourceDate || null } : null,
       sources: sourceGroups(stmts, { url: p.programUrl || pt.source || null, label: p.program || p.name, date: p.sourceDate || null }),
+      massnahmen: mFor(p.id, t.id),
     };
   }
   return {
@@ -307,8 +312,8 @@ const payload = parties.map((p) => {
         label: 'Lösungsvorschläge',
         cells: cols.map((p) => {
           const t = get(p);
-          if (!t.solutions.length) return '<p class="compare-text muted">nicht belegt</p>';
-          return `<ul class="compare-list">${t.solutions.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
+          if (!t.massnahmen?.length) return '<p class="compare-text muted">nicht belegt</p>';
+          return `<ul class="compare-list">${t.massnahmen.map((s) => `<li>${esc(s.text)}<span class="compare-measure-page"> S. ${esc(s.page)}</span></li>`).join('')}</ul>`;
         }),
       });
 
@@ -318,7 +323,6 @@ const payload = parties.map((p) => {
         const cells = cols.map((p) => fn(get(p)));
         if (cells.some((c) => c)) rows.push({ label, cells: cells.map((c) => c || '<span class="muted">: </span>') });
       };
-      optional('Machbarkeit', (t) => machbarkeitHtml(t.machbarkeit));
       optional('Kritik', (t) => assessmentHtml(t.kritik));
       optional('Faktencheck', (t) => assessmentHtml(t.faktencheck));
 
@@ -339,8 +343,13 @@ const payload = parties.map((p) => {
         </article>`;
       }).join('')}</div>`;
 
+      const mach = (cols[0]?.topics || {})[topic.id]?.machbarkeit;
+      const machHtml = mach
+        ? `<details class="compare-machbarkeit"><summary>Machbarkeit – unabhängige Einordnung</summary>${machbarkeitHtml(mach)}</details>`
+        : '';
       return `<article class="compare-topic-block" id="vergleich-${esc(topic.id)}">
         <div class="compare-topic-head"><h3 class="compare-topic-title">${esc(topic.label)}</h3><span class="badge">${cols.length} Parteien</span></div>
+        ${machHtml}
         ${table}
         ${stack}
       </article>`;
