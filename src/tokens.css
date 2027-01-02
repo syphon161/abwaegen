@@ -516,7 +516,7 @@ button.filter-chip,
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border: 1px solid var(--color-border-strong); background: transparent; color: var(--color-text);
-  padding: 10px 20px; font-weight: 600; font-size: var(--font-size-3); line-height: 1; white-space: nowrap;
+  padding: 10px 20px; font-weight: 600; font-size: var(--font-size-3); line-height: 1; white-space: normal; overflow-wrap: break-word; word-break: break-word; max-width: 100%;
 }
 .btn:hover { background: var(--color-bg-muted); }
 .btn:active { transform: scale(0.98); }
