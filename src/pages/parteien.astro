@@ -155,7 +155,9 @@ const filterCounts = {
         {inBundestag.map((p) => (
           <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
             <div class="party-card-top">
-              <PartyLogo partyId={p.id} name={p.name} short={p.short} />
+              <div class="party-logo-box">
+                <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" />
+              </div>
               <span class="party-card-arrow" aria-hidden="true">
                 <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
@@ -182,7 +184,9 @@ const filterCounts = {
         {others.map((p) => (
           <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
             <div class="party-card-top">
-              <PartyLogo partyId={p.id} name={p.name} short={p.short} />
+              <div class="party-logo-box">
+                <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" />
+              </div>
               <span class="party-card-arrow" aria-hidden="true">
                 <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
@@ -210,7 +214,9 @@ const filterCounts = {
         {legacy.map((p) => (
           <a class="party-card" href={'/parteien/' + p.id + '/'} data-party-card data-name={(p.name + ' ' + p.short).toLowerCase()} data-bundestag={p._bundestag ? '1' : '0'} data-landtag={p._landtag ? '1' : '0'} data-regierung={p._regierung ? '1' : '0'}>
             <div class="party-card-top">
-              <PartyLogo partyId={p.id} name={p.name} short={p.short} />
+              <div class="party-logo-box">
+                <PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" />
+              </div>
               <span class="party-card-arrow" aria-hidden="true">
                 <svg class="icon icon-arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>

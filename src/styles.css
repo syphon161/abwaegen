@@ -333,6 +333,8 @@ h1 em{
 .more-item-name{font-size:.9rem;font-weight:600;line-height:1.35}
 .more-item-desc{color:var(--color-text-muted);font-size:.76rem;line-height:1.4}
 .more-menu-item[aria-current="page"] .more-item-desc{color:color-mix(in srgb,var(--color-primary) 72%, var(--color-text-muted))}
+.more-menu-item.is-active,.more-menu-item[aria-pressed="true"]{background:var(--color-primary-soft);color:var(--color-primary)}
+.more-menu-item.is-active .more-item-icon,.more-menu-item[aria-pressed="true"] .more-item-icon{color:var(--color-primary);border-color:color-mix(in srgb,var(--color-primary) 28%, var(--color-border))}
 
 /* Mobile Tabbar: Mehr-Schalter */
 .mobile-tab-more{background:none;border:0;font-family:inherit;cursor:pointer;color:var(--color-text-muted)}
@@ -397,6 +399,11 @@ h1 em{
 @media (max-width: 900px){
   .masthead{grid-template-columns:minmax(0,1fr) auto !important}
   .mobile-tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}
+  /* Rechts bleibt nur die Suche. Sprache, Thema und Einstellungen
+  ziehen in das Mehr-Menü der unteren Leiste. */
+  .masthead .mast-tools #trust-toggle,
+  .masthead .mast-tools #settings-toggle,
+  .masthead .mast-tools #lang-toggle { display: none !important; }
 }
 
 /* === Search dialog polish === */
@@ -856,7 +863,7 @@ img,svg{border-radius:0}
 .party-card:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
 .party-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;min-width:0}
 .party-color-bar{width:4px;height:40px;border-radius:2px;flex:0 0 4px}
-.party-card-top > .party-logo{flex-shrink:1;min-width:0}
+.party-card-top > .party-logo-box{flex:0 0 auto;min-width:0}
 /* Logo-Kachel: bewusst immer hell, damit auch Logos mit dunkler Schrift
    in allen Themes lesbar bleiben. H├Âhe fest, Breite folgt dem Logo-Seitenverh├ñltnis. */
 .party-logo{--logo-height:56px;--logo-pad:8px;--logo-max:160px;height:var(--logo-height);min-width:var(--logo-height);max-width:var(--logo-max);border-radius:var(--radius-md);border:1px solid color-mix(in srgb,var(--color-text) 18%,transparent);background:var(--color-logo-tile);box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;padding:var(--logo-pad);box-sizing:border-box}
@@ -896,6 +903,13 @@ img,svg{border-radius:0}
 .party-card-summary{-webkit-line-clamp:2;min-height:2.9em}
 .party-card-result{display:flex;flex-direction:column;gap:2px;font-size:.82rem}
 .party-card-result strong{font-size:1.04rem;font-variant-numeric:tabular-nums;line-height:1.2}
+/* Logo in fester 120x40-Box; inneres PartyLogo-Styling zuruckgestutzt,
+   damit die Box um das Logo allein bestimmt */
+.party-logo-box .party-logo{
+  border:none;box-shadow:none;background:transparent;padding:0;border-radius:0;
+  height:100%;min-width:0;max-width:none;width:100%
+}
+.party-logo-box .party-logo-img{width:auto;height:100%;max-width:100%;max-height:100%}
 
 /* Profil: Tab-Leiste bleibt beim Scrollen unter der Kopfzeile */
 @media (min-width: 700px){
