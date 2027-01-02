@@ -1287,7 +1287,7 @@ function hasPoliticalVoteContext(text) {
 
 // Tatsächliche Abstimmungs-/Beschlusshandlung, nicht bloß das Nennen des
 // Begriffs "Abstimmung" (z. B. Beschreibung einer bestehenden Wahlordnung).
-const VOTE_DECISION_RE = /(?<![\p{L}])(?:abgestimmt|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}])|zustimmung|angenommen|abgelehnt|beschl(?:ie(?:ß|ss)t|oss(?:en)?|ießen)|beschluss(?:empfehlung|vorlage|fassung)?|namentliche?[\p{L}]*\s+abstimmung|abstimmung\s+(?:über|zum|zur|findet|fand|erfolgt)\b)(?![\p{L}])/iu;
+const VOTE_DECISION_RE = /(?<![\p{L}])(?:abgestimmt|stimmt(?:e|en|est)?(?![\p{L}])[^.!?]{0,100}(?:zu|ab)(?![\p{L}])|zustimmung|angenommen|abgelehnt|beschl(?:ie(?:\u00df|ss)t|oss(?:en)?|ie\u00dfen)|beschluss(?:empfehlung|vorlage|fassung)?|namentliche?[\p{L}]*\s+abstimmung|abstimmung\s+(?:\u00fcber|zum|zur|findet|fand|erfolgt)\b)(?![\p{L}])/iu;
 
 // Nur ausdrückliche Abstimmungs-/Zustimmungssignale rechtfertigen die höchste
 // Relevanzstufe vor einem bloßen Beschluss.
