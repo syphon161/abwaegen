@@ -20,7 +20,7 @@ import {
 
   titlesAreNearDuplicate,
 
-  classifyCategory,
+  classifyCategoryDetailed,
 
   effectiveCategory,
 
@@ -311,15 +311,15 @@ eq('dedupeEntries: gleicher Titel an anderem Tag bleibt getrennt', differentDay.
 
 // --- Kategorien / Relevanz ------------------------------------------------
 
-eq('classifyCategory: Abstimmung', classifyCategory('Abstimmung über den Antrag', ''), 'abstimmung');
+eq('classifyCategory: Abstimmung', classifyCategoryDetailed('Abstimmung über den Antrag', '').category, 'abstimmung');
 
-eq('classifyCategory: Beschluss zählt als Abstimmung', classifyCategory('Beschlussempfehlung des Ausschusses', ''), 'abstimmung');
+eq('classifyCategory: Beschluss zählt als Abstimmung', classifyCategoryDetailed('Beschlussempfehlung des Ausschusses', '').category, 'abstimmung');
 
-eq('classifyCategory: Gesetz', classifyCategory('Gesetzentwurf zur Änderung', ''), 'gesetz');
+eq('classifyCategory: Gesetz', classifyCategoryDetailed('Gesetzentwurf zur Änderung', '').category, 'gesetz');
 
-eq('classifyCategory: Tagesordnung', classifyCategory('Tagesordnung der Sitzung', ''), 'debatte');
+eq('classifyCategory: Tagesordnung', classifyCategoryDetailed('Tagesordnung der Sitzung', '').category, 'debatte');
 
-eq('classifyCategory: hib-Anfrage "fragt zu"', classifyCategory('AfD fragt zu Ausgaben aus Infrastruktur-Sondervermögen', ''), 'kleine-anfrage');
+eq('classifyCategory: hib-Anfrage "fragt zu"', classifyCategoryDetailed('AfD fragt zu Ausgaben aus Infrastruktur-Sondervermögen', '').category, 'kleine-anfrage');
 
 
 
@@ -815,7 +815,11 @@ globalThis.fetch = async () => {
 
   feedCalls++;
 
-  if (feedCalls < 3) throw new TypeError('fetch failed');
+  if (feedCalls < 3) {
+    const err = new TypeError('fetch failed');
+    err.retryable = true;
+    throw err;
+  }
 
   return new Response('<?xml version="1.0"?><rss version="2.0"><channel><item><title>Testmeldung</title><link>https://example.org/test</link><description>Der Bundestag hat abgestimmt.</description><pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>', { status: 200 });
 
@@ -1077,11 +1081,11 @@ ok('Politikfilter: Tauchort-Wettbewerb fällt im Medien-Feed raus', !isPolitical
 
 ok('Politikfilter: Tauchort-Wettbewerb ist kein relevanter Brief-Eintrag', !isPoliticalEntry({ title: geiseltalseeTitle, summary: geiseltalseeText, tags: ['mdr', 'Automatisch'] }));
 
-eq('classifyCategory: Tauchort-Wettbewerb ist keine Abstimmung', classifyCategory(geiseltalseeTitle, geiseltalseeText), 'meldung');
+eq('classifyCategory: Tauchort-Wettbewerb ist keine Abstimmung', classifyCategoryDetailed(geiseltalseeTitle, geiseltalseeText).category, 'meldung');
 
-eq('classifyCategory: Online-Abstimmung zum schönsten Ort ist keine Abstimmung', classifyCategory('Online-Abstimmung: schönster Tauchort gesucht', 'Stimmen Sie für Ihren Favoriten ab.'), 'meldung');
+eq('classifyCategory: Online-Abstimmung zum schönsten Ort ist keine Abstimmung', classifyCategoryDetailed('Online-Abstimmung: schönster Tauchort gesucht', 'Stimmen Sie für Ihren Favoriten ab.').category, 'meldung');
 
-eq('classifyCategory: Abstimmung über Gesetzentwurf bleibt Abstimmung', classifyCategory('Abstimmung über den Gesetzentwurf', 'Der Bundestag stimmt ab.'), 'abstimmung');
+eq('classifyCategory: Abstimmung über Gesetzentwurf bleibt Abstimmung', classifyCategoryDetailed('Abstimmung über den Gesetzentwurf', 'Der Bundestag stimmt ab.').category, 'abstimmung');
 
 ok('Politikfilter: Abstimmung im Bundestag bleibt politisch', politicalRelevance('Bundestag stimmt über Gesetzentwurf ab', 'Die Abstimmung fand namentlich statt.').relevant);
 
@@ -1109,21 +1113,21 @@ ok('selectDiverseDayItems: unpolitische Wettbewerbsmeldung wird nicht ausgewähl
 
 // --- Regression: Klassifikation, Kategorie-Normalisierung und Routinefilter ---
 
-eq('classifyCategory: hochgesetzte Zahlen sind kein Gesetz', classifyCategory('Tempo 80 statt Tempo 30', 'Unbekannte haben die Zahlen hochgesetzt.'), 'meldung');
+eq('classifyCategory: hochgesetzte Zahlen sind kein Gesetz', classifyCategoryDetailed('Tempo 80 statt Tempo 30', 'Unbekannte haben die Zahlen hochgesetzt.').category, 'meldung');
 
-eq('classifyCategory: eingesetzte Stoffe sind kein Gesetz', classifyCategory('Treibhauseffekt sinkt', 'Die eingesetzten Gase gingen zurück.'), 'meldung');
+eq('classifyCategory: eingesetzte Stoffe sind kein Gesetz', classifyCategoryDetailed('Treibhauseffekt sinkt', 'Die eingesetzten Gase gingen zurück.').category, 'meldung');
 
-eq('classifyCategory: gesetzlich Versicherte sind kein Gesetz', classifyCategory('Änderungen 2027', 'Gesetzlich Krankenversicherte müssen mehr tragen.'), 'meldung');
+eq('classifyCategory: gesetzlich Versicherte sind kein Gesetz', classifyCategoryDetailed('Änderungen 2027', 'Gesetzlich Krankenversicherte müssen mehr tragen.').category, 'meldung');
 
-eq('classifyCategory: Gesetzeskompositum wird erkannt', classifyCategory('Vorteile für E-Autos', 'Das Elektromobilitätsgesetz gewährt Vorteile.'), 'gesetz');
+eq('classifyCategory: Gesetzeskompositum wird erkannt', classifyCategoryDetailed('Vorteile für E-Autos', 'Das Elektromobilitätsgesetz gewährt Vorteile.').category, 'gesetz');
 
-eq('classifyCategory: Verordnungskompositum wird erkannt', classifyCategory('Umsetzung der EU-Entwaldungsverordnung', 'Die Verordnung ist in Kraft.'), 'gesetz');
+eq('classifyCategory: Verordnungskompositum wird erkannt', classifyCategoryDetailed('Umsetzung der EU-Entwaldungsverordnung', 'Die Verordnung ist in Kraft.').category, 'gesetz');
 
-eq('classifyCategory: Bundesrat stimmt Reform zu', classifyCategory('18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung mit Maßgaben zu', ''), 'abstimmung');
+eq('classifyCategory: Bundesrat stimmt Reform zu', classifyCategoryDetailed('18.12.2026 | Führerscheinreform: Bundesrat stimmt Modernisierung mit Maßgaben zu', '').category, 'abstimmung');
 
-eq('classifyCategory: Kritik an der Regierung ist keine Regierungshandlung', classifyCategory('Umwelt-Negativpreis für Energiepolitik der Bundesregierung', 'Der Naturschutzbund verleiht der Bundesregierung den Negativpreis. Die Organisation kritisiert die Politik.'), 'meldung');
+eq('classifyCategory: Kritik an der Regierung ist keine Regierungshandlung', classifyCategoryDetailed('Umwelt-Negativpreis für Energiepolitik der Bundesregierung', 'Der Naturschutzbund verleiht der Bundesregierung den Negativpreis. Die Organisation kritisiert die Politik.').category, 'meldung');
 
-eq('classifyCategory: Richterbund-Kritik ist keine Regierungshandlung', classifyCategory('Richterbund kritisiert Personalie von AfD-Justizminister', 'Der Richterbund warnt vor der Personalie des Ministers.'), 'meldung');
+eq('classifyCategory: Richterbund-Kritik ist keine Regierungshandlung', classifyCategoryDetailed('Richterbund kritisiert Personalie von AfD-Justizminister', 'Der Richterbund warnt vor der Personalie des Ministers.').category, 'meldung');
 
 const staleCategoryEntry = { title: 'Tempo 80 statt Tempo 30', summary: 'Unbekannte haben die Zahlen hochgesetzt.', category: 'gesetz', tags: ['mdr'] };
 
@@ -1363,8 +1367,8 @@ if (failed) {
 
 
 // --- Regression: Unsichere Kategorien nicht als Gesetz anzeigen ---
-eq('classifyCategory: Reform allein ist keine sichere Gesetzeskategorie', classifyCategory('Rentenreform geplant', 'Die Regierung plant eine Reform.'), 'regierung');
-eq('classifyCategory: generische Meldung bleibt Meldung', classifyCategory('Wetterbericht', 'Sonne in Berlin.'), 'meldung');
+eq('classifyCategory: Reform allein ist keine sichere Gesetzeskategorie', classifyCategoryDetailed('Rentenreform geplant', 'Die Regierung plant eine Reform.').category, 'regierung');
+eq('classifyCategory: generische Meldung bleibt Meldung', classifyCategoryDetailed('Wetterbericht', 'Sonne in Berlin.').category, 'meldung');
 eq('effectiveCategory: gespeicherte Gesetz-Kategorie wird bei fehlendem Signal nicht übernommen', effectiveCategory({ title: 'A1', category: 'gesetz' }), 'meldung');
 console.log('brief-core tests passed');
 

@@ -4,25 +4,6 @@
 // Es werden nur Titel, Link und eine eigene Kurzfassung übernommen. Es wurden keine Quelltexte verwendet.
 export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
 
-const BROKEN_TITLE_PATTERN = /^[^:\n]{2,48}:\s*(?:kompakt|pressemitteilungen?|rss|feed|newsletter|übersicht|aktuell|nachrichten|politik|termine?)$/i;
-const BROKEN_TITLE_WORDS = /^(?:bundesregierung|bundestag|bundesrat|tagesschau|zdfheute|deutschlandfunk|ndr info|wdr|swr|mdr|rbb24|br24|destatis)\s*:\s*(?:kompakt|pressemitteilungen?|aktuell|nachrichten|politik)$/i;
-
-/** Erkennt kaputte Feed- oder Quelllabels, die nie als Meldungsueberschrift taugen. */
-export function isBrokenBriefTitle(title, entry = {}) {
-  const clean = String(title ?? '').replace(/\s+/g, ' ').trim();
-  if (!clean) return true;
-  const lower = clean.toLocaleLowerCase('de-DE');
-  const feedLabels = (FEEDS || []).map((f) => String(f.sourceLabel || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
-  if (feedLabels.includes(lower)) return true;
-  const entryLabels = [
-    entry?.feed?.sourceLabel,
-    ...(Array.isArray(entry?.sources) ? entry.sources.map((s) => s?.label) : []),
-  ].map((s) => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
-  if (entryLabels.includes(lower)) return true;
-  if (BROKEN_TITLE_PATTERN.test(clean) || BROKEN_TITLE_WORDS.test(clean)) return true;
-  return false;
-}
-
 export const FEEDS = [
   // Bundestag inkl. Tagesordnungen
   { url: 'https://www.bundestag.de/static/appdata/includes/rss/hib.rss', tag: 'Bundestag', institution: 'bundestag', sourceLabel: 'Deutscher Bundestag: heute im Bundestag (hib)' },
@@ -55,6 +36,25 @@ export const FEEDS = [
   // Amtliche Statistik: durchläuft den Politikfilter.
   { url: 'https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml', tag: 'destatis', institution: 'destatis', sourceLabel: 'Destatis: Aktuell' },
 ];
+
+const BROKEN_TITLE_PATTERN = /^[^:\n]{2,48}:\s*(?:kompakt|pressemitteilungen?|rss|feed|newsletter|übersicht|aktuell|nachrichten|politik|termine?)$/i;
+const BROKEN_TITLE_WORDS = /^(?:bundesregierung|bundestag|bundesrat|tagesschau|zdfheute|deutschlandfunk|ndr info|wdr|swr|mdr|rbb24|br24|destatis)\s*:\s*(?:kompakt|pressemitteilungen?|aktuell|nachrichten|politik)$/i;
+
+/** Erkennt kaputte Feed- oder Quelllabels, die nie als Meldungsueberschrift taugen. */
+export function isBrokenBriefTitle(title, entry = {}) {
+  const clean = String(title ?? '').replace(/\s+/g, ' ').trim();
+  if (!clean) return true;
+  const lower = clean.toLocaleLowerCase('de-DE');
+  const feedLabels = (FEEDS || []).map((f) => String(f.sourceLabel || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
+  if (feedLabels.includes(lower)) return true;
+  const entryLabels = [
+    entry?.feed?.sourceLabel,
+    ...(Array.isArray(entry?.sources) ? entry.sources.map((s) => s?.label) : []),
+  ].map((s) => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE')).filter(Boolean);
+  if (entryLabels.includes(lower)) return true;
+  if (BROKEN_TITLE_PATTERN.test(clean) || BROKEN_TITLE_WORDS.test(clean)) return true;
+  return false;
+}
 
 // EU-Kommission-Presscorner bewusst nicht in FEEDS: der Feed trägt überwiegend
 // englische Titel und "Factsheet"-Einträge ohne klaren Politikbezug.
@@ -953,7 +953,7 @@ export function limitEntriesPerDay(entries, maxPerDay = 8) {
 // Tagesauswahl mit Quellenvielfalt: offizielle Meldungen bleiben nach Relevanz
 // vorn, einzelne Quellen werden gedeckelt, und Medienmeldungen unterschiedlicher
 // Häuser kommen zum Zug statt nur als niedrig bewertete "Meldung" unterzugehen.
-const DAY_INSTITUTION_CAPS = { bundestag: 3, bundesregierung: 2, bundesrat: 1, destatis: 1, 'eu-kommission': 1 };
+const DAY_INSTITUTION_CAPS = { bundestag: 3, bundesregierung: 2, bundesrat: 1, destatis: 1, 'eu-kommission': 1, tagesschau: 1 };
 const DAY_SOURCE_CAP = 2;
 const DAY_MEDIA_MAX = 4;
 const DAY_MEDIA_MIN = 2;
@@ -1016,9 +1016,9 @@ export function selectDiverseDayItems(items, maxPerDay = 8) {
     picked.delete(item);
     if (isMedia) {
       mediaCount--;
-      outletCounts.set(outlet, Math.max(0, (outletCounts.get(outlet) || 1) - 1));
+      outletCounts.set(outlet, Math.max(0, (outletCounts.get(outlet) || 0) - 1));
     } else {
-      institutionCounts.set(institution, Math.max(0, (institutionCounts.get(institution) || 1) - 1));
+      institutionCounts.set(institution, Math.max(0, (institutionCounts.get(institution) || 0) - 1));
     }
   };
 
@@ -1393,15 +1393,13 @@ function classifyCategoryDetailed(title, description) {
   return { category: 'meldung', matched: false };
 }
 
-// Classification function: determines the category of a feed item
-function classifyCategory(title, description) {
-  return classifyCategoryDetailed(title, description).category;
-}
-
 // Wirksame Kategorie: aus dem aktuellen Text abgeleitet, damit veraltete
 // gespeicherte Kategorien das Ranking nicht verfälschen. Sehr knappe Einträge
 // ohne eigenständige Kurzfassung (z. B. manuell/synthetisch angelegte Tests)
 // behalten ihre gespeicherte Kategorie, wenn der Text keine Kategorie vorgibt.
+// Ausnahme: "gesetz" wird nie aus dem gespeicherten Wert übernommen, sondern
+// immer neu klassifiziert, da Gesetzes-Komposita (Elektromobilitätsgesetz etc.)
+// präzise erkannt werden müssen.
 export function effectiveCategory(entry = {}) {
   const title = String(entry?.title || '');
   const text = entryText(entry);
@@ -1703,7 +1701,7 @@ function filterAndCategorizeItems(itemsBySource) {
   
   for (const [sourceTag, items] of Object.entries(itemsBySource)) {
     for (const item of items) {
-      const category = classifyCategory(item.title || '', item.description || '');
+      const category = classifyCategoryDetailed(item.title || '', item.description || '').category;
       const appearanceToday = shouldAppearToday(category, item.title || '', item.description || '');
       
       allItems.push({
@@ -1809,7 +1807,7 @@ export {
   MAX_ENTRIES_PER_DAY,
   MAX_TERMINE_ENTRIES,
   shouldAppearToday,
-  classifyCategory,
+  classifyCategoryDetailed,
   filterAndCategorizeItems,
   bundleTermineItems,
   generateTermineSummary,
@@ -1927,9 +1925,8 @@ export async function summarizeItem(item, feed, env = {}) {
     auto: true,
     aiDraft,
     aiMode: mode,
-    category: classifyCategory(title, item.description || ''),
+    category: effectiveCategory({ title, description: item.description || '' }),
   };
-  entry.category = effectiveCategory(entry);
   return {
     ok: true,
     aiRejectReason: aiRejectReason || undefined,
@@ -1973,7 +1970,8 @@ export async function fetchFeed(feed, { today = berlinToday() } = {}) {
       lastError = err;
       // Netzwerkfehler, Timeouts und 5xx/429 sind vorübergehend und werden
       // erneut versucht; endgültige 4xx (z. B. umgezogene Feed-URL) nicht.
-      const retryable = err?.retryable !== false;
+      // retryable ist explizit true für vorübergehende Fehler, false/undefined für permanente.
+      const retryable = err?.retryable === true;
       if (attempt >= FEED_RETRIES || !retryable) break;
       if (attempt === 0) console.warn(`[brief] Feed ${feed.url}: ${err?.message || err} :  neuer Versuch`);
       await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));

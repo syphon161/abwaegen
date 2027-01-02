@@ -6,7 +6,7 @@ import {
   FEEDS,
   fetchFeed,
   summarizeItem,
-  classifyCategory,
+  classifyCategoryDetailed,
   effectiveCategory,
   isSelectableEntry,
   relevanceScore,
@@ -417,7 +417,7 @@ export async function buildBrief({ env = process.env, existing = null, today = b
 
   // Deduplizieren und Relevanz bewerten. Erst danach KI einsetzen.
   const unique = dedupeFeedItems(freshRawItems);
-  const provisional = unique.map((it) => ({ ...it, category: classifyCategory(it.title, it.description || '') }));
+  const provisional = unique.map((it) => ({ ...it, category: classifyCategoryDetailed(it.title, it.description || '').category }));
   // Neueste Tage zuerst auswählen: Sonst verdrängen ältere, formal höher
   // bewertete Meldungen (z. B. Gesetze vom Vortag) die Meldungen des heutigen
   // Tages aus dem festen KI-Budget.

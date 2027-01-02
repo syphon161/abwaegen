@@ -384,7 +384,18 @@ const staleNoticeTranslations = {
   pl: 'Części tej strony są dostępne tylko w języku niemieckim. Wersja niemiecka jest rozstrzygająca.',
   pt: 'Partes desta página só estão disponíveis em alemão. O alemão é determinante.'
 };
+const staleNoticeDismissTranslations = {
+  de: 'Verstanden',
+  en: 'Got it',
+  fr: 'Compris',
+  tr: 'Anlaşıldı',
+  es: 'Entendido',
+  it: 'Capito',
+  pl: 'Rozumiem',
+  pt: 'Entendido'
+};
 const staleNoticeText = staleNoticeTranslations[lang] || staleNoticeTranslations.en;
+const staleNoticeDismissText = staleNoticeDismissTranslations[lang] || staleNoticeDismissTranslations.en;
 const languageChoices = ALL_LOCALES.map((code) => {
   const status = i18nStatus[pageKey]?.[code] || 'vollständig';
   const label = LOCALE_LABELS[code];
@@ -740,8 +751,13 @@ const structuredData = {
 
   <main id="main">
     {showStaleNotice && (
-      <div class="stale-notice-wrap">
-        <div class="stale-notice" role="status">{staleNoticeText}</div>
+      <div class="stale-notice-wrap" id="stale-notice-wrap">
+        <div class="stale-notice" role="status">
+          {staleNoticeText}
+          <button type="button" class="btn stale-notice-dismiss" data-stale-notice-dismiss aria-label={staleNoticeDismissText}>
+            {staleNoticeDismissText}
+          </button>
+        </div>
       </div>
     )}
     <Breadcrumbs items={breadcrumbItems} />
@@ -802,5 +818,21 @@ const structuredData = {
   <div class="hero-balance-wrap" aria-hidden="true" style="display:none;">
     <BalanceMark class="balance" />
   </div>
+
+  <script is:inline>
+    (() => {
+      const wrap = document.getElementById('stale-notice-wrap');
+      const btn = wrap?.querySelector('[data-stale-notice-dismiss]');
+      if (!wrap || !btn) return;
+      const storageKey = 'stale-notice-dismissed-' + (window.location.pathname || 'home');
+      if (localStorage.getItem(storageKey) === 'true') {
+        wrap.hidden = true;
+      }
+      btn.addEventListener('click', () => {
+        wrap.hidden = true;
+        localStorage.setItem(storageKey, 'true');
+      });
+    })();
+  </script>
 </body>
 </html>
