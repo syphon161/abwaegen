@@ -32,3 +32,9 @@
   - `npm run test:snapshot` (Startseiten-Snapshot)
 - **Hinweis:** Für lokale Builds ohne externen Link-Check kann `SKIP_LINK_CHECK=1` gesetzt werden.
 - **Pre-push-Hook:** `npm run hooks:install` installiert `scripts/hooks/pre-push`. Der Hook führt vor jedem Push `npm run build` und `npm test` aus und blockiert den Push bei Exit-Code ungleich 0.
+  - Externer Link-Check läuft standardmäßig **nur alle 7 Pushes** (Counter in `.git/push-count`).
+  - Marker in der Commit-Message steuern das Verhalten:
+    - `[check-links]` = Link-Check erzwingen (läuft sofort)
+    - `[skip-links]` = Link-Check überspringen (auch beim 7. Push)
+  - Standard-Push: `git push` (Link-Check meist übersprungen, schneller).
+  - Link-Check erzwingen: `[check-links]` in Commit-Message schreiben.

@@ -804,6 +804,7 @@ details.details > summary::-webkit-details-marker, .details > summary::-webkit-d
 .settings-popover-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 16px 22px 32px; scroll-padding-top: 12px; }
 .settings-panel { display: flex; flex-direction: column; gap: 0; width: 100%; min-width: 0; }
 .settings-panel-compact { gap: 0; }
+.settings-panel[hidden] { display: none !important; }
 .settings-block { padding: 18px 0; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: none; }
 .settings-block:first-child { padding-top: 10px; }
 .settings-block:last-child { padding-bottom: 0; border-bottom: 0; }
