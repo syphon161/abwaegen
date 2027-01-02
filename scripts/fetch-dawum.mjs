@@ -175,7 +175,6 @@ async function main() {
   if (finalBytes > MAX_BYTES) throw new Error(`Output is ${finalBytes} bytes, over the ${MAX_BYTES} byte limit`);
 
   fs.writeFileSync(target, finalJson);
-  fs.writeFileSync(path.join('data', 'dawum-surveys.json'), finalJson);
   console.log(`[fetch-dawum] ${institutes.length} Institute, ${output.meta.surveyCount} Umfragen, ${finalBytes} Bytes`);
   console.log(`[fetch-dawum] Bundestag only (Parliament_ID ${BUNDESTAG_PARLIAMENT_ID}), Stand ${newestDate}`);
 }

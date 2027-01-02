@@ -347,39 +347,6 @@ function checkArgumentThemen() {
 checkArgumentThemen();
 checkBtw2025();
 
-// Cross-directory sync validation: verify brief.json matches between data/ and data/
-function checkSync() {
-  const srcPath = path.join('src/data', 'brief.json');
-  const destPath = path.join('data', 'brief.json');
-
-  try {
-    const srcExists = fs.existsSync(srcPath);
-    const destExists = fs.existsSync(destPath);
-
-    if (srcExists && destExists) {
-      const srcContent = fs.readFileSync(srcPath, 'utf8');
-      const destContent = fs.readFileSync(destPath, 'utf8');
-
-      if (srcContent === destContent) {
-        console.log('[validate-data] Sync check: brief.json matches (identical content)');
-      } else {
-        const srcHash = crypto.createHash('md5').update(srcContent).digest('hex');
-        const destHash = crypto.createHash('md5').update(destContent).digest('hex');
-        if (srcHash !== destHash) {
-          err('sync: brief.json mismatch between data/ and data/');
-        } else {
-          console.log('[validate-data] Sync check: brief.json matches (same MD5 hash)');
-        }
-      }
-    } else if (srcExists || destExists) {
-      console.log('[validate-data] Sync check: one of brief.json locations missing (new or removed file)');
-    } else {
-      console.log('[validate-data] Sync check: brief.json not found in either location');
-    }
-  } catch (e) {
-    console.warn('[validate-data] Sync check skipped:', e.message);
-  }
-}
 
 function checkDawum() {
   const file = 'data/dawum-surveys.json';
@@ -408,8 +375,6 @@ function checkDawum() {
 }
 
 checkDawum();
-
-checkSync();
 
 if (process.env.SKIP_SOURCE_CHECK === '1') {
   console.log('[validate-data] Quellenprüfung übersprungen (SKIP_SOURCE_CHECK=1)');

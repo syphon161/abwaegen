@@ -2,8 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const OUT_SRC = path.join(ROOT, 'data/wahlen.json');
-const OUT_DATA = path.join(ROOT, 'data/wahlen.json');
+const OUT = path.join(ROOT, 'data/wahlen.json');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const BUNDESWAHLLEITER_TERMINE = 'https://www.bundeswahlleiterin.de/service/wahltermine.html';
@@ -367,11 +366,9 @@ async function main() {
     console.warn('[fetch-wahlen] Warnung: Einträge ohne Datum:', missingDates.join(', '));
   }
 
-  await fs.mkdir(path.dirname(OUT_SRC), { recursive: true });
-  await fs.mkdir(path.dirname(OUT_DATA), { recursive: true });
+  await fs.mkdir(path.dirname(OUT), { recursive: true });
   const json = JSON.stringify(out, null, 2) + '\n';
-  await fs.writeFile(OUT_SRC, json, 'utf8');
-  await fs.writeFile(OUT_DATA, json, 'utf8');
+  await fs.writeFile(OUT, json, 'utf8');
   console.log(`[fetch-wahlen] OK: ${out.items.length} Einträge geschrieben / data/wahlen.json + data/wahlen.json`);
   for (const it of out.items) console.log(` - ${it.date || 'OFFEN'} | ${it.name} | ${it.source?.label || ''}`);
 }
