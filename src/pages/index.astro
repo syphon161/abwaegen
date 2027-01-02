@@ -6,6 +6,7 @@ import report from "../../data/neutrality-report.json";
 import briefIndex from "../../data/brief/index.json";
 import landtagswahlen from "../../data/landtagswahlen.json";
 import parties from "../../data/parties.json";
+import deMap from "../../data/germany-map.json";
 import argumentThemen from "../../data/argument-themen.json";
 import { selectBriefEntries, composeBriefSummary, composeBriefKeyPoints } from "../lib/brief-view.mjs";
 import { berlinToday } from "../lib/brief-core.mjs";
@@ -61,6 +62,14 @@ const sampleContra = sampleArgument?.contra?.length || 0;
 const sampleTotal = Math.max(1, samplePro + sampleContra);
 const proShare = Math.round((samplePro / sampleTotal) * 100);
 
+const bucketOf = (name) => {
+  const l = landtagswahlen.find((x) => x.state === name) || {};
+  const d = (l.nextDate && l.nextDate >= todayIso) ? l.nextDate : (l.date && l.date >= todayIso ? l.date : null);
+  const n = daysUntil(d);
+  return n === null ? "unknown" : n <= 180 ? "soon" : n <= 540 ? "mid" : "later";
+};
+const mapStates = deMap.states.map((st) => ({ ...st, bucket: bucketOf(st.name) }));
+
 const metric = (value, fallback = "keine Angabe") => (typeof value === "number" ? value : fallback);
 ---
 
@@ -87,11 +96,33 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
     </div>
   </section>
 
-  <nav class="hx-tools" aria-label="Werkzeuge">
-    <a class="hx-tool" href="/wahlkompass/"><strong>Wahlkompass</strong><span>Thesen beantworten und mit Parteipositionen vergleichen.</span><em>Starten →</em></a>
-    <a class="hx-tool" href="/wahlen/"><strong>Nächste Wahl</strong><span>{nextElection ? `${nextElection.state}, ${fmtDate(nextElection.date)} (in ${nextElectionDays} Tagen)` : "keine Angabe"}</span><em>Alle Termine →</em></a>
-    <a class="hx-tool" href="/parteien/"><strong>Parteien</strong><span>{allParties.length} Parteien mit Programmen und Quellen.</span><em>Ansehen →</em></a>
-    <a class="hx-tool" href="/argumente/"><strong>Argumente</strong><span>{sampleArgument ? sampleArgument.question : "Pro und Contra mit Quellen."}</span><em>Pro und Contra →</em></a>
+  <nav class="bento" aria-label="Bereiche">
+    <a class="tile tile-map" href="/wahlen/">
+      <span class="tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <strong>Wahlen</strong>
+      <span class="tile-sub">{nextElection ? `${nextElection.state}: ${fmtDate(nextElection.date)}, in ${nextElectionDays} Tagen` : "Termin: keine Angabe"}</span>
+      <svg class="tile-germany" viewBox={deMap.viewBox} role="img" aria-label="Deutschlandkarte: Zeit bis zur nächsten Landtagswahl">
+        {mapStates.map((st) => <path class={`st st-${st.bucket}`} d={st.d}><title>{st.name}</title></path>)}
+      </svg>
+      <span class="legend"><span><i class="st-soon"></i>bis 6 Monate</span><span><i class="st-mid"></i>bis 18 Monate</span><span><i class="st-later"></i>später</span><span><i class="st-unknown"></i>offen</span></span>
+    </a>
+    <a class="tile tile-parties" href="/parteien/">
+      <span class="tile-icon"><Icon name="users" size={22} /></span>
+      <strong>Parteien</strong>
+      <span class="tile-sub">{allParties.length} Programme, alphabetisch</span>
+      <span class="logos">{allParties.map((p) => <span class="logo-box"><PartyLogo partyId={p.id} name={p.name} short={p.short} size="sm" loading="lazy" /></span>)}</span>
+    </a>
+    <a class="tile tile-args" href="/argumente/">
+      <span class="tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span>
+      <strong>Argumente</strong>
+      <span class="tile-sub">{sampleArgument ? sampleArgument.question : "Pro und Contra mit Quellen"}</span>
+      <span class="procon"><b>{samplePro} Pro</b><b>{sampleContra} Contra</b></span>
+    </a>
+    <a class="tile tile-compass" href="/wahlkompass/">
+      <span class="tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+      <span class="tile-text"><strong>Wahlkompass</strong><span class="tile-sub">Thesen beantworten und mit Parteipositionen vergleichen. Bleibt in deinem Browser.</span></span>
+      <span class="tile-go">Starten →</span>
+    </a>
   </nav>
 
   <section class="hx-facts" aria-labelledby="hx-facts-title">
@@ -176,4 +207,35 @@ const metric = (value, fallback = "keine Angabe") => (typeof value === "number" 
   .home-faq-a a{color:var(--color-primary)}
   @media (max-width:900px){.hx-top{grid-template-columns:1fr;gap:32px;padding-top:24px}.hx-tools,.hx-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.hx-faq{grid-template-columns:1fr;gap:0}}
   @media (max-width:520px){.hx-tools{grid-template-columns:1fr}}
+  .hx-top{margin:24px 0 16px;padding:clamp(22px,4vw,44px) !important;background:var(--color-surface);border:1px solid var(--color-border);border-radius:28px;gap:40px}
+  .hx-more{border-top:0;border-left:1px solid var(--color-border);padding:0 0 0 32px;align-self:stretch}
+  .hx-button{background:var(--color-primary);color:var(--color-bg)}
+  .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+  .tile{display:flex;flex-direction:column;gap:8px;padding:28px;border-radius:28px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);text-decoration:none;transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:var(--color-primary);text-decoration:none}
+  .tile strong{font-family:var(--font-serif);font-size:28px;line-height:1.15}
+  .tile-sub{color:var(--color-text-muted);line-height:1.5}
+  .tile-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--color-primary-soft);color:var(--color-primary);margin-bottom:6px;flex:none}
+  .tile-map{grid-column:span 7;grid-row:span 2}
+  .tile-parties,.tile-args{grid-column:span 5}
+  .tile-germany{width:100%;height:400px;margin:auto 0}
+  .tile-germany path{stroke:var(--color-surface);stroke-width:1.5}
+  .st-soon{fill:var(--color-primary);background:var(--color-primary)}
+  .st-mid{fill:color-mix(in srgb,var(--color-primary) 60%,var(--color-surface));background:color-mix(in srgb,var(--color-primary) 60%,var(--color-surface))}
+  .st-later{fill:color-mix(in srgb,var(--color-primary) 32%,var(--color-surface));background:color-mix(in srgb,var(--color-primary) 32%,var(--color-surface))}
+  .st-unknown{fill:color-mix(in srgb,var(--color-text) 14%,var(--color-surface));background:color-mix(in srgb,var(--color-text) 14%,var(--color-surface))}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--color-text-muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+  .logo-box{display:flex;align-items:center;justify-content:center;height:46px;padding:5px;border-radius:12px;background:#fff;overflow:hidden}
+  .logo-box :global(.party-logo){display:flex;align-items:center;justify-content:center;gap:2px;width:100%!important;height:100%!important;min-width:0;padding:0;border:0;background:transparent;box-shadow:none}
+  .logo-box :global(img){max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;min-width:0;object-fit:contain}
+  .procon{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:14px}
+  .procon b{padding:14px;text-align:center;border-radius:16px;background:var(--color-bg-muted)}
+  .tile-compass{grid-column:span 12;flex-direction:row;align-items:center;gap:22px;background:var(--color-primary-soft)}
+  .tile-compass .tile-icon{background:var(--color-surface);margin:0}
+  .tile-text{display:flex;flex-direction:column;gap:4px;flex:1}
+  .tile-go{padding:12px 22px;border-radius:999px;background:var(--color-primary);color:var(--color-bg);font-weight:700;white-space:nowrap}
+  @media (max-width:900px){.tile-map,.tile-parties,.tile-args,.tile-compass{grid-column:span 12;grid-row:auto}.hx-more{border-left:0;border-top:1px solid var(--color-border);padding:24px 0 0}.tile-germany{height:320px}}
+  @media (max-width:520px){.tile{padding:22px}.tile-compass{flex-direction:column;align-items:flex-start}}
 </style>
