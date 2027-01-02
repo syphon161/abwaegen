@@ -825,12 +825,14 @@ const structuredData = {
       const btn = wrap?.querySelector('[data-stale-notice-dismiss]');
       if (!wrap || !btn) return;
       const storageKey = 'stale-notice-dismissed-' + (window.location.pathname || 'home');
-      if (localStorage.getItem(storageKey) === 'true') {
+      let dismissed = false;
+      try { dismissed = localStorage.getItem(storageKey) === 'true'; } catch {}
+      if (dismissed) {
         wrap.hidden = true;
       }
       btn.addEventListener('click', () => {
         wrap.hidden = true;
-        localStorage.setItem(storageKey, 'true');
+        try { localStorage.setItem(storageKey, 'true'); } catch {}
       });
     })();
   </script>
