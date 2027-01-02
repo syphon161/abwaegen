@@ -16,8 +16,30 @@ function fmtPct(value) {
   return typeof value === "number" && !Number.isNaN(value) ? value.toFixed(1).replace(".", ",") + " %" : "keine Angabe";
 }
 
-// Kompakter SVG-Verlauf (eine Linie pro Partei und Institut), bewusst ohne Parteifarben.
-function sparkline(series, partyId, maxY) {
+// Globale Y-Skala über alle Institute: kleinster und größter Wert aller Parteien
+function globalMinMax(institutes, parties) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const inst of institutes) {
+    for (const s of inst.series || []) {
+      for (const p of parties) {
+        const v = s.results?.[p.id];
+        if (typeof v === "number") {
+          if (v < min) min = v;
+          if (v > max) max = v;
+        }
+      }
+    }
+  }
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return { min: 0, max: 30 };
+  const minRounded = Math.floor(min / 5) * 5;
+  const maxRounded = Math.ceil(max / 5) * 5;
+  return { min: minRounded, max: Math.max(maxRounded, minRounded + 5) };
+}
+
+const { min: globalMin, max: globalMax } = globalMinMax(institutes, parties);
+
+function sparkline(series, partyId, globalMin, globalMax) {
   const points = series
     .map((s) => ({ t: new Date(s.date + "T00:00:00Z").getTime(), v: s.results?.[partyId] }))
     .filter((p) => typeof p.v === "number" && !Number.isNaN(p.t));
@@ -29,23 +51,30 @@ function sparkline(series, partyId, maxY) {
   const minT = points[0].t;
   const maxT = points[points.length - 1].t;
   const x = (t) => padX + (maxT === minT ? 0 : ((t - minT) / (maxT - minT)) * (w - 2 * padX));
-  const y = (v) => h - padY - Math.min(1, v / maxY) * (h - 2 * padY);
+  const y = (v) => h - padY - Math.min(1, (v - globalMin) / (globalMax - globalMin)) * (h - 2 * padY);
   const d = points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)} ${y(p.v).toFixed(1)}`).join(" ");
-  return { d, last: points[points.length - 1].v };
+  const firstVal = points[0].v;
+  const lastVal = points[points.length - 1].v;
+  return { d, first: firstVal, last: lastVal };
 }
 
-function maxValue(institute) {
-  let max = 0;
-  for (const s of institute.series || []) {
-    for (const p of parties) {
-      const v = s.results?.[p.id];
-      if (typeof v === "number" && v > max) max = v;
-    }
+function yAxisSvg(globalMin, globalMax) {
+  const h = 26;
+  const padY = 3;
+  const steps = 5;
+  const lines = [];
+  const labels = [];
+  for (let i = 0; i <= steps; i++) {
+    const v = globalMax - (i / steps) * (globalMax - globalMin);
+    const y = padY + (i / steps) * (h - 2 * padY);
+    lines.push(`<line x1="0" y1="${y.toFixed(1)}" x2="100%" y2="${y.toFixed(1)}" stroke="var(--color-border)" stroke-width="0.5" />`);
+    labels.push(`<text x="-2" y="${y.toFixed(1)}" font-size="7" fill="var(--color-text-muted)" text-anchor="end" dominant-baseline="middle">${Math.round(v)}</text>`);
   }
-  return Math.max(10, Math.ceil((max + 2) / 5) * 5);
+  return { lines: lines.join(""), labels: labels.join("") };
 }
 
 const retrieved = fmtDate(meta.retrieved);
+const retrievedIso = meta.retrieved || new Date().toISOString();
 const surveyCount = meta.surveyCount ?? institutes.reduce((n, i) => n + (i.series || []).length, 0);
 const title = "Umfragen: Sonntagsfrage zum Bundestag";
 const description =
@@ -61,7 +90,7 @@ const description =
       <span class="badge">Nur Bundestag</span>
       <span class="badge">{institutes.length} Institute</span>
       <span class="badge">{surveyCount} Umfragen</span>
-      <span class="badge">Stand: {retrieved}</span>
+      <span class="badge badge-retrieved" data-date={retrievedIso}>Stand: {retrieved}</span>
     </div>
   </section>
 
@@ -84,8 +113,16 @@ const description =
       </div>
     </div>
 
+    <div class="y-axis-legend" aria-hidden="true">
+      <svg width="28" height="26" viewBox="0 0 28 26" preserveAspectRatio="none">
+        {yAxisSvg(globalMin, globalMax).lines}
+        {yAxisSvg(globalMin, globalMax).labels}
+        <text x="14" y="24" font-size="7" fill="var(--color-text-muted)" text-anchor="middle">% Prozent</text>
+      </svg>
+      <span class="y-axis-label">Skala: {globalMin} – {globalMax} %</span>
+    </div>
+
     {institutes.map((institute) => {
-      const maxY = maxValue(institute);
       return (
         <article class="card poll-institute" aria-labelledby={`poll-${institute.id}`}>
           <div class="poll-head">
@@ -100,10 +137,10 @@ const description =
             <span>Partei</span>
             <span>Neueste</span>
             <span>Ø {institute.average.count} {institute.average.count === 1 ? "Umfrage" : "Umfragen"}</span>
-            <span>12 Monate</span>
+            <span>12 Monate (Start / Ende)</span>
           </div>
           {parties.map((party) => {
-            const spark = sparkline(institute.series, party.id, maxY);
+            const spark = sparkline(institute.series, party.id, globalMin, globalMax);
             return (
               <div class="poll-row">
                 <span class="poll-label">{party.name}</span>
@@ -111,9 +148,16 @@ const description =
                 <span class="poll-avg">Ø {fmtPct(institute.average.results?.[party.id])}</span>
                 <span class="poll-spark">
                   {spark ? (
-                    <svg width="120" height="26" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                      <path d={spark.d} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
-                    </svg>
+                    <>
+                      <svg width="120" height="26" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d={spark.d} fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
+                      </svg>
+                      <span class="spark-values" aria-label={`Startwert ${fmtPct(spark.first)}, Endwert ${fmtPct(spark.last)}`}>
+                        <span class="spark-start">{fmtPct(spark.first)}</span>
+                        <span class="spark-sep" aria-hidden="true">→</span>
+                        <span class="spark-end">{fmtPct(spark.last)}</span>
+                      </span>
+                    </>
                   ) : (
                     <span class="small muted">keine Angabe</span>
                   )}
@@ -197,12 +241,60 @@ const description =
     font-size: 0.82rem;
     color: var(--color-text-muted);
   }
+  .poll-spark {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
   .poll-spark svg {
     display: block;
-    width: 100%;
+    width: 120px;
     height: 26px;
+    flex-shrink: 0;
     color: var(--color-text-muted);
   }
+  .spark-values {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  .spark-start {
+    opacity: 0.7;
+  }
+  .spark-end {
+    font-weight: 600;
+  }
+  .spark-sep {
+    opacity: 0.5;
+  }
+
+  .y-axis-legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+  }
+  .y-axis-legend svg {
+    flex-shrink: 0;
+  }
+  .y-axis-label {
+    font-weight: 500;
+  }
+
+  .badge-retrieved {
+    background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
   @media (max-width: 560px) {
     .poll-legend {
       display: none;
@@ -212,6 +304,14 @@ const description =
     }
     .poll-spark {
       grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+    .poll-spark svg {
+      width: 100%;
+      max-width: 120px;
+    }
+    .spark-values {
+      font-size: 0.65rem;
     }
   }
 </style>

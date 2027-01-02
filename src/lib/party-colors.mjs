@@ -74,7 +74,7 @@ const DEFINITIONS = [
   },
   {
     id: 'linke',
-    color: '#FF0000',
+    color: '#C2185B',
     aliases: ['Die Linke', 'Linke', 'Linkspartei', 'LINKE', 'DIE LINKE'],
     source: 'https://links-ab.de/layout-und-design/welches-rot (HKS 14) · https://www.die-linke.de/',
   },

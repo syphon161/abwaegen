@@ -15,7 +15,7 @@ const {
   clearLabel = "Löschen",
   showClear = false,
   class: className = "",
-} = Props;
+} = Astro.props;
 ---
 
 <input
@@ -26,9 +26,9 @@ const {
   class={className}
 />
 
-{#if showClear}
+{showClear && (
   <button type="button" aria-label={clearLabel} class="search-clear">✕</button>
-{/if}
+)}
 
 <style>
   input[type="search"] {

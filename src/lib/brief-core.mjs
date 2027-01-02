@@ -2,7 +2,7 @@
 // Institutionelle Feeds (Bundestag, Bundesregierung, Bundesrat) sind per Definition politisch;
 // alle übrigen Quellen (Medien, Statistik) müssen den Politikfilter bestehen.
 // Es werden nur Titel, Link und eine eigene Kurzfassung übernommen. Es wurden keine Quelltexte verwendet.
-export const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
+const POLITICAL_INSTITUTIONS = ['bundestag', 'bundesregierung', 'bundesrat'];
 
 export const FEEDS = [
   // Bundestag inkl. Tagesordnungen
@@ -774,7 +774,7 @@ export function numbersAreGrounded(text, sourceText) {
 }
 
 // Prüft, ob die Zusammenfassung längere Passagen wörtlich aus dem Quelltext übernimmt.
-export function hasCopiedSpan(summary, sourceText, minWords = 12) {
+function hasCopiedSpan(summary, sourceText, minWords = 12) {
   const s = normalizeForMatch(summary).toLowerCase();
   const src = normalizeForMatch(sourceText).toLowerCase();
   if (!s || !src) return false;
@@ -828,6 +828,21 @@ const DAILY_SUMMARY_COPY_MIN_WORDS = 14;
 
 // 5-Satz-Zusammenfassung: Sätze mit nicht belegten Zahlen/Namen/Begriffen,
 // Fragen, überlange Sätze oder lange wörtliche Passagen werden verworfen.
+
+
+// Prüft ob eine Kurzfassung valide ist (mind. 2 Sätze, keine reinen Meta-Formulierungen, kein
+// Doppelpunkt-Ende)
+function isValidBriefSummary(text) {
+  const s = String(text || '').trim();
+  if (!s) return { ok: false, reason: 'Leer' };
+  if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
+  const sentenceCount = (s.match(/[.!?](\s|$)/g) || []).length;
+  if (sentenceCount < 2) return { ok: false, reason: 'Zu wenige Sätze' };
+  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben von)/i.test(s);
+  const hasFact = /\b\d[\d.,%]*\b|(bundestag|bundesrat|bundesregierung|kanzler|minister|präsident)/i.test(s);
+  if (metaOnly && !hasFact) return { ok: false, reason: 'Keine Tatsache' };
+  return { ok: true, reason: '' };
+}
 export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES) {
   const list = items || [];
   // Das Datum gehört zum Tageskontext (z. B. "23. Dezember"), nicht zu den erfundenen Zahlen.
@@ -1222,7 +1237,7 @@ export async function generateDailySummary(items, env = {}) {
 function stripBiasPhrases(text) {
   let s = String(text || '');
   const patterns = [
-    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Glück\b/gi, /\bskandalös\b/gi, /\bproblematisch\b/gi,
+    /\bsehr wichtig\b/gi, /\bleider\b/gi, /\bzum Glück\b/gi, /\bskandalösöb/gi, /\bproblematisch\b/gi,
     /\berfolgreich\b/gi, /\bgescheitert\b/gi, /\bhistorisch\b/gi, /\bdramatisch\b/gi, /\bmassiv\b/gi,
   ];
   for (const p of patterns) s = s.replace(p, '').replace(/\s{2,}/g, ' ').trim();
@@ -1814,8 +1829,22 @@ export {
   extractiveFallbackSummary,
   CATEGORY_TERMINE,
   VALID_CATEGORIES,
+  POLITICAL_INSTITUTIONS,
+  hasCopiedSpan,
+  hasExcessiveCopiedSpan,
+  isValidBriefSummary,
 };
 
+
+
+// Erkennt Liveblog/Ticker-Einträge anhand von Titel und Beschreibung
+export function isLiveblogEntry(entry = {}) {
+  const t = String(entry.title || '').toLowerCase();
+  const d = String(entry.description || '').toLowerCase();
+  if (/liveblog|liveticker|im liveblog|im ticker/.test(t)) return true;
+  if (/minute für minute|laufender bericht/.test(d)) return true;
+  return false;
+}
 // Eigene Kurzfassung via Workers AI binding (env.AI). Ohne KI wird nur der Titel übernommen.
 export async function summarizeWithWorkersAi(aiBinding, sourceText, title, { messages = null } = {}) {
   const input = `Titel: ${title}\nQuelltext: ${sourceText}`;
@@ -1855,6 +1884,27 @@ export async function summarizeItem(item, feed, env = {}) {
   const sourceText = normalizeForMatch(`${title}. ${item.description || ''}`);
   if (!title) return { ok: false, reason: 'Titel fehlt' };
 
+  // Liveblogs und Ticker werden nicht zusammengefasst (mischen Themen).
+  if (isLiveblogEntry(item)) {
+    return {
+      ok: true,
+      entry: {
+        id: `auto-${slug(item.link || item.title || '').slice(0, 60)}`,
+        date: item.date || berlinToday(),
+        title: normalizeForMatch(cleanEntryTitle(item.title || '')),
+        summary: normalizeForMatch(cleanEntryTitle(item.title || '')),
+        status: 'Liveblog/Ticker (nur Titel)',
+        lastChecked: item.date || berlinToday(),
+        sources: [{ label: feed.sourceLabel, url: item.link, date: item.date || berlinToday() }],
+        tags: [feed.tag, 'Automatisch', 'Liveblog'],
+        auto: true,
+        aiDraft: false,
+        aiMode: 'liveblog-title-only',
+        category: effectiveCategory({ title: item.title || '', description: item.description || '' }),
+      },
+    };
+  }
+
   let summary = '';
   let mode = 'title-only';
   let aiDraft = false;
@@ -1879,6 +1929,13 @@ export async function summarizeItem(item, feed, env = {}) {
         if (!aiText) reason = 'Leere KI-Zusammenfassung';
         else if (!grounded.ok) reason = grounded.reason;
         else if (hasExcessiveCopiedSpan(aiText, sourceText)) reason = 'KI-Zusammenfassung übernimmt Quelltext wörtlich';
+        else {
+          const valid = isValidBriefSummary(aiText);
+          if (!valid.ok) {
+            reason = valid.reason;
+            console.warn(`[brief] KI-Kurzfassung verworfen (${title}): ${valid.reason}`);
+          }
+        }
         if (!reason) {
           summary = aiText;
           mode = env.AI_MODE || 'workers-ai-binding';
@@ -1902,9 +1959,17 @@ export async function summarizeItem(item, feed, env = {}) {
     // sofern einer vorliegt; sonst bleibt nur der Titel.
     const excerpt = clampToSentences(extractiveFallbackSummary(item.description || '', 2), 2, 420);
     if (excerpt && excerpt.length >= 20 && normalizeTitle(excerpt) !== normalizeTitle(title)) {
-      summary = excerpt;
-      mode = 'excerpt';
-      aiDraft = false;
+      const valid = isValidBriefSummary(excerpt);
+      if (valid.ok) {
+        summary = excerpt;
+        mode = 'excerpt';
+        aiDraft = false;
+      } else {
+        console.warn(`[brief] Auszug verworfen (${title}): ${valid.reason}`);
+        summary = title;
+        mode = 'title-only';
+        aiDraft = false;
+      }
     } else {
       summary = title;
       mode = 'title-only';

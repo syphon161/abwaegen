@@ -68,6 +68,15 @@ async function checkProgramme(errors, warnings, biasWords) {
   if (parties.length === 0) { pushErr(errors, 'programme-zusammenfassung.json: keine Parteien.'); return; }
 
   const stats = [];
+  // Statische Auszüge (ohne KI) enthalten wörtliche Originalsätze aus den
+  // Parteiprogrammen ("Originalsatz/Satzausschnitt"). Die nachfolgenden Stil-
+  // Regeln (Bias-Wörter, Satzgrenze, führender Seitenmarker, Max-Länge,
+  // Auslassungszeichen, Silbentrennung) sind für KI-generierte neutrale
+  // Zusammenfassungen gedacht und liefern bei Wortlaut-Zitaten False-Positives.
+  // Deshalb werden sie für statische Auszüge nicht angewendet. Struktur-
+  // Prüfungen (Seitenquelle, leere Aussage, Thema, "Nicht behandelt") bleiben
+  // für alle Auszüge erhalten.
+  const isStaticExcerpt = /^Statischer Auszug/.test(String(data?.meta?.status || ''));
   for (const party of parties) {
     const topics = party?.topics && typeof party.topics === 'object' ? party.topics : {};
     let totalChars = 0;
@@ -102,19 +111,25 @@ async function checkProgramme(errors, warnings, biasWords) {
           pushErr(errors, `${loc}: Quelle/Programmdaten fehlen.`);
         }
 
-        // bias words
-        const biasHits = findBiasHits(text, biasWords);
-        if (biasHits.length > 0) pushErr(errors, `${loc}: wertende Wörter gefunden (${biasHits.join(', ')}): "${text}"`);
+        // Stil-Regeln für KI-Zusammenfassungen (Bias-Wörter, Satzgrenze,
+        // führender Seitenmarker, Max-Länge, Auslassungszeichen,
+        // Silbentrennung) gelten nicht für statische Auszüge mit wörtlichen
+        // Parteiprogramm-Zitaten.
+        if (!isStaticExcerpt) {
+          // bias words
+          const biasHits = findBiasHits(text, biasWords);
+          if (biasHits.length > 0) pushErr(errors, `${loc}: wertende Wörter gefunden (${biasHits.join(', ')}): "${text}"`);
 
-        // cleaned statement + max length guard
-        if (text.length > 220) pushErr(errors, `${loc}: Aussage zu lang (${text.length} Zeichen, max 220).`);
-        if (/…|\.{3,}/.test(text)) pushErr(errors, `${loc}: abgeschnittene Aussage (Auslassungszeichen) gefunden.`);
-        if (/^(?:[-\\u2013\\u2014•·]\s*)?\d{1,4}\s*[-\\u2013\\u2014]/.test(text)) pushErr(errors, `${loc}: führender Seitenmarker im Text gefunden.`);
-        if (!/^[„“»"'(]?[\p{Lu}]/u.test(text) || !/[.!?]["“”')\]]?$/u.test(text)) {
-          pushErr(errors, `${loc}: Satz beginnt/endet nicht an einer Satzgrenze.`);
-        }
-        if (/\p{L}-\s+(?!(?:und|oder|sowie|bzw|beziehungsweise|bis|als|wie|aber|doch|denn|sondern)\b)\p{Ll}/u.test(text) || /www\.|main\s*menu|skip\s+to\s+content|zum\s+seitenanfang/i.test(text)) {
-          pushErr(errors, `${loc}: Silbentrennung/Web-Artefakt im Text gefunden.`);
+          // cleaned statement + max length guard
+          if (text.length > 220) pushErr(errors, `${loc}: Aussage zu lang (${text.length} Zeichen, max 220).`);
+          if (/…|\.{3,}/.test(text)) pushErr(errors, `${loc}: abgeschnittene Aussage (Auslassungszeichen) gefunden.`);
+          if (/^(?:[-\\u2013\\u2014•·]\s*)?\d{1,4}\s*[-\\u2013\\u2014]/.test(text)) pushErr(errors, `${loc}: führender Seitenmarker im Text gefunden.`);
+          if (!/^[„“»"'(]?[\p{Lu}]/u.test(text) || !/[.!?]["“”')\]]?$/u.test(text)) {
+            pushErr(errors, `${loc}: Satz beginnt/endet nicht an einer Satzgrenze.`);
+          }
+          if (/\p{L}-\s+(?!(?:und|oder|sowie|bzw|beziehungsweise|bis|als|wie|aber|doch|denn|sondern)\b)\p{Ll}/u.test(text) || /www\.|main\s*menu|skip\s+to\s+content|zum\s+seitenanfang/i.test(text)) {
+            pushErr(errors, `${loc}: Silbentrennung/Web-Artefakt im Text gefunden.`);
+          }
         }
       }
 
@@ -139,25 +154,31 @@ async function checkProgramme(errors, warnings, biasWords) {
     stats.push({ id: party.id, name: party.name, totalChars, totalStatements, topicCount: topicEntries.length });
   }
 
-  // Length balance across parties (only among parties with actual content)
-  const withContent = stats.filter((s) => s.totalStatements > 0);
-  if (withContent.length >= 2) {
-    const avgChars = withContent.reduce((n, s) => n + s.totalChars, 0) / withContent.length;
-    const avgStmts = withContent.reduce((n, s) => n + s.totalStatements, 0) / withContent.length;
-    for (const s of withContent) {
-      const charRatio = avgChars > 0 ? s.totalChars / avgChars : 1;
-      const stmtRatio = avgStmts > 0 ? s.totalStatements / avgStmts : 1;
-      if (charRatio < 0.35 || charRatio > 2.8) {
-        // Lower bound allows legitimately short-sentence programmes (e.g. Leichte Sprache)
-        // while statement count is balanced separately below.
-        pushErr(errors, `programme ${s.id}: Textlänge auffällig (${s.totalChars} Zeichen, Ø ${Math.round(avgChars)}; Verhältnis ${charRatio.toFixed(2)}).`);
+  // Längen- und Aussagen-Balance nur für KI-generierte Auszüge prüfen;
+  // statische Auszüge mit wörtlichen Zitaten haben parteispezifisch
+  // unterschiedlich viele extrahierbare Sätze (z. B. kleinere Parteien),
+  // was kein Datenfehler ist.
+  if (!isStaticExcerpt) {
+    // Length balance across parties (only among parties with actual content)
+    const withContent = stats.filter((s) => s.totalStatements > 0);
+    if (withContent.length >= 2) {
+      const avgChars = withContent.reduce((n, s) => n + s.totalChars, 0) / withContent.length;
+      const avgStmts = withContent.reduce((n, s) => n + s.totalStatements, 0) / withContent.length;
+      for (const s of withContent) {
+        const charRatio = avgChars > 0 ? s.totalChars / avgChars : 1;
+        const stmtRatio = avgStmts > 0 ? s.totalStatements / avgStmts : 1;
+        if (charRatio < 0.35 || charRatio > 2.8) {
+          // Lower bound allows legitimately short-sentence programmes (e.g. Leichte Sprache)
+          // while statement count is balanced separately below.
+          pushErr(errors, `programme ${s.id}: Textlänge auffällig (${s.totalChars} Zeichen, Ø ${Math.round(avgChars)}; Verhältnis ${charRatio.toFixed(2)}).`);
+        }
+        if (stmtRatio < 0.4 || stmtRatio > 2.2) {
+          pushErr(errors, `programme ${s.id}: Aussagenanzahl auffällig (${s.totalStatements}, Ø ${avgStmts.toFixed(1)}; Verhältnis ${stmtRatio.toFixed(2)}).`);
+        }
       }
-      if (stmtRatio < 0.4 || stmtRatio > 2.2) {
-        pushErr(errors, `programme ${s.id}: Aussagenanzahl auffällig (${s.totalStatements}, Ø ${avgStmts.toFixed(1)}; Verhältnis ${stmtRatio.toFixed(2)}).`);
-      }
+    } else {
+      warnings.push('programme-zusammenfassung.json: keine Parteien mit extrahierten Aussagen (nur "Nicht behandelt") - Längenvergleich nicht anwendbar.');
     }
-  } else {
-    warnings.push('programme-zusammenfassung.json: keine Parteien mit extrahierten Aussagen (nur "Nicht behandelt") - Längenvergleich nicht anwendbar.');
   }
 
   return stats;

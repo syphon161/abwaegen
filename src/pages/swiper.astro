@@ -92,7 +92,7 @@ const totalCards = cards.length;
 
     <!-- Game Screen (initially hidden) -->
     <div id="sw-game-screen" class="card sw-game" style="display: none;">
-      <!-- Header with progress and controls -->
+      <!-- Header mit Fortschritt -->
       <div class="sw-header">
         <div class="sw-progress">
           <div class="sw-progress-top">
@@ -101,8 +101,6 @@ const totalCards = cards.length;
           </div>
           <div class="result-bar sw-progress-bar" aria-hidden="true"><span id="sw-progress-bar" style="width:0%"></span></div>
         </div>
-
-        <div class="sw-actions" aria-label="Antworten">
           <button type="button" class="btn sw-btn sw-btn-no" id="sw-no" aria-keyshortcuts="A">
             <Icon name="x" size={18} />
             <span>Ablehnen</span>
@@ -115,7 +113,7 @@ const totalCards = cards.length;
             <Icon name="arrow-right" size={18} />
             <span>Überspringen</span>
           </button>
-          <button type="button" class="btn primary sw-btn sw-btn-yes" id="sw-yes" aria-keyshortcuts="Z">
+          <button type="button" class="btn sw-btn sw-btn-yes" id="sw-yes" aria-keyshortcuts="Z">
             <Icon name="check" size={18} />
             <span>Zustimmen</span>
           </button>
@@ -176,6 +174,25 @@ const totalCards = cards.length;
         </article>
       </div>
 
+      <!-- Antwort-Buttons unter der Karte (2x2-Raster) -->
+      <div class="sw-actions" aria-label="Antworten">
+        <button type="button" class="btn sw-btn sw-btn-no" id="sw-no" aria-keyshortcuts="A">
+          <Icon name="x" size={18} />
+          <span>Ablehnen</span>
+        </button>
+        <button type="button" class="btn sw-btn sw-btn-unsure" id="sw-unsure" aria-keyshortcuts="U">
+          <Icon name="info" size={18} />
+          <span>Unsicher</span>
+        </button>
+        <button type="button" class="btn sw-btn sw-btn-skip" id="sw-skip" aria-keyshortcuts="S">
+          <Icon name="arrow-right" size={18} />
+          <span>Überspringen</span>
+        </button>
+        <button type="button" class="btn primary sw-btn sw-btn-yes" id="sw-yes" aria-keyshortcuts="Z">
+          <Icon name="check" size={18} />
+          <span>Zustimmen</span>
+        </button>
+      </div>
       <!-- Sub-actions -->
       <div class="sw-subactions">
         <button type="button" class="btn" id="sw-back">
@@ -188,7 +205,6 @@ const totalCards = cards.length;
       </div>
 
       <p class="small muted sw-keys">Tasten: Z = Zustimmen, A = Ablehnen, U = Unsicher, S = Überspringen, Pfeil links/rechts = zurück/weiter.</p>
-    </div>
 
     <!-- Summary Screen -->
     <div id="sw-summary" class="card sw-summary" style="display: none;">
@@ -286,7 +302,7 @@ const totalCards = cards.length;
 
       startScreen.style.display = 'none';
       gameScreen.style.display = 'block';
-      scrollToTop(gameScreen);
+      scrollToTop(cardEl);
       cardEl.focus({preventScroll:true});
     });
 

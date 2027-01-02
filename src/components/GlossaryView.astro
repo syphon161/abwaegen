@@ -1,5 +1,6 @@
 ---
 import glossary from "../data/glossary.json";
+import SearchField from "./SearchField.astro";
 
 interface Props {
   lang: string;
@@ -104,14 +105,16 @@ const total = entries.length;
   <section class="content glossar-content">
     <div class="glossar-bar" id="glossar-index">
       <div class="glossar-bar-main">
-        <label class="glossar-search">
-          <svg class="glossar-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="glossar-search" class="glossar-search-input" placeholder={t.searchPlaceholder} aria-label={t.searchLabel} autocomplete="off" spellcheck="false" />
-          <button type="button" class="glossar-search-clear" id="glossar-input-clear" aria-label={t.clearSearch} hidden>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
-          <kbd class="glossar-kbd" id="glossar-kbd" aria-hidden="true">/</kbd>
-        </label>
+        <SearchField
+          id="glossar-search"
+          placeholder={t.searchPlaceholder}
+          ariaLabel={t.searchLabel}
+          clearLabel={t.clearSearch}
+          showClear={true}
+          showKbd={true}
+          kbdText="/"
+          class="glossar-search-field"
+        />
         <div class="glossar-filters" role="group" aria-label={t.filterLabel}>
           <button type="button" class="glossar-filter is-active" data-filter="all" aria-pressed="true">{t.all}</button>
           {categories.map((cat) => (
@@ -197,8 +200,8 @@ const total = entries.length;
 
 <script is:inline define:vars={{ total, lang }}>
     const input = document.getElementById('glossar-search');
-    const clearBtn = document.getElementById('glossar-input-clear');
-    const kbd = document.getElementById('glossar-kbd');
+    const clearBtn = document.getElementById('glossar-search-clear');
+    const kbd = document.getElementById('glossar-search-kbd');
     const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
     const letterLinks = Array.from(document.querySelectorAll('[data-letter-link]'));
     const sections = Array.from(document.querySelectorAll('[data-letter-section]'));

@@ -516,7 +516,7 @@ button.filter-chip,
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border: 1px solid var(--color-border-strong); background: transparent; color: var(--color-text);
-  padding: 10px 20px; font-weight: 600; font-size: var(--font-size-3); line-height: 1; white-space: nowrap;
+  padding: 10px 20px; font-weight: 600; font-size: var(--font-size-3); line-height: 1; white-space: normal; overflow-wrap: break-word; word-break: break-word; max-width: 100%;
 }
 .btn:hover { background: var(--color-bg-muted); }
 .btn:active { transform: scale(0.98); }
@@ -529,6 +529,42 @@ html.dark .btn.primary:hover { background: var(--color-text-soft); border-color:
 .btn.secondary:hover { background: var(--color-primary); color: var(--color-surface); }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--color-text-muted); }
 .btn.ghost:hover { background: var(--color-bg-muted); color: var(--color-text); }
+
+/* Antwort-Buttons (Aussagen, Swiper, Wahlkompass): identischer Stil.
+   Erst nach der Auswahl wird der gewählte Button hervorgehoben,
+   bevorher ist kein Antwortvorgabewert optisch bevorzugt. */
+.btn.is-selected,
+.sw-btn.is-selected,
+.wk-answer-btn.is-selected {
+  background: var(--color-primary-soft);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  color: var(--color-primary);
+}
+.btn.is-selected:hover {
+  background: var(--color-primary-soft);
+}
+
+.wk-answer-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text);
+  border-radius: var(--radius-action);
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: var(--font-size-3);
+  line-height: 1.15;
+  cursor: pointer;
+}
+.wk-answer-btn:hover { background: var(--color-bg-muted); }
+.wk-answer-btn:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.wk-answer-btn .wk-answer-main { font-weight: 700; }
+.wk-answer-btn .wk-answer-key { font-size: var(--font-size-1); color: var(--color-text-muted); font-weight: 500; }
 
 .action-main { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--color-text); color: var(--color-bg); border: none; font-weight: 600; }
 .action-main:hover { background: var(--color-text-soft); }
@@ -725,7 +761,11 @@ details.details > summary::-webkit-details-marker, .details > summary::-webkit-d
    TABS
    ============================================================ */
 .tabs { display: flex; flex-direction: column; gap: 16px; }
-.tab-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab-list { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+.tab-list::-webkit-scrollbar { height: 6px; }
+.tab-list::-webkit-scrollbar-track { background: transparent; }
+.tab-list::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+.tab-list::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
 .tab-btn { min-height: 44px; padding: 10px 16px; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font: inherit; font-size: var(--font-size-3); cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast); }
 .tab-btn:hover { background: var(--color-bg-muted); }
 .tab-btn.is-active { background: var(--color-primary-soft); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border)); font-weight: 600; }
@@ -1174,28 +1214,44 @@ html.dark .hero-balance-wrap { background: linear-gradient(180deg, color-mix(in 
    PARTY GRID / CARDS
    ============================================================ */
 .party-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+
+/* Einheitliche Karten: 4px Farbline oben, Logo in fester Box (max 120x40), Kurzname darunter, ganz klickbar */
 .party-card {
-  display: flex; flex-direction: column; gap: 10px; min-height: 220px;
-  padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  display: flex; flex-direction: column;
+  min-height: 160px;
+  padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-lg);
   background: var(--color-surface); text-decoration: none; color: inherit;
   box-shadow: var(--shadow-xs);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  position: relative;
+}
+.party-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--party-color, var(--color-primary));
 }
 .party-card:hover {
   transform: translateY(-2px); box-shadow: var(--shadow-md);
   border-color: color-mix(in srgb, var(--color-primary) 24%, var(--color-border)); text-decoration: none; color: inherit;
 }
-.party-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.party-monogram { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 52px; padding: 0 10px; border-radius: 14px; background: var(--color-bg-subtle); border: 1px solid var(--color-border); color: var(--color-text-muted); font-size: var(--font-size-3); font-weight: 700; letter-spacing: 0.04em; }
-.party-monogram-lg { min-width: 64px; height: 64px; font-size: var(--font-size-4); }
-.party-card-name { margin: 0; font-family: var(--font-serif); font-size: var(--font-size-4); line-height: 1.25; color: var(--color-text); }
-.party-card-summary { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-3); line-height: 1.6; }
-.party-card-meta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.party-card-arrow { color: var(--color-text-muted); display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; }
+.party-card-top { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.party-card-logo { display: flex; justify-content: center; width: 100%; }
+.party-card-name { margin: 0; font-family: var(--font-serif); font-size: var(--font-size-3); line-height: 1.3; color: var(--color-text); font-weight: 600; }
+.party-card-short { margin: 0; font-size: var(--font-size-2); color: var(--color-text-muted); font-weight: 500; }
 @media (max-width: 1200px) { .party-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 980px) { .party-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .party-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .party-grid { grid-template-columns: 1fr; } }
+
+/* Partei-Logo-Box für Karten: feste Größe max 120x40px, object-fit: contain */
+.party-logo-box{--box-w:120px;--box-h:40px;width:var(--box-w);height:var(--box-h);min-width:var(--box-w);min-height:var(--box-h);border-radius:var(--radius-sm);background:var(--color-logo-tile);border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent);box-shadow:var(--shadow-xs);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+.party-logo-box .party-logo-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.party-logo-box .party-logo-text{font-size:clamp(.6rem, calc(var(--box-h) * .25), .9rem);font-weight:800;letter-spacing:.01em;color:#14171F;text-align:center;line-height:1.05;text-wrap:balance;word-break:break-word;max-width:100%;padding:0 4px}
+.party-logo-box--pair{--box-w:180px;gap:6px}
+.party-logo-box--pair .party-logo-img{flex:1 1 0;min-width:0}
 
 /* ============================================================
    COMPARE TABLE

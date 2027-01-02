@@ -5,6 +5,32 @@
    die nicht in tokens.css abgebildet sind.
    ============================================================ */
 
+/* === Global [hidden] utility === */
+[hidden] { display: none !important; }
+
+/* === Skip link: only visible on keyboard focus === */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--font-size-3);
+  line-height: 1.4;
+  text-decoration: none;
+  z-index: 10000;
+  box-shadow: var(--shadow-md);
+}
+.skip-link:focus {
+  top: var(--space-4);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 /* Touch targets */
 @media (pointer: coarse) {
   .btn, .nav a, .nav-btn, .tab-item, .lang-trigger, .lang-menu a,
@@ -53,7 +79,11 @@
 .faq-item * {
   overflow-wrap: break-word;
   word-break: break-word;
+  hyphens: auto;
 }
+
+/* Globales Sicherheitsnetz: lange Wörter/Texte brechen nie über den Viewport */
+* { overflow-wrap: break-word; }
 
 /* Party dots - nur Ergänzung zu tokens.css */
 .party-dot,
@@ -68,6 +98,10 @@
   flex: none;
   border: 1px solid var(--party-outline, color-mix(in srgb, var(--color-text) 18%, transparent));
 }
+/* Logos sollen sich dem Container anpassen (keine festen HTML-Breiten überstehen lassen) */
+.party-logo-img { max-width: 100%; width: auto; height: auto; display: block; }
+/* Grid-/Flex-Karten müssen im Raster schrumpfen dürfen */
+.party-card { min-width: 0; }
 .result-bar-label { display: inline-flex; align-items: center; gap: 0; }
 .result-bar-track > i,
 .result-bar > span {
@@ -189,7 +223,9 @@ html.dark .hero-balance-wrap { background: linear-gradient(180deg, color-mix(in 
    LOCALE STALENESS NOTICE
    ============================================================ */
 .stale-notice-wrap { max-width: var(--max); margin: 0 auto; padding: 20px var(--space-5) 0; }
-.stale-notice { margin: 0; }
+.stale-notice { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-warning-soft); border: 1px solid var(--color-warning); color: var(--color-warning); font-size: var(--font-size-2); line-height: 1.5; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.stale-notice-dismiss { margin-left: auto; padding: 4px 12px; font-size: var(--font-size-2); font-weight: 600; background: var(--color-warning); color: var(--color-warning-contrast); border: 1px solid var(--color-warning); border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap; }
+.stale-notice-dismiss:hover { background: var(--color-warning-strong); border-color: var(--color-warning-strong); }
 @media (width <= 760px) { .stale-notice-wrap { padding: 16px 18px 0; } }
 
 /* ============================================================
@@ -383,6 +419,9 @@ h1 em { color: inherit !important; font-style: normal !important; }
 .state-map .map-frame { position: relative; background: var(--color-bg-muted); border-radius: var(--radius-lg); padding: 10px; overflow: hidden; }
 .state-map .de-map { width: 100%; height: auto; display: block; }
 .state-map .map-bg { fill: var(--color-bg-muted); }
+/* Default fill for map states (theme-aware, overridden by inline style) */
+.map-state { fill: var(--color-bg-subtle); }
+
 .state-map .map-state { stroke: var(--color-surface); stroke-width: 1.2; cursor: pointer; transition: opacity var(--transition-fast), stroke-width var(--transition-fast), filter var(--transition-fast); paint-order: fill stroke; }
 .state-map .map-state:hover, .state-map .map-state:focus-visible { opacity: 0.88; stroke: var(--color-text); stroke-width: 2; outline: none; }
 .state-map .map-state.is-active { opacity: 1; stroke: var(--color-text); stroke-width: 2.8; filter: drop-shadow(0 2px 4px rgba(26, 29, 33, 0.28)); }
@@ -667,4 +706,109 @@ html.reduce-motion *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/* ============================================================
+   SWIPER (Abwaegen) - Spielansicht
+   ============================================================ */
+.sw-game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sw-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.sw-progress {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sw-progress-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sw-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.card .sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--font-size-3);
+  padding: var(--space-3) var(--space-4);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.card .sw-btn span {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 480px) {
+  .card .sw-btn {
+    font-size: var(--font-size-2);
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.sw-subactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.sw-keys {
+  display: none;
+  margin-top: var(--space-3);
+}
+
+@media (pointer: fine) {
+  .sw-keys { display: block; }
+}
+
+/* ============================================================
+   KOPFNAVIGATION: ALLE ZIELE EINREIHIG (ERGÄNZUNG ZU TOKENS)
+   Die vier Direktlinks sowie Mitmachen und Nachschlagen dürfen
+   auf Desktop-Breite nicht in eine zweite Zeile umbrechen.
+   Die mobile Navigation unter 901px bleibt unberührt.
+   ============================================================ */
+@media (min-width: 901px) {
+  .masthead .nav-primary { flex-wrap: nowrap; }
+  /* Der alte Hamburger steuert das mobile Overlay und hat in der
+     Desktop-Kopfzeile nichts verloren. */
+  .masthead .nav-toggle { display: none !important; }
+}
+
+/* Mittlere Desktop-Breiten: Icons ausblenden und enger polstern,
+   damit alle sechs Kopfziele in einer Zeile bleiben. */
+@media (min-width: 901px) and (max-width: 1239px) {
+  .masthead .nav-pill { padding: 8px 9px; gap: 6px; font-size: var(--font-size-2); }
+  .masthead .nav-pill .nav-icon { display: none; }
+}
+
+/* Schmale Desktop- und Tablet-Breiten: zusätzlich die Wortmarke
+   durch das kompakte Markenzeichen ersetzen. */
+@media (min-width: 901px) and (max-width: 1010px) {
+  .masthead .brand-wordmark { display: none; }
+  .masthead .brand-mark-mobile { display: inline-flex; }
 }
