@@ -685,7 +685,7 @@ const badOrgAfterFix = summaryIsGrounded('Der Bundesrat stimmte zu.', commonWord
 ok('summaryIsGrounded: erfundene Organisation bleibt auffällig', !badOrgAfterFix.ok && badOrgAfterFix.reason.includes('Bundesrat'));
 
 const summaryRepairPrompt = buildSummaryRepairPrompt({ title: 'Titel', sourceText: 'Quelle', rejectedText: 'Scholz sagte.', reason: 'Name/Begriff nicht im Quelltext: Scholz' });
-ok('buildSummaryRepairPrompt: nennt Titel, Quelle, verworfenen Entwurf und Grund', summaryRepairPrompt.messages[1].content.includes('Titel') && summaryRepairPrompt.messages[1].content.includes('Quelle') && summaryRepairPrompt.messages[1].content.includes('Scholz sagte.') && summaryRepairPrompt.messages[1].content.includes('Grund'));
+ok('buildSummaryRepairPrompt: nennt Titel, Quelle, verworfenen Entwurf und Grund', summaryRepairPrompt.user.includes('Titel') && summaryRepairPrompt.user.includes('Quelle') && summaryRepairPrompt.user.includes('Scholz sagte.') && summaryRepairPrompt.user.includes('Grund'));
 
 
 
