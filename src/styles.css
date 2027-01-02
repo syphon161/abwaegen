@@ -748,3 +748,30 @@ html.reduce-motion *::after {
 @media (pointer: fine) {
   .sw-keys { display: block; }
 }
+
+/* ============================================================
+   KOPFNAVIGATION: ALLE ZIELE EINREIHIG (ERGÄNZUNG ZU TOKENS)
+   Die vier Direktlinks sowie Mitmachen und Nachschlagen dürfen
+   auf Desktop-Breite nicht in eine zweite Zeile umbrechen.
+   Die mobile Navigation unter 901px bleibt unberührt.
+   ============================================================ */
+@media (min-width: 901px) {
+  .masthead .nav-primary { flex-wrap: nowrap; }
+  /* Der alte Hamburger steuert das mobile Overlay und hat in der
+     Desktop-Kopfzeile nichts verloren. */
+  .masthead .nav-toggle { display: none !important; }
+}
+
+/* Mittlere Desktop-Breiten: Icons ausblenden und enger polstern,
+   damit alle sechs Kopfziele in einer Zeile bleiben. */
+@media (min-width: 901px) and (max-width: 1239px) {
+  .masthead .nav-pill { padding: 8px 9px; gap: 6px; font-size: var(--font-size-2); }
+  .masthead .nav-pill .nav-icon { display: none; }
+}
+
+/* Schmale Desktop- und Tablet-Breiten: zusätzlich die Wortmarke
+   durch das kompakte Markenzeichen ersetzen. */
+@media (min-width: 901px) and (max-width: 1010px) {
+  .masthead .brand-wordmark { display: none; }
+  .masthead .brand-mark-mobile { display: inline-flex; }
+}
