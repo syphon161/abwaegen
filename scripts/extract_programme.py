@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 
 ROOT = Path('.')
-META = json.loads((ROOT/'src/data/programme.json').read_text(encoding='utf-8'))
+META = json.loads((ROOT/'data/programme.json').read_text(encoding='utf-8'))
 PARTIES = {p['id']: p for p in META['parties']}
 BIAS = json.loads((ROOT/'data/bias-woerter.json').read_text(encoding='utf-8'))
 BIAS_WORDS = [w.strip() for w in BIAS.get('words',[]) if w and w.strip()]

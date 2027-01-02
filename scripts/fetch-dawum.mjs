@@ -157,7 +157,7 @@ async function main() {
   };
 
   // Prüfen, ob sich die Institutsdaten geändert haben (für Commit-Entscheidung)
-  const target = path.join('src', 'data', 'dawum-surveys.json');
+  const target = path.join('data', 'dawum-surveys.json');
   let dataChanged = true;
   if (fs.existsSync(target)) {
     try {

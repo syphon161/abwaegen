@@ -8,7 +8,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const I18N_STATUS_FILE = path.join(ROOT, 'src', 'data', 'i18n-status.json');
+const I18N_STATUS_FILE = path.join(ROOT, 'data', 'i18n-status.json');
 
 async function main() {
   // Lade i18n-status.json
