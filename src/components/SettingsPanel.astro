@@ -2,7 +2,7 @@
 import { ALL_LOCALES, LOCALE_LABELS, getLocaleTargets } from "../lib/locale-routes.mjs";
 interface Props { lang?: string; idPrefix?: string; compact?: boolean; path?: string; hidden?: boolean; }
 const { lang = "de", idPrefix = "settings", compact = false, path = Astro.url.pathname, hidden = false } = Astro.props;
-const t = {
+const tMap: Record<string, any> = {
   de: {
     appearance: "Darstellung", appearanceHelp: "Wählt das Farbschema. „System“ folgt deiner Geräteeinstellung.",
     light:"Hell", dark:"Dunkel", system:"System",
@@ -83,7 +83,8 @@ const t = {
     language:"Idioma", languageHelp:"Escolhe o idioma da interface. Só são mostradas traduções existentes.",
     preview:"Pré-visualização: o texto vai aparecer assim.",
   }
-}[lang] || (t as any).de;
+};
+const t = tMap[lang] || tMap.de;
 
 const designsLabel = {
   de: "Weitere Designs", en: "More designs", fr: "Autres thèmes", tr: "Diğer temalar",
