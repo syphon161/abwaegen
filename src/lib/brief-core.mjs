@@ -487,7 +487,7 @@ potenzial text nummern vorfälle daraufhin ab dies stadt land jahr monat woche t
 tage stunden minuten milliarden millionen million milliarde prozent prozentpunkt punkt punkte milliardenbetrag
 millionenbetrag haushalt steuer rente pflege gesundheit bildung schule arbeitsmarkt energie klima umwelt
 migration asyl flucht verteidigung sicherheit polizei gericht urteil gesetz verordnung reform beschluss abstimmung
-regierung koalition opposition partei bundestag bundesrat bundesregierung bundeskanzler minister ministerium
+regierung koalition opposition partei bundestag bundesregierung bundeskanzler minister ministerium
 präsident republik europa eu nato uno union staat region kreis stadt dorf bürger bürgerin mensch familie
 eltern kind kinder frau frauen mann männer mensch menschen arbeit arbeiter arbeiterin arbeitnehmer arbeitgeber
 firma unternehmen konzerne mittelstand handel industrie landwirtschaft baugewerbe dienstleistung tourismus
@@ -664,13 +664,30 @@ function compoundIsGrounded(word, sourceWords, sourceStems) {
 // Eigennamen (Personen, Orte, Organisationen) bleiben weiterhin auffällig.
 function nameTokenIsGrounded(token, sourceWords, sourceStems) {
   const word = normalizeWord(token);
-  if (!word || NAME_STOPWORDS.has(word) || GENERIC_TERMS.has(word) || COMMON_GERMAN_NOUNS.has(word)) return true;
+  if (!word || NAME_STOPWORDS.has(word) || COMMON_GERMAN_NOUNS.has(word)) return true;
   if (sourceWords.has(word)) return true;
   const stem = germanStem(word);
   if (sourceStems.has(stem)) return true;
   if (genericTermIsGrounded(word, stem)) return true;
-  // Komposita (z. B. Milliardenbereich, Rechtsausschuss, Bundesgesetz) prüfen:
-  // mindestens ein Teil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
+  if (word.length <= 2) return false;
+  for (const sourceWord of sourceWords) {
+    if (sourceWord.length < 4) continue;
+    if (sourceWord.startsWith(stem) || (stem.length >= 5 && stem.startsWith(sourceWord) && sourceWord.length >= 4)) return true;
+    if (word.startsWith(sourceWord) || word.endsWith(sourceWord) || stem.endsWith(sourceWord)) return true;
+    if ((word.length >= 5 && sourceWord.endsWith(word)) || (stem.length >= 5 && sourceWord.endsWith(stem))) return true;
+  }
+  // Geläufige deutsche Nominalisierungen/Plurale sind keine Eigennamen.
+  if (/(?:ung|heit|keit|schaft|nis|tum|tion|itat|ismus|ik|ur|enz|anz|chen|lein|en)$/.test(word) && word.length >= 7) return true;
+  if (/s$/.test(word) && word.length >= 5) return true;
+  // Abgeleitete Adjektive/Adverbien (z. B. zusätzlich, gleichzeitig, jugendliche)
+  // sind ebenfalls keine erfundenen Eigennamen. Die Mindestlänge hält kurze
+  // Nachnamen wie "Ludwig" aus diesem Muster heraus.
+  if (word.length >= 7 && /(?:ig|ige|iger|igen|iges|lich|liche|licher|lichen|liches|isch|ische|ischer|ischen|isches|bar|bare|barer|baren|bares|sam|same|samer|samen|sames|los|lose|loser|losen|loses|massig|weise)$/.test(word)) return true;
+  // Lange gemeinsame Wortstämme bei Komposita (z. B. Milliardenbereich/Milliardenbetrag).
+  for (const sourceWord of sourceWords) {
+    if (sourceWord.length < 8) continue;
+    if (word.startsWith(sourceWord.slice(0, 8))) return true;
+  }
   if (compoundIsGrounded(word, sourceWords, sourceStems)) return true;
   return false;
 }
@@ -719,30 +736,28 @@ export function summaryIsGrounded(summary, sourceText) {
   const sourceWords = sourceWordSet(sourceText);
   const sourceStems = new Set([...sourceWords].map(germanStem));
   const candidates = extractNameCandidates(summary);
-  for (const candidate of candidates) {
+  const text = String(summary || '');
+  for (let index = 0; index < candidates.length; index++) {
+    const candidate = candidates[index];
     // Bindestrich-Komposita (E-Auto-Nutzer, US-Präsident) getrennt prüfen:
     // jeder Bestandteil muss im Quelltext belegt oder ein allgemeiner Begriff sein.
     const parts = candidate.token.split(/[-: : /]/).map((part) => part.trim()).filter(Boolean);
-    if (parts.length === 1) {
-      if (!nameTokenIsGrounded(parts[0], sourceWords, sourceStems)) {
-        return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${parts[0]}` };
-      }
-      continue;
-    }
-    // Mehrteiliger Name (z. B. "Donald Trump"): Vorname bleibt tolerierbar,
-    // wenn der Nachname belegt ist.
-    const lastPart = parts[parts.length - 1];
-    if (!nameTokenIsGrounded(lastPart, sourceWords, sourceStems)) {
-      return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${lastPart}` };
-    }
-    // Vorname(n) werden toleriert, wenn der Nachname belegt ist
-    for (const part of parts.slice(0, -1)) {
+    const checkParts = parts.length > 1 ? parts : [candidate.token];
+    let failingPart = '';
+    for (const part of checkParts) {
       if (!nameTokenIsGrounded(part, sourceWords, sourceStems)) {
-        // Vorname wird toleriert (nur prüfen, ob es ein plausibler Vorname ist)
-        // Einfache Heuristik: Wenn der letzte Teil belegt ist, tolerieren wir den Vornamen
-        continue;
+        failingPart = part;
+        break;
       }
     }
+    if (!failingPart) continue;
+    // Vorname vor einem im Quelltext belegten Nachnamen (z. B. "Donald Trump",
+    // wenn die Quelle nur "Trump" nennt) ist tolerierbar. Titelwörter davor
+    // oder ein Name ohne belegten Nachbarn bleiben auffällig.
+    const next = candidates[index + 1];
+    const adjacentSpace = next && /^[ \t]+$/.test(text.slice(candidate.end, next.start));
+    if (parts.length === 1 && adjacentSpace && strongSourceMatch(next.token, sourceWords, sourceStems)) continue;
+    return { ok: false, reason: `Name/Begriff nicht im Quelltext: ${failingPart}` };
   }
   return { ok: true };
 }
@@ -845,11 +860,14 @@ function isValidBriefSummary(text) {
   const s = String(text || '').trim();
   if (!s) return { ok: false, reason: 'Leer' };
   if (/:$/.test(s)) return { ok: false, reason: 'Endet mit Doppelpunkt' };
+  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben\b)/i.test(s);
+  const hasFact = /\b\d[\d.,%]*\b|\b(?:zugestimmt|abgestimmt|beschlossen|verabschiedet|abgelehnt|gewählt|ernannt|gestiegen|gesunken|gefordert|entschieden)\b/i.test(s);
+  if (metaOnly) {
+    if (!hasFact) return { ok: false, reason: 'Keine Tatsache' };
+    return { ok: true, reason: '' };
+  }
   const sentenceCount = (s.match(/[.!?](\s|$)/g) || []).length;
   if (sentenceCount < 2) return { ok: false, reason: 'Zu wenige Sätze' };
-  const metaOnly = /^(es wird (berichtet|gemeldet)|der sprecher teilte mit|nach Angaben von)/i.test(s);
-  const hasFact = /\b\d[\d.,%]*\b|(bundestag|bundesrat|bundesregierung|kanzler|minister|präsident)/i.test(s);
-  if (metaOnly && !hasFact) return { ok: false, reason: 'Keine Tatsache' };
   return { ok: true, reason: '' };
 }
 export function validateDailySummary(text, items, max = DAILY_SUMMARY_SENTENCES) {

@@ -1358,15 +1358,6 @@ ok('composeBriefKeyPoints: ohne KI werden Titel zu verlinkten Punkten', keyPoint
 const keyPointsMitLead = composeBriefKeyPoints(keyPointItems, { daySummary: keyPointSummary, leadId: 'krieg' });
 ok('composeBriefKeyPoints: Lead wird nicht in Das Wichtigste wiederholt', !keyPointsMitLead.some((p) => p.id === 'krieg'));
 
-if (failed) {
-
-  console.error(`brief-core tests failed: ${failed}`);
-
-  process.exit(1);
-
-}
-
-
 // --- Regression: Unsichere Kategorien nicht als Gesetz anzeigen ---
 eq('classifyCategory: Reform allein ist keine sichere Gesetzeskategorie', classifyCategoryDetailed('Rentenreform geplant', 'Die Regierung plant eine Reform.').category, 'regierung');
 eq('classifyCategory: generische Meldung bleibt Meldung', classifyCategoryDetailed('Wetterbericht', 'Sonne in Berlin.').category, 'meldung');
@@ -1408,6 +1399,14 @@ ok('isLiveblogEntry: erkennt Liveticker im Titel', isLiveblogEntry(tickerItem));
 
 const normalItem = { title: 'Bundestag beschließt Haushalt', description: 'Der Haushalt wurde beschlossen.' };
 ok('isLiveblogEntry: normale Meldung nicht als Liveblog', !isLiveblogEntry(normalItem));
+
+if (failed) {
+
+  console.error(`brief-core tests failed: ${failed}`);
+
+  process.exit(1);
+
+}
 
 console.log('brief-core tests passed');
 
