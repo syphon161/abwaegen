@@ -668,3 +668,81 @@ html.reduce-motion *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ============================================================
+   SWIPER (Abwaegen) - Spielansicht
+   ============================================================ */
+.sw-game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sw-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.sw-progress {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sw-progress-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sw-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.card .sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--font-size-3);
+  padding: var(--space-3) var(--space-4);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.card .sw-btn span {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+@media (max-width: 480px) {
+  .card .sw-btn {
+    font-size: var(--font-size-2);
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+.sw-subactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.sw-keys {
+  display: none;
+  margin-top: var(--space-3);
+}
+
+@media (pointer: fine) {
+  .sw-keys { display: block; }
+}

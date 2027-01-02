@@ -1,4 +1,4 @@
-const CACHE = 'abwaegen-v1798894849867';
+const CACHE = 'abwaegen-v1798895085771';
 
 const PRECACHE = [
   '/',
