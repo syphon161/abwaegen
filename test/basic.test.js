@@ -30,7 +30,9 @@ test('key pages have no banned evaluative phrases', async () => {
   const bad = /(Wahl-O-Mat|beste Partei|schlechteste Partei)/i;
   for (const f of files.filter((x) => x.endsWith('.astro'))) {
     const s = await readFile(`src/pages/${f}`, 'utf8');
-    assert.ok(!bad.test(s), `Potentially evaluative language in ${f}`);
+    // URLs nicht prüfen (können fremde Bezeichnungen enthalten)
+    const sWithoutUrls = s.replace(/https?:\/\/[^\s)]+/gi, '');
+    assert.ok(!bad.test(sWithoutUrls), `Potentially evaluative language in ${f}`);
   }
 });
 
