@@ -133,6 +133,34 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
       </div>
     </aside>
   </div>
+
+  <div class="map-state-list" id="map-state-list">
+    <h3 id="map-state-list-title" class="map-state-list-heading">Stärkste Partei je Bundesland</h3>
+    <p class="small muted map-state-list-sub" id="map-state-list-sub">Letzte Landtagswahl je Bundesland (amtliches Endergebnis). Farbe wie in der Karte.</p>
+    <ul class="map-state-list-items" id="map-state-list-items">
+      {states.map((s) => {
+        const r = s.landtag;
+        const leader = r && r.leader && r.leader.name !== 'offen' ? r.leader : null;
+        const color = leader ? (partyColors[leader.name] || FALLBACK_PARTY_COLOR) : '';
+        const outline = leader ? (PARTY_OUTLINES[leader.name] || '') : '';
+        return (
+          <li class="map-state-list-item" data-state={s.slug}>
+            <span class="map-state-list-land">{s.name}</span>
+            <span class="map-state-list-party">
+              {leader ? (
+                <>
+                  <span class="dot" style={`--party-color:${color}${outline ? `;--party-outline:${outline}` : ''}`} aria-hidden="true"></span>
+                  {leader.name} {leader.value.toFixed(1).replace('.', ',')}%
+                </>
+              ) : (
+                <span class="muted">keine Angabe</span>
+              )}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </div>
 
 <script define:vars={{ states, partyColors: PARTY_COLORS, partyOutlines: PARTY_OUTLINES, neutralColors: NEUTRAL_COLORS, fallbackColor: FALLBACK_PARTY_COLOR }}>
@@ -221,9 +249,30 @@ const legends = { landtag: legendFor('landtag'), btw: legendFor('btw') };
         if (t) t.textContent = s.name + ': ' + leaderText;
       });
       legendItems.forEach((el) => { el.hidden = el.getAttribute('data-legend') !== mode; });
+      renderStateList();
       if (note) note.textContent = mode === 'btw'
         ? 'Farben zeigen die stärkste Partei bei der Bundestagswahl 2025 (Zweitstimme, amtliches Endergebnis).'
         : 'Farben zeigen die stärkste Partei der letzten Landtagswahl (amtliches Endergebnis).';
+    }
+
+    function renderStateList(){
+      const container = root.querySelector('#map-state-list-items');
+      const sub = root.querySelector('#map-state-list-sub');
+      if(!container) return;
+      const label = mode === 'landtag'
+        ? 'Letzte Landtagswahl je Bundesland (amtliches Endergebnis)'
+        : 'Bundestagswahl 2025 (Zweitstimme, amtliches Endergebnis)';
+      if(sub) sub.textContent = label + '. Farbe wie in der Karte.';
+      const html = all.map((s) => {
+        const r = s[mode];
+        const leader = r && r.leader && r.leader.name !== 'offen' ? r.leader : null;
+        const color = leader ? (partyColors[leader.name] || fallbackColor) : '';
+        const outline = leader ? (partyOutlines[leader.name] || '') : '';
+        const dot = leader ? '<span class="dot" style="--party-color:' + esc(color) + (outline ? ';--party-outline:' + esc(outline) : '') + ';" aria-hidden="true"></span>' : '';
+        const name = leader ? esc(leader.name) + ' ' + (typeof leader.value === 'number' ? leader.value.toFixed(1).replace('.', ',') : '') + ' %' : 'keine Angabe';
+        return '<li class="map-state-list-item" data-state="' + esc(s.slug) + '"><span class="map-state-list-land">' + esc(s.name) + '</span><span class="map-state-list-party">' + dot + name + '</span></li>';
+      }).join('');
+      container.innerHTML = html;
     }
 
     function showTooltip(s, evt) {
