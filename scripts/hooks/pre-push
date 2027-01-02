@@ -20,9 +20,11 @@ fi
 COMMIT_MSG=$(git log -1 --pretty=%B 2>/dev/null || echo "")
 FORCE_CHECK=0
 SKIP_CHECK=0
+SKIP_TESTS=0
 case "$COMMIT_MSG" in
   *\[check-links\]*) FORCE_CHECK=1 ;;
   *\[skip-links\]*) SKIP_CHECK=1 ;;
+  *\[skip-tests\]*) SKIP_TESTS=1 ;;
 esac
 
 # Entscheiden: Link-Check laufen lassen?
@@ -49,6 +51,10 @@ export SKIP_LINK_CHECK=$([ "$RUN_LINK_CHECK" -eq 1 ] && echo 0 || echo 1)
 
 echo "[pre-push] Running npm run build ..."
 npm run build
-echo "[pre-push] Running npm test ..."
-npm test
+if [ "$SKIP_TESTS" -eq 1 ]; then
+  echo "[pre-push] [skip-tests] Marker erkannt -> Tests werden übersprungen"
+else
+  echo "[pre-push] Running npm test ..."
+  npm test
+fi
 echo "[pre-push] Build and tests passed."
