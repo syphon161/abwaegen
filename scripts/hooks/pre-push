@@ -49,6 +49,25 @@ fi
 
 export SKIP_LINK_CHECK=$([ "$RUN_LINK_CHECK" -eq 1 ] && echo 0 || echo 1)
 
+echo "[pre-push] Cleaning dist and astro cache (retry on Windows file locks) ..."
+node -e "
+  const fs = require('fs');
+  const dirs = ['dist', '.astro'];
+  let retries = 15;
+  let lastErr = null;
+  while (retries > 0) {
+    lastErr = null;
+    for (const d of dirs) {
+      try { fs.rmSync(d, { recursive: true, force: true }); }
+      catch (e) { lastErr = e; }
+    }
+    if (!lastErr) break;
+    retries--;
+    if (retries === 0) { console.error('cleanup failed:', lastErr.message); process.exit(1); }
+    const start = Date.now(); while (Date.now() - start < 600) {}
+  }
+  console.log('dist and .astro cleared');
+"
 echo "[pre-push] Running npm run build ..."
 npm run build
 if [ "$SKIP_TESTS" -eq 1 ]; then
