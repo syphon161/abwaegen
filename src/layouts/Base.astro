@@ -257,6 +257,17 @@ const copy = {
 } as const;
 
 const t = copy[lang] || copy.de;
+const searchUi: Record<Locale, { label: string; placeholder: string; term: string; clear: string; shortcut: string; mobileNav: string }> = {
+  de: { label: "Suchen", placeholder: "Suchen…", term: "Suchbegriff", clear: "Suche löschen", shortcut: "Strg+K", mobileNav: "Hauptnavigation (Mobil)" },
+  en: { label: "Search", placeholder: "Search…", term: "Search term", clear: "Clear search", shortcut: "Ctrl+K", mobileNav: "Main navigation (mobile)" },
+  fr: { label: "Rechercher", placeholder: "Rechercher…", term: "Terme de recherche", clear: "Effacer la recherche", shortcut: "Ctrl+K", mobileNav: "Navigation principale (mobile)" },
+  tr: { label: "Ara", placeholder: "Ara…", term: "Arama terimi", clear: "Aramayı temizle", shortcut: "Ctrl+K", mobileNav: "Ana gezinme (mobil)" },
+  es: { label: "Buscar", placeholder: "Buscar…", term: "Término de búsqueda", clear: "Borrar búsqueda", shortcut: "Ctrl+K", mobileNav: "Navegación principal (móvil)" },
+  it: { label: "Cerca", placeholder: "Cerca…", term: "Termine di ricerca", clear: "Cancella ricerca", shortcut: "Ctrl+K", mobileNav: "Navigazione principale (mobile)" },
+  pl: { label: "Szukaj", placeholder: "Szukaj…", term: "Szukana fraza", clear: "Wyczyść wyszukiwanie", shortcut: "Ctrl+K", mobileNav: "Nawigacja główna (mobilna)" },
+  pt: { label: "Pesquisar", placeholder: "Pesquisar…", term: "Termo de pesquisa", clear: "Limpar pesquisa", shortcut: "Ctrl+K", mobileNav: "Navegação principal (móvel)" },
+};
+const ui = searchUi[lang] || searchUi.de;
 // Kopfzeile: vier Direktlinks, alles Weitere steckt in den zwei Aufklappmenüs
 // „Mitmachen" und „Nachschlagen". Wahlkompass steht dafür in den moreGroups.
 const headerLinks = [...t.nav, ...(t.more || [])].map(([href,id,label]) => ({href,id,label}));
@@ -650,7 +661,7 @@ const structuredData = {
         <Icon name="globe" size={18} stroke={1.75} />
       </button>
       <!-- Search button -->
-      <button id="search-toggle" class="icon-btn" aria-label="Suchen" aria-expanded="false" aria-controls="search-dialog" title="Suchen (Strg+K)">
+      <button id="search-toggle" class="icon-btn" aria-label={ui.label} aria-expanded="false" aria-controls="search-dialog" title={`${ui.label} (${ui.shortcut})`}>
         <Icon name="search" size={18} stroke={1.75} />
       </button>
       <!-- Mobile nav toggle -->
@@ -700,16 +711,16 @@ const structuredData = {
   <dialog class="search-dialog" id="search-dialog" aria-modal="true" aria-labelledby="search-label">
     <div class="search-dialog-inner">
       <div class="search-dialog-head">
-        <h2 id="search-label" class="search-label">Suchen</h2>
-        <button id="search-close" class="icon-btn search-close" aria-label="Schließen">
+        <h2 id="search-label" class="search-label">{ui.label}</h2>
+        <button id="search-close" class="icon-btn search-close" aria-label={t.close}>
           <Icon name="x" size={20} stroke={1.75} />
         </button>
       </div>
       <SearchField
         id="search-input"
-        placeholder="Suchen…"
-        ariaLabel="Suchbegriff"
-        clearLabel="Suche löschen"
+        placeholder={ui.placeholder}
+        ariaLabel={ui.term}
+        clearLabel={ui.clear}
         showClear={true}
         showKbd={true}
         kbdText="⌘K"
@@ -754,7 +765,7 @@ const structuredData = {
   </div>
 
   <!-- Mobile Tab Bar -->
-  <nav class="mobile-tabbar" aria-label="Hauptnavigation (Mobil)" hidden>
+  <nav class="mobile-tabbar" aria-label={ui.mobileNav} hidden>
     {nav.map((item) => (
       <a class:list={["mobile-tab", { "is-active": active === item.id }]} href={item.href} aria-current={active === item.id ? "page" : undefined}>
         <Icon name={navIcon[item.id]} size={20} stroke={1.75} class="tab-icon" />
